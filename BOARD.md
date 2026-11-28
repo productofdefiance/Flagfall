@@ -1,4 +1,4 @@
-STATUS · updated 28 Nov 2026, 1:31 pm ET
+STATUS · updated 28 Nov 2026, 1:33 pm ET
 
 VERSION
   On main: v3.20.01 · Build 26 · Rules v3.10 · Brain 8
@@ -32,8 +32,8 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    030 Game start · PR #76 · Ready · checks pass · not reviewed
-    032 Version follow ups · PR #78 · Ready · checks pass · not reviewed
+    030 Game start · PR #76 · Ready · checks pass · reviewed: merge
+    032 Version follow ups · PR #78 · Ready · checks pass · reviewed: merge
   Ready to start
     012 Cavalry
   Waiting
