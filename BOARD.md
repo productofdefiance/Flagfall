@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (28 Nov, 11:47 am ET)
-  Queue: clear
+  Queue: 1 job waiting, oldest 0 min
   same v3.20.02 · 5v5 26.5% · 7v7 13.2% on the turn limit · 28 Nov
   release v3.20.01 · 5v5 26.5% · 7v7 13.2% on the turn limit · 28 Nov
   nightly v3.20.01 · 5v5 15.0% · 7v7 15.0% on the turn limit · 28 Nov
