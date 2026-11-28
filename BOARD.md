@@ -1,4 +1,4 @@
-STATUS · updated 28 Nov 2026, 1:10 pm ET
+STATUS · updated 28 Nov 2026, 1:24 pm ET
 
 VERSION
   On main: v3.20.01 · Build 26 · Rules v3.10 · Brain 8
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (28 Nov, 11:47 am ET)
-  Queue: clear · lab using 1 of 20
+  Queue: clear
   release v3.20.01 · 5v5 26.5% · 7v7 13.2% on the turn limit · 28 Nov
   nightly v3.20.01 · 5v5 15.0% · 7v7 15.0% on the turn limit · 28 Nov
   screen v3.19.00 · 5v5 23.5% · 7v7 14.5% on the turn limit · 27 Nov
