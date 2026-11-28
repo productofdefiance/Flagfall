@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v3.20.02 | v3.10 | Brain 8 | v7 | 27 |
 | v3.20.01 | v3.10 | Brain 8 | v7 | 26 |
 | v3.20.00 | v3.10 | Brain 8 | v7 | 25 |
 | v3.19.00 | v3.10 | Brain 8 | v6 + v5 + v4 | 24 |
@@ -28,6 +29,16 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v3.20.02 · Build 27 — Brief 032 · Version at merge: follow-ups (2026-11-28)
+
+Tooling, no rule, brain or screen change (rule set v3.10 stays the newest). Finishes Brief 031's red team follow-ups.
+
+**What the Editor will notice**
+- A lab row from a build's own run (labelled like `v3.20.01+030`) no longer says "A different version" once that build has merged, as long as the board is on the version that build got. A row from a build that never merged still warns.
+- A Revert pull request made with GitHub's Revert button fails with one line saying what to do: keep `releases/NNN.json` and add `releases/NNN-2.json` (ZZ or larger).
+- A branch started on top of another open pull request fails with a message naming the other brief and saying to branch from main or the brief branch.
+- In a Code session the version stamp needs `--local` and reminds you not to commit `board/version.js`.
 
 ## v3.20.01 · Build 26 — Brief 031 · Version at merge: merge in any order, no renumbering (2026-11-28)
 
