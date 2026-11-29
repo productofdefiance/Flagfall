@@ -1,4 +1,4 @@
-STATUS · updated 28 Nov 2026, 1:53 pm ET
+STATUS · updated 28 Nov 2026, 7:49 pm ET
 
 VERSION
   On main: v3.20.02 · Build 27 · Rules v3.10 · Brain 8
@@ -10,11 +10,6 @@ RESULTS (last 24 hours)
   same v3.20.02 · 5v5 26.5% · 7v7 13.2% on the turn limit · 28 Nov
   release v3.20.01 · 5v5 26.5% · 7v7 13.2% on the turn limit · 28 Nov
   nightly v3.20.01 · 5v5 15.0% · 7v7 15.0% on the turn limit · 28 Nov
-  screen v3.19.00 · 5v5 23.5% · 7v7 14.5% on the turn limit · 27 Nov
-  release v3.20.00 · 5v5 21.6% · 7v7 14.1% on the turn limit · 27 Nov
-  release v3.20.00 · 5v5 25.9% · 7v7 15.4% on the turn limit · 27 Nov
-  release v3.18.00 · 5v5 43.6% · 7v7 14.3% on the turn limit · 27 Nov
-  nightly v3.20.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 27 Nov
 
 FLAGS (open, newest first)
   ! F032-1 · ASK · 28 Nov · A merged build's +NNN lab row opens with no warning only while the board is still on the…
