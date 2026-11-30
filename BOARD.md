@@ -1,13 +1,13 @@
-STATUS · updated 30 Nov 2026, 5:33 am ET
+STATUS · updated 30 Nov 2026, 6:10 pm ET
 
 VERSION
   On main: v3.20.02 · Build 27 · Rules v3.10 · Brain 8
   Building: 030 → YY · would be v3.21.00 if merged next
 
 RESULTS (last 24 hours)
-  Nightly checks: cancelled (29 Nov, 11:53 am ET)
-  Queue: clear
-  none
+  Nightly checks: pass (30 Nov, 4:14 pm ET)
+  Queue: clear · lab using 1 of 20
+  nightly v3.20.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 30 Nov
 
 FLAGS (open, newest first)
   ! F032-1 · ASK · 28 Nov · A merged build's +NNN lab row opens with no warning only while the board is still on the…
