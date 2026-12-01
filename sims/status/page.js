@@ -126,6 +126,7 @@
         b.waitsOn ? "waits on " + b.waitsOn.join(", ") : null,
         b.sync === "conflict" ? "conflicts with main" : b.sync === "behind" ? "behind main" : null,
         b.checks === "pass" ? "checks pass" : b.checks === "fail" ? "checks failed" : b.checks === "running" ? "checks running" : "no checks yet",
+        b.release === "fail" ? "release checks failed" : null,   // Brief 031-2
         b.review === "hold" ? "review: hold" : null].filter(Boolean).join(" · ");
       var left = '<div class="nm">' + esc(b.brief + " " + b.name) + "</div>" + sub(esc(line)) +
         (BUILD_MOVE[b.state] ? sub(esc(BUILD_MOVE[b.state])) : "") +
@@ -236,7 +237,7 @@
     ["running", "Running", "In progress, or waiting its turn. Nothing for you to do."],
     ["sync", "Needs sync", "A build conflicts with main (GitHub can't merge it). Your move: type sync in its Code chat."],
     ["heads", "Heads up", "A medium issue, such as a review that says hold."],
-    ["broken", "Broken", "Something failed: checks on a build, or the nightly run."],
+    ["broken", "Broken", "Something failed: checks or release checks on a build, or the nightly run."],
     ["pass", "Passing", "Checks pass."],
     ["merged", "Merged", "Done and on main."]
   ];

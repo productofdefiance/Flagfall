@@ -55,9 +55,25 @@ The standard items, plus which of the two routes in section 2 you built.
 *Filled in by Claude Code.*
 
 - **What's in:**
+  - **Only a passed run counts (pull request).** The lab's release comment now carries two hidden machine-readable lines, `release-key: <key>` and `release-checks: passed` or `release-checks: failed (names)`, on every release comment, passed or failed (`sims/lab/release_files.js --comment-lines`, posted by `lab.yml`). The plan reads the comments one by one (no longer one concatenated blob) and counts a key as done only when the same comment says `passed`. A comment with no checks line (posted before this build), a failed check, no check at all, or machines that failed while playing: not a pass. Only the lab's own comments (`github-actions[bot]`) are read.
+  - **Only a passed run counts (main).** `filed`, `pending` and `backlog` read each run's `tables/checks.csv`: a release run counts as a version's run, or as the run a "same games as" line points to, only if every check passed. An open `lab/*` results pull request carrying a failed run counts as an attempt, not as filed.
+  - **Show it.** Status board and page: a pull request whose latest release run failed its checks is **Broken** with "release checks failed" on its line, until a later run passes. The pull request's lab run also turns red (last step, after results are delivered).
+  - **Section 2 route: played again in full**, not re-checked only. Why: reusing the games would need the old run's files from another workflow run (artifacts expire, the comment holds only the summary) and a second, checks-only path through `lab.yml` that nothing here can test before it runs on GitHub. The same seeds give the same games, so the only cost is machine time, and a failed release run is rare. The plan's `why` line names the case.
+  - The plan's `why` line for the three cases (from `sims/lab/test_release_checks.js`):
+    1. only a failed run: `the game key changed (board/watch.js); a release run with key 2e9a116ea05f178c exists but its checks failed: re-checking`
+    2. a passed run: `the game key changed (board/watch.js), but a finished release run with key 2e9a116ea05f178c exists`
+    3. one failed and one passed: `the game key changed (board/watch.js), but a finished release run with key 2e9a116ea05f178c exists`
+    - main, a failed filed run: `v3.21.00 has a release run with key cace42ba814d5755 but its checks failed: re-checking`
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Bot minimum (met / not met, with numbers):** n/a
+  - On `main` a version is replayed at most 2 times in all (F031-2-1). Without a limit, a version whose own commit fails its checks would be replayed on every lab run for ever, since its commit never changes.
+  - The pull request's lab run goes red on failed release checks (F031-2-2), so GitHub shows it too, not only the board.
+  - `merge.js`: a release run where no check ran said "all 0 passed"; it now says "FAILED: no check ran".
+  - Only the lab bot's comments are read (a hand-typed `release-checks: passed` can't fake a pass).
+- **Checks run and results (paste regression hashes):** CHECKS_PLACEHOLDER
+- **Bot minimum (met / not met, with numbers):** n/a (tooling only).
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - Open pull requests whose release comment was posted before this merges have no checks line, so their next lab run plays the release run once more, even if it passed. One extra run each; then they carry the new lines.
+  - On `main`, a version left Broken after 2 failed runs shows only in the plan's `why` line and its failed run folders; the board's "main broken" still comes from the `checks` workflow, not from release runs.
+  - The `lab.yml` changes can only be proven on GitHub: the first pull request with a release run after this merges is the live test.
+- **Flags closed / opened:** none closed. Opened F031-2-1 (main replay limit, ASK), F031-2-2 (red lab run, ASK) in `flags/031-2.md`.
+- **Pull request:** PR_PLACEHOLDER (branch `claude/adoring-dirac-b4t1kx`).
