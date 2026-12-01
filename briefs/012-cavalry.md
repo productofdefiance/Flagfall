@@ -2,15 +2,15 @@
 
 | | |
 |---|---|
-| Game version | **v4.00.00** (X: a big new system). Cavalry is the X change, whatever YY versions merge before it |
+| Game version | **X** (a big new system; Cavalry is v4.00.00 unless another X merges first). Size only: the number is counted at merge (brief 031). Add `releases/012.json` with bump `X` and rules `v3.11`, and `changelog/012.md` |
 | Lane | Rules (also touches Units, UI, Bot and Lab) |
 | Rule set | New preset: the newest preset at build time plus switch `cavalry`. The newest on `main` will be **v3.10** (brief 028: v3.9 plus Arrow Storm 1.5 times and minimum damage 0.5; the Editor, 23 Nov, built before this one), so this one is **v3.11**, a copy of v3.10 with fields and routes on (FD49-2, the Editor, 21 Nov; renumbered 23 Nov). Every comparison in this brief is against v3.10. If the order changes, take the next free id and say so in the Report |
-| Date | 19 Nov 2026 |
-| Goal | Heavy and Light Cavalry join the game with their traits, brace benefits and specials; 9v9 and 13v13 become playable; the fort rule, the rewritten Mark and the new Command numbers go in (Game Laws 2.1, 2.7, 2.9, 3.4, 3.8, 4.2, 4.5, 4.6, 4.8, 6.4, 6.5, 6.7, 6.9–6.12, 6.14–6.17) |
+| Date | 19 Nov 2026 (revised 2 Dec 2026: version by size, Waits on, Order, 5v5 Command change out, Lineup on 030's screen and squad check, Screens to the attack UI's frames, three v4 checks) |
+| Goal | Heavy and Light Cavalry join the game with their traits, brace benefits and specials; 9v9 and 13v13 become playable; the fort rule, the rewritten Mark and Command for 9v9 and 13v13 go in (Game Laws 2.1, 2.7, 2.9, 3.4, 3.8, 4.2, 4.5, 4.6, 4.8, 6.4, 6.5, 6.7, 6.9–6.12, 6.14–6.17) |
 | Branch | Any branch your session may push to, started from `brief/012-cavalry` |
-| Flags | F37 (set spear on a unit that leaves contact and comes back in one move): close it. Open new ones as found. F20 gets its double-knockout check again (Trample and Breakaway can hurt both sides) |
-| Waits on | 011, 014, 017, 025, 018, 026, 028 |
-| Order | **After 011, 014, 017, 025, 018, 026 (specials flow) and 028 (Arrow Storm 1.5 times; the Editor, 23 Nov) are all merged** (the Editor, 21 Nov: 018, then 026, then this, so Charge and Breakaway land on 026's special row and gold row sheet; build their warm-up, row, sheet and reasons the way 026 does). Earlier: **After 011, 014 and the move-preview brief are all merged.** It builds on 011's special system (warm-up, fire, previews, Special button), on 014's fields (9v9 and 13v13 exist there as data only), and on the move-preview brief's two-tap confirm and danger markers (the Editor, 19 Nov; not written yet, its number is taken when it is pushed) |
+| Flags | F37 (set spear on a unit that leaves contact and comes back in one move): close it. Open new ones in `flags/012.md`. F20 gets its double-knockout check again (Trample and Breakaway can hurt both sides) |
+| Waits on | 011, 014, 017, 018, 025, 026, 028, 030, 031, 032 |
+| Order | **Not startable yet.** A red team reviews this brief before the build begins, and the pull request again before merge (the Editor, 1 Dec); the design chat removes this sentence when the first review is answered. **Two more builds must merge before this one, and the Waits on row can't hold them, so check both by hand.** (1) **031-2** (a failed release run never counts as done): the row takes three-digit numbers only. Before starting, confirm `releases/031-2.json` is on `main`; if it isn't, stop and say so. (2) **The attack UI brief** (screens for every attack, Cavalry's included; not pushed yet, so it has no number): it builds beside this one and merges first. Build this brief engine first (sections 1 to 12, the tests, the bot, the measurements). Before building **Screens**, sync onto `main` with the attack UI merged; if it isn't merged, stop and raise an `ASK` (the Editor chooses: wait, or build the previews plain). 030 (game start) is merged: section 3 uses its Lineup screen and squad check. Charge and Breakaway land on 026's special row and gold row sheet |
 
 ## Context
 Cavalry is the first new unit type since the board was built. Its cards were locked on 18 Nov (Unit Stats sheet, Test units rows 15–16). On 19 Nov the Editor settled the gaps the Laws left: Mark stops a unit only where it comes to stand (3.8, rewritten), set spear still fires on hexes ridden over (6.14), the fort (4.5), Pursuit's damage (6.12), Cavalry only at 9v9 and 13v13 (2.1), and Command and turn limits per format (2.7, 2.9).
@@ -18,15 +18,15 @@ Cavalry is the first new unit type since the board was built. Its cards were loc
 Everything below is in the Game Laws. Where this brief and the Laws disagree, the Laws win: say so in the Report. If a case comes up that neither covers, raise an `ASK`; don't decide it.
 
 ## Scope
-In: preset v3.11; the two Cavalry cards; Vault; Cavalry and zones; Trample; Pursuit and the Pursued status; set spear against Cavalry; Anti-Cavalry halving Cavalry Armor; Charge and Breakaway on 011's special system; the rewritten Mark; the fort; mounted units never holding a flag; the last-foot-unit lineup rule; 9v9 and 13v13 playable on 014's fields; Command per format (5v5 changes); screens; the default brain playing all of it; the baseline and the Cavalry measurements.
+In: preset v3.11; the two Cavalry cards; Vault; Cavalry and zones; Trample; Pursuit and the Pursued status; set spear against Cavalry; Anti-Cavalry halving Cavalry Armor; Charge and Breakaway on 011's special system; the rewritten Mark; the fort; mounted units never holding a flag; the last-foot-unit rule through 030's squad check; Cavalry only as a squad rule; 9v9 and 13v13 playable on 014's fields; Command for 9v9 and 13v13; screens; the default brain playing all of it; the baseline and the Cavalry measurements.
 
-Out: any change to v3.10 or older presets; Pursuit at 10% or 0% (kept in reserve by the Editor, see Measurements); set spear's fallback (double damage to Heavy Cavalry): measure only; icons for Trample, Pursuit, Charge or Breakaway (text only; the UI chat designs icons later); horse archers or any other new unit; the zone layer (Ideas Log).
+Out: any change to v3.10 or older presets; **the 5v5 Command change** (the Editor, 27 Nov: 5v5 stays 10 and 6 in v3.11; it is settled by move-order tuning after this build); any screen layout of this brief's own (Screens follows the attack UI's approved frames); Pursuit at 10% or 0% (kept in reserve by the Editor, see Measurements); set spear's fallback (double damage to Heavy Cavalry): measure only; icons for Trample, Pursuit, Charge or Breakaway (text only; the UI chat designs icons later); horse archers or any other new unit; the zone layer (Ideas Log).
 
 ## What to build
 
 ### 1. Preset v3.11
 A copy of the newest preset with `cavalry: true` and `fort: true`, plus `markWhereStands: true` (section 6). It becomes the newest preset. Every number below lives in the rule set (`data.js`):
-- **Command per format (2.9):** `game.command5: 8`, `firstTurnCommand5: 5`; 7v7 stays `10` / `6`; `command9: 12`, `firstTurnCommand9: 7`; `command13: 16`, `firstTurnCommand13: 10`. Read the same way as `turnLimit5` / `turnLimit7`. Older presets keep one Command for every format.
+- **Command per format (2.9):** 5v5 and 7v7 stay `10` / `6`, exactly as v3.10; `command9: 12`, `firstTurnCommand9: 7`; `command13: 16`, `firstTurnCommand13: 10`. Read the same way as `turnLimit5` / `turnLimit7`. Older presets keep one Command for every format. Game Laws 2.9 gives 5v5 Command 8 and 5: that number is **not built here** on the Editor's word (27 Nov); it is a known difference from the Laws, not an `ASK`. Say so in the Report.
 - **Turn limits (2.7):** `turnLimit9: 40`, `turnLimit13: 50`. 5v5 25 and 7v7 35 unchanged.
 - **Deploy radius:** 3 at 9v9 and 13v13 (2.5), as 014 set the fields.
 - `trampleDamagePct: 25`, `pursuitDamagePct: 20`, `pursuitStamina: 1`, `cavArmorFactorVsAntiCav: 0.5`, `chargePerHex: 0.25`, `chargeMaxHexes: 3`, `chargeHeadOn: 0.5`, `breakawayMaxRiddenOver: 2`.
@@ -49,11 +49,14 @@ A copy of the newest preset with `cavalry: true` and `fort: true`, plus `markWhe
 
 After a brace, Cavalry starts its next turn 1 Stamina down like every unit (4 → 3), through 013's modifier list. No accuracy penalty for Heavy Ranged against Cavalry.
 
-### 3. Formats and lineups (2.1, 2.2, 4.8)
-- 9v9 and 13v13 become playable with v3.11 on 014's fields. With an older preset they stay greyed out as today.
-- Cavalry cards may be picked only at 9v9 and 13v13. At 5v5 and 7v7 the lineup screen doesn't offer them (2.1).
-- **Last foot unit (4.8):** every lineup must hold at least one unit that isn't Cavalry. The lineup screen refuses to start otherwise, with the reason `At least one foot unit`.
-- The computer's default lineups: 9v9 one HC, one LC, and HM, HA, HR, LR, LA (9 UC); 13v13 one HC, one LC, and HM, HM, HA, HA, HR, LR, LA, LM, LM (13 UC). Keep 5v5 and 7v7 as they are.
+### 3. Formats, lineups and squad rules (2.1, 2.2, 2.16, 4.8)
+Brief 030 (merged) built the New game screen, the Lineup screen and one squad check (`board/squad.js`: `checkLineup`, `legalise`) that already knows mounted units from the unit data. **Use them. Build no lineup screen, lineup refusal or reason text of your own.**
+- 9v9 and 13v13 become playable with v3.11 on 014's fields: Game settings enables both formats when the rule set has mounted units (030 greys them with `9v9 and 13v13 come with Cavalry.`). With an older preset they stay greyed.
+- The two Cavalry cards go into the unit data as mounted, 2 UC. On 030's Lineup screen they are rows like any other at 9v9 and 13v13; at 5v5 and 7v7 they are locked rows (`Mounted units need 9v9 or 13v13`, F030-3, kept by the Editor).
+- **Last foot unit (2.2, 4.8):** 030's check already blocks a lineup with no foot unit (`Add one foot unit to hold your flag.`). Keep its wording.
+- **Cavalry only (2.16)** becomes available at 9v9 and 13v13: mounted units plus exactly one foot unit, both sides. 030 proved the check on a test unit list; prove it here on the real cards, on every path (Lineup, Random, rematch, the watch link).
+- **Random with 2 UC units:** 030's Random draw counts slots, not UC (its Report, Known gaps), and `legalise()` trims an over-cap draw. With real 2 UC cards, check Random at 9v9 and 13v13 under every squad rule: every draw legal, at the cap where the cards allow it, and at least one foot unit. Fix the draw to count UC if it doesn't.
+- The computer's default lineups (squad rule Open): 9v9 one HC, one LC, and HM, HA, HR, LR, LA (9 UC); 13v13 one HC, one LC, and HM, HM, HA, HA, HR, LR, LA, LM, LM (13 UC). Keep 5v5 and 7v7 as they are. Under any other squad rule the bot picks inside the rule through 030's mapping.
 - The tiebreak's "fewer lost" already counts UC (`beingsLost`), so a removed Cavalry unit counts 2. Confirm it in a test.
 
 ### 4. Mounted units and the flag (4.2, 4.6)
@@ -83,7 +86,7 @@ Build Article 3.8 exactly as the Laws now word it:
 5. Light Cavalry slips through: enemy Marks never stop it (6.9).
 6. A zone never blocks an attack.
 
-For foot units this plays exactly as v3.10 (the Editor's intent; the design chat checked the engine's swap rule against it). Prove it: v3.11 with `cavalry`, `fort` and the 5v5 Command change turned off must hash identically to v3.10 on 5v5 and 7v7 (a sim-only copy, not a preset). If any game differs, stop and raise an `ASK` with the example.
+For foot units this plays exactly as v3.10 (the Editor's intent; the design chat checked the engine's swap rule against it). Prove it: v3.11 with `cavalry`, `fort` and `spearOnReturn` turned off must hash identically to v3.10 on 5v5 and 7v7 (a sim-only copy, not a preset). `spearOnReturn` (section 5) is off for this check because it changes foot play on purpose. If any game differs, stop and raise an `ASK` with the example.
 
 ### 7. Trample (6.11, HC brace benefit)
 When a braced HC is hit by an **adjacent melee attack** (normal attack or special), on the **first such attack each enemy turn**:
@@ -136,17 +139,17 @@ No brace benefit works against a unit **entering its own flag hex, holding it, a
 Tackle and Marks still apply (they aren't brace benefits). The attack and move previews say why a reaction doesn't fire (`No parry: attacking from the flag`). This changes 5v5 and 7v7 play, so it's measured on its own (Measurements).
 
 ## Screens
-Builds on 009 (attack preview, unit card, buttons) and 011 (Special button, warm-up sheet, gold ring, extra-target rows). No new icons: text in the key and chips.
-- **Tokens:** ⏺ and ⊙ from `ICONS`, drawn by the skin like the others. A Cavalry token reads as one unit taking 2 UC: the lineup counts it as 2.
-- **Lineup:** Cavalry cards appear at 9v9 and 13v13 only; the `In your lineup` bar counts UC; the refusal for a lineup without a foot unit.
+**Look and layout come from the attack UI's approved Cavalry frames, not from this brief** (the Editor, 27 Nov). The attack UI brief carries the frames for Charge, Breakaway, Trample and Pursuit and merges before this build reaches its screens (Order). Sync onto it, then build Cavalry's previews, rows, sheets and reasons to those frames and on its components. The list below says **what each screen must tell the player**; where a frame and this list disagree on look or wording, the frame wins; where a frame leaves something on this list out, raise an `ASK`. Every number shown comes from the engine. No new icons: text in the key and chips.
+- **Tokens:** ⏺ and ⊙ from `ICONS`, drawn by the skin like the others. A Cavalry token reads as one unit taking 2 UC.
+- **Lineup and New game:** 030's screens (section 3). Nothing new drawn here.
 - **Unit card:** Trait `Vault: rides over other units, never over Anti-Cavalry, Cavalry or a flag`. HC unit abilities: `Mark`, brace `Trample: when hit by adjacent melee, swaps with the attacker and deals it 2.5`. LC: `Slips through zones`, brace `Pursuit: the first enemy to leave it takes 1.5 and starts its next turn 1 Stamina down`, class `Evade`. Special section: `Charge: rides a straight line and strikes, +25% per hex (up to 3), +50% head-on` and `Breakaway: rides over up to two enemies, a normal hit on each and on the final target, then Evade`. Numbers come from the rule set.
 - **Status chip:** `Pursued` (−1 Stamina next turn), from the engine's state.
-- **Move preview (Cavalry):** the route drawn on the field, vaulted hexes marked; where it stops and why (`Stopped by Mark at F9`, `Set spear: −2, stops at F9`); a Pursuit it will take (`Pursued: −1.5 now, −1 Stamina next turn`). No waypoint tapping: the move-preview brief's two-tap confirm carries the route and its dangers; Cavalry adds the vault marks and the stop reasons above. Breakaway: tap the enemies to ride over, then the final hex.
-- **Attack preview:** key rows for Trample (`You take 2.5 and swap to F9`), plus Trample's swap hex shown on the field with the move-preview brief's "where you'll stand" marker, any danger on that hex marked, and the Evade hexes counted from there (the Editor, 19 Nov; Evade after Trample stays allowed, Laws 6.11), Anti-Cavalry's halved Armor (`Armor 3 → 1.5: Anti-Cavalry`), and the fort (`No parry: attacking from the flag`).
-- **Charge preview:** the line highlighted, `3 hexes +75%, head-on +50%: ×2.25`, the exact damage (one segment, no dice).
-- **Breakaway preview:** the route; one 011 extra-target row per enemy ridden over (at most two) plus the final target; the Evade step after.
-- **Field:** 9v9 and 13v13 on 014's fields, with 014's hot-seat snap.
-- Desktop: as 009. List any judgement call in the Report.
+- **Move preview (Cavalry):** the route on the field, vaulted hexes marked; where it stops and why (`Stopped by Mark at F9`, `Set spear: −2, stops at F9`); a Pursuit it will take (`Pursued: −1.5 now, −1 Stamina next turn`). No waypoint tapping: 017's two-tap confirm carries the route and its dangers. Breakaway: tap the enemies to ride over, then the final hex.
+- **Attack preview:** Trample (`You take 2.5 and swap to F9`), its swap hex shown on the field with 017's "where you'll stand" marker, any danger on that hex marked, and the Evade hexes counted from there (Laws 6.11); Anti-Cavalry's halved Armor (`Armor 3 → 1.5: Anti-Cavalry`); the fort (`No parry: attacking from the flag`).
+- **Charge preview:** the line, the hexes counted, head-on or not, the multiplier (`3 hexes +75%, head-on +50%: ×2.25`), the exact damage (no dice).
+- **Breakaway preview:** the route; each enemy ridden over (at most two) and the final target with its damage; the Evade step after.
+- **Field:** 9v9 and 13v13 on 014's fields, with 014's hot-seat snap and 018's zoom.
+- Phone first (393 × 665, brief 025's layout); desktop gets the same behaviour in its own layout. List any judgement call in the Report.
 
 ## Rules it touches
 Each becomes a test on v3.11 where it applies.
@@ -175,12 +178,13 @@ The default brain at build time learns Cavalry under the `cavalry` switch only; 
   - Charge and Breakaway each fired at least 50 times in total; Trample at least 30; Pursuit at least 30; vault moves counted;
   - no illegal action, no game that fails to finish;
   - per special: warmed, fired, lapsed, kills, average damage, and for Charge the average multiplier and the share head-on and full;
-  - thinking time per turn at 9v9 and 13v13 against 7v7 (F24): flag it if the worst turn rises above 4.6 s.
+  - **Bot turn-time limit (v4 check).** Measure the bot's side-turn at 7v7, 9v9 and 13v13 over these games on the lab machine: median, 95th percentile and worst, and whose turn the worst was (F022-6 could not say). Limit at 13v13: **median 3 s** (the Editor, 1 Dec). **Worst: not set yet**; the Editor found 10 s too long, and the design chat writes the number here before the build starts. A session probe on 1 Dec (default brain mirror, foot units only, v3.10 on the 13v13 field, 2 games each, not a lab result) gave a worst side-turn of 6.7 s at Command 10, 10.3 s at Command 16 and 18.9 s all-Light, with medians under 0.5 s: the search has no cap (F24), so expect to miss any worst-case limit under about 10 s without one. Over either: the pull request stays Draft and you raise an `ASK` with the slow positions' seeds; don't cut the search to pass (the work cap is its own brief, F24).
+- **Squad rules at the new formats.** 100 seeded set-ups per squad rule (Open, Light only, Heavy only, Foot only, Cavalry only, Random) at 9v9 and 13v13: the bot's lineup legal every time (the rule, at least one foot unit, the cap filled where the cards allow), every match played to its end with no error; a picked bot lineup used exactly as picked. Cavalry only is the one 030 could not run: report its counts on their own line.
 - Settings review for the new settings only.
 
 ## Measurements
 On the lab (brief 008), default brain, overnight, same seeds on every rule set; 1,000 games per side unless said. Under F23, call any gap under about 8 points noise.
-1. **What the foot game lost or gained.** The full baseline table (holder KO, pull KO, TKO, tiebreak win, draw, ended on the turn limit, games with a pull, average turn, first mover's share of decisive games) at 5v5 and 7v7, three columns: v3.10, **v3.11 without the fort** (sim-only copy), v3.11. At 7v7 the only change is the fort; at 5v5 the first two columns isolate Command 8, the last two the fort. Also: reactions the fort blocked per game (parry, Weave, Fend, spear on stepping on, Pursuit on stepping off); holder KO rate.
+1. **What the foot game lost or gained.** The full baseline table (holder KO, pull KO, TKO, tiebreak win, draw, ended on the turn limit, games with a pull, average turn, first mover's share of decisive games) at 5v5 and 7v7, three columns: v3.10, **v3.11 without the fort** (sim-only copy), v3.11. In both formats the first two columns isolate set spear on leaving and coming back (`spearOnReturn`; expected to be noise), the last two the fort. Command is unchanged at 5v5 and 7v7. Also: reactions the fort blocked per game (parry, Weave, Fend, spear on stepping on, Pursuit on stepping off); holder KO rate.
 2. **The Cavalry formats.** The same table at 9v9 and 13v13 (no earlier column), plus first contact (the turn of the first attack), the first mover's share, and Light units removed per game. Early look at the Editor's 13v13 tripwire (the real test waits for Cavalry coaching): the 13v13 default lineups also played on the 9v9 field (sim-only), with the share of games ending on the turn limit on each field.
 3. **Is a Cavalry unit worth 2 UC?** Head to head at 9v9 and 13v13: the default lineup against the same lineup with the HC swapped for HM + LM and the LC for LR + LA. Sides swapped half the time. Report the win share. Also all-foot against Cavalry-heavy.
 4. **Command and turn limits** (daytime screens, 200 games per side, sim-only): 9v9 at Command 10, 12, 14; 13v13 at 14, 16, 18. Run each twice: with this brief's first-turn Command, and with first-turn Command equal to full Command for both sides (the Editor, 20 and 21 Nov: if the first mover's Command penalty goes, it goes in every format; FD49-1). The baseline table for each, plus the first mover's share of decisive games. The Editor revises after playtest.
@@ -194,7 +198,7 @@ On the lab (brief 008), default brain, overnight, same seeds on every rule set; 
 
 ## Housekeeping
 - `CLAUDE.md`, Game version history: add `v4.00.00 = Cavalry (brief 012)` once built.
-- `CHANGELOG.md`: the v4.00.00 entry and version-table row.
+- `releases/012.json` (bump `X`, rules `v3.11`; `brain` and `ui` as CLAUDE.md, Game version, says) and `changelog/012.md`. No version number anywhere in the pull request.
 - The design chat updates the Unit Stats sheet (rows 15–16: rule set and status) after merge; list in the Report any card number that differs from the sheet.
 
 ## Must not change
@@ -205,13 +209,22 @@ On the lab (brief 008), default brain, overnight, same seeds on every rule set; 
 ## Checks before opening the pull request
 - Every check in `README.md` passes.
 - `regress_engine.js` hashes for every preset before v3.11 match main.
-- The foot-identity check (section 6): v3.11 with `cavalry`, `fort` and the 5v5 Command change off hashes the same as v3.10 at 5v5 and 7v7.
+- The foot-identity check (section 6): v3.11 with `cavalry`, `fort` and `spearOnReturn` off hashes the same as v3.10 at 5v5 and 7v7.
 - New `test_v311.js` in `checks`; `test_invariants.js` covers v3.11 with Cavalry in play (no two units on a hex, no unit stopped on an occupied hex, Stamina never below the floor at turn start, HP in half points).
 - The Stamina floor check covers both Cavalry cards with Pursued and brace tiredness stacked.
 - The "no 'being' on screen" check covers the new text.
+- `test_squad.js` covers the real Cavalry cards: every squad rule × 9v9 and 13v13 × a short, full, over-cap, no-foot and forbidden-unit lineup, and the Random draw with 2 UC units (section 3).
+
+## Three v4 checks before merge
+This is the first X build, so it carries three checks no YY build does (the Editor, 27 Nov).
+1. **Bot turn-time limit at 13v13** (Bot minimum). Over the limit, the pull request stays Draft.
+2. **A night of full checks on the pull request.** When the build is otherwise ready, add the label `full checks` to the pull request (night-checks runs on it) and paste the result in the Report. A failure is fixed before the pull request leaves Draft.
+3. **A red team review before merge.** Not yours to run: the Editor opens a red team chat on the pull request once it is out of Draft. Start the pull request's description, under "Before you merge:", with `Red team review, then the hands-on check`. Its findings come back to you as fixes.
 
 ## The Editor's hands-on check
-One 9v9 on the phone against the bot, with one HC and one LC:
+First, set-up (moved here from brief 030): New game, 9v9, squad rule Cavalry only, pick your lineup: the foot rows lock once one foot unit is in, and Start match is refused with no foot unit. Then Random at 13v13: straight to deployment with a legal squad.
+
+Then one 9v9 on the phone against the bot, with one HC and one LC:
 1. Vault the HC over a friend, and see a move stop on a zone hex.
 2. Warm up and fire a Charge down a straight line of 3 hexes into a target head-on: the preview shows ×2.25.
 3. Warm up and fire a Breakaway over two enemies: three hits, then an Evade step.
@@ -219,11 +232,14 @@ One 9v9 on the phone against the bot, with one HC and one LC:
 5. Find a braced Heavy Anti-Cavalry and check the move preview warns of the spear before you commit.
 Then one 7v7: attack a braced Heavy Melee from your flag with your holder: no parry.
 
+Last, one 13v13 against the bot for a few turns: time the bot's slowest turn on your phone and tell the design chat (the lab machine's limit is only a stand-in for a phone).
+
 ## Report back
 - The tables in Measurements 1–4, and the watch-list numbers.
-- The bot-minimum numbers.
+- The bot-minimum numbers, the turn-time table and the squad-rule counts.
+- The result of the night of full checks.
 - The double-knockout count.
-- Every judgement call on screens (phone 390 wide: the Charge and Breakaway previews fit?).
+- Every judgement call on screens, and every place a frame and this brief's Screens list disagreed.
 - Any `ASK` raised for a case the Laws don't cover.
 
 ---
