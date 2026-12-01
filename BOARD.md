@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: 11 jobs waiting, oldest 0 min · lab using 5 of 20
   nightly v3.20.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 30 Nov
 
 FLAGS (open, newest first)
