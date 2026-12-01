@@ -1,12 +1,12 @@
-STATUS · updated 30 Nov 2026, 6:28 pm ET
+STATUS · updated 1 Dec 2026, 6:15 pm ET
 
 VERSION
-  On main: v3.20.02 · Build 27 · Rules v3.10 · Brain 8
-  Building: 030 → YY · would be v3.21.00 if merged next
+  On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
+  Building: none
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: clear
+  Queue: clear · lab using 1 of 20
   nightly v3.20.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 30 Nov
 
 FLAGS (open, newest first)
@@ -26,15 +26,15 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    030 Game start · PR #76 · Ready · checks pass · reviewed: merge
+    none
   Ready to start
     012 Cavalry
   Waiting
     none
   Merged (last 3)
+    030 Game start · v3.21.00 · 1 Dec
     032 Version follow ups · v3.20.02 · 28 Nov
     031 2 failed release run · v3.20.01 · 28 Nov
-    029 Rematch · v3.20.00 · 27 Nov
 
 CHATS
   Open
