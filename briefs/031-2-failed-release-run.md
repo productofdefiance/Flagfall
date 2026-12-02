@@ -69,11 +69,11 @@ The standard items, plus which of the two routes in section 2 you built.
   - The pull request's lab run goes red on failed release checks (F031-2-2), so GitHub shows it too, not only the board.
   - `merge.js`: a release run where no check ran said "all 0 passed"; it now says "FAILED: no check ran".
   - Only the lab bot's comments are read (a hand-typed `release-checks: passed` can't fake a pass).
-- **Checks run and results (paste regression hashes):** CHECKS_PLACEHOLDER
+- **Checks run and results (paste regression hashes):** Session run of the quick list (`tools/run-tests.js --level quick`, stamped with `--local`): every test passed except `test_workflows.js`, which still looked for the old comment line. It is fixed and now passes. The run hit the session's 30-minute limit after `board_check.js`, so the last special scripts (`invariants-check.js` onward) didn't run here; GitHub's `checks` covers them. New and changed tests all pass: `sims/lab/test_release_checks.js` (22 checks), `sims/status/test_board.js`, `tools/test_tools.js`, `sims/lab/test_workflows.js`, `run-tests.js --check` (49 files). Regression hashes were not compared in the session: this pull request changes no file under `board/` (`git diff origin/main -- board/` is empty), so every preset plays from byte-identical files; the local run was stopped after about 30 minutes. The real `main` backlog plans the same thing with the old and new code (v3.21.00, key d0101f13c6368942), and all 19 filed release runs read as passed, so no version brief 031 counted changes.
 - **Bot minimum (met / not met, with numbers):** n/a (tooling only).
 - **Known gaps:**
   - Open pull requests whose release comment was posted before this merges have no checks line, so their next lab run plays the release run once more, even if it passed. One extra run each; then they carry the new lines.
   - On `main`, a version left Broken after 2 failed runs shows only in the plan's `why` line and its failed run folders; the board's "main broken" still comes from the `checks` workflow, not from release runs.
   - The `lab.yml` changes can only be proven on GitHub: the first pull request with a release run after this merges is the live test.
 - **Flags closed / opened:** none closed. Opened F031-2-1 (main replay limit, ASK), F031-2-2 (red lab run, ASK) in `flags/031-2.md`.
-- **Pull request:** PR_PLACEHOLDER (branch `claude/adoring-dirac-b4t1kx`).
+- **Pull request:** #83 (branch `claude/adoring-dirac-b4t1kx`).
