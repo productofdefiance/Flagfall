@@ -32,6 +32,18 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 29 — Brief 037 · Lab: a Trends tab on the status page (2026-12-02)
+
+Tooling, no rule, brain or screen change to the game (no game file touched, so no release run).
+
+**What the Editor will notice**
+- The status page has two tabs at the top: **Status** (the page as before) and **Trends**. A link ending in `#trends` opens Trends.
+- Trends shows every version's release run as one point: four headline tiles per format (ended on the turn limit, first mover's share of decisive games, tiebreak wins, worst bot side-turn) with the change since the previous version marked **real** or **noise**.
+- Four small charts, one line per format, with dashed markers where the rule set or the default brain changed, and a band of ±2 standard errors around the latest point.
+- A table of every version, newest first, with every measure; real changes in bold; tap a version to open its release run on GitHub.
+- `BOARD.md` gets a short TRENDS section: per format, the last three versions' turn-limit and first mover's shares.
+- Back-filled from the 20 release runs already filed (v3.05.02 to v3.21.00), plus v3.20.02 as "same games as v3.20.01". New formats (9v9, 13v13) appear by themselves when a release run plays them.
+
 ## No game version · Build 29 — Brief 036 · Lab: a cancelled run loses nothing (2026-12-02)
 
 Tooling, no rule, brain or screen change (no game file touched, so no release run).
