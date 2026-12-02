@@ -104,7 +104,7 @@ The Report gives two watch links: the slowest 13v13 turn found with Brain 10, an
 ## Report
 *Filled in by Claude Code.*
 
-**First, as section 3 asks: no cap number meets both targets without costing strength, so this needs a decision (F033-1).** At 10,000 positions per side-turn (shipped), the worst 13v13 Command-16 side-turn on the lab machines is **8.3 s**, not about 5 s. Halving the cap to 5,000 brings it to 5.8 s, but Brain 10 then loses **all-Light 13v13 by 23 points** (27.4% share). In balanced 13v13 the half cap costs 2.9 points, which is noise. I chose 10,000 from this session's timings, and the lab machines turned out about 1.8 times slower per position. At 10,000 Brain 10 is even with Brain 8 everywhere, and the cap never bites in any format that can be played today.
+**First, as section 3 asks: no cap number met both targets without costing strength (F033-1). The Editor ruled on 2 Dec: keep 10,000; the worst-turn target is now 10 s on the lab machines, and 8.3 s is within it.** At 10,000 positions per side-turn (shipped), the worst 13v13 Command-16 side-turn on the lab machines is **8.3 s**, not about 5 s. Halving the cap to 5,000 brings it to 5.8 s, but Brain 10 then loses **all-Light 13v13 by 23 points** (27.4% share). In balanced 13v13 the half cap costs 2.9 points, which is noise. I chose 10,000 from this session's timings, and the lab machines turned out about 1.8 times slower per position. At 10,000 Brain 10 is even with Brain 8 everywhere, and the cap never bites in any format that can be played today.
 
 - **What's in:**
   - **Timing per side (section 1).** A new lab measure, `sideturn`, records every side-turn's time, side, positions scored, plans, units and Command, and whether and how far the cap bit. Wall-clock columns end in `_ms`. Also `hash`: each game's action fingerprint, used for the identical-game counts. Script: `sims/lab/report033.js`.
@@ -176,16 +176,13 @@ The Report gives two watch links: the slowest 13v13 turn found with Brain 10, an
   - Off (0) equals Brain 8, tested.
   - Missing (harder to prove): a limit on each unit's menu (F033-3).
 - **Known gaps:**
-  - The Editor's hands-on can't use a 13v13 link yet: 13v13 isn't open on the board and the lab's sim-only Command isn't carried in a watch link (F033-2). All-Light 7v7 links are given instead.
+  - No phone timing in this build (F033-2, the Editor, 2 Dec): 13v13 isn't open on the board yet, so the Editor times a 13v13 turn in brief 012's hands-on instead.
   - Reloading the page in the middle of the bot's turn forgets how much of the budget it has spent. The bot's plan is already lost in that case today.
   - The most actions in one 13v13 side-turn was 17, well under the 40-action safety stop.
   - The lab run shows "cancelled" on GitHub, but every part played and its results were filed.
+  - The release check "regression hashes" replays every rule set on the board from before this build, which lacks the speed-ups. It took 1 h 59 min on one push and hit GitHub's 2-hour limit on the next (re-run once). Once this build merges, that "before" board has the speed-ups and the check should be much faster.
   - Refused actions at 9v9 and 13v13 weren't counted (no `play` measure in the job orders).
 - **Flags closed / opened:**
   - Closed: F24 (the work cap is built) and F022-6 (timing is split per side; all-Light 7v7 is now 2.6 s worst).
-  - Opened: F033-1 (the cap's number), F033-2 (13v13 hands-on links), F033-3 (menu limit), F033-4 (the index check fix, for the record).
+  - Opened and ruled on by the Editor on 2 Dec: F033-1 (the cap's number, keep 10,000: closed), F033-2 (hands-on links, dropped: closed), F033-3 (menu limit, parked), F033-4 (the index check fix, information: closed).
 - **Pull request:** #85, branch `claude/build-brief-033-b82yde`.
-- **Hands-on links (all-Light 7v7, Brain 10's slowest turn in the lab, 1.9 s, South):**
-  - Brain 10 (South) vs Brain 8: https://productofdefiance.github.io/Flagfall/pr/85/?watch=9P92-8Q42-HBCC&v=v3.21.00%2B033&rules=v3.10&format=std7&n=brain8&s=brain10&mixn=light&mixs=light&first=S
-  - Same game, Brain 8 both sides: https://productofdefiance.github.io/Flagfall/pr/85/?watch=9P92-8Q42-HBCC&v=v3.21.00%2B033&rules=v3.10&format=std7&n=brain8&s=brain8&mixn=light&mixs=light&first=S
-  - The two games are move-for-move identical; only the thinking time can differ.
