@@ -48,6 +48,8 @@ What's kept: all of the above, in the repository, for good. Turn-by-turn logs ar
 - `replay` opens that game on the live board, set up and playing, including a brain's changed settings (Brief 019). If rule switches were changed for the run, the board can't replay it and the cell says so.
 - `a_side` is the side brain A played. `a_result` is `win`, `loss`, `win_tiebreak`, `loss_tiebreak`, `draw` from A's side.
 - The measures and their columns are listed in `sims/lab/measures.js`, each with a line saying what it counts.
+- `bot_pos_hist` and `bot_ms_hist` (Brief 037-2, part of `timing`): every bot side-turn of the game, in positions scored and in milliseconds, as a small histogram (`sims/lab/sideturn.js`: "index:count" pairs, 16 buckets per doubling, `z` for 0). Added after the old timing columns, which are unchanged. Runs before Brief 037-2 don't have them.
+- `tables/sideturn.csv` (Brief 037-2): per matchup, the side-turns the bots played and their median, 95th percentile and worst, in positions (the same on any machine) and milliseconds (the machine that ran it). Median and 95th from the histograms, within 2.2%; worst exact.
 
 ## How a run is made
 1. A **job order** (a small JSON file) goes in `studies/queue/`. The design chat writes them in briefs; Code writes them during a build.

@@ -7,6 +7,7 @@
 // ctx: { E, Bot, aTeam (the side brain A plays, "N"/"S"), brains: { N, S } }
 "use strict";
 
+const ST = require("./sideturn.js");   // Brief 037-2: every bot side-turn, as a histogram per game
 const isLight = (E, st, u) => /^light/.test(E.card(st, u).icon || "");
 
 const MEASURES = {
@@ -31,18 +32,22 @@ const MEASURES = {
 
   timing: {
     about: "How long the computer thought: total and worst time per side-turn, in milliseconds on the machine that ran it. Brief 019: and its work, as positions scored (Brain 5 family: every whole-turn plan step it examines is a scored position), total and worst side-turn; machine-independent (F24).",
-    columns: ["bot_turns", "bot_ms", "bot_ms_max_turn", "bot_positions", "bot_positions_max_turn"],
+    // Brief 037-2: and every side-turn, as a small histogram per game (sims/lab/sideturn.js), positions and milliseconds,
+    // so the merge step gives the median, 95th percentile and worst over all of a run's side-turns (tables/sideturn.csv).
+    columns: ["bot_turns", "bot_ms", "bot_ms_max_turn", "bot_positions", "bot_positions_max_turn", "bot_pos_hist", "bot_ms_hist"],
     make(ctx) {
       const S = ctx && ctx.Bot && ctx.Bot.stats5;
       let key = "", cur = 0, turns = 0, total = 0, max = 0, last = S ? S.values : 0, pos = 0, curPos = 0, maxPos = 0;
+      const msList = [], posList = [];
+      const close = () => { turns++; max = Math.max(max, cur); maxPos = Math.max(maxPos, curPos); msList.push(cur); if (S) posList.push(curPos); };
       return {
         before(st, c, ms) {
           const k = st.turn + st.toMove;
-          if (k !== key) { if (key) { turns++; max = Math.max(max, cur); maxPos = Math.max(maxPos, curPos); } key = k; cur = 0; curPos = 0; }
+          if (k !== key) { if (key) close(); key = k; cur = 0; curPos = 0; }
           cur += ms; total += ms;
           if (S) { const d = S.values - last; last = S.values; curPos += d; pos += d; }
         },
-        end() { if (key) { turns++; max = Math.max(max, cur); maxPos = Math.max(maxPos, curPos); } return { bot_turns: turns, bot_ms: total, bot_ms_max_turn: max, bot_positions: pos, bot_positions_max_turn: maxPos }; }
+        end() { if (key) close(); return { bot_turns: turns, bot_ms: total, bot_ms_max_turn: max, bot_positions: pos, bot_positions_max_turn: maxPos, bot_pos_hist: ST.encode(posList), bot_ms_hist: ST.encode(msList) }; }
       };
     }
   },
