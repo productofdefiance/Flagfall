@@ -73,22 +73,26 @@ n/a: nothing the bot does changes.
 ## The Editor's hands-on check
 One step: set the repository variable `LAB_TOKEN_EXPIRES` to `2027-11-21` (the Report gives the clicks). Nothing to play.
 
-## Report back
-- What decides whether a push cancels the run, in two plain lines.
-- The two scratch-run links and what each filed.
-- The clicks for the expiry variable.
-
----
-
 ## Report
 *Filled in by Claude Code.*
 
 - **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
+  - **What decides whether a push cancels the run (two plain lines):** a new first job in the lab, `gate`, looks only at the commits in the new push. If they change a job order, `board/`, `sims/lab/` or `releases/` (or it is a force push), the gate cancels the pull request's older lab runs and this run plays; otherwise this run stops at the gate and the playing run carries on.
+  - **Why this way:** GitHub's `concurrency` cancels at queue time and its `paths` filter sees the whole pull request, so neither can tell a Report push from a job-order push. Pull request runs now each get their own concurrency group (no queue-time cancel); the gate cancels older runs itself through GitHub's API (`actions/runs/<id>/cancel`, the workflow already had `actions: write`) and waits up to 15 minutes for them to wind down, as the old group did. `main`, the nightly chain and hand starts keep their single `lab-main` group, never cancelled. The decision is `sims/lab/cancel.js` (`pushDecision`).
+  - **A cancelled run files nothing (part 1):** the merge job now asks `cancel.js` (`mergeDecision`) first. If the run was cancelled (`cancelled()`), any play part was cancelled, or no part finished, it files no run folder, moves no job order, posts no release comment, commits nothing, and its step summary says why in one line. Failed (not cancelled) parts file what finished, marked Failed, as before. A finished run files exactly as before. GitHub cannot cancel one part on its own, so a cancelled part always means a cancelled run; the brief's two cases (cancelled by a newer push, cancelled by hand) both file nothing.
+  - **No order in `studies/done/` with 0 games:** `merge.js` itself now skips (no folder, no move, one line on stderr) any job order with no game played, whatever called it.
+  - **Key-expiry warning (part 3):** the status board reads the repository variable `LAB_TOKEN_EXPIRES` (the workflow passes `vars.LAB_TOKEN_EXPIRES`; never the key). From 30 days before: `! Lab key expires on <date>: renew it` under VERSION in `BOARD.md` and a "Renew soon" row on the page; after the date: `Lab key expired on <date>: results can't reach main`. No variable: no line.
+  - **CLAUDE.md (part 4):** checked; neither CLAUDE.md nor `briefs/TEMPLATE.md` mentions the hold-pushes workaround (it lived only in the flags), so nothing to replace. The closed flags and `changelog/036.md` say it is no longer needed.
+  - **Clicks for the expiry variable:** repository page → Settings → Secrets and variables → Actions → **Variables** tab → New repository variable → Name `LAB_TOKEN_EXPIRES`, Value `2027-11-21` → Add variable. The line appears on the board from 22 Oct 2027.
+- **Anything beyond the brief, and why:** `merge.js` refuses to file or move a 0-game order on its own (the brief's "whatever the cause"); the release-comment step exits quietly if no release folder was written.
+- **Checks run and results (paste regression hashes):** no game file changed (`board/` untouched apart from the local, uncommitted version stamp), so the game checks and regression hashes were not rerun in the session; `checks` runs them on GitHub. Run here: `sims/lab/test_cancel.js` (new, 47 checks, all pass), `sims/lab/test_workflows.js` (all pass, one check added for the gate), `sims/status/test_board.js` and `test_page.js` (pass), `tools/run-tests.js --check` (50 test files declare their line), `run-tests.js --level quick --job rules` (see below).
+- **Proof on GitHub (scratch pull request):** see below.
+- **Baseline table (rule changes only):** n/a, no rule change.
+- **Bot minimum (met / not met, with numbers):** n/a, nothing the bot does changes.
+- **Settings review (brain builds only):** n/a.
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - The docs-only push still creates a lab run on GitHub, which stops after the ~30-second gate job (GitHub starts a run before any job can read the diff). It plays nothing and cancels nothing.
+  - F036-1: a `.md` push no longer re-plans a release run whose checks failed. Asked.
+  - If an older run's merge had already pushed its results when the new gate cancels it, those results stay (they had games played); the new run then finds those orders in `studies/done/` and plays only what is still queued. Same as today.
+- **Flags closed / opened:** closed F022-7, F020-3, F028-1, F027-1 (all FIXED). Opened F036-1 (ASK).
+- **Pull request:** branch `claude/build-brief-036-ykcgo2`.
