@@ -1,0 +1,3 @@
+matchup,games,side_turns,pos_median,pos_p95,pos_worst,ms_median,ms_p95,ms_worst
+5v5,1000,29092,220,1417,2946,8.9,119.9,724
+7v7,1000,32824,311,2186,4868,17.1,285.3,1106
