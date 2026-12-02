@@ -1,0 +1,7 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+5v5-b10-vs-b8,brain10,brain8,v3.10,blitz5,mixed,400,145,143,54,49,9,0,0,15,223,50,103,9,112,223,15.09,288,0.3785,0.5088,0.025
+5v5-b8-mirror,brain8,brain8,v3.10,blitz5,mixed,400,145,143,54,49,9,0,0,15,223,50,103,9,112,223,15.09,288,0.3785,0.5088,0.025
+7v7-b10-vs-b8,brain10,brain8,v3.10,std7,mixed,400,167,180,32,20,1,0,0,8,280,59,52,1,53,280,16.22,347,0.4957,0.4988,0.025
+7v7-b8-mirror,brain8,brain8,v3.10,std7,mixed,400,167,180,32,20,1,0,0,8,280,59,52,1,53,280,16.22,347,0.4957,0.4988,0.025
+light-7v7-b10-vs-b8,brain10,brain8,v3.10,std7,light,400,182,175,20,20,3,0,0,69,202,86,40,3,43,203,12.71,357,0.577,0.5088,0.025
+light-7v7-b8-mirror,brain8,brain8,v3.10,std7,light,400,182,175,20,20,3,0,0,69,202,86,40,3,43,203,12.71,357,0.577,0.5088,0.025

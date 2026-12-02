@@ -1,0 +1,9 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+9v9-balanced-c10,400,27,N:19 both:1 S:7,51,146,82,S:37 N:45
+9v9-balanced-c12,400,26,N:16 S:9 both:1,55,115,84,S:44 N:40
+9v9-light-c10,400,18,S:9 N:9,41,135,28,S:10 N:18
+9v9-light-c12,400,17,S:10 N:7,36,137,26,S:14 N:12
+13v13-balanced-c10,400,92,S:41 N:50 both:1,180,631,76,S:44 N:32
+13v13-balanced-c16,400,60,S:34 N:24 both:2,122,318,68,N:29 S:39
+13v13-light-c10,400,52,S:25 N:27,125,387,26,N:11 S:15
+13v13-light-c16,400,17,N:8 S:9,49,98,15,S:10 N:5

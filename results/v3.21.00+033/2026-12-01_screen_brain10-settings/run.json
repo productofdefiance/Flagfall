@@ -1,0 +1,92 @@
+{
+ "id": "2026-12-01_screen_brain10-settings",
+ "kind": "screen",
+ "version": "v3.21.00+033",
+ "build": null,
+ "commit": "f202857b60ca7e6a0d9d55ea4bbb6ec9b1780292",
+ "brief": "033",
+ "question": "Brief 033 settings review (sim-only, 13v13 at Command 16, turn limit 50): the work cap at half (5,000) and double (20,000) Brain 10's 10,000, against Brain 8, 200 games per side, balanced and all-Light, on the same deals as brain10-cost's 13v13 Command 16 matchups: worst side-turn and win share.",
+ "tags": [
+  "brain10",
+  "brain8",
+  "screen",
+  "v3.10",
+  "work-cap",
+  "sim-only",
+  "13v13",
+  "settings-review"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-02T00:45:22.000Z",
+ "finished": "2026-12-02T06:21:32.309Z",
+ "games": 1600,
+ "seed_from": "tests/rng.js lab:brain10-cost:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "13v13-balanced-c16-cap5000",
+    "a": "brain10:workCap=5000",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s13",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "13v13-balanced-c16",
+    "set": {
+     "game.command": 16,
+     "game.turnLimit": 50
+    }
+   },
+   {
+    "name": "13v13-balanced-c16-cap20000",
+    "a": "brain10:workCap=20000",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s13",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "13v13-balanced-c16",
+    "set": {
+     "game.command": 16,
+     "game.turnLimit": 50
+    }
+   },
+   {
+    "name": "13v13-light-c16-cap5000",
+    "a": "brain10:workCap=5000",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s13",
+    "mix": "light",
+    "games": 400,
+    "seed_as": "13v13-light-c16",
+    "set": {
+     "game.command": 16,
+     "game.turnLimit": 50
+    }
+   },
+   {
+    "name": "13v13-light-c16-cap20000",
+    "a": "brain10:workCap=20000",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s13",
+    "mix": "light",
+    "games": 400,
+    "seed_as": "13v13-light-c16",
+    "set": {
+     "game.command": 16,
+     "game.turnLimit": 50
+    }
+   }
+  ],
+  "measures": []
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "13v13-balanced-c16-cap5000: brain10:workCap=5000 took 47.1% of games against brain8 (decisive 152–184, tiebreak 33–24, draws 7); 13v13-balanced-c16-cap20000: brain10:workCap=20000 took 50.6% of games against brain8 (decisive 154–172, tiebreak 46–23, draws 5); 13v13-light-c16-cap5000: brain10:workCap=5000 took 27.4% of games against brain8 (decisive 103–282, tiebreak 6–8, draws 1); 13v13-light-c16-cap20000: brain10:workCap=20000 took 52.3% of games against brain8 (decisive 200–180, tiebreak 9–11, draws 0)."
+}

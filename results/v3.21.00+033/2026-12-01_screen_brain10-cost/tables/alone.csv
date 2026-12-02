@@ -1,0 +1,9 @@
+matchup,games,lost_alone_n,lost_alone_s,lost_together_n,lost_together_s,holder_strikes_solo_n,holder_strikes_solo_s,holder_strikes_group_n,holder_strikes_group_s
+9v9-balanced-c10,400,908,997,1594,1736,157,125,232,144
+9v9-balanced-c12,400,808,865,1692,1803,104,114,205,162
+9v9-light-c10,400,1184,1220,1704,1727,144,143,203,189
+9v9-light-c12,400,1113,1143,1691,1699,130,138,183,178
+13v13-balanced-c10,400,1270,1219,2708,2531,120,145,179,188
+13v13-balanced-c16,400,916,995,2837,2766,78,89,128,147
+13v13-light-c10,400,2188,2133,2350,2260,188,167,185,210
+13v13-light-c16,400,1574,1564,2757,2658,103,123,179,211
