@@ -1,4 +1,4 @@
-STATUS · updated 2 Dec 2026, 6:11 pm ET
+STATUS · updated 2 Dec 2026, 6:21 pm ET
 
 VERSION
   On main: v3.23.00 · Build 31 · Rules v3.10 · brain10
@@ -17,8 +17,8 @@ RESULTS (last 24 hours)
   release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec
 
 TRENDS (release runs, last 3 versions)
-  5v5 v3.22.01: turn limit 23.9% (within the stretch) · first mover 39.8% (within the stretch)
-  7v7 v3.22.01: turn limit 16.2% (within the stretch) · first mover 48.3% (within the stretch)
+  5v5 v3.23.00: turn limit 25.5% (first version of a new stretch) · first mover 36.2% (first version of a new stretch) · bot turn median 220 / worst 2,946 positions
+  7v7 v3.23.00: turn limit 15.0% (first version of a new stretch) · first mover 47.3% (first version of a new stretch) · bot turn median 311 / worst 4,868 positions
 
 FLAGS (open, newest first)
     F033-6 · OPEN · 2 Dec · The lab posts a release run's checks as "passed" when a check never reported. A check…
