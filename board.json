@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-02T11:00:04.223Z",
- "board": "STATUS · updated 2 Dec 2026, 6:00 am ET\n\nVERSION\n  On main: v3.22.00 · Build 29 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.23.00 if merged next; 035 → ZZ · would be v3.22.01 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (2 Dec, 12:41 am ET)\n  Queue: clear · lab using 1 of 20\n  same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec\n  nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec\n  release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.20.02…v3.22.00: turn limit 26.5% (same games) → 26.4% → 26.4% (same games) · first mover 37.3% (same games) → 42.4% (real) → 42.4% (same games)\n  7v7 v3.20.02…v3.22.00: turn limit 13.2% (same games) → 14.6% → 14.6% (same games) · first mover 48.4% (same games) → 48.1% → 48.1% (same games)\n\nFLAGS (open, newest first)\n  ! F037-3 · ASK · 2 Dec · Main is on v3.22.00 (Brief 034, UI v9), but results/ has no release run or same games as…\n  ! F037-2 · ASK · 2 Dec · Worst bot side-turn has no real-or-noise verdict: it is a single maximum, measured on…\n  ! F037-1 · ASK · 2 Dec · The 2-standard-error rule (as briefed) will call some changes \"real\" by chance: each…\n  ! F036-1 · ASK · 2 Dec · Side effect of the push gate: a push that changes nothing the lab plays no longer…\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n  +9 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · needs sync · no checks yet · not reviewed\n    035 Format from match · PR #88 · Ready · checks pass · reviewed: merge\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033, 035\n  Merged (last 3)\n    037 Trends tab · 2 Dec\n    036 Lab cancel fix · 2 Dec\n    034 Bot thinking · v3.22.00 · 2 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
+ "updated": "2026-12-02T11:00:45.472Z",
+ "board": "STATUS · updated 2 Dec 2026, 6:00 am ET\n\nVERSION\n  On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.23.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (2 Dec, 12:41 am ET)\n  Queue: clear · lab using 2 of 20\n  same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec\n  nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec\n  release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.20.02…v3.22.00: turn limit 26.5% (same games) → 26.4% → 26.4% (same games) · first mover 37.3% (same games) → 42.4% (real) → 42.4% (same games)\n  7v7 v3.20.02…v3.22.00: turn limit 13.2% (same games) → 14.6% → 14.6% (same games) · first mover 48.4% (same games) → 48.1% → 48.1% (same games)\n\nFLAGS (open, newest first)\n  ! F037-3 · ASK · 2 Dec · Main is on v3.22.00 (Brief 034, UI v9), but results/ has no release run or same games as…\n  ! F037-2 · ASK · 2 Dec · Worst bot side-turn has no real-or-noise verdict: it is a single maximum, measured on…\n  ! F037-1 · ASK · 2 Dec · The 2-standard-error rule (as briefed) will call some changes \"real\" by chance: each…\n  ! F036-1 · ASK · 2 Dec · Side effect of the push gate: a push that changes nothing the lab plays no longer…\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n  +9 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · needs sync · no checks yet · not reviewed\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033\n  Merged (last 3)\n    035 Format from match · v3.22.01 · 2 Dec\n    037 Trends tab · 2 Dec\n    036 Lab cancel fix · 2 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
  "sections": [
   {
    "title": "VERSION",
    "lines": [
     {
-     "text": "On main: v3.22.00 · Build 29 · Rules v3.10 · Brain 8",
+     "text": "On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "Building: 033 → YY · would be v3.23.00 if merged next; 035 → ZZ · would be v3.22.01 if merged next",
+     "text": "Building: 033 → YY · would be v3.23.00 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: clear · lab using 1 of 20",
+     "text": "Queue: clear · lab using 2 of 20",
      "indent": 1,
      "mark": null
     },
@@ -146,11 +146,6 @@
      "mark": null
     },
     {
-     "text": "035 Format from match · PR #88 · Ready · checks pass · reviewed: merge",
-     "indent": 2,
-     "mark": null
-    },
-    {
      "text": "Ready to start",
      "indent": 1,
      "mark": null
@@ -166,7 +161,7 @@
      "mark": null
     },
     {
-     "text": "012 Cavalry ← 033, 035",
+     "text": "012 Cavalry ← 033",
      "indent": 2,
      "mark": null
     },
@@ -176,17 +171,17 @@
      "mark": null
     },
     {
+     "text": "035 Format from match · v3.22.01 · 2 Dec",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "037 Trends tab · 2 Dec",
      "indent": 2,
      "mark": null
     },
     {
      "text": "036 Lab cancel fix · 2 Dec",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "034 Bot thinking · v3.22.00 · 2 Dec",
      "indent": 2,
      "mark": null
     }
@@ -276,19 +271,19 @@
  "schema": 2,
  "updatedText": "2 Dec 2026, 6:00 am ET",
  "main": {
-  "game": "v3.22.00",
-  "build": 29,
+  "game": "v3.22.01",
+  "build": 30,
   "rules": "v3.10",
   "brain": "Brain 8",
   "broken": null
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear · lab using 1 of 20",
+  "text": "Queue: clear · lab using 2 of 20",
   "mark": null,
   "jobsWaiting": 0,
   "oldestWaitMin": 0,
-  "labUsing": 1
+  "labUsing": 2
  },
  "nightly": {
   "state": "pass",
@@ -312,22 +307,6 @@
     "waitsOn": null,
     "size": "YY",
     "play": "https://productofdefiance.github.io/Flagfall/pr/85/"
-   },
-   {
-    "brief": "035",
-    "name": "Format from match",
-    "pr": 88,
-    "draft": false,
-    "checks": "pass",
-    "review": "merge",
-    "sync": null,
-    "release": "pass",
-    "state": "merge",
-    "version": null,
-    "next": "v3.22.01",
-    "waitsOn": null,
-    "size": "ZZ",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/88/"
    }
   ],
   "waiting": [
@@ -335,14 +314,20 @@
     "brief": "012",
     "name": "Cavalry",
     "waitsOn": [
-     "033",
-     "035"
+     "033"
     ],
     "ready": false,
     "stated": true
    }
   ],
   "merged": [
+   {
+    "brief": "035",
+    "name": "Format from match",
+    "pr": 88,
+    "version": "v3.22.01",
+    "date": "2 Dec"
+   },
    {
     "brief": "037",
     "name": "Trends tab",
@@ -355,13 +340,6 @@
     "name": "Lab cancel fix",
     "pr": 90,
     "version": null,
-    "date": "2 Dec"
-   },
-   {
-    "brief": "034",
-    "name": "Bot thinking",
-    "pr": 87,
-    "version": "v3.22.00",
     "date": "2 Dec"
    }
   ],
@@ -4050,7 +4028,7 @@
   "unread": []
  },
  "tiles": {
-  "building": 2,
+  "building": 1,
   "flagsAsk": 4,
   "flagsNewest": "F037-3",
   "flagsMoreAsk": 0,
