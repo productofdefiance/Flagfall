@@ -107,5 +107,5 @@ One step: set the repository variable `LAB_TOKEN_EXPIRES` to `2027-11-21` (the R
 - **Checks:** `sims/lab/test_cancel.js` now 58 checks, all pass (the new ones fail on 036's code: `wakeDecision` is missing); `test_workflows.js` passes. No game file changed, so game checks and hashes were not rerun here (session run; GitHub's `checks` runs them).
 - **Not proven on GitHub:** no scratch pull request this time (the Editor asked for nothing more than the fix). The decision is tested on a real git history; the only untested part is GitHub's answer to "how many older lab runs are still going", the same query 036's proven cancel step uses.
 - **Known gap:** a broken job order (the plan refuses it) is re-planned on every docs push; each such run stops at the plan in about a minute.
-- **Pull request:** see the pull request titled `036-2 Lab · Wake waiting job orders (ZZ)`, branch `claude/build-brief-036-ykcgo2`.
+- **Pull request:** see the pull request titled `036-2 Lab · Wake waiting job orders (none)`, branch `claude/build-brief-036-ykcgo2`.
 
