@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T15:06:00.481Z",
- "board": "STATUS · updated 2 Dec 2026, 10:06 am ET\n\nVERSION\n  On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.23.00 if merged next; 037-3 → ?\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (2 Dec, 12:41 am ET)\n  Queue: 3 jobs waiting, oldest 85 min · lab using 3 of 20\n  same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec\n  release v3.22.01 · 5v5 23.9% · 7v7 16.2% on the turn limit · 2 Dec\n  nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec\n  release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.22.00 (same games as v3.21.00): turn limit 26.4% (within the stretch) · first mover 42.4% (within the stretch)\n  7v7 v3.22.00 (same games as v3.21.00): turn limit 14.6% (within the stretch) · first mover 48.1% (within the stretch)\n\nFLAGS (open, newest first)\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…\n    F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…\n  +5 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · Draft · checks running · not reviewed\n    037-3 Trends checks read a frozen back-fill · PR #100 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033\n  Merged (last 3)\n    036-2 Wake waiting job orders · 2 Dec\n    037-2 Trends over stretches · 2 Dec\n    035 Format from match · v3.22.01 · 2 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
+ "updated": "2026-12-02T15:09:55.827Z",
+ "board": "STATUS · updated 2 Dec 2026, 10:09 am ET\n\nVERSION\n  On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.23.00 if merged next; 037-3 → ?\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (2 Dec, 12:41 am ET)\n  Queue: 3 jobs waiting, oldest 89 min · lab using 2 of 20\n  same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec\n  release v3.22.01 · 5v5 23.9% · 7v7 16.2% on the turn limit · 2 Dec\n  nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec\n  release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.22.00 (same games as v3.21.00): turn limit 26.4% (within the stretch) · first mover 42.4% (within the stretch)\n  7v7 v3.22.00 (same games as v3.21.00): turn limit 14.6% (within the stretch) · first mover 48.1% (within the stretch)\n\nFLAGS (open, newest first)\n  ! F033-6 · ASK · 2 Dec · The lab posts a release run's checks as \"passed\" when a check never reported. A check…\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…\n  +6 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · Draft · checks running · not reviewed\n    037-3 Trends checks read a frozen back-fill · PR #100 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033\n  Merged (last 3)\n    036-2 Wake waiting job orders · 2 Dec\n    037-2 Trends over stretches · 2 Dec\n    035 Format from match · v3.22.01 · 2 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 3 jobs waiting, oldest 85 min · lab using 3 of 20",
+     "text": "Queue: 3 jobs waiting, oldest 89 min · lab using 2 of 20",
      "indent": 1,
      "mark": null
     },
@@ -70,6 +70,11 @@
   {
    "title": "FLAGS (open, newest first)",
    "lines": [
+    {
+     "text": "! F033-6 · ASK · 2 Dec · The lab posts a release run's checks as \"passed\" when a check never reported. A check…",
+     "indent": 1,
+     "mark": "ask"
+    },
     {
      "text": "  F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…",
      "indent": 1,
@@ -126,12 +131,7 @@
      "mark": null
     },
     {
-     "text": "  F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "+5 older in FLAGS.md",
+     "text": "+6 older in FLAGS.md",
      "indent": 1,
      "mark": null
     }
@@ -279,7 +279,7 @@
   }
  },
  "schema": 2,
- "updatedText": "2 Dec 2026, 10:06 am ET",
+ "updatedText": "2 Dec 2026, 10:09 am ET",
  "main": {
   "game": "v3.22.01",
   "build": 30,
@@ -289,11 +289,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 3 jobs waiting, oldest 85 min · lab using 3 of 20",
+  "text": "Queue: 3 jobs waiting, oldest 89 min · lab using 2 of 20",
   "mark": "heads",
   "jobsWaiting": 3,
-  "oldestWaitMin": 85,
-  "labUsing": 3
+  "oldestWaitMin": 89,
+  "labUsing": 2
  },
  "nightly": {
   "state": "pass",
@@ -416,6 +416,14 @@
  "resultsMore": 0,
  "flags": [
   {
+   "name": "F033-6",
+   "status": "ASK",
+   "date": "2 Dec",
+   "issue": "The lab posts a release run's checks as \"passed\" when a check never reported. A check that is cancelled or runs out of time writes no result line, and checksVerdict in sims/lab/release_files.js judges only the lines it finds. On this pull request, three runs posted \"passed\" although the…",
+   "issueFull": "The lab posts a release run's checks as \"passed\" when a check never reported. A check that is cancelled or runs out of time writes no result line, and checksVerdict in sims/lab/release_files.js judges only the lines it finds. On this pull request, three runs posted \"passed\" although the regression-hash check never finished: 09:06 and 11:08 (2-hour limit) and 15:06 (cancelled by the sync push). Because of the 15:06 \"passed\", the next run skipped the release checks on the synced head. I re-ran the cancelled job on that run (same board and game key).",
+   "next": "Recommended: a follow-up lab fix (not this brief) so the verdict expects all six check names and counts a missing one as failed, with a test. Until then, read the job list, not only the comment."
+  },
+  {
    "name": "F033-3",
    "status": "OPEN",
    "date": "2 Dec",
@@ -470,14 +478,6 @@
    "issue": "At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same 1,000 games move for move: Brain 5 spends 4 to 5 Command on the first mover's first turn whatever it has (checked here on 6 seeds at × 1, × 1.5, × 2: 4 to 5.5 used). Without Storm, 297 of 1,000 games differ. So…",
    "issueFull": "At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same 1,000 games move for move: Brain 5 spends 4 to 5 Command on the first mover's first turn whatever it has (checked here on 6 seeds at × 1, × 1.5, × 2: 4 to 5.5 used). Without Storm, 297 of 1,000 games differ. So at 5v5 the study can't show what equal first-turn Command does: the bot doesn't use the extra (Bot minimum). Example: seed of 5v5-c8-ftc8-storm15 game 0, turn 1",
    "next": "The Editor, 21 Nov: the bot may play differently by format (5 units against 13); yes to building it in brief 020 as its own switch (spendOpening). Built in brief 020 (merged 23 Nov, v3.17.00); its results are F020-4 (DECIDE, waiting on the Editor). 5v5 move order goes to its own design chat and is tested and tuned once Cavalry lands (the Editor, 27 Nov)"
-  },
-  {
-   "name": "FD49-3",
-   "status": "TEST",
-   "date": "21 Nov",
-   "issue": "Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017 merged, the newest rule set and new-game default is v3.9 (routes), which changes how moves walk and could move the first mover's share. Likely small, not measured",
-   "issueFull": "Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017 merged, the newest rule set and new-game default is v3.9 (routes), which changes how moves walk and could move the first mover's share. Likely small, not measured",
-   "next": "The Editor, 21 Nov: yes, and test combinations. The confirm runs on v3.9 with Brain 8 (the new default, F022-5) from brief 022 after its sync: 7v7 Command 10 at first turn 6 and 10, 5v5 Command 8 at first turn 5 and 8, each with Arrow Storm x2, x1.75 and x1.5. If 7v7 at equal Command and x1.5 holds, the Editor intends equal full Command from turn 1 and Arrow Storm x1.5 in every format (not locked; the 5v5 number, 7, 8 or 10, stays open, tested at 8)"
   }
  ],
  "chats": {
@@ -6687,9 +6687,9 @@
  },
  "tiles": {
   "building": 2,
-  "flagsAsk": 0,
-  "flagsNewest": null,
+  "flagsAsk": 1,
+  "flagsNewest": "F033-6",
   "flagsMoreAsk": 0,
-  "flagsMoreOpen": 9
+  "flagsMoreOpen": 10
  }
 }
