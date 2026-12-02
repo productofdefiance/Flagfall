@@ -1,4 +1,4 @@
-STATUS · updated 2 Dec 2026, 1:22 pm ET
+STATUS · updated 2 Dec 2026, 1:28 pm ET
 
 VERSION
   On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8
@@ -35,9 +35,9 @@ BUILDS
   Building
     033 Work cap · PR #85 · Draft · checks running · reviewed: merge
   Ready to start
-    none
+    038 Release checks all report
   Waiting
-    012 Cavalry ← 033
+    012 Cavalry ← 033, 038
   Merged (last 3)
     037-3 Trends checks read a frozen back-fill · 2 Dec
     036-2 Wake waiting job orders · 2 Dec
