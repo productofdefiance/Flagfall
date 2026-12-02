@@ -1,4 +1,4 @@
-STATUS · updated 2 Dec 2026, 6:17 am ET
+STATUS · updated 2 Dec 2026, 6:53 am ET
 
 VERSION
   On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (2 Dec, 12:41 am ET)
-  Queue: clear · lab using 9 of 20
+  Queue: clear · lab using 2 of 20
   same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec
   nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec
   release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec
@@ -39,7 +39,7 @@ BUILDS
     012 Cavalry ← 033
   Merged (last 3)
     035 Format from match · v3.22.01 · 2 Dec
-    037 Trends tab · 2 Dec
+    037 2 trends over stretches · 2 Dec
     036 Lab cancel fix · 2 Dec
 
 CHATS
