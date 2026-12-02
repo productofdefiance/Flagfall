@@ -1,4 +1,4 @@
-STATUS · updated 2 Dec 2026, 7:52 am ET
+STATUS · updated 2 Dec 2026, 8:06 am ET
 
 VERSION
   On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (2 Dec, 12:41 am ET)
-  Queue: 4 jobs waiting, oldest 23 min · lab using 2 of 20
+  Queue: 3 jobs waiting, oldest 37 min · lab using 3 of 20
   same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec
   nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec
   release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec
@@ -16,9 +16,6 @@ TRENDS (release runs, last 3 versions)
   7v7 v3.20.02…v3.22.00: turn limit 13.2% (same games) → 14.6% → 14.6% (same games) · first mover 48.4% (same games) → 48.1% → 48.1% (same games)
 
 FLAGS (open, newest first)
-  ! F037-2-3 · ASK · 2 Dec · A chart's band is the whole stretch's average with the spread of one typical run; a…
-  ! F037-2-2 · ASK · 2 Dec · Old bug, found while building: tables/timing.csv's bot_positions_max_turn is the per-game…
-  ! F037-2-1 · ASK · 2 Dec · The 5v5 wobble sits on the edge of the new rule. v3.20.00's turn limit (21.6% against…
     F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…
     F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…
     F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…
@@ -28,13 +25,16 @@ FLAGS (open, newest first)
     FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…
     FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…
     F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
-  +8 older in FLAGS.md
+    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…
+    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…
+    F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…
+  +5 older in FLAGS.md
 
 BUILDS
   Building
     033 Work cap · PR #85 · Draft · checks pass · not reviewed
-    036-2 Wake waiting job orders · PR #97 · Ready · checks pass · not reviewed
-    037-2 Trends over stretches · PR #96 · Ready · checks pass · reviewed: hold
+    036-2 Wake waiting job orders · PR #97 · Ready · checks pass · reviewed: hold
+    037-2 Trends over stretches · PR #96 · Ready · checks running · reviewed: hold
   Ready to start
     none
   Waiting
