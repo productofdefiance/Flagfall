@@ -2,7 +2,7 @@
   "id": "scratch-036-proof",
   "kind": "screen",
   "brief": "036",
-  "question": "Scratch run for brief 036's proof (closed unmerged): does a .md push leave a playing lab run alone, and does a job-order push cancel it cleanly?",
+  "question": "Scratch run for brief 036's proof (closed unmerged, never merged): does a .md push leave a playing lab run alone, and does a job-order push cancel it cleanly?",
   "tags": ["lab", "scratch", "036"],
   "matchups": [
     { "name": "b8-7v7", "a": "brain8", "b": "brain8", "rules": "v3.10", "format": "std7", "mix": "mixed", "games": 100 }
