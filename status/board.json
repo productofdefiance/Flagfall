@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T10:55:59.803Z",
- "board": "STATUS · updated 2 Dec 2026, 5:55 am ET\n\nVERSION\n  On main: v3.22.00 · Build 29 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.23.00 if merged next; 035 → ZZ · would be v3.22.01 if merged next; 037 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (2 Dec, 12:41 am ET)\n  Queue: clear · lab using 1 of 20\n  same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec\n  nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec\n  release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec\n\nFLAGS (open, newest first)\n  ! F037-3 · ASK · 2 Dec · Main is on v3.22.00 (Brief 034, UI v9), but results/ has no release run or same games as…\n  ! F037-2 · ASK · 2 Dec · Worst bot side-turn has no real-or-noise verdict: it is a single maximum, measured on…\n  ! F037-1 · ASK · 2 Dec · The 2-standard-error rule (as briefed) will call some changes \"real\" by chance: each…\n  ! F036-1 · ASK · 2 Dec · Side effect of the push gate: a push that changes nothing the lab plays no longer…\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n  +9 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · needs sync · no checks yet · not reviewed\n    035 Format from match · PR #88 · Ready · checks pass · reviewed: merge\n    037 Trends tab · PR #95 · Ready · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033, 035\n  Merged (last 3)\n    036 Lab cancel fix · 2 Dec\n    034 Bot thinking · v3.22.00 · 2 Dec\n    031-2 Failed release run · 1 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
+ "updated": "2026-12-02T11:00:04.223Z",
+ "board": "STATUS · updated 2 Dec 2026, 6:00 am ET\n\nVERSION\n  On main: v3.22.00 · Build 29 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.23.00 if merged next; 035 → ZZ · would be v3.22.01 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (2 Dec, 12:41 am ET)\n  Queue: clear · lab using 1 of 20\n  same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec\n  nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec\n  release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.20.02…v3.22.00: turn limit 26.5% (same games) → 26.4% → 26.4% (same games) · first mover 37.3% (same games) → 42.4% (real) → 42.4% (same games)\n  7v7 v3.20.02…v3.22.00: turn limit 13.2% (same games) → 14.6% → 14.6% (same games) · first mover 48.4% (same games) → 48.1% → 48.1% (same games)\n\nFLAGS (open, newest first)\n  ! F037-3 · ASK · 2 Dec · Main is on v3.22.00 (Brief 034, UI v9), but results/ has no release run or same games as…\n  ! F037-2 · ASK · 2 Dec · Worst bot side-turn has no real-or-noise verdict: it is a single maximum, measured on…\n  ! F037-1 · ASK · 2 Dec · The 2-standard-error rule (as briefed) will call some changes \"real\" by chance: each…\n  ! F036-1 · ASK · 2 Dec · Side effect of the push gate: a push that changes nothing the lab plays no longer…\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n  +9 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · needs sync · no checks yet · not reviewed\n    035 Format from match · PR #88 · Ready · checks pass · reviewed: merge\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033, 035\n  Merged (last 3)\n    037 Trends tab · 2 Dec\n    036 Lab cancel fix · 2 Dec\n    034 Bot thinking · v3.22.00 · 2 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -11,7 +11,7 @@
      "mark": null
     },
     {
-     "text": "Building: 033 → YY · would be v3.23.00 if merged next; 035 → ZZ · would be v3.22.01 if merged next; 037 → none · no version",
+     "text": "Building: 033 → YY · would be v3.23.00 if merged next; 035 → ZZ · would be v3.22.01 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -42,6 +42,21 @@
     },
     {
      "text": "release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec",
+     "indent": 1,
+     "mark": null
+    }
+   ]
+  },
+  {
+   "title": "TRENDS (release runs, last 3 versions)",
+   "lines": [
+    {
+     "text": "5v5 v3.20.02…v3.22.00: turn limit 26.5% (same games) → 26.4% → 26.4% (same games) · first mover 37.3% (same games) → 42.4% (real) → 42.4% (same games)",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "7v7 v3.20.02…v3.22.00: turn limit 13.2% (same games) → 14.6% → 14.6% (same games) · first mover 48.4% (same games) → 48.1% → 48.1% (same games)",
      "indent": 1,
      "mark": null
     }
@@ -136,11 +151,6 @@
      "mark": null
     },
     {
-     "text": "037 Trends tab · PR #95 · Ready · checks pass · not reviewed",
-     "indent": 2,
-     "mark": null
-    },
-    {
      "text": "Ready to start",
      "indent": 1,
      "mark": null
@@ -166,17 +176,17 @@
      "mark": null
     },
     {
+     "text": "037 Trends tab · 2 Dec",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "036 Lab cancel fix · 2 Dec",
      "indent": 2,
      "mark": null
     },
     {
      "text": "034 Bot thinking · v3.22.00 · 2 Dec",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "031-2 Failed release run · 1 Dec",
      "indent": 2,
      "mark": null
     }
@@ -264,7 +274,7 @@
   }
  },
  "schema": 2,
- "updatedText": "2 Dec 2026, 5:55 am ET",
+ "updatedText": "2 Dec 2026, 6:00 am ET",
  "main": {
   "game": "v3.22.00",
   "build": 29,
@@ -318,22 +328,6 @@
     "waitsOn": null,
     "size": "ZZ",
     "play": "https://productofdefiance.github.io/Flagfall/pr/88/"
-   },
-   {
-    "brief": "037",
-    "name": "Trends tab",
-    "pr": 95,
-    "draft": false,
-    "checks": "pass",
-    "review": null,
-    "sync": null,
-    "release": null,
-    "state": "review",
-    "version": null,
-    "next": null,
-    "waitsOn": null,
-    "size": "none",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/95/"
    }
   ],
   "waiting": [
@@ -350,6 +344,13 @@
   ],
   "merged": [
    {
+    "brief": "037",
+    "name": "Trends tab",
+    "pr": 95,
+    "version": null,
+    "date": "2 Dec"
+   },
+   {
     "brief": "036",
     "name": "Lab cancel fix",
     "pr": 90,
@@ -362,13 +363,6 @@
     "pr": 87,
     "version": "v3.22.00",
     "date": "2 Dec"
-   },
-   {
-    "brief": "031-2",
-    "name": "Failed release run",
-    "pr": 83,
-    "version": null,
-    "date": "1 Dec"
    }
   ],
   "mergedLimit": 3
@@ -528,8 +522,3535 @@
   ],
   "closedLimit": 5
  },
+ "trends": {
+  "schema": 1,
+  "formats": [
+   "5v5",
+   "7v7"
+  ],
+  "measures": [
+   {
+    "key": "ko",
+    "label": "KO/TKO wins",
+    "kind": "share"
+   },
+   {
+    "key": "tiebreak",
+    "label": "Tiebreak wins",
+    "short": "Tiebreak",
+    "kind": "share",
+    "head": 3
+   },
+   {
+    "key": "draw",
+    "label": "Draws",
+    "kind": "share"
+   },
+   {
+    "key": "holder_ko",
+    "label": "Holder KO",
+    "kind": "share"
+   },
+   {
+    "key": "pull_ko",
+    "label": "Pull KO",
+    "kind": "share"
+   },
+   {
+    "key": "tko",
+    "label": "TKO",
+    "kind": "share"
+   },
+   {
+    "key": "turn_limit",
+    "label": "Ended on the turn limit",
+    "short": "Turn limit",
+    "kind": "share",
+    "head": 1
+   },
+   {
+    "key": "pull",
+    "label": "Games with a pull",
+    "short": "With a pull",
+    "kind": "share"
+   },
+   {
+    "key": "avg_turn",
+    "label": "Average turn",
+    "short": "Avg turn",
+    "kind": "mean"
+   },
+   {
+    "key": "first_mover",
+    "label": "First mover's share of decisive",
+    "short": "First mover",
+    "kind": "share",
+    "n": "decisive",
+    "head": 2
+   },
+   {
+    "key": "first_contact",
+    "label": "First contact turn",
+    "short": "First contact",
+    "kind": "mean"
+   },
+   {
+    "key": "bot_median",
+    "label": "Bot side-turn, median game (lab machine)",
+    "short": "Bot turn, median",
+    "kind": "ms"
+   },
+   {
+    "key": "bot_worst",
+    "label": "Worst bot side-turn (lab machine)",
+    "short": "Worst bot turn",
+    "kind": "ms",
+    "head": 4
+   }
+  ],
+  "versions": [
+   {
+    "version": "v3.05.02",
+    "id": "2026-11-18_release_release-v3-05-02",
+    "path": "v3.05.02/2026-11-18_release_release-v3-05-02",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.05.02/2026-11-18_release_release-v3-05-02",
+    "rules": "v3.4",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.422,
+      "tiebreak": 0.55,
+      "draw": 0.028,
+      "holder_ko": 0.04,
+      "pull_ko": 0.264,
+      "tko": 0.118,
+      "turn_limit": 0.578,
+      "pull": 0.264,
+      "avg_turn": 19.41,
+      "avg_turn_sd": 6.73,
+      "decisive": 422,
+      "first_mover": 0.3009,
+      "first_contact": null,
+      "first_contact_sd": null,
+      "first_contact_n": null,
+      "bot_median": 41,
+      "bot_worst": 690
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.555,
+      "tiebreak": 0.416,
+      "draw": 0.029,
+      "holder_ko": 0.029,
+      "pull_ko": 0.409,
+      "tko": 0.117,
+      "turn_limit": 0.445,
+      "pull": 0.409,
+      "avg_turn": 22.76,
+      "avg_turn_sd": 11.09,
+      "decisive": 555,
+      "first_mover": 0.4505,
+      "first_contact": null,
+      "first_contact_sd": null,
+      "first_contact_n": null,
+      "bot_median": 127,
+      "bot_worst": 2277
+     }
+    },
+    "build": 8,
+    "date": "2026-11-18",
+    "brief": "008",
+    "name": "the lab: heavy runs on GitHub, organised results, watch any game by seed",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {}
+   },
+   {
+    "version": "v3.06.00",
+    "id": "2026-11-19_release_release-v3-06-00",
+    "path": "v3.06.00/2026-11-19_release_release-v3-06-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.06.00/2026-11-19_release_release-v3-06-00",
+    "rules": "v3.4",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.451,
+      "tiebreak": 0.52,
+      "draw": 0.029,
+      "holder_ko": 0.037,
+      "pull_ko": 0.272,
+      "tko": 0.142,
+      "turn_limit": 0.549,
+      "pull": 0.272,
+      "avg_turn": 19.07,
+      "avg_turn_sd": 6.76,
+      "decisive": 451,
+      "first_mover": 0.3193,
+      "first_contact": null,
+      "first_contact_sd": null,
+      "first_contact_n": null,
+      "bot_median": 48,
+      "bot_worst": 776
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.575,
+      "tiebreak": 0.395,
+      "draw": 0.03,
+      "holder_ko": 0.034,
+      "pull_ko": 0.403,
+      "tko": 0.138,
+      "turn_limit": 0.425,
+      "pull": 0.404,
+      "avg_turn": 22.41,
+      "avg_turn_sd": 10.99,
+      "decisive": 575,
+      "first_mover": 0.4313,
+      "first_contact": null,
+      "first_contact_sd": null,
+      "first_contact_n": null,
+      "bot_median": 142,
+      "bot_worst": 2393
+     }
+    },
+    "build": 9,
+    "date": "2026-11-19",
+    "brief": "009",
+    "name": "UI v2: attack preview, unit card, top bar and Options menu",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.05.02",
+      "crossed": false,
+      "ko": {
+       "diff": 0.029,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.03,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.001,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.003,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.008,
+       "real": false
+      },
+      "tko": {
+       "diff": 0.024,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.029,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.008,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.34,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0184,
+       "real": false
+      },
+      "first_contact": null,
+      "bot_median": {
+       "diff": 7,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 86,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.05.02",
+      "crossed": false,
+      "ko": {
+       "diff": 0.02,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.021,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.001,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.005,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.006,
+       "real": false
+      },
+      "tko": {
+       "diff": 0.021,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.02,
+       "real": false
+      },
+      "pull": {
+       "diff": -0.005,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.35,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.0192,
+       "real": false
+      },
+      "first_contact": null,
+      "bot_median": {
+       "diff": 15,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 116,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.07.00",
+    "id": "2026-11-19_release_release-v3-07-00",
+    "path": "v3.07.00/2026-11-19_release_release-v3-07-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.07.00/2026-11-19_release_release-v3-07-00",
+    "rules": "v3.4",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.434,
+      "tiebreak": 0.542,
+      "draw": 0.024,
+      "holder_ko": 0.036,
+      "pull_ko": 0.279,
+      "tko": 0.119,
+      "turn_limit": 0.566,
+      "pull": 0.279,
+      "avg_turn": 19.27,
+      "avg_turn_sd": 6.76,
+      "decisive": 434,
+      "first_mover": 0.2926,
+      "first_contact": null,
+      "first_contact_sd": null,
+      "first_contact_n": null,
+      "bot_median": 47,
+      "bot_worst": 754
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.595,
+      "tiebreak": 0.371,
+      "draw": 0.034,
+      "holder_ko": 0.042,
+      "pull_ko": 0.421,
+      "tko": 0.132,
+      "turn_limit": 0.405,
+      "pull": 0.422,
+      "avg_turn": 21.94,
+      "avg_turn_sd": 10.94,
+      "decisive": 595,
+      "first_mover": 0.4639,
+      "first_contact": null,
+      "first_contact_sd": null,
+      "first_contact_n": null,
+      "bot_median": 144,
+      "bot_worst": 2979
+     }
+    },
+    "build": 10,
+    "date": "2026-11-19",
+    "brief": "007",
+    "name": "Brain 6: Brain 5 tuned, the clock, Evade steps",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.06.00",
+      "crossed": false,
+      "ko": {
+       "diff": -0.017,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.022,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.005,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.001,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.007,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.023,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.017,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.007,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.2,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.0267,
+       "real": false
+      },
+      "first_contact": null,
+      "bot_median": {
+       "diff": -1,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -22,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.06.00",
+      "crossed": false,
+      "ko": {
+       "diff": 0.02,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.024,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.004,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.008,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.018,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.006,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.02,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.018,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.47,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0326,
+       "real": false
+      },
+      "first_contact": null,
+      "bot_median": {
+       "diff": 2,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 586,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.08.00",
+    "id": "2026-11-19_release_release-v3-08-00",
+    "path": "v3.08.00/2026-11-19_release_release-v3-08-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.08.00/2026-11-19_release_release-v3-08-00",
+    "rules": "v3.5",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.42,
+      "tiebreak": 0.555,
+      "draw": 0.025,
+      "holder_ko": 0.056,
+      "pull_ko": 0.251,
+      "tko": 0.113,
+      "turn_limit": 0.58,
+      "pull": 0.251,
+      "avg_turn": 19.46,
+      "avg_turn_sd": 6.72,
+      "decisive": 420,
+      "first_mover": 0.4333,
+      "first_contact": null,
+      "first_contact_sd": null,
+      "first_contact_n": null,
+      "bot_median": 50,
+      "bot_worst": 975
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.593,
+      "tiebreak": 0.373,
+      "draw": 0.034,
+      "holder_ko": 0.052,
+      "pull_ko": 0.404,
+      "tko": 0.137,
+      "turn_limit": 0.407,
+      "pull": 0.405,
+      "avg_turn": 22.04,
+      "avg_turn_sd": 10.9,
+      "decisive": 593,
+      "first_mover": 0.5363,
+      "first_contact": null,
+      "first_contact_sd": null,
+      "first_contact_n": null,
+      "bot_median": 175,
+      "bot_worst": 3729
+     }
+    },
+    "build": 11,
+    "date": "2026-11-19",
+    "brief": "010",
+    "name": "rule set v3.5: a little variety in normal rolls",
+    "change": {
+     "rules": "v3.5",
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.07.00",
+      "crossed": true,
+      "ko": {
+       "diff": -0.014,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.013,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.001,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.02,
+       "real": true
+      },
+      "pull_ko": {
+       "diff": -0.028,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.006,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.014,
+       "real": false
+      },
+      "pull": {
+       "diff": -0.028,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.19,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.1407,
+       "real": true
+      },
+      "first_contact": null,
+      "bot_median": {
+       "diff": 3,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 221,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.07.00",
+      "crossed": true,
+      "ko": {
+       "diff": -0.002,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.002,
+       "real": false
+      },
+      "draw": {
+       "diff": 0,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.01,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.017,
+       "real": false
+      },
+      "tko": {
+       "diff": 0.005,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.002,
+       "real": false
+      },
+      "pull": {
+       "diff": -0.017,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.1,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0724,
+       "real": true
+      },
+      "first_contact": null,
+      "bot_median": {
+       "diff": 31,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 750,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.09.00",
+    "id": "2026-11-19_release_release-v3-09-00",
+    "path": "v3.09.00/2026-11-19_release_release-v3-09-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.09.00/2026-11-19_release_release-v3-09-00",
+    "rules": "v3.6",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.437,
+      "tiebreak": 0.538,
+      "draw": 0.025,
+      "holder_ko": 0.048,
+      "pull_ko": 0.283,
+      "tko": 0.106,
+      "turn_limit": 0.563,
+      "pull": 0.283,
+      "avg_turn": 19.21,
+      "avg_turn_sd": 6.78,
+      "decisive": 437,
+      "first_mover": 0.4096,
+      "first_contact": null,
+      "first_contact_sd": null,
+      "first_contact_n": null,
+      "bot_median": 54,
+      "bot_worst": 968
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.562,
+      "tiebreak": 0.393,
+      "draw": 0.045,
+      "holder_ko": 0.036,
+      "pull_ko": 0.405,
+      "tko": 0.121,
+      "turn_limit": 0.438,
+      "pull": 0.405,
+      "avg_turn": 22.57,
+      "avg_turn_sd": 11.1,
+      "decisive": 562,
+      "first_mover": 0.4715,
+      "first_contact": null,
+      "first_contact_sd": null,
+      "first_contact_n": null,
+      "bot_median": 163,
+      "bot_worst": 3530
+     }
+    },
+    "build": 12,
+    "date": "2026-11-19",
+    "brief": "015",
+    "name": "rule set v3.6: the flag rulings",
+    "change": {
+     "rules": "v3.6",
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.08.00",
+      "crossed": true,
+      "ko": {
+       "diff": 0.017,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.017,
+       "real": false
+      },
+      "draw": {
+       "diff": 0,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.008,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.032,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.007,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.017,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.032,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.25,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.0237,
+       "real": false
+      },
+      "first_contact": null,
+      "bot_median": {
+       "diff": 4,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -7,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.08.00",
+      "crossed": true,
+      "ko": {
+       "diff": -0.031,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.02,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.011,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.016,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.001,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.016,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.031,
+       "real": false
+      },
+      "pull": {
+       "diff": 0,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.53,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.0648,
+       "real": true
+      },
+      "first_contact": null,
+      "bot_median": {
+       "diff": -12,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -199,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.09.01",
+    "id": "2026-11-19_release_release-v3-09-01",
+    "path": "v3.09.01/2026-11-19_release_release-v3-09-01",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.09.01/2026-11-19_release_release-v3-09-01",
+    "rules": "v3.6",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.43,
+      "tiebreak": 0.55,
+      "draw": 0.02,
+      "holder_ko": 0.043,
+      "pull_ko": 0.255,
+      "tko": 0.132,
+      "turn_limit": 0.57,
+      "pull": 0.255,
+      "avg_turn": 19.33,
+      "avg_turn_sd": 6.76,
+      "decisive": 430,
+      "first_mover": 0.414,
+      "first_contact": 2.83,
+      "first_contact_sd": 0.81,
+      "first_contact_n": 1000,
+      "bot_median": 52,
+      "bot_worst": 932
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.563,
+      "tiebreak": 0.409,
+      "draw": 0.028,
+      "holder_ko": 0.034,
+      "pull_ko": 0.418,
+      "tko": 0.111,
+      "turn_limit": 0.437,
+      "pull": 0.419,
+      "avg_turn": 22.56,
+      "avg_turn_sd": 11.1,
+      "decisive": 563,
+      "first_mover": 0.5044,
+      "first_contact": 3.49,
+      "first_contact_sd": 1.15,
+      "first_contact_n": 985,
+      "bot_median": 171,
+      "bot_worst": 3322
+     }
+    },
+    "build": 13,
+    "date": "2026-11-19",
+    "brief": "016",
+    "name": "stall logging (lab only)",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.09.00",
+      "crossed": false,
+      "ko": {
+       "diff": -0.007,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.012,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.005,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.005,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.028,
+       "real": false
+      },
+      "tko": {
+       "diff": 0.026,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.007,
+       "real": false
+      },
+      "pull": {
+       "diff": -0.028,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.12,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0044,
+       "real": false
+      },
+      "first_contact": null,
+      "bot_median": {
+       "diff": -2,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -36,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.09.00",
+      "crossed": false,
+      "ko": {
+       "diff": 0.001,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.016,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.017,
+       "real": true
+      },
+      "holder_ko": {
+       "diff": -0.002,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.013,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.01,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.001,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.014,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.01,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0329,
+       "real": false
+      },
+      "first_contact": null,
+      "bot_median": {
+       "diff": 8,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -208,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.10.00",
+    "id": "2026-11-20_release_release-v3-10-00",
+    "path": "v3.10.00/2026-11-20_release_release-v3-10-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.10.00/2026-11-20_release_release-v3-10-00",
+    "rules": "v3.7",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.63,
+      "tiebreak": 0.36,
+      "draw": 0.01,
+      "holder_ko": 0.031,
+      "pull_ko": 0.401,
+      "tko": 0.198,
+      "turn_limit": 0.37,
+      "pull": 0.401,
+      "avg_turn": 16.25,
+      "avg_turn_sd": 6.92,
+      "decisive": 630,
+      "first_mover": 0.0413,
+      "first_contact": 2.85,
+      "first_contact_sd": 0.52,
+      "first_contact_n": 1000,
+      "bot_median": 62,
+      "bot_worst": 797
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.549,
+      "tiebreak": 0.431,
+      "draw": 0.02,
+      "holder_ko": 0.037,
+      "pull_ko": 0.374,
+      "tko": 0.138,
+      "turn_limit": 0.451,
+      "pull": 0.375,
+      "avg_turn": 22.56,
+      "avg_turn_sd": 11.4,
+      "decisive": 549,
+      "first_mover": 0.3188,
+      "first_contact": 2.33,
+      "first_contact_sd": 0.55,
+      "first_contact_n": 1000,
+      "bot_median": 111,
+      "bot_worst": 2080
+     }
+    },
+    "build": 14,
+    "date": "2026-11-20",
+    "brief": "011",
+    "name": "rule set v3.7: special attacks",
+    "change": {
+     "rules": "v3.7",
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.09.01",
+      "crossed": true,
+      "ko": {
+       "diff": 0.2,
+       "real": true
+      },
+      "tiebreak": {
+       "diff": -0.19,
+       "real": true
+      },
+      "draw": {
+       "diff": -0.01,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.012,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.146,
+       "real": true
+      },
+      "tko": {
+       "diff": 0.066,
+       "real": true
+      },
+      "turn_limit": {
+       "diff": -0.2,
+       "real": true
+      },
+      "pull": {
+       "diff": 0.146,
+       "real": true
+      },
+      "avg_turn": {
+       "diff": -3.08,
+       "real": true
+      },
+      "first_mover": {
+       "diff": -0.3727,
+       "real": true
+      },
+      "first_contact": {
+       "diff": 0.02,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 10,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -135,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.09.01",
+      "crossed": true,
+      "ko": {
+       "diff": -0.014,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.022,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.008,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.003,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.044,
+       "real": true
+      },
+      "tko": {
+       "diff": 0.027,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.014,
+       "real": false
+      },
+      "pull": {
+       "diff": -0.044,
+       "real": true
+      },
+      "avg_turn": {
+       "diff": 0,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.1856,
+       "real": true
+      },
+      "first_contact": {
+       "diff": -1.16,
+       "real": true
+      },
+      "bot_median": {
+       "diff": -60,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -1242,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.11.00",
+    "id": "2026-11-20_release_release-v3-11-00",
+    "path": "v3.11.00/2026-11-20_release_release-v3-11-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.11.00/2026-11-20_release_release-v3-11-00",
+    "rules": "v3.7",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.633,
+      "tiebreak": 0.362,
+      "draw": 0.005,
+      "holder_ko": 0.035,
+      "pull_ko": 0.434,
+      "tko": 0.164,
+      "turn_limit": 0.367,
+      "pull": 0.434,
+      "avg_turn": 16.13,
+      "avg_turn_sd": 6.94,
+      "decisive": 633,
+      "first_mover": 0.0458,
+      "first_contact": 2.84,
+      "first_contact_sd": 0.51,
+      "first_contact_n": 1000,
+      "bot_median": 63,
+      "bot_worst": 728
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.586,
+      "tiebreak": 0.396,
+      "draw": 0.018,
+      "holder_ko": 0.032,
+      "pull_ko": 0.416,
+      "tko": 0.138,
+      "turn_limit": 0.414,
+      "pull": 0.416,
+      "avg_turn": 21.62,
+      "avg_turn_sd": 11.36,
+      "decisive": 586,
+      "first_mover": 0.3191,
+      "first_contact": 2.33,
+      "first_contact_sd": 0.58,
+      "first_contact_n": 1000,
+      "bot_median": 123,
+      "bot_worst": 2191
+     }
+    },
+    "build": 15,
+    "date": "2026-11-20",
+    "brief": "019",
+    "name": "Brain 7: know the lead, keep it, storm together",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.10.00",
+      "crossed": false,
+      "ko": {
+       "diff": 0.003,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.002,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.005,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.004,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.033,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.034,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.003,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.033,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.12,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0045,
+       "real": false
+      },
+      "first_contact": {
+       "diff": -0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 1,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -69,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.10.00",
+      "crossed": false,
+      "ko": {
+       "diff": 0.037,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.035,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.002,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.005,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.042,
+       "real": false
+      },
+      "tko": {
+       "diff": 0,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.037,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.041,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.94,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0003,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 12,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 111,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.12.00",
+    "id": "2026-11-20_release_release-v3-12-00",
+    "path": "v3.12.00/2026-11-20_release_release-v3-12-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.12.00/2026-11-20_release_release-v3-12-00",
+    "rules": "v3.8",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.37,
+      "tiebreak": 0.564,
+      "draw": 0.066,
+      "holder_ko": 0.051,
+      "pull_ko": 0.217,
+      "tko": 0.102,
+      "turn_limit": 0.63,
+      "pull": 0.217,
+      "avg_turn": 20.64,
+      "avg_turn_sd": 5.89,
+      "decisive": 370,
+      "first_mover": 0.5946,
+      "first_contact": 2.15,
+      "first_contact_sd": 0.36,
+      "first_contact_n": 1000,
+      "bot_median": 44,
+      "bot_worst": 540
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.561,
+      "tiebreak": 0.429,
+      "draw": 0.01,
+      "holder_ko": 0.042,
+      "pull_ko": 0.4,
+      "tko": 0.119,
+      "turn_limit": 0.439,
+      "pull": 0.401,
+      "avg_turn": 22.2,
+      "avg_turn_sd": 11.44,
+      "decisive": 561,
+      "first_mover": 0.3155,
+      "first_contact": 2.3,
+      "first_contact_sd": 0.56,
+      "first_contact_n": 1000,
+      "bot_median": 138,
+      "bot_worst": 2582
+     }
+    },
+    "build": 16,
+    "date": "2026-11-20",
+    "brief": "014",
+    "name": "rule set v3.8: one field per format, and the hot-seat snap",
+    "change": {
+     "rules": "v3.8",
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.11.00",
+      "crossed": true,
+      "ko": {
+       "diff": -0.263,
+       "real": true
+      },
+      "tiebreak": {
+       "diff": 0.202,
+       "real": true
+      },
+      "draw": {
+       "diff": 0.061,
+       "real": true
+      },
+      "holder_ko": {
+       "diff": 0.016,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.217,
+       "real": true
+      },
+      "tko": {
+       "diff": -0.062,
+       "real": true
+      },
+      "turn_limit": {
+       "diff": 0.263,
+       "real": true
+      },
+      "pull": {
+       "diff": -0.217,
+       "real": true
+      },
+      "avg_turn": {
+       "diff": 4.51,
+       "real": true
+      },
+      "first_mover": {
+       "diff": 0.5488,
+       "real": true
+      },
+      "first_contact": {
+       "diff": -0.69,
+       "real": true
+      },
+      "bot_median": {
+       "diff": -19,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -188,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.11.00",
+      "crossed": true,
+      "ko": {
+       "diff": -0.025,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.033,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.008,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.01,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.016,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.019,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.025,
+       "real": false
+      },
+      "pull": {
+       "diff": -0.015,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.58,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.0036,
+       "real": false
+      },
+      "first_contact": {
+       "diff": -0.03,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 15,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 391,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.13.00",
+    "id": "2026-11-20_release_release-v3-13-00",
+    "path": "v3.13.00/2026-11-20_release_release-v3-13-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.13.00/2026-11-20_release_release-v3-13-00",
+    "rules": "v3.9",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.368,
+      "tiebreak": 0.553,
+      "draw": 0.079,
+      "holder_ko": 0.049,
+      "pull_ko": 0.217,
+      "tko": 0.102,
+      "turn_limit": 0.632,
+      "pull": 0.217,
+      "avg_turn": 20.67,
+      "avg_turn_sd": 5.86,
+      "decisive": 368,
+      "first_mover": 0.6386,
+      "first_contact": 2.15,
+      "first_contact_sd": 0.36,
+      "first_contact_n": 1000,
+      "bot_median": 54,
+      "bot_worst": 540
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.556,
+      "tiebreak": 0.418,
+      "draw": 0.026,
+      "holder_ko": 0.039,
+      "pull_ko": 0.394,
+      "tko": 0.123,
+      "turn_limit": 0.444,
+      "pull": 0.394,
+      "avg_turn": 22.47,
+      "avg_turn_sd": 11.35,
+      "decisive": 556,
+      "first_mover": 0.304,
+      "first_contact": 2.32,
+      "first_contact_sd": 0.57,
+      "first_contact_n": 1000,
+      "bot_median": 158,
+      "bot_worst": 2600
+     }
+    },
+    "build": 17,
+    "date": "2026-11-20",
+    "brief": "017",
+    "name": "rule set v3.9: move and range preview, Approved UI v3",
+    "change": {
+     "rules": "v3.9",
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.12.00",
+      "crossed": true,
+      "ko": {
+       "diff": -0.002,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.011,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.013,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.002,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0,
+       "real": false
+      },
+      "tko": {
+       "diff": 0,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.002,
+       "real": false
+      },
+      "pull": {
+       "diff": 0,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.03,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.044,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 10,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 0,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.12.00",
+      "crossed": true,
+      "ko": {
+       "diff": -0.005,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.011,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.016,
+       "real": true
+      },
+      "holder_ko": {
+       "diff": -0.003,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.006,
+       "real": false
+      },
+      "tko": {
+       "diff": 0.004,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.005,
+       "real": false
+      },
+      "pull": {
+       "diff": -0.007,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.27,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.0115,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0.02,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 20,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 18,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.14.00",
+    "id": "2026-11-20_release_release-v3-14-00",
+    "path": "v3.14.00/2026-11-20_release_release-v3-14-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.14.00/2026-11-20_release_release-v3-14-00",
+    "rules": "v3.9",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.347,
+      "tiebreak": 0.57,
+      "draw": 0.083,
+      "holder_ko": 0.039,
+      "pull_ko": 0.237,
+      "tko": 0.071,
+      "turn_limit": 0.653,
+      "pull": 0.238,
+      "avg_turn": 20.85,
+      "avg_turn_sd": 5.84,
+      "decisive": 347,
+      "first_mover": 0.6686,
+      "first_contact": 2.14,
+      "first_contact_sd": 0.35,
+      "first_contact_n": 1000,
+      "bot_median": 52,
+      "bot_worst": 533
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.567,
+      "tiebreak": 0.412,
+      "draw": 0.021,
+      "holder_ko": 0.027,
+      "pull_ko": 0.406,
+      "tko": 0.134,
+      "turn_limit": 0.433,
+      "pull": 0.407,
+      "avg_turn": 22,
+      "avg_turn_sd": 11.48,
+      "decisive": 567,
+      "first_mover": 0.3122,
+      "first_contact": 2.33,
+      "first_contact_sd": 0.57,
+      "first_contact_n": 1000,
+      "bot_median": 151,
+      "bot_worst": 2601
+     }
+    },
+    "build": 18,
+    "date": "2026-11-21",
+    "brief": "025",
+    "name": "no rule change: phone fit, Approved UI v5",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.13.00",
+      "crossed": false,
+      "ko": {
+       "diff": -0.021,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.017,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.004,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.01,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.02,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.031,
+       "real": true
+      },
+      "turn_limit": {
+       "diff": 0.021,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.021,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.18,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.03,
+       "real": false
+      },
+      "first_contact": {
+       "diff": -0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": -2,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -7,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.13.00",
+      "crossed": false,
+      "ko": {
+       "diff": 0.011,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.006,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.005,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.012,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.012,
+       "real": false
+      },
+      "tko": {
+       "diff": 0.011,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.011,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.013,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.47,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0082,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": -7,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 1,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.14.01",
+    "id": "2026-11-21_release_release-v3-14-01",
+    "path": "v3.14.01/2026-11-21_release_release-v3-14-01",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.14.01/2026-11-21_release_release-v3-14-01",
+    "rules": "v3.9",
+    "brain": "Brain 5",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.41,
+      "tiebreak": 0.501,
+      "draw": 0.089,
+      "holder_ko": 0.053,
+      "pull_ko": 0.265,
+      "tko": 0.092,
+      "turn_limit": 0.59,
+      "pull": 0.265,
+      "avg_turn": 20.12,
+      "avg_turn_sd": 6.03,
+      "decisive": 410,
+      "first_mover": 0.6537,
+      "first_contact": 2.15,
+      "first_contact_sd": 0.36,
+      "first_contact_n": 1000,
+      "bot_median": 55,
+      "bot_worst": 630
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.551,
+      "tiebreak": 0.433,
+      "draw": 0.016,
+      "holder_ko": 0.033,
+      "pull_ko": 0.387,
+      "tko": 0.131,
+      "turn_limit": 0.449,
+      "pull": 0.387,
+      "avg_turn": 22.36,
+      "avg_turn_sd": 11.52,
+      "decisive": 551,
+      "first_mover": 0.294,
+      "first_contact": 2.33,
+      "first_contact_sd": 0.57,
+      "first_contact_n": 1000,
+      "bot_median": 162,
+      "bot_worst": 2701
+     }
+    },
+    "build": 19,
+    "date": "2026-11-21",
+    "brief": "025",
+    "name": "no rule change: a special's Strength never struck",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.14.00",
+      "crossed": false,
+      "ko": {
+       "diff": 0.063,
+       "real": true
+      },
+      "tiebreak": {
+       "diff": -0.069,
+       "real": true
+      },
+      "draw": {
+       "diff": 0.006,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.014,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.028,
+       "real": false
+      },
+      "tko": {
+       "diff": 0.021,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.063,
+       "real": true
+      },
+      "pull": {
+       "diff": 0.027,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.73,
+       "real": true
+      },
+      "first_mover": {
+       "diff": -0.0149,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 3,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 97,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.14.00",
+      "crossed": false,
+      "ko": {
+       "diff": -0.016,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.021,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.005,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.006,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.019,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.003,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.016,
+       "real": false
+      },
+      "pull": {
+       "diff": -0.02,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.36,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.0182,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 11,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 100,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.15.00",
+    "id": "2026-11-22_release_release-v3-15-00",
+    "path": "v3.16.00/2026-11-22_release_release-v3-15-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.16.00/2026-11-22_release_release-v3-15-00",
+    "rules": "v3.9",
+    "brain": "Brain 8",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.576,
+      "tiebreak": 0.351,
+      "draw": 0.073,
+      "holder_ko": 0.066,
+      "pull_ko": 0.426,
+      "tko": 0.084,
+      "turn_limit": 0.424,
+      "pull": 0.426,
+      "avg_turn": 18.27,
+      "avg_turn_sd": 6.06,
+      "decisive": 576,
+      "first_mover": 0.5469,
+      "first_contact": 2.18,
+      "first_contact_sd": 0.39,
+      "first_contact_n": 1000,
+      "bot_median": 57,
+      "bot_worst": 597
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.876,
+      "tiebreak": 0.111,
+      "draw": 0.013,
+      "holder_ko": 0.042,
+      "pull_ko": 0.652,
+      "tko": 0.182,
+      "turn_limit": 0.124,
+      "pull": 0.652,
+      "avg_turn": 15.86,
+      "avg_turn_sd": 7.66,
+      "decisive": 876,
+      "first_mover": 0.4737,
+      "first_contact": 2.15,
+      "first_contact_sd": 0.35,
+      "first_contact_n": 1000,
+      "bot_median": 199,
+      "bot_worst": 2823
+     }
+    },
+    "build": 20,
+    "date": "2026-11-22",
+    "brief": "022",
+    "name": "Brain 8: holder joins, safe approach, warmed-special respect, opening tempo",
+    "change": {
+     "rules": null,
+     "brain": "Brain 8"
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.14.01",
+      "crossed": true,
+      "ko": {
+       "diff": 0.166,
+       "real": true
+      },
+      "tiebreak": {
+       "diff": -0.15,
+       "real": true
+      },
+      "draw": {
+       "diff": -0.016,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.013,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.161,
+       "real": true
+      },
+      "tko": {
+       "diff": -0.008,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.166,
+       "real": true
+      },
+      "pull": {
+       "diff": 0.161,
+       "real": true
+      },
+      "avg_turn": {
+       "diff": -1.85,
+       "real": true
+      },
+      "first_mover": {
+       "diff": -0.1068,
+       "real": true
+      },
+      "first_contact": {
+       "diff": 0.03,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 2,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -33,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.14.01",
+      "crossed": true,
+      "ko": {
+       "diff": 0.325,
+       "real": true
+      },
+      "tiebreak": {
+       "diff": -0.322,
+       "real": true
+      },
+      "draw": {
+       "diff": -0.003,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.009,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.265,
+       "real": true
+      },
+      "tko": {
+       "diff": 0.051,
+       "real": true
+      },
+      "turn_limit": {
+       "diff": -0.325,
+       "real": true
+      },
+      "pull": {
+       "diff": 0.265,
+       "real": true
+      },
+      "avg_turn": {
+       "diff": -6.5,
+       "real": true
+      },
+      "first_mover": {
+       "diff": 0.1797,
+       "real": true
+      },
+      "first_contact": {
+       "diff": -0.18,
+       "real": true
+      },
+      "bot_median": {
+       "diff": 37,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 122,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.16.00",
+    "id": "2026-11-23_release_release-v3-16-00",
+    "path": "v3.16.00/2026-11-23_release_release-v3-16-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.16.00/2026-11-23_release_release-v3-16-00",
+    "rules": "v3.9",
+    "brain": "Brain 8",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.575,
+      "tiebreak": 0.373,
+      "draw": 0.052,
+      "holder_ko": 0.047,
+      "pull_ko": 0.43,
+      "tko": 0.098,
+      "turn_limit": 0.425,
+      "pull": 0.43,
+      "avg_turn": 18.31,
+      "avg_turn_sd": 6.12,
+      "decisive": 575,
+      "first_mover": 0.5843,
+      "first_contact": 2.16,
+      "first_contact_sd": 0.37,
+      "first_contact_n": 1000,
+      "bot_median": 57,
+      "bot_worst": 549
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.884,
+      "tiebreak": 0.099,
+      "draw": 0.017,
+      "holder_ko": 0.039,
+      "pull_ko": 0.679,
+      "tko": 0.166,
+      "turn_limit": 0.116,
+      "pull": 0.679,
+      "avg_turn": 15.56,
+      "avg_turn_sd": 7.48,
+      "decisive": 884,
+      "first_mover": 0.4604,
+      "first_contact": 2.14,
+      "first_contact_sd": 0.34,
+      "first_contact_n": 1000,
+      "bot_median": 200,
+      "bot_worst": 2908
+     }
+    },
+    "build": 21,
+    "date": "2026-11-23",
+    "brief": "018",
+    "name": "no rule change: turn cue, hot-seat views, field zoom, match log",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.15.00",
+      "crossed": false,
+      "ko": {
+       "diff": -0.001,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.022,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.021,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.019,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.004,
+       "real": false
+      },
+      "tko": {
+       "diff": 0.014,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.001,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.004,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.04,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0374,
+       "real": false
+      },
+      "first_contact": {
+       "diff": -0.02,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 0,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -48,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.15.00",
+      "crossed": false,
+      "ko": {
+       "diff": 0.008,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.012,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.004,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.003,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.027,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.016,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.008,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.027,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.3,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.0133,
+       "real": false
+      },
+      "first_contact": {
+       "diff": -0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 1,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 85,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.17.00",
+    "id": "2026-11-23_release_release-v3-17-00",
+    "path": "v3.17.00/2026-11-23_release_release-v3-17-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.17.00/2026-11-23_release_release-v3-17-00",
+    "rules": "v3.9",
+    "brain": "Brain 8",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.578,
+      "tiebreak": 0.354,
+      "draw": 0.068,
+      "holder_ko": 0.052,
+      "pull_ko": 0.432,
+      "tko": 0.094,
+      "turn_limit": 0.422,
+      "pull": 0.432,
+      "avg_turn": 18.27,
+      "avg_turn_sd": 6.04,
+      "decisive": 578,
+      "first_mover": 0.5709,
+      "first_contact": 2.18,
+      "first_contact_sd": 0.39,
+      "first_contact_n": 1000,
+      "bot_median": 56,
+      "bot_worst": 596
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.865,
+      "tiebreak": 0.123,
+      "draw": 0.012,
+      "holder_ko": 0.055,
+      "pull_ko": 0.623,
+      "tko": 0.187,
+      "turn_limit": 0.135,
+      "pull": 0.624,
+      "avg_turn": 16.25,
+      "avg_turn_sd": 7.93,
+      "decisive": 865,
+      "first_mover": 0.4289,
+      "first_contact": 2.15,
+      "first_contact_sd": 0.36,
+      "first_contact_n": 1000,
+      "bot_median": 187,
+      "bot_worst": 3007
+     }
+    },
+    "build": 22,
+    "date": "2026-11-23",
+    "brief": "020",
+    "name": "Brain 9: victory values, spent opening, per-format settings",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.16.00",
+      "crossed": false,
+      "ko": {
+       "diff": 0.003,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.019,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.016,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.005,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.002,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.004,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.003,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.002,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.04,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.0134,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0.02,
+       "real": false
+      },
+      "bot_median": {
+       "diff": -1,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 47,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.16.00",
+      "crossed": false,
+      "ko": {
+       "diff": -0.019,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.024,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.005,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.016,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.056,
+       "real": true
+      },
+      "tko": {
+       "diff": 0.021,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.019,
+       "real": false
+      },
+      "pull": {
+       "diff": -0.055,
+       "real": true
+      },
+      "avg_turn": {
+       "diff": 0.69,
+       "real": true
+      },
+      "first_mover": {
+       "diff": -0.0315,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": -13,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 99,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.18.00",
+    "id": "2026-11-27_release_release-v3-18-00",
+    "path": "v3.18.00/2026-11-27_release_release-v3-18-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.18.00/2026-11-27_release_release-v3-18-00",
+    "rules": "v3.9",
+    "brain": "Brain 8",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.564,
+      "tiebreak": 0.362,
+      "draw": 0.074,
+      "holder_ko": 0.048,
+      "pull_ko": 0.437,
+      "tko": 0.079,
+      "turn_limit": 0.436,
+      "pull": 0.437,
+      "avg_turn": 18.36,
+      "avg_turn_sd": 6.16,
+      "decisive": 564,
+      "first_mover": 0.5514,
+      "first_contact": 2.17,
+      "first_contact_sd": 0.37,
+      "first_contact_n": 1000,
+      "bot_median": 59,
+      "bot_worst": 518
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.857,
+      "tiebreak": 0.128,
+      "draw": 0.015,
+      "holder_ko": 0.054,
+      "pull_ko": 0.642,
+      "tko": 0.161,
+      "turn_limit": 0.143,
+      "pull": 0.643,
+      "avg_turn": 16.18,
+      "avg_turn_sd": 8.12,
+      "decisive": 857,
+      "first_mover": 0.4656,
+      "first_contact": 2.14,
+      "first_contact_sd": 0.35,
+      "first_contact_n": 1000,
+      "bot_median": 196,
+      "bot_worst": 2685
+     }
+    },
+    "build": 23,
+    "date": "2026-11-23",
+    "brief": "026",
+    "name": "no rule change: the specials flow, Approved UI v6",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.17.00",
+      "crossed": false,
+      "ko": {
+       "diff": -0.014,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.008,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.006,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.004,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.005,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.015,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.014,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.005,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.09,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.0195,
+       "real": false
+      },
+      "first_contact": {
+       "diff": -0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 3,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -78,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.17.00",
+      "crossed": false,
+      "ko": {
+       "diff": -0.008,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.005,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.003,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.001,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.019,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.026,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.008,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.019,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.07,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0367,
+       "real": false
+      },
+      "first_contact": {
+       "diff": -0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 9,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -322,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.19.00",
+    "id": "2026-11-27_release_release-v3-19-00",
+    "path": "v3.20.00/2026-11-27_release_release-v3-19-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.20.00/2026-11-27_release_release-v3-19-00",
+    "rules": "v3.10",
+    "brain": "Brain 8",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.741,
+      "tiebreak": 0.237,
+      "draw": 0.022,
+      "holder_ko": 0.048,
+      "pull_ko": 0.57,
+      "tko": 0.123,
+      "turn_limit": 0.259,
+      "pull": 0.571,
+      "avg_turn": 14.75,
+      "avg_turn_sd": 6.37,
+      "decisive": 741,
+      "first_mover": 0.3779,
+      "first_contact": 2.03,
+      "first_contact_sd": 0.22,
+      "first_contact_n": 1000,
+      "bot_median": 83,
+      "bot_worst": 1029
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.846,
+      "tiebreak": 0.14,
+      "draw": 0.014,
+      "holder_ko": 0.05,
+      "pull_ko": 0.638,
+      "tko": 0.158,
+      "turn_limit": 0.154,
+      "pull": 0.638,
+      "avg_turn": 16.61,
+      "avg_turn_sd": 8.21,
+      "decisive": 846,
+      "first_mover": 0.4764,
+      "first_contact": 2.14,
+      "first_contact_sd": 0.35,
+      "first_contact_n": 1000,
+      "bot_median": 215,
+      "bot_worst": 3055
+     }
+    },
+    "build": 24,
+    "date": "2026-11-24",
+    "brief": "028",
+    "name": "rule set v3.10: Arrow Storm 1.5 times, minimum damage 0.5",
+    "change": {
+     "rules": "v3.10",
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.18.00",
+      "crossed": true,
+      "ko": {
+       "diff": 0.177,
+       "real": true
+      },
+      "tiebreak": {
+       "diff": -0.125,
+       "real": true
+      },
+      "draw": {
+       "diff": -0.052,
+       "real": true
+      },
+      "holder_ko": {
+       "diff": 0,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.133,
+       "real": true
+      },
+      "tko": {
+       "diff": 0.044,
+       "real": true
+      },
+      "turn_limit": {
+       "diff": -0.177,
+       "real": true
+      },
+      "pull": {
+       "diff": 0.134,
+       "real": true
+      },
+      "avg_turn": {
+       "diff": -3.61,
+       "real": true
+      },
+      "first_mover": {
+       "diff": -0.1735,
+       "real": true
+      },
+      "first_contact": {
+       "diff": -0.14,
+       "real": true
+      },
+      "bot_median": {
+       "diff": 24,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 511,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.18.00",
+      "crossed": true,
+      "ko": {
+       "diff": -0.011,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.012,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.001,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.004,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.004,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.003,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.011,
+       "real": false
+      },
+      "pull": {
+       "diff": -0.005,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.43,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0108,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 19,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 370,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.20.00",
+    "id": "2026-11-27_release_release-v3-20-00",
+    "path": "v3.20.00/2026-11-27_release_release-v3-20-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.20.00/2026-11-27_release_release-v3-20-00",
+    "rules": "v3.10",
+    "brain": "Brain 8",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.784,
+      "tiebreak": 0.201,
+      "draw": 0.015,
+      "holder_ko": 0.059,
+      "pull_ko": 0.584,
+      "tko": 0.141,
+      "turn_limit": 0.216,
+      "pull": 0.584,
+      "avg_turn": 14.09,
+      "avg_turn_sd": 6.03,
+      "decisive": 784,
+      "first_mover": 0.4171,
+      "first_contact": 2.05,
+      "first_contact_sd": 0.29,
+      "first_contact_n": 1000,
+      "bot_median": 81,
+      "bot_worst": 1105
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.859,
+      "tiebreak": 0.127,
+      "draw": 0.014,
+      "holder_ko": 0.037,
+      "pull_ko": 0.642,
+      "tko": 0.18,
+      "turn_limit": 0.141,
+      "pull": 0.643,
+      "avg_turn": 16.41,
+      "avg_turn_sd": 7.97,
+      "decisive": 859,
+      "first_mover": 0.482,
+      "first_contact": 2.15,
+      "first_contact_sd": 0.36,
+      "first_contact_n": 1000,
+      "bot_median": 200,
+      "bot_worst": 3242
+     }
+    },
+    "build": 25,
+    "date": "2026-11-26",
+    "brief": "029",
+    "name": "Rematch, a clean New game after the end, Lineup Reset",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.19.00",
+      "crossed": false,
+      "ko": {
+       "diff": 0.043,
+       "real": true
+      },
+      "tiebreak": {
+       "diff": -0.036,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.007,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.011,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.014,
+       "real": false
+      },
+      "tko": {
+       "diff": 0.018,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.043,
+       "real": true
+      },
+      "pull": {
+       "diff": 0.013,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.66,
+       "real": true
+      },
+      "first_mover": {
+       "diff": 0.0392,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0.02,
+       "real": false
+      },
+      "bot_median": {
+       "diff": -2,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 76,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.19.00",
+      "crossed": false,
+      "ko": {
+       "diff": 0.013,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.013,
+       "real": false
+      },
+      "draw": {
+       "diff": 0,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.013,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.004,
+       "real": false
+      },
+      "tko": {
+       "diff": 0.022,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.013,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.005,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.2,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0056,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": -15,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 187,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.20.01",
+    "id": "2026-11-28_release_release-v3-20-01",
+    "path": "v3.20.01/2026-11-28_release_release-v3-20-01",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.20.01/2026-11-28_release_release-v3-20-01",
+    "rules": "v3.10",
+    "brain": "Brain 8",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.735,
+      "tiebreak": 0.241,
+      "draw": 0.024,
+      "holder_ko": 0.046,
+      "pull_ko": 0.559,
+      "tko": 0.13,
+      "turn_limit": 0.265,
+      "pull": 0.559,
+      "avg_turn": 14.91,
+      "avg_turn_sd": 6.36,
+      "decisive": 735,
+      "first_mover": 0.3728,
+      "first_contact": 2.04,
+      "first_contact_sd": 0.29,
+      "first_contact_n": 1000,
+      "bot_median": 88,
+      "bot_worst": 1247
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.868,
+      "tiebreak": 0.12,
+      "draw": 0.012,
+      "holder_ko": 0.033,
+      "pull_ko": 0.681,
+      "tko": 0.154,
+      "turn_limit": 0.132,
+      "pull": 0.681,
+      "avg_turn": 16.13,
+      "avg_turn_sd": 7.75,
+      "decisive": 868,
+      "first_mover": 0.4839,
+      "first_contact": 2.13,
+      "first_contact_sd": 0.35,
+      "first_contact_n": 1000,
+      "bot_median": 230,
+      "bot_worst": 2616
+     }
+    },
+    "build": 26,
+    "date": "2026-11-28",
+    "brief": "031",
+    "name": "Version at merge: merge in any order, no renumbering",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.20.00",
+      "crossed": false,
+      "ko": {
+       "diff": -0.049,
+       "real": true
+      },
+      "tiebreak": {
+       "diff": 0.04,
+       "real": true
+      },
+      "draw": {
+       "diff": 0.009,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.013,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.025,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.011,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.049,
+       "real": true
+      },
+      "pull": {
+       "diff": -0.025,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": 0.82,
+       "real": true
+      },
+      "first_mover": {
+       "diff": -0.0443,
+       "real": false
+      },
+      "first_contact": {
+       "diff": -0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 7,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 142,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.20.00",
+      "crossed": false,
+      "ko": {
+       "diff": 0.009,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": -0.007,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.002,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": -0.004,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.039,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.026,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.009,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.038,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.28,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0019,
+       "real": false
+      },
+      "first_contact": {
+       "diff": -0.02,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 30,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -626,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.20.02",
+    "id": "2026-11-28_release_release-v3-20-01",
+    "path": "v3.20.01/2026-11-28_release_release-v3-20-01",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.20.01/2026-11-28_release_release-v3-20-01",
+    "rules": "v3.10",
+    "brain": "Brain 8",
+    "same": "v3.20.01",
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.735,
+      "tiebreak": 0.241,
+      "draw": 0.024,
+      "holder_ko": 0.046,
+      "pull_ko": 0.559,
+      "tko": 0.13,
+      "turn_limit": 0.265,
+      "pull": 0.559,
+      "avg_turn": 14.91,
+      "avg_turn_sd": 6.36,
+      "decisive": 735,
+      "first_mover": 0.3728,
+      "first_contact": 2.04,
+      "first_contact_sd": 0.29,
+      "first_contact_n": 1000,
+      "bot_median": 88,
+      "bot_worst": 1247
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.868,
+      "tiebreak": 0.12,
+      "draw": 0.012,
+      "holder_ko": 0.033,
+      "pull_ko": 0.681,
+      "tko": 0.154,
+      "turn_limit": 0.132,
+      "pull": 0.681,
+      "avg_turn": 16.13,
+      "avg_turn_sd": 7.75,
+      "decisive": 868,
+      "first_mover": 0.4839,
+      "first_contact": 2.13,
+      "first_contact_sd": 0.35,
+      "first_contact_n": 1000,
+      "bot_median": 230,
+      "bot_worst": 2616
+     }
+    },
+    "build": 27,
+    "date": "2026-11-28",
+    "brief": "032",
+    "name": "Version at merge: follow-ups",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {}
+   },
+   {
+    "version": "v3.21.00",
+    "id": "2026-12-01_release_release-v3-21-00",
+    "path": "v3.21.00/2026-12-01_release_release-v3-21-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.21.00/2026-12-01_release_release-v3-21-00",
+    "rules": "v3.10",
+    "brain": "Brain 8",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.736,
+      "tiebreak": 0.242,
+      "draw": 0.022,
+      "holder_ko": 0.049,
+      "pull_ko": 0.566,
+      "tko": 0.121,
+      "turn_limit": 0.264,
+      "pull": 0.568,
+      "avg_turn": 14.8,
+      "avg_turn_sd": 6.35,
+      "decisive": 736,
+      "first_mover": 0.4239,
+      "first_contact": 2.05,
+      "first_contact_sd": 0.31,
+      "first_contact_n": 1000,
+      "bot_median": 90,
+      "bot_worst": 897
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.854,
+      "tiebreak": 0.13,
+      "draw": 0.016,
+      "holder_ko": 0.048,
+      "pull_ko": 0.631,
+      "tko": 0.175,
+      "turn_limit": 0.146,
+      "pull": 0.631,
+      "avg_turn": 16.55,
+      "avg_turn_sd": 8.08,
+      "decisive": 854,
+      "first_mover": 0.4813,
+      "first_contact": 2.14,
+      "first_contact_sd": 0.35,
+      "first_contact_n": 1000,
+      "bot_median": 223,
+      "bot_worst": 3318
+     }
+    },
+    "build": 28,
+    "date": "2026-12-02",
+    "brief": "030",
+    "name": "Game start",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {
+     "5v5": {
+      "from": "v3.20.01",
+      "crossed": false,
+      "ko": {
+       "diff": 0.001,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.001,
+       "real": false
+      },
+      "draw": {
+       "diff": -0.002,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.003,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": 0.007,
+       "real": false
+      },
+      "tko": {
+       "diff": -0.009,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": -0.001,
+       "real": false
+      },
+      "pull": {
+       "diff": 0.009,
+       "real": false
+      },
+      "avg_turn": {
+       "diff": -0.11,
+       "real": false
+      },
+      "first_mover": {
+       "diff": 0.0511,
+       "real": true
+      },
+      "first_contact": {
+       "diff": 0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": 2,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": -350,
+       "real": null
+      }
+     },
+     "7v7": {
+      "from": "v3.20.01",
+      "crossed": false,
+      "ko": {
+       "diff": -0.014,
+       "real": false
+      },
+      "tiebreak": {
+       "diff": 0.01,
+       "real": false
+      },
+      "draw": {
+       "diff": 0.004,
+       "real": false
+      },
+      "holder_ko": {
+       "diff": 0.015,
+       "real": false
+      },
+      "pull_ko": {
+       "diff": -0.05,
+       "real": true
+      },
+      "tko": {
+       "diff": 0.021,
+       "real": false
+      },
+      "turn_limit": {
+       "diff": 0.014,
+       "real": false
+      },
+      "pull": {
+       "diff": -0.05,
+       "real": true
+      },
+      "avg_turn": {
+       "diff": 0.42,
+       "real": false
+      },
+      "first_mover": {
+       "diff": -0.0026,
+       "real": false
+      },
+      "first_contact": {
+       "diff": 0.01,
+       "real": false
+      },
+      "bot_median": {
+       "diff": -7,
+       "real": null
+      },
+      "bot_worst": {
+       "diff": 702,
+       "real": null
+      }
+     }
+    }
+   },
+   {
+    "version": "v3.22.00",
+    "id": "2026-12-01_release_release-v3-21-00",
+    "path": "v3.21.00/2026-12-01_release_release-v3-21-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v3.21.00/2026-12-01_release_release-v3-21-00",
+    "rules": "v3.10",
+    "brain": "Brain 8",
+    "same": "v3.21.00",
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.736,
+      "tiebreak": 0.242,
+      "draw": 0.022,
+      "holder_ko": 0.049,
+      "pull_ko": 0.566,
+      "tko": 0.121,
+      "turn_limit": 0.264,
+      "pull": 0.568,
+      "avg_turn": 14.8,
+      "avg_turn_sd": 6.35,
+      "decisive": 736,
+      "first_mover": 0.4239,
+      "first_contact": 2.05,
+      "first_contact_sd": 0.31,
+      "first_contact_n": 1000,
+      "bot_median": 90,
+      "bot_worst": 897
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.854,
+      "tiebreak": 0.13,
+      "draw": 0.016,
+      "holder_ko": 0.048,
+      "pull_ko": 0.631,
+      "tko": 0.175,
+      "turn_limit": 0.146,
+      "pull": 0.631,
+      "avg_turn": 16.55,
+      "avg_turn_sd": 8.08,
+      "decisive": 854,
+      "first_mover": 0.4813,
+      "first_contact": 2.14,
+      "first_contact_sd": 0.35,
+      "first_contact_n": 1000,
+      "bot_median": 223,
+      "bot_worst": 3318
+     }
+    },
+    "build": 29,
+    "date": "2026-12-02",
+    "brief": "034",
+    "name": "Bot thinking",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "d": {}
+   }
+  ],
+  "unread": []
+ },
  "tiles": {
-  "building": 3,
+  "building": 2,
   "flagsAsk": 4,
   "flagsNewest": "F037-3",
   "flagsMoreAsk": 0,
