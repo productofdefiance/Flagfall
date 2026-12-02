@@ -1,16 +1,15 @@
-STATUS · updated 1 Dec 2026, 11:12 pm ET
+STATUS · updated 1 Dec 2026, 11:14 pm ET
 
 VERSION
   On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
-  Building: 033 → YY · would be v3.22.00 if merged next; 034 → YY · would be v3.22.00 if merged next; 035 → ZZ · would be v3.21.01 if merged next; 036 → none · no version; 036 → none · no version
+  Building: 033 → YY · would be v3.22.00 if merged next; 034 → YY · would be v3.22.00 if merged next; 035 → ZZ · would be v3.21.01 if merged next; 036 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: 22 jobs waiting, oldest 27 min · lab using 6 of 20
+  Queue: 19 jobs waiting, oldest 30 min · lab using 5 of 20
   release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec
 
 FLAGS (open, newest first)
-  ! F036-2 · ASK · 2 Dec · Found during the proof: a pull request with merge conflicts gets no workflow runs at all…
   ! F036-1 · ASK · 2 Dec · Side effect of the push gate: a push that changes nothing the lab plays no longer…
     F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…
     F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…
@@ -22,15 +21,15 @@ FLAGS (open, newest first)
     F022-6 · OPEN · 21 Nov · Speed: the worst side-turn in the build's runs was 5,634 ms (all-Light 7v7, Brain 8…
     F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
     F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…
-  +8 older in FLAGS.md
+    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…
+  +7 older in FLAGS.md
 
 BUILDS
   Building
     033 Work cap · PR #85 · Draft · checks pass · not reviewed
     034 Bot thinking · PR #87 · Ready · checks running · not reviewed
-    035 Format from match · PR #88 · Draft · checks running · release checks failed · not reviewed
-    036 Lab cancel fix · PR #90 · Draft · checks pass · not reviewed
-    036 Lab cancel fix · PR #91 · Draft · checks running · not reviewed
+    035 Format from match · PR #88 · Draft · checks running · not reviewed
+    036 Lab cancel fix · PR #90 · Draft · checks running · not reviewed
   Ready to start
     none
   Waiting
