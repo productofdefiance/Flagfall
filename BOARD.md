@@ -1,15 +1,17 @@
-STATUS · updated 1 Dec 2026, 9:02 pm ET
+STATUS · updated 1 Dec 2026, 9:36 pm ET
 
 VERSION
   On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
-  Building: 033 → YY · would be v3.22.00 if merged next; 034 → YY · would be v3.22.00 if merged next
+  Building: 033 → YY · would be v3.22.00 if merged next; 034 → YY · would be v3.22.00 if merged next; 035 → ZZ · would be v3.21.01 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: 2 jobs waiting, oldest 77 min · lab using 6 of 20
+  Queue: clear · lab using 7 of 20
   none
 
 FLAGS (open, newest first)
+  ! F035-2 · ASK · 2 Dec · The brief says both "watch links set opts.size from the format" and "the lab passes no…
+  ! F035-1 · ASK · 2 Dec · The other bot mixes still count slots, not UC: Heavy, Light and the balanced lineup…
   ! F034-3 · ASK · 2 Dec · Computer vs Computer (watch links): when one bot's turn ends, its line holds and fades…
   ! F034-2 · ASK · 2 Dec · If a re-plan after the bot's last planned attack adds new steps, the line has already…
   ! F034-1 · ASK · 2 Dec · The brief asks that a match reloaded in the middle of a bot's turn plays the same moves…
@@ -20,16 +22,15 @@ FLAGS (open, newest first)
   ! F020-5 · ASK · 23 Nov · Missing setting (harder to prove than the "no effect" list): late in the game neither…
   ! F020-4 · DECIDE · 23 Nov · The spent opening (item 6) costs Brain 9 wins and breaks the move order (confirm, 1,000…
   ! F020-3 · ASK · 23 Nov · F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run…
-    F020-2 · OPEN · 23 Nov · The test game R28X-AJDH-DUP5 no longer stalls on the current brain line: it still replays…
-    F020-1 · OPEN · 23 Nov · The brief puts the victory settings in BRAIN_8.victory, but Brain 8 is frozen (Must not…
-  +18 older in FLAGS.md
+  +20 older in FLAGS.md
 
 BUILDS
   Building
     033 Work cap · PR #85 · Draft · checks pass · not reviewed
-    034 Bot thinking · PR #87 · Draft · checks running · not reviewed
+    034 Bot thinking · PR #87 · Draft · checks pass · not reviewed
+    035 Format from match · PR #88 · Draft · checks running · not reviewed
   Ready to start
-    035 Format from match
+    none
   Waiting
     012 Cavalry ← 033, 034, 035
   Merged (last 3)
