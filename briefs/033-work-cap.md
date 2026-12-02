@@ -186,5 +186,5 @@ The Report gives two watch links: the slowest 13v13 turn found with Brain 10, an
   - Refused actions at 9v9 and 13v13 weren't counted (no `play` measure in the job orders).
 - **Flags closed / opened:**
   - Closed: F24 (the work cap is built) and F022-6 (timing is split per side; all-Light 7v7 is now 2.6 s worst).
-  - Opened and ruled on by the Editor on 2 Dec: F033-1 (the cap's number, keep 10,000: closed), F033-2 (hands-on links, dropped: closed), F033-3 (menu limit, parked), F033-4 (the index check fix, information: closed), F033-5 (the regression-hash check's time limit, raised to 300 minutes: closed). Opened for a decision: F033-6 (the lab posts "passed" when a release check never reports).
+  - Opened and ruled on by the Editor on 2 Dec: F033-1 (the cap's number, keep 10,000: closed), F033-2 (hands-on links, dropped: closed), F033-3 (menu limit, parked), F033-4 (the index check fix, information: closed), F033-5 (the regression-hash check's time limit, raised to 300 minutes: closed). Opened: F033-6 (the lab posts "passed" when a release check never reports; the Editor, 2 Dec: a separate lab fix, left open).
 - **Pull request:** #85, branch `claude/build-brief-033-b82yde`.
