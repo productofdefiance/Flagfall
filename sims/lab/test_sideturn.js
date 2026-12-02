@@ -82,6 +82,11 @@ if (V.game) {
   const hist = ST.sum(rows.map((r) => r.bot_pos_hist));
   ok(Number(row.side_turns) === rows.reduce((a, r) => a + r.bot_turns, 0) && Number(row.pos_median) === Math.round(ST.quantile(hist, 0.5)) &&
     Number(row.pos_worst) === Math.max(...rows.map((r) => r.bot_positions_max_turn)), `sideturn.csv: side-turns, median and worst from the games (${tab[1]})`);
+  // F037-2-2 (the Editor, 2 Dec): timing.csv's worst side-turn in positions is the worst game's worst, not the sum.
+  { const tl = fs.readFileSync(path.join(dir, "tables", "timing.csv"), "utf8").trim().split("\n"), th = tl[0].split(","), tr = Object.fromEntries(tl[1].split(",").map((v, i) => [th[i], v]));
+    const worst = Math.max(...rows.map((r) => r.bot_positions_max_turn)), summed = rows.reduce((a, r) => a + r.bot_positions_max_turn, 0);
+    ok(Number(tr.bot_positions_max_turn) === worst && worst !== summed, `timing.csv bot_positions_max_turn is the maximum of the per-game worsts (${tr.bot_positions_max_turn}; max ${worst}, sum ${summed})`);
+    ok(Number(tr.bot_ms_max_turn) === Math.max(...rows.map((r) => r.bot_ms_max_turn)), "timing.csv bot_ms_max_turn is still the maximum"); }
   const timing = fs.readFileSync(path.join(dir, "tables", "timing.csv"), "utf8").split("\n")[0];
   ok(timing === "matchup,games,bot_turns,bot_ms,bot_ms_max_turn,bot_positions,bot_positions_max_turn", `timing.csv keeps its columns (${timing})`);
   const gh = fs.readFileSync(path.join(dir, "games.csv"), "utf8").split("\n")[0].split(",");
