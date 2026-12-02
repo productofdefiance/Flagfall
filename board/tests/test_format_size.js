@@ -7,6 +7,7 @@
 //    no other place in board/ reads Command from a rule set. turnLimitFor reads turnLimit9 / turnLimit13.
 // 3. Squads by UC: Squad.legalise never leaves a squad short through its foot-unit swap where the cards allow, and
 //    Random's draw fills the cap in UC; with every card 1 UC it is exactly the old draw (every preset, 5 and 7, 200 seeds).
+//    The other bot mixes (Heavy, Light, balanced) count UC too (F035-1).
 // 4. Bot minimum: short-squad games started with opts.size finish with no illegal action on 5v5 and 7v7. The brief's
 //    count is 100 per format: node tests/test_format_size.js 100
 "use strict";
@@ -141,6 +142,37 @@ function oldRandom(rs, size, seed, team) {
   let over = 0, shortN = 0;
   for (let k = 0; k < 200; k++) for (const size of [9, 13]) { const u = SQ.used(CAV, W.mixCounts(CAV, size, "random", "S" + k, "N")); if (u > size) over++; if (u < size) shortN++; }
   ok(over === 0 && shortN === 0, `Random with 2-UC cards fills the cap in UC: ${over} over, ${shortN} short in 400 draws`);
+}
+
+// The other mixes by UC (F035-1, the Editor, 1 Dec): Heavy, Light, the balanced lineup (and Mixed) are main's exactly
+// with every card 1 UC, and fill the cap in UC with 2-UC cards. The old code, as it was before Brief 035:
+function oldMix(rs, size, mix) {
+  const noK = !!(rs.switches && rs.switches.noKeeper), slots = noK ? size : size - 1, keeper = noK ? null : (rs.cards.HM ? "HM" : Object.keys(rs.cards)[0]);
+  const fill = (order) => { const have = order.filter((c) => rs.cards[c]); if (!have.length) return null; const counts = {}; for (let i = 0; i < slots; i++) counts[have[i % have.length]] = (counts[have[i % have.length]] || 0) + 1; return { keeper, counts }; };
+  const balanced = () => {
+    const want = size <= 5 ? ["HM", "HA", "LM", "LR"] : ["HM", "LM", "HR", "LR", "HA", "LA"], have = want.filter((c) => rs.cards[c]), counts = {};
+    for (const c of have.slice(0, slots)) counts[c] = (counts[c] || 0) + 1;
+    let n = Object.values(counts).reduce((x, y) => x + y, 0); const filler = rs.cards.HM ? "HM" : Object.keys(rs.cards)[0];
+    while (n < slots) { counts[filler] = (counts[filler] || 0) + 1; n++; }
+    return { keeper: noK ? null : (rs.cards.HM ? "HM" : Object.keys(rs.cards)[0]), counts };
+  };
+  if (mix === "heavy") return fill(["HM", "HA", "HR"]) || balanced();
+  if (mix === "light") return fill(["LM", "LA", "LR"]) || balanced();
+  return balanced();
+}
+{
+  let same = 0, all = 0;
+  for (const rs of D.PRESETS.concat([D.DEFAULT_RULESET])) for (const size of [5, 7]) for (const mix of ["heavy", "light", "mixed", "balanced"]) {
+    all++; if (JSON.stringify(W.mixCounts(rs, size, mix, "ABCD-EFGH-JKLM", "N")) === JSON.stringify(oldMix(rs, size, mix))) same++;
+    all++; if (JSON.stringify(W.balancedCounts(rs, size)) === JSON.stringify(oldMix(rs, size, "balanced"))) same++;
+  }
+  ok(same === all, `Heavy, Light and the balanced lineup with every card 1 UC are main's exactly: ${same} of ${all}`);
+  // A test list where HA, LM and LR are 2 UC: every mix fills 9 and 13 exactly, never over.
+  const T = E.clone(NEW); for (const c of ["HA", "LM", "LR"]) T.cards[c].beings = 2;
+  for (const size of [9, 13]) for (const mix of ["heavy", "light", "mixed"]) {
+    const u = SQ.used(T, W.mixCounts(T, size, mix, "S", "N"));
+    ok(u === size, `${mix} with 2-UC cards at ${size}v${size} fills the cap: ${u} UC`);
+  }
 }
 
 // ---- 4. Bot minimum: short squads with opts.size ----
