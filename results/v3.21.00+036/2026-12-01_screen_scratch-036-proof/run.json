@@ -1,0 +1,40 @@
+{
+ "id": "2026-12-01_screen_scratch-036-proof",
+ "kind": "screen",
+ "version": "v3.21.00+036",
+ "build": null,
+ "commit": "d4aaa1f89ccc27977abac95c629b96369f5066bf",
+ "brief": "036",
+ "question": "Scratch run for brief 036's proof (closed unmerged, never merged): does a .md push leave a playing lab run alone, and does a job-order push cancel it cleanly?",
+ "tags": [
+  "lab",
+  "scratch",
+  "036"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-02T03:40:01.000Z",
+ "finished": "2026-12-02T03:44:55.875Z",
+ "games": 100,
+ "seed_from": "tests/rng.js lab:scratch-036-proof:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "b8-7v7",
+    "a": "brain8",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 100
+   }
+  ],
+  "measures": []
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "b8-7v7: mirror, 15.0% ended on the turn limit, A/B 48–52."
+}
