@@ -183,7 +183,11 @@ function oddGames(list) {
 const written = [];
 for (const file of orders) {
   const order = JSON.parse(fs.readFileSync(file, "utf8"));
-  written.push(writeRun(order, rows.filter((r) => r.order === order.id)));
+  const list = rows.filter((r) => r.order === order.id);
+  // Brief 036: a job order with no game played is never filed or moved, whatever the cause: it stays queued for the
+  // next run (a run folder of 0 games and an order in studies/done/ would lose it, as on #41).
+  if (!list.length) { process.stderr.write(`${order.id}: no game played, so nothing filed and the job order stays in the queue.\n`); continue; }
+  written.push(writeRun(order, list));
   if (opt.move) { fs.mkdirSync(opt.move, { recursive: true }); fs.renameSync(file, path.join(opt.move, path.basename(file))); }
 }
 console.log(written.join("\n"));
