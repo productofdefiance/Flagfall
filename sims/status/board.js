@@ -18,6 +18,7 @@ const PAGE = require("./page.js");
 const CAP = require("../lab/capacity.js");
 const SV = require("../../tools/stamp-version.js");   // Brief 031: the one counting script
 const WO = require("../../tools/waits-on.js");
+const RF = require("../lab/release_files.js");   // Brief 031-2: a pull request's latest release checks
 const FLAG_OPEN = ["OPEN", "ASK", "DECIDE", "TEST"];
 const FLAG_BANG = ["ASK", "DECIDE"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -174,7 +175,7 @@ function syncState(mergeable, behindFiles) {   // eslint-disable-line no-unused-
 }
 /** One state per building row, in the brief's order: Broken, Needs sync, On hold, Ready to merge, Review, Running. */
 function buildState(p) {
-  if (p.checks === "fail") return "broken";
+  if (p.checks === "fail" || p.release === "fail") return "broken";   // Brief 031-2: its latest release checks failed
   if (p.sync) return "sync";
   if (p.review === "hold") return "hold";
   if (p.review === "merge") return "merge";
@@ -218,7 +219,8 @@ function resultLine(r, chars) {
  *   flags:   [{ name, date, status, issue, fromPr, pr, added }] (main rows, and rows a pull request added or changed;
  *            added = the name was not in the pull request's merge base),
  *   briefs:  [{ num, slug, waitsOn: [..] | null, size }]       (one per brief/NNN-* branch),
- *   prs:     [{ number, title, state: "open"|"merged", draft, mergedAt, brief, checks, review, game, size }],
+ *   prs:     [{ number, title, state: "open"|"merged", draft, mergedAt, brief, checks, release, review, game, size }],
+ *            (release: "pass"|"fail"|null, the latest release run the lab posted on it; Brief 031-2)
  *   chats:   [{ file, name, subject, opened, status, closed, finalName, outcome, lastChange }]
  * }
  */
@@ -304,7 +306,7 @@ function buildBoard(facts, opts) {
   bl.push(line("Building"));
   for (const p of open) {
     const review = p.review ? `reviewed: ${p.review}` : "not reviewed";
-    bl.push(line(`${p.brief} ${briefName(p.brief, p)} · PR #${p.number} · ${p.sync ? "needs sync" : p.draft ? "Draft" : "Ready"} · ${p.checks && p.checks !== "none" ? `checks ${p.checks}` : "no checks yet"} · ${review}${p.waits && p.waits.length ? ` · waits on ${p.waits.join(", ")}` : ""}`, 2));
+    bl.push(line(`${p.brief} ${briefName(p.brief, p)} · PR #${p.number} · ${p.sync ? "needs sync" : p.draft ? "Draft" : "Ready"} · ${p.checks && p.checks !== "none" ? `checks ${p.checks}` : "no checks yet"}${p.release === "fail" ? " · release checks failed" : ""} · ${review}${p.waits && p.waits.length ? ` · waits on ${p.waits.join(", ")}` : ""}`, 2));
   }
   if (!open.length) bl.push(line("none", 2));
   const ready = [], waiting = [];
@@ -358,7 +360,7 @@ function buildBoard(facts, opts) {
     builds: {
       building: open.map((p) => {
         return { brief: p.brief, name: briefName(p.brief, p), pr: p.number, draft: !!p.draft, checks: p.checks || "none", review: p.review || null,
-          sync: p.sync || null, state: buildState(p), version: null, next: nextOf(p), waitsOn: p.waits && p.waits.length ? p.waits : null, size: sizeOf(p),
+          sync: p.sync || null, release: p.release || null, state: buildState(p), version: null, next: nextOf(p), waitsOn: p.waits && p.waits.length ? p.waits : null, size: sizeOf(p),
           play: `https://productofdefiance.github.io/Flagfall/pr/${p.number}/` };
       }),
       waiting: nums.map((n) => {
@@ -549,6 +551,8 @@ function gather(opts) {
           rec.checks = !c ? (runs.some((r) => r.status !== "completed") ? "running" : "none")
             : c.status !== "completed" ? "running" : c.conclusion === "success" ? "pass" : "fail";
         } catch (e) { rec.checks = "unknown"; }
+        // Brief 031-2: the latest release run the lab posted on it (its machine-readable checks line).
+        try { rec.release = RF.latestRelease(api(`issues/${p.number}/comments?per_page=100`, true).flat().filter((c) => c.user && c.user.login === RF.LAB_BOT).map((c) => c.body || "")); } catch (e) { rec.release = null; }
         const labels = (p.labels || []).map((l) => l.name);
         rec.review = labels.includes("review: hold") ? "hold" : labels.includes("review: merge") ? "merge" : null;
         // Needs sync (Brief 023): GitHub's mergeable (worked out lazily: ask once more after a short wait if unknown),

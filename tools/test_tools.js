@@ -126,6 +126,7 @@ brief("070", "YY", "board/engine.js"); brief("071", "ZZ", "board/app.js"); brief
   const b1 = RF.backlog(tmp, none, "main");
   g("checkout", "-qb", "lab/20261128-x", "main");
   write(`results/${b1.play.version}/2026-11-28_release_x/run.json`, JSON.stringify({ id: "2026-11-28_release_x", kind: "release", version: b1.play.version, extra: { game_key: b1.play.key } }));
+  write(`results/${b1.play.version}/2026-11-28_release_x/tables/checks.csv`, "check,outcome\nrules,success\n");   // Brief 031-2: a passed run
   g("add", "-A"); g("commit", "-qm", "Lab results (open pull request)"); g("checkout", "-q", "main");
   const again = RF.backlog(tmp, none, "main");
   const b2 = RF.backlog(tmp, none, "main", RF.pending(tmp, ["lab/20261128-x"], "main"));
@@ -134,7 +135,7 @@ brief("070", "YY", "board/engine.js"); brief("071", "ZZ", "board/app.js"); brief
   g("branch", "-D", "lab/20261128-x");
 }
 const results = path.join(tmp, "results"); fs.mkdirSync(results, { recursive: true });
-const file = (version, key) => { const dir = path.join(results, version, `2026-11-28_release_${version}`); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "run.json"), JSON.stringify({ id: `2026-11-28_release_${version}`, kind: "release", version, extra: { game_key: key } })); };
+const file = (version, key) => { const dir = path.join(results, version, `2026-11-28_release_${version}`); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "run.json"), JSON.stringify({ id: `2026-11-28_release_${version}`, kind: "release", version, extra: { game_key: key } })); fs.mkdirSync(path.join(dir, "tables")); fs.writeFileSync(path.join(dir, "tables", "checks.csv"), "check,outcome\nrules,success\n"); };
 const steps = [];
 for (let i = 0; i < 4; i++) {
   const b = RF.backlog(tmp, results, "main");
