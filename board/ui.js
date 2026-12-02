@@ -317,6 +317,29 @@
   /** The Lineup row's numbers: "HP 20 · Str 10 · Range 1 · Move 3" (Anti-Cavalry: "Reach 2"). */
   const lineupStats = (c) => { const r = rangeStat(c); return `HP ${fmt(c.hp)} · Str ${fmt(c.str)} · ${r.label} ${fmt(r.val)} · Move ${fmt(c.cap)}`; };
 
-  const api = { specialSheet, phoneSpecialStats, pullPreview, specialAbout, specialNote, specialPreview, say, BANNED, unitName, whose, outcomeSegments, pct1, changeTone, attackPreview, typeOf, classOf, rangeStat, cardSections, cardTypeLine, lineupStats };
+  // ---------- The bot's turn (Brief 034, Approved UI v9) ----------
+  /** The word in "North is scheming". One line to change; the first entry is always used. A later pick per turn must
+      never draw from the match's dice. */
+  const BOT_THINKING_WORDS = ["scheming"];
+  const botThinking = (name) => `${name} is ${BOT_THINKING_WORDS[0]}`;
+  const PLAN_RE = /\s*\(plan: (\d+) steps? left\)\s*$/;
+  /** The bot's reason as the board shows it: without " (plan: N steps left)". The saved reason keeps it. */
+  const botReasonShown = (r) => String(r || "").replace(PLAN_RE, "");
+  /** N from a reason's "(plan: N steps left)" (N counts the action it came with), or null when it has none. */
+  function planLeft(r) { const m = PLAN_RE.exec(String(r || "")); return m ? +m[1] : null; }
+  /** The turn line's fill, 0 to 1 (Brief 034 §3.2, §3.3). `moves`: the bot's actions this turn in order, each
+      { p: actions played this turn including it, reason }. After an action that reported N steps left, the fill is
+      P / (P + N − 1); it never goes backward, and a reason without a count leaves it where it was. */
+  function turnFill(moves) {
+    let f = 0;
+    for (const m of moves || []) {
+      const n = planLeft(m.reason);
+      if (n === null || !(m.p > 0)) continue;
+      f = Math.max(f, Math.min(1, m.p / (m.p + n - 1)));
+    }
+    return f;
+  }
+
+  const api = { BOT_THINKING_WORDS, botThinking, botReasonShown, planLeft, turnFill, specialSheet, phoneSpecialStats, pullPreview, specialAbout, specialNote, specialPreview, say, BANNED, unitName, whose, outcomeSegments, pct1, changeTone, attackPreview, typeOf, classOf, rangeStat, cardSections, cardTypeLine, lineupStats };
   if (typeof module !== "undefined") module.exports = api; else root.GGUi = api;
 })(this);
