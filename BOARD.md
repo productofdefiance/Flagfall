@@ -1,4 +1,4 @@
-STATUS · updated 1 Dec 2026, 6:48 pm ET
+STATUS · updated 1 Dec 2026, 7:02 pm ET
 
 VERSION
   On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
@@ -6,8 +6,8 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: 4 jobs waiting, oldest 33 min · lab using 3 of 20
-  nightly v3.20.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 30 Nov
+  Queue: 4 jobs waiting, oldest 47 min · lab using 1 of 20
+  none
 
 FLAGS (open, newest first)
   ! F028-4 · ASK · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…
@@ -28,9 +28,9 @@ BUILDS
   Building
     none
   Ready to start
-    012 Cavalry
+    033 Work cap
   Waiting
-    none
+    012 Cavalry ← 033
   Merged (last 3)
     030 Game start · v3.21.00 · 1 Dec
     032 Version follow ups · v3.20.02 · 28 Nov
