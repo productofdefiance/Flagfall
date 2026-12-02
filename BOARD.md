@@ -31,7 +31,7 @@ BUILDS
   Ready to start
     035 Format from match
   Waiting
-    012 Cavalry ← 033, 034
+    012 Cavalry ← 033, 034, 035
   Merged (last 3)
     031-2 Failed release run · 1 Dec
     030 Game start · v3.21.00 · 1 Dec
@@ -42,6 +42,7 @@ CHATS
     FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?
     FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?
     FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec
+    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec
   Closed (last 5)
     FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…
     FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…
