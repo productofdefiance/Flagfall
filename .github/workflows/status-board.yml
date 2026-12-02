@@ -67,6 +67,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           # A run started by hand or by the page's Refresh button always publishes, so the "Updated" time moves (Brief 023).
           STATUS_FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+          # Brief 036 (F027-1): the lab key's expiry date (a repository variable, not a secret): the board warns from
+          # 30 days before it.
+          LAB_TOKEN_EXPIRES: ${{ vars.LAB_TOKEN_EXPIRES }}
         run: |
           node sims/status/board.js status-out > result.txt
           cat result.txt >> "$GITHUB_OUTPUT"

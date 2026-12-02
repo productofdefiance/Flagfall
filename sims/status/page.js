@@ -112,6 +112,13 @@
     return '<div class="qrow">' + mark + '<span>' + esc(q.text) + "</span></div>";
   }
 
+  /** Brief 036 (F027-1): the lab key's expiry, from 30 days before the date. */
+  function renderLabKey(d) {
+    var k = d.labKey;
+    if (!k) return "";
+    return '<div class="qrow">' + pill(k.state === "expired" ? "broken" : "heads", k.state === "expired" ? "Lab key expired" : "Renew soon") + '<span>' + esc(k.text) + "</span></div>";
+  }
+
   function renderBuilds(d) {
     var B = d.builds || {}, bl = B.building || [], wl = B.waiting || [], ml = B.merged || [];
     var note = stateCounts(bl).map(function (s) { return countWord(s.state, s.n); });
@@ -268,7 +275,7 @@
       '<button type="button" class="btn dark" data-act="refresh"' + (ui.button ? " disabled" : "") + ">" + svg("refresh", null, 16) + esc(ui.button || "Refresh") + "</button></div>" +
       '<div class="hlinks">' + (ui.note ? '<span role="status">' + esc(ui.note) + "</span> " : "") +
       '<a href="#setup" data-act="setup">' + (ui.hasKey ? "Refresh settings" : "Set up one-tap rebuild") + "</a></div></div></div></header>";
-    return head + '<main class="mn">' + (ui.setupOpen ? renderSetup(ui) : "") + renderTiles(d) + renderQueue(d) +
+    return head + '<main class="mn">' + (ui.setupOpen ? renderSetup(ui) : "") + renderTiles(d) + renderLabKey(d) + renderQueue(d) +
       '<div class="cols">' + renderBuilds(d) + '<div class="side">' + renderResults(d) + renderChats(d) + "</div></div>" +
       renderFlags(d, ui) + renderKey() + "</main>";
   }

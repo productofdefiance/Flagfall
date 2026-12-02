@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-01_release_release-v3-21-00",
+ "kind": "release",
+ "version": "v3.21.00",
+ "build": 28,
+ "commit": "5a73feb89874520175d41d23f54f8657c3a059f7",
+ "brief": null,
+ "question": "v3.21.00's final exam: how do games end with the default brain (Brain 8 (safe approach)) against itself, newest rule set v3.10, 1,000 games per format?",
+ "tags": [
+  "release",
+  "brain8",
+  "v3.10"
+ ],
+ "trigger": "day",
+ "started": "2026-12-01T23:15:15.000Z",
+ "finished": "2026-12-02T04:01:06.710Z",
+ "games": 2000,
+ "seed_from": "tests/rng.js lab:release-v3-21-00:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "5v5",
+    "a": "brain8",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "7v7",
+    "a": "brain8",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 1000
+   }
+  ],
+  "measures": [
+   "play",
+   "evade",
+   "light",
+   "clock"
+  ]
+ },
+ "failed": null,
+ "extra": {
+  "extra": {
+   "previous_version": null,
+   "game_key": "d0101f13c6368942",
+   "why": "v3.21.00 has no release run yet"
+  },
+  "previous_version": null,
+  "game_key": "d0101f13c6368942",
+  "why": "v3.21.00 has no release run yet"
+ },
+ "answer": "5v5: mirror, 26.4% ended on the turn limit, A/B 480–498; 7v7: mirror, 14.6% ended on the turn limit, A/B 482–502."
+}
