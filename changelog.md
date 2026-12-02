@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v3.22.01 | v3.10 | Brain 8 | v9 | 30 |
 | v3.22.00 | v3.10 | Brain 8 | v9 | 29 |
 | v3.21.00 | v3.10 | Brain 8 | v8 | 28 |
 | v3.20.02 | v3.10 | Brain 8 | v7 | 27 |
@@ -31,6 +32,19 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v3.22.01 · Build 30 — Brief 035 · Format from the match (2026-12-02)
+
+A fix; no rule, brain or screen change (rule set v3.10 stays the newest).
+
+**What the Editor will notice**
+- A squad that starts short (after the warning) now plays on its format's own field, with its turn limit and deploy area. Before, a 7v7 game with North one unit short played on the old oval with 25 turns.
+- Nothing else changes: every saved game, watch link and lab game replays as it was played, even one played short on the old field.
+
+**Behind the scenes**
+- Every place that reads Command (the turn start, the enemy preview, the bot, the top bar and the start cover) reads it through one function, ready for Command per format (Brief 012).
+- Rule sets may carry a turn limit for 9v9 and 13v13; no preset does yet.
+- The squad fixer and Random count unit cap, so a 2-UC unit can't leave a bot's squad short. With every card 1 UC (every preset today) Random draws exactly what it drew before.
 
 ## No game version · Build 29 — Brief 037 · Lab: a Trends tab on the status page (2026-12-02)
 

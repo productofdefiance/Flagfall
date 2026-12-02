@@ -92,8 +92,10 @@
   }
   /** The field this match plays on (st.field is set only by rule sets with switch `fields`). */
   const fieldOf = (st) => (st && st.field && FIELDS[st.field]) || LEGACY;
-  /** Unit cap per side of this match (North's lineup; both sides field the same size). */
-  const matchSize = (st) => st.units.filter((u) => u.team === "N").reduce((s, u) => s + (st.rs.cards[u.card].beings || 1), 0);
+  /** Unit cap per side of this match: the format chosen (st.size, Brief 035) when the match was started with one, else
+      North's lineup (both sides field the same size). Matches started before Brief 035 have no st.size, so they replay
+      exactly as they were played, even one played short on the wrong field. */
+  const matchSize = (st) => (st.size ? st.size : st.units.filter((u) => u.team === "N").reduce((s, u) => s + (st.rs.cards[u.card].beings || 1), 0));
   /** Deploy radius for a format. v3.8 (fields): 5v5 has its own (game.deployRadius5, Game Laws 2.5); anything else, and
       every older rule set, uses deployRadius. */
   function deployRadiusFor(rs, size) {
@@ -580,7 +582,7 @@
     const u = unitByUid(st, uid);
     if (!u || u.hp <= 0 || !u.hex) return null;
     const s = cloneLite(st), su = unitByUid(s, uid);
-    s.toMove = u.team; s.cmd = s.rs.game.command;
+    s.toMove = u.team; s.cmd = commandFor(st, u.team, "full");
     Object.assign(su, { stam: nextStamina(st, u), braced: false, done: false, moved: 0, zmode: null, tackled: false, evadeFrom: null, evadeMoved: false, spearTaken: false });
     const moves = {}, rm = reachMap(s, su);
     for (const h in rm) moves[h] = rm[h].mode;
@@ -1015,7 +1017,7 @@
   function startTurn(st, team) {
     st.toMove = team;
     if (sw(st, "spearOnArrival")) for (const u of alive(st)) u.spearTaken = false;   // v3.6: at most one set spear per unit per turn
-    st.cmd = st.turn === 1 && team === st.first ? st.rs.game.firstTurnCommand : st.rs.game.command;
+    st.cmd = commandFor(st, team);
     for (const u of alive(st)) {
       if (u.team !== team) continue;
       u.wasBraced = !!u.braced;
@@ -1068,14 +1070,23 @@
       every older rule set, uses turnLimit. */
   function turnLimitFor(rs, size) {
     const g = rs.game;
+    // Brief 035: a rule set that carries turnLimit9 / turnLimit13 uses them at that size (no preset has them yet).
+    if ((size === 9 || size === 13) && g["turnLimit" + size] !== undefined) return g["turnLimit" + size];
     if (!(rs.switches && rs.switches.turnLimitByFormat)) return g.turnLimit;
     return (size === 5 && g.turnLimit5) || (size === 7 && g.turnLimit7) || g.turnLimit;
   }
   /** The turn limit of this match. */
-  function turnLimit(st) {
-    if (!sw(st, "turnLimitByFormat")) return st.rs.game.turnLimit;
-    const size = st.units.filter((u) => u.team === "N").reduce((s, u) => s + (card(st, u).beings || 1), 0);
-    return turnLimitFor(st.rs, size);
+  function turnLimit(st) { return turnLimitFor(st.rs, matchSize(st)); }
+  /** Brief 035: the one reader of Command. The Command `team` gets for its turn: the first player's turn-1 Command on
+      the first turn, else the per-turn Command. `which` asks for one of the two outright: "full" (the per-turn
+      Command) or "first" (the first player's turn-1 Command). A rule set may carry per-format keys
+      (command5/7/9/13, firstTurnCommand5/7/9/13); they are read when the match is that size, else command and
+      firstTurnCommand as before. No preset has the per-format keys yet. */
+  function commandFor(st, team, which) {
+    const g = st.rs.game, size = matchSize(st);
+    const first = which === "first" || (which !== "full" && st.turn === 1 && team === st.first);
+    const key = first ? "firstTurnCommand" : "command";
+    return g[key + size] !== undefined ? g[key + size] : g[key];
   }
 
   function endTurn(st) {
@@ -1127,6 +1138,7 @@
         if (rs.switches && rs.switches.specials && c.special) st.units[st.units.length - 1].sp = "unused";   // v3.7
       }
     }
+    if (opts.size) st.size = opts.size;   // Brief 035: the format chosen; a match without it sizes itself from North's lineup
     if (rs.switches && rs.switches.fields) st.field = fieldFor(rs, matchSize(st)).id;   // v3.8: the format's own field
     Object.defineProperty(st, "events", { value: [], writable: true, enumerable: false, configurable: true });   // Brief 018 §10.8
     return st;
@@ -1417,6 +1429,6 @@
      saved matches. Code that works on a match reads the match's field instead: fieldOf(st). */
   const { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, flagBetween, arcOf, hexBehind, lineBetween } = LEGACY;
   const api = { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, deployZone, FIELDS, fieldOf, fieldFor, deployRadiusFor, matchSize, foeOf, clone, card, alive, unitByUid,
-    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, nextStamina, breakdown, applyDie, beingsLost, capOf, fmt, d6 };
+    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, nextStamina, breakdown, applyDie, beingsLost, capOf, fmt, d6 };
   if (typeof module !== "undefined") module.exports = api; else root.GGEngine = api;
 })(this);
