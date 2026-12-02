@@ -49,4 +49,7 @@ jobs:
       - name: Set waits-on on every open pull request
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node tools/waits-on.js --all | tee -a "$GITHUB_STEP_SUMMARY"
+        # Brief 036-2: the job fails when the script fails (before, tee hid it: no status posted, job green).
+        run: |
+          set -o pipefail
+          node tools/waits-on.js --all | tee -a "$GITHUB_STEP_SUMMARY"

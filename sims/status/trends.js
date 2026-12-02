@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Trends (Brief 037): every merged version's release run as one point, per format, so the status page's Trends tab and
-   BOARD.md's TRENDS section show how games end version by version, and which moves are bigger than the noise.
+/* Trends (Brief 037, judged over stretches since Brief 037-2): every merged version's release run as one point, per
+   format, so the status page's Trends tab and BOARD.md's TRENDS section show how games end version by version.
    - Reads the release run folders in results/ (index.csv rows of kind `release`) and the `same games as` rows
      (results/same.csv), through a reader, so the status build reads main through git and the test reads the files.
    - A run's version comes from its id (`release-v3-15-00` is v3.15.00), never from index.csv's `version` column or the
@@ -8,19 +8,28 @@
      v3.16.00, v3.19.00's under v3.20.00).
    - Numbers are worked out from each run's games.csv with the lab's own definitions (sims/lab/merge.js, outcomes()), so
      they match the run's SUMMARY.md key table.
-   - Real or noise: a change from the previous version in the same format counts as real when it is more than 2 standard
-     errors of the difference of two independent samples (each release run has its own seeds).
-   Run alone: node sims/status/trends.js [results folder]   (prints the rows as JSON; default ./results)
+   - Judging (Brief 037-2). A stretch is a run of consecutive versions with the same rule set and default brain in a
+     format. Within a stretch a version is judged against the pooled other versions of its stretch: marked "outside"
+     beyond 3 standard errors, or "drifting" when three versions in a row each sit more than 1.5 standard errors the same
+     way. At a new rule set or brain the step is judged stretch against stretch (pooled), at 3 standard errors: "game
+     changed". One run is never a finding on its own.
+   - The bot's side-turn (Brief 037-2): median and 95th percentile of the positions scored per side-turn, from the lab's
+     per-game histograms (sims/lab/sideturn.js), judged like the rest; the worst side-turn is listed, never judged (one
+     game's maximum); milliseconds are shown as a guide ("lab machine"), never judged.
+   Run alone: node sims/status/trends.js [top of a clone]   (prints the rows as JSON)
    Node 20, no packages. */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
+const ST = require("../lab/sideturn.js");
 
 const REPO_TREE = "https://github.com/productofdefiance/Flagfall/tree/main/results/";
+const OUTSIDE = 3, DRIFT = 1.5, DRIFT_RUN = 3;   // standard errors; versions in a row
 
-/** The measures, in table order. kind: share (a fraction of n games), mean (per game, with its spread), ms (lab machine
-    time: no noise test, the machine differs from run to run). head: the four the Editor reads first. */
+/** The measures, in table order. kind: share (a fraction of n games), mean (per game, with its spread), quant (a quantile
+    of every bot side-turn's positions), max (the worst side-turn: listed, never judged), ms (lab machine time: shown,
+    never judged). head: the tiles, in order. */
 const MEASURES = [
   { key: "ko", label: "KO/TKO wins", kind: "share" },
   { key: "tiebreak", label: "Tiebreak wins", short: "Tiebreak", kind: "share", head: 3 },
@@ -33,9 +42,14 @@ const MEASURES = [
   { key: "avg_turn", label: "Average turn", short: "Avg turn", kind: "mean" },
   { key: "first_mover", label: "First mover's share of decisive", short: "First mover", kind: "share", n: "decisive", head: 2 },
   { key: "first_contact", label: "First contact turn", short: "First contact", kind: "mean" },
-  { key: "bot_median", label: "Bot side-turn, median game (lab machine)", short: "Bot turn, median", kind: "ms" },
-  { key: "bot_worst", label: "Worst bot side-turn (lab machine)", short: "Worst bot turn", kind: "ms", head: 4 }
+  { key: "pos_median", label: "Bot side-turn, median (positions)", short: "Bot turn, median", kind: "quant", p: 0.5, head: 4, ms: "ms_median" },
+  { key: "pos_p95", label: "Bot side-turn, 95th percentile (positions)", short: "Bot turn, 95th", kind: "quant", p: 0.95, ms: "ms_p95" },
+  { key: "pos_worst", label: "Bot side-turn, worst (positions)", short: "Bot turn, worst", kind: "max", head: 5, ms: "ms_worst" },
+  { key: "ms_median", label: "Bot side-turn, median (ms, lab machine)", short: "Median ms", kind: "ms" },
+  { key: "ms_p95", label: "Bot side-turn, 95th percentile (ms, lab machine)", short: "95th ms", kind: "ms" },
+  { key: "ms_worst", label: "Bot side-turn, worst (ms, lab machine)", short: "Worst ms", kind: "ms" }
 ];
+const JUDGED = (m) => m.kind === "share" || m.kind === "mean" || m.kind === "quant";
 
 // ---------- small helpers ----------
 
@@ -81,15 +95,19 @@ function brainName(id) { const m = /^brain(\d+)$/i.exec(String(id || "")); retur
 const r4 = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 10000) / 10000);
 const r2 = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 100) / 100);
 const num = (s) => (s === "" || s == null ? null : Number(s));
+function sd(xs) {
+  const m = xs.reduce((a, b) => a + b, 0) / xs.length;
+  return Math.sqrt(xs.reduce((a, b) => a + (b - m) * (b - m), 0) / (xs.length - 1));
+}
 
 // ---------- one run ----------
 
 /** The numbers for one format's games (rows of games.csv), with the lab's own definitions (sims/lab/merge.js). A column
-    the run doesn't have, or that holds no value, gives null (a gap), never 0. */
+    the run doesn't have, or that holds no value, gives null (a gap), never 0. Per-game side-turn histograms are kept
+    apart (not in the output) for pooling. */
 function summarize(rows, columns) {
   const has = (c) => columns.includes(c);
   const ok = rows.filter((r) => !r.error);
-  const n = ok.length;
   const c = (f) => ok.filter(f).length;
   const share = (k, d) => (d ? k / d : null);
   const o = { games: rows.length };
@@ -101,7 +119,6 @@ function summarize(rows, columns) {
   for (const k of ["holder_ko", "pull_ko", "tko"]) o[k] = has("end") ? r4(share(c((r) => r.end === k), rows.length)) : null;
   o.turn_limit = has("turn_limit") ? r4(share(c((r) => r.end !== "unfinished" && Number(r.turn_limit) === 1), rows.length)) : null;
   o.pull = has("pulls") ? r4(share(c((r) => Number(r.pulls) > 0), rows.length)) : null;
-  // Average turn (merge.js: over every game but errors), with its spread for the noise test.
   const turns = ok.map((r) => num(r.turns)).filter((x) => x != null);
   o.avg_turn = turns.length ? +(turns.reduce((a, b) => a + b, 0) / turns.length).toFixed(2) : null;   // as merge.js rounds it
   o.avg_turn_sd = turns.length > 1 ? r2(sd(turns)) : null;
@@ -114,21 +131,22 @@ function summarize(rows, columns) {
   o.first_contact = fc.length ? r2(fc.reduce((a, b) => a + b, 0) / fc.length) : null;
   o.first_contact_sd = fc.length > 1 ? r2(sd(fc)) : null;
   o.first_contact_n = fc.length || null;
-  // Bot side-turn time on the lab machine: the median game's average side-turn, and the worst single side-turn.
-  if (has("bot_ms") && has("bot_turns")) {
-    const per = ok.map((r) => { const t = num(r.bot_turns), ms = num(r.bot_ms); return t > 0 && ms != null ? ms / t : null; }).filter((x) => x != null).sort((a, b) => a - b);
-    o.bot_median = per.length ? Math.round(per.length % 2 ? per[(per.length - 1) / 2] : (per[per.length / 2 - 1] + per[per.length / 2]) / 2) : null;
-  } else o.bot_median = null;
-  if (has("bot_ms_max_turn")) {
-    const w = ok.map((r) => num(r.bot_ms_max_turn)).filter((x) => x != null);
-    o.bot_worst = w.length ? Math.max(...w) : null;
-  } else o.bot_worst = null;
-  void n;
+  // The bot's side-turns. Median and 95th from the per-game histograms (Brief 037-2 on); worst from the per-game maximum.
+  const posCells = has("bot_pos_hist") ? ok.map((r) => r.bot_pos_hist || "").filter(Boolean) : [];
+  const msCells = has("bot_ms_hist") ? ok.map((r) => r.bot_ms_hist || "").filter(Boolean) : [];
+  const pos = ST.sum(posCells), ms = ST.sum(msCells);
+  const q = (m, p) => { const v = ST.quantile(m, p); return v == null ? null : v; };
+  o.pos_median = ST.count(pos) ? Math.round(q(pos, 0.5)) : null;
+  o.pos_p95 = ST.count(pos) ? Math.round(q(pos, 0.95)) : null;
+  o.pos_median_se = posCells.length > 1 ? r2(ST.quantileSE(posCells, 0.5)) : null;
+  o.pos_p95_se = posCells.length > 1 ? r2(ST.quantileSE(posCells, 0.95)) : null;
+  const worst = (col) => { if (!has(col)) return null; const w = ok.map((r) => num(r[col])).filter((x) => x != null); return w.length ? Math.max(...w) : null; };
+  o.pos_worst = worst("bot_positions_max_turn");
+  o.ms_median = ST.count(ms) ? r2(q(ms, 0.5)) : null;
+  o.ms_p95 = ST.count(ms) ? r2(q(ms, 0.95)) : null;
+  o.ms_worst = worst("bot_ms_max_turn");
+  Object.defineProperty(o, "_pos", { value: posCells, enumerable: false });   // for pooling; never written out
   return o;
-}
-function sd(xs) {
-  const m = xs.reduce((a, b) => a + b, 0) / xs.length;
-  return Math.sqrt(xs.reduce((a, b) => a + (b - m) * (b - m), 0) / (xs.length - 1));
 }
 /** Every format in one run's games.csv text: { "5v5": numbers, "7v7": numbers }. */
 function summarizeRun(gamesCsv) {
@@ -142,46 +160,135 @@ function summarizeRun(gamesCsv) {
   return out;
 }
 
-// ---------- real or noise ----------
+// ---------- pooling and judging ----------
 
-/** Two independent shares p1 (of n1 games) and p2 (of n2): the change, its standard error, and whether it is real
-    (more than 2 standard errors). */
+/** Two independent shares p1 (of n1 games) and p2 (of n2): the change, its standard error, and z. */
 function realOrNoise(p1, n1, p2, n2) {
   if (p1 == null || p2 == null || !n1 || !n2) return null;
   const se = Math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2);
   const diff = p2 - p1;
-  return { diff, se, real: se > 0 ? Math.abs(diff) > 2 * se : diff !== 0 };
+  return { diff, se, z: se > 0 ? diff / se : 0, real: se > 0 ? Math.abs(diff) > 2 * se : diff !== 0 };
 }
-/** The same for two means (with their spreads and sample sizes). */
-function realOrNoiseMean(m1, s1, n1, m2, s2, n2) {
-  if (m1 == null || m2 == null || s1 == null || s2 == null || !n1 || !n2) return null;
-  const se = Math.sqrt(s1 * s1 / n1 + s2 * s2 / n2);
-  const diff = m2 - m1;
-  return { diff, se, real: se > 0 ? Math.abs(diff) > 2 * se : diff !== 0 };
-}
-/** One measure's standard error at one point (for the ±2 standard error band). null when it has none. */
-function seOf(m, f) {
-  if (!f || f[m.key] == null) return null;
-  if (m.kind === "share") { const n = m.n === "decisive" ? f.decisive : f.games; return n ? Math.sqrt(f[m.key] * (1 - f[m.key]) / n) : null; }
+/** The n behind one measure at one point. */
+function nOf(m, f) { return m.n === "decisive" ? f.decisive : m.key === "first_contact" ? f.first_contact_n : f.games; }
+/** Several points pooled for one measure: { value, se } (their games together). null when none has the number. */
+function pool(m, points) {
+  const ps = points.filter((f) => f && f[m.key] != null && nOf(m, f));
+  if (!ps.length) return null;
+  if (m.kind === "share") {
+    const N = ps.reduce((a, f) => a + nOf(m, f), 0), k = ps.reduce((a, f) => a + f[m.key] * nOf(m, f), 0), p = k / N;
+    return { value: p, se: Math.sqrt(p * (1 - p) / N), n: N };
+  }
   if (m.kind === "mean") {
-    const s = f[`${m.key}_sd`], n = m.key === "first_contact" ? f.first_contact_n : f.games;
-    return s != null && n ? s / Math.sqrt(n) : null;
+    const N = ps.reduce((a, f) => a + nOf(m, f), 0);
+    const mean = ps.reduce((a, f) => a + f[m.key] * nOf(m, f), 0) / N;
+    const sds = ps.map((f) => f[`${m.key}_sd`]);
+    if (sds.some((s) => s == null)) return null;
+    return { value: mean, se: Math.sqrt(ps.reduce((a, f, i) => a + nOf(m, f) * sds[i] * sds[i], 0)) / N, n: N };
+  }
+  if (m.kind === "quant") {
+    const cells = ps.flatMap((f) => f._pos || []);
+    if (cells.length < 2) {   // no histograms kept (a point built from stored numbers): fall back on its own se
+      if (ps.length !== 1 || ps[0][`${m.key}_se`] == null) return null;
+      return { value: ps[0][m.key], se: ps[0][`${m.key}_se`], n: ps[0].games };
+    }
+    const v = ST.quantile(ST.sum(cells), m.p), se = ST.quantileSE(cells, m.p);
+    return v == null || se == null ? null : { value: v, se, n: cells.length };
   }
   return null;
 }
-/** The change in one measure between two points of the same format. */
-function compare(m, a, b) {
-  if (!a || !b || a[m.key] == null || b[m.key] == null) return null;
-  let t = null;
-  if (m.kind === "share") {
-    const n1 = m.n === "decisive" ? a.decisive : a.games, n2 = m.n === "decisive" ? b.decisive : b.games;
-    t = realOrNoise(a[m.key], n1, b[m.key], n2);
-  } else if (m.kind === "mean") {
-    const nk = m.key === "first_contact" ? "first_contact_n" : "games";
-    t = realOrNoiseMean(a[m.key], a[`${m.key}_sd`], a[nk], b[m.key], b[`${m.key}_sd`], b[nk]);
+/** The standard error of the difference between two pools. Shares: the classic two-share test (the two pooled together
+    under "no change": sqrt(P(1-P)(1/n1 + 1/n2))). Means and quantiles: the two standard errors combined. */
+function diffSE(m, a, b) {
+  if (m.kind === "share") { const P = (a.value * a.n + b.value * b.n) / (a.n + b.n); return Math.sqrt(P * (1 - P) * (1 / a.n + 1 / b.n)); }
+  return Math.sqrt(a.se * a.se + b.se * b.se);
+}
+/** One version's number against a pool: the change and z (the difference over its standard error). */
+function against(m, point, pl) {
+  const own = pool(m, [point]);
+  if (!own || !pl) return null;
+  const se = diffSE(m, own, pl);
+  const diff = own.value - pl.value;
+  return { diff: m.kind === "share" ? r4(diff) : r2(diff), z: se > 0 ? r2(diff / se) : 0 };
+}
+
+/** The stretches of one format, in order: [{ rules, brain, versions: [points], real: [points with their own run] }]. */
+function stretchesOf(versions, f) {
+  const out = [];
+  for (const p of versions) {
+    if (!p.formats[f]) continue;
+    const last = out[out.length - 1];
+    if (!last || last.rules !== p.rules || last.brain !== p.brain) out.push({ rules: p.rules, brain: p.brain, versions: [], real: [] });
+    out[out.length - 1].versions.push(p);
+    if (!p.same) out[out.length - 1].real.push(p);
   }
-  if (t) return { diff: m.kind === "share" ? r4(t.diff) : r2(t.diff), real: t.real };
-  return { diff: m.kind === "ms" ? b[m.key] - a[m.key] : r2(b[m.key] - a[m.key]), real: null };   // ms: no noise test
+  return out;
+}
+
+/** Judge every version in every format: p.j[f][key] = { vs, diff, z, mark } within its stretch (mark: "outside",
+    "drifting" or null; null entry when the stretch has no other version), and p.step[f][key] at the first version of a
+    stretch after another (stretch against stretch: { from, diff, z, real, single }). Returns the stretches drawn on the
+    charts: per format, [{ from, to, rules, brain, versions, n, pooled: { key: { value, band } } }]. */
+function judge(versions, formats) {
+  const drawn = {};
+  for (const f of formats) {
+    const ss = stretchesOf(versions, f);
+    drawn[f] = [];
+    ss.forEach((s, si) => {
+      const pooled = {};
+      for (const m of MEASURES) {
+        if (!JUDGED(m)) continue;
+        const pts = s.real.filter((p) => p.formats[f][m.key] != null);
+        // Within the stretch: each version against the pooled others. First pass: who is outside. Second pass: the rest
+        // again, leaving the outside ones out of the pools, so one far-out run can't make its neighbours look like a drift.
+        const judgeOne = (p, skip) => {
+          const others = pts.filter((q) => q !== p && !skip.has(q)).map((q) => q.formats[f]);
+          const pl = others.length ? pool(m, others) : null;
+          const a = pl ? against(m, p.formats[f], pl) : null;
+          return a ? { vs: m.kind === "share" ? r4(pl.value) : r2(pl.value), diff: a.diff, z: a.z, mark: Math.abs(a.z) > OUTSIDE ? "outside" : null } : null;
+        };
+        const pass1 = new Map(pts.map((p) => [p, judgeOne(p, new Set())]));
+        const out = new Set(pts.filter((p) => pass1.get(p) && pass1.get(p).mark));
+        const zs = [];
+        for (const p of pts) {
+          const j = out.has(p) ? pass1.get(p) : (out.size ? judgeOne(p, out) : pass1.get(p));
+          p.j[f] = p.j[f] || {};
+          p.j[f][m.key] = j && !out.has(p) && j.mark ? Object.assign(j, { mark: null }) : j;   // second pass: no new "outside"
+          zs.push(j && !out.has(p) ? j.z : null);
+        }
+        // Drifting: DRIFT_RUN versions in a row, each more than DRIFT standard errors the same way.
+        for (let i = 0; i + DRIFT_RUN <= zs.length; i++) {
+          const run = zs.slice(i, i + DRIFT_RUN);
+          if (run.every((z) => z != null && z > DRIFT) || run.every((z) => z != null && z < -DRIFT)) {
+            for (let k = i; k < i + DRIFT_RUN; k++) if (!pts[k].j[f][m.key].mark) pts[k].j[f][m.key].mark = "drifting";
+          }
+        }
+        // The band drawn: where one more run of this stretch would land by chance (3 standard errors of the difference).
+        const all = pool(m, pts.map((p) => p.formats[f]));
+        if (all && pts.length > 1) {
+          // One typical run of the stretch (its average size and spread), against the whole stretch.
+          const ones = pts.map((p) => pool(m, [p.formats[f]])).filter(Boolean);
+          const one = { value: all.value, n: ones.reduce((a, x) => a + x.n, 0) / ones.length, se: ones.reduce((a, x) => a + x.se, 0) / ones.length };
+          pooled[m.key] = { value: m.kind === "share" ? r4(all.value) : r2(all.value), band: r4(OUTSIDE * diffSE(m, one, all)) };
+        } else if (all) pooled[m.key] = { value: m.kind === "share" ? r4(all.value) : r2(all.value), band: null };
+        // At the marker: this stretch against the one before, pooled.
+        const prev = si > 0 ? ss[si - 1] : null;
+        const first = s.real[0];
+        if (prev && first && prev.real.length) {
+          const a = pool(m, pts.map((p) => p.formats[f])), b = pool(m, prev.real.map((p) => p.formats[f]).filter((x) => x[m.key] != null));
+          if (a && b) {
+            const se = diffSE(m, a, b), diff = a.value - b.value;
+            first.step[f] = first.step[f] || {};
+            first.step[f][m.key] = { from: `${prev.versions[0].version}–${prev.versions[prev.versions.length - 1].version}`, diff: m.kind === "share" ? r4(diff) : r2(diff),
+              z: se > 0 ? r2(diff / se) : 0, real: se > 0 && Math.abs(diff) > OUTSIDE * se, single: pts.length === 1 };
+          }
+        }
+      }
+      drawn[f].push({ from: s.versions[0].version, to: s.versions[s.versions.length - 1].version, rules: s.rules, brain: s.brain,
+        versions: s.versions.length, runs: s.real.length, pooled });
+    });
+  }
+  return drawn;
 }
 
 // ---------- what each version is ----------
@@ -220,7 +327,6 @@ function versionMeta(changelogMd, history, changelogFiles) {
     if (e.rules) o.rules = e.rules;
     if (e.brain) o.brain = e.brain;
   }
-  // A version reached by a merge with no releases file of its own keeps the build of its last merge.
   for (const e of history || []) if (e.game && e.build && meta.has(e.game) && !meta.get(e.game).build) meta.get(e.game).build = e.build;
   return meta;
 }
@@ -243,15 +349,14 @@ function buildTrends(runs, same, meta) {
     if (!Object.keys(formats).length) { unread.push({ id: r.id, why: "games.csv has no games" }); continue; }
     const mus = (r.run && r.run.settings && r.run.settings.matchups) || [];
     const mu = mus[0] || {};
-    const rows = parseCsv(r.games);
+    const rows = parseCsv(r.games.slice(0, 20000));
     const point = {
       version: v, id: r.id, path: r.path, url: r.path ? REPO_TREE + r.path : null,
       rules: mu.rules || (rows[0] && rows[0].rules) || null,
       brain: brainName(mu.a || (rows[0] && rows[0].brain_n) || ""),
       same: null, formats
     };
-    // A second release run for one version (a re-run): the later one counts.
-    const had = byVersion.get(v);
+    const had = byVersion.get(v);   // a second release run for one version (a re-run): the later one counts
     if (!had || String(r.id) > String(had.id)) byVersion.set(v, point);
   }
   for (const s of same || []) {
@@ -262,46 +367,61 @@ function buildTrends(runs, same, meta) {
   }
   const versions = [...byVersion.values()].sort((a, b) => verCmp(a.version, b.version));
   const formats = [...new Set(versions.flatMap((p) => Object.keys(p.formats)))].sort((a, b) => sizeOfLabel(a) - sizeOfLabel(b));
-  // Facts from the changelog, and what changed at each version (against the previous point: what the release run played).
   let prev = null;
   for (const p of versions) {
     const m = meta.get(p.version) || {};
     p.build = m.build || null; p.date = m.date || null; p.brief = m.brief || null; p.name = m.name || null;
     p.change = { rules: prev && prev.rules !== p.rules ? p.rules : null, brain: prev && prev.brain !== p.brain ? p.brain : null };
-    p.d = {};
-    if (!p.same) {
-      for (const f of Object.keys(p.formats)) {
-        // The previous version with its own run in this format.
-        const before = [...versions.slice(0, versions.indexOf(p))].reverse().find((q) => !q.same && q.formats[f]);
-        if (!before) continue;
-        const crossed = before.rules !== p.rules || before.brain !== p.brain;
-        const o = { from: before.version, crossed };
-        for (const ms of MEASURES) o[ms.key] = compare(ms, before.formats[f], p.formats[f]);
-        p.d[f] = o;
-      }
-    }
+    p.j = {}; p.step = {};
     prev = p;
   }
-  return { schema: 1, formats, measures: MEASURES.map((m) => Object.assign({}, m)), versions, unread };
+  const stretches = judge(versions, formats);
+  // Where the bot's numbers start (per measure, the first version with the number in any format).
+  const since = {};
+  for (const m of MEASURES) { const p = versions.find((q) => formats.some((f) => q.formats[f] && q.formats[f][m.key] != null)); since[m.key] = p ? p.version : null; }
+  return { schema: 2, formats, measures: MEASURES.map((m) => Object.assign({}, m)), rule: { outside: OUTSIDE, drift: DRIFT, driftRun: DRIFT_RUN },
+    versions, stretches, since, unread };
+}
+
+// ---------- verdicts (shared by BOARD.md; the page has its own copy in page.js) ----------
+
+/** The verdict on one version's number: { word, diff, against, marked } or null.
+    "game changed" / "first version of a new stretch" at a marker; else "outside the stretch", "drifting", "within the
+    stretch"; null for a measure that isn't judged or a version with nothing to judge against. */
+function verdictOf(p, f, key) {
+  const st = p.step && p.step[f] && p.step[f][key];
+  if (st) return { word: st.single ? (st.real ? "game changed · first version of a new stretch" : "first version of a new stretch") : st.real ? "game changed" : "new stretch, no clear step",
+    diff: st.diff, against: `the stretch ${st.from}`, marked: !!st.real };
+  const j = p.j && p.j[f] && p.j[f][key];
+  if (!j) return null;
+  return { word: j.mark === "outside" ? "outside the stretch" : j.mark === "drifting" ? "drifting" : "within the stretch", diff: j.diff, against: "its stretch", marked: !!j.mark };
 }
 
 // ---------- BOARD.md ----------
 
 const pct1 = (x) => (x == null ? "–" : `${(Math.round(x * 1000) / 10).toFixed(1)}%`);
-/** The TRENDS section: per format, the last three versions' turn-limit share and first mover's share, with any real
-    change marked (and "game changed" where the rule set or the default brain changed). At most four lines. */
+/** Positions as short text: 386, 4,210, 19.3k, 1.93M. */
+function posText(x) {
+  if (x == null) return "–";
+  if (x < 10000) return Math.round(x).toLocaleString("en-US");
+  if (x < 1e6) return `${(x / 1000).toPrecision(3)}k`;
+  return `${(x / 1e6).toPrecision(3)}M`;
+}
+/** The TRENDS section: per format, the latest version's turn-limit share and first mover's share with their verdict
+    word, and the bot's median and worst side-turn in positions once there is data. At most four lines. */
 function boardLines(trends) {
   if (!trends || !trends.versions || !trends.versions.length) return ["none"];
   const lines = [];
+  const vs = trends.versions;
   for (const f of trends.formats.slice(0, 4)) {
-    const pts = trends.versions.filter((p) => p.formats[f]).slice(-3);
-    if (!pts.length) continue;
-    const part = (key) => pts.map((p) => {
-      const d = p.d[f] && p.d[f][key];
-      const mark = d && d.real ? (p.d[f].crossed ? " (real, game changed)" : " (real)") : "";
-      return `${pct1(p.formats[f][key])}${p.same ? " (same games)" : mark}`;
-    }).join(" → ");
-    lines.push(`${f} ${pts[0].version}…${pts[pts.length - 1].version}: turn limit ${part("turn_limit")} · first mover ${part("first_mover")}`);
+    const last = [...vs].reverse().find((p) => p.formats[f]);
+    if (!last) continue;
+    const src = last.same ? vs.find((p) => p.version === last.same) || last : last;
+    const part = (key) => { const v = verdictOf(src, f, key); return `${pct1(last.formats[f][key])}${v ? ` (${v.word})` : ""}`; };
+    let line = `${f} ${last.version}${last.same ? ` (same games as ${last.same})` : ""}: turn limit ${part("turn_limit")} · first mover ${part("first_mover")}`;
+    const fx = last.formats[f];
+    if (fx.pos_median != null) line += ` · bot turn median ${posText(fx.pos_median)} / worst ${posText(fx.pos_worst)} positions`;
+    lines.push(line);
   }
   return lines.length ? lines : ["none"];
 }
@@ -342,8 +462,8 @@ function fileReader(top) {
   };
 }
 
-module.exports = { MEASURES, summarize, summarizeRun, realOrNoise, realOrNoiseMean, compare, seOf, versionOfId, formatLabel, brainName,
-  versionMeta, buildTrends, boardLines, gather, fileReader, parseCsv, verCmp };
+module.exports = { MEASURES, OUTSIDE, DRIFT, DRIFT_RUN, summarize, summarizeRun, realOrNoise, pool, against, judge, stretchesOf, verdictOf, posText,
+  versionOfId, formatLabel, brainName, versionMeta, buildTrends, boardLines, gather, fileReader, parseCsv, verCmp };
 
 if (require.main === module) {
   const top = path.resolve(process.argv[2] || ".");
