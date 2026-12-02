@@ -26,11 +26,13 @@
     const want = size <= 5 ? ["HM", "HA", "LM", "LR"] : ["HM", "LM", "HR", "LR", "HA", "LA"];
     const have = want.filter((c) => rs.cards[c]);
     const slots = noKeeper(rs) ? size : size - 1;   // v3: no keeper slot; any unit may hold the flag
-    const counts = {};
-    for (const c of have.slice(0, slots)) counts[c] = (counts[c] || 0) + 1;
-    let n = Object.values(counts).reduce((a, b) => a + b, 0);
+    // Brief 035 (F035-1): counted in UC, skipping a card that would go over the cap. With every card 1 UC this is the
+    // old lineup exactly (the first `slots` cards, then the filler).
+    const counts = {}, uc = (c) => rs.cards[c].beings || 1;
+    let n = 0;
+    for (const c of have) { if (n >= slots) break; if (n + uc(c) <= slots) { counts[c] = (counts[c] || 0) + 1; n += uc(c); } }
     const filler = rs.cards.HM ? "HM" : Object.keys(rs.cards)[0];
-    while (n < slots) { counts[filler] = (counts[filler] || 0) + 1; n++; }
+    while (n + uc(filler) <= slots) { counts[filler] = (counts[filler] || 0) + 1; n += uc(filler); }
     return { keeper: noKeeper(rs) ? null : (rs.cards.HM ? "HM" : Object.keys(rs.cards)[0]), counts };
   }
   /** Lineup in the engine's form: FK first, then each card; repeats get a number (HM, HM2). */
@@ -47,12 +49,22 @@
       seed. Mixed (and anything else): the balanced lineup. */
   function mixCounts(rs, size, mix, seed, team, brain) {
     const noK = noKeeper(rs), slots = noK ? size : size - 1, keeper = noK ? null : (rs.cards.HM ? "HM" : Object.keys(rs.cards)[0]);
-    const fill = (order) => { const have = order.filter((c) => rs.cards[c]); if (!have.length) return null; const counts = {}; for (let i = 0; i < slots; i++) counts[have[i % have.length]] = (counts[have[i % have.length]] || 0) + 1; return { keeper, counts }; };
+    // Brief 035 (F035-1): the cards in turn, counted in UC, skipping a card that would go over the cap. With every card
+    // 1 UC this is the old fill exactly (one card per slot, in turn).
+    const fill = (order) => {
+      const have = order.filter((c) => rs.cards[c]); if (!have.length) return null;
+      const counts = {}, uc = (c) => rs.cards[c].beings || 1;
+      for (let i = 0, n = 0, idle = 0; n < slots && idle < have.length; i++) { const c = have[i % have.length]; if (n + uc(c) > slots) { idle++; continue; } counts[c] = (counts[c] || 0) + 1; n += uc(c); idle = 0; }
+      return { keeper, counts };
+    };
     if (mix === "heavy") return fill(["HM", "HA", "HR"]) || balancedCounts(rs, size);
     if (mix === "light") return fill(["LM", "LA", "LR"]) || balancedCounts(rs, size);
     if (mix === "random") {
       const r = E.seededRandom((seed || "") + "#team" + team), cards = Object.keys(rs.cards), counts = {};
-      for (let i = 0; i < slots; i++) { const c = cards[Math.floor(r() * cards.length)]; counts[c] = (counts[c] || 0) + 1; }
+      // Brief 035: draws until the cap is filled in UC, skipping a card that would go over. With every card 1 UC this is
+      // exactly the old draw (one card per slot, same order, same seed).
+      const uc = (c) => rs.cards[c].beings || 1, least = Math.min(...cards.map(uc));
+      for (let n = 0; n < slots && n + least <= slots;) { const c = cards[Math.floor(r() * cards.length)]; if (n + uc(c) > slots) continue; counts[c] = (counts[c] || 0) + 1; n += uc(c); }
       return { keeper, counts };
     }
     if (mix === "open") { const sq = Bot.squadCounts && Bot.squadCounts(rs, size, brain); return sq ? { keeper: null, counts: sq } : balancedCounts(rs, size); }
@@ -135,7 +147,7 @@
       // Brief 030: under a squad rule other than Open both bots pick inside it; Open keeps each side's mix as before.
       lineups[t] = toLineup(rs, s.squad !== "open" ? squadCounts(rs, fm.size, s.squad, s.seed, t, b) : mixCounts(rs, fm.size, t === "N" ? s.mixN : s.mixS, s.seed, t, b));
     }
-    const opts = { first: "N", players, names, lineups, seed: s.seed, format: fm.id, coin: s.first === "coin" };
+    const opts = { first: "N", players, names, lineups, seed: s.seed, format: fm.id, size: fm.size, coin: s.first === "coin" };   // Brief 035: size from the format
     if (s.squad !== "open") opts.squadRule = s.squad;
     const m = Object.assign({ id: "w" + s.seed, started: null, rs: E.clone(rs), opts, brains, actions: [], draws: 0, watch: s }, extra || {});
     m.opts.first = s.first === "coin" ? (matchRand(m)() < 0.5 ? "N" : "S") : s.first;

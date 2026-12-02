@@ -301,7 +301,7 @@
       lineups[t] = toLineup(rs, pick);
     }
     App.match = { id: "m" + Date.now().toString(36), started: new Date().toISOString(), game: V.game || null, build: V.build, rs: E.clone(rs),
-      opts: { first: "N", players, names, lineups, seed: s.seed, format: fm.id, coin: s.first === "coin", squadRule: rule }, brains, actions: [], draws: 0,
+      opts: { first: "N", players, names, lineups, seed: s.seed, format: fm.id, size: fm.size, coin: s.first === "coin", squadRule: rule }, brains, actions: [], draws: 0,
       view: s.view || "handoff" };   // Brief 018 §3: display only, kept beside the options; the engine never sees it
     if (Object.keys(mix).length) App.match.mix = mix;   // Brief 029: each bot side's mix, so a rematch can draw again (display only; the lineups are in opts)
     // Brief 030: the set-up choices that are shown but not built go into the record (display only, unused by the game).
@@ -351,7 +351,7 @@
       else lineups[t] = picks && picks[t] ? toLineup(rs, picks[t]) : E.clone(o.lineups[f]);
     }
     const r = { id: "m" + Date.now().toString(36), started: new Date().toISOString(), game: V.game || null, build: V.build, rs,
-      opts: Object.assign(E.clone(o), { first: o.first, players, names, lineups, seed }), brains, actions: [], draws: 0, view: m.view || "handoff" };
+      opts: Object.assign(E.clone(o), { first: o.first, players, names, lineups, seed }, o.format ? { size: fm.size } : {}), brains, actions: [], draws: 0, view: m.view || "handoff" };
     if (Object.keys(mix).length) r.mix = mix;
     if (m.setup) r.setup = E.clone(m.setup);
     return r;
@@ -1742,8 +1742,7 @@
     const dots = (t) => `<div class="dots" role="img" aria-label="${sideName(t)}: ${alive(t)} of ${count(t)} units on the field" style="justify-content:${t === "N" ? "flex-start" : "flex-end"}">${Array.from({ length: count(t) }, (_, i) => `<span style="${i < alive(t) ? `background:${LIGHT[t]}` : `border:1px solid ${LIGHT[t]};opacity:.6`}"></span>`).join("")}</div>`;
     let centre;
     if (st.phase === "play") {
-      const max = st.turn === 1 && st.toMove === st.first ? g.firstTurnCommand : g.command;
-      const n = Math.max(g.command, max), left = st.cmd;
+      const max = E.commandFor(st, st.toMove), n = Math.max(E.commandFor(st, st.toMove, "full"), max), left = st.cmd;   // Brief 035: the one Command reader
       centre = `<div class="squares" role="img" aria-label="${fmt(left)} of ${fmt(max)} Command left">${Array.from({ length: n }, (_, i) => {
         const bg = i + 1 <= left + EPS ? "var(--card)" : i < left ? "linear-gradient(to right, var(--card) 50%, rgba(248,249,245,.25) 50%)" : i < max ? "rgba(248,249,245,.25)" : "transparent";
         return `<span style="background:${bg}${i >= max ? ";border:1px dashed rgba(248,249,245,.18)" : ""}"></span>`;
@@ -2631,7 +2630,7 @@
     const c = App.ui.cover;
     if (!c) { if (App.view === "play") $("cover").hidden = true; return; }
     if (c.kind === "deploy") showCover(`<h2>${sideName(c.team)} deploys</h2><p>${sideName(E.foeOf(c.team))}, look away. ${sideName(c.team)} places its units without seeing the other side.</p><button class="btn" data-act="cover-ok">I'm ${sideName(c.team)}</button>`);
-    else if (c.kind === "start") showCover(`<h2>Both sides deployed</h2><p>${sideName(App.st.first)} moves first${App.match.opts.coin ? " (coin toss)" : ""}, with ${fmt(App.st.rs.game.firstTurnCommand)} Command on turn 1.</p><button class="btn" data-act="cover-ok">Show the field</button>`);
+    else if (c.kind === "start") showCover(`<h2>Both sides deployed</h2><p>${sideName(App.st.first)} moves first${App.match.opts.coin ? " (coin toss)" : ""}, with ${fmt(E.commandFor(App.st, App.st.first, "first"))} Command on turn 1.</p><button class="btn" data-act="cover-ok">Show the field</button>`);
   }
 
   function render() {
