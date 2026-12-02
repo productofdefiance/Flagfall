@@ -1,4 +1,4 @@
-STATUS · updated 1 Dec 2026, 7:53 pm ET
+STATUS · updated 1 Dec 2026, 7:54 pm ET
 
 VERSION
   On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: 13 jobs waiting, oldest 98 min · lab using 6 of 20
+  Queue: 13 jobs waiting, oldest 99 min · lab using 6 of 20
   none
 
 FLAGS (open, newest first)
@@ -29,9 +29,9 @@ BUILDS
     031-2 Failed release run · PR #83 · Ready · checks pass · not reviewed
     033 Work cap · PR #85 · Draft · checks running · not reviewed
   Ready to start
-    none
+    034 Bot thinking
   Waiting
-    012 Cavalry ← 033
+    012 Cavalry ← 033, 034
   Merged (last 3)
     030 Game start · v3.21.00 · 1 Dec
     032 Version follow ups · v3.20.02 · 28 Nov
