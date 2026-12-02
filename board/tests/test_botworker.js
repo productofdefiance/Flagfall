@@ -10,7 +10,9 @@
 //     arriving with no gap over 100 ms; the unit bar says "South is scheming" and the turn line shimmers;
 // (e) a match reloaded in the middle of a bot's turn plays on through the worker exactly as it does through the direct
 //     call (the board's behaviour before Brief 034);
-// (f) no player-visible text says "Thinking…".
+// (f) no player-visible text says "Thinking…";
+// (g) F034-2 (the Editor, 1 Dec): when the line is full but a re-plan after the last planned attack adds steps, the line
+//     stays up (full, never fading) until the bot's turn ends, shimmers during a think over 1 s, then holds and fades.
 // node tests/test_botworker.js   (needs Playwright with Chromium, as sims/lab/board_check.js does)
 const path = require("path"), http = require("http"), fs = require("fs");
 const { chromium } = require("playwright");
@@ -166,6 +168,47 @@ const DYING_WORKER = (k) => {
     ok(JSON.stringify(a.r.actions) === JSON.stringify(b.r.actions) && a.r.draws === b.r.draws, `(e) after a mid-turn reload, worker and direct call play the same turn (${a.r.actions.length} vs ${b.r.actions.length} actions)`);
     ok(a.r.path.worker > 0 && b.r.path.direct > 0, `(e) one run through the worker, one through the direct call`);
     ok(!a.errors.length && !b.errors.length, `(e) no page errors (${a.errors.concat(b.errors).join("; ")})`);
+  }
+
+
+  // (g) the line full mid-turn, then a re-plan after the last planned attack adds steps: it stays up until the turn ends.
+  {
+    const { page, errors } = await open("index.html?shots=1");
+    await page.evaluate(() => { window.GGShots.Think.spinMs = 2500; });
+    await page.evaluate(setup, { id: "bwfull", brain: "brain5", pause: 0, endTurn: true });
+    await page.waitForFunction(() => !!window.GGShots.Think.pending, null, { timeout: 30000 });
+    // The record as the bot would leave it: its last planned step, an attack ("1 step left"), puts the line at full
+    await page.evaluate(() => {
+      const G = window.GGShots, A = G.App, st = A.st;
+      (A.match.botMoves = A.match.botMoves || []).push({ i: st.actions.length, team: "S", turn: st.turn, reason: "HM attacks LR (plan: 1 step left)" });
+      G.updateTurnLine();
+      // watch every frame: during South's turn the line must never be hidden or fading
+      window.__g = { bad: [], passedAt: null, hiddenAt: null };
+      const watch = () => {
+        const el = document.getElementById("turnline"), s2 = A.st, now = performance.now();
+        if (s2.phase === "play" && s2.toMove === "S" && (el.hidden || /fade/.test(el.className))) window.__g.bad.push({ n: s2.actions.length, cls: el.className, hidden: el.hidden });
+        if (s2.toMove !== "S" && window.__g.passedAt === null) window.__g.passedAt = now;
+        if (window.__g.passedAt !== null && el.hidden && window.__g.hiddenAt === null) window.__g.hiddenAt = now;
+        if (window.__g.hiddenAt === null) requestAnimationFrame(watch);
+      };
+      requestAnimationFrame(watch);
+    });
+    await page.waitForTimeout(1300);
+    const full = await page.evaluate(() => { const el = document.getElementById("turnline"); return { fill: +el.dataset.fill, cls: el.className, hidden: el.hidden, pending: !!window.GGShots.Think.pending }; });
+    ok(full.fill === 1 && !full.hidden && !/fade/.test(full.cls), `(g) full mid-turn, the line stays up (${JSON.stringify(full)})`);
+    ok(!full.pending || /think/.test(full.cls), `(g) a think over 1 s shimmers over the full line (${full.cls})`);
+    // the re-plan after that attack adds steps; the bot plays on to the end of its turn
+    await page.evaluate(() => {
+      const G = window.GGShots, A = G.App, st = A.st;
+      A.match.botMoves.push({ i: st.actions.length + 1, team: "S", turn: st.turn, reason: "HM moves to E5 (plan: 3 steps left)" });
+      G.Think.spinMs = 200; G.updateTurnLine();
+    });
+    await page.waitForFunction(() => window.__g.hiddenAt !== null, null, { timeout: 180000, polling: 50 });
+    const g = await page.evaluate(() => ({ bad: window.__g.bad.slice(0, 3), nBad: window.__g.bad.length, after: window.__g.hiddenAt - window.__g.passedAt, moves: window.GGShots.App.match.botMoves.filter((b) => b.team === "S").length }));
+    ok(g.nBad === 0, `(g) the line never hid or faded while South was still playing (${g.nBad} bad frames ${JSON.stringify(g.bad)}; ${g.moves} South moves recorded)`);
+    ok(g.after >= 700 && g.after <= 1600, `(g) after the turn passed it held full, then faded (${g.after.toFixed(0)} ms from the turn passing to gone; 250 + 500 + 150 expected)`);
+    ok(!errors.length, `(g) no page errors (${errors.join("; ")})`);
+    await page.close();
   }
 
   // (f) no "Thinking…" anywhere the player can read
