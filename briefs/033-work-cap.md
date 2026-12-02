@@ -104,12 +104,87 @@ The Report gives two watch links: the slowest 13v13 turn found with Brain 10, an
 ## Report
 *Filled in by Claude Code.*
 
+**First, as section 3 asks: no cap number meets both targets without costing strength, so this needs a decision (F033-1).** At 10,000 positions per side-turn (shipped), the worst 13v13 Command-16 side-turn on the lab machines is **8.3 s**, not about 5 s. Halving the cap to 5,000 brings it to 5.8 s, but Brain 10 then loses **all-Light 13v13 by 23 points** (27.4% share). In balanced 13v13 the half cap costs 2.9 points, which is noise. I chose 10,000 from this session's timings, and the lab machines turned out about 1.8 times slower per position. At 10,000 Brain 10 is even with Brain 8 everywhere, and the cap never bites in any format that can be played today.
+
 - **What's in:**
+  - **Timing per side (section 1).** A new lab measure, `sideturn`, records every side-turn's time, side, positions scored, plans, units and Command, and whether and how far the cap bit. Wall-clock columns end in `_ms`. Also `hash`: each game's action fingerprint, used for the identical-game counts. Script: `sims/lab/report033.js`.
+  - **Free speed (section 2).** Three changes that alter no choice, for every brain:
+    - the engine remembers each hex's cube coordinates instead of re-deriving them;
+    - the bot's light state copy is cheaper;
+    - the bot asks the engine for a unit's next Stamina directly instead of building its full status.
+  - **Work cap and Brain 10 (section 3).**
+    - The new setting `plan5.workCap` (label "Work cap"; 0 means no cap). Each plan is built with its full menu. The bot then takes the widest search (5×3, 4×3, 3×3, 2×3, 1×3, 1×2, 1×1) whose estimated cost fits the budget left.
+    - Once the budget is spent, it makes no new plan after a roll. It keeps playing the plan it has, dropping any step the roll made impossible. A unit left with nothing gets a one-unit 1×1 plan.
+    - Plans are only checked step by step once they are kept past a roll, so a turn the cap never reaches is exactly Brain 8's.
+    - Brain 10 = Brain 8 + `workCap` 10,000, with the brief's note. It is the default opponent. The setting rides in watch links as `brain10:workCap=N`.
+  - **Job orders:** `brain10-identical` (section 4), `brain10-cost` (sections 1 and 5) and `brain10-settings` (half and double the cap), all filed under `results/v3.21.00+033/`.
 - **Anything beyond the brief, and why:**
+  - How the cap degrades differs from the brief's wording. Each unit's menu (the moves it considers) is about 81–85% of a plan's cost, and the beam only 15–20%. Narrowing the beam saves little, so most of the saving is in **not planning again after a roll** once the budget is spent.
+  - The three properties hold:
+    - the same move on every device (positions are counted, never a clock);
+    - every unit acts (0 one-unit fallbacks were needed in 14,400 lab games; the test covers cap 1);
+    - over budget by at most one plan.
+  - The catch: one plan's menu at 13v13 can by itself be 8,000–12,000 positions, so no positions cap can promise a time below one full menu (F033-3).
+- **Timing table (the lab, 200 games per side per row, Brain 10 / Brain 8; median, 95th, worst side-turn in ms):**
+  - 5v5 balanced: 9, 116, 340 / 9, 117, 323. Worst positions 2,530. Cap bit 0.
+  - 7v7 balanced: 18, 268, 1,209 / 20, 281, 1,025. Worst positions 4,723. Cap bit 0.
+  - 7v7 all-Light: 33, 604, 1,935 / 31, 596, 2,572. Worst positions 9,784. Cap bit 0. **Before the speed-ups this format's lab worst was 5,634 ms** (F022-6) and 4.4–4.6 s (F24); now it is 2.6 s.
+  - 9v9 balanced, Command 10 / 12: worst 1,222 / 1,308 (Brain 8: 1,206 / 1,424). Cap bit 0.
+  - 9v9 all-Light, Command 10 / 12: worst 3,270 / 3,422 (Brain 8: 3,789 / 4,034). Cap bit 0 / 0.49% of side-turns.
+  - 13v13 balanced, Command 10 / 16: 115, 687, 1,742 / 110, 1,176, 3,362 (Brain 8: worst 2,215 / 5,095). Cap bit 0 / 0.01%.
+  - 13v13 all-Light, Command 10: 206, 1,734, 5,404 (Brain 8: 214, 1,763, 4,544). Cap bit 0.19%.
+  - **13v13 all-Light, Command 16: 229, 3,535, 8,287 (Brain 8: 235, 3,534, 9,818). Cap bit 2.99%.** The cap trims the very top (Brain 8's worst turn scored 17,310 positions, Brain 10's 12,216) but not the 95th percentile.
+  - **Session, same games before and after the speed-ups:**
+    - all-Light 7v7: worst 4,502 → 1,183 ms, median 235 → 49;
+    - balanced 7v7: worst 1,577 → 429 ms;
+    - one 13v13 game: 86 s → 15 s in total.
+    - The three changes were measured together, not one at a time.
+- **Where the time goes:**
+  - I profiled one slow turn in depth: seed SGCA-96RY-5Q3Q, 13v13 all-Light Command 10, turn 4 North, 5,254 positions, 13.5 s before the speed-ups.
+  - Before the speed-ups, most of the time went to re-deriving hex coordinates and copying states inside scoring.
+  - After them, the split by positions is: building each unit's menu about 81–85%, the beam over order and choice 15–20%. Planning again after each roll multiplies both.
+  - Other slow turns looked at: 762B-MKML-FXFJ (13v13 all-Light Command 16, turn 5 South, 10,453 positions) and EA2K-9V38-VREY (the lab's slowest Brain 10 turn, 8,287 ms).
+  - Only one turn was profiled in depth, not three; the split is likely the same, not proven.
+- **The cap's number:** 10,000. It was chosen at about 0.37 ms per position in this session, which is about 5 s with the turn's crossing plan. The lab runs at about 0.66–0.69 ms per position. See F033-1.
+- **Section 4 (same deals as the release run, release-v3-20-01, v3.10):** Brain 10 against Brain 8 played **400 of 400** games identical to the Brain 8 mirror in balanced 5v5, balanced 7v7 and all-Light 7v7, with the cap biting in 0 side-turns. In all-Light 7v7 the busiest side-turn scored 9,784 positions, 2% under the cap.
+- **Section 5 (Brain 10's share against Brain 8, 400 games each, sides swapped; KO/TKO wins, tiebreak wins, draws, tiebreak losses, KO/TKO losses):**
+  - 9v9 balanced, Command 10: 141, 44, 9, 42, 164 = 47.4%. Command 12: 146, 42, 12, 42, 158 = 48.5%.
+  - 9v9 all-Light, Command 10: 190, 15, 3, 18, 174 = 51.6%. Command 12: 185, 15, 2, 19, 179 = 50.2%.
+  - 13v13 balanced, Command 10: 163, 35, 10, 43, 149 = 50.7%. Command 16: 154, 46, 5, 23, 172 = 50.6%.
+  - 13v13 all-Light, Command 10: 183, 12, 2, 15, 188 = 49.0%. Command 16: 193, 7, 1, 11, 188 = 50.1%.
+  - All are within noise. Where the cap bit at 13v13 all-Light Command 16, it narrowed 214 plans and skipped 145 re-plans. Widths used in capped plans: 1×1 154 times, 2×3 to 4×3 36, 1×3 and 1×2 24.
 - **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
+  - GitHub `checks`, `version check and replay hashes` and all six release checks passed on f202857.
+  - Lab checks: 49 of 49 in each run.
+  - In this session:
+    - `brainhash.js` before and after the speed-ups: brain5 ba1a2a892a870bf2, brain6 09675e32a0463805, brain7 48c6b5bf9f929d3c, brain8 a226ac12c02098f4, brain9 c70096c09696091d (identical). `brain10:workCap=0` and Brain 10 on the brainhash games: a226ac12c02098f4, the same as Brain 8.
+    - `regress_engine.js` against the board from before the change: identical for every preset (e.g. match3 ddf688a3163aa93b, v3.9 989439bfafde78e9, standard 7b48b842b8da68e9, easy a5eeff9de2bd62e9, kitA 7c19438e41d55891).
+    - `test_brain10.js`: 52 checks.
+  - The session's full "all" hash run was stopped after 30 minutes with its first rows identical; the CI replay-hash check covers the rest.
+  - The 2,000-game release run plays on `main` after the merge (new default brain).
+- **Baseline table (rule changes only):** none (no rule change). Outcome tables are in each run's `SUMMARY.md`.
 - **Bot minimum (met / not met, with numbers):**
+  - **Met for 5v5 and 7v7:** 400 games each, every game finished with a result, identical to Brain 8 game for game. Because the games are identical, Brain 10 makes exactly Brain 8's moves in them.
+  - **Mostly met for 13v13 Command 16:** 800 games finished with a result, and no unit needed the one-unit fallback. Refused (illegal) actions weren't counted: I didn't order the lab's `play` measure. The engine refuses any illegal action rather than playing it.
+  - The worst side-turn went over the cap by one plan (12,216 against 10,000), which section 3 allows. If the bot-minimum line "no side-turn over the cap" is read strictly, that line is not met.
 - **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
+  - Work cap ×2 (20,000) at 13v13 Command 16: **no effect found.** Balanced 50.6% (the same games as 10,000 bar one side-turn); all-Light 52.3%, cap bit 0.02%. Worst turn up to 13.1 s (19,368 positions).
+  - Work cap ×½ (5,000): **a big effect.**
+    - All-Light **27.4%** (103, 6, 1, 8, 282): Brain 10 loses by 23 points. Cap bit in 20.5% of side-turns, 1,056 plans at 1×1. Worst turn 5.8 s.
+    - Balanced 47.1%, within noise. Cap bit 3.6%. Worst turn 2.4 s.
+  - Off (0) equals Brain 8, tested.
+  - Missing (harder to prove): a limit on each unit's menu (F033-3).
 - **Known gaps:**
+  - The Editor's hands-on can't use a 13v13 link yet: 13v13 isn't open on the board and the lab's sim-only Command isn't carried in a watch link (F033-2). All-Light 7v7 links are given instead.
+  - Reloading the page in the middle of the bot's turn forgets how much of the budget it has spent. The bot's plan is already lost in that case today.
+  - The most actions in one 13v13 side-turn was 17, well under the 40-action safety stop.
+  - The lab run shows "cancelled" on GitHub, but every part played and its results were filed.
+  - Refused actions at 9v9 and 13v13 weren't counted (no `play` measure in the job orders).
 - **Flags closed / opened:**
-- **Pull request:**
+  - Closed: F24 (the work cap is built) and F022-6 (timing is split per side; all-Light 7v7 is now 2.6 s worst).
+  - Opened: F033-1 (the cap's number), F033-2 (13v13 hands-on links), F033-3 (menu limit).
+- **Pull request:** #85, branch `claude/build-brief-033-b82yde`.
+- **Hands-on links (all-Light 7v7, Brain 10's slowest turn in the lab, 1.9 s, South):**
+  - Brain 10 (South) vs Brain 8: https://productofdefiance.github.io/Flagfall/pr/85/?watch=9P92-8Q42-HBCC&v=v3.21.00%2B033&rules=v3.10&format=std7&n=brain8&s=brain10&mixn=light&mixs=light&first=S
+  - Same game, Brain 8 both sides: https://productofdefiance.github.io/Flagfall/pr/85/?watch=9P92-8Q42-HBCC&v=v3.21.00%2B033&rules=v3.10&format=std7&n=brain8&s=brain8&mixn=light&mixs=light&first=S
+  - The two games are move-for-move identical; only the thinking time can differ.
