@@ -490,9 +490,11 @@ function gather(opts) {
   const allPrs = api("pulls?state=all&per_page=100", true).flat();
   const openPrs = allPrs.filter((p) => p.state === "open");
 
-  // One fetch for every file the board reads.
-  const specs = [`+refs/heads/main:${NS}/main`, `+refs/heads/brief/*:${NS}/brief/*`, ...openPrs.map((p) => `+refs/pull/${p.number}/head:${NS}/pr/${p.number}`)];
-  git("fetch", "-q", "--no-tags", "origin", ...specs);
+  // Main and the briefs in one fetch, then each pull request's head on its own (Brief 036-2): a pull request whose
+  // refs/pull/N/head is missing on GitHub is left off the board with a one-line warning, not the whole board.
+  const fetched = new Set(WO.fetchHeads((specs) => git("fetch", "-q", "--no-tags", "origin", ...specs), openPrs.map((p) => p.number), NS,
+    [`+refs/heads/main:${NS}/main`, `+refs/heads/brief/*:${NS}/brief/*`], (l) => process.stderr.write(l + "\n")));
+  for (let i = openPrs.length - 1; i >= 0; i--) if (!fetched.has(openPrs[i].number)) openPrs.splice(i, 1);
   let hasStatus = true;
   try { git("fetch", "-q", "--no-tags", "origin", `+refs/heads/status:${NS}/status`); } catch (e) { hasStatus = false; }
   const MAIN = `${NS}/main`;

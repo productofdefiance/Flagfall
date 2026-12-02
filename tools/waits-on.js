@@ -131,7 +131,23 @@ function evaluate(repo, main, prs, briefRefs) {
   return out;
 }
 
-module.exports = { parseWaitsOn, verdict, findLoop, mergedOnMain, evaluate, briefFileAt, idOf };
+/**
+ * Brief 036-2: fetch main and the brief branches in one go, then each pull request's head on its own, so one pull
+ * request whose refs/pull/N/head is missing on GitHub (results pull request #98, 2 Dec) can't fail the whole fetch.
+ * `fetch(specs)` runs one git fetch (throws on failure); `warn(line)` gets one line per skipped pull request.
+ * Returns the numbers that were fetched. The first fetch (main, briefs) still throws: without main nothing is right.
+ */
+function fetchHeads(fetch, numbers, ns, common, warn) {
+  fetch(common);
+  const ok = [];
+  for (const n of numbers) {
+    try { fetch([`+refs/pull/${n}/head:${ns}/pr/${n}`]); ok.push(n); }
+    catch (e) { warn(`::warning::pull request #${n}: GitHub has no refs/pull/${n}/head, so it was skipped (the others are still checked)`); }
+  }
+  return ok;
+}
+
+module.exports = { fetchHeads, parseWaitsOn, verdict, findLoop, mergedOnMain, evaluate, briefFileAt, idOf };
 
 if (require.main === module) {
   const args = process.argv.slice(2), opt = {};
@@ -153,10 +169,11 @@ if (require.main === module) {
   if (!opt.all) { console.error("usage: --all [--pr <n>] [--dry] | --brief NNN"); process.exit(2); }
   const repoName = process.env.GITHUB_REPOSITORY || "productofdefiance/Flagfall";
   const list = JSON.parse(sh("gh", ["pr", "list", "--repo", repoName, "--state", "open", "--limit", "200", "--json", "number,title,headRefOid,headRefName"]));
-  git(repo, ["fetch", "-q", "--filter=blob:none", "origin", "+refs/heads/main:refs/remotes/origin/main", `+refs/heads/brief/*:${NS}/brief/*`, ...list.map((p) => `+refs/pull/${p.number}/head:${NS}/pr/${p.number}`)]);
+  const fetched = new Set(fetchHeads((specs) => git(repo, ["fetch", "-q", "--filter=blob:none", "origin", ...specs]), list.map((p) => p.number), NS,
+    ["+refs/heads/main:refs/remotes/origin/main", `+refs/heads/brief/*:${NS}/brief/*`], (l) => console.log(l)));
   const refs = {};
   for (const r of git(repo, ["for-each-ref", "--format=%(refname)", `${NS}/brief/`]).split("\n").filter(Boolean)) { const m = /\/(\d{3})-/.exec(r); if (m && !refs[m[1]]) refs[m[1]] = r; }
-  const prs = list.map((p) => ({ number: p.number, title: p.title, head: `${NS}/pr/${p.number}`, headRef: p.headRefName, sha: p.headRefOid }));
+  const prs = list.filter((p) => fetched.has(p.number)).map((p) => ({ number: p.number, title: p.title, head: `${NS}/pr/${p.number}`, headRef: p.headRefName, sha: p.headRefOid }));
   const res = evaluate(repo, "origin/main", prs, refs);
   const run = process.env.GITHUB_SERVER_URL ? `${process.env.GITHUB_SERVER_URL}/${repoName}/actions/runs/${process.env.GITHUB_RUN_ID}` : "";
   for (const p of prs) {

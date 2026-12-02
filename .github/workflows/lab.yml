@@ -81,13 +81,20 @@ jobs:
           ACTION: ${{ github.event.action }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
-          node sims/lab/cancel.js --push --action "$ACTION" --before "$BEFORE" --after "$AFTER" | tee -a "$GITHUB_OUTPUT"
+          # Brief 036-2 (F036-2): how many older lab runs of this pull request are still playing or queued (empty if
+          # GitHub can't say), so a skipped push can still wake job orders that nothing is playing.
+          active=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lab.yml/runs?event=pull_request&branch=$HEAD_REF&per_page=100" \
+            --jq "[.workflow_runs[] | select(.status != \"completed\" and .id < $GITHUB_RUN_ID)] | length" 2>/dev/null || true)
+          node sims/lab/cancel.js --push --action "$ACTION" --before "$BEFORE" --after "$AFTER" --base "$BASE" --active "$active" | tee -a "$GITHUB_OUTPUT"
           grep '^why=' "$GITHUB_OUTPUT" | tail -1 | sed 's/^why=/Lab gate: /' >> "$GITHUB_STEP_SUMMARY"
       # A push that plays cancels the older lab runs of this pull request (queued or playing) and waits for them to
       # wind down: their merge job sees the cancel and files nothing (Brief 036, part 1), so the orders are still queued.
       - name: Cancel the older lab runs of this pull request
-        if: github.event_name == 'pull_request' && steps.decide.outputs.go == 'true'
+        if: github.event_name == 'pull_request' && steps.decide.outputs.go == 'true' && steps.decide.outputs.cancel != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}

@@ -87,6 +87,31 @@ ok(wv({ id: null }).state === "success", "no releases file (docs, results, job o
 ok(wv({ id: "025-2", merged: (n) => n === "025", contained: (n) => n === "025" }).state === "success" && wv({ id: "025-2", merged: () => false }).description === "Waits on 025: not merged yet", "F031-1: a follow-up waits on the brief it follows up");
 ok(JSON.stringify(WO.parseWaitsOn("| Waits on | 029 |").list) === '["029"]' && JSON.stringify(WO.parseWaitsOn("| Waits on | **none** |").list) === "[]", "the template's exact format reads");
 
+// Brief 036-2: a pull request with no refs/pull/N/head on GitHub (results pull request #98) is skipped with a warning;
+// the others are still fetched and checked (before, one git fetch for all of them failed and no status was posted).
+{
+  const cpx = require("child_process"), osx = require("os");
+  const tmp = fs.mkdtempSync(path.join(osx.tmpdir(), "wo-refs-"));
+  const g = (cwd, ...a) => cpx.execFileSync("git", a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  const origin = path.join(tmp, "origin"), clone = path.join(tmp, "clone");
+  fs.mkdirSync(origin); g(origin, "init", "-q", "-b", "main"); g(origin, "config", "user.email", "t@example.com"); g(origin, "config", "user.name", "t");
+  fs.writeFileSync(path.join(origin, "a.md"), "a"); g(origin, "add", "-A"); g(origin, "commit", "-q", "-m", "a");
+  const sha = g(origin, "rev-parse", "HEAD");
+  g(origin, "update-ref", "refs/pull/1/head", sha); g(origin, "update-ref", "refs/pull/3/head", sha);   // #2 has none
+  g(tmp, "clone", "-q", origin, "clone");
+  const warns = [];
+  const got = WO.fetchHeads((specs) => g(clone, "fetch", "-q", "origin", ...specs), [1, 2, 3], "refs/waitson", ["+refs/heads/main:refs/remotes/origin/main"], (l) => warns.push(l));
+  ok(JSON.stringify(got) === "[1,3]" && g(clone, "rev-parse", "refs/waitson/pr/3") === sha, "036-2: a pull request with no head ref on GitHub is skipped; the others are still fetched");
+  ok(warns.length === 1 && /pull request #2: GitHub has no refs\/pull\/2\/head/.test(warns[0]), `036-2: one warning line names it ("${warns[0]}")`);
+  let threw = false;
+  try { cpx.execFileSync("git", ["fetch", "-q", "origin", "+refs/pull/1/head:refs/x/1", "+refs/pull/2/head:refs/x/2", "+refs/pull/3/head:refs/x/3"], { cwd: clone, stdio: "ignore" }); } catch (e) { threw = true; }
+  ok(threw, "036-2: (the old way, one fetch for all, fails on the missing ref: what blocked every pull request)");
+  fs.rmSync(tmp, { recursive: true, force: true });
+  const woYml = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "waits-on.yml"), "utf8");
+  ok(/set -o pipefail\n\s+node tools\/waits-on\.js --all \| tee/.test(woYml), "036-2: the waits-on job fails when the script fails (pipefail before the tee)");
+  ok(/WO\.fetchHeads\(/.test(fs.readFileSync(path.join(__dirname, "..", "sims", "status", "board.js"), "utf8")), "036-2: the status board fetches each pull request on its own too");
+}
+
 // ---------- real scratch histories: the release decision ----------
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ffrel-"));
 const g = (...a) => cp.execFileSync("git", a, { cwd: tmp, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
