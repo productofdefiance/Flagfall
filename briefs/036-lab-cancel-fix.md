@@ -95,4 +95,4 @@ One step: set the repository variable `LAB_TOKEN_EXPIRES` to `2027-11-21` (the R
   - F036-1: a `.md` push no longer re-plans a release run whose checks failed. Asked.
   - If an older run's merge had already pushed its results when the new gate cancels it, those results stay (they had games played); the new run then finds those orders in `studies/done/` and plays only what is still queued. Same as today.
 - **Flags closed / opened:** closed F022-7, F020-3, F028-1, F027-1 (all FIXED). Opened F036-1 (ASK).
-- **Pull request:** branch `claude/build-brief-036-ykcgo2`.
+- **Pull request:** #90 (draft), branch `claude/build-brief-036-ykcgo2`.
