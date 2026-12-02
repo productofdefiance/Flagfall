@@ -109,14 +109,35 @@ Beyond the standard items: how the worker keeps the bot's plan and the dice in s
 ---
 
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code.* Branch `claude/sleepy-hopper-vghz1f`, started from `brief/034-bot-thinking` with `main` merged in.
 
 - **What's in:**
+  - **Thinking off the screen's thread.** `board/botworker.js` (new) loads `fields.js`, `engine.js` and `bot.js` unchanged with `importScripts` and calls the same `Bot.chooseAction`. `botTick()` in `app.js` keeps its 700 ms pause, the 40-action safety stop and the "Hit an error" guard; after the pause it asks the worker instead of calling the bot, and plays the answer when it arrives. Computer vs Computer (watch links) uses the same path for both sides.
+  - **How the plan and the dice stay in step (plain language).** The worker keeps its own copy of the match for as long as the board's match stays the same object. Each question carries every action played so far; the worker plays the new ones on its copy with the die the board rolled, so its copy is always the board's position, and the bot's turn plan (kept in memory against that copy) carries from one action to the next exactly as it did on the board. When the board's match becomes a new object (new game, reload, Undo, rematch), the board sends a fresh copy and the plan starts again, as it did before. For the dice, the board sends the match seed and its dice count; the worker draws seed#count, seed#count+1, … and says how many it used; the board moves its count on by exactly that many when it plays the answer, so `App.match.draws` ends where it always did and a reloaded match carries on identically. The brain sent is the one the match uses (`brainOf(team)`), kept as one object per side while its settings don't change.
+  - **Tickets.** An answer is played only if the match id, the match state object, the action count, the dice count and the side to move are all unchanged. Starting a new game, Abandon, Rematch, Matches or Continue to a different match stops the worker; an answer that arrives while you are on another screen of the same match is kept and played when you come back. A stopped worker's last message or error counts for nothing (this was a real bug found by the test: a cancelled worker's error was blaming the next match).
+  - **Locked while it thinks.** End turn, Undo, every action and Surrender are refused on a bot's turn even if tapped; looking at units, scrolling, zoom, hex names, the log and the menu work.
+  - **Fallback.** If a worker can't start or dies, the bot thinks on the screen's thread for the rest of that match, with the error in the console.
+  - **Unit bar:** "North is scheming" (the side's name in the match) plus three 4 px dots, one lit at a time, 0.4 s each; word list `BOT_THINKING_WORDS = ["scheming"]` in `ui.js`. After the first move: the last reason this turn, without " (plan: N steps left)". Both the words and the reason are read from the match record (`botMoves`), so a reload shows them correctly too. "Thinking…" is gone.
+  - **Turn line:** 3 px on the unit bar's top edge (phone and desktop), track `#d3d8cf`, fill in the side's colour from the skin, 250 ms ease-out slide, never backward (`UI.turnFill`, read from the reasons), shimmer in `SK.tagColor` from the turn's start until the first move and in later thinks after `SHIMMER_AFTER_MS = 1000`, hold 0.5 s at full then a 150 ms fade, gone at once when the match ends, still dots and no shimmer under reduced motion, `aria-hidden`.
+  - **Under a preview sheet (3.7):** the line **hides under a sheet and returns with the bar** (phone). The sheet's top edge has a drag handle and rounded corners, so the line could not sit on it without covering something. On desktop the unit bar never hides, so the line stays.
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - A stall fixed (also in the code before this build): if the match changed during the bot's 700 ms pause (for example a new game where the bot moves first), the bot never started. It now looks again.
+  - `#unitbar` now names its grid column (1 on phone). Without it the line pushed the unit bar into a new column on the phone.
+  - `sims/lab/board_check.js` serves the board over a local web server, as GitHub Pages does, because Chromium refuses a worker for a page opened from a folder (that path silently falls back). It now fails a game that didn't go through the worker.
+  - `releases/034.json` has `"ui": "v9"`: the release checker refuses a number there (the brief wrote `9`).
+- **Checks run and results:**
+  - No game file changed (`engine.js`, `bot.js`, `brain.js`, `data.js`, `fields.js`, `watch.js`, `rng.js`, lab `play.js`/`order.js`/`plan.js`): no release run due.
+  - `board_check.js`: **10 games, 0 different, every one through the worker** (each line prints the worker's answer count and "direct 0"; e.g. `NAEL-JXF9-BX6N std7: worker 112, direct 0`). That's how I know the worker was used.
+  - `test_botworker.js` (new, browser): 31/31. (a) Easy (Sloppiness 4) v Brain 5: same moves and same dice count (`draws`) through the worker, through the direct call and in the lab; (b) a new game started mid-think gets no old move, and End turn/Undo do nothing during the think; (c) worker refused at start, and worker dying after 6 answers: same moves to the end; (d) longest gap between frames during a 1.7 s think: **16.8 ms**; (e) reload mid-turn plays the same through worker and direct call.
+  - `test_botline.js` (new): 26/26: the 8-move turn gives 12.5 … 100%, picture 02 gives 25%, growth holds, shrink jumps, no count changes nothing, and the default brain (Brain 8) reports the step count on every action (fails if it stops).
+  - `test_phone.js` passes: unit bar 63 px in every play state with the line on it.
+  - Regression hashes: REGRESS_PLACEHOLDER
+- **Frame gaps and think times (7v7, Brain 8 v Brain 8, two games, session run):** longest frame gap during a think: direct call 567 ms and 750 ms (the screen froze for the whole think); worker: 17 ms. The worker runs still show one gap of 130–376 ms, likely page start-up and the bot's deployment, which stays on the screen's thread as the brief says (likely, not isolated). Time to choose one action: median 4 ms through the worker vs 0–1 ms direct (the cost of passing the match); p90 77–113 ms vs 146–170 ms; worst 381–477 ms vs 568–760 ms; a whole game's thinking 3.4–3.5 s vs 4.9–5.1 s. The worker is not slower in practice.
+- **Screenshots:** `briefs/img/034/build/01-scheming.png` to `06-unit-tapped.png` (393 × 665, 7v7, North Brain 8, turn 5, a 7-step plan), plus `desktop-*.png` at 1280 × 800. The turn is slowed with the test-only long-think setting so each state can be caught; picture 02 is 2 of 7 (29%) rather than the canvas's 2 of 8.
+- **Baseline table:** n/a (no rule change).
+- **Bot minimum:** n/a (nothing the bot can do changed); the proof that it picks the same moves is above.
+- **Settings review:** n/a (no brain build).
+- **Known gaps:** a reload in the middle of a bot's turn still re-plans, as before this build (F034-1). The bot's deployment still runs on the screen's thread (out of scope). Dots restart when the bar redraws (a tap during "scheming").
+- **Skipped:** slow simulations (no rule or bot change).
+- **Flags closed / opened:** none closed. Opened F034-1 (reload re-plans: 21% of mid-turn steps differ), F034-2 (line fades if a last-step re-plan adds moves), F034-3 (Computer vs Computer: the previous side's line finishes before the next appears).
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/87
