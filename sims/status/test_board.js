@@ -135,6 +135,20 @@ check("mark order: Broken beats everything", st({ checks: "fail", sync: "conflic
 check("mark order: Needs sync beats On hold, Ready to merge and Review", st({ sync: "conflict", review: "hold" }) === "sync" && st({ sync: "behind", review: "merge" }) === "sync" && st({ sync: "behind" }) === "sync");
 check("mark order: On hold beats Ready to merge", st({ review: "hold" }) === "hold" && st({ review: "merge" }) === "merge");
 check("mark order: Review is not Draft, checks pass, not reviewed", st({}) === "review" && st({ draft: true }) === "running" && st({ checks: "running" }) === "running");
+// Brief 031-2: a pull request whose latest release checks failed is Broken, not Ready, until a run passes.
+check("031-2: latest release checks failed → Broken, even with checks passing and Ready to merge", st({ release: "fail", review: "merge" }) === "broken");
+check("031-2: a passed (or no) release run leaves the state as before", st({ release: "pass" }) === "review" && st({ release: null }) === "review");
+{
+  const RF = require("../lab/release_files.js");
+  const failed = "x\n<!-- release-key: 0123456789abcdef -->\n<!-- release-checks: failed (test_rematch.js) -->", passed = "y\n<!-- release-key: 0123456789abcdef -->\n<!-- release-checks: passed -->";
+  check("031-2: the board reads the latest release comment (failed then passed → pass; passed then failed → fail; none → null)",
+    RF.latestRelease([failed, "unrelated", passed]) === "pass" && RF.latestRelease([passed, failed]) === "fail" && RF.latestRelease(["hi"]) === null);
+  const bb = B.buildBoard(Object.assign({}, facts, { prs: [{ number: 90, title: "030 UI · Rematch (YY)", state: "open", draft: false, brief: "030", checks: "pass", release: "fail", review: null, sync: null }] }));
+  const ln = bb.sections.find((x) => x.title.startsWith("BUILDS")).lines.map((l) => l.text).find((t) => /PR #90/.test(t)) || "";
+  check("031-2: the board line says the release checks failed", /release checks failed/.test(ln), ln);
+  const row = B.boardJson(bb).builds.building.find((x) => x.pr === 90) || {};
+  check("031-2: the page's facts mark it Broken with the reason", row.state === "broken" && row.release === "fail", JSON.stringify(row));
+}
 check("mark order matches the page's order", JSON.stringify(require("./page.js").STATE_ORDER) === '["broken","sync","hold","merge","review","running"]');
 
 const facts23 = Object.assign({}, facts, {

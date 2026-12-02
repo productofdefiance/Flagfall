@@ -107,6 +107,7 @@ function writeRun(order, list) {
     const cl = fs.readFileSync(opt.checks, "utf8").split("\n").filter(Boolean).map((l) => l.split("="));
     fs.writeFileSync(path.join(dir, "tables", "checks.csv"), "check,outcome\n" + cl.map(([a, b]) => `${csvCell(a)},${csvCell(b)}`).join("\n") + "\n");
     const bad = cl.filter(([, o]) => o !== "success");
+    if (!cl.length) bad.push(["no check ran"]);   // Brief 031-2: no check at all is not a pass
     s += `\n**Checks:** ${bad.length ? `FAILED: ${bad.map(([a]) => a).join(", ")}` : `all ${cl.length} passed`} (\`tables/checks.csv\`${fs.existsSync(path.join(dir, "tables", "hashes.txt")) ? ", hashes in `tables/hashes.txt`" : ""}).\n`;
   }
   const sl = stallLines(mus);
