@@ -8,7 +8,7 @@ This repository holds the browser playtest board (rules engine and computer oppo
 
 | Folder / file | What it is |
 | --- | --- |
-| `board/` | The playtest board. `engine.js` is the rules (no screen code). `fields.js` holds the fields, one per format (Brief 014). `data.js` holds the unit cards and the rule-set presets (match3, v1, v2, v3, v3.1 to v3.9). `bot.js` and `brain.js` are the computer opponent (Brain 8 is the default opponent since v3.15.00; Brain 5 plans its turn; Brain 6 knows the clock; Brain 7 keeps its lead; Brain 9 plays to finish). `app.js`, `ui.js`, `skin.js` and `index.html` are the screen (`ui.js` holds the attack preview's and unit card's wording and logic, with no drawing, so it can be tested). `version.js` holds no number in the repository: `tools/stamp-version.js` counts the game version and build from merge order and stamps them into the published copy (Brief 031). `watch.js` sets up and plays a Computer vs Computer match from its seed, for watch links and the lab. Open `index.html` in a browser to play, or use the play links below. |
+| `board/` | The playtest board. `engine.js` is the rules (no screen code). `fields.js` holds the fields, one per format (Brief 014). `data.js` holds the unit cards and the rule-set presets (match3, v1, v2, v3, v3.1 to v3.9). `bot.js` and `brain.js` are the computer opponent (Brain 8 is the default opponent since v3.15.00; Brain 5 plans its turn; Brain 6 knows the clock; Brain 7 keeps its lead; Brain 9 plays to finish). `app.js`, `ui.js`, `skin.js` and `index.html` are the screen (`ui.js` holds the attack preview's and unit card's wording and logic, with no drawing, so it can be tested). `version.js` holds no number in the repository: `tools/stamp-version.js` counts the game version and build from merge order and stamps them into the published copy (Brief 031). `watch.js` sets up and plays a Computer vs Computer match from its seed, for watch links and the lab. `botworker.js` runs the bot's thinking for the board in a Web Worker, so the screen keeps drawing (Brief 034); the lab and simulators still call the bot directly. Open `index.html` in a browser to play, or use the play links below. |
 | `board/tests/` | Automatic pass/fail checks (see below). |
 | `sims/` | Scripts that play games and make results. `sims/lab/` is the lab: it plays job orders on GitHub and files the results (Brief 008). The older scripts (`baseline.js`, `h2h_*.js`, ...) still deal their old seeds, so old studies can be re-run. |
 | `results/` | Every simulation result, one folder per run (`results/README.md` says how). Start at `results/INDEX.md`. The studies from before the lab are in `results/pre-v3.05.00/`. |
@@ -78,6 +78,8 @@ node tests/test_phone.js
 node tests/test_spflow.js
 node tests/test_spengine.js
 node tests/test_hotseat.js
+node tests/test_botline.js
+node tests/test_botworker.js
 node tests/test_rematch.js
 node tests/test_events.js
 node tests/test_invariants.js
