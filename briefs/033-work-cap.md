@@ -155,7 +155,7 @@ The Report gives two watch links: the slowest 13v13 turn found with Brain 10, an
   - 13v13 all-Light, Command 10: 183, 12, 2, 15, 188 = 49.0%. Command 16: 193, 7, 1, 11, 188 = 50.1%.
   - All are within noise. Where the cap bit at 13v13 all-Light Command 16, it narrowed 214 plans and skipped 145 re-plans. Widths used in capped plans: 1×1 154 times, 2×3 to 4×3 36, 1×3 and 1×2 24.
 - **Checks run and results (paste regression hashes):**
-  - GitHub `checks`, `version check and replay hashes` and all six release checks passed on f202857.
+  - GitHub `checks`, `version check and replay hashes` and the five quick test jobs passed on the final head (d3c3ddb). All six release checks passed on the synced board (337002c; regression hashes on the re-run, 1 h 47 min). The board is unchanged since then.
   - Lab checks: 49 of 49 in each run.
   - In this session:
     - `brainhash.js` before and after the speed-ups: brain5 ba1a2a892a870bf2, brain6 09675e32a0463805, brain7 48c6b5bf9f929d3c, brain8 a226ac12c02098f4, brain9 c70096c09696091d (identical). `brain10:workCap=0` and Brain 10 on the brainhash games: a226ac12c02098f4, the same as Brain 8.
@@ -182,9 +182,9 @@ The Report gives two watch links: the slowest 13v13 turn found with Brain 10, an
   - Reloading the page in the middle of the bot's turn forgets how much of the budget it has spent. The bot's plan is already lost in that case today.
   - The most actions in one 13v13 side-turn was 17, well under the 40-action safety stop.
   - The lab run shows "cancelled" on GitHub, but every part played and its results were filed.
-  - The release check "regression hashes" replays every rule set on the board from before this build, which lacks the speed-ups. It took 1 h 59 min on one push and hit GitHub's 2-hour limit on the next two. The Editor raised its limit to 300 minutes (F033-5, 2 Dec), done in this pull request. On 337002c it was still running at the time of writing; its time is added when it finishes. Once this build merges, that "before" board has the speed-ups and the check should be much faster.
+  - The release check "regression hashes" replays every rule set on the board from before this build, which lacks the speed-ups. It took 1 h 59 min on one push and hit GitHub's 2-hour limit on the next two. The Editor raised its limit to 300 minutes (F033-5, 2 Dec), done in this pull request. With the new limit it passed in **1 h 47 min** (15:09 to 16:56 UTC, lab run 46881540418, re-run of the job the sync push cancelled; the board and game key are the same as the final head's). The lab's "passed" comments at 09:06, 11:08 and 15:06 were wrong: see F033-6. Once this build merges, that "before" board has the speed-ups and the check should be much faster.
   - Refused actions at 9v9 and 13v13 weren't counted (no `play` measure in the job orders).
 - **Flags closed / opened:**
   - Closed: F24 (the work cap is built) and F022-6 (timing is split per side; all-Light 7v7 is now 2.6 s worst).
-  - Opened and ruled on by the Editor on 2 Dec: F033-1 (the cap's number, keep 10,000: closed), F033-2 (hands-on links, dropped: closed), F033-3 (menu limit, parked), F033-4 (the index check fix, information: closed), F033-5 (the regression-hash check's time limit, raised to 300 minutes: closed).
+  - Opened and ruled on by the Editor on 2 Dec: F033-1 (the cap's number, keep 10,000: closed), F033-2 (hands-on links, dropped: closed), F033-3 (menu limit, parked), F033-4 (the index check fix, information: closed), F033-5 (the regression-hash check's time limit, raised to 300 minutes: closed). Opened for a decision: F033-6 (the lab posts "passed" when a release check never reports).
 - **Pull request:** #85, branch `claude/build-brief-033-b82yde`.
