@@ -73,12 +73,44 @@ ok(pd(["briefs/x.md"], { action: "opened" }).go && pd(["briefs/x.md"], { action:
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 
+// ---- 2b. Brief 036-2 (F036-2): a skipped push still wakes job orders nothing is playing ----
+{
+  const skip = C.pushDecision({ action: "synchronize", before: "abc1234", beforeInBranch: true, files: ["briefs/x.md"] });
+  const playing = C.pushDecision({ action: "synchronize", before: "abc1234", beforeInBranch: true, files: ["studies/queue/x.json"] });
+  const w = (o) => C.wakeDecision(Object.assign({ push: skip, queued: ["studies/queue/x.json"], active: 0 }, o));
+  ok(w({}).go && w({}).cancel === false, "036-2: .md push, an order waiting, no lab run playing: plays, cancels nothing");
+  ok(!w({ active: 1 }).go, "036-2: .md push while a lab run plays or waits: still leaves it alone (036 unchanged)");
+  ok(!w({ queued: [] }).go, "036-2: .md push, nothing waiting in the queue: starts nothing (036 unchanged)");
+  ok(!w({ active: null }).go, "036-2: GitHub can't say whether a run is playing: doesn't start (no risk of playing the same orders twice)");
+  ok(w({ push: playing, active: 3 }).go && w({ push: playing, active: 3 }).cancel, "036-2: a push that changes what the lab plays: cancels and replays, as in 036");
+}
+{
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "lab0362-"));
+  const g = (...a) => cp.execFileSync("git", a, { cwd: tmp, encoding: "utf8" }).trim();
+  g("init", "-q"); g("config", "user.email", "t@example.com"); g("config", "user.name", "t");
+  const commit = (file, body, msg) => { fs.mkdirSync(path.dirname(path.join(tmp, file)), { recursive: true }); fs.writeFileSync(path.join(tmp, file), body); g("add", "-A"); g("commit", "-q", "-m", msg); return g("rev-parse", "HEAD"); };
+  const base = commit("README.md", "base", "base");
+  const o = commit("studies/queue/x.json", "{}", "order");
+  const r = commit("briefs/x.md", "report", "report");
+  const run = (args) => cp.execFileSync("node", [path.join(__dirname, "cancel.js"), "--push", "--action", "synchronize", "--before", o, "--after", r, "--base", base].concat(args), { cwd: tmp, encoding: "utf8" });
+  ok(/^go=true$/m.test(run(["--active", "0"])) && /^cancel=false$/m.test(run(["--active", "0"])), "036-2 git: the order never played (no run active): the Report push plays it, cancelling nothing");
+  ok(/^go=false$/m.test(run(["--active", "1"])), "036-2 git: a run is playing it: the Report push leaves it alone");
+  ok(/^go=false$/m.test(run(["--active", ""])), "036-2 git: GitHub's answer missing: doesn't start");
+  fs.mkdirSync(path.join(tmp, "studies", "done")); g("mv", "studies/queue/x.json", "studies/done/x.json"); g("commit", "-q", "-m", "filed");
+  const filed = g("rev-parse", "HEAD"), r2 = commit("briefs/x.md", "report 2", "report 2");
+  const out = cp.execFileSync("node", [path.join(__dirname, "cancel.js"), "--push", "--action", "synchronize", "--before", filed, "--after", r2, "--base", base, "--active", "0"], { cwd: tmp, encoding: "utf8" });
+  ok(/^go=false$/m.test(out), "036-2 git: the order was filed (moved to done): the Report push starts nothing");
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+
 // ---- The wiring in lab.yml ----
 const lab = fs.readFileSync(path.join(ROOT, ".github", "workflows", "lab.yml"), "utf8");
 ok(/cancel-in-progress: false/.test(lab) && !/cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/.test(lab), "lab: GitHub no longer cancels a pull request's run at queue time");
 ok(/format\('lab-pr-\{0\}-\{1\}', github\.event\.pull_request\.number, github\.run_id\)/.test(lab) && /\|\| 'lab-main'/.test(lab), "lab: each pull request run has its own group; main and hand starts share one queue, never cancelled");
 ok(/  plan:\n    name: plan\n    needs: gate\n    if: needs\.gate\.outputs\.go == 'true'/.test(lab), "lab: the plan (and so every job) waits on the gate's decision");
 ok(/cancel\.js --push --action "\$ACTION" --before "\$BEFORE" --after "\$AFTER"/.test(lab) && /BEFORE: \$\{\{ github\.event\.before \}\}/.test(lab), "lab: the gate decides from the push's own commits (before .. after)");
+ok(/steps\.decide\.outputs\.go == 'true' && steps\.decide\.outputs\.cancel != 'false'/.test(lab), "036-2: a woken run never cancels (the cancel step needs cancel)");
+ok(/--base "\$BASE" --active "\$active"/.test(lab) && /BASE: \$\{\{ github\.event\.pull_request\.base\.sha \}\}/.test(lab), "036-2: the gate passes the pull request's base and how many older lab runs are still going");
 ok(/steps\.decide\.outputs\.go == 'true'[\s\S]{0,1400}actions\/runs\/\$id\/cancel/.test(lab), "lab: only a push that plays cancels the older runs");
 ok(/cancel\.js --merge --cancelled "\$CANCELLED"/.test(lab) && /if: cancelled\(\)\n        run: echo "cancelled=true"/.test(lab), "lab: the merge job asks the merge rule, with the run's cancelled state");
 const mergeJob = lab.slice(lab.indexOf("\n  merge:"));

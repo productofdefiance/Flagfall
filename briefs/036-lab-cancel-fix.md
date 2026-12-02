@@ -101,3 +101,11 @@ One step: set the repository variable `LAB_TOKEN_EXPIRES` to `2027-11-21` (the R
   - If an older run's merge had already pushed its results when the new gate cancels it, those results stay (they had games played); the new run then finds those orders in `studies/done/` and plays only what is still queued. Same as today.
 - **Flags closed / opened:** closed F022-7, F020-3, F028-1, F027-1 (all FIXED). Opened F036-1 and F036-2 (ASK).
 - **Pull request:** #90 (draft), branch `claude/build-brief-036-ykcgo2`.
+
+### Follow-up 036-2 (F036-2)
+- **What's in:** the gate also plays a push it would skip when the pull request still has job orders in `studies/queue/` (added or changed against its base, the plan's own pick) and no older lab run of it is playing or queued. Such a run cancels nothing. If GitHub can't say whether a run is playing, it doesn't start, so the same orders are never played twice at once. `sims/lab/cancel.js` (`wakeDecision`), `lab.yml` gate step.
+- **Checks:** `sims/lab/test_cancel.js` now 58 checks, all pass (the new ones fail on 036's code: `wakeDecision` is missing); `test_workflows.js` passes. No game file changed, so game checks and hashes were not rerun here (session run; GitHub's `checks` runs them).
+- **Not proven on GitHub:** no scratch pull request this time (the Editor asked for nothing more than the fix). The decision is tested on a real git history; the only untested part is GitHub's answer to "how many older lab runs are still going", the same query 036's proven cancel step uses.
+- **Known gap:** a broken job order (the plan refuses it) is re-planned on every docs push; each such run stops at the plan in about a minute.
+- **Pull request:** see the pull request titled `036-2 Lab · Wake waiting job orders (ZZ)`, branch `claude/build-brief-036-ykcgo2`.
+
