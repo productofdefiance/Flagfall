@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T03:03:16.923Z",
- "board": "STATUS · updated 1 Dec 2026, 10:03 pm ET\n\nVERSION\n  On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.22.00 if merged next; 034 → YY · would be v3.22.00 if merged next; 035 → ZZ · would be v3.21.01 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (30 Nov, 4:14 pm ET)\n  Queue: 18 jobs waiting, oldest 1 min · lab using 11 of 20\n  none\n\nFLAGS (open, newest first)\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n  ! F028-1 · ASK · 24 Nov · When a new push to a pull request cancels its lab run mid-play (Brief 024's…\n  ! F020-5 · ASK · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n  ! F020-4 · DECIDE · 23 Nov · The spent opening (item 6) costs Brain 9 wins and breaks the move order (confirm, 1,000…\n  ! F020-3 · ASK · 23 Nov · F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run…\n    F020-2 · OPEN · 23 Nov · The test game R28X-AJDH-DUP5 no longer stalls on the current brain line: it still replays…\n    F020-1 · OPEN · 23 Nov · The brief puts the victory settings in BRAIN_8.victory, but Brain 8 is frozen (Must not…\n  ! F022-7 · ASK · 22 Nov · A lab run on a pull request that is cancelled by a newer push (brief 024's…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n  +15 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · Draft · checks pass · not reviewed\n    034 Bot thinking · PR #87 · Draft · checks running · not reviewed\n    035 Format from match · PR #88 · Draft · checks running · release checks failed · not reviewed\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033, 034, 035\n  Merged (last 3)\n    031-2 Failed release run · 1 Dec\n    030 Game start · v3.21.00 · 1 Dec\n    032 Version follow ups · v3.20.02 · 28 Nov\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
+ "updated": "2026-12-02T03:07:45.801Z",
+ "board": "STATUS · updated 1 Dec 2026, 10:07 pm ET\n\nVERSION\n  On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.22.00 if merged next; 034 → YY · would be v3.22.00 if merged next; 035 → ZZ · would be v3.21.01 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (30 Nov, 4:14 pm ET)\n  Queue: 12 jobs waiting, oldest 5 min · lab using 11 of 20\n  none\n\nFLAGS (open, newest first)\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F028-1 · OPEN · 24 Nov · When a new push to a pull request cancels its lab run mid-play (Brief 024's…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F020-3 · OPEN · 23 Nov · F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run…\n    F027-1 · OPEN · 22 Nov · An expired or revoked LAB_TOKEN still wins over the workflow token (the workflows use the…\n    F022-7 · OPEN · 22 Nov · A lab run on a pull request that is cancelled by a newer push (brief 024's…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n    F022-6 · OPEN · 21 Nov · Speed: the worst side-turn in the build's runs was 5,634 ms (all-Light 7v7, Brain 8…\n  +10 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · Draft · checks pass · not reviewed\n    034 Bot thinking · PR #87 · Draft · checks running · not reviewed\n    035 Format from match · PR #88 · Draft · checks running · release checks failed · not reviewed\n  Ready to start\n    036 Lab cancel fix\n  Waiting\n    012 Cavalry ← 033, 034, 035, 036\n  Merged (last 3)\n    031-2 Failed release run · 1 Dec\n    030 Game start · v3.21.00 · 1 Dec\n    032 Version follow ups · v3.20.02 · 28 Nov\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 18 jobs waiting, oldest 1 min · lab using 11 of 20",
+     "text": "Queue: 12 jobs waiting, oldest 5 min · lab using 11 of 20",
      "indent": 1,
      "mark": null
     },
@@ -56,39 +56,29 @@
      "mark": null
     },
     {
-     "text": "! F028-1 · ASK · 24 Nov · When a new push to a pull request cancels its lab run mid-play (Brief 024's…",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "! F020-5 · ASK · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "! F020-4 · DECIDE · 23 Nov · The spent opening (item 6) costs Brain 9 wins and breaks the move order (confirm, 1,000…",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "! F020-3 · ASK · 23 Nov · F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run…",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "  F020-2 · OPEN · 23 Nov · The test game R28X-AJDH-DUP5 no longer stalls on the current brain line: it still replays…",
+     "text": "  F028-1 · OPEN · 24 Nov · When a new push to a pull request cancels its lab run mid-play (Brief 024's…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F020-1 · OPEN · 23 Nov · The brief puts the victory settings in BRAIN_8.victory, but Brain 8 is frozen (Must not…",
+     "text": "  F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "! F022-7 · ASK · 22 Nov · A lab run on a pull request that is cancelled by a newer push (brief 024's…",
+     "text": "  F020-3 · OPEN · 23 Nov · F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run…",
      "indent": 1,
-     "mark": "ask"
+     "mark": null
+    },
+    {
+     "text": "  F027-1 · OPEN · 22 Nov · An expired or revoked LAB_TOKEN still wins over the workflow token (the workflows use the…",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "  F022-7 · OPEN · 22 Nov · A lab run on a pull request that is cancelled by a newer push (brief 024's…",
+     "indent": 1,
+     "mark": null
     },
     {
      "text": "  F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…",
@@ -101,7 +91,17 @@
      "mark": null
     },
     {
-     "text": "+15 older in FLAGS.md",
+     "text": "  FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "  F022-6 · OPEN · 21 Nov · Speed: the worst side-turn in the build's runs was 5,634 ms (all-Light 7v7, Brain 8…",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "+10 older in FLAGS.md",
      "indent": 1,
      "mark": null
     }
@@ -136,7 +136,7 @@
      "mark": null
     },
     {
-     "text": "none",
+     "text": "036 Lab cancel fix",
      "indent": 2,
      "mark": null
     },
@@ -146,7 +146,7 @@
      "mark": null
     },
     {
-     "text": "012 Cavalry ← 033, 034, 035",
+     "text": "012 Cavalry ← 033, 034, 035, 036",
      "indent": 2,
      "mark": null
     },
@@ -253,7 +253,7 @@
   }
  },
  "schema": 2,
- "updatedText": "1 Dec 2026, 10:03 pm ET",
+ "updatedText": "1 Dec 2026, 10:07 pm ET",
  "main": {
   "game": "v3.21.00",
   "build": 28,
@@ -262,10 +262,10 @@
   "broken": null
  },
  "queue": {
-  "text": "Queue: 18 jobs waiting, oldest 1 min · lab using 11 of 20",
+  "text": "Queue: 12 jobs waiting, oldest 5 min · lab using 11 of 20",
   "mark": null,
-  "jobsWaiting": 18,
-  "oldestWaitMin": 1,
+  "jobsWaiting": 12,
+  "oldestWaitMin": 5,
   "labUsing": 11
  },
  "nightly": {
@@ -331,9 +331,17 @@
     "waitsOn": [
      "033",
      "034",
-     "035"
+     "035",
+     "036"
     ],
     "ready": false,
+    "stated": true
+   },
+   {
+    "brief": "036",
+    "name": "Lab cancel fix",
+    "waitsOn": null,
+    "ready": true,
     "stated": true
    }
   ],
@@ -391,43 +399,43 @@
   },
   {
    "name": "F028-1",
-   "status": "ASK",
+   "status": "OPEN",
    "date": "24 Nov",
    "issue": "When a new push to a pull request cancels its lab run mid-play (Brief 024's cancel-in-progress), the \"merge and file the results\" step still ran: it filed an empty run (0 games, \"Failed: ... cancelled\") into results/, committed it to the pull request and moved the job order to studies/done/, so the…",
    "issueFull": "When a new push to a pull request cancels its lab run mid-play (Brief 024's cancel-in-progress), the \"merge and file the results\" step still ran: it filed an empty run (0 games, \"Failed: ... cancelled\") into results/, committed it to the pull request and moved the job order to studies/done/, so the next push played nothing. Seen on PR #65 (storm-v310). Brief 028 removed the empty folder and moved the order back to the queue by hand",
-   "next": "Recommended: a later lab brief makes the merge step skip filing (and leave the order queued) when every play part was cancelled. Until then, a build with a job order should not push while its lab run is playing"
+   "next": "Answered (the Editor, 1 Dec (chat FF Cavalry v3.21.00)): brief 036 (lab cancel fix) closes it, with F022-7"
   },
   {
    "name": "F020-5",
-   "status": "ASK",
+   "status": "TEST",
    "date": "23 Nov",
    "issue": "Missing setting (harder to prove than the \"no effect\" list): late in the game neither side guards its flag. Guards (units other than the holder in or next to their own goal zone) average 0.00 to 0.05 per side-turn in the last 5 turns in every arm and setting (screen, 200 games each), so finished −1…",
    "issueFull": "Missing setting (harder to prove than the \"no effect\" list): late in the game neither side guards its flag. Guards (units other than the holder in or next to their own goal zone) average 0.00 to 0.05 per side-turn in the last 5 turns in every arm and setting (screen, 200 games each), so finished −1 against −2 and guardBlocks can't show an effect: there is no guarding to keep or give up. Brain 9's guard test position passes (−2 keeps a guard, −1 doesn't), but real games rarely reach that position",
-   "next": "Suggested: a \"home guard\" weight (value of a unit standing in its own goal zone while the enemy can reach it), screened after the confirm"
-  },
-  {
-   "name": "F020-4",
-   "status": "DECIDE",
-   "date": "23 Nov",
-   "issue": "The spent opening (item 6) costs Brain 9 wins and breaks the move order (confirm, 1,000 games, v3.9). Brain 9 against Brain 8: 5v5 424 won, 541 lost with it, 427 to 534 without (but more points, +0.78 against +0.54); 7v7 423 to 572 with it, 486 to 495 without. Brain 9 mirrors: first mover 77.0%…",
-   "issueFull": "The spent opening (item 6) costs Brain 9 wins and breaks the move order (confirm, 1,000 games, v3.9). Brain 9 against Brain 8: 5v5 424 won, 541 lost with it, 427 to 534 without (but more points, +0.78 against +0.54); 7v7 423 to 572 with it, 486 to 495 without. Brain 9 mirrors: first mover 77.0% (5v5) and 83.1% (7v7) of decisive games with it, 52.8% and 46.0% without",
-   "next": "Applied in this build: Brain 9 ships with spendOpening 0, as brief 022 shipped A1 and A2 off; the switch stays for move-order studies. The Editor can reverse it (one number in brain.js)"
+   "next": "Ruled (the Editor, 1 Dec (chat FF Cavalry v3.21.00)): parked for the coaching work after Cavalry (a home-guard setting is tried there, with stall work); no build now"
   },
   {
    "name": "F020-3",
-   "status": "ASK",
+   "status": "OPEN",
    "date": "23 Nov",
    "issue": "F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run, which cancelled the one playing the three screens after 70 minutes. The cancelled run filed 30% of the games (6 of 20 parts) and moved all three job orders to studies/done/. The lab's paths filter doesn't protect a…",
    "issueFull": "F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run, which cancelled the one playing the three screens after 70 minutes. The cancelled run filed 30% of the games (6 of 20 parts) and moved all three job orders to studies/done/. The lab's paths filter doesn't protect a pull request: GitHub checks it against everything the pull request changes, so every push to a pull request with a job order or a version change restarts the lab. Code re-queued the orders (the partial run folders stay as filed, marked Failed) and pushes nothing more until they finish",
-   "next": "Recommended: the lab fix brief F022-7 asks for also skips the cancel when the new push changes nothing under studies/queue/, board/ or sims/lab/"
+   "next": "Answered (the Editor, 1 Dec (chat FF Cavalry v3.21.00)): brief 036 (lab cancel fix) closes it; a push that changes nothing the lab plays no longer cancels a run"
   },
   {
-   "name": "F020-2",
+   "name": "F027-1",
    "status": "OPEN",
-   "date": "23 Nov",
-   "issue": "The test game R28X-AJDH-DUP5 no longer stalls on the current brain line: it still replays as the Editor saw it with Brain 5 (South wins the tiebreak at turn 35), but Brain 8 finishes it (South KO, turn 12) and Brain 9's spent opening changes the game from turn 1 (North KO, turn 11), before the…",
-   "issueFull": "The test game R28X-AJDH-DUP5 no longer stalls on the current brain line: it still replays as the Editor saw it with Brain 5 (South wins the tiebreak at turn 35), but Brain 8 finishes it (South KO, turn 12) and Brain 9's spent opening changes the game from turn 1 (North KO, turn 11), before the victory values ever count. It isn't a test of pressing a late lead any more",
-   "next": "The Report picks late-lead games from the lab runs instead"
+   "date": "22 Nov",
+   "issue": "An expired or revoked LAB_TOKEN still wins over the workflow token (the workflows use the key whenever the secret is set, without checking it still works). Then the delivery's push and gh pr create fail, so no results reach main at all; Brief 027's switch can't help, because starting the checks…",
+   "issueFull": "An expired or revoked LAB_TOKEN still wins over the workflow token (the workflows use the key whenever the secret is set, without checking it still works). Then the delivery's push and gh pr create fail, so no results reach main at all; Brief 027's switch can't help, because starting the checks also uses the dead key. Not new (true since the key was added) and not due until about 21 Nov 2027",
+   "next": "Answered (the Editor, 1 Dec (chat FF Cavalry v3.21.00)): brief 036 adds a status-board warning 30 days before the key expires; the Editor renews the key before then"
+  },
+  {
+   "name": "F022-7",
+   "status": "OPEN",
+   "date": "22 Nov",
+   "issue": "A lab run on a pull request that is cancelled by a newer push (brief 024's cancel-on-push) still runs its \"merge and file the results\" step: it files run folders with 0 games (\"Failed: ... play: cancelled/cancelled\"), moves the job orders to studies/done/, and commits that to the branch, which in…",
+   "issueFull": "A lab run on a pull request that is cancelled by a newer push (brief 024's cancel-on-push) still runs its \"merge and file the results\" step: it files run folders with 0 games (\"Failed: ... play: cancelled/cancelled\"), moves the job orders to studies/done/, and commits that to the branch, which in turn cancels the newer run, whose plan then finds nothing queued. On PR 41 (22 Nov, 02:05 to 02:18) this lost both of brief 022's v3.9 orders (16,000 games) without a game played. Code re-queued them by hand and deleted the empty folders",
+   "next": "Answered (the Editor, 1 Dec (chat FF Cavalry v3.21.00)): brief 036 (lab cancel fix) closes it; until it merges, don't push to a pull request while its lab run plays"
   }
  ],
  "chats": {
@@ -488,9 +496,9 @@
  },
  "tiles": {
   "building": 3,
-  "flagsAsk": 7,
-  "flagsNewest": "F028-1",
-  "flagsMoreAsk": 3,
-  "flagsMoreOpen": 16
+  "flagsAsk": 0,
+  "flagsNewest": null,
+  "flagsMoreAsk": 0,
+  "flagsMoreOpen": 14
  }
 }
