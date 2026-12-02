@@ -1,4 +1,4 @@
-STATUS · updated 1 Dec 2026, 11:14 pm ET
+STATUS · updated 1 Dec 2026, 11:15 pm ET
 
 VERSION
   On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: 19 jobs waiting, oldest 30 min · lab using 5 of 20
+  Queue: 19 jobs waiting, oldest 31 min · lab using 5 of 20
   release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec
 
 FLAGS (open, newest first)
