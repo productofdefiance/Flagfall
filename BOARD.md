@@ -1,4 +1,4 @@
-STATUS · updated 2 Dec 2026, 5:39 am ET
+STATUS · updated 2 Dec 2026, 5:55 am ET
 
 VERSION
   On main: v3.22.00 · Build 29 · Rules v3.10 · Brain 8
@@ -30,7 +30,7 @@ BUILDS
   Building
     033 Work cap · PR #85 · needs sync · no checks yet · not reviewed
     035 Format from match · PR #88 · Ready · checks pass · reviewed: merge
-    037 Trends tab · PR #95 · Draft · checks running · not reviewed
+    037 Trends tab · PR #95 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
