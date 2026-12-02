@@ -103,4 +103,4 @@ On his phone, open the status page's Trends tab: each stretch shows as a flat ba
 - **Known gaps:** only runs from this build on have the side-turn histograms (no back-fill, as briefed). `board.json`'s trends grow to about 76 KB.
 - **Flags closed / opened:** closed F037-1, F037-2, F037-3 (`flags/037.md`). Opened F037-2-1 (the 5v5 wobble is at z = −2.95, and its average turn is marked), F037-2-2 (old bug: `timing.csv` sums the per-game worst positions), F037-2-3 (band and verdict can disagree near the edge), all `ASK`.
 - **Branch:** `claude/kind-cannon-eiknp5`, started from `brief/037-2-trends-over-stretches` with main merged in.
-- **Pull request:** see below.
+- **Pull request:** #96 (https://github.com/productofdefiance/Flagfall/pull/96).
