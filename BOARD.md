@@ -1,4 +1,4 @@
-STATUS · updated 2 Dec 2026, 2:01 am ET
+STATUS · updated 2 Dec 2026, 2:09 am ET
 
 VERSION
   On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: clear · lab using 4 of 20
   release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec
 
 FLAGS (open, newest first)
@@ -26,10 +26,10 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    033 Work cap · PR #85 · Draft · checks running · release checks failed · not reviewed
-    034 Bot thinking · PR #87 · Ready · checks pass · not reviewed
-    035 Format from match · PR #88 · Ready · checks fail · not reviewed
-    036 Lab cancel fix · PR #90 · Ready · checks pass · not reviewed
+    033 Work cap · PR #85 · Draft · checks pass · release checks failed · not reviewed
+    034 Bot thinking · PR #87 · Ready · checks pass · reviewed: merge
+    035 Format from match · PR #88 · Ready · checks fail · reviewed: hold
+    036 Lab cancel fix · PR #90 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
