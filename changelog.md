@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v3.22.00 | v3.10 | Brain 8 | v9 | 29 |
 | v3.21.00 | v3.10 | Brain 8 | v8 | 28 |
 | v3.20.02 | v3.10 | Brain 8 | v7 | 27 |
 | v3.20.01 | v3.10 | Brain 8 | v7 | 26 |
@@ -30,6 +31,18 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v3.22.00 · Build 29 — Brief 034 · Bot thinking (2026-12-02)
+
+Screen change (Approved UI v9). No rule, preset or brain change: the bot picks exactly the same moves as before.
+
+**What the Editor will notice**
+- The game no longer freezes while the computer opponent thinks: the field scrolls, taps and the menu work during its turn. Its thinking now runs beside the screen (a Web Worker) instead of on it.
+- Before the bot's first move of a turn the unit bar says "North is scheming" (or South) with three moving dots. "Thinking…" is gone.
+- A thin line on the unit bar's top edge shimmers while the bot thinks and fills in its colour as it plays its plan; it stays until the bot's turn really ends, is full for a moment, then fades.
+- The bot's reasons no longer end "(plan: N steps left)" on screen (the saved match keeps them).
+- During the bot's turn End turn, Undo and every action stay unavailable; tapping units to look at them still works.
+- If a browser refuses the worker (some do for a page opened straight from a folder), the bot thinks the old way, silently.
 
 ## No game version · Build 28 — Brief 031-2 · A failed release run never counts as done (2026-12-02)
 
