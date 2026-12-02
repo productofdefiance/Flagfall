@@ -100,4 +100,4 @@ On his phone, open the status page, tap **Trends**: the four headline tiles read
   - A new format's first version has no change to compare; it shows "No earlier version".
 - **Flags closed / opened:** none closed. Opened F037-1 (the 2 SE line will mark about one change a version as real by chance), F037-2 (bot times: no noise test), F037-3 (v3.22.00 has no release run yet), all `ASK`.
 - **Branch:** `claude/kind-cannon-eiknp5`, started from `brief/037-trends-tab` with main merged in.
-- **Pull request:** see below.
+- **Pull request:** #95 (https://github.com/productofdefiance/Flagfall/pull/95).
