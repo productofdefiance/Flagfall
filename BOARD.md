@@ -1,15 +1,17 @@
-STATUS · updated 1 Dec 2026, 7:16 pm ET
+STATUS · updated 1 Dec 2026, 7:26 pm ET
 
 VERSION
   On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
-  Building: none
+  Building: 031-2 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: 4 jobs waiting, oldest 62 min · lab using 1 of 20
+  Queue: 6 jobs waiting, oldest 71 min · lab using 1 of 20
   none
 
 FLAGS (open, newest first)
+  ! F031-2-2 · ASK · 1 Dec · Beyond the brief: a pull request's lab run now turns red when its release checks failed…
+  ! F031-2-1 · ASK · 1 Dec · On main, a version's release run is played at that version's own commit, so a run whose…
   ! F028-4 · ASK · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…
   ! F028-3 · ASK · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…
   ! F028-2 · ASK · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…
@@ -20,13 +22,11 @@ FLAGS (open, newest first)
     F020-2 · OPEN · 23 Nov · The test game R28X-AJDH-DUP5 no longer stalls on the current brain line: it still replays…
     F020-1 · OPEN · 23 Nov · The brief puts the victory settings in BRAIN_8.victory, but Brain 8 is frozen (Must not…
   ! F022-7 · ASK · 22 Nov · A lab run on a pull request that is cancelled by a newer push (brief 024's…
-    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…
-    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…
-  +15 older in FLAGS.md
+  +17 older in FLAGS.md
 
 BUILDS
   Building
-    none
+    031-2 Failed release run · PR #83 · Draft · no checks yet · not reviewed
   Ready to start
     033 Work cap
   Waiting
