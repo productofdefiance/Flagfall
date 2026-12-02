@@ -1,4 +1,4 @@
-STATUS · updated 2 Dec 2026, 12:06 pm ET
+STATUS · updated 2 Dec 2026, 12:16 pm ET
 
 VERSION
   On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8
@@ -17,7 +17,7 @@ TRENDS (release runs, last 3 versions)
   7v7 v3.22.00 (same games as v3.21.00): turn limit 14.6% (within the stretch) · first mover 48.1% (within the stretch)
 
 FLAGS (open, newest first)
-  ! F033-6 · ASK · 2 Dec · The lab posts a release run's checks as "passed" when a check never reported. A check…
+    F033-6 · OPEN · 2 Dec · The lab posts a release run's checks as "passed" when a check never reported. A check…
     F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…
     F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…
     F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…
@@ -33,7 +33,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    033 Work cap · PR #85 · Draft · checks running · reviewed: merge
+    033 Work cap · PR #85 · Draft · no checks yet · reviewed: merge
   Ready to start
     none
   Waiting
