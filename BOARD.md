@@ -1,4 +1,4 @@
-STATUS · updated 1 Dec 2026, 7:02 pm ET
+STATUS · updated 1 Dec 2026, 7:16 pm ET
 
 VERSION
   On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: 4 jobs waiting, oldest 47 min · lab using 1 of 20
+  Queue: 4 jobs waiting, oldest 62 min · lab using 1 of 20
   none
 
 FLAGS (open, newest first)
@@ -41,6 +41,7 @@ CHATS
     FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?
     FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?
     FF Roadmap v3.21.00 - · roadmap through Cavalry (brief 012 revision, red team timing) and after · opened 1 Dec
+    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec
   Closed (last 5)
     FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…
     FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…
