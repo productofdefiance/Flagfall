@@ -111,6 +111,9 @@ write("board/engine.js", "// changed again\n"); g("add", "-A"); g("commit", "-qm
 ok(RF.decidePr(tmp, "main", "HEAD", (k) => k === d.key).release, "B2: a later game change has a new key, so the old run no longer counts");
 g("checkout", "-qb", "b061", main0); write("board/app.js", "// screen\n"); g("add", "-A"); g("commit", "-qm", "screen");
 ok(!RF.decidePr(tmp, "main", "HEAD", () => false).release, "a screen-only pull request needs no release run");
+g("checkout", "-qb", "b034", main0); write("board/botworker.js", "// the bot's worker\n"); g("add", "-A"); g("commit", "-qm", "worker");
+{ const w = RF.decidePr(tmp, "main", "HEAD", () => false);
+  ok(RF.classify(["board/botworker.js"]).screen.length === 1 && !w.release && /screen files only/.test(w.why), `Brief 034: board/botworker.js counts as a screen file: no release run and no replay hashes (${w.why})`); }
 write("releases/061.json", JSON.stringify({ brief: "061", bump: "YY", rules: null, brain: "brain9", ui: null })); g("add", "-A"); g("commit", "-qm", "names a brain");
 ok(RF.decidePr(tmp, "main", "HEAD", () => false).release, "H4: a releases file naming a brain (or rules) always gets a release run");
 g("checkout", "-qb", "b062", main0); write("sims/lab/play.js", "// play changed\n"); g("add", "-A"); g("commit", "-qm", "lab play");

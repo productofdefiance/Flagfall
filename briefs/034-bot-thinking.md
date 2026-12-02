@@ -124,6 +124,23 @@ Beyond the standard items: how the worker keeps the bot's plan and the dice in s
   - A stall fixed (also in the code before this build): if the match changed during the bot's 700 ms pause (for example a new game where the bot moves first), the bot never started. It now looks again.
   - `#unitbar` now names its grid column (1 on phone). Without it the line pushed the unit bar into a new column on the phone.
   - `sims/lab/board_check.js` serves the board over a local web server, as GitHub Pages does, because Chromium refuses a worker for a page opened from a folder (that path silently falls back). It now fails a game that didn't go through the worker.
+  - **The lab's release decision (the Editor, 2 Dec):** `board/botworker.js` added to the lab's list of screen files (`SCREEN` in `sims/lab/release_files.js`), with a test in `tools/test_tools.js`. Before, the lab treated the new file as unknown and replayed games on both boards to decide whether a release run was due; that ran past the plan job's 10-minute limit, so GitHub showed the lab as "cancelled" on every push. Now the decision reads "screen files only" in under a tenth of a second. The new test crashes without the fix (it tries the replay) and passes with it. The lab never loads the worker, so it can't change which games the lab plays; the next point is the proof.
+  - **The board check runs on every pull request and goes through the worker (the Editor's condition, 2 Dec).** `board_check.js` is in the one test list (`// @test job=board quick=10`), and the `checks` workflow runs `run-tests.js --level quick --job board` on every pull request that touches more than docs, and on every push to `main` (a docs-only pull request skips the game tests). Since this build it serves the board over a local web server, as GitHub Pages does, and **fails any game that didn't go through the worker** (worker answers must be above 0 and direct-call answers exactly 0). From this PR's own GitHub run (`tests (board)`, commit `aa12f39`):
+
+```
+same  QCLP-R7SG-ZPLN blitz5 standard v brain5: board 207c206b:73 KO | worker 71, direct 0
+same  6QW8-CQVJ-VMTF blitz5 brain5 v standard: board 726a4a5e:85 KO | worker 83, direct 0
+same  LDQ9-U45Y-7MKX blitz5 brain5 v brain5: board 10c65b50:130 turn limit | worker 128, direct 0
+same  QJFS-PSAK-RWRJ blitz5 standard v standard: board 9a574720:104 turn limit | worker 102, direct 0
+same  L8EN-JLRZ-3WG5 std7 brain5 v brain5: board 3e34f652:131 KO | worker 129, direct 0
+same  T7CS-HX9R-Z7YJ blitz5 brain5 v standard: board 449499ed:109 turn limit | worker 107, direct 0
+same  F845-7HA4-A77C blitz5 standard v brain5: board 015862bf:76 KO | worker 74, direct 0
+same  UA7M-VWJN-7DTV blitz5 brain5 v standard: board 2eea7cbb:80 KO | worker 78, direct 0
+same  SUED-GUU2-5L56 blitz5 brain5 v brain5: board 9a765da9:149 turn limit, draw | worker 147, direct 0
+same  NAEL-JXF9-BX6N std7 standard v standard: board a7b6dcc1:114 KO | worker 112, direct 0
+10 games, 0 different
+```
+    Every one of the 1,031 bot actions in those games came from the worker; none from the fallback. The fallback has its own test (`test_botworker.js` (c): the browser refusing the worker, and a worker dying mid-match), so it's proven too, separately.
   - `releases/034.json` has `"ui": "v9"`: the release checker refuses a number there (the brief wrote `9`).
 - **Checks run and results:**
   - No game file changed (`engine.js`, `bot.js`, `brain.js`, `data.js`, `fields.js`, `watch.js`, `rng.js`, lab `play.js`/`order.js`/`plan.js`): no release run due.
