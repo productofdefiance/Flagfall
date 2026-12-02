@@ -1,4 +1,4 @@
-STATUS · updated 1 Dec 2026, 11:15 pm ET
+STATUS · updated 1 Dec 2026, 11:16 pm ET
 
 VERSION
   On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: 19 jobs waiting, oldest 31 min · lab using 5 of 20
+  Queue: 15 jobs waiting, oldest 32 min · lab using 5 of 20
   release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec
 
 FLAGS (open, newest first)
@@ -34,6 +34,7 @@ BUILDS
     none
   Waiting
     012 Cavalry ← 033, 034, 035, 036
+    037 Trends tab ← 036
   Merged (last 3)
     031-2 Failed release run · 1 Dec
     030 Game start · v3.21.00 · 1 Dec
