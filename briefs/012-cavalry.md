@@ -5,7 +5,7 @@
 | Game version | **X** (a big new system; Cavalry is v4.00.00 unless another X merges first). Size only: the number is counted at merge (brief 031). Add `releases/012.json` with bump `X` and rules `v3.11`, and `changelog/012.md` |
 | Lane | Rules (also touches Units, UI, Bot and Lab) |
 | Rule set | New preset: the newest preset at build time plus switch `cavalry`. The newest on `main` will be **v3.10** (brief 028: v3.9 plus Arrow Storm 1.5 times and minimum damage 0.5; the Editor, 23 Nov, built before this one), so this one is **v3.11**, a copy of v3.10 with fields and routes on (FD49-2, the Editor, 21 Nov; renumbered 23 Nov). Every comparison in this brief is against v3.10. If the order changes, take the next free id and say so in the Report |
-| Date | 19 Nov 2026 (revised 1 Dec 2026, evening ET: version by size, Waits on, Order, 5v5 Command change out, Lineup on 030's screen and squad check, Screens to the attack UI's frames, three v4 checks); 1 Dec, later: Waits on 035, Brain 10 named, the work cap's cost with Cavalry, 2.9 as reworded) |
+| Date | 19 Nov 2026 (revised 1 Dec 2026, evening ET: version by size, Waits on, Order, 5v5 Command change out, Lineup on 030's screen and squad check, Screens to the attack UI's frames, three v4 checks); 1 Dec, later: Waits on 035, Brain 10 named, the work cap's cost with Cavalry, 2.9 as reworded); release run adds 9v9 and 13v13 |
 | Goal | Heavy and Light Cavalry join the game with their traits, brace benefits and specials; 9v9 and 13v13 become playable; the fort rule, the rewritten Mark and Command for 9v9 and 13v13 go in (Game Laws 2.1, 2.7, 2.9, 3.4, 3.8, 4.2, 4.5, 4.6, 4.8, 6.4, 6.5, 6.7, 6.9–6.12, 6.14–6.17) |
 | Branch | Any branch your session may push to, started from `brief/012-cavalry` |
 | Flags | F37 (set spear on a unit that leaves contact and comes back in one move): close it. Open new ones in `flags/012.md`. F20 gets its double-knockout check again (Trample and Breakaway can hurt both sides) |
@@ -197,6 +197,7 @@ On the lab (brief 008), default brain, overnight, same seeds on every rule set; 
    - specials fired per game by unit type, Charge and Breakaway next to the six foot specials.
 
 ## Housekeeping
+- **The release run plays the new formats** (the Editor, 1 Dec). When the newest rule set makes 9v9 and 13v13 playable, the release run (`sims/lab/plan.js`) adds two matchups beside 5v5 and 7v7: `9v9` and `13v13`, the default brain against itself, each side with the computer's default lineup for that format (section 3: one HC, one LC and the foot units listed), 1,000 games each, the same recipe every version so the status page's Trends tab can follow them. Not random lineups, not all foot or all Cavalry: the release run is a fixed exam, and lineup balance is a separate study after this build. Report how long the release run took before and after. Older rule sets' release runs are unchanged.
 - `CLAUDE.md`, Game version history: add `v4.00.00 = Cavalry (brief 012)` once built.
 - `releases/012.json` (bump `X`, rules `v3.11`; `brain` and `ui` as CLAUDE.md, Game version, says) and `changelog/012.md`. No version number anywhere in the pull request.
 - The design chat updates the Unit Stats sheet (rows 15–16: rule set and status) after merge; list in the Report any card number that differs from the sheet.
