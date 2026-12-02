@@ -124,6 +124,7 @@ The Report gives two watch links: the slowest 13v13 turn found with Brain 10, an
     - the same move on every device (positions are counted, never a clock);
     - every unit acts (0 one-unit fallbacks were needed in 14,400 lab games; the test covers cap 1);
     - over budget by at most one plan.
+  - **A fix to a lab check (`sims/lab/test_stall.js`).** After 031-2 merged, two checks contradicted each other: `check-release` refuses a build that commits the results index, while `test_stall` required the index to list every results folder, this build's own lab results included. The test now leaves out unlisted preview folders (`<version>+NNN`) before comparing. `main` has no unlisted preview folders once its index is rebuilt, so it is checked as before (F033-4).
   - The catch: one plan's menu at 13v13 can by itself be 8,000–12,000 positions, so no positions cap can promise a time below one full menu (F033-3).
 - **Timing table (the lab, 200 games per side per row, Brain 10 / Brain 8; median, 95th, worst side-turn in ms):**
   - 5v5 balanced: 9, 116, 340 / 9, 117, 323. Worst positions 2,530. Cap bit 0.
@@ -182,7 +183,7 @@ The Report gives two watch links: the slowest 13v13 turn found with Brain 10, an
   - Refused actions at 9v9 and 13v13 weren't counted (no `play` measure in the job orders).
 - **Flags closed / opened:**
   - Closed: F24 (the work cap is built) and F022-6 (timing is split per side; all-Light 7v7 is now 2.6 s worst).
-  - Opened: F033-1 (the cap's number), F033-2 (13v13 hands-on links), F033-3 (menu limit).
+  - Opened: F033-1 (the cap's number), F033-2 (13v13 hands-on links), F033-3 (menu limit), F033-4 (the index check fix, for the record).
 - **Pull request:** #85, branch `claude/build-brief-033-b82yde`.
 - **Hands-on links (all-Light 7v7, Brain 10's slowest turn in the lab, 1.9 s, South):**
   - Brain 10 (South) vs Brain 8: https://productofdefiance.github.io/Flagfall/pr/85/?watch=9P92-8Q42-HBCC&v=v3.21.00%2B033&rules=v3.10&format=std7&n=brain8&s=brain10&mixn=light&mixs=light&first=S
