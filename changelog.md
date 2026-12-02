@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v3.23.00 | v3.10 | brain10 | v9 | 31 |
 | v3.22.01 | v3.10 | Brain 8 | v9 | 30 |
 | v3.22.00 | v3.10 | Brain 8 | v9 | 29 |
 | v3.21.00 | v3.10 | Brain 8 | v8 | 28 |
@@ -32,6 +33,16 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v3.23.00 · Build 31 — Brief 033 · Work cap (Brain 10) (2026-12-02)
+
+A new brain, no rule or screen change (rule set v3.10 stays the newest). Brain 10 becomes the default opponent.
+
+**What the Editor will notice**
+- The computer opponent thinks faster on big turns, and on every brain: two speed-ups that change no move (the same games, about 6 times faster on a 13v13 turn in testing).
+- A new default opponent, **Brain 10**: Brain 8 with a ceiling on how hard it thinks in one turn, counted in positions weighed up (10,000 per turn), never in seconds, so every device plays the same move. At 5v5 and 7v7 it plays exactly like Brain 8: in 1,200 test games the ceiling was never reached, and every game was move-for-move the same.
+- On the Opponent tab, Brain 10 has a new setting, **Work cap** (0 means no cap).
+- The lab now records every side-turn's time, positions and plans per brain, and whether the cap bit.
 
 ## No game version · Build 30 — Brief 037-3 · Lab: Trends checks read a frozen back-fill (2026-12-02)
 
