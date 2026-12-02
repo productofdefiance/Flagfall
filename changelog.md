@@ -31,6 +31,15 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 28 — Brief 031-2 · A failed release run never counts as done (2026-12-02)
+
+Tooling only, no rule, brain or screen change. Follow-up to Brief 031 (F031-1).
+
+**What the Editor will notice**
+- A pull request whose release run failed its checks no longer looks green: its lab run goes red, and the status board and page show it as **Broken** ("release checks failed") until a run passes.
+- The next push to that pull request plays the release run again on the current code, even when the games are the same. The plan says why: "a release run with key … exists but its checks failed: re-checking".
+- On `main`, a version whose filed release run failed its checks gets played again at its own commit (once more at most), and no later version's "same games as" line points at a failed run.
+
 ## v3.21.00 · Build 28 — Brief 030 · Game start (2026-12-02)
 
 Screens (Approved UI v8) and one set-up rule: squad rules. No rule set, brain or preset changes; every saved match replays as before.
