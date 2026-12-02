@@ -1,12 +1,12 @@
-STATUS · updated 1 Dec 2026, 7:40 pm ET
+STATUS · updated 1 Dec 2026, 7:45 pm ET
 
 VERSION
   On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
-  Building: 031-2 → none · no version
+  Building: 031-2 → none · no version; 033 → YY · would be v3.22.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: 3 jobs waiting, oldest 85 min · lab using 1 of 20
+  Queue: 9 jobs waiting, oldest 90 min · lab using 2 of 20
   none
 
 FLAGS (open, newest first)
@@ -27,8 +27,9 @@ FLAGS (open, newest first)
 BUILDS
   Building
     031-2 Failed release run · PR #83 · Ready · checks pass · not reviewed
+    033 Work cap · PR #85 · Draft · checks running · not reviewed
   Ready to start
-    033 Work cap
+    none
   Waiting
     012 Cavalry ← 033
   Merged (last 3)
