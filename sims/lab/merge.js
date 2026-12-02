@@ -10,6 +10,7 @@ for (let i = 0; i < args.length; i++) { if (args[i].startsWith("--")) opt[args[i
 const boardDir = path.resolve(opt.board || path.join(__dirname, "..", "..", "board"));
 const V = require(path.join(boardDir, "version.js"));
 const { MEASURES, ALWAYS } = require("./measures.js");
+const ST = require("./sideturn.js");   // Brief 037-2
 const idx = require("./index.js");
 const results = path.resolve(opt.results || path.join(__dirname, "..", "..", "results"));
 
@@ -74,12 +75,15 @@ function writeRun(order, list) {
   const measureNames = [...new Set(list.flatMap((r) => Object.keys(r)))];
   for (const mname of Object.keys(MEASURES)) {
     if (ALWAYS.includes(mname) && mname === "outcome") continue;
-    const cols = MEASURES[mname].columns.filter((c) => measureNames.includes(c));
+    const cols = MEASURES[mname].columns.filter((c) => measureNames.includes(c) && !/_hist$/.test(c));   // histograms: their own table
     if (!cols.length) continue;
     const tab = mus.map(({ mu, list: l }) => { const t = { matchup: mu.name, games: l.length }; for (const c of cols) { const nums = l.map((r) => r[c]).filter((v) => typeof v === "number"); if (nums.length) t[c] = +nums.reduce((a, b) => a + b, 0).toFixed(3); else { const cnt = {}; for (const r of l) if (r[c] !== undefined && r[c] !== "") cnt[r[c]] = (cnt[r[c]] || 0) + 1; t[c] = Object.entries(cnt).map(([v, n]) => `${v}:${n}`).join(" "); } } if (mname === "timing") { t.bot_ms_max_turn = Math.max(0, ...l.map((r) => r.bot_ms_max_turn || 0)); } return t; });
     if (mname === "stall") { fs.writeFileSync(path.join(dir, "tables", "stall.csv"), stallTable(mus, cols)); continue; }
     fs.writeFileSync(path.join(dir, "tables", mname + ".csv"), toCsv(["matchup", "games"].concat(cols), tab));
   }
+
+  // Brief 037-2: every bot side-turn, per matchup: median, 95th percentile and worst, in positions and in milliseconds.
+  if (measureNames.includes("bot_pos_hist") || measureNames.includes("bot_ms_hist")) fs.writeFileSync(path.join(dir, "tables", "sideturn.csv"), sideturnTable(mus));
 
   // run.json: the facts. Core fields, then anything else the order carried under `extra`.
   const coreOrder = ["id", "kind", "brief", "question", "tags", "matchups", "measures", "answer", "flags", "seed_name", "topic"];
@@ -122,6 +126,23 @@ function writeRun(order, list) {
 }
 /** Brief 016: the stall table per matchup. Number columns: their total and their average over the games they apply to
     (blank cells left out); `limit_decided_by`: a count of each value. */
+/** tables/sideturn.csv (Brief 037-2): per matchup, the side-turns the bots played and their median, 95th percentile and
+    worst, in positions scored and in milliseconds. Median and 95th from the per-game histograms (within 2.2%,
+    sims/lab/sideturn.js); worst exact (the timing measure's maximum). Blank where the run has no such data. */
+function sideturnTable(mus) {
+  const cols = ["matchup", "games", "side_turns", "pos_median", "pos_p95", "pos_worst", "ms_median", "ms_p95", "ms_worst"];
+  const rows = mus.map(({ mu, list: l }) => {
+    const ok = l.filter((r) => !r.error);
+    const pos = ST.sum(ok.map((r) => r.bot_pos_hist || "")), ms = ST.sum(ok.map((r) => r.bot_ms_hist || ""));
+    const q = (m, p, round) => { const v = ST.quantile(m, p); return v == null ? "" : round ? Math.round(v) : +v.toFixed(1); };
+    const worst = (c) => { const v = ok.map((r) => r[c]).filter((x) => typeof x === "number"); return v.length ? Math.max(...v) : ""; };
+    return { matchup: mu.name, games: l.length, side_turns: ok.reduce((a, r) => a + (Number(r.bot_turns) || 0), 0),
+      pos_median: q(pos, 0.5, true), pos_p95: q(pos, 0.95, true), pos_worst: ST.count(pos) ? worst("bot_positions_max_turn") : "",
+      ms_median: q(ms, 0.5), ms_p95: q(ms, 0.95), ms_worst: ST.count(ms) ? worst("bot_ms_max_turn") : "" };
+  });
+  return toCsv(cols, rows);
+}
+
 function stallTable(mus, cols) {
   const head = ["matchup", "games"], rowsOut = [];
   for (const c of cols) { if (c === "limit_decided_by") head.push(c); else head.push(c, c + "_avg", c + "_games"); }

@@ -267,7 +267,7 @@
       '<div class="foot">The key stays on this device, in this browser only. It expires after 90 days (the expiry you set on GitHub); then make a new one the same way. It can only work the jobs that already exist in the repository (start, stop or re-run them); it can\'t change the game, the flags or any setting.</div></section>';
   }
 
-  // ---------- Trends tab (Brief 037) ----------
+  // ---------- Trends tab (Brief 037; judged over stretches, Brief 037-2) ----------
 
   /** The tab switch: Status (the board) and Trends. The choice lives in the page's address (#trends). */
   function renderTabs(tab) {
@@ -283,47 +283,58 @@
     { c: "#6b4fa0", dash: "8 3 2 3", dot: "diamond" }
   ];
   function measureOf(t, key) { var ms = (t && t.measures) || []; for (var i = 0; i < ms.length; i++) if (ms[i].key === key) return ms[i]; return null; }
-  /** A value as shown: shares as 26.4%, means with two decimals, lab times as 897 ms. "–" for a gap (never 0). */
+  /** Positions as short text: 386, 4,210, 19.3k, 1.93M. */
+  function posText(x) {
+    if (x == null) return "–";
+    if (x < 10000) return Math.round(x).toLocaleString("en-US");
+    if (x < 1e6) return (x / 1000).toPrecision(3) + "k";
+    return (x / 1e6).toPrecision(3) + "M";
+  }
+  function msText(x) { return x == null ? "–" : (x < 100 ? (Math.round(x * 10) / 10) : Math.round(x)) + " ms"; }
+  /** A value as shown: shares as 26.4%, means with two decimals, positions as 1.93M, lab times as 897 ms. "–" for a gap
+      (never 0). */
   function fmtVal(m, x) {
     if (x == null) return "–";
     if (m.kind === "share") return pct(x);
-    if (m.kind === "ms") return Math.round(x) + " ms";
+    if (m.kind === "ms") return msText(x);
+    if (m.kind === "quant" || m.kind === "max") return posText(x);
     return (Math.round(x * 100) / 100).toFixed(2);
   }
-  /** A change as shown: ▲ 4.1 (points, for shares), ▲ 0.42 (turns), ▲ 120 ms. */
+  /** A change as shown: ▲ 4.1 (points, for shares), ▲ 0.42 (turns), ▲ 120 (positions). */
   function fmtDiff(m, d) {
-    if (!d || d.diff == null) return "";
-    var v = m.kind === "share" ? (Math.round(Math.abs(d.diff) * 1000) / 10).toFixed(1) : m.kind === "ms" ? Math.round(Math.abs(d.diff)) + " ms" : (Math.round(Math.abs(d.diff) * 100) / 100).toFixed(2);
-    return (d.diff > 0 ? "▲ " : d.diff < 0 ? "▼ " : "= ") + v;
+    if (d == null) return "";
+    var a = Math.abs(d);
+    var v = m.kind === "share" ? (Math.round(a * 1000) / 10).toFixed(1) : m.kind === "quant" ? posText(a) : (Math.round(a * 100) / 100).toFixed(2);
+    return (d > 0 ? "▲ " : d < 0 ? "▼ " : "= ") + v;
   }
-  function verdict(d, crossed) {
-    if (!d) return "";
-    if (d.real === null || d.real === undefined) return "lab machine";
-    return (d.real ? "real" : "noise") + (crossed ? " · game changed" : "");
+  /** The verdict on one version's number (the same rule as trends.js verdictOf): { word, diff, against, marked } or null. */
+  function verdictOf(p, f, key) {
+    var st = p.step && p.step[f] && p.step[f][key];
+    if (st) return { word: st.single ? (st.real ? "game changed · first version of a new stretch" : "first version of a new stretch") : st.real ? "game changed" : "new stretch, no clear step",
+      diff: st.diff, against: "the stretch " + st.from, marked: !!st.real };
+    var j = p.j && p.j[f] && p.j[f][key];
+    if (!j) return null;
+    return { word: j.mark === "outside" ? "outside the stretch" : j.mark === "drifting" ? "drifting" : "within the stretch", diff: j.diff, against: "its stretch", marked: !!j.mark };
   }
+  function verdictText(m, v) { return v ? fmtDiff(m, v.diff) + " vs " + v.against + " · " + v.word : ""; }
   function changeText(p) { return [p.change && p.change.rules ? "rule set " + p.change.rules : null, p.change && p.change.brain ? p.change.brain + " default" : null].filter(Boolean).join(", "); }
-  function seOfPoint(m, f) {
-    if (!f || f[m.key] == null) return null;
-    if (m.kind === "share") { var n = m.n === "decisive" ? f.decisive : f.games; return n ? Math.sqrt(f[m.key] * (1 - f[m.key]) / n) : null; }
-    if (m.kind === "mean") { var s = f[m.key + "_sd"], k = m.key === "first_contact" ? f.first_contact_n : f.games; return s != null && k ? s / Math.sqrt(k) : null; }
-    return null;
-  }
+  function sourceOf(t, p) { if (!p.same) return p; for (var i = 0; i < t.versions.length; i++) if (t.versions[i].version === p.same) return t.versions[i]; return p; }
+  function heads(t) { return (t.measures || []).filter(function (m) { return m.head; }).sort(function (a, b) { return a.head - b.head; }); }
 
   function renderTrendTiles(t) {
-    var vs = t.versions, last = vs[vs.length - 1], out = "";
-    var heads = (t.measures || []).filter(function (m) { return m.head; }).sort(function (a, b) { return a.head - b.head; });
-    heads.forEach(function (m) {
+    var vs = t.versions, last = vs[vs.length - 1], src = sourceOf(t, last), out = "";
+    heads(t).forEach(function (m) {
       t.formats.forEach(function (f) {
         var x = last.formats[f];
         if (!x) return;
-        // A "same games" version shows the numbers (and the change) of the run it copies.
-        var src = last;
-        if (last.same) for (var i = vs.length - 1; i >= 0; i--) if (vs[i].version === last.same) { src = vs[i]; break; }
-        var dd = src.d && src.d[f], d = dd ? dd[m.key] : null;
-        var small = d ? fmtDiff(m, d) + " since " + dd.from + " · " + verdict(d, dd.crossed) : "No earlier version";
+        var v = verdictOf(src, f, m.key), small;
+        if (x[m.key] == null) small = "No data yet: from " + (t.since && t.since[m.key] ? t.since[m.key] : "the next release run") + " on";
+        else if (m.kind === "max") small = "not judged (one game's maximum)";
+        else small = v ? verdictText(m, v) : "nothing to judge against yet";
+        if (m.ms && x[m.ms] != null) small = msText(x[m.ms]) + " on the lab machine · " + small;
         if (last.same) small += " (same games as " + last.same + ")";
-        out += '<div class="tile' + (d && d.real ? " real" : "") + '"><div class="tl">' + esc((m.short || m.label) + " · " + f) + '</div><div class="tb">' + esc(fmtVal(m, x[m.key])) +
-          '</div><div class="ts">' + esc(small) + "</div></div>";
+        out += '<div class="tile' + (v && v.marked ? " real" : "") + '"><div class="tl">' + esc((m.short || m.label) + " · " + f) + '</div><div class="tb">' + esc(fmtVal(m, x[m.key])) +
+          ((m.kind === "quant" || m.kind === "max") && x[m.key] != null ? '<span class="unit"> positions</span>' : "") + '</div><div class="ts">' + esc(small) + "</div></div>";
       });
     });
     return '<div class="tiles ttiles">' + out + "</div>";
@@ -338,93 +349,135 @@
   }
   function r1(x) { return Math.round(x * 10) / 10; }
 
-  /** One small line chart for one measure: a line per format, versions in merge order, a dot per release run, a tick
-      for a "same games" version, a dashed marker where the rule set or default brain changes (the line across it is
-      dotted: a different game), and a band of ±2 standard errors around the latest point. Inline SVG, no library. */
-  function renderChart(t, key) {
-    var m = measureOf(t, key);
-    if (!m) return "";
-    var vs = t.versions, W = 360, H = 200, L = 38, R = 10, T = 30, B = 24;
-    var n = vs.length, step = n > 1 ? (W - L - R) / (n - 1) : 0;
+  /** The frame every chart shares: x positions per version, the markers where the rule set or default brain changes, the
+      axis ticks (a tall one for a "same games" version) and the first and last version labelled. */
+  function frame(t, W, H, L, R, T, B) {
+    var vs = t.versions, n = vs.length, step = n > 1 ? (W - L - R) / (n - 1) : 0;
     var X = function (i) { return r1(n > 1 ? L + i * step : (L + W - R) / 2); };
-    var max = 0;
-    vs.forEach(function (p) { t.formats.forEach(function (f) { var x = p.formats[f] && p.formats[f][key]; if (x != null && x > max) max = x; }); });
-    var top;
-    if (m.kind === "share") top = Math.max(0.1, Math.ceil(max * 10 + 0.0001) / 10);
-    else { var mag = Math.pow(10, Math.floor(Math.log(Math.max(max, 1)) / Math.LN10)); top = Math.ceil(max / mag + 0.0001) * mag; }
-    var Y = function (v) { return r1(T + (H - T - B) * (1 - v / top)); };
-    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(m.label + ", version by version") + '">';
-    // Grid: 0, half and top.
-    [0, top / 2, top].forEach(function (g) {
-      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="#dfe3dc"/>' +
-        '<text x="' + (L - 4) + '" y="' + (Y(g) + 3.5) + '" text-anchor="end" class="ax">' + esc(m.kind === "share" ? Math.round(g * 100) + "%" : m.kind === "ms" ? Math.round(g) : (Math.round(g * 10) / 10)) + "</text>";
-    });
-    // Band: ±2 standard errors around the latest point with its own run, per format.
-    t.formats.forEach(function (f, fi) {
-      for (var i = n - 1; i >= 0; i--) {
-        if (vs[i].same || !vs[i].formats[f]) continue;
-        var se = seOfPoint(m, vs[i].formats[f]), v = vs[i].formats[f][key];
-        if (se == null || v == null) break;
-        var y1 = Y(Math.min(top, v + 2 * se)), y2 = Y(Math.max(0, v - 2 * se));
-        s += '<rect class="band" x="' + L + '" width="' + (W - R - L) + '" y="' + y1 + '" height="' + r1(y2 - y1) + '" fill="' + LINE[fi % 4].c + '" fill-opacity="0.1"/>';
-        break;
-      }
-    });
-    // Markers where the rule set or the default brain changes, labels staggered so neighbours never overlap.
-    var lastX = -99, row = 0;
+    var idx = {}; vs.forEach(function (p, i) { idx[p.version] = i; });
+    var marks = "", lastX = -99, row = 0;
     vs.forEach(function (p, i) {
       var label = [p.change && p.change.rules, p.change && p.change.brain].filter(Boolean).join(" · ");
       if (!label) return;
       row = X(i) - lastX < 44 ? (row + 1) % 3 : 0; lastX = X(i);
-      s += '<line class="mk" x1="' + X(i) + '" x2="' + X(i) + '" y1="' + (T - 2 - (2 - row) * 0) + '" y2="' + (H - B) + '" stroke="#5f6762" stroke-dasharray="3 3"/>' +
+      marks += '<line class="mk" x1="' + X(i) + '" x2="' + X(i) + '" y1="' + (T - 2) + '" y2="' + (H - B) + '" stroke="#5f6762" stroke-dasharray="3 3"/>' +
         '<text x="' + X(i) + '" y="' + (9 + row * 9) + '" text-anchor="middle" class="mkt">' + esc(label) + "</text>";
     });
-    // Lines and dots.
-    t.formats.forEach(function (f, fi) {
-      var st = LINE[fi % 4], prev = null;
-      vs.forEach(function (p, i) {
-        if (p.same) return;
-        var x = p.formats[f] ? p.formats[f][key] : null;
-        if (x == null) { prev = null; return; }
-        if (prev) {
-          var crossed = prev.p.rules !== p.rules || prev.p.brain !== p.brain;
-          s += '<line x1="' + X(prev.i) + '" y1="' + Y(prev.x) + '" x2="' + X(i) + '" y2="' + Y(x) + '" stroke="' + st.c + '" stroke-width="1.6"' +
-            (crossed ? ' stroke-dasharray="1.5 3" stroke-opacity="0.6"' : st.dash ? ' stroke-dasharray="' + st.dash + '"' : "") + "/>";
-        }
-        prev = { i: i, x: x, p: p };
-      });
-      vs.forEach(function (p, i) {
-        if (p.same) return;
-        var x = p.formats[f] ? p.formats[f][key] : null;
-        if (x == null) return;
-        s += dotSvg(st.dot, X(i), Y(x), st.c, p.version + " · " + f + " · " + fmtVal(m, x));
-      });
-    });
-    // The x-axis: a tick per version (a longer one for a "same games" version), the first and last labelled.
+    var axis = "";
     vs.forEach(function (p, i) {
-      s += '<line x1="' + X(i) + '" x2="' + X(i) + '" y1="' + (H - B) + '" y2="' + (H - B + (p.same ? 6 : 3)) + '" stroke="' + (p.same ? "#1f2421" : "#b8beb6") + '"' + (p.same ? ' class="same"' : "") + ">" +
+      axis += '<line x1="' + X(i) + '" x2="' + X(i) + '" y1="' + (H - B) + '" y2="' + (H - B + (p.same ? 6 : 3)) + '" stroke="' + (p.same ? "#1f2421" : "#b8beb6") + '"' + (p.same ? ' class="same"' : "") + ">" +
         (p.same ? "<title>" + esc(p.version + ": same games as " + p.same) + "</title>" : "") + "</line>";
     });
     if (n) {
-      s += '<text x="' + X(0) + '" y="' + (H - 6) + '" text-anchor="start" class="ax">' + esc(vs[0].version) + "</text>";
-      if (n > 1) s += '<text x="' + X(n - 1) + '" y="' + (H - 6) + '" text-anchor="end" class="ax">' + esc(vs[n - 1].version) + "</text>";
+      axis += '<text x="' + X(0) + '" y="' + (H - 6) + '" text-anchor="start" class="ax">' + esc(vs[0].version) + "</text>";
+      if (n > 1) axis += '<text x="' + X(n - 1) + '" y="' + (H - 6) + '" text-anchor="end" class="ax">' + esc(vs[n - 1].version) + "</text>";
     }
-    s += "</svg>";
-    var legend = '<div class="lgd">' + t.formats.map(function (f, fi) {
-      var st = LINE[fi % 4];
-      return '<span class="li"><svg aria-hidden="true" viewBox="0 0 26 10" class="sw"><line x1="1" y1="5" x2="25" y2="5" stroke="' + st.c + '" stroke-width="1.6"' + (st.dash ? ' stroke-dasharray="' + st.dash + '"' : "") + "/>" +
-        dotSvg(st.dot, 13, 5, st.c, f) + "</svg>" + esc(f) + "</span>";
+    return { X: X, idx: idx, marks: marks, axis: axis };
+  }
+  function legend(items) {
+    return '<div class="lgd">' + items.map(function (it) {
+      return '<span class="li"><svg aria-hidden="true" viewBox="0 0 26 10" class="sw"><line x1="1" y1="5" x2="25" y2="5" stroke="' + it.c + '" stroke-width="1.6"' + (it.dash ? ' stroke-dasharray="' + it.dash + '"' : "") + "/>" +
+        dotSvg(it.dot, 13, 5, it.c, it.label) + "</svg>" + esc(it.label) + "</span>";
     }).join("") + "</div>";
-    return '<div class="chartbox" data-measure="' + esc(key) + '"><div class="ctitle">' + esc(m.label) + "</div>" + s + legend + "</div>";
+  }
+  /** A line through one series of points (a gap where a number is missing); the stretch across a marker dotted. */
+  function series(t, F, pts, Y, st) {
+    var s = "", prev = null;
+    pts.forEach(function (q) {
+      if (q.y == null) { prev = null; return; }
+      if (prev) {
+        var crossed = prev.p.rules !== q.p.rules || prev.p.brain !== q.p.brain;
+        s += '<line x1="' + F.X(prev.i) + '" y1="' + Y(prev.y) + '" x2="' + F.X(q.i) + '" y2="' + Y(q.y) + '" stroke="' + st.c + '" stroke-width="1.4"' +
+          (crossed ? ' stroke-dasharray="1.5 3" stroke-opacity="0.6"' : st.dash ? ' stroke-dasharray="' + st.dash + '"' : "") + "/>";
+      }
+      prev = q;
+    });
+    pts.forEach(function (q) { if (q.y != null) s += dotSvg(st.dot, F.X(q.i), Y(q.y), st.c, q.title); });
+    return s;
+  }
+
+  /** One small chart for one measure: a dot per release run, a line per format, and each stretch's pooled average as a
+      flat line with its band (where one more run of the stretch would land by chance: 3 standard errors). */
+  function renderChart(t, key) {
+    var m = measureOf(t, key);
+    if (!m) return "";
+    var vs = t.versions, W = 360, H = 200, L = 38, R = 10, T = 30, B = 24;
+    var F = frame(t, W, H, L, R, T, B);
+    var max = 0;
+    vs.forEach(function (p) { t.formats.forEach(function (f) { var x = p.formats[f] && p.formats[f][key]; if (x != null && x > max) max = x; }); });
+    var top = m.kind === "share" ? Math.max(0.1, Math.ceil(max * 10 + 0.0001) / 10) : (function () { var mag = Math.pow(10, Math.floor(Math.log(Math.max(max, 1)) / Math.LN10)); return Math.ceil(max / mag + 0.0001) * mag; })();
+    var Y = function (v) { return r1(T + (H - T - B) * (1 - Math.max(0, Math.min(top, v)) / top)); };
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(m.label + ", version by version, with each stretch's average") + '">';
+    [0, top / 2, top].forEach(function (g) {
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="#dfe3dc"/>' +
+        '<text x="' + (L - 4) + '" y="' + (Y(g) + 3.5) + '" text-anchor="end" class="ax">' + esc(m.kind === "share" ? Math.round(g * 100) + "%" : (Math.round(g * 10) / 10)) + "</text>";
+    });
+    // Stretches: a band and a flat line at the pooled average across the stretch's versions.
+    t.formats.forEach(function (f, fi) {
+      ((t.stretches && t.stretches[f]) || []).forEach(function (sr) {
+        var pl = sr.pooled && sr.pooled[key];
+        if (!pl || pl.value == null) return;
+        var x1 = F.X(F.idx[sr.from]) - 4, x2 = F.X(F.idx[sr.to]) + 4, c = LINE[fi % 4].c;
+        if (pl.band != null) {
+          var y1 = Y(pl.value + pl.band), y2 = Y(pl.value - pl.band);
+          s += '<rect class="band" data-format="' + esc(f) + '" data-from="' + esc(sr.from) + '" x="' + r1(x1) + '" width="' + r1(x2 - x1) + '" y="' + y1 + '" height="' + r1(y2 - y1) + '" fill="' + c + '" fill-opacity="0.12">' +
+            "<title>" + esc(f + " " + sr.from + "–" + sr.to + ": average " + fmtVal(m, pl.value) + ", one run lands within ±" + fmtDiff(m, pl.band).replace(/^[▲▼=] /, "") + " by chance") + "</title></rect>";
+        }
+        s += '<line class="avg" x1="' + r1(x1) + '" x2="' + r1(x2) + '" y1="' + Y(pl.value) + '" y2="' + Y(pl.value) + '" stroke="' + c + '" stroke-width="1" stroke-opacity="0.7"/>';
+      });
+    });
+    s += F.marks;
+    t.formats.forEach(function (f, fi) {
+      var pts = [];
+      vs.forEach(function (p, i) { if (!p.same && p.formats[f]) pts.push({ i: i, p: p, y: p.formats[f][key], title: p.version + " · " + f + " · " + fmtVal(m, p.formats[f][key]) }); });
+      s += series(t, F, pts, Y, LINE[fi % 4]);
+    });
+    s += F.axis + "</svg>";
+    return '<div class="chartbox" data-measure="' + esc(key) + '"><div class="ctitle">' + esc(m.label) + "</div>" + s +
+      legend(t.formats.map(function (f, fi) { return { c: LINE[fi % 4].c, dash: LINE[fi % 4].dash, dot: LINE[fi % 4].dot, label: f }; })) + "</div>";
+  }
+
+  /** The bot's side-turn for one format, in positions scored (the same on any machine), on a log scale: the median, the
+      95th percentile and the worst, each from the first version that has it. */
+  var BOT_LINES = [
+    { key: "pos_median", label: "median", c: "#1f2421", dash: "", dot: "circle" },
+    { key: "pos_p95", label: "95th percentile", c: "#2f63a3", dash: "6 3", dot: "square" },
+    { key: "pos_worst", label: "worst", c: "#a3201a", dash: "2 2", dot: "triangle" }
+  ];
+  function renderBotChart(t, f) {
+    var vs = t.versions, W = 360, H = 200, L = 38, R = 10, T = 30, B = 24;
+    var F = frame(t, W, H, L, R, T, B);
+    var lo = Infinity, hi = 0;
+    vs.forEach(function (p) { BOT_LINES.forEach(function (b) { var x = p.formats[f] && p.formats[f][b.key]; if (x != null && x > 0) { lo = Math.min(lo, x); hi = Math.max(hi, x); } }); });
+    var since = BOT_LINES.map(function (b) { return b.label + " from " + (t.since && t.since[b.key] ? t.since[b.key] : "the next release run") + " on"; }).join(" · ");
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc("Bot side-turn in positions, " + f) + '">';
+    if (hi > 0) {
+      var e0 = Math.floor(Math.log(lo) / Math.LN10), e1 = Math.ceil(Math.log(hi) / Math.LN10);
+      if (e1 === e0) e1 = e0 + 1;
+      var Y = function (v) { return r1(T + (H - T - B) * (1 - (Math.log(Math.max(v, Math.pow(10, e0))) / Math.LN10 - e0) / (e1 - e0))); };
+      for (var e = e0; e <= e1; e++) {
+        s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(Math.pow(10, e)) + '" y2="' + Y(Math.pow(10, e)) + '" stroke="#dfe3dc"/>' +
+          '<text x="' + (L - 4) + '" y="' + (Y(Math.pow(10, e)) + 3.5) + '" text-anchor="end" class="ax">' + esc(posText(Math.pow(10, e))) + "</text>";
+      }
+      s += F.marks;
+      BOT_LINES.forEach(function (b) {
+        var pts = [];
+        vs.forEach(function (p, i) { if (!p.same && p.formats[f]) pts.push({ i: i, p: p, y: p.formats[f][b.key], title: p.version + " · " + f + " · " + b.label + " " + posText(p.formats[f][b.key]) + " positions" }); });
+        s += series(t, F, pts, Y, b);
+      });
+    } else s += F.marks;
+    s += F.axis + "</svg>";
+    return '<div class="chartbox" data-measure="bot-' + esc(f) + '"><div class="ctitle">' + esc("Bot side-turn, " + f + " (positions, log scale)") + '</div><div class="sub0 since">' + esc(since) + "</div>" + s +
+      legend(BOT_LINES) + "</div>";
   }
 
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function dayText(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? Number(m[3]) + " " + MON[Number(m[2]) - 1] : ""; }
   /** Every version, newest first: one row per version and format. The first column (version and format) stays put
-      while the numbers scroll sideways on a phone; the four headline measures come first. */
+      while the numbers scroll sideways on a phone; the headline measures come first; a marked number is bold. */
   function renderTrendTable(t) {
     var all = t.measures || [];
-    var ms = all.filter(function (m) { return m.head; }).sort(function (a, b) { return a.head - b.head; }).concat(all.filter(function (m) { return !m.head; }));
+    var ms = heads(t).concat(all.filter(function (m) { return !m.head; }));
     var vs = t.versions.slice().reverse();
     var h = '<div class="tw ttab"><table><thead><tr><th scope="col" class="stk">Version</th>' +
       ms.map(function (m) { return '<th scope="col" class="num">' + esc(m.short || m.label) + "</th>"; }).join("") + '<th scope="col" class="num">Games</th></tr></thead><tbody>';
@@ -432,7 +485,6 @@
       var fs = t.formats.filter(function (f) { return p.formats[f]; });
       var ch = changeText(p);
       fs.forEach(function (f, k) {
-        var dd = p.d && p.d[f];
         var first = k === 0;
         var vcell = first ? '<a class="b" href="' + esc(p.url || "#") + '" target="_blank" rel="noopener">' + esc(p.version) + "</a> " + '<span class="fmt">' + esc(f) + "</span>" +
           sub(esc([dayText(p.date), p.build ? "Build " + p.build : null].filter(Boolean).join(" · "))) +
@@ -441,10 +493,10 @@
           (ch ? '<div class="sub chg" data-change="' + esc(ch) + '">New: ' + esc(ch) + "</div>" : "") : '<span class="fmt">' + esc(f) + "</span>";
         h += '<tr class="' + (first ? "vfirst" : "vnext") + (p.same ? " same" : "") + '"' + (first ? ' data-version="' + esc(p.version) + '"' : "") + '><td class="stk">' + vcell + "</td>";
         ms.forEach(function (m) {
-          var d = dd ? dd[m.key] : null;
-          var real = !!(d && d.real);
-          var tip = d ? fmtDiff(m, d) + " since " + dd.from + " · " + verdict(d, dd.crossed) : "";
-          h += '<td class="num' + (real ? " real" : "") + '"' + (tip ? ' title="' + esc(tip) + '"' : "") + ">" + esc(fmtVal(m, p.formats[f][m.key])) + (real ? '<span class="rk">' + esc(d.diff > 0 ? " ▲" : " ▼") + "</span>" : "") + "</td>";
+          var v = p.same ? null : verdictOf(p, f, m.key);
+          var mark = !!(v && v.marked);
+          h += '<td class="num' + (mark ? " real" : "") + '"' + (v ? ' title="' + esc(verdictText(m, v)) + '"' : "") + ">" + esc(fmtVal(m, p.formats[f][m.key])) +
+            (mark ? '<span class="rk">' + esc(v.diff > 0 ? " ▲" : " ▼") + "</span>" : "") + "</td>";
         });
         h += '<td class="num">' + esc(p.formats[f].games) + "</td></tr>";
       });
@@ -452,22 +504,22 @@
     return h + "</tbody></table></div>";
   }
 
-  /** The Trends tab: the latest version's headline numbers, one chart per headline measure, and every version below. */
+  /** The Trends tab: the latest version's headline numbers, the charts, and every version below. */
   function renderTrends(d) {
     var t = d.trends;
     if (!t || !t.versions || !t.versions.length) {
       return section("Trends", "No release runs yet", '<div class="empty">No release runs found in results/ yet.</div>');
     }
     var last = t.versions[t.versions.length - 1];
-    var heads = (t.measures || []).filter(function (m) { return m.head; }).sort(function (a, b) { return a.head - b.head; });
     var real = t.versions.filter(function (p) { return !p.same; }).length;
-    var h = section("Latest · " + last.version, (last.same ? "same games as " + last.same + " · " : "") + "change since the previous version", renderTrendTiles(t) + '<div style="height:8px"></div>');
+    var shares = heads(t).filter(function (m) { return m.kind === "share"; });
+    var h = section("Latest · " + last.version, (last.same ? "same games as " + last.same + " · " : "") + "against its stretch", renderTrendTiles(t) + '<div style="height:8px"></div>');
     h += section("Charts", real + " release runs · " + t.versions.length + " versions",
-      '<div class="charts">' + heads.map(function (m) { return renderChart(t, m.key); }).join("") + "</div>" +
-      '<div class="foot">A dot is a release run (1,000 games per format). A dashed line marks a new rule set or default brain: the dotted stretch across it joins two different games, not drift. A tall tick on the axis is a version that played the same games as the one before. The shaded band is ±2 standard errors around the latest point. Bot times are on the lab\'s machines.</div>');
+      '<div class="charts">' + shares.map(function (m) { return renderChart(t, m.key); }).join("") + t.formats.map(function (f) { return renderBotChart(t, f); }).join("") + "</div>" +
+      '<div class="foot">A dot is a release run (1,000 games per format). A stretch is a run of versions with the same rule set and default brain; a dashed marker starts a new one, and the dotted line across it joins two different games. The flat line is the stretch\'s average, and the shaded band is where one more run of that stretch would land by chance. A tall tick on the axis is a version that played the same games as the one before. Bot turns are counted in positions scored, the same on any machine.</div>');
     h += section("Every version", "newest first · tap a version to open its release run",
       renderTrendTable(t) +
-      '<div class="foot"><b>Real or noise.</b> Each release run deals its own 1,000 games per format, so two versions never play the same games. A change from the previous version counts as <b>real</b> (bold) when it is more than twice the spread two such runs would show by chance (2 standard errors: about 4 points at 25%, 3 at 10%); smaller changes are noise. A change across a new rule set or default brain is a different game, not drift. With about 25 numbers per version, expect a real-looking change now and then by chance alone. Bot times are measured on the lab\'s machines, which differ from run to run: no noise test. A dash is a number the run didn\'t record.</div>' +
+      '<div class="foot"><b>How a number is judged.</b> One release run is never a finding: each deals its own games, so numbers wobble from run to run. A version is judged against the other versions of its stretch, pooled together. It is <b>outside the stretch</b> (bold) when it is more than 3 standard errors away from them (about 1 in 370 by chance), or <b>drifting</b> (bold) when three versions in a row each sit more than 1.5 standard errors the same way. Where the rule set or default brain changes, the new stretch is judged against the old one, pooled, at the same 3 standard errors: <b>game changed</b> (bold). The bot\'s median and 95th-percentile turn are judged the same way; its worst turn is one game\'s maximum and is never judged; milliseconds depend on the lab\'s machine and are shown as a guide only. A dash is a number the run didn\'t record. Tap or hover a number for its verdict.</div>' +
       (t.unread && t.unread.length ? '<div class="foot">Not read: ' + esc(t.unread.map(function (u) { return u.id + " (" + u.why + ")"; }).join("; ")) + "</div>" : ""));
     return h;
   }
@@ -538,7 +590,8 @@
     ".charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.chartbox{min-width:0}.ctitle{font-weight:600;font-size:14px;margin-bottom:4px}",
     ".chart{width:100%;height:auto;display:block}.chart .ax{font-size:10px;fill:#5f6762;font-family:'IBM Plex Sans',system-ui,sans-serif}.chart .mkt{font-size:9px;fill:#1f2421;font-weight:600;font-family:'IBM Plex Sans',system-ui,sans-serif}",
     ".lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#5f6762;margin-top:2px}.li{display:inline-flex;align-items:center;gap:6px}.sw{width:26px;height:10px}",
-    ".ttab table{font-size:13px;width:auto}.ttab th{white-space:normal;padding-left:10px;min-width:52px;max-width:72px;vertical-align:bottom;line-height:1.15}.ttab td{padding:8px 0 8px 8px;white-space:nowrap}.ttab td.real{font-weight:700}",
+    ".tb .unit{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:12px;font-weight:500;color:#5f6762;letter-spacing:0}.since{margin-bottom:2px}",
+    ".ttab table{font-size:13px;width:auto}.ttab th{white-space:normal;padding-left:10px;min-width:52px;max-width:84px;vertical-align:bottom;line-height:1.15}.ttab td{padding:8px 0 8px 8px;white-space:nowrap}.ttab td.real{font-weight:700}",
     ".ttab .stk{position:sticky;left:0;background:#f8f9f5;padding-left:0;padding-right:8px;z-index:1;white-space:normal;min-width:104px;max-width:118px;box-shadow:1px 0 0 #dfe3dc}.ttab .fmt{font-size:12px;color:#5f6762}.ttab .rk{font-size:10px}.ttab tr.vnext td{border-top:0}.ttab tr.same td{color:#5f6762}.ttab .chg{color:#1f2421;font-weight:600}"
   ].join("\n");
 
@@ -668,7 +721,7 @@
     draw();
   }
 
-  var api = { renderApp: renderApp, renderTrends: renderTrends, renderChart: renderChart, renderTabs: renderTabs, refresh: refresh, readBoard: readBoard, dispatch: dispatch, newer: newer, getKey: getKey, setKey: setKey,
+  var api = { renderApp: renderApp, renderTrends: renderTrends, renderChart: renderChart, renderBotChart: renderBotChart, renderTabs: renderTabs, verdictOf: verdictOf, refresh: refresh, readBoard: readBoard, dispatch: dispatch, newer: newer, getKey: getKey, setKey: setKey,
     esc: esc, CSS: CSS, KEY_NAME: KEY_NAME, API: API, STATE_ORDER: STATE_ORDER, POLL_MS: POLL_MS, POLL_FOR_MS: POLL_FOR_MS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else {

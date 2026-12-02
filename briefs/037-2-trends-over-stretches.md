@@ -72,22 +72,35 @@ n/a: nothing the bot does changes.
 ## The Editor's hands-on check
 On his phone, open the status page's Trends tab: each stretch shows as a flat band; the 5v5 wobble between v3.19.00 and v3.20.01 is no longer marked; the two big drops still are. The bot-turn chart says from which version its lines start.
 
-## Report back
-- How the side-turn distribution is stored, in one line, and its accuracy.
-- The stretches found in the back-fill (versions per stretch, per format).
-- Anything in the display that was a judgment call.
-
----
-
 ## Report
 *Filled in by Claude Code.*
 
 - **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - **Stretches** (`sims/status/trends.js`): consecutive versions with the same rule set and default brain, per format; a same-games version joins its stretch with no games. Each version's number is judged against the pooled other versions of its stretch: "outside the stretch" beyond 3 standard errors; "drifting" when three versions in a row each sit more than 1.5 standard errors the same way. At a marker, the new stretch's pool against the old one's at 3 standard errors: "game changed" (or "first version of a new stretch" when the new stretch has one version, "new stretch, no clear step" when the step is under 3). Shares use the classic two-share test (the two pooled under "no change"); means (average turn, first contact) and the bot's quantiles combine the two standard errors.
+  - **Every bot side-turn** (`sims/lab/sideturn.js`, the `timing` measure's two new columns, `tables/sideturn.csv`): **stored as one small histogram per game and per unit (positions, milliseconds), 16 log buckets per doubling, summed at merge; median and 95th percentile within 2.2% of exact (exact for positions under about 23), worst exact** (the existing per-game maximum). The quantiles' standard errors treat games, not side-turns, as the independent units (delta method over per-game histograms).
+  - **The tab** (`page.js`): five headline measures per format (turn limit, first mover, tiebreak wins, bot turn median, bot turn worst), each tile with its change against its stretch and the verdict word; bot tiles in positions with milliseconds in small type. Charts: turn limit, first mover and tiebreak wins with each stretch's pooled average as a flat line and a shaded band; one bot chart per format (median, 95th, worst in positions, log scale) saying from which version each line starts. The ±2 SE band is gone. Table bold only for a marked number; tap or hover a number for its verdict. New footnote in plain words.
+  - `BOARD.md` TRENDS: per format, the latest version's turn-limit and first mover's shares with their verdict word, and the bot's median and worst in positions once there is data (two lines now).
+  - Tests: `sims/status/test_trends.js` (77 checks) and the new `sims/lab/test_sideturn.js` (21 checks), each with its `// @test` line. `results/README.md` lists the new columns and table.
+- **Stretches found in the back-fill** (the same in 5v5 and 7v7): v3.05.02–v3.07.00 (3 runs, v3.4, Brain 5); v3.08.00 (1, v3.5); v3.09.00–v3.09.01 (2, v3.6); v3.10.00–v3.11.00 (2, v3.7); v3.12.00 (1, v3.8); v3.13.00–v3.14.01 (3, v3.9, Brain 5); v3.15.00–v3.18.00 (4, v3.9, Brain 8); v3.19.00–v3.22.00 (4 runs plus 2 same-games versions, v3.10, Brain 8).
+- **What it now marks:**
+  - Within stretches: only two numbers in 22 versions: v3.14.01 5v5 tiebreak wins (50.1% against 56.2%, z = −3.13; v3.14.01 fixed a special's Strength, so plausibly real, not isolated) and v3.20.00 5v5 average turn (14.09 against 14.82, z = −3.27; see F037-2-1). No drift anywhere.
+  - The 5v5 wobble 25.9% → 21.6% → 26.5%: not marked (v3.20.00 at z = −2.95, close to the line: F037-2-1).
+  - The two big drops: 7v7 turn limit at v3.15.00 (−31.3 points, z = −29) and 5v5 at v3.19.00 (−17.6, z = −17) are "game changed". 7v7 at v3.19.00 (+1.4, z = 1.8) is "new stretch, no clear step". 51 of 150 steps across the seven markers are game changed.
+- **Screen run** (session run, the lab's own `play.js` and `merge.js`, scratch order `sideturn-screen`: Brain 8 mirror, v3.10, 20 games per format; not filed in `results/`, which only the lab writes; a screen isn't a release run, so the tab can't show it). `tables/sideturn.csv`:
+  - 5v5: 578 side-turns; positions median 211, 95th 1,357, worst 2,490; ms median 20.3, 95th 273, worst 635.
+  - 7v7: 634 side-turns; positions median 325, 95th 2,186, worst 3,740; ms median 44.3, 95th 740, worst 1,402.
+  - `games.csv` grows by about 400 bytes a game (a 2,000-game release run: about 0.8 MB more).
+- **Screenshots** (393 wide, 2× pixels, the real back-fill): `briefs/img/037-2/phone-1-tiles.png`, `phone-2-turn-limit-chart.png` (stretch bands), `phone-3-bot-chart.png`, `phone-4-table.png`. No sideways page scroll.
+- **Judgment calls in the display:**
+  - One bot chart per format, not one chart with six lines: 5v5 and 7v7 sit at different heights, and six lines on a phone don't read. Log scale, because the worst turn is 10 to 20 times the median.
+  - The band is "where one more run of this stretch would land by chance" (3 standard errors of the difference between one typical run and the stretch), so a dot outside the band is roughly a marked one. It can disagree near the edge (F037-2-3, one case in the back-fill).
+  - A stretch of one run draws its line but no band.
+  - Drifting needs each of three in a row past 1.5 standard errors (chance about 1 in 1,700 per three, close to the 3 SE line). The brief gave the 1.5 only in its test. A version already "outside" is left out of the pools for the drift check, otherwise one far-out run made its three neighbours look like a drift (a test covers it).
+  - The worst bot turn in positions goes back to v3.11.00 (Brief 019 recorded each game's worst); median and 95th start with the first release run after this merges. Until then their tiles read "No data yet".
+- **Anything beyond the brief, and why:** the drift rule's leave-outside-out pass (above); the bot tiles cover the worst too (the brief: "tiles show the median and the worst").
+- **Checks run and results:** `sims/status/test_trends.js`, `test_board.js`, `test_page.js`, `sims/lab/test_sideturn.js`, `board_check.js`, `test_stall.js`, `test_capacity.js`, `test_lead.js`, `self_test.js` pass; `node tools/run-tests.js --check` passes (55 files). No game file changed (`board/`, `play.js`, `order.js`, `plan.js` untouched), so no release run and the replay hashes are main's; game checks not rerun here. GitHub's `checks` is the record.
+- **Baseline table:** n/a, no rule change. **Bot minimum:** n/a. **Settings review:** n/a, no brain.
+- **Known gaps:** only runs from this build on have the side-turn histograms (no back-fill, as briefed). `board.json`'s trends grow to about 76 KB.
+- **Flags closed / opened:** closed F037-1, F037-2, F037-3 (`flags/037.md`). Opened F037-2-1 (the 5v5 wobble is at z = −2.95, and its average turn is marked), F037-2-2 (old bug: `timing.csv` sums the per-game worst positions), F037-2-3 (band and verdict can disagree near the edge), all `ASK`.
+- **Branch:** `claude/kind-cannon-eiknp5`, started from `brief/037-2-trends-over-stretches` with main merged in.
+- **Pull request:** see below.
