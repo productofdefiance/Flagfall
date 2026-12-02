@@ -19,10 +19,35 @@ const check = (name, ok, extra) => { console.log(`${ok ? "PASS" : "FAIL"}  ${nam
 // ---------- 1. The back-fill from results/ ----------
 let history = [];
 try { history = require("../../tools/stamp-version.js").countAt(TOP, "HEAD", "HEAD").history; } catch (e) { history = []; }
-const t = TR.gather(TR.fileReader(TOP), history);
+// Brief 037-3: the checks on the real back-fill read only the versions they were written for (up to FROZEN), so a new
+// release run on main can never fail them. Later runs are left out of index.csv and same.csv as the reader sees them.
+const FROZEN = "v3.22.00";
+const csvCell = (v) => (/[",\n\r]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+function frozenReader(reader, upTo) {
+  const keep = (r) => {
+    const v = r.kind === "release" ? TR.versionOfId(r.id) : r.kind === "same" ? r.version : null;
+    return !v || TR.verCmp(v, upTo) <= 0;
+  };
+  const filter = (text) => {
+    if (text == null) return text;
+    const head = String(text).split("\n")[0].replace(/\r$/, "").split(",");
+    const rows = TR.parseCsv(text).filter((r) => keep(Object.assign({ kind: r.kind || "same" }, r)));
+    return head.join(",") + "\n" + rows.map((r) => head.map((h) => csvCell(r[h] == null ? "" : r[h])).join(",")).join("\n") + (rows.length ? "\n" : "");
+  };
+  return Object.assign({}, reader, { text: (p) => (p === "results/index.csv" || p === "results/same.csv" ? filter(reader.text(p)) : reader.text(p)) });
+}
+const t = TR.gather(frozenReader(TR.fileReader(TOP), FROZEN), history);
 const vs = t.versions;
 const real = vs.filter((p) => !p.same);
 check("back-fill: at least the 20 release runs filed by 2 Dec (v3.05.02 to v3.21.00)", real.length >= 20, `${real.length} runs`);
+check(`back-fill frozen at ${FROZEN}: exactly 22 versions (20 release runs, 2 same-games), the newest ${FROZEN}`, vs.length === 22 && real.length === 20 && vs[vs.length - 1].version === FROZEN, `${vs.length} versions, ${real.length} runs, newest ${vs.length && vs[vs.length - 1].version}`);
+{ // A release run filed after FROZEN never reaches the frozen checks.
+  const base = TR.fileReader(TOP), idx = base.text("results/index.csv") || "", head = idx.split("\n")[0];
+  const extra = head.split(",").map((h) => ({ id: "2099-01-01_release_release-v9-99-00", date: "2099-01-01", version: "v9.99.00", kind: "release", path: "v9.99.00/x" }[h] || "")).join(",");
+  const fake = Object.assign({}, base, { text: (p) => (p === "results/index.csv" ? idx.replace(/\n/, "\n" + extra + "\n") : base.text(p)) });
+  const seen = TR.parseCsv(frozenReader(fake, FROZEN).text("results/index.csv")).map((r) => r.id);
+  check("frozen back-fill: a release run filed later (v9.99.00) is left out; every earlier row is kept", !seen.includes("2099-01-01_release_release-v9-99-00") &&
+    seen.length === TR.parseCsv(idx).filter((r) => !(r.kind === "release" && TR.verCmp(TR.versionOfId(r.id), FROZEN) > 0) && !(r.kind === "same" && TR.verCmp(r.version, FROZEN) > 0)).length); }
 check("back-fill: no release run couldn't be read", t.unread.length === 0, JSON.stringify(t.unread));
 const names = vs.map((p) => p.version);
 check("back-fill: no version twice", new Set(names).size === names.length, names.join(" "));
