@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T11:53:32.976Z",
- "board": "STATUS · updated 2 Dec 2026, 6:53 am ET\n\nVERSION\n  On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.23.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (2 Dec, 12:41 am ET)\n  Queue: clear · lab using 2 of 20\n  same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec\n  nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec\n  release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.20.02…v3.22.00: turn limit 26.5% (same games) → 26.4% → 26.4% (same games) · first mover 37.3% (same games) → 42.4% (real) → 42.4% (same games)\n  7v7 v3.20.02…v3.22.00: turn limit 13.2% (same games) → 14.6% → 14.6% (same games) · first mover 48.4% (same games) → 48.1% → 48.1% (same games)\n\nFLAGS (open, newest first)\n  ! F037-3 · ASK · 2 Dec · Main is on v3.22.00 (Brief 034, UI v9), but results/ has no release run or same games as…\n  ! F037-2 · ASK · 2 Dec · Worst bot side-turn has no real-or-noise verdict: it is a single maximum, measured on…\n  ! F037-1 · ASK · 2 Dec · The 2-standard-error rule (as briefed) will call some changes \"real\" by chance: each…\n  ! F036-1 · ASK · 2 Dec · Side effect of the push gate: a push that changes nothing the lab plays no longer…\n  ! F033-5 · ASK · 2 Dec · The release check \"regression hashes\" can't finish on this pull request. It replays every…\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n  +10 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · needs sync · no checks yet · not reviewed\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033\n  Merged (last 3)\n    035 Format from match · v3.22.01 · 2 Dec\n    037 2 trends over stretches · 2 Dec\n    036 Lab cancel fix · 2 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
+ "updated": "2026-12-02T12:14:39.517Z",
+ "board": "STATUS · updated 2 Dec 2026, 7:14 am ET\n\nVERSION\n  On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.23.00 if merged next; 036-2 → ?; 037-2 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (2 Dec, 12:41 am ET)\n  Queue: 6 jobs waiting, oldest 0 min · lab using 2 of 20\n  same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec\n  nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec\n  release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.20.02…v3.22.00: turn limit 26.5% (same games) → 26.4% → 26.4% (same games) · first mover 37.3% (same games) → 42.4% (real) → 42.4% (same games)\n  7v7 v3.20.02…v3.22.00: turn limit 13.2% (same games) → 14.6% → 14.6% (same games) · first mover 48.4% (same games) → 48.1% → 48.1% (same games)\n\nFLAGS (open, newest first)\n  ! F037-2-3 · ASK · 2 Dec · A chart's band is the whole stretch's average with the spread of one typical run; a…\n  ! F037-2-2 · ASK · 2 Dec · Old bug, found while building: tables/timing.csv's bot_positions_max_turn is the per-game…\n  ! F037-2-1 · ASK · 2 Dec · The 5v5 wobble sits on the edge of the new rule. v3.20.00's turn limit (21.6% against…\n  ! F033-5 · ASK · 2 Dec · The release check \"regression hashes\" can't finish on this pull request. It replays every…\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n  +9 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · needs sync · no checks yet · not reviewed\n    036-2 Wake waiting job orders · PR #97 · Draft · checks running · not reviewed\n    037-2 Trends over stretches · PR #96 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033\n  Merged (last 3)\n    035 Format from match · v3.22.01 · 2 Dec\n    037 2 trends over stretches · 2 Dec\n    036 Lab cancel fix · 2 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -11,7 +11,7 @@
      "mark": null
     },
     {
-     "text": "Building: 033 → YY · would be v3.23.00 if merged next",
+     "text": "Building: 033 → YY · would be v3.23.00 if merged next; 036-2 → ?; 037-2 → none · no version",
      "indent": 1,
      "mark": null
     }
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: clear · lab using 2 of 20",
+     "text": "Queue: 6 jobs waiting, oldest 0 min · lab using 2 of 20",
      "indent": 1,
      "mark": null
     },
@@ -66,22 +66,17 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "! F037-3 · ASK · 2 Dec · Main is on v3.22.00 (Brief 034, UI v9), but results/ has no release run or same games as…",
+     "text": "! F037-2-3 · ASK · 2 Dec · A chart's band is the whole stretch's average with the spread of one typical run; a…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F037-2 · ASK · 2 Dec · Worst bot side-turn has no real-or-noise verdict: it is a single maximum, measured on…",
+     "text": "! F037-2-2 · ASK · 2 Dec · Old bug, found while building: tables/timing.csv's bot_positions_max_turn is the per-game…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F037-1 · ASK · 2 Dec · The 2-standard-error rule (as briefed) will call some changes \"real\" by chance: each…",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "! F036-1 · ASK · 2 Dec · Side effect of the push gate: a push that changes nothing the lab plays no longer…",
+     "text": "! F037-2-1 · ASK · 2 Dec · The 5v5 wobble sits on the edge of the new rule. v3.20.00's turn limit (21.6% against…",
      "indent": 1,
      "mark": "ask"
     },
@@ -126,7 +121,12 @@
      "mark": null
     },
     {
-     "text": "+10 older in FLAGS.md",
+     "text": "  FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "+9 older in FLAGS.md",
      "indent": 1,
      "mark": null
     }
@@ -142,6 +142,16 @@
     },
     {
      "text": "033 Work cap · PR #85 · needs sync · no checks yet · not reviewed",
+     "indent": 2,
+     "mark": null
+    },
+    {
+     "text": "036-2 Wake waiting job orders · PR #97 · Draft · checks running · not reviewed",
+     "indent": 2,
+     "mark": null
+    },
+    {
+     "text": "037-2 Trends over stretches · PR #96 · Draft · checks running · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -269,7 +279,7 @@
   }
  },
  "schema": 2,
- "updatedText": "2 Dec 2026, 6:53 am ET",
+ "updatedText": "2 Dec 2026, 7:14 am ET",
  "main": {
   "game": "v3.22.01",
   "build": 30,
@@ -279,9 +289,9 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear · lab using 2 of 20",
+  "text": "Queue: 6 jobs waiting, oldest 0 min · lab using 2 of 20",
   "mark": null,
-  "jobsWaiting": 0,
+  "jobsWaiting": 6,
   "oldestWaitMin": 0,
   "labUsing": 2
  },
@@ -307,6 +317,38 @@
     "waitsOn": null,
     "size": "YY",
     "play": "https://productofdefiance.github.io/Flagfall/pr/85/"
+   },
+   {
+    "brief": "036-2",
+    "name": "Wake waiting job orders",
+    "pr": 97,
+    "draft": true,
+    "checks": "running",
+    "review": null,
+    "sync": null,
+    "release": null,
+    "state": "running",
+    "version": null,
+    "next": null,
+    "waitsOn": null,
+    "size": null,
+    "play": "https://productofdefiance.github.io/Flagfall/pr/97/"
+   },
+   {
+    "brief": "037-2",
+    "name": "Trends over stretches",
+    "pr": 96,
+    "draft": true,
+    "checks": "running",
+    "review": null,
+    "sync": null,
+    "release": null,
+    "state": "running",
+    "version": null,
+    "next": null,
+    "waitsOn": null,
+    "size": "none",
+    "play": "https://productofdefiance.github.io/Flagfall/pr/96/"
    }
   ],
   "waiting": [
@@ -380,36 +422,28 @@
  "resultsMore": 0,
  "flags": [
   {
-   "name": "F037-3",
+   "name": "F037-2-3",
    "status": "ASK",
    "date": "2 Dec",
-   "issue": "Main is on v3.22.00 (Brief 034, UI v9), but results/ has no release run or same games as line for it yet, so Trends' latest point is v3.21.00. The tab shows only what is filed and doesn't say a version is missing",
-   "issueFull": "Main is on v3.22.00 (Brief 034, UI v9), but results/ has no release run or same games as line for it yet, so Trends' latest point is v3.21.00. The tab shows only what is filed and doesn't say a version is missing",
-   "next": "Recommended: leave it; the point appears when its release run or same line lands. If wanted, a later brief can add \"v3.22.00: release run pending\" under the headline"
+   "issue": "A chart's band is the whole stretch's average with the spread of one typical run; a version is judged against the stretch's other versions. Near the edge the two can disagree by a little: a dot just outside the band may be unbolded, or the reverse. In the back-fill this happens once: v3.14.01's 5v5…",
+   "issueFull": "A chart's band is the whole stretch's average with the spread of one typical run; a version is judged against the stretch's other versions. Near the edge the two can disagree by a little: a dot just outside the band may be unbolded, or the reverse. In the back-fill this happens once: v3.14.01's 5v5 tiebreak wins (50.1%) are bold \"outside the stretch\" (z = −3.13 against the other two versions' 56.2%) but sit inside the drawn band (54.1% ± 5.5). The table's bold is the verdict",
+   "next": "Recommended: keep as built; one band per stretch is what the Editor asked to see. Showing a band per version would be exact but cluttered"
   },
   {
-   "name": "F037-2",
+   "name": "F037-2-2",
    "status": "ASK",
    "date": "2 Dec",
-   "issue": "Worst bot side-turn has no real-or-noise verdict: it is a single maximum, measured on whichever GitHub machine ran that slice, so neither a standard error nor a fair version-to-version comparison exists. Its tile reads \"lab machine\" instead of real or noise (the median-game side-turn likewise)",
-   "issueFull": "Worst bot side-turn has no real-or-noise verdict: it is a single maximum, measured on whichever GitHub machine ran that slice, so neither a standard error nor a fair version-to-version comparison exists. Its tile reads \"lab machine\" instead of real or noise (the median-game side-turn likewise)",
-   "next": "Recommended: keep as built. Proper speed tracking would need a fixed-machine timing run, which the lab doesn't have"
+   "issue": "Old bug, found while building: tables/timing.csv's bot_positions_max_turn is the per-game worsts added up per matchup, not the worst (screen run: 36,784 for 5v5 against a true worst of 2,490). bot_ms_max_turn is maxed correctly. Since Brief 019. Trends reads games.csv, and the new sideturn.csv has…",
+   "issueFull": "Old bug, found while building: tables/timing.csv's bot_positions_max_turn is the per-game worsts added up per matchup, not the worst (screen run: 36,784 for 5v5 against a true worst of 2,490). bot_ms_max_turn is maxed correctly. Since Brief 019. Trends reads games.csv, and the new sideturn.csv has the right worst, so nothing on the tab is wrong",
+   "next": "Recommended: fix it in a small follow-up (max it, as bot_ms_max_turn is), saying in that build that older timing tables keep the summed number. Not fixed here: the brief says the existing timing columns stay as they are"
   },
   {
-   "name": "F037-1",
+   "name": "F037-2-1",
    "status": "ASK",
    "date": "2 Dec",
-   "issue": "The 2-standard-error rule (as briefed) will call some changes \"real\" by chance: each version is tested on about 25 numbers, so at 2 SE roughly one per version looks real by luck alone. Example from the back-fill: 5v5 turn limit 25.9% (v3.19.00) → 21.6% (v3.20.00, real) → 26.5% (v3.20.01, real)…",
-   "issueFull": "The 2-standard-error rule (as briefed) will call some changes \"real\" by chance: each version is tested on about 25 numbers, so at 2 SE roughly one per version looks real by luck alone. Example from the back-fill: 5v5 turn limit 25.9% (v3.19.00) → 21.6% (v3.20.00, real) → 26.5% (v3.20.01, real), with no rule or brain change between them; likely noise, not isolated. The tab's footnote says so, but the bold still invites reading it as a finding",
-   "next": "Recommended: keep 2 SE as the \"real\" line, and add a second, stronger mark at 3 SE (chance about 1 in 370 per number) for \"very likely real\". The alternative, 3 SE only, hides genuine 3-to-4-point moves at 1,000 games"
-  },
-  {
-   "name": "F036-1",
-   "status": "ASK",
-   "date": "2 Dec",
-   "issue": "Side effect of the push gate: a push that changes nothing the lab plays no longer re-plans a release run whose checks failed (before 036 any push re-ran it), and that push's commit shows the lab as passed (its gate ran, nothing else) instead of red. The status board still shows the build as Broken…",
-   "issueFull": "Side effect of the push gate: a push that changes nothing the lab plays no longer re-plans a release run whose checks failed (before 036 any push re-ran it), and that push's commit shows the lab as passed (its gate ran, nothing else) instead of red. The status board still shows the build as Broken (it reads the lab's release comment, Brief 031-2), and the fix for failed release checks is always a board/ or sims/lab/ push, which plays again",
-   "next": "Recommended: keep as built. The alternative (a .md push re-plans while the last release failed) brings back a restart on Report pushes for exactly the builds under review"
+   "issue": "The 5v5 wobble sits on the edge of the new rule. v3.20.00's turn limit (21.6% against 26.3% for the rest of its stretch) is z = −2.95 with the classic two-share test used here, so it is not marked; with the two shares' errors taken apart it would be −3.05 and marked. Its average turn (14.09 against…",
+   "issueFull": "The 5v5 wobble sits on the edge of the new rule. v3.20.00's turn limit (21.6% against 26.3% for the rest of its stretch) is z = −2.95 with the classic two-share test used here, so it is not marked; with the two shares' errors taken apart it would be −3.05 and marked. Its average turn (14.09 against 14.82) is z = −3.27 and is marked \"outside the stretch\": the same run, seen through a more sensitive number (turn-limit games are the long ones). Likely the same chance wobble, not isolated",
+   "next": "Recommended: keep the rule as built (3 standard errors, classic test for shares) and live with the one bold average turn; the rule is meant to be revisited after living with the tab. The alternative, raising the line for means, is tuning the rule to one example"
   },
   {
    "name": "F033-5",
@@ -442,6 +476,14 @@
    "issue": "Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in 1,000 games (7.4% of 1,190 warm-ups), above the brief's \"more than half\" line. Example: seed XRWD-ALC9-SXS5 (v310-5v5, North first), South's Light Ranged warms up at E6 on turn 6 and lapses on turn 7. At 7v7 they…",
    "issueFull": "Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in 1,000 games (7.4% of 1,190 warm-ups), above the brief's \"more than half\" line. Example: seed XRWD-ALC9-SXS5 (v310-5v5, North first), South's Light Ranged warms up at E6 on turn 6 and lapses on turn 7. At 7v7 they barely move (308 to 332 lapsed). Storm is still worth warming: it deals 10.7 a firing at 5v5 and 10.5 at 7v7 against a normal hit of about 5.6, though it kills on 4% of firings at 5v5 (85% on v3.9) and 45% at 7v7 (80%)",
    "next": "The Editor, 1 Dec: keep v3.10 as built; goes to the next brain brief, and to the move-order design chat as bot behaviour to test at 5v5. Was: For brief 020 (brain work), not this build: a warm-up check that the target will still be in reach and that the 1.5 times hit is worth the turn. Small: about one lapse every 11 games"
+  },
+  {
+   "name": "F028-2",
+   "status": "OPEN",
+   "date": "24 Nov",
+   "issue": "5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format, same seeds as v3.9): the first mover's share of decisive 5v5 games falls from 53.5% (v3.9) to 41.9% on v3.10 (766 decisive games; about 4.5 standard errors below even and 3 points under F12's 45% floor). 7v7…",
+   "issueFull": "5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format, same seeds as v3.9): the first mover's share of decisive 5v5 games falls from 53.5% (v3.9) to 41.9% on v3.10 (766 decisive games; about 4.5 standard errors below even and 3 points under F12's 45% floor). 7v7 moves into range: 44.6% to 49.2%. FD49-3's 56.5% for 5v5 was measured at Command 8 (first turn 5); v3.10's 5v5 plays the preset's Command 10, first turn 6, so that prediction never applied to this rule set. That Command is the cause is likely, not isolated. Fighting also starts much earlier at 5v5 (first attack turn 4.3 to 1.3; turn-limit games 44.3% to 23.4%), likely because Brain 8 no longer holds back from a Storm that can't one-shot its archer",
+   "next": "The Editor, 1 Dec: keep v3.10 as built. 41.9% is close enough to even that any change should be small. Every format runs the same mechanics with slightly different numbers, so no rule is made for 5v5 alone. Settled in the move-order design chat after Cavalry (012) and the turn-limit order (2.7), testing Command numbers and bot behaviour first, deploy distance and field size only after those. Was: Recommended: keep v3.10 as built (the Editor's ruling) and measure 5v5 Command (8 or 10, first turn equal against reduced) in the Cavalry build's Command comparison, as F022-9 plans. If 5v5 matters before then, a sim-only screen of 5v5 at first-turn Command 8 and 10 on v3.10 answers it in a day. 27 Nov: the Editor asked about equal Command; screen command-v310-screen queued (200 games each: 7v7 and 5v5 at Command 10 with first turn 6 and 10; 5v5 at Command 8 with first turn 5 and 8). Promising settings go to a 1,000-game confirm overnight 27 Nov result (results/v3.19.00/2026-11-27_screen_command-v310-screen/, 200 games each, same seeds): 7v7 first turn 6 gives 47.9%, equal first turn 10 gives 67.3% (about 5 standard errors apart): equal Command at 7v7 hands the first mover the game, so keep 6. 5v5: the first-turn number changes nothing. Brain 8's first mover never spends more than 5 Command on its first turn at 5v5 (average 4.2), so a cap of 5, 6, 8 or 10 never binds and every pair played identical games (33.3% at Command 10, 57.4% at Command 8). Command 8 nears even but turn-limit games rise from 23.5% to 39.0%. Whether the 5-Command ceiling is the rules or Brain 8 is likely the bot, not isolated. No setting earns an overnight confirm; see F028-4"
   }
  ],
  "chats": {
@@ -4028,10 +4070,10 @@
   "unread": []
  },
  "tiles": {
-  "building": 1,
-  "flagsAsk": 5,
-  "flagsNewest": "F037-3",
+  "building": 3,
+  "flagsAsk": 4,
+  "flagsNewest": "F037-2-3",
   "flagsMoreAsk": 0,
-  "flagsMoreOpen": 14
+  "flagsMoreOpen": 13
  }
 }
