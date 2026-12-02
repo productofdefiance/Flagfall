@@ -1,4 +1,4 @@
-STATUS · updated 2 Dec 2026, 7:32 am ET
+STATUS · updated 2 Dec 2026, 7:52 am ET
 
 VERSION
   On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (2 Dec, 12:41 am ET)
-  Queue: 11 jobs waiting, oldest 3 min · lab using 4 of 20
+  Queue: 4 jobs waiting, oldest 23 min · lab using 2 of 20
   same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec
   nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec
   release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec
@@ -32,9 +32,9 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    033 Work cap · PR #85 · Draft · checks running · not reviewed
+    033 Work cap · PR #85 · Draft · checks pass · not reviewed
     036-2 Wake waiting job orders · PR #97 · Ready · checks pass · not reviewed
-    037-2 Trends over stretches · PR #96 · Ready · checks pass · not reviewed
+    037-2 Trends over stretches · PR #96 · Ready · checks pass · reviewed: hold
   Ready to start
     none
   Waiting
