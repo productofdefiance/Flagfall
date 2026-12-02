@@ -33,6 +33,15 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 30 — Brief 037-3 · Lab: Trends checks read a frozen back-fill (2026-12-02)
+
+Tooling, test only: no change to the Trends tab, the status page, the lab or any game file (no release run).
+
+**What the Editor will notice**
+- A new release run on main can no longer fail the checks. `sims/status/test_trends.js` read main's live results, so v3.22.01's release run (results pull request #99) moved v3.20.00's 5v5 turn limit past the 3-standard-error line and broke the check that it isn't bold. The rule was working as built; the test was the problem.
+- Every check on the real back-fill now reads only the versions it was written for, v3.05.02 to v3.22.00 (20 release runs and 2 same-games versions), however many runs are filed after them. A new check makes sure a later run is left out.
+- Once #99 merges, the live Trends tab will show v3.20.00's 5v5 turn limit as "outside the stretch": that is the rule as built, judged on one more run.
+
 ## No game version · Build 30 — Brief 036-2 · Lab: waiting job orders still get played (2026-12-02)
 
 Tooling fix to Brief 036 (F036-2), no rule, brain or screen change.
