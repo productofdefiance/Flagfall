@@ -461,9 +461,10 @@ jobs:
         run: |
           d=$(head -1 release-written.txt)
           { echo "**Release run for this version.** It is filed under \`results/\` after the merge, when it runs again on \`main\` with the same seeds (the same games)."; echo; cat "$d/SUMMARY.md"
-            # Brief 031 (B2): the game key of a finished run, so a later push with the same game doesn't play it again.
-            # A run whose machines failed carries no key, so the next push plays it again.
-            if [ "$FAILED" != "true" ]; then echo; echo "<!-- release-key: $KEY -->"; fi
+            # Brief 031 (B2) and 031-2: the game key and the checks verdict, machine-readable. A later push with the
+            # same game skips the run only if this one's checks passed; a failed one (checks, or machines that failed
+            # while playing) is planned again on the current commit.
+            echo; node sims/lab/release_files.js --comment-lines --key "$KEY" --checks release/checks.txt ${FAILED:+--failed "some machines failed while playing"}
           } > comment.md
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md
       - name: Deliver to the pull request
@@ -522,3 +523,10 @@ jobs:
           body="A lab run failed ($(date -u +%Y-%m-%d)). Run: $RUN. Its run folder (if one was written) says what failed in SUMMARY.md. Opened automatically by the lab workflow (Brief 008)."
           n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Lab run failed"' --json number --jq '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"; else gh issue create --repo "$GITHUB_REPOSITORY" --title "Lab run failed" --body "$body"; fi
+      # Brief 031-2 (last, after the results are delivered): a pull request's lab run goes red when its release checks
+      # failed, so the pull request never looks green with a broken release run (the status board shows it as Broken).
+      - name: Fail if the release checks failed
+        if: github.event_name == 'pull_request' && needs.plan.outputs.release == 'true'
+        run: |
+          v=$(node sims/lab/release_files.js --comment-lines --key x --checks release/checks.txt | tail -1)
+          echo "$v"; case "$v" in *"release-checks: passed"*) exit 0;; *) echo "The release checks failed: see the lab's comment on the pull request."; exit 1;; esac
