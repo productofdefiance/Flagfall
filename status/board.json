@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T00:58:08.897Z",
- "board": "STATUS · updated 1 Dec 2026, 7:58 pm ET\n\nVERSION\n  On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.22.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (30 Nov, 4:14 pm ET)\n  Queue: 14 jobs waiting, oldest 103 min · lab using 6 of 20\n  none\n\nFLAGS (open, newest first)\n  ! F031-2-2 · ASK · 1 Dec · Beyond the brief: a pull request's lab run now turns red when its release checks failed…\n  ! F031-2-1 · ASK · 1 Dec · On main, a version's release run is played at that version's own commit, so a run whose…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n  ! F028-1 · ASK · 24 Nov · When a new push to a pull request cancels its lab run mid-play (Brief 024's…\n  ! F020-5 · ASK · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n  ! F020-4 · DECIDE · 23 Nov · The spent opening (item 6) costs Brain 9 wins and breaks the move order (confirm, 1,000…\n  ! F020-3 · ASK · 23 Nov · F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run…\n    F020-2 · OPEN · 23 Nov · The test game R28X-AJDH-DUP5 no longer stalls on the current brain line: it still replays…\n    F020-1 · OPEN · 23 Nov · The brief puts the victory settings in BRAIN_8.victory, but Brain 8 is frozen (Must not…\n  ! F022-7 · ASK · 22 Nov · A lab run on a pull request that is cancelled by a newer push (brief 024's…\n  +17 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · Draft · checks running · not reviewed\n  Ready to start\n    034 Bot thinking\n  Waiting\n    012 Cavalry ← 033, 034\n  Merged (last 3)\n    031-2 Failed release run · 1 Dec\n    030 Game start · v3.21.00 · 1 Dec\n    032 Version follow ups · v3.20.02 · 28 Nov\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF Roadmap v3.21.00 - · roadmap through Cavalry (brief 012 revision, red team timing) and after · opened 1 Dec\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n  Closed (last 5)\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n    FF UI v3.17.00 · closed 25 Nov · brief 029 pushed (rematch, New game fix, Lineup Reset; Approved UI v7)…\n",
+ "updated": "2026-12-02T00:58:49.180Z",
+ "board": "STATUS · updated 1 Dec 2026, 7:58 pm ET\n\nVERSION\n  On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.22.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (30 Nov, 4:14 pm ET)\n  Queue: 16 jobs waiting, oldest 103 min · lab using 6 of 20\n  none\n\nFLAGS (open, newest first)\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n  ! F028-1 · ASK · 24 Nov · When a new push to a pull request cancels its lab run mid-play (Brief 024's…\n  ! F020-5 · ASK · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n  ! F020-4 · DECIDE · 23 Nov · The spent opening (item 6) costs Brain 9 wins and breaks the move order (confirm, 1,000…\n  ! F020-3 · ASK · 23 Nov · F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run…\n    F020-2 · OPEN · 23 Nov · The test game R28X-AJDH-DUP5 no longer stalls on the current brain line: it still replays…\n    F020-1 · OPEN · 23 Nov · The brief puts the victory settings in BRAIN_8.victory, but Brain 8 is frozen (Must not…\n  ! F022-7 · ASK · 22 Nov · A lab run on a pull request that is cancelled by a newer push (brief 024's…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n  +15 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · Draft · checks running · not reviewed\n  Ready to start\n    034 Bot thinking\n  Waiting\n    012 Cavalry ← 033, 034\n  Merged (last 3)\n    031-2 Failed release run · 1 Dec\n    030 Game start · v3.21.00 · 1 Dec\n    032 Version follow ups · v3.20.02 · 28 Nov\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF Roadmap v3.21.00 - · roadmap through Cavalry (brief 012 revision, red team timing) and after · opened 1 Dec\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n  Closed (last 5)\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n    FF UI v3.17.00 · closed 25 Nov · brief 029 pushed (rematch, New game fix, Lineup Reset; Approved UI v7)…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 14 jobs waiting, oldest 103 min · lab using 6 of 20",
+     "text": "Queue: 16 jobs waiting, oldest 103 min · lab using 6 of 20",
      "indent": 1,
      "mark": null
     },
@@ -40,16 +40,6 @@
   {
    "title": "FLAGS (open, newest first)",
    "lines": [
-    {
-     "text": "! F031-2-2 · ASK · 1 Dec · Beyond the brief: a pull request's lab run now turns red when its release checks failed…",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "! F031-2-1 · ASK · 1 Dec · On main, a version's release run is played at that version's own commit, so a run whose…",
-     "indent": 1,
-     "mark": "ask"
-    },
     {
      "text": "  F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…",
      "indent": 1,
@@ -101,7 +91,17 @@
      "mark": "ask"
     },
     {
-     "text": "+17 older in FLAGS.md",
+     "text": "  F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "  FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "+15 older in FLAGS.md",
      "indent": 1,
      "mark": null
     }
@@ -251,9 +251,9 @@
   "broken": null
  },
  "queue": {
-  "text": "Queue: 14 jobs waiting, oldest 103 min · lab using 6 of 20",
+  "text": "Queue: 16 jobs waiting, oldest 103 min · lab using 6 of 20",
   "mark": "heads",
-  "jobsWaiting": 14,
+  "jobsWaiting": 16,
   "oldestWaitMin": 103,
   "labUsing": 6
  },
@@ -329,22 +329,6 @@
  "resultsMore": 0,
  "flags": [
   {
-   "name": "F031-2-2",
-   "status": "ASK",
-   "date": "1 Dec",
-   "issue": "Beyond the brief: a pull request's lab run now turns red when its release checks failed (last step, after results are delivered), so GitHub shows a red X as well as the board's Broken. It does not block merging (the lab is not a required check).",
-   "issueFull": "Beyond the brief: a pull request's lab run now turns red when its release checks failed (last step, after results are delivered), so GitHub shows a red X as well as the board's Broken. It does not block merging (the lab is not a required check).",
-   "next": "Recommend keeping it. Say if you want it removed."
-  },
-  {
-   "name": "F031-2-1",
-   "status": "ASK",
-   "date": "1 Dec",
-   "issue": "On main, a version's release run is played at that version's own commit, so a run whose checks failed fails the same way every time it is replayed. Read literally, \"a failed run does not count\" would replay it on every lab run, for ever. Built: at most 2 runs per version (one retry catches a flaky…",
-   "issueFull": "On main, a version's release run is played at that version's own commit, so a run whose checks failed fails the same way every time it is replayed. Read literally, \"a failed run does not count\" would replay it on every lab run, for ever. Built: at most 2 runs per version (one retry catches a flaky machine), then the version is left Broken, the plan's why line names it, and the backlog moves on. The fix arrives as a later version (an NNN-2), which gets its own release run.",
-   "next": "Recommend keeping 2. Agree, or name another limit."
-  },
-  {
    "name": "F028-4",
    "status": "OPEN",
    "date": "27 Nov",
@@ -391,6 +375,22 @@
    "issue": "The spent opening (item 6) costs Brain 9 wins and breaks the move order (confirm, 1,000 games, v3.9). Brain 9 against Brain 8: 5v5 424 won, 541 lost with it, 427 to 534 without (but more points, +0.78 against +0.54); 7v7 423 to 572 with it, 486 to 495 without. Brain 9 mirrors: first mover 77.0%…",
    "issueFull": "The spent opening (item 6) costs Brain 9 wins and breaks the move order (confirm, 1,000 games, v3.9). Brain 9 against Brain 8: 5v5 424 won, 541 lost with it, 427 to 534 without (but more points, +0.78 against +0.54); 7v7 423 to 572 with it, 486 to 495 without. Brain 9 mirrors: first mover 77.0% (5v5) and 83.1% (7v7) of decisive games with it, 52.8% and 46.0% without",
    "next": "Applied in this build: Brain 9 ships with spendOpening 0, as brief 022 shipped A1 and A2 off; the switch stays for move-order studies. The Editor can reverse it (one number in brain.js)"
+  },
+  {
+   "name": "F020-3",
+   "status": "ASK",
+   "date": "23 Nov",
+   "issue": "F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run, which cancelled the one playing the three screens after 70 minutes. The cancelled run filed 30% of the games (6 of 20 parts) and moved all three job orders to studies/done/. The lab's paths filter doesn't protect a…",
+   "issueFull": "F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run, which cancelled the one playing the three screens after 70 minutes. The cancelled run filed 30% of the games (6 of 20 parts) and moved all three job orders to studies/done/. The lab's paths filter doesn't protect a pull request: GitHub checks it against everything the pull request changes, so every push to a pull request with a job order or a version change restarts the lab. Code re-queued the orders (the partial run folders stay as filed, marked Failed) and pushes nothing more until they finish",
+   "next": "Recommended: the lab fix brief F022-7 asks for also skips the cancel when the new push changes nothing under studies/queue/, board/ or sims/lab/"
+  },
+  {
+   "name": "F020-2",
+   "status": "OPEN",
+   "date": "23 Nov",
+   "issue": "The test game R28X-AJDH-DUP5 no longer stalls on the current brain line: it still replays as the Editor saw it with Brain 5 (South wins the tiebreak at turn 35), but Brain 8 finishes it (South KO, turn 12) and Brain 9's spent opening changes the game from turn 1 (North KO, turn 11), before the…",
+   "issueFull": "The test game R28X-AJDH-DUP5 no longer stalls on the current brain line: it still replays as the Editor saw it with Brain 5 (South wins the tiebreak at turn 35), but Brain 8 finishes it (South KO, turn 12) and Brain 9's spent opening changes the game from turn 1 (North KO, turn 11), before the victory values ever count. It isn't a test of pressing a late lead any more",
+   "next": "The Report picks late-lead games from the lab runs instead"
   }
  ],
  "chats": {
@@ -451,9 +451,9 @@
  },
  "tiles": {
   "building": 1,
-  "flagsAsk": 9,
-  "flagsNewest": "F031-2-2",
-  "flagsMoreAsk": 4,
-  "flagsMoreOpen": 17
+  "flagsAsk": 7,
+  "flagsNewest": "F028-1",
+  "flagsMoreAsk": 3,
+  "flagsMoreOpen": 16
  }
 }
