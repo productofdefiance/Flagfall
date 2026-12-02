@@ -1,12 +1,12 @@
-STATUS · updated 2 Dec 2026, 9:57 am ET
+STATUS · updated 2 Dec 2026, 9:59 am ET
 
 VERSION
   On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8
-  Building: 033 → YY · would be v3.23.00 if merged next; 036-2 → ?
+  Building: 033 → YY · would be v3.23.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (2 Dec, 12:41 am ET)
-  Queue: 4 jobs waiting, oldest 77 min · lab using 2 of 20
+  Queue: 4 jobs waiting, oldest 79 min · lab using 2 of 20
   same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec
   release v3.22.01 · 5v5 23.9% · 7v7 16.2% on the turn limit · 2 Dec
   nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec
@@ -34,15 +34,14 @@ FLAGS (open, newest first)
 BUILDS
   Building
     033 Work cap · PR #85 · Draft · checks fail · not reviewed
-    036-2 Wake waiting job orders · PR #97 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
     012 Cavalry ← 033
   Merged (last 3)
+    036-2 Wake waiting job orders · 2 Dec
     037-2 Trends over stretches · 2 Dec
     035 Format from match · v3.22.01 · 2 Dec
-    037 2 trends over stretches · 2 Dec
 
 CHATS
   Open
