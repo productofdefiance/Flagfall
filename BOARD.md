@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: 6 jobs waiting, oldest 71 min · lab using 1 of 20
+  Queue: 4 jobs waiting, oldest 71 min · lab using 1 of 20
   none
 
 FLAGS (open, newest first)
@@ -26,7 +26,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    031-2 Failed release run · PR #83 · Draft · no checks yet · not reviewed
+    031-2 Failed release run · PR #83 · Draft · checks running · not reviewed
   Ready to start
     033 Work cap
   Waiting
