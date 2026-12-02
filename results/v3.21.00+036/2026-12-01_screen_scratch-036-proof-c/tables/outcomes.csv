@@ -1,0 +1,2 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+b8-7v7,brain8,brain8,v3.10,std7,mixed,100,42,45,5,7,1,0,0,9,59,19,12,1,13,59,15.82,87,0.4598,0.475,0.05
