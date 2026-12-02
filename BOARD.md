@@ -1,15 +1,18 @@
-STATUS · updated 1 Dec 2026, 8:20 pm ET
+STATUS · updated 1 Dec 2026, 8:48 pm ET
 
 VERSION
   On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8
-  Building: 033 → YY · would be v3.22.00 if merged next
+  Building: 033 → YY · would be v3.22.00 if merged next; 034 → YY · would be v3.22.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Nov, 4:14 pm ET)
-  Queue: 13 jobs waiting, oldest 125 min · lab using 6 of 20
+  Queue: 10 jobs waiting, oldest 153 min · lab using 7 of 20
   none
 
 FLAGS (open, newest first)
+  ! F034-3 · ASK · 2 Dec · Computer vs Computer (watch links): when one bot's turn ends, its line holds and fades…
+  ! F034-2 · ASK · 2 Dec · If a re-plan after the bot's last planned attack adds new steps, the line has already…
+  ! F034-1 · ASK · 2 Dec · The brief asks that a match reloaded in the middle of a bot's turn plays the same moves…
     F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…
     F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…
     F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…
@@ -19,16 +22,14 @@ FLAGS (open, newest first)
   ! F020-3 · ASK · 23 Nov · F022-7 happened again on PR 60: a docs-only push (the Report) started a new lab run…
     F020-2 · OPEN · 23 Nov · The test game R28X-AJDH-DUP5 no longer stalls on the current brain line: it still replays…
     F020-1 · OPEN · 23 Nov · The brief puts the victory settings in BRAIN_8.victory, but Brain 8 is frozen (Must not…
-  ! F022-7 · ASK · 22 Nov · A lab run on a pull request that is cancelled by a newer push (brief 024's…
-    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…
-    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…
-  +15 older in FLAGS.md
+  +18 older in FLAGS.md
 
 BUILDS
   Building
     033 Work cap · PR #85 · Draft · checks pass · not reviewed
+    034 Bot thinking · PR #87 · Draft · checks running · not reviewed
   Ready to start
-    034 Bot thinking
+    none
   Waiting
     012 Cavalry ← 033, 034
   Merged (last 3)
