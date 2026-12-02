@@ -467,7 +467,7 @@
       }
     }
     // greedy: the enemy's most valuable hit first, as long as its Command lasts
-    let cmd = g.command, total = 0;
+    let cmd = E.commandFor(st, team, "full"), total = 0;
     const acc = new Map(), hits = new Map(), used = new Set();
     for (;;) {
       let best = null;
@@ -605,7 +605,7 @@
   function steps7(st, u, now) {
     const c = E.card(st, u), g = st.rs.game;
     if (now) return Math.max(0, Math.min(E.capOf(st, u) - (u.moved || 0), Math.floor((Math.min(u.stam, st.cmd) - g.attackCost) / c.hexCost + 1e-9)));
-    return Math.max(0, Math.min(E.capOf(st, u), Math.floor((Math.min(E.baseStamina(st, u), g.command) - g.attackCost) / c.hexCost + 1e-9)));
+    return Math.max(0, Math.min(E.capOf(st, u), Math.floor((Math.min(E.baseStamina(st, u), E.commandFor(st, u.team, "full")) - g.attackCost) / c.hexCost + 1e-9)));
   }
   /** Turns (1 = the first turn counted) until `u` can stand on one of `hexes` and still act there. `nowFirst`: the first
       turn is this one (u's side is moving and u hasn't finished); otherwise its next turn, from the Stamina it starts with. */
@@ -613,7 +613,7 @@
     const d = Math.min(...[...hexes].map((h) => E.fieldOf(st).dist(u.hex, h)));
     if (d === 0) return 1;
     const c = E.card(st, u), g = st.rs.game;
-    const first = nowFirst ? steps7(st, u, true) : Math.max(0, Math.min(E.capOf(st, u), Math.floor((Math.min(E.status(st, u).stamNext, g.command) - g.attackCost) / c.hexCost + 1e-9)));
+    const first = nowFirst ? steps7(st, u, true) : Math.max(0, Math.min(E.capOf(st, u), Math.floor((Math.min(E.status(st, u).stamNext, E.commandFor(st, u.team, "full")) - g.attackCost) / c.hexCost + 1e-9)));
     if (d <= first) return 1;
     const full = steps7(st, u, false);
     return full > 0 ? 1 + Math.ceil((d - first) / full) : Infinity;
@@ -806,7 +806,7 @@
     const rest = pots.slice(whole);
     if (rest.length && frac > 0) rest[0] *= 1 - frac;
     const inGoal = E.alive(st).filter((u) => u.team === foe && goal.includes(u.hex) && !(h && h.uid === u.uid)).length;
-    const room = Math.max(0, Math.min(goal.length - inGoal, Math.floor(g.command / g.attackCost)));
+    const room = Math.max(0, Math.min(goal.length - inGoal, Math.floor(E.commandFor(st, team, "full") / g.attackCost)));
     const full = rest.slice(0, room).reduce((a, b) => a + b, 0);
     return { full, flag: h ? full * fl / Math.max(1e-9, h.hp + fl) : full, need };
   }
@@ -881,7 +881,7 @@
       else if (canPullNext(st, u)) pots.push(avgDamage(st, E.pullValue(st, u).value));
     }
     pots.sort((a, b) => b - a);
-    return pots.slice(0, Math.max(0, Math.floor(g.command / g.attackCost))).reduce((a, b) => a + b, 0);
+    return pots.slice(0, Math.max(0, Math.floor(E.commandFor(st, team, "full") / g.attackCost))).reduce((a, b) => a + b, 0);
   }
   /** Brain 6: the tiebreak as it is likely to finish, from +1 (we win it) to -1 (we lose it). It starts from the standing
       now and moves it by the chance that a side still to play can change it: the enemy's next turn against our lead, our

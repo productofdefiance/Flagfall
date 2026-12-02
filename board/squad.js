@@ -104,7 +104,16 @@
     let n = used(rs, p);
     while (n > size) { const c = Object.keys(p.counts).reverse().find((x) => p.counts[x] > 0); p.counts[c]--; n -= ucOf(rs.cards[c]); }
     while (n < size && n + ucOf(rs.cards[filler]) <= size) { p.counts[filler] = (p.counts[filler] || 0) + 1; n += ucOf(rs.cards[filler]); }
-    if (footCount(rs, p) < 1) { const c = Object.keys(p.counts).reverse().find((x) => p.counts[x] > 0); if (c) { p.counts[c]--; p.counts[filler] = (p.counts[filler] || 0) + 1; } }
+    // No foot unit left: take out units from the end worth at least the filler's UC, put the filler in, then refill
+    // with it, so the squad's UC never drops where the cards allow (Brief 035; a 2-UC mounted unit no longer leaves the
+    // squad 1 UC short). With 1-UC cards this is the old one-for-one swap.
+    if (footCount(rs, p) < 1) {
+      const f = ucOf(rs.cards[filler]);
+      let out = 0;
+      while (out < f) { const c = Object.keys(p.counts).reverse().find((x) => p.counts[x] > 0); if (!c) break; p.counts[c]--; out += ucOf(rs.cards[c]); n -= ucOf(rs.cards[c]); }
+      if (out > 0 || n + f <= size) { p.counts[filler] = (p.counts[filler] || 0) + 1; n += f; }
+      while (n + f <= size) { p.counts[filler]++; n += f; }
+    }
     return p;
   }
   /** Cavalry only (2.16): mounted units in turn, Heavy first, plus exactly one foot unit (the brain's `cavalryFoot`,

@@ -52,7 +52,10 @@
     if (mix === "light") return fill(["LM", "LA", "LR"]) || balancedCounts(rs, size);
     if (mix === "random") {
       const r = E.seededRandom((seed || "") + "#team" + team), cards = Object.keys(rs.cards), counts = {};
-      for (let i = 0; i < slots; i++) { const c = cards[Math.floor(r() * cards.length)]; counts[c] = (counts[c] || 0) + 1; }
+      // Brief 035: draws until the cap is filled in UC, skipping a card that would go over. With every card 1 UC this is
+      // exactly the old draw (one card per slot, same order, same seed).
+      const uc = (c) => rs.cards[c].beings || 1, least = Math.min(...cards.map(uc));
+      for (let n = 0; n < slots && n + least <= slots;) { const c = cards[Math.floor(r() * cards.length)]; if (n + uc(c) > slots) continue; counts[c] = (counts[c] || 0) + 1; n += uc(c); }
       return { keeper, counts };
     }
     if (mix === "open") { const sq = Bot.squadCounts && Bot.squadCounts(rs, size, brain); return sq ? { keeper: null, counts: sq } : balancedCounts(rs, size); }
@@ -135,7 +138,7 @@
       // Brief 030: under a squad rule other than Open both bots pick inside it; Open keeps each side's mix as before.
       lineups[t] = toLineup(rs, s.squad !== "open" ? squadCounts(rs, fm.size, s.squad, s.seed, t, b) : mixCounts(rs, fm.size, t === "N" ? s.mixN : s.mixS, s.seed, t, b));
     }
-    const opts = { first: "N", players, names, lineups, seed: s.seed, format: fm.id, coin: s.first === "coin" };
+    const opts = { first: "N", players, names, lineups, seed: s.seed, format: fm.id, size: fm.size, coin: s.first === "coin" };   // Brief 035: size from the format
     if (s.squad !== "open") opts.squadRule = s.squad;
     const m = Object.assign({ id: "w" + s.seed, started: null, rs: E.clone(rs), opts, brains, actions: [], draws: 0, watch: s }, extra || {});
     m.opts.first = s.first === "coin" ? (matchRand(m)() < 0.5 ? "N" : "S") : s.first;
