@@ -28,7 +28,8 @@ for (const dir of process.argv.slice(2)) {
       const turns = [];
       let widths = {}, narrow = 0, kept = 0, fb = 0, worstPos = 0, worst = null;
       for (const r of list) {
-        for (const t of String(r.side_turns || "").split(" ").filter(Boolean)) { const [o, ms, v, p, u, c, bit] = t.split(":"); if (o === x) turns.push({ ms: +ms, v: +v, p: +p, u: +u, c: +c, bit: !!bit, seed: r.seed }); }
+        const tms = String(r.side_turn_ms || "").split(" ");
+        String(r.side_turns || "").split(" ").filter(Boolean).forEach((t, i) => { const [o, v, p, u, c, bit] = t.split(":"); if (o === x) turns.push({ ms: +tms[i] || 0, v: +v, p: +p, u: +u, c: +c, bit: !!bit, seed: r.seed }); });
         narrow += +r[x + "_cap_narrow"] || 0; kept += +r[x + "_cap_kept"] || 0; fb += +r[x + "_cap_fallback"] || 0;
         for (const w of String(r[x + "_widths"] || "").split(" ").filter(Boolean)) { const [k, v] = w.split(":"); widths[k] = (widths[k] || 0) + +v; }
       }

@@ -115,7 +115,7 @@ ok(/\*\*Stalls\*\*/.test(fs.readFileSync(path.join(runDir("one"), "SUMMARY.md"),
   const { m, st } = W.playOut(spec, {});
   const rec = JSON.parse(JSON.stringify({ ruleset: m.rs, opts: m.opts, brains: m.brains, game: V.game, build: V.build, actions: st.actions, result: st.result }));
   const row = REC.rowOf(rec, ALWAYS.concat(order.measures).filter((x) => x !== "timing"));
-  const skip = new Set(["replay", "order", "matchup", "game", "a_side", "version", "brain_n", "brain_s", ...MEASURES.timing.columns]);
+  const skip = new Set(["replay", "order", "matchup", "game", "a_side", "version", "brain_n", "brain_s", ...MEASURES.timing.columns, ...MEASURES.sideturn.columns.filter((c) => /_ms$/.test(c))]);   // Brief 033: wall-clock columns end in _ms
   const diff = Object.keys(labRow).filter((k) => !skip.has(k) && String(labRow[k]) !== String(row[k]));
   ok(!row.skip && diff.length === 0, `record.js replays the lab's game to the same row (${row.skip || (diff.length ? "differs in " + diff.map((k) => `${k}: ${labRow[k]} vs ${row[k]}`).join(", ") : "same")})`);
   const bad = Object.assign({}, rec, { result: { winner: rec.result && rec.result.winner === "N" ? "S" : "N", how: "KO" } });

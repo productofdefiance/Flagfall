@@ -679,33 +679,30 @@ MEASURES.mindamage = {
 
 // Brief 033 (F022-6's next step, F24): the timing measure split per side. For every side-turn: its time, whose it was
 // (brain A or B), the positions scored and plans made, the units it had and its Command; and, for a brain with a work cap,
-// whether the cap bit. Per game: each brain's side-turns, worst time, worst positions and plans, side-turns where the cap
-// bit (a plan made narrower, or not made because the budget was spent), its one-unit fallback plans and the widths its
-// capped plans used; the worst side-turn's owner, turn, units and Command; and every side-turn as a compact list
-// (side_turns: "a|b:ms:positions:plans:units:command[:c]" separated by spaces, :c when the cap bit), so medians and 95th
-// percentiles can be worked out from the games file.
+// whether the cap bit. Wall-clock values live only in columns ending in _ms (the lab blanks those when it compares two
+// runs of the same games); everything else is the same on every machine.
 MEASURES.sideturn = {
-  about: "The timing measure split per side (Brief 033, F022-6, F24). a_/b_: brain A's and brain B's side-turns, total and worst ms, worst positions scored and plans made in one side-turn, side-turns where a work cap bit (cap_turns: a plan made narrower or not made), plans narrowed (cap_narrow), plans not made (cap_kept), one-unit fallback plans (cap_fallback), and the widths its capped plans used (widths: perUnit x beam: plans). worst_*: the slowest side-turn's owner (a or b), turn, units and Command. side_turns: every side-turn as owner:ms:positions:plans:units:command, with :c when the cap bit.",
-  columns: ["a_turns", "a_ms", "a_ms_max_turn", "a_positions_max_turn", "a_plans_max_turn", "a_cap_turns", "a_cap_narrow", "a_cap_kept", "a_cap_fallback", "a_widths",
-    "b_turns", "b_ms", "b_ms_max_turn", "b_positions_max_turn", "b_plans_max_turn", "b_cap_turns", "b_cap_narrow", "b_cap_kept", "b_cap_fallback", "b_widths",
-    "worst_owner", "worst_turn", "worst_units", "worst_command", "side_turns"],
+  about: "The timing measure split per side (Brief 033, F022-6, F24). a_/b_: brain A's and brain B's side-turns, total ms (a_ms) and worst side-turn ms (a_max_turn_ms), worst positions scored and plans made in one side-turn, side-turns where a work cap bit (cap_turns: a plan made narrower or not made), plans narrowed (cap_narrow), plans not made (cap_kept), one-unit fallback plans (cap_fallback), and the widths its capped plans used (widths, perUnit x beam: plans). worst_pos_*: the side-turn with the most positions scored, its owner (a or b), turn, units and Command. side_turns: every side-turn as owner:positions:plans:units:command, with :c when the cap bit; side_turn_ms: the same side-turns' ms, in the same order.",
+  columns: ["a_turns", "a_ms", "a_max_turn_ms", "a_positions_max_turn", "a_plans_max_turn", "a_cap_turns", "a_cap_narrow", "a_cap_kept", "a_cap_fallback", "a_widths",
+    "b_turns", "b_ms", "b_max_turn_ms", "b_positions_max_turn", "b_plans_max_turn", "b_cap_turns", "b_cap_narrow", "b_cap_kept", "b_cap_fallback", "b_widths",
+    "worst_pos_owner", "worst_pos_turn", "worst_pos_units", "worst_pos_command", "side_turns", "side_turn_ms"],
   make(ctx) {
     const S = ctx && ctx.Bot && ctx.Bot.stats5;
     const snap = () => (S ? { v: S.values, p: S.plans, n: S.capNarrow || 0, k: S.capKept || 0, f: S.capFallback || 0, w: Object.assign({}, S.widths || {}) } : { v: 0, p: 0, n: 0, k: 0, f: 0, w: {} });
-    const o = {}, widths = { a: {}, b: {} }, list = [];
-    for (const x of ["a", "b"]) Object.assign(o, { [x + "_turns"]: 0, [x + "_ms"]: 0, [x + "_ms_max_turn"]: 0, [x + "_positions_max_turn"]: 0, [x + "_plans_max_turn"]: 0, [x + "_cap_turns"]: 0, [x + "_cap_narrow"]: 0, [x + "_cap_kept"]: 0, [x + "_cap_fallback"]: 0 });
+    const o = {}, widths = { a: {}, b: {} }, list = [], times = [];
+    for (const x of ["a", "b"]) Object.assign(o, { [x + "_turns"]: 0, [x + "_ms"]: 0, [x + "_max_turn_ms"]: 0, [x + "_positions_max_turn"]: 0, [x + "_plans_max_turn"]: 0, [x + "_cap_turns"]: 0, [x + "_cap_narrow"]: 0, [x + "_cap_kept"]: 0, [x + "_cap_fallback"]: 0 });
     let key = "", cur = null, last = snap(), worst = null;
     const close = () => {
       if (!cur) return;
       const x = cur.owner, bit = cur.n + cur.k > 0;
       o[x + "_turns"]++; o[x + "_ms"] += cur.ms;
-      o[x + "_ms_max_turn"] = Math.max(o[x + "_ms_max_turn"], cur.ms);
+      o[x + "_max_turn_ms"] = Math.max(o[x + "_max_turn_ms"], cur.ms);
       o[x + "_positions_max_turn"] = Math.max(o[x + "_positions_max_turn"], cur.v);
       o[x + "_plans_max_turn"] = Math.max(o[x + "_plans_max_turn"], cur.p);
       if (bit) o[x + "_cap_turns"]++;
       o[x + "_cap_narrow"] += cur.n; o[x + "_cap_kept"] += cur.k; o[x + "_cap_fallback"] += cur.f;
-      if (!worst || cur.ms > worst.ms) worst = cur;
-      list.push(`${x}:${cur.ms}:${cur.v}:${cur.p}:${cur.units}:${cur.cmd}${bit ? ":c" : ""}`);
+      if (!worst || cur.v > worst.v) worst = cur;
+      list.push(`${x}:${cur.v}:${cur.p}:${cur.units}:${cur.cmd}${bit ? ":c" : ""}`); times.push(cur.ms);
     };
     return {
       before(st, c, ms) {
@@ -723,8 +720,8 @@ MEASURES.sideturn = {
       end() {
         close();
         const ws = (x) => Object.keys(widths[x]).sort().map((w) => `${w}:${widths[x][w]}`).join(" ");
-        return Object.assign(o, { a_widths: ws("a"), b_widths: ws("b"), worst_owner: worst ? worst.owner : "", worst_turn: worst ? worst.turn : "",
-          worst_units: worst ? worst.units : "", worst_command: worst ? worst.cmd : "", side_turns: list.join(" ") });
+        return Object.assign(o, { a_widths: ws("a"), b_widths: ws("b"), worst_pos_owner: worst ? worst.owner : "", worst_pos_turn: worst ? worst.turn : "",
+          worst_pos_units: worst ? worst.units : "", worst_pos_command: worst ? worst.cmd : "", side_turns: list.join(" "), side_turn_ms: times.join(" ") });
       }
     };
   }
