@@ -1,0 +1,5 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+13v13-balanced-c16-cap5000,brain10:workCap=5000,brain8,v3.10,s13,mixed,400,152,184,33,24,7,0,0,6,319,11,57,7,64,319,23.01,336,0.4494,0.4713,0.025
+13v13-balanced-c16-cap20000,brain10:workCap=20000,brain8,v3.10,s13,mixed,400,154,172,46,23,5,0,0,9,309,8,69,5,74,309,23.71,326,0.4632,0.5062,0.025
+13v13-light-c16-cap5000,brain10:workCap=5000,brain8,v3.10,s13,light,400,103,282,6,8,1,0,0,100,211,74,14,1,15,211,13.86,385,0.5221,0.2737,0.025
+13v13-light-c16-cap20000,brain10:workCap=20000,brain8,v3.10,s13,light,400,200,180,9,11,0,0,0,76,226,78,20,0,20,227,14.29,380,0.4895,0.5225,0.025

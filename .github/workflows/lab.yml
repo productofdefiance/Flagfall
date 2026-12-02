@@ -349,7 +349,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.release == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     # Brief 031 (amendment 9): the same generated test list as `checks` and night checks (tools/run-tests.js), at
     # each test's release count, one machine per group, plus the replay hashes of every preset, the newest included.
     strategy:

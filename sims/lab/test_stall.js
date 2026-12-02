@@ -115,15 +115,28 @@ ok(/\*\*Stalls\*\*/.test(fs.readFileSync(path.join(runDir("one"), "SUMMARY.md"),
   const { m, st } = W.playOut(spec, {});
   const rec = JSON.parse(JSON.stringify({ ruleset: m.rs, opts: m.opts, brains: m.brains, game: V.game, build: V.build, actions: st.actions, result: st.result }));
   const row = REC.rowOf(rec, ALWAYS.concat(order.measures).filter((x) => x !== "timing"));
-  const skip = new Set(["replay", "order", "matchup", "game", "a_side", "version", "brain_n", "brain_s", ...MEASURES.timing.columns]);
+  const skip = new Set(["replay", "order", "matchup", "game", "a_side", "version", "brain_n", "brain_s", ...MEASURES.timing.columns, ...MEASURES.sideturn.columns.filter((c) => /_ms$/.test(c))]);   // Brief 033: wall-clock columns end in _ms
   const diff = Object.keys(labRow).filter((k) => !skip.has(k) && String(labRow[k]) !== String(row[k]));
   ok(!row.skip && diff.length === 0, `record.js replays the lab's game to the same row (${row.skip || (diff.length ? "differs in " + diff.map((k) => `${k}: ${labRow[k]} vs ${row[k]}`).join(", ") : "same")})`);
   const bad = Object.assign({}, rec, { result: { winner: rec.result && rec.result.winner === "N" ? "S" : "N", how: "KO" } });
   ok(!!REC.rowOf(bad).skip, "a record that replays to a different result is skipped, not guessed"); }
 
 // ---- The index rebuild (F35) ----
+// A build's own lab results (a preview version folder, "<main's version>+NNN") aren't in the index until the build merges:
+// check-release.js refuses a build that commits the index, so leave out the unlisted preview folders before comparing.
+// main never has a preview folder, so main is checked in full (Brief 033).
+const listed = new Set(idx.read(path.join(root, "results")).map((r) => r.id));
+const copyIndexed = (dst) => {
+  fs.cpSync(path.join(root, "results"), dst, { recursive: true });
+  for (const v of fs.readdirSync(dst)) {
+    const vd = path.join(dst, v);
+    if (!v.includes("+") || !fs.statSync(vd).isDirectory()) continue;
+    for (const id of fs.readdirSync(vd)) if (!listed.has(id)) fs.rmSync(path.join(vd, id), { recursive: true, force: true });
+    if (!fs.readdirSync(vd).length) fs.rmSync(vd, { recursive: true, force: true });
+  }
+};
 { const copy = path.join(tmp, "results-copy");
-  fs.cpSync(path.join(root, "results"), copy, { recursive: true });
+  copyIndexed(copy);
   idx.rebuild(copy);
   ok(fs.readFileSync(path.join(copy, "index.csv"), "utf8") === fs.readFileSync(path.join(root, "results", "index.csv"), "utf8"), "the rebuilt index.csv equals today's byte for byte");
   ok(fs.readFileSync(path.join(copy, "INDEX.md"), "utf8") === fs.readFileSync(path.join(root, "results", "INDEX.md"), "utf8"), "the rebuilt INDEX.md equals today's byte for byte");
@@ -134,7 +147,7 @@ ok(/\*\*Stalls\*\*/.test(fs.readFileSync(path.join(runDir("one"), "SUMMARY.md"),
 // two results branches, each adding a run, merged in either order
 { const repo = path.join(tmp, "repo"), git = (...a) => cp.execFileSync("git", a, { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   fs.mkdirSync(repo); git("init", "-q", "-b", "main"); git("config", "user.email", "t@t"); git("config", "user.name", "t");
-  fs.cpSync(path.join(root, "results"), path.join(repo, "results"), { recursive: true });
+  copyIndexed(path.join(repo, "results"));
   git("add", "-A"); git("commit", "-q", "-m", "base");
   const addRun = (branch, id, finished) => {
     git("checkout", "-q", "-b", branch, "main");

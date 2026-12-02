@@ -44,7 +44,7 @@
       v3.6 (flagBlocksLine): a shot from where it stands across a flag is no threat unless it can step off that line. */
   function canThreaten(st, e, hex, reachOver) {
     const c = E.card(st, e), g = st.rs.game;
-    const stam = E.status(st, e).stamNext;
+    const stam = E.nextStamina(st, e);
     const steps = Math.max(0, Math.min(E.capOf(st, e), Math.floor((stam - g.attackCost) / c.hexCost + 1e-9)));
     const reach = reachOver || (c.range > 1 ? c.range : (c.trait === "reach" ? 2 : 1));   // reachOver: v3.7, a warmed Javelin
     const d = E.fieldOf(st).dist(e.hex, hex);
@@ -395,7 +395,12 @@
   // activations, keeps only the ones the engine accepts (so it never plans what it can't pay for), picks the best, and
   // plans again after every roll of the dice.
   const plan5 = new WeakMap();   // st -> { key, at: st.actions.length when the next step is due, steps }
-  const stats5 = { plans: 0, values: 0 };
+  // plans: whole-turn plans made; values: positions scored. Brief 033 (the work cap, plan5.workCap): menu = positions
+  // scored building each unit's activations (the rest is the beam); capNarrow = plans made narrower than the brain's own
+  // search; capKept = plans not made because the side-turn's budget was spent (the plan in hand carries on); capFallback
+  // = one-unit plans for a unit whose planned steps the engine refused after the budget was spent; widths = plans made
+  // under a cap, by width ("perUnit x beam").
+  const stats5 = { plans: 0, values: 0, menu: 0, capNarrow: 0, capKept: 0, capFallback: 0, widths: {} };
   /** What the enemy can realistically do to `team` next turn: each enemy that can reach a unit attacks once, within the
       enemy's Command for the turn (movement plus the attack), damage piling up so focus fire can remove a unit, and each
       extra attacker on the same unit adding Support. Our Armor, Brace, Dodge room and holder pool all count (engine). */
@@ -437,7 +442,7 @@
     for (const e of E.alive(st)) {
       if (e.team === u.team || E.isHolder(st, e)) continue;   // no special on a flag hex
       // in reach next turn (its movement plus the special's reach), with `warmSlack` hexes to spare: the target moves too
-      const c = E.card(st, u), steps = Math.max(0, Math.min(E.capOf(st, u), Math.floor((E.status(st, u).stamNext - st.rs.game.attackCost) / c.hexCost + 1e-9)));
+      const c = E.card(st, u), steps = Math.max(0, Math.min(E.capOf(st, u), Math.floor((E.nextStamina(st, u) - st.rs.game.attackCost) / c.hexCost + 1e-9)));
       const d0 = E.fieldOf(st).dist(u.hex, e.hex), kind = E.specialOf(st, u);
       if (d0 > steps + reachNext(st, u) - (W.warmSlack || 0)) continue;
       if (kind === "javelin" && steps === 0 && d0 < 2) continue;
@@ -499,7 +504,7 @@
       const val = W.unit + W.hp * u.hp;
       v += u.team === team ? val : -val;
       if (u.team === team) {
-        v += W.stamina * E.status(st, u).stamNext;                        // next turn: Stamina it starts with (2 after a brace)
+        v += W.stamina * E.nextStamina(st, u);                        // next turn: Stamina it starts with (2 after a brace)
         if (u.sp === "warm" && W.special && specOn(B)) v += W.special * W.hp * warmEdge(st, u, W);   // v3.7: a warmed special's edge next turn
         if (!isKeeper(st, u)) v -= (c8 && c8.open ? c8.advance : W.advance) * E.fieldOf(st).dist(u.hex, E.fieldOf(st).FLAG[foe]); // placement for the goal (Brain 8 A3: scaled in the opening)
         else if (join) v -= W.advance * E.fieldOf(st).dist(u.hex, E.fieldOf(st).FLAG[foe]);   // Brain 7 / Brain 8 B4: the holder joins the storm
@@ -613,7 +618,7 @@
     const d = Math.min(...[...hexes].map((h) => E.fieldOf(st).dist(u.hex, h)));
     if (d === 0) return 1;
     const c = E.card(st, u), g = st.rs.game;
-    const first = nowFirst ? steps7(st, u, true) : Math.max(0, Math.min(E.capOf(st, u), Math.floor((Math.min(E.status(st, u).stamNext, E.commandFor(st, u.team, "full")) - g.attackCost) / c.hexCost + 1e-9)));
+    const first = nowFirst ? steps7(st, u, true) : Math.max(0, Math.min(E.capOf(st, u), Math.floor((Math.min(E.nextStamina(st, u), E.commandFor(st, u.team, "full")) - g.attackCost) / c.hexCost + 1e-9)));
     if (d <= first) return 1;
     const full = steps7(st, u, false);
     return full > 0 ? 1 + Math.ceil((d - first) / full) : Infinity;
@@ -796,7 +801,7 @@
     const pots = [];
     for (const u of E.alive(st)) {
       if (u.team !== team || isKeeper(st, u)) continue;
-      const c = E.card(st, u), steps = Math.max(0, Math.min(E.capOf(st, u), Math.floor((E.status(st, u).stamNext - g.attackCost) / c.hexCost + 1e-9)));
+      const c = E.card(st, u), steps = Math.max(0, Math.min(E.capOf(st, u), Math.floor((E.nextStamina(st, u) - g.attackCost) / c.hexCost + 1e-9)));
       if (!goal.some((x) => G.dist(u.hex, x) <= steps)) continue;
       if (h) pots.push(expectedHit(st, u, h));
       else if (canPullNext(st, u)) pots.push(avgDamage(st, E.pullValue(st, u).value));
@@ -875,7 +880,7 @@
       if (u.team !== team || (h && u.uid === h.uid)) continue;
       // Both a pull and an attack on a held flag are made from its goal zone (engine canPullFrom, canAttackFrom), so the
       // unit must be able to walk into it next turn and still pay for the action.
-      const c = E.card(st, u), steps = Math.max(0, Math.min(E.capOf(st, u), Math.floor((E.status(st, u).stamNext - g.attackCost) / c.hexCost + 1e-9)));
+      const c = E.card(st, u), steps = Math.max(0, Math.min(E.capOf(st, u), Math.floor((E.nextStamina(st, u) - g.attackCost) / c.hexCost + 1e-9)));
       if (!goal.some((x) => E.fieldOf(st).dist(u.hex, x) <= steps)) continue;
       if (h) pots.push(expectedHit(st, u, h) * fl / (h.hp + fl));
       else if (canPullNext(st, u)) pots.push(avgDamage(st, E.pullValue(st, u).value));
@@ -939,8 +944,12 @@
   /** Every whole activation of one unit from position st: [{ acts, s, v }]. */
   function activations5(st, team, B, uid) {
     const u = E.unitByUid(st, uid); if (!u || u.hp <= 0 || u.done) return [];
-    const o = E.options(st, uid), out = [], add = (x) => { if (x) out.push(x); };
-    out.push({ acts: [], s: st, v: value5(st, team, B) });   // do nothing
+    // Brief 033: each activation carries `cost`, the positions scored since the one before it (what working it out again
+    // later in the plan costs, about). Speed bookkeeping only: nothing reads it unless the brain has a work cap.
+    let mark;
+    const o = E.options(st, uid), out = [], add = (x) => { if (x) { x.cost = stats5.values - mark; out.push(x); } mark = stats5.values; };
+    out.push({ acts: [], s: st, v: value5(st, team, B), cost: 0 });   // do nothing
+    mark = stats5.values;
     if (o.evading) { for (const h in o.moves) { const s1 = tryAct(st, { type: "move", uid, to: h }); if (s1) add({ acts: [{ type: "move", uid, to: h }], s: s1, v: value5(s1, team, B) }); } return out; }
     const fromHere = (s0, pre) => {
       const o0 = E.options(s0, uid);
@@ -972,23 +981,62 @@
   }
   /** Replay a list of actions on a copy; null if any is refused (an attack uses the usual roll). */
   function replay5(st, acts) { let s = st; for (const a of acts) { s = tryAct(s, a); if (!s) return null; } return s; }
-  function planTurn5(st, B) {
+  /* Brief 033: the work cap (plan5.workCap, F24). The widths a capped plan may use, widest first: the brain's own search,
+     then fewer choices per unit, then a narrower beam, down to 1 and 1 (each unit's best activation, in the best order
+     found). Worked out from the position and the budget alone, never from a clock, so every device picks the same move. */
+  function widths5(M, K) {
+    const out = [];
+    for (let m = M; m >= 1; m--) out.push([m, K]);
+    for (let k = K - 1; k >= 1; k--) out.push([1, k]);
+    return out;
+  }
+  /** About how many positions the beam scores at width (m, k): each unit's m best activations, worked out again (their
+      menu cost) for each of k plans at every depth after the first, with fewer units left at each depth. */
+  function beamCost5(menu, m, k, n) {
+    if (n <= 1) return 0;
+    let sum = 0;
+    for (const keep of menu.values()) { let i = 0; for (const a of keep) { if (!a.acts.length) continue; if (i++ >= m) break; sum += a.cost || 1; } }
+    return k * sum * (n - 1) / 4;   // measured (brief 033, 7v7): about the beam's real cost at full width (median)
+  }
+  /** The menu a search keeping m choices per unit would have built (the same rule as planTurn5's): the m best distinct
+      activations, and doing nothing added when none of them is doing nothing. */
+  function trimMenu5(keep, m, st) {
+    const out = keep.filter((a) => !a.added).slice(0, m);
+    if (!out.some((a) => !a.acts.length)) out.push({ acts: [], s: st, v: 0, added: true });
+    return out;
+  }
+  /** Brain 5 family's whole-turn plan. `cap` (Brief 033, only with plan5.workCap): { left } positions this plan may score;
+      the plan picks the widest search that fits and sets cap.width. `only`: plan these units only (a fallback). */
+  function planTurn5(st, B, cap, only) {
     stats5.plans++;
     if (B.perFormat) B = forFormat9(B, st);   // Brain 9 (Brief 020, F022-10): this format's own values, if it has any
     if (B.lead) { const c7 = lead7Context(st, B); if (c7) B = Object.assign({}, B, { _c7: c7 }); }   // Brain 7: read the lead once per plan
     if (B.approach) { const c8 = approach8Context(st, B); if (c8) B = Object.assign({}, B, { _c8: c8 }); }   // Brain 8: read the board once per plan
     if (B.victory || B.spend) { const c9 = victory9Context(st, B); if (c9) B = Object.assign({}, B, { _c9: c9 }); }   // Brain 9: read the board once per plan
-    const team = st.toMove, P = B.plan5 || {}, K = P.beam || 3, M = P.perUnit || 5;
+    const team = st.toMove, P = B.plan5 || {};
+    let K = P.beam || 3, M = P.perUnit || 5;
+    let K0 = K, M0 = M;
     let units = E.alive(st).filter((u) => u.team === team && !u.done).map((u) => u.uid);
+    if (only) units = units.filter((uid) => only.includes(uid));
     const evader = units.find((uid) => E.options(st, uid).evading);   // an Evade is now or never (another unit acting ends it)
     // Each unit's best few activations from the position as it stands
-    const menu = new Map();
+    const menu = new Map(), v0 = stats5.values;
     for (const uid of units) {
       const acts = activations5(st, team, B, uid).sort((x, y) => y.v - x.v);
       const keep = [], seen = new Set();
       for (const a of acts) { const k = JSON.stringify(a.acts); if (!seen.has(k)) { seen.add(k); keep.push(a); } if (keep.length >= M) break; }
-      if (!keep.some((a) => !a.acts.length)) keep.push({ acts: [], s: st, v: 0 });
+      if (!keep.some((a) => !a.acts.length)) keep.push({ acts: [], s: st, v: 0, added: true });
       menu.set(uid, keep);
+    }
+    stats5.menu += stats5.values - v0;
+    if (cap) {   // Brief 033: the widest search whose beam fits in what the menu left of the budget (1 and 1 if none fits)
+      const room = cap.left - (stats5.values - v0), all = widths5(M0, K0);
+      const pick = all.find(([m, k]) => beamCost5(menu, m, k, units.length) <= room) || all[all.length - 1];
+      [M, K] = pick;
+      if (M < M0) for (const [uid, keep] of menu) menu.set(uid, trimMenu5(keep, M, st));
+      cap.width = M + "x" + K; cap.est = beamCost5(menu, M, K, units.length); cap.menu = stats5.values - v0;
+      if (M < M0 || K < K0) stats5.capNarrow++;
+      stats5.widths[cap.width] = (stats5.widths[cap.width] || 0) + 1;
     }
     // Beam over the order and choice of activations
     let beam = [{ s: st, steps: [], left: units.slice(), v: value5(st, team, B) }];
@@ -1019,6 +1067,7 @@
       for (const c of next) { const k = JSON.stringify(c.steps); if (seen.has(k)) continue; seen.add(k); kept.push(c); if (kept.length >= K) break; }
       beam = kept;
     }
+    if (cap) cap.beam = stats5.values - v0 - cap.menu;
     return beam[0];
   }
   /** Brain 5's next action: the next step of its plan, planning again at the start of the turn and after every roll. */
@@ -1027,11 +1076,50 @@
     let p = plan5.get(st);
     const last = st.actions[st.actions.length - 1];
     const fresh = !p || p.key !== key || p.at !== st.actions.length || (last && (last.type === "attack" || last.type === "pull") && p.rolled !== st.actions.length);
+    const cap = (B.plan5 && B.plan5.workCap) || 0;
+    if (cap > 0) return chooseCapped5(st, B, cap, key, p, fresh);   // Brief 033: the work cap (Brain 10)
     if (fresh) {
       const best = planTurn5(st, B);
       p = { key, at: st.actions.length, steps: best ? best.steps : [], v: best ? best.v : 0, rolled: st.actions.length };
       plan5.set(st, p);
     }
+    return nextStep5(st, p);
+  }
+  /** Brief 033: chooseAction5 under a work cap of `cap` positions per side-turn. Each plan of the side-turn (the first, and
+      each one after a roll) picks the widest search that fits in what is left. Once the budget is spent no new plan is
+      made: the plan in hand carries on, a step the engine now refuses is dropped, and a unit left with no step it can
+      take (and none taken yet this side-turn) gets a one-unit plan at width 1 and 1. So a side-turn scores at most the cap
+      plus the plan that crossed it (and any such one-unit plans), every unit still acts, and nothing reads a clock. */
+  function chooseCapped5(st, B, cap, key, p, fresh) {
+    const same = p && p.key === key, used = same ? p.used || 0 : 0, acted = same && p.acted ? p.acted : new Set();
+    if (fresh && (!same || used < cap)) {
+      const c = { left: cap - used }, v0 = stats5.values;
+      const best = planTurn5(st, B, c);
+      p = { key, at: st.actions.length, steps: best ? best.steps : [], v: best ? best.v : 0, rolled: st.actions.length,
+        used: used + stats5.values - v0, acted, width: c.width, cap: c };
+      plan5.set(st, p);
+    } else if (fresh) { stats5.capKept++; p.at = st.actions.length; p.rolled = st.actions.length; p.kept = true; }
+    // A plan kept past a roll may hold steps the engine now refuses (it was made before that roll): drop them. A plan made
+    // fresh is played exactly as Brain 8 plays its own, so a turn the cap never reaches is the same turn.
+    const tried = new Set();
+    while (p.kept && p.steps.length && !tryAct(st, p.steps[0])) {
+      const gone = p.steps.shift();
+      if (!acted.has(gone.uid) && !tried.has(gone.uid) && !p.steps.some((x) => x.uid === gone.uid)) {
+        tried.add(gone.uid);   // that unit has nothing left it can do
+        const u = E.unitByUid(st, gone.uid);
+        if (u && u.hp > 0 && !u.done) {
+          stats5.capFallback++;
+          const v0 = stats5.values, one = planTurn5(st, Object.assign({}, B, { plan5: Object.assign({}, B.plan5, { perUnit: 1, beam: 1 }) }), null, [gone.uid]);
+          p.used += stats5.values - v0;
+          if (one && one.steps.length) p.steps = one.steps.concat(p.steps);
+        }
+      }
+    }
+    if (p.steps.length) acted.add(p.steps[0].uid);
+    return nextStep5(st, p);
+  }
+  /** The next step of plan p as chooseAction5 returns it. */
+  function nextStep5(st, p) {
     const a = p.steps.shift();
     if (!a) return { action: { type: "end" }, reason: "Plan done; ends its turn", score: 0 };
     p.at = st.actions.length + 1; p.rolled = a.type === "attack" || a.type === "pull" ? -1 : p.rolled;
@@ -1162,7 +1250,7 @@
     return beings === size ? Object.assign({}, want) : null;
   }
 
-  const api = { specMult, warmEdge, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
+  const api = { specMult, warmEdge, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
     risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf };
   if (typeof module !== "undefined") module.exports = api; else root.GGBot = api;
 })(this);

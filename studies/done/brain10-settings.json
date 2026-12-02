@@ -1,0 +1,76 @@
+{
+ "id": "brain10-settings",
+ "kind": "screen",
+ "brief": "033",
+ "seed_name": "brain10-cost",
+ "question": "Brief 033 settings review (sim-only, 13v13 at Command 16, turn limit 50): the work cap at half (5,000) and double (20,000) Brain 10's 10,000, against Brain 8, 200 games per side, balanced and all-Light, on the same deals as brain10-cost's 13v13 Command 16 matchups: worst side-turn and win share.",
+ "tags": [
+  "brain10",
+  "brain8",
+  "screen",
+  "v3.10",
+  "work-cap",
+  "sim-only",
+  "13v13",
+  "settings-review"
+ ],
+ "measures": [],
+ "matchups": [
+  {
+   "name": "13v13-balanced-c16-cap5000",
+   "a": "brain10:workCap=5000",
+   "b": "brain8",
+   "rules": "v3.10",
+   "format": "s13",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "13v13-balanced-c16",
+   "set": {
+    "game.command": 16,
+    "game.turnLimit": 50
+   }
+  },
+  {
+   "name": "13v13-balanced-c16-cap20000",
+   "a": "brain10:workCap=20000",
+   "b": "brain8",
+   "rules": "v3.10",
+   "format": "s13",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "13v13-balanced-c16",
+   "set": {
+    "game.command": 16,
+    "game.turnLimit": 50
+   }
+  },
+  {
+   "name": "13v13-light-c16-cap5000",
+   "a": "brain10:workCap=5000",
+   "b": "brain8",
+   "rules": "v3.10",
+   "format": "s13",
+   "mix": "light",
+   "games": 400,
+   "seed_as": "13v13-light-c16",
+   "set": {
+    "game.command": 16,
+    "game.turnLimit": 50
+   }
+  },
+  {
+   "name": "13v13-light-c16-cap20000",
+   "a": "brain10:workCap=20000",
+   "b": "brain8",
+   "rules": "v3.10",
+   "format": "s13",
+   "mix": "light",
+   "games": 400,
+   "seed_as": "13v13-light-c16",
+   "set": {
+    "game.command": 16,
+    "game.turnLimit": 50
+   }
+  }
+ ]
+}

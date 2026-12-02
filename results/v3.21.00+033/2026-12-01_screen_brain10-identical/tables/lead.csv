@@ -1,0 +1,7 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+5v5-b10-vs-b8,400,4,S:2 N:2,8,31,100,S:52 N:48
+5v5-b8-mirror,400,4,S:2 N:2,8,31,100,S:52 N:48
+7v7-b10-vs-b8,400,14,S:7 N:7,27,119,48,N:28 S:20
+7v7-b8-mirror,400,14,S:7 N:7,27,119,48,N:28 S:20
+light-7v7-b10-vs-b8,400,25,S:11 N:14,50,203,31,S:17 N:14
+light-7v7-b8-mirror,400,25,S:11 N:14,50,203,31,S:17 N:14

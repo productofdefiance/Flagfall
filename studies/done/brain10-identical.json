@@ -1,0 +1,81 @@
+{
+ "id": "brain10-identical",
+ "kind": "screen",
+ "brief": "033",
+ "seed_name": "release-v3-20-01",
+ "question": "Brief 033 section 4 and Bot minimum: does Brain 10 (Brain 8 with a work cap) play every game exactly as Brain 8 at balanced 5v5 and 7v7 on v3.10 (the cap never bites), on the release run's seeds (v3.20.01's release, first 400 per format)? And at all-Light 7v7 (today's slowest foot game): how often does the cap bite, and the worst side-turn with and without it.",
+ "tags": [
+  "brain10",
+  "brain8",
+  "screen",
+  "v3.10",
+  "work-cap",
+  "f24",
+  "f022-6"
+ ],
+ "measures": [
+  "hash"
+ ],
+ "matchups": [
+  {
+   "name": "5v5-b10-vs-b8",
+   "a": "brain10",
+   "b": "brain8",
+   "rules": "v3.10",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "5v5"
+  },
+  {
+   "name": "5v5-b8-mirror",
+   "a": "brain8",
+   "b": "brain8",
+   "rules": "v3.10",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "5v5"
+  },
+  {
+   "name": "7v7-b10-vs-b8",
+   "a": "brain10",
+   "b": "brain8",
+   "rules": "v3.10",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "7v7"
+  },
+  {
+   "name": "7v7-b8-mirror",
+   "a": "brain8",
+   "b": "brain8",
+   "rules": "v3.10",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "7v7"
+  },
+  {
+   "name": "light-7v7-b10-vs-b8",
+   "a": "brain10",
+   "b": "brain8",
+   "rules": "v3.10",
+   "format": "std7",
+   "mix": "light",
+   "games": 400,
+   "seed_as": "light-7v7"
+  },
+  {
+   "name": "light-7v7-b8-mirror",
+   "a": "brain8",
+   "b": "brain8",
+   "rules": "v3.10",
+   "format": "std7",
+   "mix": "light",
+   "games": 400,
+   "seed_as": "light-7v7"
+  }
+ ]
+}
