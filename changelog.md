@@ -33,6 +33,15 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 30 — Brief 036-2 · Lab: waiting job orders still get played (2026-12-02)
+
+Tooling fix to Brief 036 (F036-2), no rule, brain or screen change.
+
+**What the Editor will notice**
+- If a pull request's job order never got its lab run (the pull request had merge conflicts, or GitHub had an outage), the next push of any kind, a Report push included, now plays it, as long as no lab run is already playing for that pull request. It cancels nothing.
+- Everything Brief 036 fixed stays: a docs push still never stops a playing run, and a stopped run still files nothing.
+- One pull request GitHub has lost track of (results pull request #98 has no head on GitHub) no longer blocks every other pull request. The waits-on check and the status board now fetch each pull request on its own and skip a missing one with a one-line warning naming it. If the waits-on script fails, its job now shows red instead of a false green.
+
 ## No game version · Build 30 — Brief 037-2 · Lab: Trends judged over stretches, and the bot's typical turn (2026-12-02)
 
 Tooling, no rule, brain or screen change to the game (no game file touched, so no release run).
