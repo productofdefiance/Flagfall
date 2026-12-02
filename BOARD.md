@@ -1,8 +1,8 @@
-STATUS · updated 2 Dec 2026, 5:55 am ET
+STATUS · updated 2 Dec 2026, 6:00 am ET
 
 VERSION
   On main: v3.22.00 · Build 29 · Rules v3.10 · Brain 8
-  Building: 033 → YY · would be v3.23.00 if merged next; 035 → ZZ · would be v3.22.01 if merged next; 037 → none · no version
+  Building: 033 → YY · would be v3.23.00 if merged next; 035 → ZZ · would be v3.22.01 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (2 Dec, 12:41 am ET)
@@ -10,6 +10,10 @@ RESULTS (last 24 hours)
   same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec
   nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec
   release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec
+
+TRENDS (release runs, last 3 versions)
+  5v5 v3.20.02…v3.22.00: turn limit 26.5% (same games) → 26.4% → 26.4% (same games) · first mover 37.3% (same games) → 42.4% (real) → 42.4% (same games)
+  7v7 v3.20.02…v3.22.00: turn limit 13.2% (same games) → 14.6% → 14.6% (same games) · first mover 48.4% (same games) → 48.1% → 48.1% (same games)
 
 FLAGS (open, newest first)
   ! F037-3 · ASK · 2 Dec · Main is on v3.22.00 (Brief 034, UI v9), but results/ has no release run or same games as…
@@ -30,15 +34,14 @@ BUILDS
   Building
     033 Work cap · PR #85 · needs sync · no checks yet · not reviewed
     035 Format from match · PR #88 · Ready · checks pass · reviewed: merge
-    037 Trends tab · PR #95 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
     012 Cavalry ← 033, 035
   Merged (last 3)
+    037 Trends tab · 2 Dec
     036 Lab cancel fix · 2 Dec
     034 Bot thinking · v3.22.00 · 2 Dec
-    031-2 Failed release run · 1 Dec
 
 CHATS
   Open
