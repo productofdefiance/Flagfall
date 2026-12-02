@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T03:33:06.638Z",
- "board": "STATUS · updated 1 Dec 2026, 10:33 pm ET\n\nVERSION\n  On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.22.00 if merged next; 034 → YY · would be v3.22.00 if merged next; 035 → ZZ · would be v3.21.01 if merged next; 036 → none · no version; 036 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (30 Nov, 4:14 pm ET)\n  Queue: 14 jobs waiting, oldest 30 min · lab using 9 of 20\n  none\n\nFLAGS (open, newest first)\n  ! F036-1 · ASK · 2 Dec · Side effect of the push gate: a push that changes nothing the lab plays no longer…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n    F022-6 · OPEN · 21 Nov · Speed: the worst side-turn in the build's runs was 5,634 ms (all-Light 7v7, Brain 8…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…\n  +7 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · Draft · checks pass · not reviewed\n    034 Bot thinking · PR #87 · Draft · checks pass · not reviewed\n    035 Format from match · PR #88 · Draft · checks pass · release checks failed · not reviewed\n    036 Lab cancel fix · PR #90 · Draft · checks running · not reviewed\n    036 Lab cancel fix · PR #91 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033, 034, 035, 036\n  Merged (last 3)\n    031-2 Failed release run · 1 Dec\n    030 Game start · v3.21.00 · 1 Dec\n    032 Version follow ups · v3.20.02 · 28 Nov\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
+ "updated": "2026-12-02T03:35:28.100Z",
+ "board": "STATUS · updated 1 Dec 2026, 10:35 pm ET\n\nVERSION\n  On main: v3.21.00 · Build 28 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.22.00 if merged next; 034 → YY · would be v3.22.00 if merged next; 035 → ZZ · would be v3.21.01 if merged next; 036 → none · no version; 036 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (30 Nov, 4:14 pm ET)\n  Queue: 19 jobs waiting, oldest 33 min · lab using 6 of 20\n  none\n\nFLAGS (open, newest first)\n  ! F036-1 · ASK · 2 Dec · Side effect of the push gate: a push that changes nothing the lab plays no longer…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n    F022-6 · OPEN · 21 Nov · Speed: the worst side-turn in the build's runs was 5,634 ms (all-Light 7v7, Brain 8…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…\n  +7 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · Draft · checks pass · not reviewed\n    034 Bot thinking · PR #87 · Draft · checks pass · not reviewed\n    035 Format from match · PR #88 · Draft · checks pass · release checks failed · not reviewed\n    036 Lab cancel fix · PR #90 · Draft · checks running · not reviewed\n    036 Lab cancel fix · PR #91 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033, 034, 035, 036\n  Merged (last 3)\n    031-2 Failed release run · 1 Dec\n    030 Game start · v3.21.00 · 1 Dec\n    032 Version follow ups · v3.20.02 · 28 Nov\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 14 jobs waiting, oldest 30 min · lab using 9 of 20",
+     "text": "Queue: 19 jobs waiting, oldest 33 min · lab using 6 of 20",
      "indent": 1,
      "mark": null
     },
@@ -264,7 +264,7 @@
   }
  },
  "schema": 2,
- "updatedText": "1 Dec 2026, 10:33 pm ET",
+ "updatedText": "1 Dec 2026, 10:35 pm ET",
  "main": {
   "game": "v3.21.00",
   "build": 28,
@@ -273,11 +273,11 @@
   "broken": null
  },
  "queue": {
-  "text": "Queue: 14 jobs waiting, oldest 30 min · lab using 9 of 20",
+  "text": "Queue: 19 jobs waiting, oldest 33 min · lab using 6 of 20",
   "mark": "running",
-  "jobsWaiting": 14,
-  "oldestWaitMin": 30,
-  "labUsing": 9
+  "jobsWaiting": 19,
+  "oldestWaitMin": 33,
+  "labUsing": 6
  },
  "nightly": {
   "state": "pass",
