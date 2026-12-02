@@ -1,19 +1,19 @@
-STATUS · updated 2 Dec 2026, 8:07 am ET
+STATUS · updated 2 Dec 2026, 9:05 am ET
 
 VERSION
   On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8
-  Building: 033 → YY · would be v3.23.00 if merged next; 036-2 → ?; 037-2 → none · no version
+  Building: 033 → YY · would be v3.23.00 if merged next; 036-2 → ?
 
 RESULTS (last 24 hours)
   Nightly checks: pass (2 Dec, 12:41 am ET)
-  Queue: 3 jobs waiting, oldest 37 min · lab using 2 of 20
+  Queue: 10 jobs waiting, oldest 25 min · lab using 7 of 20
   same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec
   nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec
   release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec
 
 TRENDS (release runs, last 3 versions)
-  5v5 v3.20.02…v3.22.00: turn limit 26.5% (same games) → 26.4% → 26.4% (same games) · first mover 37.3% (same games) → 42.4% (real) → 42.4% (same games)
-  7v7 v3.20.02…v3.22.00: turn limit 13.2% (same games) → 14.6% → 14.6% (same games) · first mover 48.4% (same games) → 48.1% → 48.1% (same games)
+  5v5 v3.22.00 (same games as v3.21.00): turn limit 26.4% (within the stretch) · first mover 42.4% (within the stretch)
+  7v7 v3.22.00 (same games as v3.21.00): turn limit 14.6% (within the stretch) · first mover 48.1% (within the stretch)
 
 FLAGS (open, newest first)
     F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…
@@ -33,16 +33,15 @@ FLAGS (open, newest first)
 BUILDS
   Building
     033 Work cap · PR #85 · Draft · checks pass · not reviewed
-    036-2 Wake waiting job orders · PR #97 · Ready · checks pass · reviewed: hold
-    037-2 Trends over stretches · PR #96 · Ready · checks running · reviewed: hold
+    036-2 Wake waiting job orders · PR #97 · Ready · checks fail · reviewed: hold
   Ready to start
     none
   Waiting
     012 Cavalry ← 033
   Merged (last 3)
+    037-2 Trends over stretches · 2 Dec
     035 Format from match · v3.22.01 · 2 Dec
     037 2 trends over stretches · 2 Dec
-    036 Lab cancel fix · 2 Dec
 
 CHATS
   Open

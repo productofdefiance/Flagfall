@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T13:07:20.400Z",
- "board": "STATUS · updated 2 Dec 2026, 8:07 am ET\n\nVERSION\n  On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.23.00 if merged next; 036-2 → ?; 037-2 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (2 Dec, 12:41 am ET)\n  Queue: 3 jobs waiting, oldest 37 min · lab using 2 of 20\n  same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec\n  nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec\n  release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.20.02…v3.22.00: turn limit 26.5% (same games) → 26.4% → 26.4% (same games) · first mover 37.3% (same games) → 42.4% (real) → 42.4% (same games)\n  7v7 v3.20.02…v3.22.00: turn limit 13.2% (same games) → 14.6% → 14.6% (same games) · first mover 48.4% (same games) → 48.1% → 48.1% (same games)\n\nFLAGS (open, newest first)\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…\n    F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…\n  +5 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · Draft · checks pass · not reviewed\n    036-2 Wake waiting job orders · PR #97 · Ready · checks pass · reviewed: hold\n    037-2 Trends over stretches · PR #96 · Ready · checks running · reviewed: hold\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033\n  Merged (last 3)\n    035 Format from match · v3.22.01 · 2 Dec\n    037 2 trends over stretches · 2 Dec\n    036 Lab cancel fix · 2 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
+ "updated": "2026-12-02T14:05:40.691Z",
+ "board": "STATUS · updated 2 Dec 2026, 9:05 am ET\n\nVERSION\n  On main: v3.22.01 · Build 30 · Rules v3.10 · Brain 8\n  Building: 033 → YY · would be v3.23.00 if merged next; 036-2 → ?\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (2 Dec, 12:41 am ET)\n  Queue: 10 jobs waiting, oldest 25 min · lab using 7 of 20\n  same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec\n  nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec\n  release v3.21.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 1 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.22.00 (same games as v3.21.00): turn limit 26.4% (within the stretch) · first mover 42.4% (within the stretch)\n  7v7 v3.22.00 (same games as v3.21.00): turn limit 14.6% (within the stretch) · first mover 48.1% (within the stretch)\n\nFLAGS (open, newest first)\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…\n    F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…\n  +5 older in FLAGS.md\n\nBUILDS\n  Building\n    033 Work cap · PR #85 · Draft · checks pass · not reviewed\n    036-2 Wake waiting job orders · PR #97 · Ready · checks fail · reviewed: hold\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 033\n  Merged (last 3)\n    037-2 Trends over stretches · 2 Dec\n    035 Format from match · v3.22.01 · 2 Dec\n    037 2 trends over stretches · 2 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.21.00 - · the v3 to v4 runway: brief 012 rechecked against main, brief 035 (format from the match), 033 and 034 reviews · opened 1 Dec\n  Closed (last 5)\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n    FF Main v3.14.00 - v3.14.01 · closed 27 Nov · overnight results reviewed; Brain 8 default ruled; LAB_TOKEN added; briefs 012…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -11,7 +11,7 @@
      "mark": null
     },
     {
-     "text": "Building: 033 → YY · would be v3.23.00 if merged next; 036-2 → ?; 037-2 → none · no version",
+     "text": "Building: 033 → YY · would be v3.23.00 if merged next; 036-2 → ?",
      "indent": 1,
      "mark": null
     }
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 3 jobs waiting, oldest 37 min · lab using 2 of 20",
+     "text": "Queue: 10 jobs waiting, oldest 25 min · lab using 7 of 20",
      "indent": 1,
      "mark": null
     },
@@ -51,12 +51,12 @@
    "title": "TRENDS (release runs, last 3 versions)",
    "lines": [
     {
-     "text": "5v5 v3.20.02…v3.22.00: turn limit 26.5% (same games) → 26.4% → 26.4% (same games) · first mover 37.3% (same games) → 42.4% (real) → 42.4% (same games)",
+     "text": "5v5 v3.22.00 (same games as v3.21.00): turn limit 26.4% (within the stretch) · first mover 42.4% (within the stretch)",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "7v7 v3.20.02…v3.22.00: turn limit 13.2% (same games) → 14.6% → 14.6% (same games) · first mover 48.4% (same games) → 48.1% → 48.1% (same games)",
+     "text": "7v7 v3.22.00 (same games as v3.21.00): turn limit 14.6% (within the stretch) · first mover 48.1% (within the stretch)",
      "indent": 1,
      "mark": null
     }
@@ -146,12 +146,7 @@
      "mark": null
     },
     {
-     "text": "036-2 Wake waiting job orders · PR #97 · Ready · checks pass · reviewed: hold",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "037-2 Trends over stretches · PR #96 · Ready · checks running · reviewed: hold",
+     "text": "036-2 Wake waiting job orders · PR #97 · Ready · checks fail · reviewed: hold",
      "indent": 2,
      "mark": null
     },
@@ -181,17 +176,17 @@
      "mark": null
     },
     {
+     "text": "037-2 Trends over stretches · 2 Dec",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "035 Format from match · v3.22.01 · 2 Dec",
      "indent": 2,
      "mark": null
     },
     {
      "text": "037 2 trends over stretches · 2 Dec",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "036 Lab cancel fix · 2 Dec",
      "indent": 2,
      "mark": null
     }
@@ -279,7 +274,7 @@
   }
  },
  "schema": 2,
- "updatedText": "2 Dec 2026, 8:07 am ET",
+ "updatedText": "2 Dec 2026, 9:05 am ET",
  "main": {
   "game": "v3.22.01",
   "build": 30,
@@ -289,11 +284,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 3 jobs waiting, oldest 37 min · lab using 2 of 20",
+  "text": "Queue: 10 jobs waiting, oldest 25 min · lab using 7 of 20",
   "mark": "running",
-  "jobsWaiting": 3,
-  "oldestWaitMin": 37,
-  "labUsing": 2
+  "jobsWaiting": 10,
+  "oldestWaitMin": 25,
+  "labUsing": 7
  },
  "nightly": {
   "state": "pass",
@@ -323,32 +318,16 @@
     "name": "Wake waiting job orders",
     "pr": 97,
     "draft": false,
-    "checks": "pass",
+    "checks": "fail",
     "review": "hold",
     "sync": null,
     "release": null,
-    "state": "hold",
+    "state": "broken",
     "version": null,
     "next": null,
     "waitsOn": null,
     "size": null,
     "play": "https://productofdefiance.github.io/Flagfall/pr/97/"
-   },
-   {
-    "brief": "037-2",
-    "name": "Trends over stretches",
-    "pr": 96,
-    "draft": false,
-    "checks": "running",
-    "review": "hold",
-    "sync": null,
-    "release": null,
-    "state": "hold",
-    "version": null,
-    "next": null,
-    "waitsOn": null,
-    "size": "none",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/96/"
    }
   ],
   "waiting": [
@@ -364,6 +343,13 @@
   ],
   "merged": [
    {
+    "brief": "037-2",
+    "name": "Trends over stretches",
+    "pr": 96,
+    "version": null,
+    "date": "2 Dec"
+   },
+   {
     "brief": "035",
     "name": "Format from match",
     "pr": 88,
@@ -374,13 +360,6 @@
     "brief": "037",
     "name": "2 trends over stretches",
     "pr": 95,
-    "version": null,
-    "date": "2 Dec"
-   },
-   {
-    "brief": "036",
-    "name": "Lab cancel fix",
-    "pr": 90,
     "version": null,
     "date": "2 Dec"
    }
@@ -543,7 +522,7 @@
   "closedLimit": 5
  },
  "trends": {
-  "schema": 1,
+  "schema": 2,
   "formats": [
    "5v5",
    "7v7"
@@ -615,19 +594,54 @@
     "kind": "mean"
    },
    {
-    "key": "bot_median",
-    "label": "Bot side-turn, median game (lab machine)",
+    "key": "pos_median",
+    "label": "Bot side-turn, median (positions)",
     "short": "Bot turn, median",
+    "kind": "quant",
+    "p": 0.5,
+    "head": 4,
+    "ms": "ms_median"
+   },
+   {
+    "key": "pos_p95",
+    "label": "Bot side-turn, 95th percentile (positions)",
+    "short": "Bot turn, 95th",
+    "kind": "quant",
+    "p": 0.95,
+    "ms": "ms_p95"
+   },
+   {
+    "key": "pos_worst",
+    "label": "Bot side-turn, worst (positions)",
+    "short": "Bot turn, worst",
+    "kind": "max",
+    "head": 5,
+    "ms": "ms_worst"
+   },
+   {
+    "key": "ms_median",
+    "label": "Bot side-turn, median (ms, lab machine)",
+    "short": "Median ms",
     "kind": "ms"
    },
    {
-    "key": "bot_worst",
-    "label": "Worst bot side-turn (lab machine)",
-    "short": "Worst bot turn",
-    "kind": "ms",
-    "head": 4
+    "key": "ms_p95",
+    "label": "Bot side-turn, 95th percentile (ms, lab machine)",
+    "short": "95th ms",
+    "kind": "ms"
+   },
+   {
+    "key": "ms_worst",
+    "label": "Bot side-turn, worst (ms, lab machine)",
+    "short": "Worst ms",
+    "kind": "ms"
    }
   ],
+  "rule": {
+   "outside": 3,
+   "drift": 1.5,
+   "driftRun": 3
+  },
   "versions": [
    {
     "version": "v3.05.02",
@@ -655,8 +669,14 @@
       "first_contact": null,
       "first_contact_sd": null,
       "first_contact_n": null,
-      "bot_median": 41,
-      "bot_worst": 690
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 690
      },
      "7v7": {
       "games": 1000,
@@ -675,8 +695,14 @@
       "first_contact": null,
       "first_contact_sd": null,
       "first_contact_n": null,
-      "bot_median": 127,
-      "bot_worst": 2277
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2277
      }
     },
     "build": 8,
@@ -687,7 +713,133 @@
      "rules": null,
      "brain": null
     },
-    "d": {}
+    "j": {
+     "5v5": {
+      "ko": {
+       "vs": 0.4425,
+       "diff": -0.0205,
+       "z": -1.07,
+       "mark": null
+      },
+      "tiebreak": {
+       "vs": 0.531,
+       "diff": 0.019,
+       "z": 0.98,
+       "mark": null
+      },
+      "draw": {
+       "vs": 0.0265,
+       "diff": 0.0015,
+       "z": 0.24,
+       "mark": null
+      },
+      "holder_ko": {
+       "vs": 0.0365,
+       "diff": 0.0035,
+       "z": 0.47,
+       "mark": null
+      },
+      "pull_ko": {
+       "vs": 0.2755,
+       "diff": -0.0115,
+       "z": -0.67,
+       "mark": null
+      },
+      "tko": {
+       "vs": 0.1305,
+       "diff": -0.0125,
+       "z": -0.97,
+       "mark": null
+      },
+      "turn_limit": {
+       "vs": 0.5575,
+       "diff": 0.0205,
+       "z": 1.07,
+       "mark": null
+      },
+      "pull": {
+       "vs": 0.2755,
+       "diff": -0.0115,
+       "z": -0.67,
+       "mark": null
+      },
+      "avg_turn": {
+       "vs": 19.17,
+       "diff": 0.24,
+       "z": 0.92,
+       "mark": null
+      },
+      "first_mover": {
+       "vs": 0.3062,
+       "diff": -0.0053,
+       "z": -0.19,
+       "mark": null
+      }
+     },
+     "7v7": {
+      "ko": {
+       "vs": 0.585,
+       "diff": -0.03,
+       "z": -1.57,
+       "mark": null
+      },
+      "tiebreak": {
+       "vs": 0.383,
+       "diff": 0.033,
+       "z": 1.74,
+       "mark": null
+      },
+      "draw": {
+       "vs": 0.032,
+       "diff": -0.003,
+       "z": -0.45,
+       "mark": null
+      },
+      "holder_ko": {
+       "vs": 0.038,
+       "diff": -0.009,
+       "z": -1.26,
+       "mark": null
+      },
+      "pull_ko": {
+       "vs": 0.412,
+       "diff": -0.003,
+       "z": -0.16,
+       "mark": null
+      },
+      "tko": {
+       "vs": 0.135,
+       "diff": -0.018,
+       "z": -1.39,
+       "mark": null
+      },
+      "turn_limit": {
+       "vs": 0.415,
+       "diff": 0.03,
+       "z": 1.57,
+       "mark": null
+      },
+      "pull": {
+       "vs": 0.413,
+       "diff": -0.004,
+       "z": -0.21,
+       "mark": null
+      },
+      "avg_turn": {
+       "vs": 22.18,
+       "diff": 0.59,
+       "z": 1.37,
+       "mark": null
+      },
+      "first_mover": {
+       "vs": 0.4479,
+       "diff": 0.0026,
+       "z": 0.1,
+       "mark": null
+      }
+     }
+    },
+    "step": {}
    },
    {
     "version": "v3.06.00",
@@ -715,8 +867,14 @@
       "first_contact": null,
       "first_contact_sd": null,
       "first_contact_n": null,
-      "bot_median": 48,
-      "bot_worst": 776
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 776
      },
      "7v7": {
       "games": 1000,
@@ -735,8 +893,14 @@
       "first_contact": null,
       "first_contact_sd": null,
       "first_contact_n": null,
-      "bot_median": 142,
-      "bot_worst": 2393
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2393
      }
     },
     "build": 9,
@@ -747,114 +911,133 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.05.02",
-      "crossed": false,
       "ko": {
-       "diff": 0.029,
-       "real": false
+       "vs": 0.428,
+       "diff": 0.023,
+       "z": 1.2,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.03,
-       "real": false
+       "vs": 0.546,
+       "diff": -0.026,
+       "z": -1.35,
+       "mark": null
       },
       "draw": {
-       "diff": 0.001,
-       "real": false
+       "vs": 0.026,
+       "diff": 0.003,
+       "z": 0.48,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.003,
-       "real": false
+       "vs": 0.038,
+       "diff": -0.001,
+       "z": -0.14,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.008,
-       "real": false
+       "vs": 0.2715,
+       "diff": 0.0005,
+       "z": 0.03,
+       "mark": null
       },
       "tko": {
-       "diff": 0.024,
-       "real": false
+       "vs": 0.1185,
+       "diff": 0.0235,
+       "z": 1.83,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.029,
-       "real": false
+       "vs": 0.572,
+       "diff": -0.023,
+       "z": -1.2,
+       "mark": null
       },
       "pull": {
-       "diff": 0.008,
-       "real": false
+       "vs": 0.2715,
+       "diff": 0.0005,
+       "z": 0.03,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.34,
-       "real": false
+       "vs": 19.34,
+       "diff": -0.27,
+       "z": -1.03,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.0184,
-       "real": false
-      },
-      "first_contact": null,
-      "bot_median": {
-       "diff": 7,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 86,
-       "real": null
+       "vs": 0.2967,
+       "diff": 0.0226,
+       "z": 0.84,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.05.02",
-      "crossed": false,
       "ko": {
-       "diff": 0.02,
-       "real": false
+       "vs": 0.575,
+       "diff": 0,
+       "z": 0,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.021,
-       "real": false
+       "vs": 0.3935,
+       "diff": 0.0015,
+       "z": 0.08,
+       "mark": null
       },
       "draw": {
-       "diff": 0.001,
-       "real": false
+       "vs": 0.0315,
+       "diff": -0.0015,
+       "z": -0.22,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.005,
-       "real": false
+       "vs": 0.0355,
+       "diff": -0.0015,
+       "z": -0.21,
+       "mark": null
       },
       "pull_ko": {
-       "diff": -0.006,
-       "real": false
+       "vs": 0.415,
+       "diff": -0.012,
+       "z": -0.63,
+       "mark": null
       },
       "tko": {
-       "diff": 0.021,
-       "real": false
+       "vs": 0.1245,
+       "diff": 0.0135,
+       "z": 1.04,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.02,
-       "real": false
+       "vs": 0.425,
+       "diff": 0,
+       "z": 0,
+       "mark": null
       },
       "pull": {
-       "diff": -0.005,
-       "real": false
+       "vs": 0.4155,
+       "diff": -0.0115,
+       "z": -0.6,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.35,
-       "real": false
+       "vs": 22.35,
+       "diff": 0.06,
+       "z": 0.14,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0192,
-       "real": false
-      },
-      "first_contact": null,
-      "bot_median": {
-       "diff": 15,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 116,
-       "real": null
+       "vs": 0.4574,
+       "diff": -0.0261,
+       "z": -1.03,
+       "mark": null
       }
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.07.00",
@@ -882,8 +1065,14 @@
       "first_contact": null,
       "first_contact_sd": null,
       "first_contact_n": null,
-      "bot_median": 47,
-      "bot_worst": 754
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 754
      },
      "7v7": {
       "games": 1000,
@@ -902,8 +1091,14 @@
       "first_contact": null,
       "first_contact_sd": null,
       "first_contact_n": null,
-      "bot_median": 144,
-      "bot_worst": 2979
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2979
      }
     },
     "build": 10,
@@ -914,114 +1109,133 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.06.00",
-      "crossed": false,
       "ko": {
-       "diff": -0.017,
-       "real": false
+       "vs": 0.4365,
+       "diff": -0.0025,
+       "z": -0.13,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.022,
-       "real": false
+       "vs": 0.535,
+       "diff": 0.007,
+       "z": 0.36,
+       "mark": null
       },
       "draw": {
-       "diff": -0.005,
-       "real": false
+       "vs": 0.0285,
+       "diff": -0.0045,
+       "z": -0.72,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.001,
-       "real": false
+       "vs": 0.0385,
+       "diff": -0.0025,
+       "z": -0.34,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.007,
-       "real": false
+       "vs": 0.268,
+       "diff": 0.011,
+       "z": 0.64,
+       "mark": null
       },
       "tko": {
-       "diff": -0.023,
-       "real": false
+       "vs": 0.13,
+       "diff": -0.011,
+       "z": -0.85,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.017,
-       "real": false
+       "vs": 0.5635,
+       "diff": 0.0025,
+       "z": 0.13,
+       "mark": null
       },
       "pull": {
-       "diff": 0.007,
-       "real": false
+       "vs": 0.268,
+       "diff": 0.011,
+       "z": 0.64,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.2,
-       "real": false
+       "vs": 19.24,
+       "diff": 0.03,
+       "z": 0.11,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0267,
-       "real": false
-      },
-      "first_contact": null,
-      "bot_median": {
-       "diff": -1,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -22,
-       "real": null
+       "vs": 0.3104,
+       "diff": -0.0178,
+       "z": -0.66,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.06.00",
-      "crossed": false,
       "ko": {
-       "diff": 0.02,
-       "real": false
+       "vs": 0.565,
+       "diff": 0.03,
+       "z": 1.57,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.024,
-       "real": false
+       "vs": 0.4055,
+       "diff": -0.0345,
+       "z": -1.82,
+       "mark": null
       },
       "draw": {
-       "diff": 0.004,
-       "real": false
+       "vs": 0.0295,
+       "diff": 0.0045,
+       "z": 0.67,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.008,
-       "real": false
+       "vs": 0.0315,
+       "diff": 0.0105,
+       "z": 1.48,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.018,
-       "real": false
+       "vs": 0.406,
+       "diff": 0.015,
+       "z": 0.79,
+       "mark": null
       },
       "tko": {
-       "diff": -0.006,
-       "real": false
+       "vs": 0.1275,
+       "diff": 0.0045,
+       "z": 0.35,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.02,
-       "real": false
+       "vs": 0.435,
+       "diff": -0.03,
+       "z": -1.57,
+       "mark": null
       },
       "pull": {
-       "diff": 0.018,
-       "real": false
+       "vs": 0.4065,
+       "diff": 0.0155,
+       "z": 0.81,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.47,
-       "real": false
+       "vs": 22.59,
+       "diff": -0.64,
+       "z": -1.52,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.0326,
-       "real": false
-      },
-      "first_contact": null,
-      "bot_median": {
-       "diff": 2,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 586,
-       "real": null
+       "vs": 0.4407,
+       "diff": 0.0232,
+       "z": 0.92,
+       "mark": null
       }
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.08.00",
@@ -1049,8 +1263,14 @@
       "first_contact": null,
       "first_contact_sd": null,
       "first_contact_n": null,
-      "bot_median": 50,
-      "bot_worst": 975
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 975
      },
      "7v7": {
       "games": 1000,
@@ -1069,8 +1289,14 @@
       "first_contact": null,
       "first_contact_sd": null,
       "first_contact_n": null,
-      "bot_median": 175,
-      "bot_worst": 3729
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 3729
      }
     },
     "build": 11,
@@ -1081,111 +1307,175 @@
      "rules": "v3.5",
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.07.00",
-      "crossed": true,
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null
+     },
+     "7v7": {
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null
+     }
+    },
+    "step": {
+     "5v5": {
       "ko": {
-       "diff": -0.014,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": -0.0157,
+       "z": -0.87,
+       "real": false,
+       "single": true
       },
       "tiebreak": {
-       "diff": 0.013,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": 0.0177,
+       "z": 0.97,
+       "real": false,
+       "single": true
       },
       "draw": {
-       "diff": 0.001,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": -0.002,
+       "z": -0.34,
+       "real": false,
+       "single": true
       },
       "holder_ko": {
-       "diff": 0.02,
-       "real": true
+       "from": "v3.05.02–v3.07.00",
+       "diff": 0.0183,
+       "z": 2.5,
+       "real": false,
+       "single": true
       },
       "pull_ko": {
-       "diff": -0.028,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": -0.0207,
+       "z": -1.28,
+       "real": false,
+       "single": true
       },
       "tko": {
-       "diff": -0.006,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": -0.0133,
+       "z": -1.11,
+       "real": false,
+       "single": true
       },
       "turn_limit": {
-       "diff": 0.014,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": 0.0157,
+       "z": 0.87,
+       "real": false,
+       "single": true
       },
       "pull": {
-       "diff": -0.028,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": -0.0207,
+       "z": -1.28,
+       "real": false,
+       "single": true
       },
       "avg_turn": {
-       "diff": 0.19,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": 0.21,
+       "z": 0.85,
+       "real": false,
+       "single": true
       },
       "first_mover": {
-       "diff": 0.1407,
-       "real": true
-      },
-      "first_contact": null,
-      "bot_median": {
-       "diff": 3,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 221,
-       "real": null
+       "from": "v3.05.02–v3.07.00",
+       "diff": 0.1288,
+       "z": 4.86,
+       "real": true,
+       "single": true
       }
      },
      "7v7": {
-      "from": "v3.07.00",
-      "crossed": true,
       "ko": {
-       "diff": -0.002,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": 0.018,
+       "z": 1,
+       "real": false,
+       "single": true
       },
       "tiebreak": {
-       "diff": 0.002,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": -0.021,
+       "z": -1.18,
+       "real": false,
+       "single": true
       },
       "draw": {
-       "diff": 0,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": 0.003,
+       "z": 0.47,
+       "real": false,
+       "single": true
       },
       "holder_ko": {
-       "diff": 0.01,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": 0.017,
+       "z": 2.4,
+       "real": false,
+       "single": true
       },
       "pull_ko": {
-       "diff": -0.017,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": -0.007,
+       "z": -0.39,
+       "real": false,
+       "single": true
       },
       "tko": {
-       "diff": 0.005,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": 0.008,
+       "z": 0.65,
+       "real": false,
+       "single": true
       },
       "turn_limit": {
-       "diff": 0.002,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": -0.018,
+       "z": -1,
+       "real": false,
+       "single": true
       },
       "pull": {
-       "diff": -0.017,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": -0.0067,
+       "z": -0.37,
+       "real": false,
+       "single": true
       },
       "avg_turn": {
-       "diff": 0.1,
-       "real": false
+       "from": "v3.05.02–v3.07.00",
+       "diff": -0.33,
+       "z": -0.83,
+       "real": false,
+       "single": true
       },
       "first_mover": {
-       "diff": 0.0724,
-       "real": true
-      },
-      "first_contact": null,
-      "bot_median": {
-       "diff": 31,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 750,
-       "real": null
+       "from": "v3.05.02–v3.07.00",
+       "diff": 0.0876,
+       "z": 3.69,
+       "real": true,
+       "single": true
       }
      }
     }
@@ -1216,8 +1506,14 @@
       "first_contact": null,
       "first_contact_sd": null,
       "first_contact_n": null,
-      "bot_median": 54,
-      "bot_worst": 968
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 968
      },
      "7v7": {
       "games": 1000,
@@ -1236,8 +1532,14 @@
       "first_contact": null,
       "first_contact_sd": null,
       "first_contact_n": null,
-      "bot_median": 163,
-      "bot_worst": 3530
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 3530
      }
     },
     "build": 12,
@@ -1248,111 +1550,275 @@
      "rules": "v3.6",
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.08.00",
-      "crossed": true,
       "ko": {
-       "diff": 0.017,
-       "real": false
+       "vs": 0.43,
+       "diff": 0.007,
+       "z": 0.32,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.017,
-       "real": false
+       "vs": 0.55,
+       "diff": -0.012,
+       "z": -0.54,
+       "mark": null
       },
       "draw": {
-       "diff": 0,
-       "real": false
+       "vs": 0.02,
+       "diff": 0.005,
+       "z": 0.75,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.008,
-       "real": false
+       "vs": 0.043,
+       "diff": 0.005,
+       "z": 0.54,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.032,
-       "real": false
+       "vs": 0.255,
+       "diff": 0.028,
+       "z": 1.41,
+       "mark": null
       },
       "tko": {
-       "diff": -0.007,
-       "real": false
+       "vs": 0.132,
+       "diff": -0.026,
+       "z": -1.8,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.017,
-       "real": false
+       "vs": 0.57,
+       "diff": -0.007,
+       "z": -0.32,
+       "mark": null
       },
       "pull": {
-       "diff": 0.032,
-       "real": false
+       "vs": 0.255,
+       "diff": 0.028,
+       "z": 1.41,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.25,
-       "real": false
+       "vs": 19.33,
+       "diff": -0.12,
+       "z": -0.4,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0237,
-       "real": false
-      },
-      "first_contact": null,
-      "bot_median": {
-       "diff": 4,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -7,
-       "real": null
+       "vs": 0.414,
+       "diff": -0.0044,
+       "z": -0.13,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.08.00",
-      "crossed": true,
       "ko": {
-       "diff": -0.031,
-       "real": false
+       "vs": 0.563,
+       "diff": -0.001,
+       "z": -0.05,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.02,
-       "real": false
+       "vs": 0.409,
+       "diff": -0.016,
+       "z": -0.73,
+       "mark": null
       },
       "draw": {
-       "diff": 0.011,
-       "real": false
+       "vs": 0.028,
+       "diff": 0.017,
+       "z": 2.03,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.016,
-       "real": false
+       "vs": 0.034,
+       "diff": 0.002,
+       "z": 0.24,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.001,
-       "real": false
+       "vs": 0.418,
+       "diff": -0.013,
+       "z": -0.59,
+       "mark": null
       },
       "tko": {
-       "diff": -0.016,
-       "real": false
+       "vs": 0.111,
+       "diff": 0.01,
+       "z": 0.7,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.031,
-       "real": false
+       "vs": 0.437,
+       "diff": 0.001,
+       "z": 0.05,
+       "mark": null
       },
       "pull": {
-       "diff": 0,
-       "real": false
+       "vs": 0.419,
+       "diff": -0.014,
+       "z": -0.64,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.53,
-       "real": false
+       "vs": 22.56,
+       "diff": 0.01,
+       "z": 0.02,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0648,
-       "real": true
+       "vs": 0.5044,
+       "diff": -0.0329,
+       "z": -1.1,
+       "mark": null
+      }
+     }
+    },
+    "step": {
+     "5v5": {
+      "ko": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": 0.0135,
+       "z": 0.7,
+       "real": false,
+       "single": false
       },
-      "first_contact": null,
-      "bot_median": {
-       "diff": -12,
-       "real": null
+      "tiebreak": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": -0.011,
+       "z": -0.57,
+       "real": false,
+       "single": false
       },
-      "bot_worst": {
-       "diff": -199,
-       "real": null
+      "draw": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": -0.0025,
+       "z": -0.43,
+       "real": false,
+       "single": false
+      },
+      "holder_ko": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": -0.0105,
+       "z": -1.26,
+       "real": false,
+       "single": false
+      },
+      "pull_ko": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": 0.018,
+       "z": 1.06,
+       "real": false,
+       "single": false
+      },
+      "tko": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": 0.006,
+       "z": 0.48,
+       "real": false,
+       "single": false
+      },
+      "turn_limit": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": -0.0135,
+       "z": -0.7,
+       "real": false,
+       "single": false
+      },
+      "pull": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": 0.018,
+       "z": 1.06,
+       "real": false,
+       "single": false
+      },
+      "avg_turn": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": -0.19,
+       "z": -0.73,
+       "real": false,
+       "single": false
+      },
+      "first_mover": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": -0.0215,
+       "z": -0.73,
+       "real": false,
+       "single": false
+      }
+     },
+     "7v7": {
+      "ko": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": -0.0305,
+       "z": -1.59,
+       "real": false,
+       "single": false
+      },
+      "tiebreak": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": 0.028,
+       "z": 1.48,
+       "real": false,
+       "single": false
+      },
+      "draw": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": 0.0025,
+       "z": 0.35,
+       "real": false,
+       "single": false
+      },
+      "holder_ko": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": -0.017,
+       "z": -2.22,
+       "real": false,
+       "single": false
+      },
+      "pull_ko": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": 0.0075,
+       "z": 0.39,
+       "real": false,
+       "single": false
+      },
+      "tko": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": -0.021,
+       "z": -1.65,
+       "real": false,
+       "single": false
+      },
+      "turn_limit": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": 0.0305,
+       "z": 1.59,
+       "real": false,
+       "single": false
+      },
+      "pull": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": 0.007,
+       "z": 0.37,
+       "real": false,
+       "single": false
+      },
+      "avg_turn": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": 0.53,
+       "z": 1.24,
+       "real": false,
+       "single": false
+      },
+      "first_mover": {
+       "from": "v3.08.00–v3.08.00",
+       "diff": -0.0483,
+       "z": -1.91,
+       "real": false,
+       "single": false
       }
      }
     }
@@ -1383,8 +1849,14 @@
       "first_contact": 2.83,
       "first_contact_sd": 0.81,
       "first_contact_n": 1000,
-      "bot_median": 52,
-      "bot_worst": 932
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 932
      },
      "7v7": {
       "games": 1000,
@@ -1403,8 +1875,14 @@
       "first_contact": 3.49,
       "first_contact_sd": 1.15,
       "first_contact_n": 985,
-      "bot_median": 171,
-      "bot_worst": 3322
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 3322
      }
     },
     "build": 13,
@@ -1415,114 +1893,135 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.09.00",
-      "crossed": false,
       "ko": {
+       "vs": 0.437,
        "diff": -0.007,
-       "real": false
+       "z": -0.32,
+       "mark": null
       },
       "tiebreak": {
+       "vs": 0.538,
        "diff": 0.012,
-       "real": false
+       "z": 0.54,
+       "mark": null
       },
       "draw": {
+       "vs": 0.025,
        "diff": -0.005,
-       "real": false
+       "z": -0.75,
+       "mark": null
       },
       "holder_ko": {
+       "vs": 0.048,
        "diff": -0.005,
-       "real": false
+       "z": -0.54,
+       "mark": null
       },
       "pull_ko": {
+       "vs": 0.283,
        "diff": -0.028,
-       "real": false
+       "z": -1.41,
+       "mark": null
       },
       "tko": {
+       "vs": 0.106,
        "diff": 0.026,
-       "real": false
+       "z": 1.8,
+       "mark": null
       },
       "turn_limit": {
+       "vs": 0.563,
        "diff": 0.007,
-       "real": false
+       "z": 0.32,
+       "mark": null
       },
       "pull": {
+       "vs": 0.283,
        "diff": -0.028,
-       "real": false
+       "z": -1.41,
+       "mark": null
       },
       "avg_turn": {
+       "vs": 19.21,
        "diff": 0.12,
-       "real": false
+       "z": 0.4,
+       "mark": null
       },
       "first_mover": {
+       "vs": 0.4096,
        "diff": 0.0044,
-       "real": false
+       "z": 0.13,
+       "mark": null
       },
-      "first_contact": null,
-      "bot_median": {
-       "diff": -2,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -36,
-       "real": null
-      }
+      "first_contact": null
      },
      "7v7": {
-      "from": "v3.09.00",
-      "crossed": false,
       "ko": {
+       "vs": 0.562,
        "diff": 0.001,
-       "real": false
+       "z": 0.05,
+       "mark": null
       },
       "tiebreak": {
+       "vs": 0.393,
        "diff": 0.016,
-       "real": false
+       "z": 0.73,
+       "mark": null
       },
       "draw": {
+       "vs": 0.045,
        "diff": -0.017,
-       "real": true
+       "z": -2.03,
+       "mark": null
       },
       "holder_ko": {
+       "vs": 0.036,
        "diff": -0.002,
-       "real": false
+       "z": -0.24,
+       "mark": null
       },
       "pull_ko": {
+       "vs": 0.405,
        "diff": 0.013,
-       "real": false
+       "z": 0.59,
+       "mark": null
       },
       "tko": {
+       "vs": 0.121,
        "diff": -0.01,
-       "real": false
+       "z": -0.7,
+       "mark": null
       },
       "turn_limit": {
+       "vs": 0.438,
        "diff": -0.001,
-       "real": false
+       "z": -0.05,
+       "mark": null
       },
       "pull": {
+       "vs": 0.405,
        "diff": 0.014,
-       "real": false
+       "z": 0.64,
+       "mark": null
       },
       "avg_turn": {
+       "vs": 22.57,
        "diff": -0.01,
-       "real": false
+       "z": -0.02,
+       "mark": null
       },
       "first_mover": {
+       "vs": 0.4715,
        "diff": 0.0329,
-       "real": false
+       "z": 1.1,
+       "mark": null
       },
-      "first_contact": null,
-      "bot_median": {
-       "diff": 8,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -208,
-       "real": null
-      }
+      "first_contact": null
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.10.00",
@@ -1550,8 +2049,14 @@
       "first_contact": 2.85,
       "first_contact_sd": 0.52,
       "first_contact_n": 1000,
-      "bot_median": 62,
-      "bot_worst": 797
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 797
      },
      "7v7": {
       "games": 1000,
@@ -1570,8 +2075,14 @@
       "first_contact": 2.33,
       "first_contact_sd": 0.55,
       "first_contact_n": 1000,
-      "bot_median": 111,
-      "bot_worst": 2080
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": null,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2080
      }
     },
     "build": 14,
@@ -1582,117 +2093,301 @@
      "rules": "v3.7",
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.09.01",
-      "crossed": true,
       "ko": {
-       "diff": 0.2,
-       "real": true
+       "vs": 0.633,
+       "diff": -0.003,
+       "z": -0.14,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.19,
-       "real": true
+       "vs": 0.362,
+       "diff": -0.002,
+       "z": -0.09,
+       "mark": null
       },
       "draw": {
-       "diff": -0.01,
-       "real": false
+       "vs": 0.005,
+       "diff": 0.005,
+       "z": 1.3,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.012,
-       "real": false
+       "vs": 0.035,
+       "diff": -0.004,
+       "z": -0.5,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.146,
-       "real": true
+       "vs": 0.434,
+       "diff": -0.033,
+       "z": -1.5,
+       "mark": null
       },
       "tko": {
-       "diff": 0.066,
-       "real": true
+       "vs": 0.164,
+       "diff": 0.034,
+       "z": 1.97,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.2,
-       "real": true
+       "vs": 0.367,
+       "diff": 0.003,
+       "z": 0.14,
+       "mark": null
       },
       "pull": {
-       "diff": 0.146,
-       "real": true
+       "vs": 0.434,
+       "diff": -0.033,
+       "z": -1.5,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -3.08,
-       "real": true
+       "vs": 16.13,
+       "diff": 0.12,
+       "z": 0.39,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.3727,
-       "real": true
+       "vs": 0.0458,
+       "diff": -0.0045,
+       "z": -0.39,
+       "mark": null
       },
       "first_contact": {
-       "diff": 0.02,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 10,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -135,
-       "real": null
+       "vs": 2.84,
+       "diff": 0.01,
+       "z": 0.43,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.09.01",
-      "crossed": true,
       "ko": {
-       "diff": -0.014,
-       "real": false
+       "vs": 0.586,
+       "diff": -0.037,
+       "z": -1.67,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.022,
-       "real": false
+       "vs": 0.396,
+       "diff": 0.035,
+       "z": 1.59,
+       "mark": null
       },
       "draw": {
-       "diff": -0.008,
-       "real": false
+       "vs": 0.018,
+       "diff": 0.002,
+       "z": 0.33,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.003,
-       "real": false
+       "vs": 0.032,
+       "diff": 0.005,
+       "z": 0.61,
+       "mark": null
       },
       "pull_ko": {
-       "diff": -0.044,
-       "real": true
+       "vs": 0.416,
+       "diff": -0.042,
+       "z": -1.92,
+       "mark": null
       },
       "tko": {
-       "diff": 0.027,
-       "real": false
+       "vs": 0.138,
+       "diff": 0,
+       "z": 0,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.014,
-       "real": false
+       "vs": 0.414,
+       "diff": 0.037,
+       "z": 1.67,
+       "mark": null
       },
       "pull": {
-       "diff": -0.044,
-       "real": true
+       "vs": 0.416,
+       "diff": -0.041,
+       "z": -1.87,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0,
-       "real": false
+       "vs": 21.62,
+       "diff": 0.94,
+       "z": 1.85,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.1856,
-       "real": true
+       "vs": 0.3191,
+       "diff": -0.0003,
+       "z": -0.01,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.33,
+       "diff": 0,
+       "z": 0,
+       "mark": null
+      }
+     }
+    },
+    "step": {
+     "5v5": {
+      "ko": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": 0.198,
+       "z": 12.55,
+       "real": true,
+       "single": false
+      },
+      "tiebreak": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.183,
+       "z": -11.63,
+       "real": true,
+       "single": false
+      },
+      "draw": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.015,
+       "z": -3.9,
+       "real": true,
+       "single": false
+      },
+      "holder_ko": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.0125,
+       "z": -2.04,
+       "real": false,
+       "single": false
+      },
+      "pull_ko": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": 0.1485,
+       "z": 9.89,
+       "real": true,
+       "single": false
+      },
+      "tko": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": 0.062,
+       "z": 5.49,
+       "real": true,
+       "single": false
+      },
+      "turn_limit": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.198,
+       "z": -12.55,
+       "real": true,
+       "single": false
+      },
+      "pull": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": 0.1485,
+       "z": 9.89,
+       "real": true,
+       "single": false
+      },
+      "avg_turn": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -3.08,
+       "z": -14.22,
+       "real": true,
+       "single": false
+      },
+      "first_mover": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.3682,
+       "z": -21.14,
+       "real": true,
+       "single": false
+      },
+      "first_contact": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": 0.02,
+       "z": 0.53,
+       "real": false,
+       "single": false
+      }
+     },
+     "7v7": {
+      "ko": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": 0.005,
+       "z": 0.32,
+       "real": false,
+       "single": false
+      },
+      "tiebreak": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": 0.0125,
+       "z": 0.8,
+       "real": false,
+       "single": false
+      },
+      "draw": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.0175,
+       "z": -3.37,
+       "real": true,
+       "single": false
+      },
+      "holder_ko": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.0005,
+       "z": -0.09,
+       "real": false,
+       "single": false
+      },
+      "pull_ko": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.0165,
+       "z": -1.06,
+       "real": false,
+       "single": false
+      },
+      "tko": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": 0.022,
+       "z": 2.09,
+       "real": false,
+       "single": false
+      },
+      "turn_limit": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.005,
+       "z": -0.32,
+       "real": false,
+       "single": false
+      },
+      "pull": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.0165,
+       "z": -1.06,
+       "real": false,
+       "single": false
+      },
+      "avg_turn": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.48,
+       "z": -1.34,
+       "real": false,
+       "single": false
+      },
+      "first_mover": {
+       "from": "v3.09.00–v3.09.01",
+       "diff": -0.169,
+       "z": -8.19,
+       "real": true,
+       "single": false
+      },
+      "first_contact": {
+       "from": "v3.09.00–v3.09.01",
        "diff": -1.16,
-       "real": true
-      },
-      "bot_median": {
-       "diff": -60,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -1242,
-       "real": null
+       "z": -29.93,
+       "real": true,
+       "single": false
       }
      }
     }
@@ -1723,8 +2418,14 @@
       "first_contact": 2.84,
       "first_contact_sd": 0.51,
       "first_contact_n": 1000,
-      "bot_median": 63,
-      "bot_worst": 728
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 3317,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 728
      },
      "7v7": {
       "games": 1000,
@@ -1743,8 +2444,14 @@
       "first_contact": 2.33,
       "first_contact_sd": 0.58,
       "first_contact_n": 1000,
-      "bot_median": 123,
-      "bot_worst": 2191
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 4579,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2191
      }
     },
     "build": 15,
@@ -1755,120 +2462,145 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.10.00",
-      "crossed": false,
       "ko": {
+       "vs": 0.63,
        "diff": 0.003,
-       "real": false
+       "z": 0.14,
+       "mark": null
       },
       "tiebreak": {
+       "vs": 0.36,
        "diff": 0.002,
-       "real": false
+       "z": 0.09,
+       "mark": null
       },
       "draw": {
+       "vs": 0.01,
        "diff": -0.005,
-       "real": false
+       "z": -1.3,
+       "mark": null
       },
       "holder_ko": {
+       "vs": 0.031,
        "diff": 0.004,
-       "real": false
+       "z": 0.5,
+       "mark": null
       },
       "pull_ko": {
+       "vs": 0.401,
        "diff": 0.033,
-       "real": false
+       "z": 1.5,
+       "mark": null
       },
       "tko": {
+       "vs": 0.198,
        "diff": -0.034,
-       "real": false
+       "z": -1.97,
+       "mark": null
       },
       "turn_limit": {
+       "vs": 0.37,
        "diff": -0.003,
-       "real": false
+       "z": -0.14,
+       "mark": null
       },
       "pull": {
+       "vs": 0.401,
        "diff": 0.033,
-       "real": false
+       "z": 1.5,
+       "mark": null
       },
       "avg_turn": {
+       "vs": 16.25,
        "diff": -0.12,
-       "real": false
+       "z": -0.39,
+       "mark": null
       },
       "first_mover": {
+       "vs": 0.0413,
        "diff": 0.0045,
-       "real": false
+       "z": 0.39,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.85,
        "diff": -0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 1,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -69,
-       "real": null
+       "z": -0.43,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.10.00",
-      "crossed": false,
       "ko": {
+       "vs": 0.549,
        "diff": 0.037,
-       "real": false
+       "z": 1.67,
+       "mark": null
       },
       "tiebreak": {
+       "vs": 0.431,
        "diff": -0.035,
-       "real": false
+       "z": -1.59,
+       "mark": null
       },
       "draw": {
+       "vs": 0.02,
        "diff": -0.002,
-       "real": false
+       "z": -0.33,
+       "mark": null
       },
       "holder_ko": {
+       "vs": 0.037,
        "diff": -0.005,
-       "real": false
+       "z": -0.61,
+       "mark": null
       },
       "pull_ko": {
+       "vs": 0.374,
        "diff": 0.042,
-       "real": false
+       "z": 1.92,
+       "mark": null
       },
       "tko": {
+       "vs": 0.138,
        "diff": 0,
-       "real": false
+       "z": 0,
+       "mark": null
       },
       "turn_limit": {
+       "vs": 0.451,
        "diff": -0.037,
-       "real": false
+       "z": -1.67,
+       "mark": null
       },
       "pull": {
+       "vs": 0.375,
        "diff": 0.041,
-       "real": false
+       "z": 1.87,
+       "mark": null
       },
       "avg_turn": {
+       "vs": 22.56,
        "diff": -0.94,
-       "real": false
+       "z": -1.85,
+       "mark": null
       },
       "first_mover": {
+       "vs": 0.3188,
        "diff": 0.0003,
-       "real": false
+       "z": 0.01,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.33,
        "diff": 0,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 12,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 111,
-       "real": null
+       "z": 0,
+       "mark": null
       }
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.12.00",
@@ -1896,8 +2628,14 @@
       "first_contact": 2.15,
       "first_contact_sd": 0.36,
       "first_contact_n": 1000,
-      "bot_median": 44,
-      "bot_worst": 540
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 1813,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 540
      },
      "7v7": {
       "games": 1000,
@@ -1916,8 +2654,14 @@
       "first_contact": 2.3,
       "first_contact_sd": 0.56,
       "first_contact_n": 1000,
-      "bot_median": 138,
-      "bot_worst": 2582
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 4579,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2582
      }
     },
     "build": 16,
@@ -1928,117 +2672,191 @@
      "rules": "v3.8",
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.11.00",
-      "crossed": true,
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null,
+      "first_contact": null
+     },
+     "7v7": {
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null,
+      "first_contact": null
+     }
+    },
+    "step": {
+     "5v5": {
       "ko": {
-       "diff": -0.263,
-       "real": true
+       "from": "v3.10.00–v3.11.00",
+       "diff": -0.2615,
+       "z": -13.56,
+       "real": true,
+       "single": true
       },
       "tiebreak": {
-       "diff": 0.202,
-       "real": true
+       "from": "v3.10.00–v3.11.00",
+       "diff": 0.203,
+       "z": 10.59,
+       "real": true,
+       "single": true
       },
       "draw": {
-       "diff": 0.061,
-       "real": true
+       "from": "v3.10.00–v3.11.00",
+       "diff": 0.0585,
+       "z": 9.32,
+       "real": true,
+       "single": true
       },
       "holder_ko": {
-       "diff": 0.016,
-       "real": false
+       "from": "v3.10.00–v3.11.00",
+       "diff": 0.018,
+       "z": 2.4,
+       "real": false,
+       "single": true
       },
       "pull_ko": {
-       "diff": -0.217,
-       "real": true
+       "from": "v3.10.00–v3.11.00",
+       "diff": -0.2005,
+       "z": -10.85,
+       "real": true,
+       "single": true
       },
       "tko": {
-       "diff": -0.062,
-       "real": true
+       "from": "v3.10.00–v3.11.00",
+       "diff": -0.079,
+       "z": -5.64,
+       "real": true,
+       "single": true
       },
       "turn_limit": {
-       "diff": 0.263,
-       "real": true
+       "from": "v3.10.00–v3.11.00",
+       "diff": 0.2615,
+       "z": 13.56,
+       "real": true,
+       "single": true
       },
       "pull": {
-       "diff": -0.217,
-       "real": true
+       "from": "v3.10.00–v3.11.00",
+       "diff": -0.2005,
+       "z": -10.85,
+       "real": true,
+       "single": true
       },
       "avg_turn": {
-       "diff": 4.51,
-       "real": true
+       "from": "v3.10.00–v3.11.00",
+       "diff": 4.45,
+       "z": 18.37,
+       "real": true,
+       "single": true
       },
       "first_mover": {
-       "diff": 0.5488,
-       "real": true
+       "from": "v3.10.00–v3.11.00",
+       "diff": 0.551,
+       "z": 24.91,
+       "real": true,
+       "single": true
       },
       "first_contact": {
-       "diff": -0.69,
-       "real": true
-      },
-      "bot_median": {
-       "diff": -19,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -188,
-       "real": null
+       "from": "v3.10.00–v3.11.00",
+       "diff": -0.7,
+       "z": -42.92,
+       "real": true,
+       "single": true
       }
      },
      "7v7": {
-      "from": "v3.11.00",
-      "crossed": true,
       "ko": {
-       "diff": -0.025,
-       "real": false
+       "from": "v3.10.00–v3.11.00",
+       "diff": -0.0065,
+       "z": -0.34,
+       "real": false,
+       "single": true
       },
       "tiebreak": {
-       "diff": 0.033,
-       "real": false
+       "from": "v3.10.00–v3.11.00",
+       "diff": 0.0155,
+       "z": 0.81,
+       "real": false,
+       "single": true
       },
       "draw": {
-       "diff": -0.008,
-       "real": false
+       "from": "v3.10.00–v3.11.00",
+       "diff": -0.009,
+       "z": -1.85,
+       "real": false,
+       "single": true
       },
       "holder_ko": {
-       "diff": 0.01,
-       "real": false
+       "from": "v3.10.00–v3.11.00",
+       "diff": 0.0075,
+       "z": 1.03,
+       "real": false,
+       "single": true
       },
       "pull_ko": {
-       "diff": -0.016,
-       "real": false
+       "from": "v3.10.00–v3.11.00",
+       "diff": 0.005,
+       "z": 0.26,
+       "real": false,
+       "single": true
       },
       "tko": {
+       "from": "v3.10.00–v3.11.00",
        "diff": -0.019,
-       "real": false
+       "z": -1.45,
+       "real": false,
+       "single": true
       },
       "turn_limit": {
-       "diff": 0.025,
-       "real": false
+       "from": "v3.10.00–v3.11.00",
+       "diff": 0.0065,
+       "z": 0.34,
+       "real": false,
+       "single": true
       },
       "pull": {
-       "diff": -0.015,
-       "real": false
+       "from": "v3.10.00–v3.11.00",
+       "diff": 0.0055,
+       "z": 0.29,
+       "real": false,
+       "single": true
       },
       "avg_turn": {
-       "diff": 0.58,
-       "real": false
+       "from": "v3.10.00–v3.11.00",
+       "diff": 0.11,
+       "z": 0.25,
+       "real": false,
+       "single": true
       },
       "first_mover": {
-       "diff": -0.0036,
-       "real": false
+       "from": "v3.10.00–v3.11.00",
+       "diff": -0.0035,
+       "z": -0.14,
+       "real": false,
+       "single": true
       },
       "first_contact": {
+       "from": "v3.10.00–v3.11.00",
        "diff": -0.03,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 15,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 391,
-       "real": null
+       "z": -1.38,
+       "real": false,
+       "single": true
       }
      }
     }
@@ -2069,8 +2887,14 @@
       "first_contact": 2.15,
       "first_contact_sd": 0.36,
       "first_contact_n": 1000,
-      "bot_median": 54,
-      "bot_worst": 540
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 1877,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 540
      },
      "7v7": {
       "games": 1000,
@@ -2089,8 +2913,14 @@
       "first_contact": 2.32,
       "first_contact_sd": 0.57,
       "first_contact_n": 1000,
-      "bot_median": 158,
-      "bot_worst": 2600
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 4805,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2600
      }
     },
     "build": 17,
@@ -2101,117 +2931,301 @@
      "rules": "v3.9",
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.12.00",
-      "crossed": true,
       "ko": {
-       "diff": -0.002,
-       "real": false
+       "vs": 0.3785,
+       "diff": -0.0105,
+       "z": -0.56,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.011,
-       "real": false
+       "vs": 0.57,
+       "diff": -0.017,
+       "z": -0.77,
+       "mark": null
       },
       "draw": {
-       "diff": 0.013,
-       "real": false
+       "vs": 0.086,
+       "diff": -0.007,
+       "z": -0.65,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.002,
-       "real": false
+       "vs": 0.046,
+       "diff": 0.003,
+       "z": 0.37,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0,
-       "real": false
+       "vs": 0.251,
+       "diff": -0.034,
+       "z": -2.06,
+       "mark": null
       },
       "tko": {
-       "diff": 0,
-       "real": false
+       "vs": 0.0815,
+       "diff": 0.0205,
+       "z": 1.87,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.002,
-       "real": false
+       "vs": 0.6215,
+       "diff": 0.0105,
+       "z": 0.56,
+       "mark": null
       },
       "pull": {
-       "diff": 0,
-       "real": false
+       "vs": 0.2515,
+       "diff": -0.0345,
+       "z": -2.09,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.03,
-       "real": false
+       "vs": 20.49,
+       "diff": 0.19,
+       "z": 0.81,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.044,
-       "real": false
+       "vs": 0.6605,
+       "diff": -0.0219,
+       "z": -0.73,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.15,
        "diff": 0,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 10,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 0,
-       "real": null
+       "z": 0.36,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.12.00",
-      "crossed": true,
       "ko": {
-       "diff": -0.005,
-       "real": false
+       "vs": 0.559,
+       "diff": -0.003,
+       "z": -0.16,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.011,
-       "real": false
+       "vs": 0.4225,
+       "diff": -0.0045,
+       "z": -0.24,
+       "mark": null
       },
       "draw": {
-       "diff": 0.016,
-       "real": true
+       "vs": 0.0185,
+       "diff": 0.0075,
+       "z": 1.35,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.003,
-       "real": false
+       "vs": 0.03,
+       "diff": 0.009,
+       "z": 1.3,
+       "mark": null
       },
       "pull_ko": {
-       "diff": -0.006,
-       "real": false
+       "vs": 0.3965,
+       "diff": -0.0025,
+       "z": -0.13,
+       "mark": null
       },
       "tko": {
-       "diff": 0.004,
-       "real": false
+       "vs": 0.1325,
+       "diff": -0.0095,
+       "z": -0.73,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.005,
-       "real": false
+       "vs": 0.441,
+       "diff": 0.003,
+       "z": 0.16,
+       "mark": null
       },
       "pull": {
-       "diff": -0.007,
-       "real": false
+       "vs": 0.397,
+       "diff": -0.003,
+       "z": -0.16,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.27,
-       "real": false
+       "vs": 22.18,
+       "diff": 0.29,
+       "z": 0.66,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0115,
-       "real": false
+       "vs": 0.3032,
+       "diff": 0.0008,
+       "z": 0.03,
+       "mark": null
       },
       "first_contact": {
-       "diff": 0.02,
-       "real": false
+       "vs": 2.33,
+       "diff": -0.01,
+       "z": -0.45,
+       "mark": null
+      }
+     }
+    },
+    "step": {
+     "5v5": {
+      "ko": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": 0.005,
+       "z": 0.28,
+       "real": false,
+       "single": false
       },
-      "bot_median": {
-       "diff": 20,
-       "real": null
+      "tiebreak": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": -0.0227,
+       "z": -1.25,
+       "real": false,
+       "single": false
       },
-      "bot_worst": {
-       "diff": 18,
-       "real": null
+      "draw": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": 0.0177,
+       "z": 1.79,
+       "real": false,
+       "single": false
+      },
+      "holder_ko": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": -0.004,
+       "z": -0.51,
+       "real": false,
+       "single": false
+      },
+      "pull_ko": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": 0.0227,
+       "z": 1.47,
+       "real": false,
+       "single": false
+      },
+      "tko": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": -0.0137,
+       "z": -1.3,
+       "real": false,
+       "single": false
+      },
+      "turn_limit": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": -0.005,
+       "z": -0.28,
+       "real": false,
+       "single": false
+      },
+      "pull": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": 0.023,
+       "z": 1.49,
+       "real": false,
+       "single": false
+      },
+      "avg_turn": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": -0.09,
+       "z": -0.43,
+       "real": false,
+       "single": false
+      },
+      "first_mover": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": 0.0588,
+       "z": 2.04,
+       "real": false,
+       "single": false
+      },
+      "first_contact": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": 0,
+       "z": -0.25,
+       "real": false,
+       "single": false
+      }
+     },
+     "7v7": {
+      "ko": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": -0.003,
+       "z": -0.17,
+       "real": false,
+       "single": false
+      },
+      "tiebreak": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": -0.008,
+       "z": -0.44,
+       "real": false,
+       "single": false
+      },
+      "draw": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": 0.011,
+       "z": 2.25,
+       "real": false,
+       "single": false
+      },
+      "holder_ko": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": -0.009,
+       "z": -1.34,
+       "real": false,
+       "single": false
+      },
+      "pull_ko": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": -0.0043,
+       "z": -0.24,
+       "real": false,
+       "single": false
+      },
+      "tko": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": 0.0103,
+       "z": 0.85,
+       "real": false,
+       "single": false
+      },
+      "turn_limit": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": 0.003,
+       "z": 0.17,
+       "real": false,
+       "single": false
+      },
+      "pull": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": -0.005,
+       "z": -0.28,
+       "real": false,
+       "single": false
+      },
+      "avg_turn": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": 0.08,
+       "z": 0.18,
+       "real": false,
+       "single": false
+      },
+      "first_mover": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": -0.012,
+       "z": -0.53,
+       "real": false,
+       "single": false
+      },
+      "first_contact": {
+       "from": "v3.12.00–v3.12.00",
+       "diff": 0.03,
+       "z": 1.3,
+       "real": false,
+       "single": false
       }
      }
     }
@@ -2242,8 +3256,14 @@
       "first_contact": 2.14,
       "first_contact_sd": 0.35,
       "first_contact_n": 1000,
-      "bot_median": 52,
-      "bot_worst": 533
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 1930,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 533
      },
      "7v7": {
       "games": 1000,
@@ -2262,8 +3282,14 @@
       "first_contact": 2.33,
       "first_contact_sd": 0.57,
       "first_contact_n": 1000,
-      "bot_median": 151,
-      "bot_worst": 2601
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 5433,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2601
      }
     },
     "build": 18,
@@ -2274,120 +3300,145 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.13.00",
-      "crossed": false,
       "ko": {
-       "diff": -0.021,
-       "real": false
+       "vs": 0.389,
+       "diff": -0.042,
+       "z": -2.24,
+       "mark": null
       },
       "tiebreak": {
+       "vs": 0.553,
        "diff": 0.017,
-       "real": false
+       "z": 0.77,
+       "mark": null
       },
       "draw": {
-       "diff": 0.004,
-       "real": false
+       "vs": 0.084,
+       "diff": -0.001,
+       "z": -0.09,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.01,
-       "real": false
+       "vs": 0.051,
+       "diff": -0.012,
+       "z": -1.46,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.02,
-       "real": false
+       "vs": 0.241,
+       "diff": -0.004,
+       "z": -0.24,
+       "mark": null
       },
       "tko": {
-       "diff": -0.031,
-       "real": true
+       "vs": 0.097,
+       "diff": -0.026,
+       "z": -2.37,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.021,
-       "real": false
+       "vs": 0.611,
+       "diff": 0.042,
+       "z": 2.24,
+       "mark": null
       },
       "pull": {
-       "diff": 0.021,
-       "real": false
+       "vs": 0.241,
+       "diff": -0.003,
+       "z": -0.18,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.18,
-       "real": false
+       "vs": 20.4,
+       "diff": 0.46,
+       "z": 2,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.03,
-       "real": false
+       "vs": 0.6466,
+       "diff": 0.022,
+       "z": 0.72,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.15,
        "diff": -0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": -2,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -7,
-       "real": null
+       "z": -0.73,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.13.00",
-      "crossed": false,
       "ko": {
-       "diff": 0.011,
-       "real": false
+       "vs": 0.5535,
+       "diff": 0.0135,
+       "z": 0.7,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.006,
-       "real": false
+       "vs": 0.4255,
+       "diff": -0.0135,
+       "z": -0.71,
+       "mark": null
       },
       "draw": {
-       "diff": -0.005,
-       "real": false
+       "vs": 0.021,
+       "diff": 0,
+       "z": 0,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.012,
-       "real": false
+       "vs": 0.036,
+       "diff": -0.009,
+       "z": -1.3,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.012,
-       "real": false
+       "vs": 0.3905,
+       "diff": 0.0155,
+       "z": 0.82,
+       "mark": null
       },
       "tko": {
-       "diff": 0.011,
-       "real": false
+       "vs": 0.127,
+       "diff": 0.007,
+       "z": 0.54,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.011,
-       "real": false
+       "vs": 0.4465,
+       "diff": -0.0135,
+       "z": -0.7,
+       "mark": null
       },
       "pull": {
-       "diff": 0.013,
-       "real": false
+       "vs": 0.3905,
+       "diff": 0.0165,
+       "z": 0.87,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.47,
-       "real": false
+       "vs": 22.42,
+       "diff": -0.41,
+       "z": -0.93,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.0082,
-       "real": false
+       "vs": 0.299,
+       "diff": 0.0132,
+       "z": 0.55,
+       "mark": null
       },
       "first_contact": {
-       "diff": 0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": -7,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 1,
-       "real": null
+       "vs": 2.33,
+       "diff": 0,
+       "z": 0.23,
+       "mark": null
       }
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.14.01",
@@ -2415,8 +3466,14 @@
       "first_contact": 2.15,
       "first_contact_sd": 0.36,
       "first_contact_n": 1000,
-      "bot_median": 55,
-      "bot_worst": 630
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 1831,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 630
      },
      "7v7": {
       "games": 1000,
@@ -2435,8 +3492,14 @@
       "first_contact": 2.33,
       "first_contact_sd": 0.57,
       "first_contact_n": 1000,
-      "bot_median": 162,
-      "bot_worst": 2701
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 4793,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2701
      }
     },
     "build": 19,
@@ -2447,120 +3510,145 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.14.00",
-      "crossed": false,
       "ko": {
-       "diff": 0.063,
-       "real": true
+       "vs": 0.3575,
+       "diff": 0.0525,
+       "z": 2.8,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.069,
-       "real": true
+       "vs": 0.5615,
+       "diff": -0.0605,
+       "z": -3.13,
+       "mark": "outside"
       },
       "draw": {
-       "diff": 0.006,
-       "real": false
+       "vs": 0.081,
+       "diff": 0.008,
+       "z": 0.75,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.014,
-       "real": false
+       "vs": 0.044,
+       "diff": 0.009,
+       "z": 1.1,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.028,
-       "real": false
+       "vs": 0.227,
+       "diff": 0.038,
+       "z": 2.3,
+       "mark": null
       },
       "tko": {
-       "diff": 0.021,
-       "real": false
+       "vs": 0.0865,
+       "diff": 0.0055,
+       "z": 0.5,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.063,
-       "real": true
+       "vs": 0.6425,
+       "diff": -0.0525,
+       "z": -2.8,
+       "mark": null
       },
       "pull": {
-       "diff": 0.027,
-       "real": false
+       "vs": 0.2275,
+       "diff": 0.0375,
+       "z": 2.27,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.73,
-       "real": true
+       "vs": 20.76,
+       "diff": -0.64,
+       "z": -2.77,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0149,
-       "real": false
+       "vs": 0.6532,
+       "diff": 0.0005,
+       "z": 0.02,
+       "mark": null
       },
       "first_contact": {
-       "diff": 0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 3,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 97,
-       "real": null
+       "vs": 2.15,
+       "diff": 0,
+       "z": 0.36,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.14.00",
-      "crossed": false,
       "ko": {
-       "diff": -0.016,
-       "real": false
+       "vs": 0.5615,
+       "diff": -0.0105,
+       "z": -0.55,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.021,
-       "real": false
+       "vs": 0.415,
+       "diff": 0.018,
+       "z": 0.94,
+       "mark": null
       },
       "draw": {
-       "diff": -0.005,
-       "real": false
+       "vs": 0.0235,
+       "diff": -0.0075,
+       "z": -1.35,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.006,
-       "real": false
+       "vs": 0.033,
+       "diff": 0,
+       "z": 0,
+       "mark": null
       },
       "pull_ko": {
-       "diff": -0.019,
-       "real": false
+       "vs": 0.4,
+       "diff": -0.013,
+       "z": -0.69,
+       "mark": null
       },
       "tko": {
-       "diff": -0.003,
-       "real": false
+       "vs": 0.1285,
+       "diff": 0.0025,
+       "z": 0.19,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.016,
-       "real": false
+       "vs": 0.4385,
+       "diff": 0.0105,
+       "z": 0.55,
+       "mark": null
       },
       "pull": {
-       "diff": -0.02,
-       "real": false
+       "vs": 0.4005,
+       "diff": -0.0135,
+       "z": -0.71,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.36,
-       "real": false
+       "vs": 22.24,
+       "diff": 0.13,
+       "z": 0.28,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0182,
-       "real": false
+       "vs": 0.3081,
+       "diff": -0.0141,
+       "z": -0.59,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.33,
        "diff": 0,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 11,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 100,
-       "real": null
+       "z": 0.23,
+       "mark": null
       }
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.15.00",
@@ -2588,8 +3676,14 @@
       "first_contact": 2.18,
       "first_contact_sd": 0.39,
       "first_contact_n": 1000,
-      "bot_median": 57,
-      "bot_worst": 597
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 1930,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 597
      },
      "7v7": {
       "games": 1000,
@@ -2608,8 +3702,14 @@
       "first_contact": 2.15,
       "first_contact_sd": 0.35,
       "first_contact_n": 1000,
-      "bot_median": 199,
-      "bot_worst": 2823
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 4998,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2823
      }
     },
     "build": 20,
@@ -2620,117 +3720,301 @@
      "rules": null,
      "brain": "Brain 8"
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.14.01",
-      "crossed": true,
       "ko": {
-       "diff": 0.166,
-       "real": true
+       "vs": 0.5723,
+       "diff": 0.0037,
+       "z": 0.2,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.15,
-       "real": true
+       "vs": 0.363,
+       "diff": -0.012,
+       "z": -0.68,
+       "mark": null
       },
       "draw": {
-       "diff": -0.016,
-       "real": false
+       "vs": 0.0647,
+       "diff": 0.0083,
+       "z": 0.91,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.013,
-       "real": false
+       "vs": 0.049,
+       "diff": 0.017,
+       "z": 2.07,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.161,
-       "real": true
+       "vs": 0.433,
+       "diff": -0.007,
+       "z": -0.39,
+       "mark": null
       },
       "tko": {
-       "diff": -0.008,
-       "real": false
+       "vs": 0.0903,
+       "diff": -0.0063,
+       "z": -0.61,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.166,
-       "real": true
+       "vs": 0.4277,
+       "diff": -0.0037,
+       "z": -0.2,
+       "mark": null
       },
       "pull": {
-       "diff": 0.161,
-       "real": true
+       "vs": 0.433,
+       "diff": -0.007,
+       "z": -0.39,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -1.85,
-       "real": true
+       "vs": 18.31,
+       "diff": -0.04,
+       "z": -0.2,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.1068,
-       "real": true
+       "vs": 0.569,
+       "diff": -0.0221,
+       "z": -0.92,
+       "mark": null
       },
       "first_contact": {
-       "diff": 0.03,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 2,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -33,
-       "real": null
+       "vs": 2.17,
+       "diff": 0.01,
+       "z": 0.71,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.14.01",
-      "crossed": true,
       "ko": {
-       "diff": 0.325,
-       "real": true
+       "vs": 0.8687,
+       "diff": 0.0073,
+       "z": 0.6,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.322,
-       "real": true
+       "vs": 0.1167,
+       "diff": -0.0057,
+       "z": -0.49,
+       "mark": null
       },
       "draw": {
-       "diff": -0.003,
-       "real": false
+       "vs": 0.0147,
+       "diff": -0.0017,
+       "z": -0.39,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.009,
-       "real": false
+       "vs": 0.0493,
+       "diff": -0.0073,
+       "z": -0.94,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.265,
-       "real": true
+       "vs": 0.648,
+       "diff": 0.004,
+       "z": 0.23,
+       "mark": null
       },
       "tko": {
-       "diff": 0.051,
-       "real": true
+       "vs": 0.1713,
+       "diff": 0.0107,
+       "z": 0.77,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.325,
-       "real": true
+       "vs": 0.1313,
+       "diff": -0.0073,
+       "z": -0.6,
+       "mark": null
       },
       "pull": {
-       "diff": 0.265,
-       "real": true
+       "vs": 0.6487,
+       "diff": 0.0033,
+       "z": 0.19,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -6.5,
-       "real": true
+       "vs": 16,
+       "diff": -0.14,
+       "z": -0.49,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.1797,
-       "real": true
+       "vs": 0.4517,
+       "diff": 0.022,
+       "z": 1.13,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.14,
+       "diff": 0.01,
+       "z": 0.52,
+       "mark": null
+      }
+     }
+    },
+    "step": {
+     "5v5": {
+      "ko": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.1983,
+       "z": 16.42,
+       "real": true,
+       "single": false
+      },
+      "tiebreak": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": -0.1813,
+       "z": -15.13,
+       "real": true,
+       "single": false
+      },
+      "draw": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": -0.0169,
+       "z": -2.68,
+       "real": false,
+       "single": false
+      },
+      "holder_ko": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.0062,
+       "z": 1.18,
+       "real": false,
+       "single": false
+      },
+      "pull_ko": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.1916,
+       "z": 16.64,
+       "real": true,
+       "single": false
+      },
+      "tko": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.0004,
+       "z": 0.06,
+       "real": false,
+       "single": false
+      },
+      "turn_limit": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": -0.1982,
+       "z": -16.42,
+       "real": true,
+       "single": false
+      },
+      "pull": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.1913,
+       "z": 16.61,
+       "real": true,
+       "single": false
+      },
+      "avg_turn": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": -2.24,
+       "z": -15.51,
+       "real": true,
+       "single": false
+      },
+      "first_mover": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": -0.0899,
+       "z": -5.03,
+       "real": true,
+       "single": false
+      },
+      "first_contact": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.03,
+       "z": 2.92,
+       "real": false,
+       "single": false
+      }
+     },
+     "7v7": {
+      "ko": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.3125,
+       "z": 29.37,
+       "real": true,
+       "single": false
+      },
+      "tiebreak": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": -0.3057,
+       "z": -29.38,
+       "real": true,
+       "single": false
+      },
+      "draw": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": -0.0068,
+       "z": -2.15,
+       "real": false,
+       "single": false
+      },
+      "holder_ko": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.0145,
+       "z": 3.02,
+       "real": true,
+       "single": false
+      },
+      "pull_ko": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.2533,
+       "z": 21.05,
+       "real": true,
+       "single": false
+      },
+      "tko": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.0447,
+       "z": 5.11,
+       "real": true,
+       "single": false
+      },
+      "turn_limit": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": -0.3125,
+       "z": -29.37,
+       "real": true,
+       "single": false
+      },
+      "pull": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.2535,
+       "z": 21.06,
+       "real": true,
+       "single": false
+      },
+      "avg_turn": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": -6.31,
+       "z": -26.01,
+       "real": true,
+       "single": false
+      },
+      "first_mover": {
+       "from": "v3.13.00–v3.14.01",
+       "diff": 0.1537,
+       "z": 10.52,
+       "real": true,
+       "single": false
+      },
+      "first_contact": {
+       "from": "v3.13.00–v3.14.01",
        "diff": -0.18,
-       "real": true
-      },
-      "bot_median": {
-       "diff": 37,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 122,
-       "real": null
+       "z": -15.41,
+       "real": true,
+       "single": false
       }
      }
     }
@@ -2761,8 +4045,14 @@
       "first_contact": 2.16,
       "first_contact_sd": 0.37,
       "first_contact_n": 1000,
-      "bot_median": 57,
-      "bot_worst": 549
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 1930,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 549
      },
      "7v7": {
       "games": 1000,
@@ -2781,8 +4071,14 @@
       "first_contact": 2.14,
       "first_contact_sd": 0.34,
       "first_contact_n": 1000,
-      "bot_median": 200,
-      "bot_worst": 2908
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 4785,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2908
      }
     },
     "build": 21,
@@ -2793,120 +4089,145 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.15.00",
-      "crossed": false,
       "ko": {
-       "diff": -0.001,
-       "real": false
+       "vs": 0.5727,
+       "diff": 0.0023,
+       "z": 0.13,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.022,
-       "real": false
+       "vs": 0.3557,
+       "diff": 0.0173,
+       "z": 0.99,
+       "mark": null
       },
       "draw": {
-       "diff": -0.021,
-       "real": false
+       "vs": 0.0717,
+       "diff": -0.0197,
+       "z": -2.16,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.019,
-       "real": false
+       "vs": 0.0553,
+       "diff": -0.0083,
+       "z": -1.02,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.004,
-       "real": false
+       "vs": 0.4317,
+       "diff": -0.0017,
+       "z": -0.09,
+       "mark": null
       },
       "tko": {
-       "diff": 0.014,
-       "real": false
+       "vs": 0.0857,
+       "diff": 0.0123,
+       "z": 1.19,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.001,
-       "real": false
+       "vs": 0.4273,
+       "diff": -0.0023,
+       "z": -0.13,
+       "mark": null
       },
       "pull": {
-       "diff": 0.004,
-       "real": false
+       "vs": 0.4317,
+       "diff": -0.0017,
+       "z": -0.09,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.04,
-       "real": false
+       "vs": 18.3,
+       "diff": 0.01,
+       "z": 0.04,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.0374,
-       "real": false
+       "vs": 0.5565,
+       "diff": 0.0278,
+       "z": 1.17,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.18,
        "diff": -0.02,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 0,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -48,
-       "real": null
+       "z": -1.22,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.15.00",
-      "crossed": false,
       "ko": {
-       "diff": 0.008,
-       "real": false
+       "vs": 0.866,
+       "diff": 0.018,
+       "z": 1.47,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.012,
-       "real": false
+       "vs": 0.1207,
+       "diff": -0.0217,
+       "z": -1.86,
+       "mark": null
       },
       "draw": {
-       "diff": 0.004,
-       "real": false
+       "vs": 0.0133,
+       "diff": 0.0037,
+       "z": 0.85,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.003,
-       "real": false
+       "vs": 0.0503,
+       "diff": -0.0113,
+       "z": -1.46,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.027,
-       "real": false
+       "vs": 0.639,
+       "diff": 0.04,
+       "z": 2.3,
+       "mark": null
       },
       "tko": {
-       "diff": -0.016,
-       "real": false
+       "vs": 0.1767,
+       "diff": -0.0107,
+       "z": -0.77,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.008,
-       "real": false
+       "vs": 0.134,
+       "diff": -0.018,
+       "z": -1.47,
+       "mark": null
       },
       "pull": {
-       "diff": 0.027,
-       "real": false
+       "vs": 0.6397,
+       "diff": 0.0393,
+       "z": 2.26,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.3,
-       "real": false
+       "vs": 16.1,
+       "diff": -0.54,
+       "z": -1.94,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0133,
-       "real": false
+       "vs": 0.4561,
+       "diff": 0.0043,
+       "z": 0.22,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.15,
        "diff": -0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 1,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 85,
-       "real": null
+       "z": -0.53,
+       "mark": null
       }
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.17.00",
@@ -2934,8 +4255,14 @@
       "first_contact": 2.18,
       "first_contact_sd": 0.39,
       "first_contact_n": 1000,
-      "bot_median": 56,
-      "bot_worst": 596
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 1816,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 596
      },
      "7v7": {
       "games": 1000,
@@ -2954,8 +4281,14 @@
       "first_contact": 2.15,
       "first_contact_sd": 0.36,
       "first_contact_n": 1000,
-      "bot_median": 187,
-      "bot_worst": 3007
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 5295,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 3007
      }
     },
     "build": 22,
@@ -2966,120 +4299,145 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.16.00",
-      "crossed": false,
       "ko": {
-       "diff": 0.003,
-       "real": false
+       "vs": 0.5717,
+       "diff": 0.0063,
+       "z": 0.35,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.019,
-       "real": false
+       "vs": 0.362,
+       "diff": -0.008,
+       "z": -0.46,
+       "mark": null
       },
       "draw": {
-       "diff": 0.016,
-       "real": false
+       "vs": 0.0663,
+       "diff": 0.0017,
+       "z": 0.18,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.005,
-       "real": false
+       "vs": 0.0537,
+       "diff": -0.0017,
+       "z": -0.2,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.002,
-       "real": false
+       "vs": 0.431,
+       "diff": 0.001,
+       "z": 0.06,
+       "mark": null
       },
       "tko": {
-       "diff": -0.004,
-       "real": false
+       "vs": 0.087,
+       "diff": 0.007,
+       "z": 0.67,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.003,
-       "real": false
+       "vs": 0.4283,
+       "diff": -0.0063,
+       "z": -0.35,
+       "mark": null
       },
       "pull": {
-       "diff": 0.002,
-       "real": false
+       "vs": 0.431,
+       "diff": 0.001,
+       "z": 0.06,
+       "mark": null
       },
       "avg_turn": {
+       "vs": 18.31,
        "diff": -0.04,
-       "real": false
+       "z": -0.2,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0134,
-       "real": false
+       "vs": 0.5609,
+       "diff": 0.01,
+       "z": 0.42,
+       "mark": null
       },
       "first_contact": {
-       "diff": 0.02,
-       "real": false
-      },
-      "bot_median": {
-       "diff": -1,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 47,
-       "real": null
+       "vs": 2.17,
+       "diff": 0.01,
+       "z": 0.71,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.16.00",
-      "crossed": false,
       "ko": {
-       "diff": -0.019,
-       "real": false
+       "vs": 0.8723,
+       "diff": -0.0073,
+       "z": -0.6,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.024,
-       "real": false
+       "vs": 0.1127,
+       "diff": 0.0103,
+       "z": 0.89,
+       "mark": null
       },
       "draw": {
-       "diff": -0.005,
-       "real": false
+       "vs": 0.015,
+       "diff": -0.003,
+       "z": -0.69,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.016,
-       "real": false
+       "vs": 0.045,
+       "diff": 0.01,
+       "z": 1.29,
+       "mark": null
       },
       "pull_ko": {
-       "diff": -0.056,
-       "real": true
+       "vs": 0.6577,
+       "diff": -0.0347,
+       "z": -1.99,
+       "mark": null
       },
       "tko": {
-       "diff": 0.021,
-       "real": false
+       "vs": 0.1697,
+       "diff": 0.0173,
+       "z": 1.25,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.019,
-       "real": false
+       "vs": 0.1277,
+       "diff": 0.0073,
+       "z": 0.6,
+       "mark": null
       },
       "pull": {
-       "diff": -0.055,
-       "real": true
+       "vs": 0.658,
+       "diff": -0.034,
+       "z": -1.95,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.69,
-       "real": true
+       "vs": 15.87,
+       "diff": 0.38,
+       "z": 1.33,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0315,
-       "real": false
+       "vs": 0.4666,
+       "diff": -0.0377,
+       "z": -1.93,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.14,
        "diff": 0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": -13,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 99,
-       "real": null
+       "z": 0.51,
+       "mark": null
       }
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.18.00",
@@ -3107,8 +4465,14 @@
       "first_contact": 2.17,
       "first_contact_sd": 0.37,
       "first_contact_n": 1000,
-      "bot_median": 59,
-      "bot_worst": 518
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 1882,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 518
      },
      "7v7": {
       "games": 1000,
@@ -3127,8 +4491,14 @@
       "first_contact": 2.14,
       "first_contact_sd": 0.35,
       "first_contact_n": 1000,
-      "bot_median": 196,
-      "bot_worst": 2685
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 5172,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2685
      }
     },
     "build": 23,
@@ -3139,120 +4509,145 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.17.00",
-      "crossed": false,
       "ko": {
-       "diff": -0.014,
-       "real": false
+       "vs": 0.5763,
+       "diff": -0.0123,
+       "z": -0.68,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.008,
-       "real": false
+       "vs": 0.3593,
+       "diff": 0.0027,
+       "z": 0.15,
+       "mark": null
       },
       "draw": {
-       "diff": 0.006,
-       "real": false
+       "vs": 0.0643,
+       "diff": 0.0097,
+       "z": 1.06,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.004,
-       "real": false
+       "vs": 0.055,
+       "diff": -0.007,
+       "z": -0.85,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.005,
-       "real": false
+       "vs": 0.4293,
+       "diff": 0.0077,
+       "z": 0.42,
+       "mark": null
       },
       "tko": {
-       "diff": -0.015,
-       "real": false
+       "vs": 0.092,
+       "diff": -0.013,
+       "z": -1.25,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.014,
-       "real": false
+       "vs": 0.4237,
+       "diff": 0.0123,
+       "z": 0.68,
+       "mark": null
       },
       "pull": {
-       "diff": 0.005,
-       "real": false
+       "vs": 0.4293,
+       "diff": 0.0077,
+       "z": 0.42,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.09,
-       "real": false
+       "vs": 18.28,
+       "diff": 0.08,
+       "z": 0.34,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0195,
-       "real": false
+       "vs": 0.5674,
+       "diff": -0.016,
+       "z": -0.66,
+       "mark": null
       },
       "first_contact": {
-       "diff": -0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 3,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -78,
-       "real": null
+       "vs": 2.17,
+       "diff": 0,
+       "z": -0.24,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.17.00",
-      "crossed": false,
       "ko": {
-       "diff": -0.008,
-       "real": false
+       "vs": 0.875,
+       "diff": -0.018,
+       "z": -1.47,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.005,
-       "real": false
+       "vs": 0.111,
+       "diff": 0.017,
+       "z": 1.46,
+       "mark": null
       },
       "draw": {
-       "diff": 0.003,
-       "real": false
+       "vs": 0.014,
+       "diff": 0.001,
+       "z": 0.23,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.001,
-       "real": false
+       "vs": 0.0453,
+       "diff": 0.0087,
+       "z": 1.12,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.019,
-       "real": false
+       "vs": 0.6513,
+       "diff": -0.0093,
+       "z": -0.54,
+       "mark": null
       },
       "tko": {
-       "diff": -0.026,
-       "real": false
+       "vs": 0.1783,
+       "diff": -0.0173,
+       "z": -1.25,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.008,
-       "real": false
+       "vs": 0.125,
+       "diff": 0.018,
+       "z": 1.47,
+       "mark": null
       },
       "pull": {
-       "diff": 0.019,
-       "real": false
+       "vs": 0.6517,
+       "diff": -0.0087,
+       "z": -0.5,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.07,
-       "real": false
+       "vs": 15.89,
+       "diff": 0.29,
+       "z": 0.99,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.0367,
-       "real": false
+       "vs": 0.4545,
+       "diff": 0.0111,
+       "z": 0.57,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.15,
        "diff": -0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 9,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -322,
-       "real": null
+       "z": -0.52,
+       "mark": null
       }
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.19.00",
@@ -3280,8 +4675,14 @@
       "first_contact": 2.03,
       "first_contact_sd": 0.22,
       "first_contact_n": 1000,
-      "bot_median": 83,
-      "bot_worst": 1029
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 3198,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 1029
      },
      "7v7": {
       "games": 1000,
@@ -3300,8 +4701,14 @@
       "first_contact": 2.14,
       "first_contact_sd": 0.35,
       "first_contact_n": 1000,
-      "bot_median": 215,
-      "bot_worst": 3055
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 5605,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 3055
      }
     },
     "build": 24,
@@ -3312,117 +4719,301 @@
      "rules": "v3.10",
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.18.00",
-      "crossed": true,
       "ko": {
-       "diff": 0.177,
-       "real": true
+       "vs": 0.7517,
+       "diff": -0.0107,
+       "z": -0.67,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.125,
-       "real": true
+       "vs": 0.228,
+       "diff": 0.009,
+       "z": 0.59,
+       "mark": null
       },
       "draw": {
-       "diff": -0.052,
-       "real": true
+       "vs": 0.0203,
+       "diff": 0.0017,
+       "z": 0.32,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0,
-       "real": false
+       "vs": 0.0513,
+       "diff": -0.0033,
+       "z": -0.42,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.133,
-       "real": true
+       "vs": 0.5697,
+       "diff": 0.0003,
+       "z": 0.02,
+       "mark": null
       },
       "tko": {
-       "diff": 0.044,
-       "real": true
+       "vs": 0.1307,
+       "diff": -0.0077,
+       "z": -0.63,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.177,
-       "real": true
+       "vs": 0.2483,
+       "diff": 0.0107,
+       "z": 0.67,
+       "mark": null
       },
       "pull": {
-       "diff": 0.134,
-       "real": true
+       "vs": 0.5703,
+       "diff": 0.0007,
+       "z": 0.04,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -3.61,
-       "real": true
+       "vs": 14.86,
+       "diff": -0.11,
+       "z": -0.43,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.1735,
-       "real": true
+       "vs": 0.4049,
+       "diff": -0.027,
+       "z": -1.3,
+       "mark": null
       },
       "first_contact": {
-       "diff": -0.14,
-       "real": true
-      },
-      "bot_median": {
-       "diff": 24,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 511,
-       "real": null
+       "vs": 2.05,
+       "diff": -0.02,
+       "z": -1.89,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.18.00",
-      "crossed": true,
       "ko": {
-       "diff": -0.011,
-       "real": false
+       "vs": 0.8603,
+       "diff": -0.0143,
+       "z": -1.12,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.012,
-       "real": false
+       "vs": 0.1257,
+       "diff": 0.0143,
+       "z": 1.17,
+       "mark": null
       },
       "draw": {
-       "diff": -0.001,
-       "real": false
+       "vs": 0.014,
+       "diff": 0,
+       "z": 0,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.004,
-       "real": false
+       "vs": 0.0393,
+       "diff": 0.0107,
+       "z": 1.46,
+       "mark": null
       },
       "pull_ko": {
-       "diff": -0.004,
-       "real": false
+       "vs": 0.6513,
+       "diff": -0.0133,
+       "z": -0.76,
+       "mark": null
       },
       "tko": {
-       "diff": -0.003,
-       "real": false
+       "vs": 0.1697,
+       "diff": -0.0117,
+       "z": -0.86,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.011,
-       "real": false
+       "vs": 0.1397,
+       "diff": 0.0143,
+       "z": 1.12,
+       "mark": null
       },
       "pull": {
-       "diff": -0.005,
-       "real": false
+       "vs": 0.6517,
+       "diff": -0.0137,
+       "z": -0.78,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.43,
-       "real": false
+       "vs": 16.36,
+       "diff": 0.25,
+       "z": 0.83,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.0108,
-       "real": false
+       "vs": 0.4824,
+       "diff": -0.006,
+       "z": -0.3,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.14,
        "diff": 0,
-       "real": false
+       "z": 0,
+       "mark": null
+      }
+     }
+    },
+    "step": {
+     "5v5": {
+      "ko": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": 0.1757,
+       "z": 16.61,
+       "real": true,
+       "single": false
       },
-      "bot_median": {
-       "diff": 19,
-       "real": null
+      "tiebreak": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.1297,
+       "z": -12.72,
+       "real": true,
+       "single": false
       },
-      "bot_worst": {
-       "diff": 370,
-       "real": null
+      "draw": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.046,
+       "z": -10.06,
+       "real": true,
+       "single": false
+      },
+      "holder_ko": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.0027,
+       "z": -0.55,
+       "real": false,
+       "single": false
+      },
+      "pull_ko": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": 0.1385,
+       "z": 12.39,
+       "real": true,
+       "single": false
+      },
+      "tko": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": 0.04,
+       "z": 5.75,
+       "real": true,
+       "single": false
+      },
+      "turn_limit": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.1758,
+       "z": -16.61,
+       "real": true,
+       "single": false
+      },
+      "pull": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": 0.1392,
+       "z": 12.45,
+       "real": true,
+       "single": false
+      },
+      "avg_turn": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -3.66,
+       "z": -26.49,
+       "real": true,
+       "single": false
+      },
+      "first_mover": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.1652,
+       "z": -11.93,
+       "real": true,
+       "single": false
+      },
+      "first_contact": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.13,
+       "z": -17.42,
+       "real": true,
+       "single": false
+      }
+     },
+     "7v7": {
+      "ko": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.0138,
+       "z": -1.79,
+       "real": false,
+       "single": false
+      },
+      "tiebreak": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": 0.014,
+       "z": 1.91,
+       "real": false,
+       "single": false
+      },
+      "draw": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.0003,
+       "z": -0.09,
+       "real": false,
+       "single": false
+      },
+      "holder_ko": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.0055,
+       "z": -1.19,
+       "real": false,
+       "single": false
+      },
+      "pull_ko": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.001,
+       "z": -0.09,
+       "real": false,
+       "single": false
+      },
+      "tko": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.0072,
+       "z": -0.86,
+       "real": false,
+       "single": false
+      },
+      "turn_limit": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": 0.0137,
+       "z": 1.79,
+       "real": false,
+       "single": false
+      },
+      "pull": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": -0.0012,
+       "z": -0.12,
+       "real": false,
+       "single": false
+      },
+      "avg_turn": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": 0.46,
+       "z": 2.62,
+       "real": false,
+       "single": false
+      },
+      "first_mover": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": 0.0237,
+       "z": 1.98,
+       "real": false,
+       "single": false
+      },
+      "first_contact": {
+       "from": "v3.15.00–v3.18.00",
+       "diff": 0,
+       "z": -0.64,
+       "real": false,
+       "single": false
       }
      }
     }
@@ -3453,8 +5044,14 @@
       "first_contact": 2.05,
       "first_contact_sd": 0.29,
       "first_contact_n": 1000,
-      "bot_median": 81,
-      "bot_worst": 1105
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 3068,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 1105
      },
      "7v7": {
       "games": 1000,
@@ -3473,8 +5070,14 @@
       "first_contact": 2.15,
       "first_contact_sd": 0.36,
       "first_contact_n": 1000,
-      "bot_median": 200,
-      "bot_worst": 3242
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 5194,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 3242
      }
     },
     "build": 25,
@@ -3485,120 +5088,145 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.19.00",
-      "crossed": false,
       "ko": {
-       "diff": 0.043,
-       "real": true
+       "vs": 0.7373,
+       "diff": 0.0467,
+       "z": 2.95,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.036,
-       "real": false
+       "vs": 0.24,
+       "diff": -0.039,
+       "z": -2.54,
+       "mark": null
       },
       "draw": {
-       "diff": -0.007,
-       "real": false
+       "vs": 0.0227,
+       "diff": -0.0077,
+       "z": -1.47,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.011,
-       "real": false
+       "vs": 0.0477,
+       "diff": 0.0113,
+       "z": 1.42,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.014,
-       "real": false
+       "vs": 0.565,
+       "diff": 0.019,
+       "z": 1.05,
+       "mark": null
       },
       "tko": {
-       "diff": 0.018,
-       "real": false
+       "vs": 0.1247,
+       "diff": 0.0163,
+       "z": 1.34,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.043,
-       "real": true
+       "vs": 0.2627,
+       "diff": -0.0467,
+       "z": -2.95,
+       "mark": null
       },
       "pull": {
-       "diff": 0.013,
-       "real": false
+       "vs": 0.566,
+       "diff": 0.018,
+       "z": 1,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.66,
-       "real": true
+       "vs": 14.82,
+       "diff": -0.73,
+       "z": -3.27,
+       "mark": "outside"
       },
       "first_mover": {
-       "diff": 0.0392,
-       "real": false
+       "vs": 0.3915,
+       "diff": 0.0256,
+       "z": 1.26,
+       "mark": null
       },
       "first_contact": {
-       "diff": 0.02,
-       "real": false
-      },
-      "bot_median": {
-       "diff": -2,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 76,
-       "real": null
+       "vs": 2.04,
+       "diff": 0.01,
+       "z": 0.96,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.19.00",
-      "crossed": false,
       "ko": {
-       "diff": 0.013,
-       "real": false
+       "vs": 0.856,
+       "diff": 0.003,
+       "z": 0.23,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.013,
-       "real": false
+       "vs": 0.13,
+       "diff": -0.003,
+       "z": -0.24,
+       "mark": null
       },
       "draw": {
+       "vs": 0.014,
        "diff": 0,
-       "real": false
+       "z": 0,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.013,
-       "real": false
+       "vs": 0.0437,
+       "diff": -0.0067,
+       "z": -0.91,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.004,
-       "real": false
+       "vs": 0.65,
+       "diff": -0.008,
+       "z": -0.46,
+       "mark": null
       },
       "tko": {
-       "diff": 0.022,
-       "real": false
+       "vs": 0.1623,
+       "diff": 0.0177,
+       "z": 1.3,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.013,
-       "real": false
+       "vs": 0.144,
+       "diff": -0.003,
+       "z": -0.23,
+       "mark": null
       },
       "pull": {
-       "diff": 0.005,
-       "real": false
+       "vs": 0.65,
+       "diff": -0.007,
+       "z": -0.4,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.2,
-       "real": false
+       "vs": 16.43,
+       "diff": -0.02,
+       "z": -0.07,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.0056,
-       "real": false
+       "vs": 0.4806,
+       "diff": 0.0014,
+       "z": 0.07,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.14,
        "diff": 0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": -15,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 187,
-       "real": null
+       "z": 1.02,
+       "mark": null
       }
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.20.01",
@@ -3626,8 +5254,14 @@
       "first_contact": 2.04,
       "first_contact_sd": 0.29,
       "first_contact_n": 1000,
-      "bot_median": 88,
-      "bot_worst": 1247
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 2661,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 1247
      },
      "7v7": {
       "games": 1000,
@@ -3646,8 +5280,14 @@
       "first_contact": 2.13,
       "first_contact_sd": 0.35,
       "first_contact_n": 1000,
-      "bot_median": 230,
-      "bot_worst": 2616
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 5219,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2616
      }
     },
     "build": 26,
@@ -3658,120 +5298,145 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.20.00",
-      "crossed": false,
       "ko": {
-       "diff": -0.049,
-       "real": true
+       "vs": 0.7537,
+       "diff": -0.0187,
+       "z": -1.18,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.04,
-       "real": true
+       "vs": 0.2267,
+       "diff": 0.0143,
+       "z": 0.93,
+       "mark": null
       },
       "draw": {
-       "diff": 0.009,
-       "real": false
+       "vs": 0.0197,
+       "diff": 0.0043,
+       "z": 0.83,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.013,
-       "real": false
+       "vs": 0.052,
+       "diff": -0.006,
+       "z": -0.75,
+       "mark": null
       },
       "pull_ko": {
-       "diff": -0.025,
-       "real": false
+       "vs": 0.5733,
+       "diff": -0.0143,
+       "z": -0.79,
+       "mark": null
       },
       "tko": {
-       "diff": -0.011,
-       "real": false
+       "vs": 0.1283,
+       "diff": 0.0017,
+       "z": 0.14,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.049,
-       "real": true
+       "vs": 0.2463,
+       "diff": 0.0187,
+       "z": 1.18,
+       "mark": null
       },
       "pull": {
-       "diff": -0.025,
-       "real": false
+       "vs": 0.5743,
+       "diff": -0.0153,
+       "z": -0.85,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.82,
-       "real": true
+       "vs": 14.78,
+       "diff": 0.13,
+       "z": 0.55,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0443,
-       "real": false
+       "vs": 0.4065,
+       "diff": -0.0337,
+       "z": -1.62,
+       "mark": null
       },
       "first_contact": {
-       "diff": -0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 7,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 142,
-       "real": null
+       "vs": 2.04,
+       "diff": 0,
+       "z": -0.32,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.20.00",
-      "crossed": false,
       "ko": {
-       "diff": 0.009,
-       "real": false
+       "vs": 0.853,
+       "diff": 0.015,
+       "z": 1.17,
+       "mark": null
       },
       "tiebreak": {
-       "diff": -0.007,
-       "real": false
+       "vs": 0.1323,
+       "diff": -0.0123,
+       "z": -1.01,
+       "mark": null
       },
       "draw": {
-       "diff": -0.002,
-       "real": false
+       "vs": 0.0147,
+       "diff": -0.0027,
+       "z": -0.62,
+       "mark": null
       },
       "holder_ko": {
-       "diff": -0.004,
-       "real": false
+       "vs": 0.045,
+       "diff": -0.012,
+       "z": -1.64,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.039,
-       "real": false
+       "vs": 0.637,
+       "diff": 0.044,
+       "z": 2.52,
+       "mark": null
       },
       "tko": {
-       "diff": -0.026,
-       "real": false
+       "vs": 0.171,
+       "diff": -0.017,
+       "z": -1.25,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.009,
-       "real": false
+       "vs": 0.147,
+       "diff": -0.015,
+       "z": -1.17,
+       "mark": null
       },
       "pull": {
-       "diff": 0.038,
-       "real": false
+       "vs": 0.6373,
+       "diff": 0.0437,
+       "z": 2.5,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.28,
-       "real": false
+       "vs": 16.52,
+       "diff": -0.39,
+       "z": -1.37,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.0019,
-       "real": false
+       "vs": 0.4799,
+       "diff": 0.004,
+       "z": 0.2,
+       "mark": null
       },
       "first_contact": {
-       "diff": -0.02,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 30,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -626,
-       "real": null
+       "vs": 2.14,
+       "diff": -0.01,
+       "z": -1.04,
+       "mark": null
       }
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.20.02",
@@ -3799,8 +5464,14 @@
       "first_contact": 2.04,
       "first_contact_sd": 0.29,
       "first_contact_n": 1000,
-      "bot_median": 88,
-      "bot_worst": 1247
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 2661,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 1247
      },
      "7v7": {
       "games": 1000,
@@ -3819,8 +5490,14 @@
       "first_contact": 2.13,
       "first_contact_sd": 0.35,
       "first_contact_n": 1000,
-      "bot_median": 230,
-      "bot_worst": 2616
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 5219,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 2616
      }
     },
     "build": 27,
@@ -3831,7 +5508,8 @@
      "rules": null,
      "brain": null
     },
-    "d": {}
+    "j": {},
+    "step": {}
    },
    {
     "version": "v3.21.00",
@@ -3859,8 +5537,14 @@
       "first_contact": 2.05,
       "first_contact_sd": 0.31,
       "first_contact_n": 1000,
-      "bot_median": 90,
-      "bot_worst": 897
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 2984,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 897
      },
      "7v7": {
       "games": 1000,
@@ -3879,8 +5563,14 @@
       "first_contact": 2.14,
       "first_contact_sd": 0.35,
       "first_contact_n": 1000,
-      "bot_median": 223,
-      "bot_worst": 3318
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 4970,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 3318
      }
     },
     "build": 28,
@@ -3891,120 +5581,145 @@
      "rules": null,
      "brain": null
     },
-    "d": {
+    "j": {
      "5v5": {
-      "from": "v3.20.01",
-      "crossed": false,
       "ko": {
-       "diff": 0.001,
-       "real": false
+       "vs": 0.7533,
+       "diff": -0.0173,
+       "z": -1.09,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.001,
-       "real": false
+       "vs": 0.2263,
+       "diff": 0.0157,
+       "z": 1.02,
+       "mark": null
       },
       "draw": {
-       "diff": -0.002,
-       "real": false
+       "vs": 0.0203,
+       "diff": 0.0017,
+       "z": 0.32,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.003,
-       "real": false
+       "vs": 0.051,
+       "diff": -0.002,
+       "z": -0.25,
+       "mark": null
       },
       "pull_ko": {
-       "diff": 0.007,
-       "real": false
+       "vs": 0.571,
+       "diff": -0.005,
+       "z": -0.28,
+       "mark": null
       },
       "tko": {
-       "diff": -0.009,
-       "real": false
+       "vs": 0.1313,
+       "diff": -0.0103,
+       "z": -0.84,
+       "mark": null
       },
       "turn_limit": {
-       "diff": -0.001,
-       "real": false
+       "vs": 0.2467,
+       "diff": 0.0173,
+       "z": 1.09,
+       "mark": null
       },
       "pull": {
-       "diff": 0.009,
-       "real": false
+       "vs": 0.5713,
+       "diff": -0.0033,
+       "z": -0.18,
+       "mark": null
       },
       "avg_turn": {
-       "diff": -0.11,
-       "real": false
+       "vs": 14.83,
+       "diff": -0.03,
+       "z": -0.12,
+       "mark": null
       },
       "first_mover": {
-       "diff": 0.0511,
-       "real": true
+       "vs": 0.3898,
+       "diff": 0.0341,
+       "z": 1.64,
+       "mark": null
       },
       "first_contact": {
+       "vs": 2.04,
        "diff": 0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": 2,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": -350,
-       "real": null
+       "z": 0.91,
+       "mark": null
       }
      },
      "7v7": {
-      "from": "v3.20.01",
-      "crossed": false,
       "ko": {
-       "diff": -0.014,
-       "real": false
+       "vs": 0.8577,
+       "diff": -0.0037,
+       "z": -0.29,
+       "mark": null
       },
       "tiebreak": {
-       "diff": 0.01,
-       "real": false
+       "vs": 0.129,
+       "diff": 0.001,
+       "z": 0.08,
+       "mark": null
       },
       "draw": {
-       "diff": 0.004,
-       "real": false
+       "vs": 0.0133,
+       "diff": 0.0027,
+       "z": 0.62,
+       "mark": null
       },
       "holder_ko": {
-       "diff": 0.015,
-       "real": false
+       "vs": 0.04,
+       "diff": 0.008,
+       "z": 1.09,
+       "mark": null
       },
       "pull_ko": {
-       "diff": -0.05,
-       "real": true
+       "vs": 0.6537,
+       "diff": -0.0227,
+       "z": -1.3,
+       "mark": null
       },
       "tko": {
-       "diff": 0.021,
-       "real": false
+       "vs": 0.164,
+       "diff": 0.011,
+       "z": 0.81,
+       "mark": null
       },
       "turn_limit": {
-       "diff": 0.014,
-       "real": false
+       "vs": 0.1423,
+       "diff": 0.0037,
+       "z": 0.29,
+       "mark": null
       },
       "pull": {
-       "diff": -0.05,
-       "real": true
+       "vs": 0.654,
+       "diff": -0.023,
+       "z": -1.32,
+       "mark": null
       },
       "avg_turn": {
-       "diff": 0.42,
-       "real": false
+       "vs": 16.38,
+       "diff": 0.17,
+       "z": 0.57,
+       "mark": null
       },
       "first_mover": {
-       "diff": -0.0026,
-       "real": false
+       "vs": 0.4808,
+       "diff": 0.0005,
+       "z": 0.03,
+       "mark": null
       },
       "first_contact": {
-       "diff": 0.01,
-       "real": false
-      },
-      "bot_median": {
-       "diff": -7,
-       "real": null
-      },
-      "bot_worst": {
-       "diff": 702,
-       "real": null
+       "vs": 2.14,
+       "diff": 0,
+       "z": 0,
+       "mark": null
       }
      }
-    }
+    },
+    "step": {}
    },
    {
     "version": "v3.22.00",
@@ -4032,8 +5747,14 @@
       "first_contact": 2.05,
       "first_contact_sd": 0.31,
       "first_contact_n": 1000,
-      "bot_median": 90,
-      "bot_worst": 897
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 2984,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 897
      },
      "7v7": {
       "games": 1000,
@@ -4052,8 +5773,14 @@
       "first_contact": 2.14,
       "first_contact_sd": 0.35,
       "first_contact_n": 1000,
-      "bot_median": 223,
-      "bot_worst": 3318
+      "pos_median": null,
+      "pos_p95": null,
+      "pos_median_se": null,
+      "pos_p95_se": null,
+      "pos_worst": 4970,
+      "ms_median": null,
+      "ms_p95": null,
+      "ms_worst": 3318
      }
     },
     "build": 29,
@@ -4064,13 +5791,887 @@
      "rules": null,
      "brain": null
     },
-    "d": {}
+    "j": {},
+    "step": {}
    }
   ],
+  "stretches": {
+   "5v5": [
+    {
+     "from": "v3.05.02",
+     "to": "v3.07.00",
+     "rules": "v3.4",
+     "brain": "Brain 5",
+     "versions": 3,
+     "runs": 3,
+     "pooled": {
+      "ko": {
+       "value": 0.4357,
+       "band": 0.0543
+      },
+      "tiebreak": {
+       "value": 0.5373,
+       "band": 0.0546
+      },
+      "draw": {
+       "value": 0.027,
+       "band": 0.0178
+      },
+      "holder_ko": {
+       "value": 0.0377,
+       "band": 0.0209
+      },
+      "pull_ko": {
+       "value": 0.2717,
+       "band": 0.0487
+      },
+      "tko": {
+       "value": 0.1263,
+       "band": 0.0364
+      },
+      "turn_limit": {
+       "value": 0.5643,
+       "band": 0.0543
+      },
+      "pull": {
+       "value": 0.2717,
+       "band": 0.0487
+      },
+      "avg_turn": {
+       "value": 19.25,
+       "band": 0.7394
+      },
+      "first_mover": {
+       "value": 0.3045,
+       "band": 0.0764
+      }
+     }
+    },
+    {
+     "from": "v3.08.00",
+     "to": "v3.08.00",
+     "rules": "v3.5",
+     "brain": "Brain 5",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.42,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.555,
+       "band": null
+      },
+      "draw": {
+       "value": 0.025,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.056,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0.251,
+       "band": null
+      },
+      "tko": {
+       "value": 0.113,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.58,
+       "band": null
+      },
+      "pull": {
+       "value": 0.251,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 19.46,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.4333,
+       "band": null
+      }
+     }
+    },
+    {
+     "from": "v3.09.00",
+     "to": "v3.09.01",
+     "rules": "v3.6",
+     "brain": "Brain 5",
+     "versions": 2,
+     "runs": 2,
+     "pooled": {
+      "ko": {
+       "value": 0.4335,
+       "band": 0.0576
+      },
+      "tiebreak": {
+       "value": 0.544,
+       "band": 0.0579
+      },
+      "draw": {
+       "value": 0.0225,
+       "band": 0.0172
+      },
+      "holder_ko": {
+       "value": 0.0455,
+       "band": 0.0242
+      },
+      "pull_ko": {
+       "value": 0.269,
+       "band": 0.0515
+      },
+      "tko": {
+       "value": 0.119,
+       "band": 0.0376
+      },
+      "turn_limit": {
+       "value": 0.5665,
+       "band": 0.0576
+      },
+      "pull": {
+       "value": 0.269,
+       "band": 0.0515
+      },
+      "avg_turn": {
+       "value": 19.27,
+       "band": 0.7866
+      },
+      "first_mover": {
+       "value": 0.4118,
+       "band": 0.0869
+      },
+      "first_contact": {
+       "value": 2.83,
+       "band": null
+      }
+     }
+    },
+    {
+     "from": "v3.10.00",
+     "to": "v3.11.00",
+     "rules": "v3.7",
+     "brain": "Brain 5",
+     "versions": 2,
+     "runs": 2,
+     "pooled": {
+      "ko": {
+       "value": 0.6315,
+       "band": 0.056
+      },
+      "tiebreak": {
+       "value": 0.361,
+       "band": 0.0558
+      },
+      "draw": {
+       "value": 0.0075,
+       "band": 0.01
+      },
+      "holder_ko": {
+       "value": 0.033,
+       "band": 0.0208
+      },
+      "pull_ko": {
+       "value": 0.4175,
+       "band": 0.0573
+      },
+      "tko": {
+       "value": 0.181,
+       "band": 0.0447
+      },
+      "turn_limit": {
+       "value": 0.3685,
+       "band": 0.056
+      },
+      "pull": {
+       "value": 0.4175,
+       "band": 0.0573
+      },
+      "avg_turn": {
+       "value": 16.19,
+       "band": 0.8052
+      },
+      "first_mover": {
+       "value": 0.0436,
+       "band": 0.0298
+      },
+      "first_contact": {
+       "value": 2.85,
+       "band": 0.0598
+      }
+     }
+    },
+    {
+     "from": "v3.12.00",
+     "to": "v3.12.00",
+     "rules": "v3.8",
+     "brain": "Brain 5",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.37,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.564,
+       "band": null
+      },
+      "draw": {
+       "value": 0.066,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.051,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0.217,
+       "band": null
+      },
+      "tko": {
+       "value": 0.102,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.63,
+       "band": null
+      },
+      "pull": {
+       "value": 0.217,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 20.64,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.5946,
+       "band": null
+      },
+      "first_contact": {
+       "value": 2.15,
+       "band": null
+      }
+     }
+    },
+    {
+     "from": "v3.13.00",
+     "to": "v3.14.01",
+     "rules": "v3.9",
+     "brain": "Brain 5",
+     "versions": 3,
+     "runs": 3,
+     "pooled": {
+      "ko": {
+       "value": 0.375,
+       "band": 0.053
+      },
+      "tiebreak": {
+       "value": 0.5413,
+       "band": 0.0546
+      },
+      "draw": {
+       "value": 0.0837,
+       "band": 0.0303
+      },
+      "holder_ko": {
+       "value": 0.047,
+       "band": 0.0232
+      },
+      "pull_ko": {
+       "value": 0.2397,
+       "band": 0.0468
+      },
+      "tko": {
+       "value": 0.0883,
+       "band": 0.0311
+      },
+      "turn_limit": {
+       "value": 0.625,
+       "band": 0.053
+      },
+      "pull": {
+       "value": 0.24,
+       "band": 0.0468
+      },
+      "avg_turn": {
+       "value": 20.55,
+       "band": 0.6474
+      },
+      "first_mover": {
+       "value": 0.6534,
+       "band": 0.0851
+      },
+      "first_contact": {
+       "value": 2.15,
+       "band": 0.0391
+      }
+     }
+    },
+    {
+     "from": "v3.15.00",
+     "to": "v3.18.00",
+     "rules": "v3.9",
+     "brain": "Brain 8",
+     "versions": 4,
+     "runs": 4,
+     "pooled": {
+      "ko": {
+       "value": 0.5733,
+       "band": 0.0525
+      },
+      "tiebreak": {
+       "value": 0.36,
+       "band": 0.0509
+      },
+      "draw": {
+       "value": 0.0668,
+       "band": 0.0265
+      },
+      "holder_ko": {
+       "value": 0.0533,
+       "band": 0.0238
+      },
+      "pull_ko": {
+       "value": 0.4313,
+       "band": 0.0525
+      },
+      "tko": {
+       "value": 0.0888,
+       "band": 0.0302
+      },
+      "turn_limit": {
+       "value": 0.4268,
+       "band": 0.0525
+      },
+      "pull": {
+       "value": 0.4313,
+       "band": 0.0525
+      },
+      "avg_turn": {
+       "value": 18.3,
+       "band": 0.6465
+      },
+      "first_mover": {
+       "value": 0.5634,
+       "band": 0.0695
+      },
+      "first_contact": {
+       "value": 2.17,
+       "band": 0.0403
+      }
+     }
+    },
+    {
+     "from": "v3.19.00",
+     "to": "v3.22.00",
+     "rules": "v3.10",
+     "brain": "Brain 8",
+     "versions": 6,
+     "runs": 4,
+     "pooled": {
+      "ko": {
+       "value": 0.749,
+       "band": 0.046
+      },
+      "tiebreak": {
+       "value": 0.2303,
+       "band": 0.0447
+      },
+      "draw": {
+       "value": 0.0208,
+       "band": 0.0151
+      },
+      "holder_ko": {
+       "value": 0.0505,
+       "band": 0.0232
+      },
+      "pull_ko": {
+       "value": 0.5698,
+       "band": 0.0525
+      },
+      "tko": {
+       "value": 0.1288,
+       "band": 0.0355
+      },
+      "turn_limit": {
+       "value": 0.251,
+       "band": 0.046
+      },
+      "pull": {
+       "value": 0.5705,
+       "band": 0.0525
+      },
+      "avg_turn": {
+       "value": 14.64,
+       "band": 0.6659
+      },
+      "first_mover": {
+       "value": 0.3982,
+       "band": 0.06
+      },
+      "first_contact": {
+       "value": 2.04,
+       "band": 0.0295
+      }
+     }
+    }
+   ],
+   "7v7": [
+    {
+     "from": "v3.05.02",
+     "to": "v3.07.00",
+     "rules": "v3.4",
+     "brain": "Brain 5",
+     "versions": 3,
+     "runs": 3,
+     "pooled": {
+      "ko": {
+       "value": 0.575,
+       "band": 0.0542
+      },
+      "tiebreak": {
+       "value": 0.394,
+       "band": 0.0535
+      },
+      "draw": {
+       "value": 0.031,
+       "band": 0.019
+      },
+      "holder_ko": {
+       "value": 0.035,
+       "band": 0.0201
+      },
+      "pull_ko": {
+       "value": 0.411,
+       "band": 0.0539
+      },
+      "tko": {
+       "value": 0.129,
+       "band": 0.0367
+      },
+      "turn_limit": {
+       "value": 0.425,
+       "band": 0.0542
+      },
+      "pull": {
+       "value": 0.4117,
+       "band": 0.0539
+      },
+      "avg_turn": {
+       "value": 22.37,
+       "band": 1.2057
+      },
+      "first_mover": {
+       "value": 0.4487,
+       "band": 0.0719
+      }
+     }
+    },
+    {
+     "from": "v3.08.00",
+     "to": "v3.08.00",
+     "rules": "v3.5",
+     "brain": "Brain 5",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.593,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.373,
+       "band": null
+      },
+      "draw": {
+       "value": 0.034,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.052,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0.404,
+       "band": null
+      },
+      "tko": {
+       "value": 0.137,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.407,
+       "band": null
+      },
+      "pull": {
+       "value": 0.405,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 22.04,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.5363,
+       "band": null
+      }
+     }
+    },
+    {
+     "from": "v3.09.00",
+     "to": "v3.09.01",
+     "rules": "v3.6",
+     "brain": "Brain 5",
+     "versions": 2,
+     "runs": 2,
+     "pooled": {
+      "ko": {
+       "value": 0.5625,
+       "band": 0.0576
+      },
+      "tiebreak": {
+       "value": 0.401,
+       "band": 0.0569
+      },
+      "draw": {
+       "value": 0.0365,
+       "band": 0.0218
+      },
+      "holder_ko": {
+       "value": 0.035,
+       "band": 0.0214
+      },
+      "pull_ko": {
+       "value": 0.4115,
+       "band": 0.0572
+      },
+      "tko": {
+       "value": 0.116,
+       "band": 0.0372
+      },
+      "turn_limit": {
+       "value": 0.4375,
+       "band": 0.0576
+      },
+      "pull": {
+       "value": 0.412,
+       "band": 0.0572
+      },
+      "avg_turn": {
+       "value": 22.57,
+       "band": 1.2897
+      },
+      "first_mover": {
+       "value": 0.488,
+       "band": 0.0774
+      },
+      "first_contact": {
+       "value": 3.49,
+       "band": null
+      }
+     }
+    },
+    {
+     "from": "v3.10.00",
+     "to": "v3.11.00",
+     "rules": "v3.7",
+     "brain": "Brain 5",
+     "versions": 2,
+     "runs": 2,
+     "pooled": {
+      "ko": {
+       "value": 0.5675,
+       "band": 0.0576
+      },
+      "tiebreak": {
+       "value": 0.4135,
+       "band": 0.0572
+      },
+      "draw": {
+       "value": 0.019,
+       "band": 0.0159
+      },
+      "holder_ko": {
+       "value": 0.0345,
+       "band": 0.0212
+      },
+      "pull_ko": {
+       "value": 0.395,
+       "band": 0.0568
+      },
+      "tko": {
+       "value": 0.138,
+       "band": 0.0401
+      },
+      "turn_limit": {
+       "value": 0.4325,
+       "band": 0.0576
+      },
+      "pull": {
+       "value": 0.3955,
+       "band": 0.0568
+      },
+      "avg_turn": {
+       "value": 22.09,
+       "band": 1.3222
+      },
+      "first_mover": {
+       "value": 0.319,
+       "band": 0.0719
+      },
+      "first_contact": {
+       "value": 2.33,
+       "band": 0.0657
+      }
+     }
+    },
+    {
+     "from": "v3.12.00",
+     "to": "v3.12.00",
+     "rules": "v3.8",
+     "brain": "Brain 5",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.561,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.429,
+       "band": null
+      },
+      "draw": {
+       "value": 0.01,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.042,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0.4,
+       "band": null
+      },
+      "tko": {
+       "value": 0.119,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.439,
+       "band": null
+      },
+      "pull": {
+       "value": 0.401,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 22.2,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.3155,
+       "band": null
+      },
+      "first_contact": {
+       "value": 2.3,
+       "band": null
+      }
+     }
+    },
+    {
+     "from": "v3.13.00",
+     "to": "v3.14.01",
+     "rules": "v3.9",
+     "brain": "Brain 5",
+     "versions": 3,
+     "runs": 3,
+     "pooled": {
+      "ko": {
+       "value": 0.558,
+       "band": 0.0544
+      },
+      "tiebreak": {
+       "value": 0.421,
+       "band": 0.0541
+      },
+      "draw": {
+       "value": 0.021,
+       "band": 0.0157
+      },
+      "holder_ko": {
+       "value": 0.033,
+       "band": 0.0196
+      },
+      "pull_ko": {
+       "value": 0.3957,
+       "band": 0.0536
+      },
+      "tko": {
+       "value": 0.1293,
+       "band": 0.0368
+      },
+      "turn_limit": {
+       "value": 0.442,
+       "band": 0.0544
+      },
+      "pull": {
+       "value": 0.396,
+       "band": 0.0536
+      },
+      "avg_turn": {
+       "value": 22.28,
+       "band": 1.2543
+      },
+      "first_mover": {
+       "value": 0.3035,
+       "band": 0.0674
+      },
+      "first_contact": {
+       "value": 2.33,
+       "band": 0.0624
+      }
+     }
+    },
+    {
+     "from": "v3.15.00",
+     "to": "v3.18.00",
+     "rules": "v3.9",
+     "brain": "Brain 8",
+     "versions": 4,
+     "runs": 4,
+     "pooled": {
+      "ko": {
+       "value": 0.8705,
+       "band": 0.0356
+      },
+      "tiebreak": {
+       "value": 0.1153,
+       "band": 0.0339
+      },
+      "draw": {
+       "value": 0.0143,
+       "band": 0.0126
+      },
+      "holder_ko": {
+       "value": 0.0475,
+       "band": 0.0226
+      },
+      "pull_ko": {
+       "value": 0.649,
+       "band": 0.0506
+      },
+      "tko": {
+       "value": 0.174,
+       "band": 0.0402
+      },
+      "turn_limit": {
+       "value": 0.1295,
+       "band": 0.0356
+      },
+      "pull": {
+       "value": 0.6495,
+       "band": 0.0506
+      },
+      "avg_turn": {
+       "value": 15.96,
+       "band": 0.8271
+      },
+      "first_mover": {
+       "value": 0.4572,
+       "band": 0.0566
+      },
+      "first_contact": {
+       "value": 2.15,
+       "band": 0.0371
+      }
+     }
+    },
+    {
+     "from": "v3.19.00",
+     "to": "v3.22.00",
+     "rules": "v3.10",
+     "brain": "Brain 8",
+     "versions": 6,
+     "runs": 4,
+     "pooled": {
+      "ko": {
+       "value": 0.8568,
+       "band": 0.0372
+      },
+      "tiebreak": {
+       "value": 0.1293,
+       "band": 0.0356
+      },
+      "draw": {
+       "value": 0.014,
+       "band": 0.0125
+      },
+      "holder_ko": {
+       "value": 0.042,
+       "band": 0.0213
+      },
+      "pull_ko": {
+       "value": 0.648,
+       "band": 0.0507
+      },
+      "tko": {
+       "value": 0.1668,
+       "band": 0.0395
+      },
+      "turn_limit": {
+       "value": 0.1432,
+       "band": 0.0372
+      },
+      "pull": {
+       "value": 0.6483,
+       "band": 0.0506
+      },
+      "avg_turn": {
+       "value": 16.43,
+       "band": 0.8488
+      },
+      "first_mover": {
+       "value": 0.4809,
+       "band": 0.0573
+      },
+      "first_contact": {
+       "value": 2.14,
+       "band": 0.0374
+      }
+     }
+    }
+   ]
+  },
+  "since": {
+   "ko": "v3.05.02",
+   "tiebreak": "v3.05.02",
+   "draw": "v3.05.02",
+   "holder_ko": "v3.05.02",
+   "pull_ko": "v3.05.02",
+   "tko": "v3.05.02",
+   "turn_limit": "v3.05.02",
+   "pull": "v3.05.02",
+   "avg_turn": "v3.05.02",
+   "first_mover": "v3.05.02",
+   "first_contact": "v3.09.01",
+   "pos_median": null,
+   "pos_p95": null,
+   "pos_worst": "v3.11.00",
+   "ms_median": null,
+   "ms_p95": null,
+   "ms_worst": "v3.05.02"
+  },
   "unread": []
  },
  "tiles": {
-  "building": 3,
+  "building": 2,
   "flagsAsk": 0,
   "flagsNewest": null,
   "flagsMoreAsk": 0,
