@@ -19,6 +19,7 @@ const CAP = require("../lab/capacity.js");
 const SV = require("../../tools/stamp-version.js");   // Brief 031: the one counting script
 const WO = require("../../tools/waits-on.js");
 const RF = require("../lab/release_files.js");   // Brief 031-2: a pull request's latest release checks
+const TR = require("./trends.js");   // Brief 037: the Trends tab, from the release runs in results/
 const FLAG_OPEN = ["OPEN", "ASK", "DECIDE", "TEST"];
 const FLAG_BANG = ["ASK", "DECIDE"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -292,6 +293,10 @@ function buildBoard(facts, opts) {
   if (recent.length > LIMITS.results) rl.push(line(`+${recent.length - LIMITS.results} more in results/INDEX.md`));
   sections.push({ title: "RESULTS (last 24 hours)", lines: rl });
 
+  // TRENDS (Brief 037): per format, the last three versions' turn-limit share and first mover's share. Only when the
+  // facts carry trends (the status build always does).
+  if (facts.trends) sections.push({ title: "TRENDS (release runs, last 3 versions)", lines: TR.boardLines(facts.trends).map((t) => line(t)) });
+
   // FLAGS: a row seen in several places counts once; a pull request's copy wins.
   // An old-style number a pull request added that main has since given to another flag is a clash, not a copy: both
   // are shown, the pull request's marked with its number.
@@ -400,6 +405,7 @@ function buildBoard(facts, opts) {
       closedLimit: LIMITS.closedChats
     }
   };
+  if (facts.trends) view.trends = facts.trends;   // Brief 037: the Trends tab draws from here
   // A brief whose Waits on row is missing shows "Waits on not stated" (waitsOn null, ready false).
   const asks = live.filter((f) => FLAG_BANG.includes(f.status));
   const shownFlags = live.slice(0, LIMITS.pageFlags);
@@ -667,9 +673,15 @@ function gather(opts) {
   } catch (e) { mainBroken = null; }
 
   for (const p of prs) delete p.base;
+  // Brief 037: the Trends tab, from every release run on main (never from a pull request's results).
+  let trends = null;
+  try {
+    const reader = { text: (f) => show(MAIN, f), buffer: (f) => { try { return execFileSync("git", ["show", `${MAIN}:${f}`], { cwd: repoDir, maxBuffer: 256 << 20, stdio: ["ignore", "pipe", "ignore"] }); } catch (e) { return null; } } };
+    trends = TR.gather(reader, (counted && counted.history) || []);
+  } catch (e) { trends = null; process.stderr.write(`Trends not built: ${e.message}\n`); }
   // Brief 036 (F027-1): the lab key's expiry date, a repository variable (never the key itself).
   const labKeyExpires = (process.env.LAB_TOKEN_EXPIRES || "").trim() || null;
-  return { facts: { now: (opts.now || new Date()).toISOString(), main, mainBroken, labKeyExpires, mergedBriefs: [...mergedOnMain].sort(), nightly, queue, results, flags, briefs, prs, chats }, cache, old };
+  return { facts: { now: (opts.now || new Date()).toISOString(), main, mainBroken, labKeyExpires, trends, mergedBriefs: [...mergedOnMain].sort(), nightly, queue, results, flags, briefs, prs, chats }, cache, old };
 }
 
 /** Write a file through a temp file and a rename, so a failed run never leaves half a file. */
@@ -692,6 +704,8 @@ function main() {
   writeAtomic(path.join(out, "BOARD.md"), board.text);
   writeAtomic(path.join(out, "board.json"), JSON.stringify(json, null, 1) + "\n");
   writeAtomic(path.join(out, "index.html"), html);
+  // Brief 037: the trend rows on their own too, for chats and scripts (one row per version and format live in it).
+  if (facts.trends) writeAtomic(path.join(out, "trends.json"), JSON.stringify(facts.trends, null, 1) + "\n");
   process.stderr.write(board.text + `\n(${Buffer.byteLength(board.text)} bytes, ${((Date.now() - t0) / 1000).toFixed(1)} s)\n`);
   process.stdout.write(`changed=${process.env.STATUS_FORCE === "true" || changed(old, json)}\n`);
 }

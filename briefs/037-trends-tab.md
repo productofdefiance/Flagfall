@@ -69,22 +69,35 @@ n/a: nothing the bot does changes.
 ## The Editor's hands-on check
 On his phone, open the status page, tap **Trends**: the four headline tiles read the latest version; the turn-limit chart shows 7v7 dropping from about 45% to about 12% at v3.15.00 (Brain 8 became the default) and 5v5 from about 43% to about 22–26% at v3.19.00 (rule set v3.10), each at its marker. Tap a version in the table: its release run opens.
 
-## Report back
-- The number of versions back-filled, and any release run that couldn't be read (why).
-- The three spot-checked versions against their SUMMARY.md.
-- The screenshots.
-
----
-
 ## Report
 *Filled in by Claude Code.*
 
 - **What's in:**
+  - `sims/status/trends.js`: reads every release run on main's `results/index.csv` (kind `release`) plus `results/same.csv`, and builds one row per version and format: version, build, merge date, rule set, default brain, games; KO/TKO wins, tiebreak wins, draws (shares, tiebreak apart); holder KO, pull KO, TKO; ended on the turn limit; games with a pull; average turn; first mover's share of decisive; first contact turn; bot side-turn (median game and worst, labelled "lab machine"). Version comes from the run id, never from index.csv or run.json (both say v3.16.00 for v3.15.00's run and v3.20.00 for v3.19.00's). Numbers are worked out from `games.csv` with the lab's own definitions (`sims/lab/merge.js`).
+  - Real or noise: more than 2 standard errors of the difference of two independent shares (means: of two independent means) against the previous version with its own run in that format; a change across a rule-set or brain change is marked "game changed".
+  - Version facts: build, date and brief from `CHANGELOG.md` (up to Brief 031) and from `tools/stamp-version.js`'s merge history plus `changelog/NNN.md` (after). The rule-set and brain markers come from what each release run actually played (`run.json` matchups), which matches the version table on every version.
+  - The page (`page.js`): a Status / Trends tab switch under the header, kept in the address (`#trends`); headline tiles (turn limit, first mover, tiebreak wins, worst bot turn) per format with `▲ 4.1 since v3.20.01 · real`; four inline-SVG charts (a line and dot shape per format, dashed markers labelled with the rule set or brain, the line across a marker dotted, a tall axis tick for a "same games" version, a ±2 SE band around the latest point); the table of every version, newest first, the version column fixed while the numbers scroll, real changes in bold with ▲/▼, each version linking to its release run folder on GitHub.
+  - `board.js`: `board.json` carries the trends (the page draws from it, and redraws when a newer board arrives); `trends.json` is written beside it in the build's output; `BOARD.md` gets `TRENDS (release runs, last 3 versions)`, one line per format (2 lines now, at most 4).
+  - `sims/status/test_trends.js` (54 checks), and `sims/status/fixtures/status-tab-036.*`: Brief 036's Status tab, drawn by 036's own `page.js`, which the test compares byte for byte.
+- **Back-fill:** 20 release runs read (v3.05.02 to v3.21.00), none unreadable, plus v3.20.02 as "same games as v3.20.01": 21 versions, 42 rows, no version twice. Main is already on v3.22.00 (Brief 034) but has no release run or same line for it yet (F037-3).
+- **Spot checks against SUMMARY.md:** the test compares every run, and names three:
+  - v3.05.02: 5v5 57.8% turn limit, first mover 30.1%, avg turn 19.41; 7v7 44.5%, 45.1%, 22.76. Match.
+  - v3.15.00 (filed under v3.16.00): 5v5 42.4%, 54.7%, 18.27; 7v7 12.4%, 47.4%, 15.86. Match.
+  - v3.21.00: 5v5 26.4%, 42.4%, tiebreak 24.2%; 7v7 14.6%, 48.1%, 13.0%; worst bot turn 897 / 3318 ms (= `tables/timing.csv`). Match.
+- **The Editor's hands-on check, in the data:** 7v7 turn limit 44.9% (v3.14.01) → 12.4% at v3.15.00, marked Brain 8; 5v5 43.6% (v3.18.00) → 25.9% at v3.19.00, marked v3.10. Both are "real · game changed".
+- **Screenshots** (393 wide, 2× pixels, the real back-fill): `briefs/img/037/phone-1-headline.png`, `phone-2-charts.png`, `phone-3-table.png`, `phone-4-table-scrolled.png`, `phone-5-status-tab.png`, and `desktop-trends.png` (1280 wide). No sideways page scroll at 393 (only the table scrolls inside its box).
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
+  - Average turn and first contact turn get the noise test as means (standard error from each run's own spread); the brief only spelled out shares.
+  - Bot times get no real/noise verdict: "lab machine" instead (F037-2). The worst-turn chart has no band for the same reason.
+  - The footnote also warns that with about 25 numbers per version, a real-looking change turns up by chance now and then (F037-1).
+- **Checks run and results:** `sims/status/test_trends.js`, `test_board.js` and `test_page.js` pass; `node tools/run-tests.js --check` passes (53 files). The game checks and `regress_engine.js` were not run as evidence: no game file is touched (`board/`, `sims/lab/` unchanged), so the replay hashes are main's by construction and there is no release run. GitHub's `checks` run is the record.
+- **Baseline table (rule changes only):** n/a, no rule change.
+- **Bot minimum:** n/a.
+- **Settings review:** n/a, no brain.
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - Only main's results are read: a release run still in an open lab pull request appears once it merges.
+  - The bot median is the median game's average side-turn (games.csv keeps per-game totals, not each side-turn), labelled "median game".
+  - A new format's first version has no change to compare; it shows "No earlier version".
+- **Flags closed / opened:** none closed. Opened F037-1 (the 2 SE line will mark about one change a version as real by chance), F037-2 (bot times: no noise test), F037-3 (v3.22.00 has no release run yet), all `ASK`.
+- **Branch:** `claude/kind-cannon-eiknp5`, started from `brief/037-trends-tab` with main merged in.
+- **Pull request:** see below.
