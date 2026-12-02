@@ -517,7 +517,8 @@
 
   /* The turn line (Brief 034 §3): on the unit bar's top edge for the whole of a bot's turn. Fill = the bot's moves played
      out of its current plan, read from its own reasons (UI.turnFill); the shimmer = the bot is thinking. Everything it
-     shows comes from the match record and the worker's real state, never kept apart from them. */
+     shows comes from the match record and the worker's real state, never kept apart from them. It ends only when the
+     bot's turn ends (its end action, or the turn passing): full, a 0.5 s hold, a fade (F034-2, the Editor, 1 Dec). */
   const SHIMMER_AFTER_MS = 1000;   // a later think shimmers only once it has run this long (quick re-plans don't flicker)
   const LINE_HOLD_MS = 500, LINE_FADE_MS = 150, LINE_SLIDE_MS = 250;
   let Line = null;   // { key, team, turn, fill, end: null | "hold" | "fade" }
@@ -560,14 +561,14 @@
       Line.fill = Math.max(Line.fill, UI.turnFill(moves));
       const p = Think.pending;
       think = !moves.length || !!(p && ticketLive(p) && performance.now() - p.at >= SHIMMER_AFTER_MS);
-      if (Line.fill >= 1) lineEnd();
     }
     if (!Line || !live) { el.hidden = true; el.className = ""; return; }
     el.hidden = false;
     el.className = (think && !Line.end ? "think" : "") + (Line.end === "fade" ? " fade" : "");
     const fill = el.firstElementChild, shim = el.lastElementChild, pct = (100 * Line.fill).toFixed(2) + "%";
     fill.style.width = pct; fill.style.background = teamColor(Line.team);
-    shim.style.clipPath = `inset(0 0 0 ${pct})`; shim.style.setProperty("--shim", SK.tagColor(Line.team));
+    shim.style.clipPath = `inset(0 0 0 ${Line.fill >= 1 ? "0" : pct})`;   // full and still thinking: the shimmer runs over the whole line
+    shim.style.setProperty("--shim", SK.tagColor(Line.team));
     el.dataset.fill = Line.fill.toFixed(4); el.dataset.team = Line.team;
   }
   function act(action) {
