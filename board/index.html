@@ -145,7 +145,7 @@ body.turned { transform: rotate(180deg); }
 #fieldscroll.panx { }
 #view-play.log-open #namesbtn, #view-play.log-open #zoombtn { display: none; }
 #view-play.log-open #menubtn { z-index: 6; }   /* F018-1: Options stays reachable over the log */
-#unitbar { grid-row: 3; background: var(--card); border-top: 1px solid var(--line); padding: 10px 14px; display: flex; align-items: center; gap: 12px; min-height: 66px; }
+#unitbar { grid-row: 3; grid-column: 1; background: var(--card); border-top: 1px solid var(--line); padding: 10px 14px; display: flex; align-items: center; gap: 12px; min-height: 66px; }
 .ub-name { font: 700 18px/1 var(--display); letter-spacing: .02em; }
 .hpbar { width: 70px; height: 6px; border-radius: 3px; background: #dfe3dc; overflow: hidden; }
 .hpbar i { display: block; height: 100%; }
@@ -617,6 +617,25 @@ table.data td.desc { white-space: normal; color: var(--muted); font-size: 13px; 
 .toast { position: fixed; left: 50%; bottom: 200px; transform: translateX(-50%); background: var(--ink); color: var(--card); padding: 8px 14px; border-radius: 8px; font-size: 14px; z-index: 30; max-width: 90vw; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
 .toast[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* Brief 034 (Approved UI v9): the bot's turn. The turn line sits on the unit bar's top edge (over its 1 px border; the
+   bar keeps its height); the fill is the bot's moves played out of its plan, the shimmer means it is thinking. */
+#turnline { grid-row: 3; grid-column: 1; align-self: start; position: relative; z-index: 2; height: 3px; background: #d3d8cf; overflow: hidden; pointer-events: none; transition: opacity .15s linear; }
+#turnline[hidden] { display: none; }
+#turnline.fade { opacity: 0; }
+#turnline > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; transition: width .25s ease-out; }
+#turnline > span { position: absolute; inset: 0; overflow: hidden; display: none; transition: clip-path .25s ease-out; }
+#turnline.think > span { display: block; }
+#turnline > span > b { position: absolute; top: 0; bottom: 0; left: -45%; width: 45%; background: linear-gradient(90deg, transparent, var(--shim, #8fd0b4), transparent); animation: tlshim 1.3s linear infinite; }
+@keyframes tlshim { from { left: -45%; } to { left: 100%; } }
+#view-play.sheet-up #turnline, #view-play.end-up #turnline { display: none; }   /* it hides under a sheet and returns with the bar */
+.botthink { display: inline-flex; align-items: center; white-space: nowrap; }
+.dots { display: inline-flex; gap: 3px; margin-left: 7px; }
+.dots i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .3; animation: botdot 1.2s linear infinite; }
+.dots i:nth-child(2) { animation-delay: .4s; } .dots i:nth-child(3) { animation-delay: .8s; }
+@keyframes botdot { 0%, 33.33% { opacity: 1; } 33.34%, 100% { opacity: .3; } }
+@media (min-width: 900px) { #turnline { grid-column: 3; grid-row: 2; } }
+@media (prefers-reduced-motion: reduce) { #turnline.think > span { display: none; } .dots i { opacity: .6; } }
+
 </style>
 </head>
 <body>
@@ -645,6 +664,7 @@ table.data td.desc { white-space: normal; color: var(--muted); font-size: 13px; 
   </div>
   <aside id="logside" class="logside" aria-label="Match log" hidden></aside>
   <section id="unitbar"></section>
+  <div id="turnline" aria-hidden="true" hidden><i></i><span><b></b></span></div>
   <nav id="actions" aria-label="Actions"></nav>
   <aside id="side">
     <div class="card roster" id="roster"></div>
