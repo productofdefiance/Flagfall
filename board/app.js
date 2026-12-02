@@ -301,7 +301,7 @@
       lineups[t] = toLineup(rs, pick);
     }
     App.match = { id: "m" + Date.now().toString(36), started: new Date().toISOString(), game: V.game || null, build: V.build, rs: E.clone(rs),
-      opts: { first: "N", players, names, lineups, seed: s.seed, format: fm.id, coin: s.first === "coin", squadRule: rule }, brains, actions: [], draws: 0,
+      opts: { first: "N", players, names, lineups, seed: s.seed, format: fm.id, size: fm.size, coin: s.first === "coin", squadRule: rule }, brains, actions: [], draws: 0,
       view: s.view || "handoff" };   // Brief 018 §3: display only, kept beside the options; the engine never sees it
     if (Object.keys(mix).length) App.match.mix = mix;   // Brief 029: each bot side's mix, so a rematch can draw again (display only; the lineups are in opts)
     // Brief 030: the set-up choices that are shown but not built go into the record (display only, unused by the game).
@@ -351,7 +351,7 @@
       else lineups[t] = picks && picks[t] ? toLineup(rs, picks[t]) : E.clone(o.lineups[f]);
     }
     const r = { id: "m" + Date.now().toString(36), started: new Date().toISOString(), game: V.game || null, build: V.build, rs,
-      opts: Object.assign(E.clone(o), { first: o.first, players, names, lineups, seed }), brains, actions: [], draws: 0, view: m.view || "handoff" };
+      opts: Object.assign(E.clone(o), { first: o.first, players, names, lineups, seed }, o.format ? { size: fm.size } : {}), brains, actions: [], draws: 0, view: m.view || "handoff" };
     if (Object.keys(mix).length) r.mix = mix;
     if (m.setup) r.setup = E.clone(m.setup);
     return r;
@@ -417,29 +417,159 @@
   window.GGWatchState = () => ({ actions: App.match ? App.match.actions : [], over: !!(App.st && App.st.phase === "over"), result: App.st ? App.st.result : null });
 
   // ---------- Bot turns ----------
+  /* Brief 034: the bot thinks in a Web Worker (botworker.js), so the screen keeps drawing while it does. The worker
+     keeps its own copy of the match and the bot's plan, and draws the same dice (see botworker.js). Every question
+     carries a ticket: the answer is played only if the match, its state object, its action count, its dice count and
+     the side to move are still the ones asked about. If the worker can't start (a page opened straight from a folder,
+     in some browsers) or fails, the bot thinks on the screen's thread as before, for the rest of that match. */
+  const Think = { url: "botworker.js", worker: null, st: null, seq: 0, pending: null, ready: null, brokenFor: null, spinMs: 0, used: { worker: 0, direct: 0 }, ms: [] };
+  function thinkWorker() {
+    if (Think.worker) return Think.worker;
+    try {
+      if (typeof Worker === "undefined") throw new Error("No Web Worker here");
+      const w = new Worker(Think.url);
+      w.onmessage = (e) => { if (Think.worker === w) onThought(e); };   // a stopped worker's last words count for nothing
+      w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); if (Think.worker === w) thinkFail(e && (e.message || e.type)); };
+      w.onmessageerror = () => { if (Think.worker === w) thinkFail("message error"); };
+      Think.worker = w; Think.st = null;
+      return w;
+    } catch (e) { thinkFail(e && e.message); return null; }
+  }
+  function stopWorker() {
+    if (Think.worker) { try { Think.worker.terminate(); } catch (e) { /* gone */ } }
+    Think.worker = null; Think.st = null; Think.pending = null; Think.ready = null;
+  }
+  /** The worker couldn't start or died: think on the screen's thread for the rest of this match. */
+  function thinkFail(why) {
+    const t = Think.pending;
+    if (why) console.error("Bot worker:", why);
+    stopWorker();
+    Think.brokenFor = App.match ? App.match.id : null;
+    if (t && ticketLive(t)) { if (canLand()) landBot(t, chooseDirect(t.st, brainOf(t.team)), null); else render(); }
+  }
+  function chooseDirect(st, B) {
+    const t0 = performance.now();
+    let c;
+    try { c = Bot.chooseAction(st, B, rand); } catch (e) { console.error(e); c = { action: { type: "end" }, reason: "Hit an error; ends its turn" }; }
+    Think.used.direct++; Think.ms.push({ path: "direct", ms: performance.now() - t0 });
+    return c;
+  }
+  /** Still the question that was asked: same match, same state object, nothing played and no dice drawn since. */
+  function ticketLive(t) {
+    const m = App.match, st = App.st;
+    return !!(t && m && st && m.id === t.id && st === t.st && st.actions.length === t.n && (m.draws || 0) === t.draws && st.phase === "play" && st.toMove === t.team && isBot(t.team));
+  }
+  const canLand = () => App.view === "play" && !App.ui.cover;
+  function onThought(ev) {
+    const d = ev.data || {}, t = Think.pending;
+    if (!t || d.seq !== t.seq) return;   // an answer nobody is waiting for any more
+    Think.pending = null;
+    if (typeof d.ms === "number") Think.ms.push({ path: "worker", ms: performance.now() - t.at, think: d.ms });
+    if (!ticketLive(t)) { Think.st = null; updateTurnLine(); return; }   // stale: thrown away
+    let c = d.c;
+    if (d.error) { console.error("Bot:", d.error); Think.st = null; c = { action: { type: "end" }, reason: "Hit an error; ends its turn" }; }
+    Think.used.worker++;
+    if (canLand()) landBot(t, c, d.used);
+    else Think.ready = { t, c, used: d.used };   // kept until the match is on screen again
+  }
   function botTick() {
     const st = App.st;
-    if (App.view !== "play" || !st || st.phase !== "play" || !isBot(st.toMove) || App.bot.timer || App.ui.cover) return;
+    if (Think.pending && !ticketLive(Think.pending)) stopWorker();   // the match was left or changed: no old answer lands
+    if (Think.ready && !ticketLive(Think.ready.t)) Think.ready = null;
+    if (App.view !== "play" || !st || st.phase !== "play" || !isBot(st.toMove) || App.bot.timer || App.ui.cover || Think.pending) return;
+    if (Think.ready) { const r = Think.ready; Think.ready = null; landBot(r.t, r.c, r.used); return; }
     const B = brainOf(st.toMove);
     App.bot.timer = setTimeout(() => {
       App.bot.timer = null;
-      if (App.view !== "play" || App.st !== st || st.phase !== "play" || !isBot(st.toMove)) return;
-      let c;
-      try { c = Bot.chooseAction(st, B, rand); } catch (e) { console.error(e); c = { action: { type: "end" }, reason: "Hit an error; ends its turn" }; }
-      const key = st.turn + st.toMove;
-      App.bot.count = App.bot.turnKey === key ? App.bot.count + 1 : 1; App.bot.turnKey = key;
-      if (App.bot.count > 40) c = { action: { type: "end" }, reason: "Safety stop; ends its turn" };
-      App.ui.botReason = c.reason;
-      const idx = st.actions.length, team = st.toMove, turn = st.turn;
-      const r = act(c.action);
-      if (r.ok && c.action.type !== "end") {
-        (App.match.botMoves = App.match.botMoves || []).push({ i: idx, team, turn, reason: c.reason });
-        const u = c.action.uid && E.unitByUid(App.st, c.action.uid);
-        if (u && u.hp > 0) revealHex(u.hex);
-        Store.saveLive(App.match);
-      }
-      if (!r.ok) act({ type: "end" });
+      if (App.view !== "play" || App.st !== st || st.phase !== "play" || !isBot(st.toMove)) { if (App.view === "play") botTick(); return; }   // the match changed during the pause: look again
+      const t = { seq: ++Think.seq, id: App.match.id, st, n: st.actions.length, draws: App.match.draws || 0, team: st.toMove, at: performance.now() };
+      const w = Think.brokenFor === App.match.id ? null : thinkWorker();
+      if (!w) { landBot(t, chooseDirect(st, B), null); return; }
+      const snap = Think.st !== st ? st : null;
+      Think.st = st; Think.pending = t;
+      try {
+        w.postMessage({ type: "choose", seq: t.seq, snap, actions: st.actions, brain: B, seed: App.match.opts.seed || null, draws: t.draws, spinMs: Think.spinMs || 0 });
+      } catch (e) { thinkFail(e && e.message); return; }
+      setTimeout(updateTurnLine, SHIMMER_AFTER_MS + 20);
     }, Math.max(0, +B.settings.pauseMs || 0));
+  }
+  /** Play the bot's chosen action `c` for ticket `t`. `used`: dice the worker drew (null when the draws were taken here). */
+  function landBot(t, c, used) {
+    const st = t.st;
+    if (used != null && App.match.opts.seed) App.match.draws = t.draws + used;
+    const key = st.turn + st.toMove;
+    App.bot.count = App.bot.turnKey === key ? App.bot.count + 1 : 1; App.bot.turnKey = key;
+    if (App.bot.count > 40) c = { action: { type: "end" }, reason: "Safety stop; ends its turn" };
+    App.ui.botReason = c.reason;
+    const idx = st.actions.length, team = st.toMove, turn = st.turn;
+    const r = act(c.action);
+    if (r.ok && c.action.type !== "end") {
+      (App.match.botMoves = App.match.botMoves || []).push({ i: idx, team, turn, reason: c.reason });
+      const u = c.action.uid && E.unitByUid(App.st, c.action.uid);
+      if (u && u.hp > 0) revealHex(u.hex);
+      Store.saveLive(App.match);
+      if (App.view === "play") { renderUnitbar(); updateTurnLine(); }   // the bar's words and the line come from botMoves
+    }
+    if (!r.ok) act({ type: "end" });
+  }
+  // For the board check and test_botworker.js: which way the bot thought, and how long it took.
+  window.GGBotPath = () => ({ worker: Think.used.worker, direct: Think.used.direct, broken: Think.brokenFor, ms: Think.ms.slice() });
+
+  /* The turn line (Brief 034 §3): on the unit bar's top edge for the whole of a bot's turn. Fill = the bot's moves played
+     out of its current plan, read from its own reasons (UI.turnFill); the shimmer = the bot is thinking. Everything it
+     shows comes from the match record and the worker's real state, never kept apart from them. It ends only when the
+     bot's turn ends (its end action, or the turn passing): full, a 0.5 s hold, a fade (F034-2, the Editor, 1 Dec). */
+  const SHIMMER_AFTER_MS = 1000;   // a later think shimmers only once it has run this long (quick re-plans don't flicker)
+  const LINE_HOLD_MS = 500, LINE_FADE_MS = 150, LINE_SLIDE_MS = 250;
+  let Line = null;   // { key, team, turn, fill, end: null | "hold" | "fade" }
+  /** The first action index of the turn now being played (after the last end of turn or deployment). */
+  function turnStartIdx(st) {
+    for (let i = st.actions.length - 1; i >= 0; i--) if (st.actions[i].type === "end" || st.actions[i].type === "deploy") return i + 1;
+    return 0;
+  }
+  /** The bot's actions this turn, for UI.turnFill: { p: actions played this turn including it, reason }. */
+  function botMovesThisTurn(st) {
+    const s = turnStartIdx(st);
+    return (App.match.botMoves || []).filter((b) => b.i >= s && b.team === st.toMove && b.turn === st.turn).map((b) => ({ p: b.i - s + 1, reason: b.reason }));
+  }
+  /** The unit bar's bot line (Brief 034 §2): "North is scheming" and three moving dots before its first action of the
+      turn; after that its last reason this turn, without the plan's step count. */
+  function botBarLine(st) {
+    const moves = botMovesThisTurn(st), last = moves[moves.length - 1];
+    if (last) return `${ic("bot", 18)}<span>${esc(UI.botReasonShown(last.reason))}</span>`;
+    return `${ic("bot", 18)}<span class="botthink">${esc(UI.botThinking(st.names[st.toMove] || sideName(st.toMove)))}<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span>`;
+  }
+  function lineEl() { return document.getElementById("turnline"); }
+  function lineEnd() {
+    if (!Line || Line.end) return;
+    Line.end = "hold"; Line.fill = 1;
+    const L = Line;
+    setTimeout(() => { if (Line !== L) return; L.end = "fade"; updateTurnLine(); setTimeout(() => { if (Line === L) { Line = null; updateTurnLine(); } }, LINE_FADE_MS); }, LINE_SLIDE_MS + LINE_HOLD_MS);
+  }
+  function updateTurnLine() {
+    const el = lineEl();
+    if (!el) return;
+    const st = App.st, m = App.match;
+    const live = App.view === "play" && st && m && st.phase === "play" && !App.ui.cover;
+    if (!st || !m || st.phase !== "play" || (Line && Line.match !== m.id)) Line = null;   // over, or another match: gone at once
+    const bot = live && isBot(st.toMove) ? { key: m.id + ":" + st.turn + st.toMove, team: st.toMove, turn: st.turn } : null;
+    if (Line && !Line.end && (!bot || bot.key !== Line.key)) lineEnd();   // its turn ended: run to full, hold, fade
+    if (!Line && bot) Line = { key: bot.key, match: m.id, team: bot.team, turn: bot.turn, fill: 0, end: null };
+    let think = false;
+    if (Line && !Line.end && bot && bot.key === Line.key) {
+      const moves = botMovesThisTurn(st);
+      Line.fill = Math.max(Line.fill, UI.turnFill(moves));
+      const p = Think.pending;
+      think = !moves.length || !!(p && ticketLive(p) && performance.now() - p.at >= SHIMMER_AFTER_MS);
+    }
+    if (!Line || !live) { el.hidden = true; el.className = ""; return; }
+    el.hidden = false;
+    el.className = (think && !Line.end ? "think" : "") + (Line.end === "fade" ? " fade" : "");
+    const fill = el.firstElementChild, shim = el.lastElementChild, pct = (100 * Line.fill).toFixed(2) + "%";
+    fill.style.width = pct; fill.style.background = teamColor(Line.team);
+    shim.style.clipPath = `inset(0 0 0 ${Line.fill >= 1 ? "0" : pct})`;   // full and still thinking: the shimmer runs over the whole line
+    shim.style.setProperty("--shim", SK.tagColor(Line.team));
+    el.dataset.fill = Line.fill.toFixed(4); el.dataset.team = Line.team;
   }
   function act(action) {
     const st = App.st, ui = App.ui;
@@ -502,6 +632,7 @@
   // ---------- Navigation ----------
   const VIEWS = ["home", "setup", "settings", "lineup", "play", "units", "rules", "opponent", "match"];
   function show(v) {
+    if (Think.pending && !ticketLive(Think.pending)) stopWorker();   // Brief 034: leaving a match stops the bot's thinking
     if (App.view === "setup" && v !== "setup") { const sc = $("view-setup").querySelector(".scroll"); App.setupScroll = sc ? sc.scrollTop : 0; }   // Brief 030: kept when you come back
     if (v !== "setup" && App.personaSide) { App.personaSide = null; renderPersona(); }
     App.view = v;
@@ -1611,8 +1742,7 @@
     const dots = (t) => `<div class="dots" role="img" aria-label="${sideName(t)}: ${alive(t)} of ${count(t)} units on the field" style="justify-content:${t === "N" ? "flex-start" : "flex-end"}">${Array.from({ length: count(t) }, (_, i) => `<span style="${i < alive(t) ? `background:${LIGHT[t]}` : `border:1px solid ${LIGHT[t]};opacity:.6`}"></span>`).join("")}</div>`;
     let centre;
     if (st.phase === "play") {
-      const max = st.turn === 1 && st.toMove === st.first ? g.firstTurnCommand : g.command;
-      const n = Math.max(g.command, max), left = st.cmd;
+      const max = E.commandFor(st, st.toMove), n = Math.max(E.commandFor(st, st.toMove, "full"), max), left = st.cmd;   // Brief 035: the one Command reader
       centre = `<div class="squares" role="img" aria-label="${fmt(left)} of ${fmt(max)} Command left">${Array.from({ length: n }, (_, i) => {
         const bg = i + 1 <= left + EPS ? "var(--card)" : i < left ? "linear-gradient(to right, var(--card) 50%, rgba(248,249,245,.25) 50%)" : i < max ? "rgba(248,249,245,.25)" : "transparent";
         return `<span style="background:${bg}${i >= max ? ";border:1px dashed rgba(248,249,245,.18)" : ""}"></span>`;
@@ -1729,7 +1859,7 @@
     if (!sel || sel.hp <= 0) {
       let msg;
       if (st.phase === "over") msg = st.result.winner ? `${esc(st.names[st.result.winner])} wins · ${esc(say(st.result.how))}` : "Draw";
-      else if (isBot(st.toMove)) msg = `${ic("bot", 18)}<span>${esc(ui.botReason || "Thinking…")}</span>`;
+      else if (isBot(st.toMove)) msg = botBarLine(st);
       else msg = `Tap one of your units`;
       el.innerHTML = `<div class="muted" style="display:flex;align-items:center;gap:8px;font:500 14px/1.3 var(--body)">${msg}</div>`;
       return;
@@ -1779,7 +1909,7 @@
     if (!sel || sel.hp <= 0) {
       let msg;
       if (st.phase === "over") msg = st.result.winner ? `${esc(st.names[st.result.winner])} wins · ${esc(say(st.result.how))}` : "Draw";
-      else if (isBot(st.toMove)) msg = `${ic("bot", 18)}<span>${esc(ui.botReason || "Thinking…")}</span>`;
+      else if (isBot(st.toMove)) msg = botBarLine(st);
       else msg = `Tap a unit`;
       el.innerHTML = `<div class="ub-empty">${msg}</div>`;
       return;
@@ -2500,7 +2630,7 @@
     const c = App.ui.cover;
     if (!c) { if (App.view === "play") $("cover").hidden = true; return; }
     if (c.kind === "deploy") showCover(`<h2>${sideName(c.team)} deploys</h2><p>${sideName(E.foeOf(c.team))}, look away. ${sideName(c.team)} places its units without seeing the other side.</p><button class="btn" data-act="cover-ok">I'm ${sideName(c.team)}</button>`);
-    else if (c.kind === "start") showCover(`<h2>Both sides deployed</h2><p>${sideName(App.st.first)} moves first${App.match.opts.coin ? " (coin toss)" : ""}, with ${fmt(App.st.rs.game.firstTurnCommand)} Command on turn 1.</p><button class="btn" data-act="cover-ok">Show the field</button>`);
+    else if (c.kind === "start") showCover(`<h2>Both sides deployed</h2><p>${sideName(App.st.first)} moves first${App.match.opts.coin ? " (coin toss)" : ""}, with ${fmt(E.commandFor(App.st, App.st.first, "first"))} Command on turn 1.</p><button class="btn" data-act="cover-ok">Show the field</button>`);
   }
 
   function render() {
@@ -2514,7 +2644,7 @@
     ui.orientSet = true;
     if (App.st.phase !== "over") ui.lastMover = moverNow();
     if (!ui.sel) ui.spRow = false;   // Brief 026: the special row belongs to the tapped unit
-    renderTopbar(); renderBoard(); renderUnitbar(); renderActions(); renderSheet(); renderSide(); renderCover(); renderHint(); renderMenu();
+    renderTopbar(); renderBoard(); renderUnitbar(); updateTurnLine(); renderActions(); renderSheet(); renderSide(); renderCover(); renderHint(); renderMenu();
     renderLog();   // the log panel first: it changes the field's width
     if (ui.deployView) deployFit();
     applyZoom(); renderTag();
@@ -2639,10 +2769,13 @@
       what happened when a press seems to do nothing). Never saved with the match, never read by the rules. */
   const TRAIL = [];
   function trail(what) { TRAIL.push(new Date().toISOString().slice(11, 19) + " " + what); if (TRAIL.length > 40) TRAIL.shift(); }
+  const BOT_TURN_LOCKED = new Set(["move-confirm", "attack-confirm", "pull-confirm", "special-confirm", "sp-big", "sp-warm", "brace", "done", "swap", "undo", "end", "menu-surrender"]);
   async function onAction(a, el) {
     const ui = App.ui, st = App.st;
     if (App.view === "play" && st) trail(`${a}${el && el.dataset.target ? " → " + el.dataset.target : ""} (sel ${ui.sel || "-"}, sheet ${ui.sheet ? ui.sheet.kind : "-"}, armed ${ui.armed || "-"}, actions ${App.match ? App.match.actions.length : 0})`);
     if (a !== "end" && ui.confirmEnd) { ui.confirmEnd = false; if (App.view === "play") renderActions(); }
+    // Brief 034 §1.5: the screen stays live while the bot thinks, but nobody acts for the bot's side or ends its turn.
+    if (App.view === "play" && st && st.phase === "play" && isBot(st.toMove) && BOT_TURN_LOCKED.has(a)) return;
     switch (a) {
       case "go": {
         const to = el.dataset.to;
@@ -3242,6 +3375,6 @@
     if (spec) startWatch(spec, /[?&]fast=1/.test(location.search));
   }
   // For the build's screenshots only (a "?shots=1" link): lets a test script set up a position. Nothing reads it in play.
-  if (/[?&]shots=1/.test(location.search)) { window.GGShots = { App, render, act, show, rebuild, resetUi, onBoardTap, E, D, revealHex, beginDeploy, startMatch, onAction, Store, rematchOf, liveSummary, renderHome, undo, SP_WORDS, spWords, startRematch, setupNext, lineupNext, loadSetup, Squad, WT, settingsItems }; window.GGLogRow = logRow; }
+  if (/[?&]shots=1/.test(location.search)) { window.GGShots = { App, Think, botTick, updateTurnLine, render, act, show, rebuild, resetUi, onBoardTap, E, D, revealHex, beginDeploy, startMatch, onAction, Store, rematchOf, liveSummary, renderHome, undo, SP_WORDS, spWords, startRematch, setupNext, lineupNext, loadSetup, Squad, WT, settingsItems }; window.GGLogRow = logRow; }
   boot();
 })();

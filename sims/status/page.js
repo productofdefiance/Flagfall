@@ -112,6 +112,13 @@
     return '<div class="qrow">' + mark + '<span>' + esc(q.text) + "</span></div>";
   }
 
+  /** Brief 036 (F027-1): the lab key's expiry, from 30 days before the date. */
+  function renderLabKey(d) {
+    var k = d.labKey;
+    if (!k) return "";
+    return '<div class="qrow">' + pill(k.state === "expired" ? "broken" : "heads", k.state === "expired" ? "Lab key expired" : "Renew soon") + '<span>' + esc(k.text) + "</span></div>";
+  }
+
   function renderBuilds(d) {
     var B = d.builds || {}, bl = B.building || [], wl = B.waiting || [], ml = B.merged || [];
     var note = stateCounts(bl).map(function (s) { return countWord(s.state, s.n); });
@@ -260,7 +267,212 @@
       '<div class="foot">The key stays on this device, in this browser only. It expires after 90 days (the expiry you set on GitHub); then make a new one the same way. It can only work the jobs that already exist in the repository (start, stop or re-run them); it can\'t change the game, the flags or any setting.</div></section>';
   }
 
-  /** The whole page body for a board (the board.json object). ui: { button, note, setupOpen, hasKey, setupNote }. */
+  // ---------- Trends tab (Brief 037) ----------
+
+  /** The tab switch: Status (the board) and Trends. The choice lives in the page's address (#trends). */
+  function renderTabs(tab) {
+    return '<nav class="tabs" aria-label="Page"><div class="tin">' +
+      '<a href="#status" class="tab' + (tab === "trends" ? "" : " on") + '"' + (tab === "trends" ? "" : ' aria-current="page"') + ">Status</a>" +
+      '<a href="#trends" class="tab' + (tab === "trends" ? " on" : "") + '"' + (tab === "trends" ? ' aria-current="page"' : "") + ">Trends</a></div></nav>";
+  }
+  // One colour, one dash and one dot shape per format, so a line never relies on colour alone.
+  var LINE = [
+    { c: "#1f2421", dash: "", dot: "circle" },
+    { c: "#2f63a3", dash: "6 3", dot: "square" },
+    { c: "#a3201a", dash: "2 2", dot: "triangle" },
+    { c: "#6b4fa0", dash: "8 3 2 3", dot: "diamond" }
+  ];
+  function measureOf(t, key) { var ms = (t && t.measures) || []; for (var i = 0; i < ms.length; i++) if (ms[i].key === key) return ms[i]; return null; }
+  /** A value as shown: shares as 26.4%, means with two decimals, lab times as 897 ms. "–" for a gap (never 0). */
+  function fmtVal(m, x) {
+    if (x == null) return "–";
+    if (m.kind === "share") return pct(x);
+    if (m.kind === "ms") return Math.round(x) + " ms";
+    return (Math.round(x * 100) / 100).toFixed(2);
+  }
+  /** A change as shown: ▲ 4.1 (points, for shares), ▲ 0.42 (turns), ▲ 120 ms. */
+  function fmtDiff(m, d) {
+    if (!d || d.diff == null) return "";
+    var v = m.kind === "share" ? (Math.round(Math.abs(d.diff) * 1000) / 10).toFixed(1) : m.kind === "ms" ? Math.round(Math.abs(d.diff)) + " ms" : (Math.round(Math.abs(d.diff) * 100) / 100).toFixed(2);
+    return (d.diff > 0 ? "▲ " : d.diff < 0 ? "▼ " : "= ") + v;
+  }
+  function verdict(d, crossed) {
+    if (!d) return "";
+    if (d.real === null || d.real === undefined) return "lab machine";
+    return (d.real ? "real" : "noise") + (crossed ? " · game changed" : "");
+  }
+  function changeText(p) { return [p.change && p.change.rules ? "rule set " + p.change.rules : null, p.change && p.change.brain ? p.change.brain + " default" : null].filter(Boolean).join(", "); }
+  function seOfPoint(m, f) {
+    if (!f || f[m.key] == null) return null;
+    if (m.kind === "share") { var n = m.n === "decisive" ? f.decisive : f.games; return n ? Math.sqrt(f[m.key] * (1 - f[m.key]) / n) : null; }
+    if (m.kind === "mean") { var s = f[m.key + "_sd"], k = m.key === "first_contact" ? f.first_contact_n : f.games; return s != null && k ? s / Math.sqrt(k) : null; }
+    return null;
+  }
+
+  function renderTrendTiles(t) {
+    var vs = t.versions, last = vs[vs.length - 1], out = "";
+    var heads = (t.measures || []).filter(function (m) { return m.head; }).sort(function (a, b) { return a.head - b.head; });
+    heads.forEach(function (m) {
+      t.formats.forEach(function (f) {
+        var x = last.formats[f];
+        if (!x) return;
+        // A "same games" version shows the numbers (and the change) of the run it copies.
+        var src = last;
+        if (last.same) for (var i = vs.length - 1; i >= 0; i--) if (vs[i].version === last.same) { src = vs[i]; break; }
+        var dd = src.d && src.d[f], d = dd ? dd[m.key] : null;
+        var small = d ? fmtDiff(m, d) + " since " + dd.from + " · " + verdict(d, dd.crossed) : "No earlier version";
+        if (last.same) small += " (same games as " + last.same + ")";
+        out += '<div class="tile' + (d && d.real ? " real" : "") + '"><div class="tl">' + esc((m.short || m.label) + " · " + f) + '</div><div class="tb">' + esc(fmtVal(m, x[m.key])) +
+          '</div><div class="ts">' + esc(small) + "</div></div>";
+      });
+    });
+    return '<div class="tiles ttiles">' + out + "</div>";
+  }
+
+  function dotSvg(shape, x, y, c, title) {
+    var t = "<title>" + esc(title) + "</title>";
+    if (shape === "square") return '<rect x="' + (x - 3) + '" y="' + (y - 3) + '" width="6" height="6" fill="' + c + '">' + t + "</rect>";
+    if (shape === "triangle") return '<path d="M' + x + " " + (y - 4) + "L" + (x + 4) + " " + (y + 3) + "L" + (x - 4) + " " + (y + 3) + 'Z" fill="' + c + '">' + t + "</path>";
+    if (shape === "diamond") return '<path d="M' + x + " " + (y - 4) + "L" + (x + 4) + " " + y + "L" + x + " " + (y + 4) + "L" + (x - 4) + " " + y + 'Z" fill="' + c + '">' + t + "</path>";
+    return '<circle cx="' + x + '" cy="' + y + '" r="3.2" fill="' + c + '">' + t + "</circle>";
+  }
+  function r1(x) { return Math.round(x * 10) / 10; }
+
+  /** One small line chart for one measure: a line per format, versions in merge order, a dot per release run, a tick
+      for a "same games" version, a dashed marker where the rule set or default brain changes (the line across it is
+      dotted: a different game), and a band of ±2 standard errors around the latest point. Inline SVG, no library. */
+  function renderChart(t, key) {
+    var m = measureOf(t, key);
+    if (!m) return "";
+    var vs = t.versions, W = 360, H = 200, L = 38, R = 10, T = 30, B = 24;
+    var n = vs.length, step = n > 1 ? (W - L - R) / (n - 1) : 0;
+    var X = function (i) { return r1(n > 1 ? L + i * step : (L + W - R) / 2); };
+    var max = 0;
+    vs.forEach(function (p) { t.formats.forEach(function (f) { var x = p.formats[f] && p.formats[f][key]; if (x != null && x > max) max = x; }); });
+    var top;
+    if (m.kind === "share") top = Math.max(0.1, Math.ceil(max * 10 + 0.0001) / 10);
+    else { var mag = Math.pow(10, Math.floor(Math.log(Math.max(max, 1)) / Math.LN10)); top = Math.ceil(max / mag + 0.0001) * mag; }
+    var Y = function (v) { return r1(T + (H - T - B) * (1 - v / top)); };
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(m.label + ", version by version") + '">';
+    // Grid: 0, half and top.
+    [0, top / 2, top].forEach(function (g) {
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="#dfe3dc"/>' +
+        '<text x="' + (L - 4) + '" y="' + (Y(g) + 3.5) + '" text-anchor="end" class="ax">' + esc(m.kind === "share" ? Math.round(g * 100) + "%" : m.kind === "ms" ? Math.round(g) : (Math.round(g * 10) / 10)) + "</text>";
+    });
+    // Band: ±2 standard errors around the latest point with its own run, per format.
+    t.formats.forEach(function (f, fi) {
+      for (var i = n - 1; i >= 0; i--) {
+        if (vs[i].same || !vs[i].formats[f]) continue;
+        var se = seOfPoint(m, vs[i].formats[f]), v = vs[i].formats[f][key];
+        if (se == null || v == null) break;
+        var y1 = Y(Math.min(top, v + 2 * se)), y2 = Y(Math.max(0, v - 2 * se));
+        s += '<rect class="band" x="' + L + '" width="' + (W - R - L) + '" y="' + y1 + '" height="' + r1(y2 - y1) + '" fill="' + LINE[fi % 4].c + '" fill-opacity="0.1"/>';
+        break;
+      }
+    });
+    // Markers where the rule set or the default brain changes, labels staggered so neighbours never overlap.
+    var lastX = -99, row = 0;
+    vs.forEach(function (p, i) {
+      var label = [p.change && p.change.rules, p.change && p.change.brain].filter(Boolean).join(" · ");
+      if (!label) return;
+      row = X(i) - lastX < 44 ? (row + 1) % 3 : 0; lastX = X(i);
+      s += '<line class="mk" x1="' + X(i) + '" x2="' + X(i) + '" y1="' + (T - 2 - (2 - row) * 0) + '" y2="' + (H - B) + '" stroke="#5f6762" stroke-dasharray="3 3"/>' +
+        '<text x="' + X(i) + '" y="' + (9 + row * 9) + '" text-anchor="middle" class="mkt">' + esc(label) + "</text>";
+    });
+    // Lines and dots.
+    t.formats.forEach(function (f, fi) {
+      var st = LINE[fi % 4], prev = null;
+      vs.forEach(function (p, i) {
+        if (p.same) return;
+        var x = p.formats[f] ? p.formats[f][key] : null;
+        if (x == null) { prev = null; return; }
+        if (prev) {
+          var crossed = prev.p.rules !== p.rules || prev.p.brain !== p.brain;
+          s += '<line x1="' + X(prev.i) + '" y1="' + Y(prev.x) + '" x2="' + X(i) + '" y2="' + Y(x) + '" stroke="' + st.c + '" stroke-width="1.6"' +
+            (crossed ? ' stroke-dasharray="1.5 3" stroke-opacity="0.6"' : st.dash ? ' stroke-dasharray="' + st.dash + '"' : "") + "/>";
+        }
+        prev = { i: i, x: x, p: p };
+      });
+      vs.forEach(function (p, i) {
+        if (p.same) return;
+        var x = p.formats[f] ? p.formats[f][key] : null;
+        if (x == null) return;
+        s += dotSvg(st.dot, X(i), Y(x), st.c, p.version + " · " + f + " · " + fmtVal(m, x));
+      });
+    });
+    // The x-axis: a tick per version (a longer one for a "same games" version), the first and last labelled.
+    vs.forEach(function (p, i) {
+      s += '<line x1="' + X(i) + '" x2="' + X(i) + '" y1="' + (H - B) + '" y2="' + (H - B + (p.same ? 6 : 3)) + '" stroke="' + (p.same ? "#1f2421" : "#b8beb6") + '"' + (p.same ? ' class="same"' : "") + ">" +
+        (p.same ? "<title>" + esc(p.version + ": same games as " + p.same) + "</title>" : "") + "</line>";
+    });
+    if (n) {
+      s += '<text x="' + X(0) + '" y="' + (H - 6) + '" text-anchor="start" class="ax">' + esc(vs[0].version) + "</text>";
+      if (n > 1) s += '<text x="' + X(n - 1) + '" y="' + (H - 6) + '" text-anchor="end" class="ax">' + esc(vs[n - 1].version) + "</text>";
+    }
+    s += "</svg>";
+    var legend = '<div class="lgd">' + t.formats.map(function (f, fi) {
+      var st = LINE[fi % 4];
+      return '<span class="li"><svg aria-hidden="true" viewBox="0 0 26 10" class="sw"><line x1="1" y1="5" x2="25" y2="5" stroke="' + st.c + '" stroke-width="1.6"' + (st.dash ? ' stroke-dasharray="' + st.dash + '"' : "") + "/>" +
+        dotSvg(st.dot, 13, 5, st.c, f) + "</svg>" + esc(f) + "</span>";
+    }).join("") + "</div>";
+    return '<div class="chartbox" data-measure="' + esc(key) + '"><div class="ctitle">' + esc(m.label) + "</div>" + s + legend + "</div>";
+  }
+
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function dayText(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? Number(m[3]) + " " + MON[Number(m[2]) - 1] : ""; }
+  /** Every version, newest first: one row per version and format. The first column (version and format) stays put
+      while the numbers scroll sideways on a phone; the four headline measures come first. */
+  function renderTrendTable(t) {
+    var all = t.measures || [];
+    var ms = all.filter(function (m) { return m.head; }).sort(function (a, b) { return a.head - b.head; }).concat(all.filter(function (m) { return !m.head; }));
+    var vs = t.versions.slice().reverse();
+    var h = '<div class="tw ttab"><table><thead><tr><th scope="col" class="stk">Version</th>' +
+      ms.map(function (m) { return '<th scope="col" class="num">' + esc(m.short || m.label) + "</th>"; }).join("") + '<th scope="col" class="num">Games</th></tr></thead><tbody>';
+    vs.forEach(function (p) {
+      var fs = t.formats.filter(function (f) { return p.formats[f]; });
+      var ch = changeText(p);
+      fs.forEach(function (f, k) {
+        var dd = p.d && p.d[f];
+        var first = k === 0;
+        var vcell = first ? '<a class="b" href="' + esc(p.url || "#") + '" target="_blank" rel="noopener">' + esc(p.version) + "</a> " + '<span class="fmt">' + esc(f) + "</span>" +
+          sub(esc([dayText(p.date), p.build ? "Build " + p.build : null].filter(Boolean).join(" · "))) +
+          sub(esc([p.rules, p.brain].filter(Boolean).join(" · "))) +
+          (p.same ? sub(esc("same games as " + p.same)) : "") +
+          (ch ? '<div class="sub chg" data-change="' + esc(ch) + '">New: ' + esc(ch) + "</div>" : "") : '<span class="fmt">' + esc(f) + "</span>";
+        h += '<tr class="' + (first ? "vfirst" : "vnext") + (p.same ? " same" : "") + '"' + (first ? ' data-version="' + esc(p.version) + '"' : "") + '><td class="stk">' + vcell + "</td>";
+        ms.forEach(function (m) {
+          var d = dd ? dd[m.key] : null;
+          var real = !!(d && d.real);
+          var tip = d ? fmtDiff(m, d) + " since " + dd.from + " · " + verdict(d, dd.crossed) : "";
+          h += '<td class="num' + (real ? " real" : "") + '"' + (tip ? ' title="' + esc(tip) + '"' : "") + ">" + esc(fmtVal(m, p.formats[f][m.key])) + (real ? '<span class="rk">' + esc(d.diff > 0 ? " ▲" : " ▼") + "</span>" : "") + "</td>";
+        });
+        h += '<td class="num">' + esc(p.formats[f].games) + "</td></tr>";
+      });
+    });
+    return h + "</tbody></table></div>";
+  }
+
+  /** The Trends tab: the latest version's headline numbers, one chart per headline measure, and every version below. */
+  function renderTrends(d) {
+    var t = d.trends;
+    if (!t || !t.versions || !t.versions.length) {
+      return section("Trends", "No release runs yet", '<div class="empty">No release runs found in results/ yet.</div>');
+    }
+    var last = t.versions[t.versions.length - 1];
+    var heads = (t.measures || []).filter(function (m) { return m.head; }).sort(function (a, b) { return a.head - b.head; });
+    var real = t.versions.filter(function (p) { return !p.same; }).length;
+    var h = section("Latest · " + last.version, (last.same ? "same games as " + last.same + " · " : "") + "change since the previous version", renderTrendTiles(t) + '<div style="height:8px"></div>');
+    h += section("Charts", real + " release runs · " + t.versions.length + " versions",
+      '<div class="charts">' + heads.map(function (m) { return renderChart(t, m.key); }).join("") + "</div>" +
+      '<div class="foot">A dot is a release run (1,000 games per format). A dashed line marks a new rule set or default brain: the dotted stretch across it joins two different games, not drift. A tall tick on the axis is a version that played the same games as the one before. The shaded band is ±2 standard errors around the latest point. Bot times are on the lab\'s machines.</div>');
+    h += section("Every version", "newest first · tap a version to open its release run",
+      renderTrendTable(t) +
+      '<div class="foot"><b>Real or noise.</b> Each release run deals its own 1,000 games per format, so two versions never play the same games. A change from the previous version counts as <b>real</b> (bold) when it is more than twice the spread two such runs would show by chance (2 standard errors: about 4 points at 25%, 3 at 10%); smaller changes are noise. A change across a new rule set or default brain is a different game, not drift. With about 25 numbers per version, expect a real-looking change now and then by chance alone. Bot times are measured on the lab\'s machines, which differ from run to run: no noise test. A dash is a number the run didn\'t record.</div>' +
+      (t.unread && t.unread.length ? '<div class="foot">Not read: ' + esc(t.unread.map(function (u) { return u.id + " (" + u.why + ")"; }).join("; ")) + "</div>" : ""));
+    return h;
+  }
+
+  /** The whole page body for a board (the board.json object). ui: { button, note, setupOpen, hasKey, setupNote, tab }. */
   function renderApp(d, ui) {
     ui = ui || {};
     var head = '<header class="top"><div class="hin"><div><h1>Flagfall status</h1><div class="upd">Updated ' + esc(d.updatedText || "") + "</div></div>" +
@@ -268,7 +480,9 @@
       '<button type="button" class="btn dark" data-act="refresh"' + (ui.button ? " disabled" : "") + ">" + svg("refresh", null, 16) + esc(ui.button || "Refresh") + "</button></div>" +
       '<div class="hlinks">' + (ui.note ? '<span role="status">' + esc(ui.note) + "</span> " : "") +
       '<a href="#setup" data-act="setup">' + (ui.hasKey ? "Refresh settings" : "Set up one-tap rebuild") + "</a></div></div></div></header>";
-    return head + '<main class="mn">' + (ui.setupOpen ? renderSetup(ui) : "") + renderTiles(d) + renderQueue(d) +
+    // Brief 037: the tab switch. The Status tab is the board exactly as before.
+    if (ui.tab === "trends") return head + renderTabs("trends") + '<main class="mn">' + (ui.setupOpen ? renderSetup(ui) : "") + renderTrends(d) + "</main>";
+    return head + renderTabs("status") + '<main class="mn">' + (ui.setupOpen ? renderSetup(ui) : "") + renderTiles(d) + renderLabKey(d) + renderQueue(d) +
       '<div class="cols">' + renderBuilds(d) + '<div class="side">' + renderResults(d) + renderChats(d) + "</div></div>" +
       renderFlags(d, ui) + renderKey() + "</main>";
   }
@@ -315,7 +529,17 @@
     ".key{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 20px;padding-bottom:12px}.kitem{display:flex;flex-direction:column;align-items:flex-start;gap:4px}",
     ".steps{margin:0 0 12px;padding-left:20px;line-height:1.5}.steps li{margin-bottom:6px}",
     "#keybox{width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;border:1px solid #b8beb6;border-radius:10px;font:inherit;background:#fff}",
-    ".srow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.sbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #1f2421;background:#1f2421;color:#f8f9f5;font:inherit;font-weight:600;cursor:pointer}.sbtn.ghost{background:transparent;color:#1f2421}"
+    ".srow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.sbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #1f2421;background:#1f2421;color:#f8f9f5;font:inherit;font-weight:600;cursor:pointer}.sbtn.ghost{background:transparent;color:#1f2421}",
+    // Brief 037: the tab switch and the Trends tab.
+    ".tabs{background:#1f2421;padding:0 16px}.tin{max-width:1080px;margin:0 auto;display:flex;gap:4px}",
+    ".tab{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;color:#d5d9d2;text-decoration:none;font-family:'Barlow Condensed',system-ui,sans-serif;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;border-bottom:3px solid transparent}",
+    ".tab:hover{color:#f8f9f5}.tab.on{color:#f8f9f5;border-bottom-color:#f8f9f5}.tab:focus-visible{outline:2px solid #f8f9f5;outline-offset:-4px}",
+    ".ttiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.ttiles .tile{background:#fff}.tile.real{border-color:#1f2421;border-width:1.5px}.tile.real .ts{color:#1f2421;font-weight:600}",
+    ".charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.chartbox{min-width:0}.ctitle{font-weight:600;font-size:14px;margin-bottom:4px}",
+    ".chart{width:100%;height:auto;display:block}.chart .ax{font-size:10px;fill:#5f6762;font-family:'IBM Plex Sans',system-ui,sans-serif}.chart .mkt{font-size:9px;fill:#1f2421;font-weight:600;font-family:'IBM Plex Sans',system-ui,sans-serif}",
+    ".lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#5f6762;margin-top:2px}.li{display:inline-flex;align-items:center;gap:6px}.sw{width:26px;height:10px}",
+    ".ttab table{font-size:13px;width:auto}.ttab th{white-space:normal;padding-left:10px;min-width:52px;max-width:72px;vertical-align:bottom;line-height:1.15}.ttab td{padding:8px 0 8px 8px;white-space:nowrap}.ttab td.real{font-weight:700}",
+    ".ttab .stk{position:sticky;left:0;background:#f8f9f5;padding-left:0;padding-right:8px;z-index:1;white-space:normal;min-width:104px;max-width:118px;box-shadow:1px 0 0 #dfe3dc}.ttab .fmt{font-size:12px;color:#5f6762}.ttab .rk{font-size:10px}.ttab tr.vnext td{border-top:0}.ttab tr.same td{color:#5f6762}.ttab .chg{color:#1f2421;font-weight:600}"
   ].join("\n");
 
   // ---------- reading and rebuilding (no screen code here: the browser part passes callbacks) ----------
@@ -392,7 +616,10 @@
     try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
     var storage = null;
     try { storage = window.localStorage; } catch (e) { storage = null; }
-    var ui = { button: null, note: "", setupOpen: false, setupNote: "", hasKey: !!getKey(storage), openFlags: {} };
+    // Brief 037: the tab comes from the page's address, so a link to #trends opens the Trends tab.
+    function tabOf() { return String(window.location.hash || "") === "#trends" ? "trends" : "status"; }
+    var ui = { button: null, note: "", setupOpen: false, setupNote: "", hasKey: !!getKey(storage), openFlags: {}, tab: tabOf() };
+    window.addEventListener("hashchange", function () { var t = tabOf(); if (t !== ui.tab) { ui.tab = t; draw(); } });
     // Remember which flag rows are open, so a redraw (a newer board, every 5 minutes) doesn't close them.
     document.addEventListener("toggle", function (ev) {
       var el = ev.target;
@@ -441,7 +668,7 @@
     draw();
   }
 
-  var api = { renderApp: renderApp, refresh: refresh, readBoard: readBoard, dispatch: dispatch, newer: newer, getKey: getKey, setKey: setKey,
+  var api = { renderApp: renderApp, renderTrends: renderTrends, renderChart: renderChart, renderTabs: renderTabs, refresh: refresh, readBoard: readBoard, dispatch: dispatch, newer: newer, getKey: getKey, setKey: setKey,
     esc: esc, CSS: CSS, KEY_NAME: KEY_NAME, API: API, STATE_ORDER: STATE_ORDER, POLL_MS: POLL_MS, POLL_FOR_MS: POLL_FOR_MS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else {

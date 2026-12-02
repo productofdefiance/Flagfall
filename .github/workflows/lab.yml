@@ -41,22 +41,73 @@ permissions:
   issues: write
   actions: write
 
-# Brief 024: a new push to a pull request cancels its lab run for the older commit (queued or playing) and plays the
-# new one. Runs on main (the nightly chain, releases after a merge, hand starts) are never cancelled this way.
+# Brief 036 (F020-3, F022-7, F028-1): GitHub's own cancel-in-progress cancelled a playing run on every push to the pull
+# request, a Report push included, before any job could look at what the push changed. Now each pull request run has
+# a group of its own (no queue-time cancel), and the `gate` job decides from the push's own commits: a push that
+# changes studies/queue/, board/, sims/lab/ or releases/ (or a force push) cancels the older lab runs of that pull
+# request and plays; any other push starts nothing and leaves a playing run alone (sims/lab/cancel.js).
+# Runs on main (the nightly chain, releases after a merge, hand starts) keep one shared queue and are never cancelled.
 concurrency:
-  group: lab-${{ github.event.pull_request.number || 'main' }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.event_name == 'pull_request' && format('lab-pr-{0}-{1}', github.event.pull_request.number, github.run_id) || 'lab-main' }}
+  cancel-in-progress: false
 
 env:
   SITE: https://productofdefiance.github.io/Flagfall/
 
 jobs:
-  plan:
-    name: plan
+  # Brief 036: does this run play at all, and does it cancel the older lab runs of its pull request? Only pull request
+  # runs are gated; main and hand starts always go, as before.
+  gate:
+    name: gate
     # After night checks: only the scheduled (or hand-started) run on main, not a labelled pull request's.
     # Brief 027: never on a results-only pull request (head branch lab/**): its moved job orders touch studies/queue/,
     # but there is nothing to play. Every other job needs this one, so the whole run is skipped.
     if: (github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_branch == 'main')) && (github.event_name != 'pull_request' || !startsWith(github.event.pull_request.head.ref, 'lab/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      go: ${{ steps.decide.outputs.go || 'true' }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          filter: blob:none
+      - name: Does this push change what the lab plays?
+        id: decide
+        if: github.event_name == 'pull_request'
+        env:
+          ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node sims/lab/cancel.js --push --action "$ACTION" --before "$BEFORE" --after "$AFTER" | tee -a "$GITHUB_OUTPUT"
+          grep '^why=' "$GITHUB_OUTPUT" | tail -1 | sed 's/^why=/Lab gate: /' >> "$GITHUB_STEP_SUMMARY"
+      # A push that plays cancels the older lab runs of this pull request (queued or playing) and waits for them to
+      # wind down: their merge job sees the cancel and files nothing (Brief 036, part 1), so the orders are still queued.
+      - name: Cancel the older lab runs of this pull request
+        if: github.event_name == 'pull_request' && steps.decide.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          older() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lab.yml/runs?event=pull_request&branch=$HEAD_REF&per_page=100" \
+              --jq ".workflow_runs[] | select(.status != \"completed\" and .id < $GITHUB_RUN_ID) | .id" 2>/dev/null || true
+          }
+          ids=$(older)
+          [ -n "$ids" ] || { echo "No older lab run to cancel."; exit 0; }
+          for id in $ids; do echo "Cancelling lab run $id"; gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel" --silent || true; done
+          echo "Cancelled older lab runs: $ids" >> "$GITHUB_STEP_SUMMARY"
+          for _ in $(seq 1 90); do [ -z "$(older)" ] && exit 0; sleep 10; done
+          echo "::warning::An older lab run is still winding down after 15 minutes; this run goes ahead."
+
+  plan:
+    name: plan
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -291,7 +342,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.release == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     # Brief 031 (amendment 9): the same generated test list as `checks` and night checks (tools/run-tests.js), at
     # each test's release count, one machine per group, plus the replay hashes of every preset, the newest included.
     strategy:
@@ -416,8 +467,27 @@ jobs:
           mkdir -p release; cat release/check-*.txt > release/checks.txt 2>/dev/null || true
           [ -f release/hashes.txt ] || : > release/hashes.txt
           cat release/checks.txt
+      # Brief 036: did the run get cancelled (a newer push that changes what the lab plays, or by hand)?
+      - name: Was the run cancelled?
+        id: cancel
+        if: cancelled()
+        run: echo "cancelled=true" >> "$GITHUB_OUTPUT"
+      # Brief 036 (F022-7, F028-1): a cancelled run, or one in which no part finished, files nothing, moves no job order
+      # and commits nothing (the newer run, or the next one, plays the same orders). Failed parts: as before.
+      - name: File anything?
+        id: decide
+        if: always()
+        env:
+          CANCELLED: ${{ steps.cancel.outputs.cancelled || 'false' }}
+          PLAY1: ${{ needs.play.result }}
+          PLAY2: ${{ needs.play2.result }}
+        run: |
+          n=$(ls parts/*.jsonl 2>/dev/null | wc -l)
+          node sims/lab/cancel.js --merge --cancelled "$CANCELLED" --play "$PLAY1" --play2 "${PLAY2:-skipped}" --parts-done "$n" | tee -a "$GITHUB_OUTPUT"
+          if grep -q '^file=false' "$GITHUB_OUTPUT"; then { echo "## Lab run"; grep '^why=' "$GITHUB_OUTPUT" | tail -1 | sed 's/^why=//'; } >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Merge
         id: merge
+        if: steps.decide.outputs.file == 'true' && !cancelled()
         env:
           EV: ${{ github.event_name }}
           # both waves: a skipped second wave (one-go runs) counts as done
@@ -445,6 +515,7 @@ jobs:
           [ -z "$failed" ] || echo "failed=true" >> "$GITHUB_OUTPUT"
           { echo "## Lab run"; for d in $(cat written.txt release-written.txt 2>/dev/null); do echo; cat "$d/SUMMARY.md"; done; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: steps.decide.outputs.file == 'true' && !cancelled()
         with:
           name: run-folders
           path: |
@@ -452,14 +523,15 @@ jobs:
             /tmp/release-results/
           retention-days: 90
       - name: Post the release summary on the pull request
-        if: github.event_name == 'pull_request' && needs.plan.outputs.release == 'true'
+        if: github.event_name == 'pull_request' && needs.plan.outputs.release == 'true' && steps.decide.outputs.file == 'true' && !cancelled()
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
           KEY: ${{ needs.plan.outputs.key }}
           FAILED: ${{ steps.merge.outputs.failed }}
         run: |
-          d=$(head -1 release-written.txt)
+          d=$(head -1 release-written.txt 2>/dev/null || true)
+          [ -n "$d" ] && [ -f "$d/SUMMARY.md" ] || { echo "No release run folder was written: nothing to post."; exit 0; }
           { echo "**Release run for this version.** It is filed under \`results/\` after the merge, when it runs again on \`main\` with the same seeds (the same games)."; echo; cat "$d/SUMMARY.md"
             # Brief 031 (B2) and 031-2: the game key and the checks verdict, machine-readable. A later push with the
             # same game skips the run only if this one's checks passed; a failed one (checks, or machines that failed
@@ -468,13 +540,13 @@ jobs:
           } > comment.md
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md
       - name: Deliver to the pull request
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && steps.decide.outputs.file == 'true' && !cancelled()
         env:
           GH_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
         run: |
           bash sims/lab/deliver.sh branch "Lab - results for this pull request's job orders" "${{ github.event.pull_request.head.ref }}"
       - name: Deliver to main
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.decide.outputs.file == 'true' && !cancelled()
         env:
           GH_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
         run: |
@@ -526,7 +598,7 @@ jobs:
       # Brief 031-2 (last, after the results are delivered): a pull request's lab run goes red when its release checks
       # failed, so the pull request never looks green with a broken release run (the status board shows it as Broken).
       - name: Fail if the release checks failed
-        if: github.event_name == 'pull_request' && needs.plan.outputs.release == 'true'
+        if: github.event_name == 'pull_request' && needs.plan.outputs.release == 'true' && steps.decide.outputs.file == 'true' && !cancelled()
         run: |
           v=$(node sims/lab/release_files.js --comment-lines --key x --checks release/checks.txt | tail -1)
           echo "$v"; case "$v" in *"release-checks: passed"*) exit 0;; *) echo "The release checks failed: see the lab's comment on the pull request."; exit 1;; esac

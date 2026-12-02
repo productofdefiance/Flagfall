@@ -67,7 +67,9 @@ ok(!evaluate(night, build), "night-checks: still skipped on a build pull request
 ok(evaluate(night, ev("schedule")) && evaluate(night, ev("workflow_dispatch")), "night-checks: still runs at night and by hand");
 
 // 3. lab: no run on a results pull request; build pull requests, the nightly chain, hand starts and pushes unchanged.
-const lab = jobIf(wf("lab.yml"), "plan");
+// Brief 036: the condition moved to the `gate` job; the plan (and every job after it) needs the gate's go.
+const lab = jobIf(wf("lab.yml"), "gate");
+ok(jobIf(wf("lab.yml"), "plan") === "needs.gate.outputs.go == 'true'", "lab: the plan waits on the gate (Brief 036)");
 ok(!evaluate(lab, results), "lab: skipped on a results pull request");
 ok(evaluate(lab, build), "lab: still plans on a build pull request");
 ok(evaluate(lab, nightRun), "lab: still runs after main's night checks");
