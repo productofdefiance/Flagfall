@@ -7,7 +7,7 @@
    `briefs` (Brief 032) is stamped too: the version each brief got when it merged ({ "031": "v3.20.01" }), so a replay
    link labelled "v3.20.01+030" from a build's own lab run counts as the version brief 030 got once it has merged. */
 (function (root) {
-  const VERSION = { game: "v3.23.00+039", build: null, date: "2026-12-02", preview: "PR #104", briefs: {"031":"v3.20.01","032":"v3.20.02","030":"v3.21.00","031-2":"v3.21.00","034":"v3.22.00","036":"v3.22.00","037":"v3.22.00","035":"v3.22.01","037-2":"v3.22.01","036-2":"v3.22.01","037-3":"v3.22.01","033":"v3.23.00"} };
+  const VERSION = { game: "v3.23.00+039", build: null, date: "2026-12-04", preview: "PR #104", briefs: {"031":"v3.20.01","032":"v3.20.02","030":"v3.21.00","031-2":"v3.21.00","034":"v3.22.00","036":"v3.22.00","037":"v3.22.00","035":"v3.22.01","037-2":"v3.22.01","036-2":"v3.22.01","037-3":"v3.22.01","033":"v3.23.00","038":"v3.23.00"} };
   /** "Playtest board · v3.09.01 · Build 13 · Rules v3.6" (CLAUDE.md: the version, with the build in small type); a
       preview copy also says which pull request it is; an unstamped board says "dev". */
   VERSION.line = function (newestRules, V) {
