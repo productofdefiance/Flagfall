@@ -1,4 +1,4 @@
-STATUS · updated 3 Dec 2026, 3:54 pm ET
+STATUS · updated 3 Dec 2026, 3:57 pm ET
 
 VERSION
   On main: v3.23.00 · Build 31 · Rules v3.10 · brain10
@@ -34,7 +34,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    038 Release checks all report · PR #105 · Draft · checks running · not reviewed
+    038 Release checks all report · PR #105 · Ready · checks pass · not reviewed
     039 Attack ui · PR #104 · Ready · checks running · not reviewed
   Ready to start
     none
