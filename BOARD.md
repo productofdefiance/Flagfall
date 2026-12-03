@@ -1,4 +1,4 @@
-STATUS · updated 3 Dec 2026, 5:06 pm ET
+STATUS · updated 3 Dec 2026, 5:28 pm ET
 
 VERSION
   On main: v3.24.00 · Build 32 · Rules v3.10 · brain10
@@ -38,6 +38,7 @@ BUILDS
     none
   Ready to start
     012 Cavalry
+    040 Fort flag
   Waiting
     none
   Merged (last 3)
