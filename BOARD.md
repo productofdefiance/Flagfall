@@ -1,4 +1,4 @@
-STATUS · updated 3 Dec 2026, 4:16 pm ET
+STATUS · updated 3 Dec 2026, 4:23 pm ET
 
 VERSION
   On main: v3.23.00 · Build 31 · Rules v3.10 · brain10
@@ -49,6 +49,7 @@ CHATS
     FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?
     FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?
     FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec
+    FF Cavalry v3.23.00 - · getting Cavalry (brief 012) started: review 039, 038, red team on 012, then the build · opened 3 Dec
   Closed (last 5)
     FF Cavalry v3.21.00 - v3.23.00 · closed 3 Dec · 033, 034, 035, 036, 036-2, 037, 037-2, 037-3 merged (main v3.23.00, Brain 10)…
     FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…
