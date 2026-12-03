@@ -34,6 +34,17 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 31 — Brief 038 · Lab: a release run passes only when every release check reported (2026-12-04)
+
+Tooling, no rule, brain or screen change to the game (no game file touched, so no release run).
+
+**What the Editor will notice**
+- A release run whose check was cancelled or ran out of time is now posted as **failed**, naming the check: `regression hashes (no result: cancelled or timed out)`. Before, it was posted as passed.
+- The lab's run on a pull request turns red in that case, and so does a release run on `main` (new).
+- A later push with the same games no longer skips the release run because of such a "passed": the run is played again.
+- The run folder records the gap too (`tables/checks.csv` and the summary's Checks line), so `main`'s backlog plays the version again.
+- A passed release comment posted before this build is not believed: its game is played once more on the next lab run (no open pull request has one today).
+
 ## v3.23.00 · Build 31 — Brief 033 · Work cap (Brain 10) (2026-12-02)
 
 A new brain, no rule or screen change (rule set v3.10 stays the newest). Brain 10 becomes the default opponent.
