@@ -1,8 +1,8 @@
-STATUS · updated 3 Dec 2026, 5:59 am ET
+STATUS · updated 3 Dec 2026, 8:14 am ET
 
 VERSION
   On main: v3.23.00 · Build 31 · Rules v3.10 · brain10
-  Building: none
+  Building: 039 → YY · would be v3.24.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (3 Dec, 5:07 am ET)
@@ -18,6 +18,9 @@ TRENDS (release runs, last 3 versions)
   7v7 v3.23.00: turn limit 15.0% (first version of a new stretch) · first mover 47.3% (first version of a new stretch) · bot turn median 311 / worst 4,868 positions
 
 FLAGS (open, newest first)
+  ! F039-4 · ASK · 3 Dec · A special that kills shows "−9 · OUT" in the ink pill with the special's gold edge (no…
+  ! F039-2 · ASK · 3 Dec · §11.1 Medium: "the pause runs alongside". Built as: the next bot action starts at the…
+  ! F039-1 · ASK · 3 Dec · §5.1 says a number goes 38 below its unit "when above would sit on another unit that is…
     F033-6 · OPEN · 2 Dec · The lab posts a release run's checks as "passed" when a check never reported. A check…
     F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…
     F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…
@@ -27,17 +30,13 @@ FLAGS (open, newest first)
     F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…
     FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…
     FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
-    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…
-    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…
-  +6 older in FLAGS.md
+  +9 older in FLAGS.md
 
 BUILDS
   Building
-    none
+    039 Attack ui · PR #104 · Draft · checks running · not reviewed
   Ready to start
     038 Release checks all report
-    039 Attack ui
   Waiting
     012 Cavalry ← 038, 039
   Merged (last 3)
