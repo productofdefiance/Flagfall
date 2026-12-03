@@ -72,33 +72,106 @@ function releaseAdded(root, from, to) {
   try { return Object.assign({ id }, JSON.parse(git(root, ["show", `${to}:releases/${id}.json`]))); } catch (e) { return null; }
 }
 
-/** Brief 031-2: the release checks' verdict from their "name=outcome" lines (checks.txt, or the rows of
-    tables/checks.csv). { passed, failed: [names] }. No check at all is not a pass. */
-function checksVerdict(text) {
+/** Brief 038: the outcome written for an expected release check that never reported (cancelled, timed out, or its
+    machine never wrote its line), and how such a check is named in the verdict. */
+const NO_RESULT = "no_result";
+const noResultName = (n) => `${n} (no result: cancelled or timed out)`;
+/** Brief 038: the rows of the release-checks job's matrix in lab.yml: [{ name, cmd }]. The workflow is the one place
+    that says which machines a release run starts, so the expected list is read from it, never kept by hand. */
+function matrixChecks(ymlText) {
+  const m = /\n  release-checks:\n[\s\S]*?\n      matrix:\n        check:\n((?:          - \{[^\n]*\}\n)+)/.exec(String(ymlText || ""));
+  if (!m) return [];
+  return m[1].split("\n").filter(Boolean).map((l) => {
+    const name = /name:\s*"([^"]*)"/.exec(l), cmd = /cmd:\s*"([^"]*)"/.exec(l);
+    return { name: name ? name[1] : "", cmd: cmd ? cmd[1] : "" };
+  });
+}
+/** Brief 038: every check name a release run at `ref` should report, from the same sources that build its checks:
+    the release-checks matrix in lab.yml and the test list of tools/run-tests.js (each test's release level), both read
+    as they are at `ref` (the working tree when ref is omitted). The replay-hash row reports under its matrix name.
+    Returns null when `ref` predates the generated test list (Brief 031): nothing to check against. Throws when a
+    matrix row is neither the hashes nor one of run-tests.js's jobs (the two would have drifted). */
+function expectedChecks(root, ref) {
+  const RT = require(path.join(__dirname, "..", "..", "tools", "run-tests.js"));
+  let dir = root, tmp = null;
+  if (ref) {
+    const want = ["board/tests", "sims/lab", "sims/status", "tools", ".github"];
+    const have = git(root, ["ls-tree", "--name-only", ref, "--", ...want]).split("\n").filter(Boolean);
+    if (!have.includes("tools")) return null;
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ffexp-"));
+    cp.execSync(`git -C "${root}" archive "${ref}" ${have.map((h) => `"${h}"`).join(" ")} | tar -x -C "${tmp}"`);
+    dir = tmp;
+  }
+  try {
+    if (!fs.existsSync(path.join(dir, "tools", "run-tests.js"))) return null;
+    const rows = matrixChecks(fs.readFileSync(path.join(dir, ".github", "workflows", "lab.yml"), "utf8"));
+    if (!rows.length) throw new Error("lab.yml has no release-checks matrix");
+    const out = [];
+    for (const r of rows) {
+      if (r.cmd === "hashes") out.push(r.name);
+      else if (RT.JOBS.includes(r.cmd)) out.push(...RT.select("release", [r.cmd], dir).map((t) => t.name));
+      else throw new Error(`release-checks matrix row "${r.name}" runs "${r.cmd}", which is neither the hashes nor a run-tests.js job (${RT.JOBS.join(", ")})`);
+    }
+    return [...new Set(out)];
+  } finally { if (tmp) fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+/** Brief 031-2 and 038: the release checks' verdict from their "name=outcome" lines (checks.txt, or the rows of
+    tables/checks.csv). { passed, failed: [names], missing: [names], extra: [names] }. No check at all is not a pass.
+    With `expected` (expectedChecks), a run passes only when every expected check has a line and every line is
+    success: an expected check with no line is failed and named "<name> (no result: cancelled or timed out)"; a line
+    no one expected is listed in `extra` and fails the run only if its own outcome isn't success. */
+function checksVerdict(text, expected) {
   const cl = String(text || "").split("\n").map((l) => l.trim()).filter((l) => l && l !== "check,outcome")
     .map((l) => { const i = Math.max(l.lastIndexOf("="), l.lastIndexOf(",")); return [l.slice(0, i).replace(/^"|"$/g, ""), l.slice(i + 1)]; });
-  if (!cl.length) return { passed: false, failed: ["no check ran"] };
-  const failed = cl.filter(([, o]) => o !== "success").map(([n]) => n);
-  return { passed: !failed.length, failed };
+  const names = new Set(cl.map(([n]) => n));
+  const missing = expected ? expected.filter((n) => !names.has(n)) : [];
+  const extra = expected ? [...names].filter((n) => !expected.includes(n)) : [];
+  if (!cl.length && !missing.length) return { passed: false, failed: ["no check ran"], missing, extra };
+  const failed = cl.filter(([, o]) => o !== "success").map(([n, o]) => (o === NO_RESULT ? noResultName(n) : n)).concat(missing.map(noResultName));
+  const v = { passed: !failed.length, failed, missing, extra };
+  if (expected) v.expected = expected.length;
+  return v;
 }
-/** The two machine-readable lines of the lab's release comment on a pull request (hidden HTML comments). why: an
-    extra reason the run fails (machines that failed while playing). */
+/** Brief 038: the checks file with a "<name>=no_result" line added for each expected check that never reported, so
+    the run folder (tables/checks.csv, SUMMARY.md) and everything that reads it later record the gap. An unreadable
+    expected list (null or empty) adds one failed line: a run is never passed without knowing what it should have. */
+function completeChecks(text, expected) {
+  const t = String(text || "").replace(/\s*$/, "");
+  const add = !expected || !expected.length ? ["expected release checks (list could not be worked out)=failure"]
+    : checksVerdict(t, expected).missing.map((n) => `${n}=${NO_RESULT}`);
+  return (t ? t + "\n" : "") + add.map((l) => l + "\n").join("");
+}
+/** The machine-readable lines of the lab's release comment on a pull request (hidden HTML comments). why: an
+    extra reason the run fails (machines that failed while playing). Brief 038: a verdict judged against the expected
+    list adds "release-expected: N" (how many checks it expected), the mark the planner needs before it believes a
+    passed comment; unexpected lines get one visible sentence above. The checks line stays last. */
 function commentLines(key, verdict, why) {
   const failed = (verdict && verdict.failed ? verdict.failed : ["no check ran"]).concat(why ? [why] : []);
   const ok = verdict && verdict.passed && !why;
-  return `<!-- release-key: ${key} -->\n<!-- release-checks: ${ok ? "passed" : `failed (${failed.join(", ").replace(/-->/g, "")})`} -->`;
+  const extra = verdict && verdict.extra && verdict.extra.length ? `Check lines not in the expected list (reported, not counted against the run): ${verdict.extra.join(", ")}.\n\n` : "";
+  const exp = verdict && typeof verdict.expected === "number" ? `\n<!-- release-expected: ${verdict.expected} -->` : "";
+  return `${extra}<!-- release-key: ${key} -->${exp}\n<!-- release-checks: ${ok ? "passed" : `failed (${failed.join(", ").replace(/-->/g, "")})`} -->`;
 }
 /** The release runs posted on a pull request, from the lab's comment bodies, oldest first:
-    [{ key, passed }]. A comment with a key but no checks line (posted before Brief 031-2) is not a pass. */
+    [{ key, passed, verified }]. A comment with a key but no checks line (posted before Brief 031-2) is not a pass.
+    verified (Brief 038): its verdict was judged against the expected list (it carries "release-expected"). A passed
+    comment without it (posted before Brief 038) may hide a check that never reported: the planner doesn't believe it,
+    so its key is played once more; the status board still reads it as posted. */
 function postedRuns(bodies) {
   const out = [];
   for (const b of bodies || []) {
     const k = /<!-- release-key: ([0-9a-f]{16}) -->/.exec(b);
     if (!k) continue;
     const c = /<!-- release-checks: (passed|failed\b[^\n]*?) -->/.exec(b);
-    out.push({ key: k[1], passed: !!c && c[1] === "passed" });
+    out.push({ key: k[1], passed: !!c && c[1] === "passed", verified: /<!-- release-expected: \d+ -->/.test(b) });
   }
   return out;
+}
+/** The planner's reading of the posted runs (Brief 031-2, 038): keysDone holds the keys with a verified passed run;
+    keysFailed the other posted keys (failed, or passed before Brief 038), which are played again. */
+function planKeys(runs) {
+  const keysDone = [...new Set(runs.filter((r) => r.passed && r.verified).map((r) => r.key))];
+  return { keysDone, keysFailed: [...new Set(runs.filter((r) => !keysDone.includes(r.key)).map((r) => r.key))] };
 }
 /** The pull request's latest release run: "pass", "fail" or null (none posted). The status board reads it. */
 function latestRelease(bodies) {
@@ -204,7 +277,7 @@ function backlog(root, results, ref, waiting) {
 }
 
 module.exports = { GAME, SCREEN, KEYED, MAX_ATTEMPTS, classify, docsOnly, gameKey, decidePr, backlog, filed, pending, hashes, boardAt,
-  checksVerdict, commentLines, postedRuns, latestRelease };
+  checksVerdict, commentLines, postedRuns, latestRelease, planKeys, matrixChecks, expectedChecks, completeChecks, NO_RESULT };
 
 /** The lab's plan step: what this run plays, written to $GITHUB_OUTPUT.
     pr: { number, main, keysDone: [keys of runs posted on the pull request whose checks passed],
@@ -243,10 +316,8 @@ if (require.main === module) {
     if (opt.pr) {
       // The release runs posted on this pull request: each lab comment carries "release-key: <key>" and, since
       // Brief 031-2, "release-checks: passed|failed (...)". Only a key with a passed run counts as done.
-      const runs = postedRuns(prComments(opt.pr));
-      const keysDone = [...new Set(runs.filter((r) => r.passed).map((r) => r.key))];
-      pr = { number: opt.pr, main: typeof opt.main === "string" ? opt.main : "origin/main", keysDone,
-        keysFailed: [...new Set(runs.filter((r) => !r.passed && !keysDone.includes(r.key)).map((r) => r.key))] };
+      // Brief 038: a passed comment counts only if it was judged against the expected list.
+      pr = Object.assign({ number: opt.pr, main: typeof opt.main === "string" ? opt.main : "origin/main" }, planKeys(postedRuns(prComments(opt.pr))));
     }
     // main: release runs already waiting in open results pull requests count as filed (review F1).
     let waiting = null;
@@ -265,8 +336,25 @@ if (require.main === module) {
     console.log(JSON.stringify(out, null, 1));
   } else if (opt["comment-lines"]) {
     // The lab's release comment (Brief 031-2): the key and the checks verdict, from the gathered checks file.
+    // Brief 038: with --expected (the file --expected wrote), judged against the expected list.
     let text = ""; try { text = fs.readFileSync(opt.checks, "utf8"); } catch (e) { text = ""; }
-    console.log(commentLines(opt.key, checksVerdict(text), typeof opt.failed === "string" && opt.failed ? opt.failed : null));
+    let exp = null;
+    if (typeof opt.expected === "string") { try { exp = fs.readFileSync(opt.expected, "utf8").split("\n").map((l) => l.trim()).filter(Boolean); } catch (e) { exp = []; } }
+    const v = exp && !exp.length ? { passed: false, failed: ["the expected release checks could not be worked out"], expected: 0 } : checksVerdict(text, exp);
+    console.log(commentLines(opt.key, v, typeof opt.failed === "string" && opt.failed ? opt.failed : null));
+  } else if (opt.expected && !opt.checks) {
+    // Brief 038: the release checks a run at --at <commit> (default: the working tree) should report, one per line.
+    const list = expectedChecks(root, typeof opt.at === "string" ? opt.at : null);
+    if (!list) { console.error("No generated test list at that commit (before Brief 031): no expected list."); process.exit(1); }
+    console.log(list.join("\n"));
+  } else if (opt.complete) {
+    // Brief 038: add a no_result line to --checks for each expected check that never reported.
+    let text = ""; try { text = fs.readFileSync(opt.checks, "utf8"); } catch (e) { text = ""; }
+    let exp = []; try { exp = fs.readFileSync(opt.expected, "utf8").split("\n").map((l) => l.trim()).filter(Boolean); } catch (e) { exp = []; }
+    const out = completeChecks(text, exp);
+    fs.writeFileSync(opt.checks, out);
+    const v = checksVerdict(out, exp.length ? exp : null);
+    console.log(`Release checks: ${exp.length} expected, ${v.missing.length} missing before completion.` + (v.extra.length ? ` Not expected: ${v.extra.join(", ")}.` : ""));
   } else if (opt.main) console.log(JSON.stringify(backlog(root, path.resolve(typeof opt.results === "string" ? opt.results : path.join(root, "results"))), null, 1));
   else console.log(JSON.stringify(decidePr(root, opt.base || "origin/main", opt.head || "HEAD", null), null, 1));
 }

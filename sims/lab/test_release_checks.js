@@ -3,6 +3,8 @@
 /* Brief 031-2: a failed release run never counts as done. On a pull request, a key counts only when the lab comment
  * that carries it says its checks passed; on main, only a filed run whose checks passed counts (in the backlog, the
  * filed runs and the open results pull requests). Tried on scratch git histories, no network.
+ * Brief 038: a run passes only when every expected release check reported success; a check with no line (cancelled,
+ * timed out) is failed and named, and the planner believes a passed comment only if it was judged that way.
  * Run: node sims/lab/test_release_checks.js */
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), cp = require("child_process");
@@ -27,12 +29,70 @@ ok(cli === fail, "release_files.js --comment-lines prints the same lines", cli);
 const wf = fs.readFileSync(path.join(__dirname, "..", "..", ".github", "workflows", "lab.yml"), "utf8");
 ok(/release_files\.js --comment-lines --key "\$KEY" --checks release\/checks\.txt/.test(wf) && !/if \[ "\$FAILED" != "true" \]; then echo; echo "<!-- release-key/.test(wf), "lab.yml posts both lines on every release comment, passed or failed");
 ok(/name: Fail if the release checks failed[\s\S]*release-checks: passed/.test(wf), "lab.yml turns a pull request's lab run red when its release checks failed");
+ok(/release_files\.js --expected --at "\$SHA" > release\/expected\.txt/.test(wf) && /release_files\.js --complete --checks release\/checks\.txt --expected release\/expected\.txt/.test(wf), "038: lab.yml works out the expected checks at the commit played and records each missing one before anything reads the checks");
+ok(/--comment-lines --key "\$KEY" --checks release\/checks\.txt --expected release\/expected\.txt/.test(wf) && /--comment-lines --key x --checks release\/checks\.txt --expected release\/expected\.txt/.test(wf), "038: the comment and the red run both judge against the expected list");
+ok(/name: Fail if the release checks failed\n\s+if: needs\.plan\.outputs\.release == 'true' && steps/.test(wf), "038: a release run on main goes red too when its checks failed");
 
 // ---------- reading the comments ----------
 const body = (k, line) => `**Release run for this version.**\n\n**Checks:** ...\n\n<!-- release-key: ${k} -->${line ? `\n<!-- release-checks: ${line} -->` : ""}`;
 const runs = RF.postedRuns([body(K, "failed (test_rematch.js)"), "a person's comment mentioning release-key: " + K, body("fedcba9876543210", "passed"), body("1111111111111111", null)]);
-ok(JSON.stringify(runs) === JSON.stringify([{ key: K, passed: false }, { key: "fedcba9876543210", passed: true }, { key: "1111111111111111", passed: false }]),
+ok(JSON.stringify(runs) === JSON.stringify([{ key: K, passed: false, verified: false }, { key: "fedcba9876543210", passed: true, verified: false }, { key: "1111111111111111", passed: false, verified: false }]),
   "comments read one by one: a failed run, a passed run, and an old comment with no checks line (not a pass)", JSON.stringify(runs));
+
+// ---------- Brief 038: the expected list ----------
+const SIX = ["rules", "slow", "brains", "invariants", "board", "regression hashes"];
+const lines = (names, outcome) => names.map((n) => `${n}=${outcome || "success"}`).join("\n") + "\n";
+{
+  const v = RF.checksVerdict(lines(SIX), SIX);
+  ok(v.passed && !v.failed.length && !v.extra.length, "038: all six lines present, all success: passed");
+  const v5 = RF.checksVerdict(lines(SIX.slice(0, 5)), SIX);
+  ok(!v5.passed && JSON.stringify(v5.failed) === JSON.stringify(["regression hashes (no result: cancelled or timed out)"]), "038: five lines, regression hashes missing: failed, named with \"(no result: cancelled or timed out)\"", JSON.stringify(v5.failed));
+  const vc = RF.checksVerdict(lines(SIX.slice(0, 4)) + "board=cancelled\nregression hashes=timed_out\n", SIX);
+  ok(!vc.passed && JSON.stringify(vc.failed) === JSON.stringify(["board", "regression hashes"]), "038: a line cancelled or timed_out: failed (as before), named", JSON.stringify(vc.failed));
+  const vx = RF.checksVerdict(lines(SIX) + "test_new.js=success\n", SIX);
+  ok(vx.passed && JSON.stringify(vx.extra) === JSON.stringify(["test_new.js"]), "038: an extra unknown line, all expected present and success: passed, the extra listed");
+  const vxf = RF.checksVerdict(lines(SIX) + "test_new.js=failure\n", SIX);
+  ok(!vxf.passed && vxf.failed[0] === "test_new.js", "038: an extra line that failed still fails the run (every line must be success)");
+  ok(!RF.checksVerdict("", SIX).passed && RF.checksVerdict("", SIX).failed.length === 6, "038: nothing reported: all six named as missing");
+  // completion: the run folder records the gap, and later readers (no expected list) see the same failure
+  const done = RF.completeChecks(lines(SIX.slice(0, 5)), SIX);
+  ok(/regression hashes=no_result\n$/.test(done) && JSON.stringify(RF.checksVerdict(done).failed) === JSON.stringify(v5.failed) && RF.checksVerdict(done, SIX).missing.length === 0,
+    "038: the completed checks file carries a no_result line, read the same way with or without the expected list");
+  ok(RF.completeChecks(lines(SIX), SIX) === lines(SIX), "038: a complete run's checks file is left as it was");
+  ok(!RF.checksVerdict(RF.completeChecks(lines(SIX), []), null).passed && !RF.checksVerdict(RF.completeChecks(lines(SIX), null), null).passed, "038: an expected list that couldn't be worked out fails the run");
+  // the comment
+  ok(RF.commentLines(K, v) === `<!-- release-key: ${K} -->\n<!-- release-expected: 6 -->\n<!-- release-checks: passed -->`, "038: a complete passing run: the same passed line, plus how many checks it expected", RF.commentLines(K, v));
+  const c5 = RF.commentLines(K, v5);
+  ok(/<!-- release-checks: failed \(regression hashes \(no result: cancelled or timed out\)\) -->$/.test(c5), "038: the comment names the missing check", c5);
+  ok(/^Check lines not in the expected list \(reported, not counted against the run\): test_new\.js\./.test(RF.commentLines(K, vx)) && /release-checks: passed -->$/.test(RF.commentLines(K, vx)), "038: an extra line is reported in the comment's visible text; the checks line stays last");
+}
+{ // The CLI the workflow calls (gather, comment, red run).
+  const c5 = RF.commentLines(K, RF.checksVerdict(lines(SIX.slice(0, 5)), SIX));
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "ffrc038-"));
+  fs.writeFileSync(path.join(d, "checks.txt"), lines(SIX.slice(0, 5))); fs.writeFileSync(path.join(d, "expected.txt"), SIX.join("\n") + "\n");
+  const rf = path.join(__dirname, "release_files.js"), run = (a) => cp.execFileSync("node", [rf].concat(a), { encoding: "utf8" }).trim();
+  const before = run(["--comment-lines", "--key", K, "--checks", path.join(d, "checks.txt"), "--expected", path.join(d, "expected.txt")]);
+  run(["--complete", "--checks", path.join(d, "checks.txt"), "--expected", path.join(d, "expected.txt")]);
+  const after = run(["--comment-lines", "--key", K, "--checks", path.join(d, "checks.txt"), "--expected", path.join(d, "expected.txt")]);
+  ok(before === c5 && after === c5, "038: release_files.js --comment-lines --expected prints the same lines, before and after --complete", after);
+  console.log(`      example comment lines for a run whose hashes never reported:\n      ${after.split("\n").join("\n      ")}`);
+  fs.writeFileSync(path.join(d, "empty.txt"), "");
+  ok(/release-checks: failed \(the expected release checks could not be worked out\)/.test(run(["--comment-lines", "--key", K, "--checks", path.join(d, "checks.txt"), "--expected", path.join(d, "empty.txt")])), "038: --comment-lines with an empty expected list fails");
+  fs.rmSync(d, { recursive: true, force: true });
+}
+{ // The expected list is the release-check matrix: a check added to one and not the other fails here.
+  const RT = require(path.join(__dirname, "..", "..", "tools", "run-tests.js"));
+  const rows = RF.matrixChecks(fs.readFileSync(path.join(__dirname, "..", "..", ".github", "workflows", "lab.yml"), "utf8"));
+  const cmds = rows.map((r) => r.cmd);
+  ok(rows.length >= 2 && cmds.every((c) => c === "hashes" || RT.JOBS.includes(c)), `038: every release-check matrix row is the hashes or a run-tests.js job (${cmds.join(", ")})`);
+  ok(RT.JOBS.every((j) => cmds.includes(j)) && cmds.filter((c) => c === "hashes").length === 1, `038: every run-tests.js job (${RT.JOBS.join(", ")}) and the hashes have a machine in the matrix`);
+  const root = path.join(__dirname, "..", ".."), exp = RF.expectedChecks(root);
+  const want = RT.select("release", RT.JOBS, root).map((t) => t.name).concat(rows.filter((r) => r.cmd === "hashes").map((r) => r.name));
+  ok(JSON.stringify([...exp].sort()) === JSON.stringify([...new Set(want)].sort()) && exp.includes("regression hashes"), `038: the expected list equals the matrix's checks (${exp.length} names, regression hashes included)`);
+  ok(want.length === new Set(want).size, "038: no two release checks share a name (a shared name would hide a missing one)");
+  let threw = false; try { RF.matrixChecks("x"); } catch (e) { threw = true; }
+  ok(!threw && !RF.matrixChecks("x").length, "038: a workflow with no release-checks matrix gives no rows (expectedChecks then fails closed)");
+}
 
 // ---------- a scratch history ----------
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ffrc-git-"));
@@ -52,19 +112,26 @@ g("checkout", "-qb", "b030"); write("board/watch.js", "// changed\n"); g("add", 
 write("board/tests/test_rematch.js", "// fixed comment\n"); g("add", "-A"); g("commit", "-qm", "fix the test (same game key)");
 const key = RF.gameKey(tmp, "HEAD");
 const planWith = (bodies) => {
-  const r = RF.postedRuns(bodies), done = [...new Set(r.filter((x) => x.passed).map((x) => x.key))];
   const cwd = process.cwd(); process.chdir(tmp);
-  try { return RF.plan(tmp, path.join(tmp, "results"), { number: 1, main: "main", keysDone: done, keysFailed: r.filter((x) => !x.passed && !done.includes(x.key)).map((x) => x.key) }); }
+  try { return RF.plan(tmp, path.join(tmp, "results"), Object.assign({ number: 1, main: "main" }, RF.planKeys(RF.postedRuns(bodies)))); }
   finally { process.chdir(cwd); }
 };
-const p1 = planWith([body(key, "failed (test_rematch.js)")]);
+// Since Brief 038 every comment the lab posts carries release-expected; body() alone is a comment from before it.
+const body38 = (k, line) => body(k, null) + `\n<!-- release-expected: 6 -->\n<!-- release-checks: ${line} -->`;
+const p1 = planWith([body38(key, "failed (test_rematch.js)")]);
 ok(p1.release && p1.why.endsWith(`a release run with key ${key} exists but its checks failed: re-checking`), `PR: a key whose only run failed is planned again — why: "${p1.why}"`);
-const p2 = planWith([body(key, "passed")]);
+const p2 = planWith([body38(key, "passed")]);
 ok(!p2.release && /finished release run with key/.test(p2.why), `PR: a key with a passed run is skipped, as before — why: "${p2.why}"`);
-const p3 = planWith([body(key, "failed (test_rematch.js)"), body(key, "passed")]);
+const p3 = planWith([body38(key, "failed (test_rematch.js)"), body38(key, "passed")]);
 ok(!p3.release, `PR: a key with one failed and one passed run is skipped — why: "${p3.why}"`);
 const p4 = planWith([body(key, null)]);
 ok(p4.release && /checks failed: re-checking/.test(p4.why), "PR: a comment with no checks line (posted before 031-2) does not count either");
+const p5 = planWith([body38(key, "failed (regression hashes (no result: cancelled or timed out))")]);
+ok(p5.release && /checks failed: re-checking/.test(p5.why), "038: PR: a key whose only posted run lacks a check is not skipped");
+const p6 = planWith([body(key, "passed")]);
+ok(p6.release && /checks failed: re-checking/.test(p6.why), "038: PR: a passed comment from before Brief 038 (no release-expected) is not believed: played once more");
+const p7 = planWith([body(key, "passed"), body38(key, "passed")]);
+ok(!p7.release, "038: PR: once played again, the new complete passed run is skipped");
 const p0 = planWith([]);
 ok(p0.release && !/re-checking/.test(p0.why), `PR: no run posted yet: planned, as before — why: "${p0.why}"`);
 console.log(`      the three why lines:\n      1. ${p1.why}\n      2. ${p2.why}\n      3. ${p3.why}`);

@@ -59,11 +59,27 @@ None to play. In the Report, one example of the new comment line for a run with 
 *Filled in by Claude Code.*
 
 - **What's in:**
+  - **Where the expected list comes from:** the `release-checks` matrix in `.github/workflows/lab.yml` plus each machine's tests from `tools/run-tests.js` (release level), both read as they are at the commit played (`expectedChecks` in `sims/lab/release_files.js`). 56 names today.
+  - **Missing = failed.** `checksVerdict(text, expected)` passes only when every expected check has a line and every line is `success`. A missing one is named `<name> (no result: cancelled or timed out)`. An unexpected line is listed and fails the run only if its own outcome isn't success. An expected list that can't be worked out fails the run (fail closed).
+  - **Everywhere it's read.** The merge job's "Gather the release checks" step works out the list and adds a `<name>=no_result` line for each check that never reported. From then on every reader sees the gap: the comment (machine line and visible text), the pull request's red lab run, the run folder (`tables/checks.csv` and the Checks line in `SUMMARY.md`), and `main`'s backlog (`filed`, `pending`), which plays the version again and leaves it Broken after two tries (031-2).
+  - **The planner's skip.** On a pull request, a key counts as done only with a passed comment judged against the list (`planKeys`).
+  - **Old comments (point 4).** A passed comment from before this build carries no `release-expected` line, so it isn't believed and its key is played once more. **Open pull requests touched: none.** #85 has merged; the only open one, #104 (039 UI), has no release comment.
+  - Example comment lines for a run whose hashes never reported:
+    ```
+    <!-- release-key: 0123456789abcdef -->
+    <!-- release-expected: 56 -->
+    <!-- release-checks: failed (regression hashes (no result: cancelled or timed out)) -->
+    ```
+    The summary above them reads `**Checks:** FAILED: regression hashes (no result: cancelled or timed out)`.
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - The brief assumes six lines (one per machine). `checks.csv` actually has one line per test: 56 at the moment, plus `regression hashes`. The expected list follows the real names. The brief's six-line cases are tested as written.
+  - A complete passing comment gets one more **hidden** line, `<!-- release-expected: N -->`. The visible text and the `release-checks: passed` line are unchanged. Without it, the planner can't tell a new pass from an old, unchecked one (point 4).
+  - A release run on `main` now turns its lab run red when its checks failed, matching the pull request side (point 3). The board doesn't read it yet: see F038-2.
+  - Checked against real filed runs: the list rebuilt at each run's own commit matches v3.23.00 exactly (56 of 56, passed). It finds `regression hashes` missing in v3.21.00 and v3.22.01 (also v3.20.01). Those runs stay judged as filed: see F038-1.
+- **Checks run and results (paste regression hashes):** quick `rules` job 39 of 39 pass (session run). `test_release_checks.js` 47 of 47 pass (new 038 cases: six present, five with the hashes missing, cancelled and timed_out, an unknown extra line, expected list equals the matrix, the planner's skip and no-skip, old comments, CLI). `run-tests.js --check` passes. No game file changed (`git diff main -- board/` is empty), so I skipped the regression hashes and the slow, brains, invariants and board jobs locally. No release run for this build.
+- **Baseline table (rule changes only):** n/a.
+- **Bot minimum (met / not met, with numbers):** n/a (nothing the bot does changes).
+- **Settings review (brain builds only):** n/a.
+- **Known gaps:** the planner believes a comment's `release-expected` line without re-checking its count (only the lab's own comments are read, so a hand-written one can't fake it). Runs filed on `main` before this build keep their old verdict (F038-1).
+- **Flags closed / opened:** closed F033-6. Opened F038-1 (the three old runs with no hashes line) and F038-2 (the board doesn't show `main`'s release verdict).
+- **Pull request:** branch `claude/gracious-johnson-2s5lt2`; link in the chat reply.
