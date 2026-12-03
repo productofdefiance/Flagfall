@@ -82,4 +82,4 @@ None to play. In the Report, one example of the new comment line for a run with 
 - **Settings review (brain builds only):** n/a.
 - **Known gaps:** the planner believes a comment's `release-expected` line without re-checking its count (only the lab's own comments are read, so a hand-written one can't fake it). Runs filed on `main` before this build keep their old verdict (F038-1).
 - **Flags closed / opened:** closed F033-6. Opened F038-1 (the three old runs with no hashes line) and F038-2 (the board doesn't show `main`'s release verdict).
-- **Pull request:** branch `claude/gracious-johnson-2s5lt2`; link in the chat reply.
+- **Pull request:** #105 (https://github.com/productofdefiance/Flagfall/pull/105), branch `claude/gracious-johnson-2s5lt2`.
