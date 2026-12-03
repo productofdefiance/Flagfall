@@ -1,12 +1,13 @@
-STATUS · updated 3 Dec 2026, 1:24 am ET
+STATUS · updated 3 Dec 2026, 5:59 am ET
 
 VERSION
   On main: v3.23.00 · Build 31 · Rules v3.10 · brain10
   Building: none
 
 RESULTS (last 24 hours)
-  Nightly checks: pass (2 Dec, 12:41 am ET)
+  Nightly checks: pass (3 Dec, 5:07 am ET)
   Queue: clear
+  nightly v3.23.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 3 Dec
   same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec
   release v3.23.00 · 5v5 25.5% · 7v7 15.0% on the turn limit · 2 Dec
   release v3.22.01 · 5v5 23.9% · 7v7 16.2% on the turn limit · 2 Dec
@@ -38,7 +39,7 @@ BUILDS
     038 Release checks all report
     039 Attack ui
   Waiting
-    012 Cavalry ← 038
+    012 Cavalry ← 038, 039
   Merged (last 3)
     033 Work cap · v3.23.00 · 2 Dec
     037-3 Trends checks read a frozen back-fill · 2 Dec
