@@ -1,4 +1,4 @@
-STATUS · updated 3 Dec 2026, 4:59 pm ET
+STATUS · updated 3 Dec 2026, 5:06 pm ET
 
 VERSION
   On main: v3.24.00 · Build 32 · Rules v3.10 · brain10
@@ -15,8 +15,8 @@ RESULTS (last 24 hours)
   nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec
 
 TRENDS (release runs, last 3 versions)
-  5v5 v3.23.00: turn limit 25.5% (first version of a new stretch) · first mover 36.2% (first version of a new stretch) · bot turn median 220 / worst 2,946 positions
-  7v7 v3.23.00: turn limit 15.0% (first version of a new stretch) · first mover 47.3% (first version of a new stretch) · bot turn median 311 / worst 4,868 positions
+  5v5 v3.24.00 (same games as v3.23.00): turn limit 25.5% (first version of a new stretch) · first mover 36.2% (first version of a new stretch) · bot turn median 220 / worst 2,946 positions
+  7v7 v3.24.00 (same games as v3.23.00): turn limit 15.0% (first version of a new stretch) · first mover 47.3% (first version of a new stretch) · bot turn median 311 / worst 4,868 positions
 
 FLAGS (open, newest first)
   ! F039-4 · ASK · 3 Dec · A special that kills shows "−9 · OUT" in the ink pill with the special's gold edge (no…
