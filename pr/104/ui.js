@@ -34,22 +34,29 @@
   // ---------- Outcome bar ----------
   /** The outcome bar's segments from the engine's damage cases ([[damage, chance], ...] in dieCases order): one slot
       per case; neighbours with the same damage merge (their slots and chances add up). A segment that reaches `killAt`
-      (the target's HP, or a held flag's pool) kills. Opacity rises with damage: 0.25 for the smallest, 1 for the largest. */
-  function outcomeSegments(cases, killAt) {
-    const segs = [];
+      (the target's HP, or a held flag's pool) kills. Opacity rises with damage: 0.25 for the smallest, 1 for the largest.
+      `cap` (the Editor, 4 Dec): the HP the target has left as shown; each segment's `shown` number never exceeds it
+      (display only: `dmg` and `kills` stay the engine's, so the kill chance is unchanged). Neighbours merge on `shown`. */
+  function outcomeSegments(cases, killAt, cap) {
+    const hasCap = cap !== undefined && cap !== null, segs = [];
     for (const [dmg, p] of cases) {
+      const shown = hasCap ? Math.min(dmg, Math.max(0, cap)) : dmg;
+      const kills = killAt !== undefined && killAt !== null && dmg >= killAt - 1e-9;
       const last = segs[segs.length - 1];
-      if (last && Math.abs(last.dmg - dmg) < 1e-9) { last.slots += 1; last.p += p; }
-      else segs.push({ dmg, p, slots: 1 });
+      if (last && Math.abs(last.shown - shown) < 1e-9 && last.kills === kills) { last.slots += 1; last.p += p; }
+      else segs.push({ dmg, shown, p, slots: 1, kills });
     }
-    const levels = [...new Set(segs.map((s) => s.dmg))].sort((a, b) => a - b);
+    const levels = [...new Set(segs.map((s) => s.shown))].sort((a, b) => a - b);
     for (const s of segs) {
-      const i = levels.indexOf(s.dmg);
+      const i = levels.indexOf(s.shown);
       s.opacity = levels.length > 1 ? 0.25 + (0.75 * i) / (levels.length - 1) : 1;
-      s.kills = killAt !== undefined && killAt !== null && s.dmg >= killAt - 1e-9;
     }
     return segs;
   }
+  /** The HP a unit has left as the panels show it: its own HP, or for a flag holder the pool it shares with its flag. */
+  function hpLeft(st, u) { const sp = E.isHolder(st, u) ? E.poolSplit(st, u.team) : null; return sp ? sp.pool : E.hpShown(st, u); }
+  /** A damage number as shown: never more than the HP left. */
+  const capShown = (dmg, left) => Math.min(dmg, Math.max(0, left));
   /** One decimal, as the bar shows chances: 0.02778 → "2.8%". */
   const pct1 = (p) => `${(Math.round(p * 1000) / 10).toFixed(1)}%`;
 
@@ -149,7 +156,7 @@
       reach, from: u.hex, to: t.hex, cost: g.attackCost,
       attacker: { uid: u.uid, team: u.team, name: aName, hp: E.hpShown(st, u), maxHp: u.maxHp, stats: aStats },
       target: { uid: t.uid, team: t.team, name: tName, hp: E.hpShown(st, t), maxHp: t.maxHp, stats: tStats },
-      segments: outcomeSegments(a.cases, a.effHp), pooled: !!a.pooled, rows
+      segments: outcomeSegments(a.cases, a.effHp, hpLeft(st, t)), pooled: !!a.pooled, rows
     };
   }
 
@@ -194,7 +201,7 @@
     }
     const why = h0.why || (kind === "arcHit" ? `${plural(p.hits.length, "enemy", "enemies")} in the arc.` : kind === "skewer" ? (p.hits.length > 1 ? `${unitName(st, E.unitByUid(st, p.hits[1].uid))} is behind ${unitName(st, t)}.` : `Nobody behind ${unitName(st, t)}: a single hit.`) : "No dice: exactly this much.");
     pv.rows.unshift({ icon: "special", name: `${p.name} ${mults.map(multText).join(" / ")}`, means: specialAbout(st.rs, kind), why, special: true });
-    pv.special = { kind, name: p.name, arc: p.arc, mult: mults.length === 1 && h0.mult !== 1 ? h0.mult : null, str: h0.detail.str, strAfter: h0.detail.strAfter, extra: p.hits.slice(1).map((h) => { const x = E.unitByUid(st, h.uid); return { uid: x.uid, team: x.team, name: unitName(st, x), hp: E.hpShown(st, x), maxHp: x.maxHp, dmg: h.dmg, kills: h.kills }; }) };
+    pv.special = { kind, name: p.name, arc: p.arc, mult: mults.length === 1 && h0.mult !== 1 ? h0.mult : null, str: h0.detail.str, strAfter: h0.detail.strAfter, extra: p.hits.slice(1).map((h) => { const x = E.unitByUid(st, h.uid); return { uid: x.uid, team: x.team, name: unitName(st, x), hp: E.hpShown(st, x), maxHp: x.maxHp, dmg: h.dmg, shown: capShown(h.dmg, hpLeft(st, x)), kills: h.kills }; }) };
     return pv;
   }
 
@@ -221,7 +228,7 @@
       if (d.home && d.home.amount) mods.push({ key: "hex", label: d.home.keeper ? "Keeper at home" : "Goal zone", val: minus(d.home.amount) });
       if (parryFires && parryBy && parryBy.uid === x.uid) mods.push({ key: "parry", label: "Parry", val: fmt(p.parry.amount), red: true });
       const kc = i === 0 && h.kills && !removesMe ? E.killConsequences(st, u.uid, t.uid, { special: true }) : null;
-      return { uid: x.uid, team: x.team, name: unitName(st, x), hp: E.hpShown(st, x), maxHp: x.maxHp, dmg: h.dmg, kills: !!h.kills, mods, pills: kc || [] };
+      return { uid: x.uid, team: x.team, name: unitName(st, x), hp: E.hpShown(st, x), maxHp: x.maxHp, dmg: h.dmg, shown: capShown(h.dmg, hpLeft(st, x)), kills: !!h.kills, mods, pills: kc || [] };
     });
     const notes = [];
     if (p.evade && !h0.kills && !removesMe) notes.push({ key: "evade", text: p.evade.hexes ? `Evade ${p.evade.hexes}: ${fmt(p.evade.stam)} Stamina left after this special, up to ${plural(p.evade.hexes, "hex")}` : `Evade 0: ${say(p.evade.reason || "No legal step")}` });
@@ -257,7 +264,7 @@
       from: u.hex, to: E.fieldOf(st).FLAG[foe], cost: st.rs.game.attackCost,
       attacker: { uid: u.uid, team: u.team, name: unitName(st, u), hp: E.hpShown(st, u), maxHp: u.maxHp, stats: aStats },
       target: { flag: true, team: foe, name: `${sideName(foe)} flag`, hp: left, maxHp: max, stats: fStats },
-      segments: outcomeSegments(pull.cases, left)
+      segments: outcomeSegments(pull.cases, left, left)
     };
   }
 
@@ -357,6 +364,6 @@
   /** The dark pill after an attack or pull (§6): only the dice, "Dice 7" (two dice) or "Die 4" (one). */
   const diceToast = (st, die) => `${st.rs.switches && st.rs.switches.dice2d6 ? "Dice" : "Die"} ${die}`;
 
-  const api = { lineKind, diceToast, BOT_THINKING_WORDS, botThinking, botReasonShown, planLeft, turnFill, specialSheet, phoneSpecialStats, pullPreview, specialAbout, specialNote, specialPreview, say, BANNED, unitName, whose, outcomeSegments, pct1, changeTone, attackPreview, typeOf, classOf, rangeStat, cardSections, cardTypeLine, lineupStats };
+  const api = { hpLeft, capShown, lineKind, diceToast, BOT_THINKING_WORDS, botThinking, botReasonShown, planLeft, turnFill, specialSheet, phoneSpecialStats, pullPreview, specialAbout, specialNote, specialPreview, say, BANNED, unitName, whose, outcomeSegments, pct1, changeTone, attackPreview, typeOf, classOf, rangeStat, cardSections, cardTypeLine, lineupStats };
   if (typeof module !== "undefined") module.exports = api; else root.GGUi = api;
 })(this);

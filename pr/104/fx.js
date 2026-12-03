@@ -254,6 +254,11 @@
      [{t, v}]}, marks: [{t0, t1, uid}], end }. Times are Slow's ms after t0. */
   /** The text in a floating number (§5.3, §4.6): "−6", "−4.5", "−9 · OUT". */
   const floatText = (n, out, fmt) => "−" + (fmt ? fmt(n) : String(Math.round(n * 100) / 100)) + (out ? " · OUT" : "");
+  /** The HP a side of a match-log entry had left before the action, as shown: its HP, plus its flag's for a holder
+      (the pool they share). The Editor, 4 Dec: no damage number shown may exceed it. */
+  const leftOf = (ev, s) => Math.max(0, (s.hpBefore || 0) + (s.holder && ev.flag && ev.flag[s.team] ? ev.flag[s.team][0] : 0));
+  /** A damage number capped at the HP left (display only). */
+  const capTo = (n, left) => Math.min(n, Math.max(0, left));
 
   /** A play from the action's match-log entry. ctx: { pos(hex) → [x, y], line(card) → cut|thrust|arrow|lance,
       specialKind (the attacker's special key), flagPill(team) → [x, y], fmt }. Returns null for actions with nothing
@@ -272,12 +277,12 @@
       const hexes = act === "swap" ? [u.from, u.to] : [u.from].concat((ev.path || [u.to]).filter((h, i, a) => !(i === 0 && h === u.from)));
       const tEnd = slide(u, hexes, 0, T.hex);
       if (act === "swap" && ev.targets) for (const o of ev.targets) { play.uids.add(o.uid); slide(o, [o.from, o.to], 0, T.hex); }
-      let hp = u.hpBefore;
+      let hp = u.hpBefore, left = leftOf(ev, u);
       for (const sp of ev.spear || []) {
         const i = Math.max(1, hexes.indexOf(sp.hex)), t = i * T.hex;
         hp -= sp.amount; play.uids.add(sp.by.uid);
-        const out = sp.removed;
-        play.hits.push({ uid: u.uid, at: pos(sp.hex), text: floatText(sp.amount, out, fmt), kind: out ? "kill" : "hit", icon: out ? null : "setspear", t });
+        const out = sp.removed, n = capTo(sp.amount, left); left -= n;
+        play.hits.push({ uid: u.uid, at: pos(sp.hex), text: floatText(n, out, fmt), kind: out ? "kill" : "hit", icon: out ? null : "setspear", t });
         hpStep(u, t, out ? 0 : hp); if (out) killAt(u, t);
         last = Math.max(last, t);
       }
@@ -290,7 +295,7 @@
       if (act === "pull") {
         const team = ev.flagOf, at = ctx.flagPill(team);
         play.strikes.push({ shape: ctx.line(u.card), from: A, to: pos(ctx.flagHex(team)), gold: false });
-        play.hits.push({ at, text: floatText(ev.dmg, false, fmt), kind: "hit", t: T.strike, flag: true });
+        play.hits.push({ at, text: floatText(ev.flag && ev.flag[team] ? capTo(ev.dmg, ev.flag[team][0]) : ev.dmg, false, fmt), kind: "hit", t: T.strike, flag: true });
         if (ev.flag && ev.flag[team]) play.flags[team] = [{ t: 0, v: ev.flag[team][0] }, { t: T.strike, v: ev.flag[team][1] }];
         play.end = T.end;
         return play;
@@ -311,18 +316,18 @@
       // The hit: every target's number at once (one hit each), its HP changes at the same moment.
       for (const x of tg) {
         const out = x.removed;
-        play.hits.push({ uid: x.uid, at: pos(x.from), text: floatText(x.dmg, out, fmt), kind: out ? "kill" : act === "special" ? "special" : "hit", gold: act === "special", icon: act === "special" && !out ? "special" : null, t: T.strike });
+        play.hits.push({ uid: x.uid, at: pos(x.from), text: floatText(capTo(x.dmg, leftOf(ev, x)), out, fmt), kind: out ? "kill" : act === "special" ? "special" : "hit", gold: act === "special", icon: act === "special" && !out ? "special" : null, t: T.strike });
         hpStep(x, T.strike, out ? 0 : x.hpAfter); if (out) killAt(x, T.strike);
       }
       for (const team of ["N", "S"]) if (ev.flag && ev.flag[team] && ev.flag[team][0] !== ev.flag[team][1]) play.flags[team] = [{ t: 0, v: ev.flag[team][0] }, { t: T.strike, v: ev.flag[team][1] }];
       last = T.strike;
       // Beat 2 (Laws 1.12): parry, then taking the hex (a melee kill), then the set spear it sets off.
-      let t = T.react, hp = u.hpBefore, here = u.from;
+      let t = T.react, hp = u.hpBefore, here = u.from, left = leftOf(ev, u);
       if (ev.parry) {
         const by = tg.find((x) => x.uid === ev.parry.by);
         hp -= ev.parry.amount; play.uids.add(ev.parry.by);
-        const out = ev.parry.removed;
-        play.hits.push({ uid: u.uid, at: A, text: floatText(ev.parry.amount, out, fmt), kind: out ? "kill" : "hit", icon: out ? null : "parry", t, by: by && by.uid });
+        const out = ev.parry.removed, n = capTo(ev.parry.amount, left); left -= n;
+        play.hits.push({ uid: u.uid, at: A, text: floatText(n, out, fmt), kind: out ? "kill" : "hit", icon: out ? null : "parry", t, by: by && by.uid });
         hpStep(u, t, out ? 0 : hp); if (out) killAt(u, t);
         last = t; t += T.step;
       }
@@ -332,8 +337,8 @@
       }
       for (const sp of ev.spear || []) {
         play.uids.add(sp.by.uid);
-        hp -= sp.amount; const out = sp.removed;
-        play.hits.push({ uid: u.uid, at: pos(sp.hex || here), text: floatText(sp.amount, out, fmt), kind: out ? "kill" : "hit", icon: out ? null : "setspear", t });
+        hp -= sp.amount; const out = sp.removed, n = capTo(sp.amount, left); left -= n;
+        play.hits.push({ uid: u.uid, at: pos(sp.hex || here), text: floatText(n, out, fmt), kind: out ? "kill" : "hit", icon: out ? null : "setspear", t });
         hpStep(u, t, out ? 0 : hp); if (out) killAt(u, t);
         last = t; t += T.step;
       }
@@ -356,7 +361,7 @@
   }
   function hitOn(play, unit, at, n, t, opt) {
     const k = play.tokens[unit.uid] || tokOf(play, unit, at), out = !!unit.removed && !(opt && opt.notOut);
-    play.hits.push(Object.assign({ uid: unit.uid, at, text: floatText(n, out, opt && opt.fmt), kind: out ? "kill" : opt && opt.gold ? "special" : "hit", t }, opt || {}, { icon: out ? null : opt && opt.icon }));
+    play.hits.push(Object.assign({ uid: unit.uid, at, text: floatText(unit.hpBefore !== undefined ? capTo(n, unit.hpBefore) : n, out, opt && opt.fmt), kind: out ? "kill" : opt && opt.gold ? "special" : "hit", t }, opt || {}, { icon: out ? null : opt && opt.icon }));
     k.hp.push({ t, v: out ? 0 : unit.hpAfter });
     if (out) k.fadeAt = t;
     return t;
@@ -477,7 +482,7 @@
     return at;
   }
 
-  const api = { T, SPEEDS, DEFAULT_SPEED, speedOf, ICONS, cut, thrust, arrow, lance, arcBlade, storm, javelin, strike, burst, floatPill, floatText, textW,
+  const api = { T, SPEEDS, DEFAULT_SPEED, speedOf, ICONS, cut, thrust, arrow, lance, arcBlade, storm, javelin, strike, burst, floatPill, floatText, leftOf, capTo, textW,
     speedMarks, disc, ride, trample, pursuit, chargeAim, breakawayAim, trampleAim, pursuitBadge, badgePill, build, sample, duration, nextStart, SPECIAL_LINE, arcPts, RED, GOLD, INK };
   if (typeof module !== "undefined") module.exports = api; else root.GGFx = api;
 })(this);
