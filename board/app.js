@@ -2315,10 +2315,10 @@
     const segs = pv.segments;
     const cell = (sg, cls, style, html) => `<div class="${cls}" style="grid-column:span ${sg.slots};${style}">${html}</div>`;
     const row = (rowCls, fn) => `<div class="ob-row ${rowCls}" style="grid-template-columns:repeat(${n}, minmax(0, 1fr))">${segs.map(fn).join("")}</div>`;
-    const outcome = `<div class="ob" role="img" aria-label="Outcomes: ${segs.map((sg) => `${UI.pct1(sg.p)} −${fmt(sg.dmg)}${sg.kills ? (pv.pooled ? " brings the flag down" : " kills") : ""}`).join(", ")}">
+    const outcome = `<div class="ob" role="img" aria-label="Outcomes: ${segs.map((sg) => `${UI.pct1(sg.p)} −${fmt(sg.shown)}${sg.kills ? (pv.pooled ? " brings the flag down" : " kills") : ""}`).join(", ")}">
       ${row("ob-p", (sg) => cell(sg, "", "", UI.pct1(sg.p)))}
       ${row("ob-bar", (sg, i) => cell(sg, (i === 0 ? "first " : "") + (i === segs.length - 1 ? "last" : ""), `background:${sg.kills ? "var(--attack)" : `rgba(31,36,33,${sg.opacity.toFixed(3)})`}`, ""))}
-      ${row("ob-d", (sg) => cell(sg, sg.kills ? "kill" : "", "", `−${fmt(sg.dmg)}`))}${killPills(st, u, t, segs, n)}</div>`;
+      ${row("ob-d", (sg) => cell(sg, sg.kills ? "kill" : "", "", `−${fmt(sg.shown)}`))}${killPills(st, u, t, segs, n)}</div>`;
     const keyOpen = !!ui.keyOpen;
     const key = keyOpen ? `<div class="key" id="attackkey"><div class="key-h">IN THIS ATTACK</div>${pv.rows.map((r) => `<div class="key-row">${ic(r.icon, 18, r.red || r.icon === "parry" ? "var(--attack)" : "var(--ink)")}<div>
         <div class="key-1${r.red ? " hurt" : ""}">${esc(r.name)}</div><div class="key-2">${esc(r.means)}</div><div class="key-3">${esc(r.why)}</div></div></div>`).join("") || `<div class="key-3">Nothing changes the numbers in this attack.</div>`}</div>` : "";
@@ -2338,10 +2338,10 @@
     const mod = (m) => `<span class="m6${m.red ? " red" : ""}" role="img" aria-label="${esc(m.label)} ${esc(m.val)}">${ic(m.key, 13, m.red ? "var(--attack)" : "var(--muted)")}<span class="${m.struck ? "fo-old" : ""}">${esc(m.val)}</span></span>`;
     const kpill = (e) => (e.type === "spear" ? `<span class="kpill hurt" role="img" aria-label="Set spear ${fmt(e.amount)}">${ic("setspear", 11, "#fff", "", 2.4)}${fmt(e.amount)}</span>` : `<span class="kpill" role="img" aria-label="Mark">${ic("mark", 11, "#fff", "", 2.4)}</span>`);
     const rows = ss.rows.map((r) => {
-      const x = E.unitByUid(st, r.uid), pct = r.maxHp ? Math.max(0, Math.min(100, (100 * r.hp) / r.maxHp)) : 0, cut = r.maxHp ? (100 * Math.min(r.hp, r.dmg)) / r.maxHp : 0;
-      return `<div class="r6"><div class="r6-1"><span class="d6${r.kills ? " kill" : ""}">−${fmt(r.dmg)}</span>${r.pills.map(kpill).join("")}<span class="hp6">${fmt(r.hp)}/${fmt(r.maxHp)}</span><span class="sp6-gap"></span>
+      const x = E.unitByUid(st, r.uid), pct = r.maxHp ? Math.max(0, Math.min(100, (100 * r.hp) / r.maxHp)) : 0, cut = r.maxHp ? (100 * Math.min(r.hp, r.shown)) / r.maxHp : 0;
+      return `<div class="r6"><div class="r6-1"><span class="d6${r.kills ? " kill" : ""}">−${fmt(r.shown)}</span>${r.pills.map(kpill).join("")}<span class="hp6">${fmt(r.hp)}/${fmt(r.maxHp)}</span><span class="sp6-gap"></span>
         <span class="mods6">${r.mods.map(mod).join("")}</span><button type="button" class="nb6" data-act="card" data-uid="${r.uid}" aria-label="${esc(r.name)}: unit information">${ic("info", 14, "var(--muted)")}<span class="nm6">${esc(r.name)}</span>${tokenInline(iconKey(st.rs, x.card), r.team, 18, x.fk)}</button></div>
-        <div class="bar6" role="img" aria-label="HP ${fmt(r.hp)} of ${fmt(r.maxHp)}, −${fmt(r.dmg)}${r.kills ? ", kills" : ""}"><i style="width:${pct.toFixed(1)}%;background:${teamColor(r.team)}"></i><i class="hatch6" style="right:${(pct - cut).toFixed(1)}%;width:${cut.toFixed(1)}%"></i></div></div>`;
+        <div class="bar6" role="img" aria-label="HP ${fmt(r.hp)} of ${fmt(r.maxHp)}, −${fmt(r.shown)}${r.kills ? ", kills" : ""}"><i style="width:${pct.toFixed(1)}%;background:${teamColor(r.team)}"></i><i class="hatch6" style="right:${(pct - cut).toFixed(1)}%;width:${cut.toFixed(1)}%"></i></div></div>`;
     }).join("");
     const notes = ss.notes.map((n) => `<div class="n6${n.red ? " red" : ""}">${ic(n.key, 13, n.red ? "var(--attack)" : "var(--muted)")}<span>${esc(n.text)}</span></div>`).join("");
     return `<button type="button" class="handle6" data-act="key-toggle" aria-expanded="${keyOpen}" aria-controls="attackkey" aria-label="${keyOpen ? "Hide" : "Show"} the key"><span></span></button>
@@ -2393,7 +2393,7 @@
     return `<div class="ob" role="img" aria-label="${esc(aria)}">
       ${row("ob-p", (sg) => cell(sg, "", "", UI.pct1(sg.p)))}
       ${row("ob-bar", (sg, i) => cell(sg, (i === 0 ? "first " : "") + (i === segs.length - 1 ? "last" : ""), `background:${sg.kills ? "var(--attack)" : `rgba(31,36,33,${sg.opacity.toFixed(3)})`}`, ""))}
-      ${row("ob-d", (sg) => cell(sg, sg.kills ? "kill" : "", "", `−${fmt(sg.dmg)}`))}</div>`;
+      ${row("ob-d", (sg) => cell(sg, sg.kills ? "kill" : "", "", `−${fmt(sg.shown)}`))}</div>`;
   }
   /** §6.5: the results under the outcomes they apply to: a bracket over a range, or a line up to a single outcome. */
   function results5(segs, n, pills) {
@@ -2413,13 +2413,13 @@
     const pv = UI.attackPreview(st, u, t, a), segs = pv.segments, n = a.cases.length;
     const kc = E.killConsequences(st, u.uid, t.uid);
     const pills = kc && kc.length ? kc.map((e) => e.type === "spear" ? `<span class="kpill hurt">${ic("setspear", 11, "#fff", "", 2.4)}${fmt(e.amount)}</span>` : `<span class="kpill">${ic("mark", 11, "#fff", "", 2.4)}</span>`).join("") : "";
-    return face5(st, pv, "var(--attack)") + outcomes5(segs, n, `Outcomes: ${segs.map((sg) => `${UI.pct1(sg.p)} −${fmt(sg.dmg)}${sg.kills ? (pv.pooled ? " brings the flag down" : " kills") : ""}`).join(", ")}`) +
+    return face5(st, pv, "var(--attack)") + outcomes5(segs, n, `Outcomes: ${segs.map((sg) => `${UI.pct1(sg.p)} −${fmt(sg.shown)}${sg.kills ? (pv.pooled ? " brings the flag down" : " kills") : ""}`).join(", ")}`) +
       results5(segs, n, pills) + keyRows5("IN THIS ATTACK", pv.rows);
   }
   function renderPullPhone(st, u, pull) {
     const pv = UI.pullPreview(st, u, pull), segs = pv.segments, n = pull.cases.length;
     const pills = `<span class="kpill hurt">${ic("flag", 11, "#fff", "", 2.4)}Flag falls</span>`;
-    return face5(st, pv, "var(--attack)") + outcomes5(segs, n, `Pull outcomes: ${segs.map((sg) => `${UI.pct1(sg.p)} −${fmt(sg.dmg)}${sg.kills ? " brings the flag down" : ""}`).join(", ")}`) + results5(segs, n, pills);
+    return face5(st, pv, "var(--attack)") + outcomes5(segs, n, `Pull outcomes: ${segs.map((sg) => `${UI.pct1(sg.p)} −${fmt(sg.shown)}${sg.kills ? " brings the flag down" : ""}`).join(", ")}`) + results5(segs, n, pills);
   }
   function chip(label, color, dot) { return `<span class="chip" style="color:${color};border-color:${color}"><i style="${dot === "hollow" ? `border:2px solid ${color}` : `background:${color}`}"></i>${esc(label)}</span>`; }
   /** The full unit card (in a match, or on the Lineup screen when `lineup` is given). Text from ui.js, numbers from the engine or the card. */
@@ -2611,7 +2611,7 @@
     } else if (a === "pull") {
       icon = icA("flag", 18, LG.flag, "Pull");
       target = `<span class="lg-fp" role="img" aria-label="the ${sideName(foe)} flag">${ic("flag", 14, "#fff")}</span>`;
-      result = `<b class="lg-dmg" style="color:${LG.flag}">−${fmt(e.dmg)}</b>`;
+      result = `<b class="lg-dmg" style="color:${LG.flag}">−${fmt(FXD.capTo(e.dmg, e.flag[foe][0]))}</b>`;
       l2[0] = `<span class="lg-in">${fmt(u.hpAfter)}</span>`;
       l2[1] = `<span class="lg-str" role="img" aria-label="Strength ${e.str}">${ic("maul", 12, LG.ink)}${fmt(e.str)}</span>`;
       l2[2] = `<span style="color:${LG.flag}">${hp2(e.flag[foe][0], e.flag[foe][1])}</span>`;
@@ -2622,13 +2622,13 @@
       const tcell = (t) => `<span class="lg-u">${logToken(st, t, { braced: t.braced })}<span class="lg-hex">${esc(t.from)}</span>${t.holder ? holderMark() : ""}</span>`;
       const tHp = (t) => `<span class="lg-in">${hp2(t.hpBefore, t.hpAfter)}${t.holder ? ` <span class="lg-fl" style="color:${LG.flag}">${ic("flag", 13, LG.flag)}${hp2(e.flag[t.team][0], e.flag[t.team][1])}</span>` : ""}</span>`;
       target = t0 ? tcell(t0) : "";
-      result = t0 ? `<b class="lg-dmg${t0.removed ? " k" : ""}">−${fmt(t0.dmg)}</b>` : "";
+      result = t0 ? `<b class="lg-dmg${t0.removed ? " k" : ""}">−${fmt(FXD.capTo(t0.dmg, FXD.leftOf(e, t0)))}</b>` : "";
       l2[0] = a === "special" ? `<span class="lg-in lg-spn s">${esc(e.special)}</span>` : `<span class="lg-in">${u.hpAfter < u.hpBefore ? hp2(u.hpBefore, u.hpAfter) : fmt(u.hpAfter)}</span>`;
       l2[1] = `<span class="lg-str" role="img" aria-label="Strength ${e.str}">${ic("maul", 12, LG.ink)}${fmt(e.str)}</span>`;
       l2[2] = t0 ? tHp(t0) : "";
       l2[3] = a === "special" ? (t0 ? `<span class="lg-mult">${ic("special", 12, LG.gold)}${fmt(t0.mult)}×</span>` : "") : rollTxt(e.roll);
       if (a === "special") for (const t of e.targets.slice(1)) {
-        extra += `<span class="lg-l2 lg-x"><span></span><span></span><span>${tcell(t)}</span><span></span><span class="lg-r"><b class="lg-dmg${t.removed ? " k" : ""}">−${fmt(t.dmg)}</b></span></span>
+        extra += `<span class="lg-l2 lg-x"><span></span><span></span><span>${tcell(t)}</span><span></span><span class="lg-r"><b class="lg-dmg${t.removed ? " k" : ""}">−${fmt(FXD.capTo(t.dmg, FXD.leftOf(e, t)))}</b></span></span>
           <span class="lg-l2"><span></span><span></span><span>${tHp(t)}</span><span></span><span class="lg-r"><span class="lg-mult">${ic("special", 12, LG.gold)}${fmt(t.mult)}×</span></span></span>`;
       }
       if (e.parry) l3.push(`<span class="lg-it">${icA("parryX", 13, LG.red, "Parry")}<b style="color:${LG.red}">−${fmt(e.parry.amount)}</b></span>`);

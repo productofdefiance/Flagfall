@@ -11,6 +11,8 @@
 // - speeds: when the bot's next action may land (Slow after the beats and the pause; Medium 0.75 s and Fast 0.08 s
 //   after the last started), actions sharing a unit never overlap, an end of turn waits for everything, Skip waits for
 //   nothing;
+// - no damage number shown exceeds the HP left (the Editor, 4 Dec): an overkill special, an overkill dice range (kill
+//   chance unchanged), a flag holder's pool and the half-point edges, in the panels, the floating number and the log;
 // - Cavalry's helpers (section 9) draw with a fixed set-up;
 // - the speed is not in a watch link or a game record, and nothing in the engine or lab reads fx.js.
 // node tests/test_fx.js
@@ -224,6 +226,65 @@ const at = (p, ms) => FX.sample(p, ms);
   ok(sw && sw.below && sw.uid === "a" && sw.text === "−2.5" && at(tp, FX.T.react + FX.T.swap).tokens.a.p[0] === 145, "Trample played: both tokens swap, −2.5 floats below the attacker with the swap icon");
   const pp = FX.pursuit({ mover: { uid: "m", team: "N", card: "LM", hpBefore: 16, hpAfter: 14.5 }, path: route, breakAt: 1, pursuer: { uid: "lc", at: [60, 60] }, dmg: 1.5, fmt: E.fmt });
   ok(pp.hits[0].icon === "pursuit" && pp.hits[0].text === "−1.5" && !/Pursued/.test(at(pp, FX.T.hex + 1).svg), "Pursuit played: −1.5 with the pursuit icon, no word");
+}
+// ---- The Editor, 4 Dec: no damage number shown exceeds the HP left (display only) ----
+{
+  // An overkill special: Pick Off for more than the 4.5 HP the target has left. The panel and the floating number
+  // say "−4.5"; the engine's own number and its kill stay as they were.
+  const st = setup(null, [["LM", "LM"]], [["LR", "LR"]], { "N-LM": "E9", "S-LR": "E10" });
+  U(st, "N-LM").sp = "charged"; U(st, "N-LM").stam = 5; U(st, "S-LR").hp = 4.5;
+  const sp = E.options(st, "N-LM").special.targets[0], h0 = sp.hits[0];
+  const sh = UI.specialSheet(st, U(st, "N-LM"), U(st, "S-LR"), sp), pv = UI.specialPreview(st, U(st, "N-LM"), U(st, "S-LR"), sp);
+  ok(h0.dmg > 4.5 && h0.kills, `the set-up overkills (engine ${h0.dmg} on 4.5 HP)`);
+  ok(sh.rows[0].shown === 4.5 && sh.rows[0].dmg === h0.dmg && sh.rows[0].kills, `special sheet: −${sh.rows[0].shown}, not −${h0.dmg}; still a kill`);
+  ok(pv.segments.length === 1 && pv.segments[0].shown === 4.5 && pv.segments[0].kills, `special panel's outcome: −${pv.segments[0].shown}`);
+  const fx = play(st, { type: "special", uid: "N-LM", target: "S-LR" });
+  ok(fx.p.hits[0].text === "−4.5 · OUT", `floating number "${fx.p.hits[0].text}"`);
+  ok(fx.ev.targets[0].dmg === h0.dmg, "the match-log entry keeps the engine's own number (display only)");
+}
+{
+  // An overkill dice range: the top end of the bar never shows more than the HP left; the kill chance is unchanged.
+  const st = setup(null, [["HM", "HM"]], [["HM", "HM"]], { "N-HM": "E9", "S-HM": "E10" });
+  U(st, "S-HM").hp = 4.5;
+  const a = E.options(st, "N-HM").attacks.find((x) => x.target === "S-HM"), pv = UI.attackPreview(st, U(st, "N-HM"), U(st, "S-HM"), a);
+  const raw = UI.outcomeSegments(a.cases, a.effHp), top = Math.max(...a.cases.map((c) => c[0]));
+  const killP = (sg) => sg.filter((x) => x.kills).reduce((s2, x) => s2 + x.p, 0);
+  ok(top > 4.5 && a.killChance > 0 && a.killChance < 1, `the set-up overkills at the top (${top}) with a kill chance of ${a.killChance}`);
+  ok(Math.max(...pv.segments.map((x) => x.shown)) === 4.5, `the top end shows −${Math.max(...pv.segments.map((x) => x.shown))}`);
+  ok(pv.segments.every((x) => x.shown <= 4.5 + 1e-9) && pv.segments.filter((x) => x.kills).every((x) => x.shown === 4.5), "every killing segment reads −4.5");
+  ok(Math.abs(killP(pv.segments) - killP(raw)) < 1e-9 && Math.abs(killP(pv.segments) - a.killChance) < 1e-9, `kill chance unchanged (${killP(pv.segments)} = ${a.killChance})`);
+  ok(pv.segments.reduce((s2, x) => s2 + x.slots, 0) === a.cases.length && Math.abs(pv.segments.reduce((s2, x) => s2 + x.p, 0) - 1) < 1e-9, "one slot per case, chances still add to 100%");
+  ok(pv.segments.filter((x) => !x.kills).every((x) => x.shown === x.dmg), "segments that don't kill keep their number");
+  // The dice play it out: a high roll that kills floats −4.5 · OUT
+  const fx = play(st, { type: "attack", uid: "N-HM", target: "S-HM" }, 12);
+  ok(fx.ev.targets[0].removed && fx.ev.targets[0].dmg > 4.5 && fx.p.hits[0].text === "−4.5 · OUT", `a 12 floats "${fx.p.hits[0].text}" (engine ${fx.ev.targets[0].dmg})`);
+}
+{
+  // A flag holder: capped at the HP it shares with its flag (the pool), not at its own share.
+  const st = setup(null, [["HM", "HM"]], [["HM", "HM"]], { "N-HM": "E16", "S-HM": "E17" });
+  st.pole.S = st.rs.game.poleHP - 4;   // the flag has 4 left
+  U(st, "S-HM").hp = 3;
+  const t = U(st, "S-HM"), sp = E.poolSplit(st, "S");
+  ok(E.isHolder(st, t) && sp.pool === 7, `the holder shares a pool of ${sp && sp.pool} (unit ${sp && sp.unit}, flag ${sp && sp.flag})`);
+  ok(UI.hpLeft(st, t) === 7 && UI.hpLeft(st, t) > E.hpShown(st, t), `HP left is the pool (${UI.hpLeft(st, t)}), not its share (${E.hpShown(st, t)})`);
+  const a = E.options(st, "N-HM").attacks.find((x) => x.target === "S-HM"), pv = UI.attackPreview(st, U(st, "N-HM"), t, a);
+  ok(a.pooled && Math.max(...a.cases.map((c) => c[0])) > 7 && Math.max(...pv.segments.map((x) => x.shown)) === 7, `the bar tops out at −${Math.max(...pv.segments.map((x) => x.shown))} (engine up to ${Math.max(...a.cases.map((c) => c[0]))})`);
+  ok(pv.segments.some((x) => !x.kills && x.shown > E.hpShown(st, t)), "a hit above the holder's own share but under the pool still shows in full");
+  const fx = play(st, { type: "attack", uid: "N-HM", target: "S-HM" }, 12);
+  ok(fx.ev.targets[0].holder && FX.leftOf(fx.ev, fx.ev.targets[0]) === 7 && fx.p.hits[0].text === "−7 · OUT", `floating number "${fx.p.hits[0].text}" (pool ${FX.leftOf(fx.ev, fx.ev.targets[0])}, engine ${fx.ev.targets[0].dmg})`);
+}
+{
+  // The half-point edges: exactly the HP left is shown as it is; a kill on a quarter pool shows the pool as rounded.
+  ok(UI.capShown(4.5, 4.5) === 4.5 && UI.capShown(4, 4.5) === 4 && UI.capShown(5, 4.5) === 4.5 && UI.capShown(10.5, 4.5) === 4.5, "4 → −4, 4.5 → −4.5, 5 and 10.5 → −4.5 on 4.5 HP");
+  ok(UI.capShown(3, 0) === 0 && FX.capTo(0.5, 0.5) === 0.5, "nothing left shows −0; a half point stays a half point");
+  const edge = UI.outcomeSegments([[4, 0.5], [4.5, 0.25], [5, 0.25]], 4.5, 4.5);
+  ok(edge.length === 2 && edge[0].shown === 4 && !edge[0].kills && edge[1].shown === 4.5 && edge[1].kills && edge[1].slots === 2 && edge[1].p === 0.5, "4.5 and 5 on 4.5 HP: one killing segment −4.5 (50%); −4 doesn't kill");
+  const q = UI.outcomeSegments([[4, 0.5], [4.5, 0.5]], 4.25, E.half(4.25));
+  ok(E.half(4.25) === 4.5 && q[0].shown === 4 && !q[0].kills && q[1].shown === 4.5 && q[1].kills, "a 4.25 pool shows as 4.5: −4 doesn't kill, −4.5 does and reads −4.5");
+  const st = setup(null, [["HM", "HM"]], [["LR", "LR"]], { "N-HM": "E16", "S-LR": "E17" });
+  st.pole.S = st.rs.game.poleHP - 2.75; U(st, "S-LR").hp = 1.5;   // pool 4.25 exactly
+  ok(UI.hpLeft(st, U(st, "S-LR")) === E.poolSplit(st, "S").pool && E.poolSplit(st, "S").pool === 4.5, `a 4.25 pool: HP left ${UI.hpLeft(st, U(st, "S-LR"))}, as the board shows it`);
+  ok(UI.outcomeSegments([[2, 0.5], [3, 0.5]], 5).every((x) => x.shown === x.dmg), "with no cap given, nothing changes (the old bar)");
 }
 // ---- The speed is in no watch link and no game record; nothing outside the screen loads fx.js ----
 {
