@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v3.24.00 | v3.10 | brain10 | v10 | 32 |
 | v3.23.00 | v3.10 | brain10 | v9 | 31 |
 | v3.22.01 | v3.10 | Brain 8 | v9 | 30 |
 | v3.22.00 | v3.10 | Brain 8 | v9 | 29 |
@@ -33,6 +34,18 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v3.24.00 · Build 32 — Brief 039 · Attack UI (2026-12-04)
+
+Screen only (Approved UI v10): no rule, preset or brain change, every match replays exactly as before.
+
+**What a player will notice**
+- While you aim, the attacker's own line runs to its target: a sword cut (Melee), a spear thrust (Anti-Cavalry; Reach the same, longer), an arrow over everything (Ranged). Specials are gold versions, each with its own shape (Arc Hit's blade, Arrow Storm's three arrows, Skewer through two units, Javelin's thrown spear).
+- When an attack plays, the line draws out, the damage floats up from the unit hit for about a second ("−6", "−9 · OUT" on a kill), then parry and set spear follow with their own numbers and icons. HP numbers change only when the hit lands.
+- A unit moves only when the attack really moves it: a melee kill steps into the hex; moves slide hex by hex.
+- The dark pill after an attack says only the dice ("Dice 7").
+- The bot's actions animate the same way. New **Settings** screen in the match menu: Animation speed Slow / Medium (default) / Fast, and Hot-seat view (moved there from the menu). During the bot's turn **Skip** replaces End turn and plays the rest of that turn at once; a tap finishes only the attack playing.
+- No damage number shown is larger than the HP the unit has left (a flag holder: the HP it shares with its flag): an overkill on a 4.5 HP unit reads "−4.5", in the attack and special panels, the floating number ("−4.5 · OUT") and the match log. The chance to kill is unchanged.
 
 ## No game version · Build 31 — Brief 038 · Lab: a release run passes only when every release check reported (2026-12-04)
 
