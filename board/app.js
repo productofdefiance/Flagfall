@@ -8,6 +8,7 @@
   const V = window.GGVersion || { game: null, build: null, preview: null };   // game version and build number: board/version.js is the only source
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const FXD = window.GGFx;   // Brief 039: the attack overlay's drawing and beats (fx.js)
   const UI = window.GGUi;   // UI v2 wording and preview logic (Brief 009); its say() turns engine text into what the player reads
   const say = UI.say;
   const sideName = (t) => (t === "N" ? "North" : "South");
@@ -76,6 +77,7 @@
   P.gear = '<circle cx="12" cy="12" r="3"/><path d="M12 2.5l1.6 2.6 3-.8.8 3 2.6 1.6-1.3 2.7 1.3 2.7-2.6 1.6-.8 3-3-.8L12 21.5l-1.6-2.6-3 .8-.8-3-2.6-1.6 1.3-2.7L4 9.6 6.6 8l.8-3 3 .8z"/>';
   P.swap = '<path d="M8 19V5"/><path d="M4.5 8.5 8 5l3.5 3.5"/><path d="M16 5v14"/><path d="M12.5 15.5 16 19l3.5-3.5"/>';
   P.fwd = '<path d="M9 5l7 7-7 7"/>';
+  P.sliders = FXD.ICONS.placeholderSliders; P.skip = FXD.ICONS.placeholderSkip;   // Brief 039 §11: placeholders, easy to replace
   P.sword = P.attack; P.spear = P.reach; P.shield = P.brace;
   function ic(name, size, color, extra, sw) {
     return `<svg width="${size || 22}" height="${size || 22}" viewBox="0 0 24 24" fill="none" stroke="${color || "currentColor"}" stroke-width="${sw || 1.9}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra || ""}>${P[name]}</svg>`;
@@ -229,6 +231,9 @@
     App.ui = { sel: null, ghost: null, armed: null, sheet: null, confirmEnd: false, placements: {}, deploySel: null, cover: null, error: null, botReason: "", drag: null };
   }
   resetUi();
+  /* Brief 039: the actions playing on the field. plays: { t0, dur, uids, play } still on screen; last: the last action
+     applied (for when the bot's next may start); skip: the bot turn that Skip is playing out with no animation. */
+  const Anim = { plays: [], last: null, raf: 0, skip: null, log: [] };
 
   // ---------- Matches ----------
   const isBot = (t) => !!(App.match && App.match.opts.players && App.match.opts.players[t] && App.match.opts.players[t].type === "bot");
@@ -250,6 +255,7 @@
       if (!r.ok) { console.error("Replay failed at", a, r.error); break; }
     }
     App.st = st;
+    Anim.plays = []; Anim.last = null;   // Brief 039: another state: nothing from the old one keeps playing
   }
   function deployTeam() {
     const st = App.st;
@@ -407,6 +413,7 @@
     { const size = formatOf(App.match.opts.format).size, rule = App.match.opts.squadRule || "open";   // Brief 030: the squad check on a watch link too
       for (const t of ["N", "S"]) { const chk = Squad.checkLineup(App.match.rs, size, App.match.opts.lineups[t], rule); if (chk.status === "blocked") { App.match = null; await dialog(`<h2>Can't play this game here</h2><p class="note">${sideName(t)}'s lineup breaks the squad rule: ${esc(chk.reason)}</p><button class="btn primary" data-dlg="ok">OK</button>`); return; } } }
     if (fast) for (const t of ["N", "S"]) App.match.brains[t].settings.pauseMs = 0;   // the board check only: pauses never change a choice
+    App.noAnim = !!fast;   // Brief 039 §11.3: the board check stays as it was: no beats, no waiting for them
     rebuild();
     resetUi();
     beginDeploy();
@@ -445,7 +452,7 @@
     if (why) console.error("Bot worker:", why);
     stopWorker();
     Think.brokenFor = App.match ? App.match.id : null;
-    if (t && ticketLive(t)) { if (canLand()) landBot(t, chooseDirect(t.st, brainOf(t.team)), null); else render(); }
+    if (t && ticketLive(t)) { if (canLand()) holdOrLand(t, chooseDirect(t.st, brainOf(t.team)), null); else render(); }
   }
   function chooseDirect(st, B) {
     const t0 = performance.now();
@@ -469,7 +476,7 @@
     let c = d.c;
     if (d.error) { console.error("Bot:", d.error); Think.st = null; c = { action: { type: "end" }, reason: "Hit an error; ends its turn" }; }
     Think.used.worker++;
-    if (canLand()) landBot(t, c, d.used);
+    if (canLand()) holdOrLand(t, c, d.used);
     else Think.ready = { t, c, used: d.used };   // kept until the match is on screen again
   }
   function botTick() {
@@ -477,21 +484,31 @@
     if (Think.pending && !ticketLive(Think.pending)) stopWorker();   // the match was left or changed: no old answer lands
     if (Think.ready && !ticketLive(Think.ready.t)) Think.ready = null;
     if (App.view !== "play" || !st || st.phase !== "play" || !isBot(st.toMove) || App.bot.timer || App.ui.cover || Think.pending) return;
-    if (Think.ready) { const r = Think.ready; Think.ready = null; landBot(r.t, r.c, r.used); return; }
+    if (Think.ready) { const r = Think.ready; Think.ready = null; holdOrLand(r.t, r.c, r.used); return; }
     const B = brainOf(st.toMove);
     App.bot.timer = setTimeout(() => {
       App.bot.timer = null;
       if (App.view !== "play" || App.st !== st || st.phase !== "play" || !isBot(st.toMove)) { if (App.view === "play") botTick(); return; }   // the match changed during the pause: look again
       const t = { seq: ++Think.seq, id: App.match.id, st, n: st.actions.length, draws: App.match.draws || 0, team: st.toMove, at: performance.now() };
       const w = Think.brokenFor === App.match.id ? null : thinkWorker();
-      if (!w) { landBot(t, chooseDirect(st, B), null); return; }
+      if (!w) { holdOrLand(t, chooseDirect(st, B), null); return; }
       const snap = Think.st !== st ? st : null;
       Think.st = st; Think.pending = t;
       try {
         w.postMessage({ type: "choose", seq: t.seq, snap, actions: st.actions, brain: B, seed: App.match.opts.seed || null, draws: t.draws, spinMs: Think.spinMs || 0 });
       } catch (e) { thinkFail(e && e.message); return; }
       setTimeout(updateTurnLine, SHIMMER_AFTER_MS + 20);
-    }, Math.max(0, +B.settings.pauseMs || 0));
+    }, App.noAnim ? Math.max(0, +B.settings.pauseMs || 0) : 0);   // Brief 039: it thinks at once; the pause now holds the landing (holdOrLand)
+  }
+  /** Brief 039 §11.1: land the bot's decided action when the screen allows: not before the speed's start time after
+      the last action, and not while an action sharing a unit is still playing. The screen only waits; it never changes
+      what the bot chose, its pause setting or the dice. */
+  function holdOrLand(t, c, used) {
+    const wait = App.noAnim ? 0 : botLandAt(t.st, c.action) - performance.now();
+    if (wait <= 0) { landBot(t, c, used); return; }
+    Think.ready = { t, c, used };
+    clearTimeout(App.bot.timer);
+    App.bot.timer = setTimeout(() => { App.bot.timer = null; botTick(); }, wait);
   }
   /** Play the bot's chosen action `c` for ticket `t`. `used`: dice the worker drew (null when the draws were taken here). */
   function landBot(t, c, used) {
@@ -502,6 +519,7 @@
     if (App.bot.count > 40) c = { action: { type: "end" }, reason: "Safety stop; ends its turn" };
     App.ui.botReason = c.reason;
     const idx = st.actions.length, team = st.toMove, turn = st.turn;
+    revealAction(st, c.action);   // Brief 039 §4.9: the acting unit (and its target) in view before it plays
     const r = act(c.action);
     if (r.ok && c.action.type !== "end") {
       (App.match.botMoves = App.match.botMoves || []).push({ i: idx, team, turn, reason: c.reason });
@@ -573,12 +591,14 @@
   }
   function act(action) {
     const st = App.st, ui = App.ui;
-    const before = st.actions.length;
+    const before = st.actions.length, nEv = st.events ? st.events.length : 0, actor = st.toMove, turn0 = st.turn, skip0 = skipping();
+    if (!isBot(actor) && Anim.plays.length) finishAll(true);   // §4.11: your own actions never overlap
     const r = E.act(st, action, roll);
     if (!r.ok) { toast(named(st, r.error)); render(); return r; }
+    startPlay(st, action, st.events ? st.events.slice(nEv).find((e) => e.action) : null, actor, turn0, skip0);
     App.match.actions = E.clone(st.actions);
     ui.confirmEnd = false; ui.ghost = null; ui.armed = null; ui.sheet = null; ui.spRow = false;
-    if (r.die) toast(`${st.rs.switches && st.rs.switches.dice2d6 ? "Dice" : "Die"} ${r.die} → ${fmt(r.dmg)} ${action.type === "pull" ? "pulled" : "damage"}`);
+    if (r.die) toast(UI.diceToast(st, r.die));   // Brief 039 §6: the damage is on the field now; the pill keeps only the dice
     const u = action.uid && E.unitByUid(st, action.uid);
     if (!u || u.hp <= 0 || u.done || action.type === "end") ui.sel = null;
     if (action.type === "end" && st.phase === "play" && !isBot(st.toMove)) ui.botReason = "";
@@ -587,6 +607,121 @@
     render();
     return r;
   }
+
+  // ---------- The attack overlay (Brief 039, Approved UI v10) ----------
+  /* Every applied action plays in beats (fx.js): the attacker's line draws, the number floats from the unit hit, the
+     reactions follow, a token moves only when the engine moved it. The beats are built from the action's own match-log
+     entry (st.events) and draw over the engine's state: during them, a token can be shown where it was and with the HP
+     it had until its hit lands; after them the field is exactly the engine's state. Nothing here reaches the rules. */
+  const animSpeed = () => FXD.speedOf(Store.local("animSpeed"));
+  const turnKeyNow = () => (App.match && App.st ? App.match.id + ":" + App.st.turn + App.st.toMove : "");
+  const skipping = () => !!Anim.skip && Anim.skip === turnKeyNow();
+  const botPause = () => (App.st && isBot(App.st.toMove) ? Math.max(0, +brainOf(App.st.toMove).settings.pauseMs || 0) : 0);
+  /** The flag pill's centre (renderBoard draws it on the flag hex's outer edge). */
+  function flagPillAt(team) {
+    const G = fld(), [fx, fy] = pos(G.FLAG[team]), midY = pos(G.centre)[1];
+    return [fx, fy < midY ? fy - H / 2 : fy + H / 2];
+  }
+  function fxCtx(st) {
+    return { pos, fmt, line: (card) => UI.lineKind(st.rs, card), flagHex: (t) => fld().FLAG[t], flagPill: flagPillAt, specialKind: null };
+  }
+  /** Start the beats for an action just applied (ev: its match-log entry). Every action is remembered for the bot's
+      timing, even one with nothing to draw. */
+  function startPlay(st, action, ev, actor, turn, skip) {
+    const now = performance.now();
+    let play = null;
+    if (!App.noAnim && !skip && ev && App.view === "play") {
+      const ctx = fxCtx(st);
+      if (action.type === "special" && ev.unit) ctx.specialKind = E.specialOf(st, E.unitByUid(st, ev.unit.uid));
+      try { play = FXD.build(ev, ctx); } catch (e) { console.error("Attack overlay:", e); play = null; }
+    }
+    const rec = { t0: now, dur: 0, uids: play ? play.uids : new Set([action.uid, action.target, action.with].filter(Boolean)), play };
+    if (play) {
+      play.factor = FXD.SPEEDS[animSpeed()].factor; play.reduced = reduced();
+      rec.dur = FXD.duration(play);
+      if (rec.dur > 0) Anim.plays.push(rec);
+    }
+    Anim.last = rec;
+    Anim.log.push({ t0: now, dur: rec.dur, uids: [...rec.uids], type: action.type, team: actor, turn, bot: isBot(actor), skip: !!skip });   // for the tests (GGAnim)
+    if (Anim.log.length > 400) Anim.log.shift();
+  }
+  /** A tap, Skip or your own action: everything playing jumps to its end state. `quiet`: the caller redraws. */
+  function finishAll(quiet) {
+    if (!Anim.plays.length) return;
+    const now = performance.now();
+    for (const r of Anim.plays) r.dur = Math.min(r.dur, now - r.t0);
+    if (Anim.last && Anim.last.dur > now - Anim.last.t0) Anim.last.dur = now - Anim.last.t0;
+    Anim.plays = [];
+    if (!quiet) fxPaint();
+    if (Think.ready && App.bot.timer) { clearTimeout(App.bot.timer); App.bot.timer = null; botTick(); }   // a held bot action may go sooner now
+  }
+  /** The units an action involves (for "two actions overlap only when they share no unit"). */
+  function actionUids(st, a) {
+    const out = new Set([a.uid, a.target, a.with].filter(Boolean));
+    if (a.type === "special") { try { const u = E.unitByUid(st, a.uid), t = E.unitByUid(st, a.target); for (const h of E.specialHits(st, u, t)) out.add(h.uid); } catch (e) { /* the engine refuses it anyway */ } }
+    return out;
+  }
+  /** When the bot's decided action may land (performance.now() clock). */
+  function botLandAt(st, a) {
+    return FXD.nextStart(animSpeed(), Anim.last, { pause: botPause(), skip: skipping(), reduced: reduced(), plays: Anim.plays.filter((r) => performance.now() < r.t0 + r.dur), uids: actionUids(st, a), all: a.type === "end" });
+  }
+  /** §4.9: before an opponent's attack plays, the acting unit is in view; if the target is out of view, both. */
+  function revealAction(st, a) {
+    const u = a.uid && E.unitByUid(st, a.uid);
+    if (!u || u.hp <= 0 || !u.hex) return;
+    const t = a.target && E.unitByUid(st, a.target);
+    if (t && t.hex && t.hp > 0) revealPair(u.hex, t.hex); else revealHex(u.hex);
+  }
+  function revealPair(h1, h2) {
+    const sc = $("fieldscroll"), svg = $("board");
+    if (!sc || !svg.clientHeight) return;
+    const k = svg.clientHeight / boardH(), off = svgOff(svg), ys = [h1, h2].map((h) => pos(h)[1] * k + off[1]), xs = [h1, h2].map((h) => pos(h)[0] * k + off[0]);
+    const vis = sc.clientHeight, visW = sc.clientWidth, m = R * k + 10;
+    const inY = (y) => y > sc.scrollTop + 70 && y < sc.scrollTop + vis - 70, inX = (x) => x > sc.scrollLeft + 50 && x < sc.scrollLeft + visW - 50;
+    if (ys.every(inY) && xs.every(inX)) return;
+    const to = { behavior: reduced() ? "auto" : "smooth" };
+    const lo = Math.min(...ys), hi = Math.max(...ys);
+    to.top = Math.max(0, hi - lo + 2 * m <= vis ? (lo + hi) / 2 - vis / 2 : ys[0] - vis / 2);
+    if (sc.scrollWidth > visW + 2) { const l = Math.min(...xs), r = Math.max(...xs); to.left = Math.max(0, r - l + 2 * m <= visW ? (l + r) / 2 - visW / 2 : xs[0] - visW / 2); }
+    sc.scrollTo(to);
+  }
+  /** A token as the field draws it, for a unit the engine has removed while its beats still show it. */
+  function ghostSvg(st, k) {
+    const [x, y] = k.p, team = k.team === "N" ? "north" : "south";
+    let g = `<g class="fxghost" opacity="${k.o.toFixed(3)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${tr}" fill="var(--${team})" stroke="${k.fk ? "var(--keeper)" : `var(--${team}Dark)`}" stroke-width="${k.fk ? 3 : 1.2}"/>`;
+    if (App.ui.iconsOnly) g += iconShape(iconKey(st.rs, k.card), x, y, tr * 0.42, "#fff", 1.8);
+    else g += iconShape(iconKey(st.rs, k.card), x, y - 3.5, tr * 0.33, "#fff", 1.6) + `<text x="${x.toFixed(1)}" y="${(y + tr * 0.76).toFixed(1)}" text-anchor="middle" font-size="${(tr * 0.55).toFixed(1)}" font-weight="600" fill="#fff" font-family="var(--num)">${fmt(k.hp)}</text>`;
+    return g + `</g>`;
+  }
+  /** Draw the overlay for now and put each animated token where its beats have it; reset every other token to the
+      engine's state. Called after every field redraw and on each animation frame while anything plays. */
+  function fxPaint() {
+    const svg = $("board"), layer = svg && svg.querySelector("#fxlayer"), st = App.st;
+    if (!layer || !st) return;
+    const now = performance.now();
+    Anim.plays = Anim.plays.filter((r) => now < r.t0 + r.dur);
+    const tok = {}, flags = {};
+    let lines = "", ghosts = "";
+    for (const r of Anim.plays) { const s = FXD.sample(r.play, now - r.t0); Object.assign(tok, s.tokens); Object.assign(flags, s.flags); lines += s.svg; }
+    for (const g of svg.querySelectorAll("g.unit[data-uid]")) {
+      const k = tok[g.dataset.uid], hp = g.querySelector("text.hp");
+      if (k && !k.ghost) {
+        const [x, y] = pos(g.dataset.hex);
+        g.setAttribute("transform", `translate(${(k.p[0] - x).toFixed(1)} ${(k.p[1] - y).toFixed(1)})`);
+        if (hp) hp.textContent = fmt(k.hp);
+        g.setAttribute("opacity", ((+g.dataset.op || 1) * k.o).toFixed(3));
+      } else if (g.hasAttribute("transform") || (hp && hp.textContent !== hp.dataset.hp) || g.getAttribute("opacity") !== g.dataset.op) {
+        g.removeAttribute("transform");
+        if (hp) hp.textContent = hp.dataset.hp;
+        if (g.dataset.op) g.setAttribute("opacity", g.dataset.op);
+      }
+    }
+    for (const uid in tok) if (tok[uid].ghost) ghosts += ghostSvg(st, tok[uid]);
+    for (const el of svg.querySelectorAll("text[data-flag]")) { const v = flags[el.dataset.flag]; el.textContent = v != null ? fmt(v) : el.dataset.val; }
+    layer.innerHTML = ghosts + lines;
+    if (Anim.plays.length && !Anim.raf) Anim.raf = requestAnimationFrame(() => { Anim.raf = 0; fxPaint(); });
+  }
+  window.GGAnim = () => ({ playing: Anim.plays.length, speed: animSpeed(), skip: skipping(), last: Anim.last ? { t0: Anim.last.t0, dur: Anim.last.dur } : null, log: Anim.log.slice(), now: performance.now() });
   /** Why Undo is unavailable (Undo is a board feature, not a rule: it can't take back a roll of the dice). */
   function undoWhy() {
     const a = App.match && App.match.actions[App.match.actions.length - 1];
@@ -602,6 +737,7 @@
   }
   function undo() {
     if (!canUndo()) return;
+    finishAll(true);
     App.match.actions.pop();
     rebuild();
     Object.assign(App.ui, { sel: null, ghost: null, armed: null, sheet: null, spRow: false, confirmEnd: false });
@@ -630,7 +766,7 @@
   const statLine = (c) => `HP ${c.hp} · Str ${c.str} · Armor ${c.armor} · Range ${c.range} · Move ${c.cap}`;
 
   // ---------- Navigation ----------
-  const VIEWS = ["home", "setup", "settings", "lineup", "play", "units", "rules", "opponent", "match"];
+  const VIEWS = ["home", "setup", "settings", "lineup", "play", "units", "rules", "opponent", "match", "prefs"];
   function show(v) {
     if (Think.pending && !ticketLive(Think.pending)) stopWorker();   // Brief 034: leaving a match stops the bot's thinking
     if (App.view === "setup" && v !== "setup") { const sc = $("view-setup").querySelector(".scroll"); App.setupScroll = sc ? sc.scrollTop : 0; }   // Brief 030: kept when you come back
@@ -649,6 +785,7 @@
     else if (v === "rules") renderRules();
     else if (v === "opponent") renderOpponent();
     else if (v === "match") renderMatchView();
+    else if (v === "prefs") renderPrefs();
     else if (v === "play") render();
     if (v !== "play") { const sc = $("view-" + v).querySelector(".scroll"); if (sc) sc.scrollTop = v === "setup" ? App.setupScroll || 0 : 0; }
   }
@@ -823,7 +960,8 @@
   }
   function onSeg(name, val) {
     const s = App.setup;
-    if (name === "hsview") { if (App.match) { App.match.view = val; Store.saveLive(App.match); } renderMenu(); render(); return; }
+    if (name === "hsview") { if (App.match) { App.match.view = val; Store.saveLive(App.match); } renderMenu(); render(); if (App.view === "prefs") renderPrefs(); return; }
+    if (name === "animspeed") { Store.local("animSpeed", FXD.speedOf(val)); renderPrefs(); return; }   // Brief 039 §11.5: this phone only
     if (name === "first") s.first = val;
     else if (name === "squad") s.squad = val;
     else if (name.startsWith("player-")) {
@@ -892,6 +1030,20 @@
       <div class="blk"><div class="grp-t">HOT SEAT</div>${viewField("view", s.view, !both).replace('<span class="lab">', '<span class="lab set-l">')}</div>
       <div class="blk"><div class="grp-t">SEED</div><div class="field">${lab("Each game")}${seg("seedmode", [["new", "New seed"], ["keep", "Keep this seed"]], s.seedMode)}<span class="hint">New seed: new rolls, coin toss and bot choices every game. The seed itself is shown and copied on the New game screen.</span></div></div>
     </div><div class="footer"><button class="btn" data-act="settings-reset" style="flex:1">Reset</button><button class="btn primary" data-act="go" data-to="setup" style="flex:2">Done</button></div></div>`;
+  }
+
+  // ---------- Settings, in a match (Brief 039 §11.4) ----------
+  /** How the game looks on this phone: the animation speed (kept on this phone, in no match, link or record) and, in a
+      hot-seat match only, the match's Hot-seat view (moved here from the menu, unchanged). */
+  function renderPrefs() {
+    const sp = animSpeed(), S = FXD.SPEEDS, hs = !!App.match && bothHuman();
+    const tail = " During the bot\u2019s turn, Skip jumps to the end of its turn; a tap jumps to the end of the attack playing.";
+    $("view-prefs").innerHTML = `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
+      ${backbar("Settings", "play").replace('aria-label="Back"', 'aria-label="Back to the match"')}
+      <p class="note">How the game looks on this phone. Nothing here changes the rules.</p>
+      <div class="blk"><div class="grp-t">ANIMATIONS</div><div class="field"><span class="lab set-l">Animation speed</span>${seg("animspeed", Object.keys(S).map((k) => [k, S[k].label]), sp)}<span class="hint">${esc(S[sp].hint + tail)}</span></div></div>
+      ${hs ? `<div class="blk"><div class="grp-t">HOT SEAT</div>${viewField("hsview", App.match.view || "handoff").replace('<span class="lab">', '<span class="lab set-l">')}</div>` : ""}
+    </div><div class="footer"><button class="btn primary" data-act="go" data-to="play" style="flex:1">Done</button></div></div>`;
   }
 
   // ---------- Personality sheet and the discard prompt (Brief 030 §3; display only) ----------
@@ -1259,7 +1411,7 @@
         <g transform="translate(${fx - 5} ${(py - 5).toFixed(1)}) scale(${(10 / 24).toFixed(3)})" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${P.flag}</g></g>`;
       else flagPills += `<g pointer-events="none" class="flagpill"><rect x="${fx - 15}" y="${(py - 7.5).toFixed(1)}" width="30" height="15" rx="7.5" fill="var(--flag)" stroke="#fff" stroke-width="1.2"/>
         <g transform="translate(${fx - 13} ${(py - 5).toFixed(1)}) scale(${(10 / 24).toFixed(3)})" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${P.flag}</g>
-        <text x="${fx + 5}" y="${(py + 3.6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="var(--num)">${fmt(E.flagShown(st, t))}</text></g>`;
+        <text data-flag="${t}" data-val="${fmt(E.flagShown(st, t))}" x="${fx + 5}" y="${(py + 3.6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="var(--num)">${fmt(E.flagShown(st, t))}</text></g>`;
     }
     if (dTeam) for (const h of arcs[dTeam]) { const [x, y] = pos(h); out += `<polygon points="${hexPts(x, y, R - 2.5)}" fill="none" stroke="${teamColor(dTeam)}" stroke-width="1.4" stroke-opacity="0.7" pointer-events="none"/>`; }
     if (zones) for (const team of ["N", "S"]) for (const h of zones[team]) {
@@ -1358,7 +1510,7 @@
       const [x, y] = pos(u.hex);
       const s = E.status(st, u), team = u.team === "N" ? "north" : "south";
       const isSel = ui.sel === u.uid || ui.deploySel === u.uid;
-      out += `<g class="cell unit" data-hex="${u.hex}" data-uid="${u.uid}" opacity="${s.done ? 0.5 : 1}">`;
+      out += `<g class="cell unit" data-hex="${u.hex}" data-uid="${u.uid}" opacity="${s.done ? 0.5 : 1}" data-op="${s.done ? 0.5 : 1}">`;
       if (isSel) out += ring(x, y, tr + 6, enemy && enemy.uid === u.uid ? theirs : mine, 2.5);
       if (s.braced) { out += ring(x, y, tr + 3.6, "var(--brace)", 3.2); keyNote("braced", `${UI.unitName(st, u)} is braced.`); }
       else if (s.bracedLast) { out += `<circle cx="${x}" cy="${y}" r="${tr + 3.6}" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 3" pointer-events="none"/><circle cx="${x}" cy="${y}" r="${tr + 3.6}" fill="none" stroke="var(--brace)" stroke-width="3.2" stroke-dasharray="4 3" pointer-events="none"/>`; keyNote("bracedLast", `${UI.unitName(st, u)} braced last turn: ${fmt(s.stamNow !== null ? s.stamNow : s.stamNext)} Stamina now.`); }
@@ -1373,7 +1525,7 @@
       if (iconsOnly) out += iconShape(iconKey(st.rs, u.card), x, y, tr * 0.42, "#fff", 1.8);
       else {
         out += iconShape(iconKey(st.rs, u.card), x, y - 3.5, tr * 0.33, "#fff", 1.6);
-        out += `<text x="${x}" y="${(y + tr * 0.76).toFixed(1)}" text-anchor="middle" font-size="${(tr * 0.55).toFixed(1)}" font-weight="600" fill="#fff" font-family="var(--num)">${fmt(s.hp)}</text>`;
+        out += `<text class="hp" data-hp="${fmt(s.hp)}" x="${x}" y="${(y + tr * 0.76).toFixed(1)}" text-anchor="middle" font-size="${(tr * 0.55).toFixed(1)}" font-weight="600" fill="#fff" font-family="var(--num)">${fmt(s.hp)}</text>`;
       }
       if (dupLabel(st, u)) out += `<text x="${x + tr - 1}" y="${y + tr + 3}" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink)" font-family="var(--num)">${esc(u.id.replace(/^[A-Z]+/, ""))}</text>`;
       out += `</g>`;
@@ -1406,8 +1558,23 @@
       }
     }
     out += flagPills + badges;   // the flag pills and badges sit over tokens
+    // Brief 039 §3: while an attack, Reach, special or pull is previewed, the attacker's own line, complete and still.
+    let aim = "";
+    if (opts && sel && ui.sheet) {
+      const A = pos(sel.hex), line = UI.lineKind(st.rs, sel.card), t = ui.sheet.target && E.unitByUid(st, ui.sheet.target);
+      if (ui.sheet.kind === "attack" && t && opts.attacks.some((x) => x.target === t.uid)) aim = FXD.strike({ shape: line, from: A, to: pos(t.hex) }, 1);
+      else if (ui.sheet.kind === "special" && t && opts.special) {
+        const p = opts.special.targets.find((x) => x.target === t.uid), kind = E.specialOf(st, sel), shp = FXD.SPECIAL_LINE[kind] || "cut";
+        const hits = ((p && p.hits) || []).map((h) => E.unitByUid(st, h.uid)).filter((x) => x && x.hex);
+        if (p && shp === "arc") aim = FXD.strike({ shape: "arc", from: A, targets: hits.map((x) => pos(x.hex)), gold: true }, 1);
+        else if (p && kind === "skewer") aim = FXD.strike({ shape: "thrust", from: A, to: pos((hits[hits.length - 1] || t).hex), gold: true }, 1);
+        else if (p) aim = FXD.strike({ shape: shp, from: A, to: pos(t.hex), gold: true }, 1);
+      } else if (ui.sheet.kind === "pull" && opts.pull) aim = FXD.strike({ shape: line, from: A, to: pos(G.FLAG[E.foeOf(sel.team)]) }, 1);
+      if (aim) aim = `<g class="fxaim" pointer-events="none">${aim}</g>`;
+    }
     svg.innerHTML = `<defs><clipPath id="fieldclip">${clip}</clipPath>
-      <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#c62828" stroke-width="1.5" stroke-opacity="0.55"/></pattern></defs>` + out;
+      <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#c62828" stroke-width="1.5" stroke-opacity="0.55"/></pattern></defs>` + out + aim + `<g id="fxlayer" pointer-events="none"></g>`;
+    fxPaint();   // Brief 039: the beats playing, over the field just drawn
   }
   function dupLabel(st, u) {
     if (u.fk) return false;
@@ -1794,8 +1961,7 @@
         ${m.opts.seed ? `<div class="mh-3">Seed ${esc(m.opts.seed)}</div>` : ""}
         ${ver ? `<div class="mh-3">${esc(ver)}${m.build && V.build && m.build !== V.build ? ` (started on Build ${esc(String(m.build))})` : ""}</div>` : ""}</div>
         <button type="button" class="iconbtn mh-close" data-act="menu-close" aria-label="Close options">${ic("close", 22)}</button></div>
-      ${bothHuman() ? `<div class="mview">${viewField("hsview", App.match.view || "handoff")}</div>` : ""}
-      ${item("menu-match", "list", "Match log and record")}${item("menu-rules", "book", "Rules and unit data")}${item("menu-home", "home", "Home")}
+      ${item("menu-match", "list", "Match log and record")}${item("menu-rules", "book", "Rules and unit data")}${item("menu-settings", "sliders", "Settings")}${item("menu-home", "home", "Home")}
       ${live ? `<div class="msep" role="separator"></div>${item("menu-surrender", "lowflag", `${sideName(st.toMove)} surrenders`, "danger")}` : ""}`;
     el.hidden = false; dim.hidden = false;
     // Open over the Options button, so ✕ lands near where Options was (phone: the field's top left, Brief 025; desktop:
@@ -2018,7 +2184,7 @@
     const turnRow = `<div class="arow"><span class="alabel">TURN</span>
         ${b("undo", "undo", "Undo", { dis: !canUndo(), why: human ? undoWhy() : null })}
         ${b("done", "endunit", "End unit", { dis: !(o && sel && !sel.done), why: enemy ? PICK : ui.sel && st.phase === "play" ? spWords(E.blockReasons(st, ui.sel).done) : human ? PICK : null })}
-        ${b("end", "endturn", ui.confirmEnd ? "Confirm" : "End turn", { dis: !human, cls: ui.confirmEnd ? "confirm" : "primary" })}</div>`;
+        ${st.phase === "play" && isBot(st.toMove) ? b("skip", "skip", "Skip", { cls: "primary", aria: "Skip to the end of the bot's turn" }) : b("end", "endturn", ui.confirmEnd ? "Confirm" : "End turn", { dis: !human, cls: ui.confirmEnd ? "confirm" : "primary" })}</div>`;
     // Confirms (section 7) take the three attack slots; Cancel takes Brace's slot.
     const cancel = `<button type="button" class="act" data-act="sheet-close" style="flex:1 1 0">${ic("close", 22)}<span>Cancel</span></button>`;
     const go = (act, cls, icon, label, cost, u, sq, target) => `<div class="arow"><span class="alabel">UNIT</span>
@@ -2951,6 +3117,12 @@
       case "menu-close": closeMenu(); break;
       case "menu-match": closeMenu(false); show("match"); break;
       case "menu-rules": closeMenu(false); App.sheetBack = "play"; show("units"); break;
+      case "menu-settings": closeMenu(false); show("prefs"); break;
+      case "skip":   // Brief 039 §11.2: the rest of this bot turn with no animation and no pauses
+        if (!(st && st.phase === "play" && isBot(st.toMove))) break;
+        Anim.skip = turnKeyNow(); finishAll(true);
+        if (App.bot.timer) { clearTimeout(App.bot.timer); App.bot.timer = null; }
+        render(); break;
       case "menu-home": closeMenu(false); show("home"); break;
       case "menu-surrender": {
         closeMenu();
@@ -3250,6 +3422,10 @@
 
   // ---------- Wiring ----------
   function wire() {
+    // Brief 039 §4.8: a tap anywhere while beats play finishes them at once, then does what the tap does.
+    let tapAt = null;
+    document.addEventListener("pointerdown", (e) => { tapAt = [e.clientX, e.clientY]; }, true);
+    document.addEventListener("pointerup", (e) => { const a = tapAt; tapAt = null; if (a && Anim.plays.length && App.view === "play" && Math.hypot(e.clientX - a[0], e.clientY - a[1]) <= 8) finishAll(); }, true);
     $("board").addEventListener("click", (e) => { if (App.ui.suppressClick || tapsBlocked()) return; const g = e.target.closest("[data-hex]"); if (g) onBoardTap(g.dataset.hex); });
     $("board").addEventListener("pointerdown", onPointerDown);
     // The trail also notes each press on an action button, so a press that never becomes a click shows up (fourth review).
@@ -3375,6 +3551,6 @@
     if (spec) startWatch(spec, /[?&]fast=1/.test(location.search));
   }
   // For the build's screenshots only (a "?shots=1" link): lets a test script set up a position. Nothing reads it in play.
-  if (/[?&]shots=1/.test(location.search)) { window.GGShots = { App, Think, botTick, updateTurnLine, render, act, show, rebuild, resetUi, onBoardTap, E, D, revealHex, beginDeploy, startMatch, onAction, Store, rematchOf, liveSummary, renderHome, undo, SP_WORDS, spWords, startRematch, setupNext, lineupNext, loadSetup, Squad, WT, settingsItems }; window.GGLogRow = logRow; }
+  if (/[?&]shots=1/.test(location.search)) { window.GGShots = { App, Think, botTick, updateTurnLine, render, act, show, rebuild, resetUi, onBoardTap, E, D, revealHex, beginDeploy, startMatch, onAction, Store, rematchOf, liveSummary, renderHome, undo, SP_WORDS, spWords, startRematch, setupNext, lineupNext, loadSetup, Squad, WT, settingsItems, Anim, FXD, fxPaint, pos, renderPrefs }; window.GGLogRow = logRow; }
   boot();
 })();

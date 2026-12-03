@@ -151,20 +151,24 @@ On your phone, a 7v7 game against the bot:
 7. Menu → Settings: try Slow, Medium and Fast on a bot turn. Tap during one bot attack (only that one finishes), then press Skip (the rest of the turn jumps to the end).
 8. In a hot-seat game, change Hot-seat view from Settings.
 
-## Report back
-Beyond the standard items: the time a bot turn takes before and after on the same seed (7v7, the default brain) at each speed, the judgement calls (tap to finish, scrolling to show an opponent's attack, the flag pull) and anything in the event list that had to be added.
-
----
-
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code.* Branch `claude/optimistic-allen-gsi91d`, started from `brief/039-attack-ui` with `main` merged in.
 
 - **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
+  - `board/fx.js` (new, screen only): the four lines (cut, thrust, arrow, lance), the six gold specials (Arc Hit's blade, Pick Off's cut, Bullseye's arrow, Arrow Storm's three arrows, Skewer's thrust through two, Javelin's thrown spear), the burst, the floating number, the beats (strike 0–0.35 s, hit 0.35 s, reactions from 0.8 s, hold to 1.4 s, gone by 1.7 s; moves 0.12 s a hex), reduced motion (still for 1 s), and the speed rules (Slow ×1 after beats + pause, Medium ×0.65 from 0.75 s, Fast ×0.4 from 0.08 s, never overlapping actions that share a unit, an end of turn waits for everything).
+  - Section 9 helpers for 012: `chargeAim`, `breakawayAim`, `trampleAim`, `pursuitBadge`, `speedMarks`, and played versions `ride` (Charge and Breakaway), `trample`, `pursuit`; placeholder icons `placeholderSwap`, `placeholderPursuit`, `placeholderSliders` (and `placeholderSkip`, F039-3). Not wired: 012 calls them with its engine's facts.
+  - `ui.js`: `lineKind` (one lookup, role → line, all eight cards) and `diceToast` ("Dice 7" / "Die 4").
+  - `app.js`: aiming line while an attack, Reach, special or pull sheet is up; every applied action (yours, the bot's, the other hot-seat player's) plays from its own `st.events` entry, drawn over the engine's state (tokens shown where they were and with their old HP until their hit, a killed token fades to 25% and goes at the end); the dark pill keeps only the dice; a tap anywhere finishes the beats then does what it does; your own action finishes earlier beats first; the bot thinks at once and its action lands when the speed allows; before an opponent's attack the field scrolls to show the attacker (and the target if it was out of view); Skip in End turn's slot during any bot turn (also Computer vs Computer and watch links), not in hot seat; the new Settings screen (menu → Settings, below Rules and unit data) with Animation speed and, in hot seat only, Hot-seat view (removed from the menu). The speed is kept on this phone (`localStorage`), in no match, record or watch link.
+  - Desktop gets the same field graphics and beats (same SVG).
+  - Nothing added to the event list: every fact needed (damage, die, parry, take, spear with its hex, hits, move path, before/after HP) was already there. `engine.js` is untouched.
+- **Anything beyond the brief, and why:** `sims/lab/release_files.js` lists `board/fx.js` as a screen file (like `ui.js`), so the checks treat this build as screen-only. A test-only log of play start times (`window.GGAnim()`), used by `test_fxboard.js`.
+- **Judgement calls:** tap to finish = any tap that moves under 8 px, anywhere on the page, while beats play (a pan or pinch doesn't finish them). Scrolling: before a bot action the attacker is brought into view; if its target is out of view too, both are framed together (or the attacker centred if they don't fit). Flag pull: the puller's own line to the flag hex, the number floating over the flag pill, the pill's HP changing at the hit; not in the frames, for the Editor's hands-on check. A number goes below its unit when above would cover another unit of the same action (F039-1).
+- **Bot turn time, same seed (7v7, Brain 8 vs Brain 8, `FX39-TIME-0001`, six turns, a session run):** before 5.7 s a turn on average; after: Slow 9.2 s, Medium 5.8 s, Fast 1.4 s. The bot's choices are identical at every speed (the screen only waits; `pauseMs` is untouched). Medium now feels like before because the bot thinks during the beats instead of after its pause.
+- **Checks run and results:** every quick check passes in this session: rules, brains and invariants 48 of 48; board 7 of 7 (board_check 10 games, 0 different) plus the new `test_fxboard.js` 36 of 36; `test_fx.js` 89 of 89. Skipped: the slow job (`test_v32.js`) and night counts, since no rule or bot file changed. Replay hashes: `node board/tests/regress_engine.js <base> 1 all` against a copy of `main`'s board before the change and on this board: REGRESS_RESULT. The lab never loads `fx.js` (checked in `test_fx.js`).
+- **Screenshots** (`briefs/img/039/build/`, made by `sims/shots_039.js`, 393 × 665 at 2×): aim and hit for cut (01), thrust (03), Reach (05), arrow (07), parry (11), kill (12), Arc Hit (13), Pick Off with a kill (15), Bullseye (17), Arrow Storm (19), Skewer (21), Javelin (23); section 9 helpers drawn on foot tokens with test hexes (25, 26, 27, 29, 30, 31, 32); a bot turn at each speed, three moments each (34-36-*), after Skip (37), the menu (38), Settings against the bot (39) and in hot seat (40).
 - **Baseline table (rule changes only):** n/a
-- **Bot minimum (met / not met, with numbers):** n/a
+- **Bot minimum (met / not met, with numbers):** n/a (no rule, unit or action). Bot turns animate (`test_fxboard.js`, all three speeds); bot games in the lab are untouched (board_check 10 of 10 identical; Skip's game equals the lab's moves for the same seed).
 - **Settings review (brain builds only):** n/a
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+- **Known gaps:** live-site full-match check at each speed on a phone-size window is the Editor's hands-on (done here headless only). Not drawn and left for 012: Trample's sheet number and the "Pursued" chips. The section 9 frames' exact hexes are approximated on foot tokens.
+- **Flags closed / opened:** none closed. Opened F039-1 to F039-4 (all `ASK`) in `flags/039.md`.
+- **Pull request:** PRLINK

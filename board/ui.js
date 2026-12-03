@@ -340,6 +340,23 @@
     return f;
   }
 
-  const api = { BOT_THINKING_WORDS, botThinking, botReasonShown, planLeft, turnFill, specialSheet, phoneSpecialStats, pullPreview, specialAbout, specialNote, specialPreview, say, BANNED, unitName, whose, outcomeSegments, pct1, changeTone, attackPreview, typeOf, classOf, rangeStat, cardSections, cardTypeLine, lineupStats };
+
+  // ---------- The attack overlay (Brief 039) ----------
+  /** Each kind of unit's line, read from its card's role (the icon key, else the code's second letter): Melee a cut,
+      Anti-Cavalry a thrust, Ranged an arrow, Cavalry a lance; the same for Light and Heavy. A new unit needs only its
+      role. */
+  function lineKind(rs, code) {
+    const c = (rs && rs.cards && rs.cards[code]) || {}, key = String(c.icon || "");
+    if (/anticav/i.test(key)) return "thrust";
+    if (/melee/i.test(key)) return "cut";
+    if (/ranged/i.test(key)) return "arrow";
+    if (/cav/i.test(key)) return "lance";
+    const r = String(code || "").replace(/\d+$/, "").charAt(1);
+    return { M: "cut", A: "thrust", R: "arrow", C: "lance" }[r] || "cut";
+  }
+  /** The dark pill after an attack or pull (§6): only the dice, "Dice 7" (two dice) or "Die 4" (one). */
+  const diceToast = (st, die) => `${st.rs.switches && st.rs.switches.dice2d6 ? "Dice" : "Die"} ${die}`;
+
+  const api = { lineKind, diceToast, BOT_THINKING_WORDS, botThinking, botReasonShown, planLeft, turnFill, specialSheet, phoneSpecialStats, pullPreview, specialAbout, specialNote, specialPreview, say, BANNED, unitName, whose, outcomeSegments, pct1, changeTone, attackPreview, typeOf, classOf, rangeStat, cardSections, cardTypeLine, lineupStats };
   if (typeof module !== "undefined") module.exports = api; else root.GGUi = api;
 })(this);

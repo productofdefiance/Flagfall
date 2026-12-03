@@ -28,7 +28,8 @@ const fs = require("fs"), os = require("os"), path = require("path"), cp = requi
 const GAME = ["engine.js", "bot.js", "brain.js", "data.js", "fields.js", "watch.js", "squad.js"].map((f) => `board/${f}`);
 // botworker.js (Brief 034) is the board's own way of calling the bot off the screen's thread: the lab never loads it, so
 // it can't change which games the lab plays (sims/lab/board_check.js proves the board's worker plays the lab's moves).
-const SCREEN = ["app.js", "ui.js", "skin.js", "index.html", "botworker.js"].map((f) => `board/${f}`);
+// fx.js (Brief 039) is the attack overlay: drawing and timing only, loaded by the board's page and never by the lab.
+const SCREEN = ["app.js", "ui.js", "skin.js", "index.html", "botworker.js", "fx.js"].map((f) => `board/${f}`);
 const KEYED = GAME.concat(["board/tests/rng.js", "sims/lab/play.js", "sims/lab/order.js", "sims/lab/plan.js"]);
 // Never part of a game: the stamped version line and the tests (rng.js is in the key on its own).
 const IGNORED = (f) => f === "board/version.js" || f.startsWith("board/tests/");
