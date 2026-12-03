@@ -468,10 +468,17 @@ jobs:
           path: release/
           merge-multiple: true
         continue-on-error: true
+      # Brief 038: the checks this run should have reported (the release-checks matrix and run-tests.js, as they are at
+      # the commit played); each one with no line (cancelled, timed out) gets a no_result line, so it counts as failed
+      # in the comment, the run folder and every later plan. An unreadable list fails the run too.
       - name: Gather the release checks
         if: needs.plan.outputs.release == 'true'
+        env:
+          SHA: ${{ needs.plan.outputs.sha }}
         run: |
           mkdir -p release; cat release/check-*.txt > release/checks.txt 2>/dev/null || true
+          node sims/lab/release_files.js --expected --at "$SHA" > release/expected.txt || { echo "Could not work out the expected release checks: the run counts as failed."; : > release/expected.txt; }
+          node sims/lab/release_files.js --complete --checks release/checks.txt --expected release/expected.txt
           [ -f release/hashes.txt ] || : > release/hashes.txt
           cat release/checks.txt
       # Brief 036: did the run get cancelled (a newer push that changes what the lab plays, or by hand)?
@@ -543,7 +550,7 @@ jobs:
             # Brief 031 (B2) and 031-2: the game key and the checks verdict, machine-readable. A later push with the
             # same game skips the run only if this one's checks passed; a failed one (checks, or machines that failed
             # while playing) is planned again on the current commit.
-            echo; node sims/lab/release_files.js --comment-lines --key "$KEY" --checks release/checks.txt ${FAILED:+--failed "some machines failed while playing"}
+            echo; node sims/lab/release_files.js --comment-lines --key "$KEY" --checks release/checks.txt --expected release/expected.txt ${FAILED:+--failed "some machines failed while playing"}
           } > comment.md
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md
       - name: Deliver to the pull request
@@ -604,8 +611,9 @@ jobs:
           if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"; else gh issue create --repo "$GITHUB_REPOSITORY" --title "Lab run failed" --body "$body"; fi
       # Brief 031-2 (last, after the results are delivered): a pull request's lab run goes red when its release checks
       # failed, so the pull request never looks green with a broken release run (the status board shows it as Broken).
+      # Brief 038: a check that never reported counts as failed; a release run on main goes red the same way.
       - name: Fail if the release checks failed
-        if: github.event_name == 'pull_request' && needs.plan.outputs.release == 'true' && steps.decide.outputs.file == 'true' && !cancelled()
+        if: needs.plan.outputs.release == 'true' && steps.decide.outputs.file == 'true' && !cancelled()
         run: |
-          v=$(node sims/lab/release_files.js --comment-lines --key x --checks release/checks.txt | tail -1)
+          v=$(node sims/lab/release_files.js --comment-lines --key x --checks release/checks.txt --expected release/expected.txt | tail -1)
           echo "$v"; case "$v" in *"release-checks: passed"*) exit 0;; *) echo "The release checks failed: see the lab's comment on the pull request."; exit 1;; esac
