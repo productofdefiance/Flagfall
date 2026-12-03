@@ -5,7 +5,7 @@
 | Game version | **YY** (a real change to the screen), ZZ = 00. Size only; the number is counted at merge. `releases/039.json`: `"bump": "YY"`, `"rules": null`, `"brain": null`, `"ui": 10`. |
 | Lane | UI |
 | Rule set | none. No preset, no rule change, no brain change. Screen only: the replay hashes must equal the base's. |
-| Date | 3 Dec 2026 |
+| Date | 3 Dec 2026 (speeds, Skip and the Settings screen added the same day, frames 34 to 40) |
 | Goal | A new player can read every attack on the field: while aiming, the attacker's own line (a sword cut, a spear thrust, an arrow, a lance; gold for specials) runs from it to its target; when the attack plays, the line draws out, the damage floats up from the unit hit for about a second, reactions follow in order, and a unit moves only when the attack really moves it. |
 | Branch | Any branch your session may push to, started from `brief/039-attack-ui` |
 | Flags | none to close. Open new ones in `flags/039.md`. |
@@ -21,14 +21,15 @@ The Editor, 21 and 27 Nov (Roadmap): the attack UI is simple, doesn't step on ex
 - **Each kind of unit has its own line**, the same for Light and Heavy (the token already shows role by shape and weight by fill): Melee a sword cut, Anti-Cavalry a spear thrust (Reach the same thrust, longer), Ranged an arrow, Cavalry a lance with no speed marks (speed marks say movement, so only Charge and Breakaway have them).
 - **Specials** are gold versions of their unit's own line.
 - **Hex names stay** between the HP bars on the attack sheet.
+- **Round 6, speeds.** Slow, Medium and Fast differ in speed *and* in how much attacks overlap: Slow one at a time; Medium quicker with a little overlap; Fast quicker still, almost at once (the Editor: 1.7 s an attack "feels closer to slow"). A **Skip** button jumps to the end of the bot's turn; a tap finishes only the attack playing. Animation is cosmetic: games nobody watches don't animate. The speed setting lives on a new **Settings** screen opened from the match menu, not in the menu itself; Hot-seat view moves there too.
 
-Design: UI Brainstorm 2 (https://claude.ai/artifact/5Cbd6Mbp2yQiovTHuYcJMr), **Attack UI** page, Rounds 1 to 5. **Approved by the Editor on 3 Dec 2026, 1:18 am ET**, and on the Approved UI canvas as page **v10** (33 frames; the "live" frames loop the animation). Pictures in `briefs/img/039/v10-01.png` to `v10-33.png` at 393 × 665 (a live frame is shown with every element drawn at once). **This brief overrides the pictures where they differ.** The Cavalry frames (25 to 33) put Cavalry's icons on foot tokens with made-up numbers: Cavalry doesn't exist until 012.
+Design: UI Brainstorm 2 (https://claude.ai/artifact/5Cbd6Mbp2yQiovTHuYcJMr), **Attack UI** page, Rounds 1 to 6. **Approved by the Editor on 3 Dec 2026, 1:18 am ET** (Rounds 1 to 5) and **6:28 am ET** (Round 6), and on the Approved UI canvas as page **v10** (40 frames; the "live" frames loop the animation). Pictures in `briefs/img/039/v10-01.png` to `v10-40.png` at 393 × 665 (a live frame is shown with every element drawn at once). **This brief overrides the pictures where they differ.** The Cavalry frames (25 to 33) put Cavalry's icons on foot tokens with made-up numbers: Cavalry doesn't exist until 012.
 
 Rules that apply: Game Laws 1.12 (order of operations: hit, then reactions), 1.13 (what is shown is the true state), 3.6 (taking the hex after a kill), 4.9 and 6.17 (shots fly over units; Reach and Javelin follow straight lines, blocked as today), 6.3 (parry), 3.13 (set spear), 7.9 (symmetrical, elegant, clean). CLAUDE.md: everything shown is drawn from the engine's state; old matches replay identically.
 
 ## Scope
-In: the attacker's line on the field while an attack, special or flag pull is previewed; the played attack (line draws, damage floats, reactions in order, real movement) for both sides, the human's and the bot's, hot-seat included; the dark pill keeping only the dice; desktop the same on its field; Cavalry's drawing helpers ready for 012 (section 9).
-Out: any rule, preset, brain or engine behaviour change; match replay (its own later build); the learn-to-play primer; new icons beyond the two placeholders in section 8; overtime dividers; tablet layouts; sound.
+In: the attacker's line on the field while an attack, special or flag pull is previewed; the played attack (line draws, damage floats, reactions in order, real movement) for both sides, the human's and the bot's, hot-seat included; the dark pill keeping only the dice; desktop the same on its field; Cavalry's drawing helpers ready for 012 (section 9); animation speed, Skip and the in-match Settings screen (section 11).
+Out: any rule, preset, brain or engine behaviour change; match replay (its own later build); the learn-to-play primer; new icons beyond the three placeholders in sections 8 and 11.4; tapping a match-log entry to replay it (its own later brief, "Match log replay"); overtime dividers; tablet layouts; sound.
 
 ## What to build
 
@@ -52,7 +53,7 @@ Each line starts at the attacker's edge and ends in the target. Geometry (field 
 3. The attack sheet is unchanged (hex names between the HP bars and the Evade chip stay).
 
 ### 4. Playing it: the beats (frames 02, 04, 06, 08, 10, 11)
-When an attack, special or pull is applied (by the human, the bot or the other hot-seat player), it plays in beats measured from the moment it is applied:
+When an attack, special or pull is applied (by the human, the bot or the other hot-seat player), it plays in beats measured from the moment it is applied. The times below are **Slow's**; Medium and Fast multiply every time in this section and in sections 5, 7 and 9 by their factor (section 11.1):
 1. **Beat 1, the strike (0 to 0.35 s):** the line draws out from the attacker to the target (stroke drawn along its length, linear); a shape at the end (slash, spearhead, arrowhead, point, blade) appears when the stroke reaches it.
 2. **The hit (at 0.35 s):** a burst on the unit hit (8 short rays at 45°, from 24 to 31 from its centre, 2.6 wide, red or gold), shown for 0.35 s; the **number floats** (section 5); the token's HP number changes to the new value at the same moment, never before.
 3. **Beat 2, reactions and movement (at 0.8 s):** in Laws 1.12's order, each on its own unit: parry (frame 11), set spear, Trample (section 9), a kill's step into the hex, Pick Off's step. Each has its own burst and number, and its HP change lands with it.
@@ -61,9 +62,9 @@ When an attack, special or pull is applied (by the human, the bot or the other h
 6. **A kill (frame 12):** the number reads "−9 · OUT" in an ink pill (`#1f2421`, white text); the token fades to 25% over 0.3 s at the hit and leaves the field when the beats end.
 7. **Specials** have no dice: their numbers carry the gold edge and bolt (section 5).
 8. **Input is never blocked.** A tap anywhere while beats are playing finishes them at once (everything jumps to the end state) and then does what the tap does. Undo, End unit and End turn work as today. *(Judgement call, not drawn; flag it if it fights anything.)*
-9. **The bot and the other player.** Every action the bot plays animates the same way. The bot's next action starts only when the current beats have ended; the bot's existing pauses (`pauseMs`, the 420 ms after each action) run alongside the beats, not after them, so a bot turn grows by at most the part of 1.7 s that its pauses don't already cover. Before an opponent's attack plays, the field already scrolls to the acting unit (`revealHex`); if the target is out of view, scroll so both are in view first.
+9. **The bot and the other player.** Every action the bot plays animates the same way, at the chosen speed. When the bot's next action may start is set by the speed (section 11.1). Before an opponent's attack plays, the field already scrolls to the acting unit (`revealHex`); if the target is out of view, scroll so both are in view first.
 10. **Reduced motion** (the phone asks for less motion): no drawing along, no sliding, no fading: the finished line and number show still for 1 s, then go; moved tokens jump.
-11. Two attacks never play at once: an action applied while beats play (a fast tap, Undo) finishes the old beats first.
+11. **Your own actions never overlap.** An action you apply while beats play (a fast tap, Undo) finishes the old beats first. Overlap is only for the bot's turn, Medium and Fast (section 11.1).
 
 ### 5. The floating number (all live frames)
 1. A pill centred 36 above the unit's centre (or 38 below it when above would sit on another unit that is part of the same action, as Trample's in frame 30): height 23, fully rounded, red `#c62828` fill, white text "−6" in IBM Plex Sans 700 at 14, white edge 1.6; minimum width 30, padded 8 each side.
@@ -100,6 +101,19 @@ This brief builds the drawing for each of these, callable with hexes and numbers
 ### 10. Desktop
 The same field graphics, the same beats, the same dark pill change, in desktop's own layout. No separate frames (the Editor, 3 Dec). Trample's number (012) goes in desktop's modifier list the way Parry's does.
 
+### 11. Animation speed, Skip, and the Settings screen (frames 34 to 40)
+1. **Three speeds (frames 34 to 36).** Each sets a factor on every beat time, and the earliest the bot's next action may start (measured from the start of the one before):
+
+   - **Slow:** factor 1 (an attack takes 1.7 s). The next starts when this one's beats have ended, then the bot's usual pause (`pauseMs`): one at a time.
+   - **Medium (the default):** factor 0.65 (about 1.1 s). The next may start 0.75 s after this one started, while this one's number is still up: a little overlap. The pause runs alongside, not after.
+   - **Fast:** factor 0.4 (about 0.7 s). The next may start 0.08 s after this one started: a run of actions plays almost at once. The pause is not waited for.
+
+   In every case the next action also waits for the bot to have decided it: on Fast a long think still shows as a gap. The screen only *waits less*; it never changes `pauseMs` or any brain setting, so choices and replays are untouched. **Two actions overlap only when they share no unit** (neither's attacker, target, hit or mover is in the other); otherwise the second waits until the first's beats end. A move overlaps like any other action. Reduced motion (section 4.10) wins over every speed: still pictures, one at a time, 1 s each.
+2. **Skip (frames 34 to 37).** During the bot's turn, **End turn's slot shows "Skip"** (End turn is locked then anyway). Skip ends the animation now and plays **the rest of that bot turn with no animation and no pauses**: each action applies as soon as the bot decides it, the field showing the end state. When the turn passes, the slot is End turn again. A **tap** on the field during the bot's turn instead finishes only the action playing (section 4.8); the next one then plays as normal. Skip covers one turn; the next bot turn animates again. In a Computer vs Computer game, Skip shows during both sides' turns. No Skip in a hot-seat game (the other player's actions animate as they make them).
+3. **Who animates.** Anything shown on the board animates at the chosen speed: games against the bot, hot-seat, Computer vs Computer, watch links and replays. Games nobody sees never animate: the lab and the simulators never load the screen, and the board check (`fast`, app.js) stays as it is. Watch and replay screens keep their own controls; if Skip has no natural slot there, raise an `ASK` in `flags/039.md` rather than adding a button.
+4. **The Settings screen (frames 38 to 40).** A new item **"Settings"** in the match menu, below "Rules and unit data", with a placeholder icon (three sliders, the board's icon style: `M4 6h10` `M18 6h2` circle 16,6 r2; `M4 12h3` `M11 12h9` circle 9,12 r2; `M4 18h12` circle 18,18 r2; name it so it's easy to replace). It opens a screen in Game settings' look: back button and title "Settings"; the note "How the game looks on this phone. Nothing here changes the rules."; an **ANIMATIONS** block with **Animation speed**, Slow / Medium / Fast (the same segmented control as Game settings), and the hint "Quicker attacks with a little overlap. During the bot's turn, Skip jumps to the end of its turn; a tap jumps to the end of the attack playing." (each speed its own first sentence: Slow "One attack at a time.", Fast "Fastest, attacks almost at once."); in a hot-seat match only, a **HOT SEAT** block with **Hot-seat view**, the control that today sits in the menu, moved here unchanged (same values, same effect, same saving with the match). A **Done** button returns to the match. The menu no longer shows the Hot-seat view row.
+5. **Where the speed is kept.** On the phone, with the board's other local preferences: it applies to every match on that phone, is not part of any match, and is **not** in the watch link or game record. It changes nothing two games play, so it is not a set-up difference under the replay rule. Game settings does **not** get a copy (one place for each fact). (Round 6's first draft on the brainstorm canvas put a copy in Game settings and a row in the menu; both were dropped and are not on v10.)
+
 ## Rules it touches
 Each becomes a test where the screen can test it:
 - 1.12 order: the hit lands before any reaction; a reaction's number never shows before the hit's.
@@ -108,6 +122,7 @@ Each becomes a test where the screen can test it:
 - 4.9 and 6.17 line shapes: shots are arcs; Reach and Javelin are straight.
 - 6.3 parry and 3.13 set spear: their numbers float on the right unit with their icons.
 - The dark pill: "Dice 7", never the damage.
+- Speeds: two actions sharing a unit never overlap; Skip leaves the same final state as watching to the end.
 
 ## Bot minimum
 n/a: no rule, unit or action changes; the bot chooses exactly as before. The Report shows the bot's turns animate and that bot games in the lab are untouched (the lab never loads the screen).
@@ -120,9 +135,10 @@ n/a: no rule, unit or action changes; the bot chooses exactly as before. The Rep
 
 ## Checks before opening the pull request
 - Every check in `README.md` passes; `regress_engine.js` hashes equal the base's for every rule set.
-- Tests (each with its `// @test` line): the role → line lookup for all eight cards; the toast text ("Dice 7", "Die 4"); the float text formats ("−6", "−4.5", "−9 · OUT"); that a tap during beats finishes them and the final field equals the engine's state; the reduced-motion path; that a bot turn's next action waits for the beats.
+- Tests (each with its `// @test` line): the role → line lookup for all eight cards; the toast text ("Dice 7", "Die 4"); the float text formats ("−6", "−4.5", "−9 · OUT"); that a tap during beats finishes them and the final field equals the engine's state; the reduced-motion path; that a bot turn's next action waits for the beats on Slow and starts at 0.75 s / 0.08 s on Medium / Fast; that actions sharing a unit never overlap; that Skip plays the rest of the turn and ends on the same state as watching it out (same seed); that the speed is not in the watch link or game record; that Hot-seat view on the Settings screen sets the match's view as the menu row did.
 - Screenshots at 393 × 665 beside frames 01 to 24 for: a cut, a thrust, a Reach thrust, an arrow, a kill, a parry, and each of the six specials, at aiming and at the hit; and the section 9 helpers drawn with the frames' hexes (25 to 33).
-- On the live build, a full match against the bot on a phone-size window: no attack draws twice, none is skipped, nothing lingers after 1.7 s.
+- Screenshots beside frames 34 to 40: a bot turn at each speed (three frames each), Skip, the menu, Settings against the bot and in hot-seat.
+- On the live build, a full match against the bot on a phone-size window at each speed: no attack draws twice, none is skipped, nothing lingers after its beats.
 
 ## The Editor's hands-on check
 On your phone, a 7v7 game against the bot:
@@ -132,9 +148,11 @@ On your phone, a 7v7 game against the bot:
 4. Tap during an attack: it finishes at once.
 5. Fire a special, get a kill, get parried.
 6. Look at a flag pull (not drawn: say if it's right).
+7. Menu → Settings: try Slow, Medium and Fast on a bot turn. Tap during one bot attack (only that one finishes), then press Skip (the rest of the turn jumps to the end).
+8. In a hot-seat game, change Hot-seat view from Settings.
 
 ## Report back
-Beyond the standard items: the time a bot turn takes before and after on the same seed (7v7, Brain 8), the judgement calls (tap to finish, scrolling to show an opponent's attack, the flag pull) and anything in the event list that had to be added.
+Beyond the standard items: the time a bot turn takes before and after on the same seed (7v7, the default brain) at each speed, the judgement calls (tap to finish, scrolling to show an opponent's attack, the flag pull) and anything in the event list that had to be added.
 
 ---
 
