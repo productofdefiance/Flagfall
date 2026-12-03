@@ -1,8 +1,8 @@
-STATUS · updated 3 Dec 2026, 3:57 pm ET
+STATUS · updated 3 Dec 2026, 4:15 pm ET
 
 VERSION
   On main: v3.23.00 · Build 31 · Rules v3.10 · brain10
-  Building: 038 → none · no version; 039 → YY · would be v3.24.00 if merged next
+  Building: 039 → YY · would be v3.24.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (3 Dec, 5:07 am ET)
@@ -34,16 +34,15 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    038 Release checks all report · PR #105 · Ready · checks pass · not reviewed
     039 Attack ui · PR #104 · Ready · checks running · not reviewed
   Ready to start
     none
   Waiting
-    012 Cavalry ← 038, 039
+    012 Cavalry ← 039
   Merged (last 3)
+    038 Release checks all report · 3 Dec
     033 Work cap · v3.23.00 · 2 Dec
     037-3 Trends checks read a frozen back-fill · 2 Dec
-    036-2 Wake waiting job orders · 2 Dec
 
 CHATS
   Open
