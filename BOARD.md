@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (3 Dec, 5:07 am ET)
-  Queue: clear · lab using 1 of 20
+  Queue: clear
   nightly v3.23.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 3 Dec
   same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec
   release v3.23.00 · 5v5 25.5% · 7v7 15.0% on the turn limit · 2 Dec
