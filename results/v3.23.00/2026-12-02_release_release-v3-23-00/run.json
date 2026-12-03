@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-02_release_release-v3-23-00",
+ "kind": "release",
+ "version": "v3.23.00",
+ "build": 31,
+ "commit": "97c320ef2cc37b539e2aa93b04560244a7e49f73",
+ "brief": null,
+ "question": "v3.23.00's final exam: how do games end with the default brain (Brain 10 (work cap)) against itself, newest rule set v3.10, 1,000 games per format?",
+ "tags": [
+  "release",
+  "brain10",
+  "v3.10"
+ ],
+ "trigger": "day",
+ "started": "2026-12-02T19:26:29.000Z",
+ "finished": "2026-12-02T23:11:22.431Z",
+ "games": 2000,
+ "seed_from": "tests/rng.js lab:release-v3-23-00:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "5v5",
+    "a": "brain10",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "7v7",
+    "a": "brain10",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 1000
+   }
+  ],
+  "measures": [
+   "play",
+   "evade",
+   "light",
+   "clock"
+  ]
+ },
+ "failed": null,
+ "extra": {
+  "extra": {
+   "previous_version": null,
+   "game_key": "ae59bc7e9defd525",
+   "why": "v3.23.00 has no release run yet"
+  },
+  "previous_version": null,
+  "game_key": "ae59bc7e9defd525",
+  "why": "v3.23.00 has no release run yet"
+ },
+ "answer": "5v5: mirror, 25.5% ended on the turn limit, A/B 483–497; 7v7: mirror, 15.0% ended on the turn limit, A/B 510–481."
+}

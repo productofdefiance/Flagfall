@@ -1,0 +1,141 @@
+{
+ "id": "2026-12-01_screen_brain10-cost",
+ "kind": "screen",
+ "version": "v3.21.00+033",
+ "build": null,
+ "commit": "f202857b60ca7e6a0d9d55ea4bbb6ec9b1780292",
+ "brief": "033",
+ "question": "Brief 033 sections 1, 3 and 5 (sim-only: v3.10 on brief 014's 9v9 and 13v13 fields, foot squads, Command and turn limit set for the run): what does the work cap cost? Brain 10 against Brain 8, sides swapped half the time, 200 games per side: win share (tiebreak wins apart), side-turns where the cap bit and how far the search stepped down, and each brain's median, 95th percentile and worst side-turn. 13v13 at Command 16 also checks the cap's number (worst side-turn about 5 s) and that no side-turn goes over the cap plus one plan.",
+ "tags": [
+  "brain10",
+  "brain8",
+  "screen",
+  "v3.10",
+  "work-cap",
+  "sim-only",
+  "9v9",
+  "13v13",
+  "f24"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-02T00:45:22.000Z",
+ "finished": "2026-12-02T06:21:31.904Z",
+ "games": 3200,
+ "seed_from": "tests/rng.js lab:brain10-cost:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "9v9-balanced-c10",
+    "a": "brain10",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s9",
+    "mix": "mixed",
+    "games": 400,
+    "set": {
+     "game.command": 10,
+     "game.turnLimit": 40
+    }
+   },
+   {
+    "name": "9v9-balanced-c12",
+    "a": "brain10",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s9",
+    "mix": "mixed",
+    "games": 400,
+    "set": {
+     "game.command": 12,
+     "game.turnLimit": 40
+    }
+   },
+   {
+    "name": "9v9-light-c10",
+    "a": "brain10",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s9",
+    "mix": "light",
+    "games": 400,
+    "set": {
+     "game.command": 10,
+     "game.turnLimit": 40
+    }
+   },
+   {
+    "name": "9v9-light-c12",
+    "a": "brain10",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s9",
+    "mix": "light",
+    "games": 400,
+    "set": {
+     "game.command": 12,
+     "game.turnLimit": 40
+    }
+   },
+   {
+    "name": "13v13-balanced-c10",
+    "a": "brain10",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s13",
+    "mix": "mixed",
+    "games": 400,
+    "set": {
+     "game.command": 10,
+     "game.turnLimit": 50
+    }
+   },
+   {
+    "name": "13v13-balanced-c16",
+    "a": "brain10",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s13",
+    "mix": "mixed",
+    "games": 400,
+    "set": {
+     "game.command": 16,
+     "game.turnLimit": 50
+    }
+   },
+   {
+    "name": "13v13-light-c10",
+    "a": "brain10",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s13",
+    "mix": "light",
+    "games": 400,
+    "set": {
+     "game.command": 10,
+     "game.turnLimit": 50
+    }
+   },
+   {
+    "name": "13v13-light-c16",
+    "a": "brain10",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "s13",
+    "mix": "light",
+    "games": 400,
+    "set": {
+     "game.command": 16,
+     "game.turnLimit": 50
+    }
+   }
+  ],
+  "measures": []
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "8 matchups, 3200 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 47.4% (9v9-balanced-c10) to 51.6% (9v9-light-c10)."
+}

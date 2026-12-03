@@ -97,6 +97,8 @@
     flagDanger: 20    // cost of leaving our empty flag where the enemy could finish it
   };
   BRAIN_5.plan5 = { beam: 3, perUnit: 5 };   // plans kept at each step; activations kept per unit
+  // Brief 033: Brain 10's work cap, in positions scored per side-turn (chosen from the brief 033 timing runs: see its Report)
+  const WORK_CAP_10 = 10000;
   /* Specials (Brief 011, rule set v3.7 on): read only when the rule set has specials, so every older rule set plays as
      before. Starting values, not tuned (the brief: tune later). */
   Object.assign(BRAIN_5.model, {
@@ -194,6 +196,15 @@
   };
   BRAIN_9.perFormat = { 5: {}, 7: {} };   // Brief 020 item 7 (F022-10): any setting may take its own value per format; none yet
 
+  /* Brain 10 (Brief 033, 2026-12-02): Brain 8 as shipped with a work cap (plan5.workCap, F24): a ceiling on the positions
+     it scores in one side-turn, counting every plan of that turn. Where the cap isn't reached it plays exactly like Brain 8.
+     The cap counts work, never seconds, so the same position gives the same move on every device. Brains 5 to 9 keep no
+     cap (0) and play as before. */
+  const BRAIN_10 = JSON.parse(JSON.stringify(BRAIN_8));
+  BRAIN_10.id = "brain10"; BRAIN_10.name = "Brain 10 (work cap)";
+  BRAIN_10.note = "Brain 8 with a ceiling on how hard it thinks in one turn. It plays the same wherever the ceiling isn't reached.";
+  BRAIN_10.plan5.workCap = WORK_CAP_10;   // positions per side-turn; 0 = no cap
+
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],
     keeperBase: ["Flagkeeper bonus", "Extra value of the Flagkeeper, on either side."],
@@ -271,12 +282,13 @@
     "model.specialMargin": ["Special margin", "How many value points firing a special must beat the unit's other choices by. Higher saves specials for bigger moments (an unfired special lapses)."],
     "plan5.warmMoves": ["Warm-up moves tried", "Warm up, then move: tried after this many of the unit's best moves. More is slower."],
     "plan5.beam": ["Plans kept per step", "How many whole-turn plans it keeps while it builds them up, unit by unit. More is slower and looks wider."],
-    "plan5.perUnit": ["Choices per unit", "How many of each unit's best activations (move, attack, brace, Evade) it combines into plans."]
+    "plan5.perUnit": ["Choices per unit", "How many of each unit's best activations (move, attack, brace, Evade) it combines into plans."],
+    "plan5.workCap": ["Work cap", "The most positions it may weigh up in one turn, counting every plan of that turn. When a turn would need more, it searches narrower (fewer choices per unit, then fewer plans) and stops planning again once the cap is spent; every unit still acts. 0 means no cap. It counts work, not seconds, so every device plays the same move."]
   };
 
   // The brain a new match gives the computer side, and the one the release run plays against itself (Brief 031,
   // amendment 6, H4: moved here from app.js, so a screen change can't change the release exam).
-  const DEFAULT_OPPONENT = "brain8";
-  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9 }, BRAIN_LABELS: LABELS };
+  const DEFAULT_OPPONENT = "brain10";   // Brief 033 (was brain8)
+  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10 }, BRAIN_LABELS: LABELS };
   if (typeof module !== "undefined") module.exports = api; else root.GGBrain = api;
 })(this);
