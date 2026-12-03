@@ -34,7 +34,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    039 Attack ui · PR #104 · Ready · checks running · not reviewed
+    039 Attack ui · PR #104 · Ready · no checks yet · not reviewed
   Ready to start
     none
   Waiting
