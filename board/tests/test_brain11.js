@@ -57,7 +57,7 @@ const P1 = { "N-HM": ["D3", 20], "N-HM2": ["C14", 16.5], "N-HA": ["E14", 10.5], 
   ok(st.toMove === "S" && E.holderOf(st, "S") && E.holderOf(st, "S").uid === "S-HM", "1. South's holder starts on its flag");
   ok(holderMoves(p10, "S-HM") && !E.holderOf(s10, "S"), "1. Brain 10's holder steps off its flag");
   ok(thr >= left && thr > 0, "1. ... where North's units could finish the empty flag next turn");
-  ok(Bot.canThreaten(s10, U(s10, "N-HM2"), "C15") && E.fieldOf(s10).GOAL.S.has("C15"), "1. North's Heavy Melee can reach South's goal zone (the goal zone read)");
+  ok(Bot.canPullStep(s10, U(s10, "N-HM2"), [...E.fieldOf(s10).GOAL.S]), "1. North's Heavy Melee can step onto South's goal zone and pull (the goal zone read)");
   ok(!holderMoves(p11, "S-HM") && E.holderOf(s11, "S") && E.holderOf(s11, "S").uid === "S-HM", "1. Brain 11's holder stays on its flag");
   ok(p11.steps.some((a) => a.uid === "S-HM" && a.type === "attack"), "1. ... and attacks from it");
   ok(Bot.flagThreat(s11, "S") === 0, "1. a held flag carries no fort cost (attacks on the holder are in the threat sum)");
@@ -105,9 +105,19 @@ const P2 = { "N-HM": ["D3", 20], "N-HM2": ["F6", 14], "N-LM": ["A7", 5.5], "N-LR
   ok(Bot.flagThreat(s3, "S") === 0 && Bot.fortCost(s3, "S", M) === 0, "cost: no threat costs nothing");
   const s4 = E.cloneLite(s); s4.pole.S = RS.game.poleHP;   // a flag already down
   ok(Bot.flagThreat(s4, "S") === 0, "cost: a flag already down carries no threat");
-  // the threat is flagRisk's reading: flagRisk with weight 1 is min(1, threat / left)
-  const fr = Bot.flagRisk(s2, "S", { weights: { flagRisk: 1 } });
-  ok(Math.abs(fr - Math.min(1, t2 / E.flagLeft(s2, "S"))) < 1e-9, "the threat is the same reading as flagRisk (each enemy's average pull)");
+  // red team H2: a pull is made standing on a goal-zone hex, so a foe counts only if it can step onto one next turn
+  // (its walk after the pull's Stamina cost, within its cap), with no attack range added
+  { const F = E.fieldOf(s3), goal = [...F.GOAL.S], gd = (h) => Math.min(...goal.map((g) => F.dist(h, g)));
+    const lr = U(s3, "N-LR"), c = E.card(s3, lr); lr.hp = c.hp; lr.attackedThis = false; lr.attackedLast = false;
+    const hexAt = (d) => F.CELLS.find((h) => gd(h) === d && !E.alive(s3).some((u) => u !== lr && u.hex === h));
+    const steps = Math.max(0, Math.min(E.capOf(s3, lr), Math.floor((E.nextStamina(s3, lr) - RS.game.attackCost) / c.hexCost + 1e-9)));
+    const at = (d) => { lr.hex = hexAt(d); return { thr: Bot.flagThreat(s3, "S"), hit: goal.some((g) => Bot.canThreaten(s3, lr, g)) }; };
+    const far = at(7), near = at(steps), shot = at(steps + 1);
+    ok(c.range > 1 && far.thr === 0, `H2: a Light Ranged 7 hexes from our goal zone is no threat (${far.thr})`);
+    ok(near.thr > 0, `H2: a Light Ranged that can step into our goal zone (${steps} hexes, its walk after the pull's cost) is a threat (${near.thr.toFixed(1)})`);
+    ok(shot.hit && shot.thr === 0, `H2: one hex further (${steps + 1}) it could still shoot a goal-zone hex (canThreaten), but can't stand on one to pull: no threat`);
+    lr.hp = 0;
+  }
   // Reload: a Reload unit that pulled last turn can't pull next turn, so it adds no threat (v3.10 counts pulls for Reload)
   {
     const s5 = E.cloneLite(s3); U(s5, "N-HA").hex = "E13";
