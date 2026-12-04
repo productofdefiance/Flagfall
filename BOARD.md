@@ -1,8 +1,8 @@
-STATUS · updated 4 Dec 2026, 3:41 am ET
+STATUS · updated 4 Dec 2026, 4:15 am ET
 
 VERSION
   On main: v3.24.00 · Build 32 · Rules v3.10 · brain10
-  Building: none
+  Building: 040 → YY · would be v3.25.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (3 Dec, 5:07 am ET)
@@ -31,10 +31,9 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    none
+    040 Fort flag · PR #107 · Draft · checks running · not reviewed
   Ready to start
     012 Cavalry
-    040 Fort flag
   Waiting
     none
   Merged (last 3)
