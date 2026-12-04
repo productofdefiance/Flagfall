@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T09:27:28.961Z",
- "board": "STATUS · updated 4 Dec 2026, 4:27 am ET\n\nVERSION\n  On main: v3.24.00 · Build 32 · Rules v3.10 · brain10\n  Building: 040 → YY · would be v3.25.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (3 Dec, 5:07 am ET)\n  Queue: 18 jobs waiting, oldest 2 min · lab using 10 of 20\n  same v3.24.00 · 5v5 25.5% · 7v7 15.0% on the turn limit · 3 Dec\n  nightly v3.23.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 3 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.24.00 (same games as v3.23.00): turn limit 25.5% (first version of a new stretch) · first mover 36.2% (first version of a new stretch) · bot turn median 220 / worst 2,946 positions\n  7v7 v3.24.00 (same games as v3.23.00): turn limit 15.0% (first version of a new stretch) · first mover 47.3% (first version of a new stretch) · bot turn median 311 / worst 4,868 positions\n\nFLAGS (open, newest first)\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…\n    F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…\n  +5 older in FLAGS.md\n\nBUILDS\n  Building\n    040 Fort flag · PR #107 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 040\n  Merged (last 3)\n    039 Attack ui · v3.24.00 · 3 Dec\n    038 Release checks all report · 3 Dec\n    033 Work cap · v3.23.00 · 2 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?\n    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec\n    FF Cavalry v3.23.00 - · getting Cavalry (brief 012) started: review 039, 038, red team on 012, then the build · opened 3 Dec\n  Closed (last 5)\n    FF Cavalry v3.21.00 - v3.23.00 · closed 3 Dec · 033, 034, 035, 036, 036-2, 037, 037-2, 037-3 merged (main v3.23.00, Brain 10)…\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…\n    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…\n",
+ "updated": "2026-12-04T09:34:23.816Z",
+ "board": "STATUS · updated 4 Dec 2026, 4:34 am ET\n\nVERSION\n  On main: v3.24.00 · Build 32 · Rules v3.10 · brain10\n  Building: 040 → YY · would be v3.25.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (3 Dec, 5:07 am ET)\n  Queue: clear · lab using 19 of 20\n  same v3.24.00 · 5v5 25.5% · 7v7 15.0% on the turn limit · 3 Dec\n  nightly v3.23.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 3 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.24.00 (same games as v3.23.00): turn limit 25.5% (first version of a new stretch) · first mover 36.2% (first version of a new stretch) · bot turn median 220 / worst 2,946 positions\n  7v7 v3.24.00 (same games as v3.23.00): turn limit 15.0% (first version of a new stretch) · first mover 47.3% (first version of a new stretch) · bot turn median 311 / worst 4,868 positions\n\nFLAGS (open, newest first)\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…\n    F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…\n  +5 older in FLAGS.md\n\nBUILDS\n  Building\n    040 Fort flag · PR #107 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    012 Cavalry ← 040\n  Merged (last 3)\n    039 Attack ui · v3.24.00 · 3 Dec\n    038 Release checks all report · 3 Dec\n    033 Work cap · v3.23.00 · 2 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Cavalry v3.23.00 - · getting Cavalry (brief 012) started: review 039, 038, red team on 012, then the build · opened 3 Dec\n  Closed (last 5)\n    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…\n    FF UI v3.19.00 - Attack UI · closed 4 Dec · Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with…\n    FF Cavalry v3.21.00 - v3.23.00 · closed 3 Dec · 033, 034, 035, 036, 036-2, 037, 037-2, 037-3 merged (main v3.23.00, Brain 10)…\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n    FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 18 jobs waiting, oldest 2 min · lab using 10 of 20",
+     "text": "Queue: clear · lab using 19 of 20",
      "indent": 1,
      "mark": null
     },
@@ -136,7 +136,7 @@
      "mark": null
     },
     {
-     "text": "040 Fort flag · PR #107 · Draft · checks running · not reviewed",
+     "text": "040 Fort flag · PR #107 · Draft · checks pass · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -196,16 +196,6 @@
      "mark": null
     },
     {
-     "text": "FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec",
-     "indent": 2,
-     "mark": null
-    },
-    {
      "text": "FF Cavalry v3.23.00 - · getting Cavalry (brief 012) started: review 039, 038, red team on 012, then the build · opened 3 Dec",
      "indent": 2,
      "mark": null
@@ -213,6 +203,16 @@
     {
      "text": "Closed (last 5)",
      "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…",
+     "indent": 2,
+     "mark": null
+    },
+    {
+     "text": "FF UI v3.19.00 - Attack UI · closed 4 Dec · Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with…",
+     "indent": 2,
      "mark": null
     },
     {
@@ -227,16 +227,6 @@
     },
     {
      "text": "FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…",
      "indent": 2,
      "mark": null
     }
@@ -264,7 +254,7 @@
   }
  },
  "schema": 2,
- "updatedText": "4 Dec 2026, 4:27 am ET",
+ "updatedText": "4 Dec 2026, 4:34 am ET",
  "main": {
   "game": "v3.24.00",
   "build": 32,
@@ -274,11 +264,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 18 jobs waiting, oldest 2 min · lab using 10 of 20",
+  "text": "Queue: clear · lab using 19 of 20",
   "mark": null,
-  "jobsWaiting": 18,
-  "oldestWaitMin": 2,
-  "labUsing": 10
+  "jobsWaiting": 0,
+  "oldestWaitMin": 0,
+  "labUsing": 19
  },
  "nightly": {
   "state": "pass",
@@ -292,7 +282,7 @@
     "name": "Fort flag",
     "pr": 107,
     "draft": true,
-    "checks": "running",
+    "checks": "pass",
     "review": null,
     "sync": null,
     "release": null,
@@ -438,18 +428,6 @@
     "stale": true
    },
    {
-    "name": "FF UI v3.19.00 - Attack UI",
-    "subject": "attack UI design (every attack, foot specials and Cavalry) and its brief",
-    "opened": "27 Nov",
-    "stale": true
-   },
-   {
-    "name": "FF UI v3.21.00 -",
-    "subject": "the bot thinking label (sketch on UI Brainstorm 2, then brief 034)",
-    "opened": "1 Dec",
-    "stale": false
-   },
-   {
     "name": "FF Cavalry v3.23.00 -",
     "subject": "getting Cavalry (brief 012) started: review 039, 038, red team on 012, then the build",
     "opened": "3 Dec",
@@ -457,6 +435,16 @@
    }
   ],
   "closed": [
+   {
+    "name": "FF UI v3.21.00 - v3.24.00",
+    "closed": "4 Dec",
+    "outcome": "Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9); brief 034 written and pushed, merged 2 Dec…"
+   },
+   {
+    "name": "FF UI v3.19.00 - Attack UI",
+    "closed": "4 Dec",
+    "outcome": "Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with speeds, Skip, Settings and the damage…"
+   },
    {
     "name": "FF Cavalry v3.21.00 - v3.23.00",
     "closed": "3 Dec",
@@ -471,16 +459,6 @@
     "name": "FF Roadmap+Lab v3.19.00 - v3.21.00",
     "closed": "1 Dec",
     "outcome": "roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 · Build 28); 031-2 pushed; next: 031-2…"
-   },
-   {
-    "name": "FF Docs v3.18.00 - v3.19.00",
-    "closed": "27 Nov",
-    "outcome": "brief 031 pushed (version at merge, answers F029-2); 028 merged during the chat; next: roadmap chat on the run-up to…"
-   },
-   {
-    "name": "FF Rules v3.14.01 - v3.19.00",
-    "closed": "27 Nov",
-    "outcome": "Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged v3.19.00); brief 020 extended (F022-8…"
    }
   ],
   "closedLimit": 5
