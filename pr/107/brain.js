@@ -99,7 +99,7 @@
   BRAIN_5.plan5 = { beam: 3, perUnit: 5 };   // plans kept at each step; activations kept per unit
   // Brief 033: Brain 10's work cap, in positions scored per side-turn (chosen from the brief 033 timing runs: see its Report)
   const WORK_CAP_10 = 10000;
-  const FORT_FLAG_11 = 400;   // Brief 040: Brain 11's price of a lost match (model.fortFlag); the screen sweep picks the final value
+  const FORT_FLAG_11 = 400;   // Brief 040: Brain 11's price of a lost match (model.fortFlag). Screen (brain11-screen-h2): 25 and 50 don't hold the fix, 100 to 800 play identical games; 400 keeps a margin (F040-2)
   /* Specials (Brief 011, rule set v3.7 on): read only when the rule set has specials, so every older rule set plays as
      before. Starting values, not tuned (the brief: tune later). */
   Object.assign(BRAIN_5.model, {
