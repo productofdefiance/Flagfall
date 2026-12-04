@@ -1,0 +1,259 @@
+{
+ "id": "2026-12-04_screen_brain11-screen-h2",
+ "kind": "screen",
+ "version": "v3.24.00+040",
+ "build": null,
+ "commit": "589ab16baa1d35becf68787582c4cd72a6d0810d",
+ "brief": "040",
+ "question": "Re-run on the corrected threat reading (red team H2: a foe counts only if it can step onto our goal zone and pull; brain11-screen ran before that fix), same deals. Brief 040 Measurements 1, 2 (screen) and 3 (v3.10, 5v5 and 7v7, 200 games per matchup, the same deals for every brain): Brain 10 mirrors against Brain 11 mirrors at fortFlag 25, 50, 100, 400 (as shipped) and 800 (the first screen found 100 to 800 played identical games, so the sweep goes lower), with holder sorties split join / threatened / free and whether the flag then lost HP or fell; and Brain 11 at each fortFlag against Brain 10 (sides and move order balanced): win share with KO, TKO, tiebreak wins and draws apart, and each brain's side-turn work.",
+ "tags": [
+  "brain11",
+  "brain10",
+  "screen",
+  "v3.10",
+  "fort-flag",
+  "holder-sorties",
+  "settings-review",
+  "h2"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-04T10:45:35.000Z",
+ "finished": "2026-12-04T12:33:48.455Z",
+ "games": 4400,
+ "seed_from": "tests/rng.js lab:brain11-screen:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "mirror5-brain10",
+    "a": "brain10",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror5"
+   },
+   {
+    "name": "mirror5-fort25",
+    "a": "brain11:fortFlag=25",
+    "b": "brain11:fortFlag=25",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror5"
+   },
+   {
+    "name": "mirror5-fort50",
+    "a": "brain11:fortFlag=50",
+    "b": "brain11:fortFlag=50",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror5"
+   },
+   {
+    "name": "mirror5-fort100",
+    "a": "brain11:fortFlag=100",
+    "b": "brain11:fortFlag=100",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror5"
+   },
+   {
+    "name": "mirror5-fort400",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror5"
+   },
+   {
+    "name": "mirror5-fort800",
+    "a": "brain11:fortFlag=800",
+    "b": "brain11:fortFlag=800",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror5"
+   },
+   {
+    "name": "h2h5-fort25",
+    "a": "brain11:fortFlag=25",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h5"
+   },
+   {
+    "name": "h2h5-fort50",
+    "a": "brain11:fortFlag=50",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h5"
+   },
+   {
+    "name": "h2h5-fort100",
+    "a": "brain11:fortFlag=100",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h5"
+   },
+   {
+    "name": "h2h5-fort400",
+    "a": "brain11",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h5"
+   },
+   {
+    "name": "h2h5-fort800",
+    "a": "brain11:fortFlag=800",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h5"
+   },
+   {
+    "name": "mirror7-brain10",
+    "a": "brain10",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror7"
+   },
+   {
+    "name": "mirror7-fort25",
+    "a": "brain11:fortFlag=25",
+    "b": "brain11:fortFlag=25",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror7"
+   },
+   {
+    "name": "mirror7-fort50",
+    "a": "brain11:fortFlag=50",
+    "b": "brain11:fortFlag=50",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror7"
+   },
+   {
+    "name": "mirror7-fort100",
+    "a": "brain11:fortFlag=100",
+    "b": "brain11:fortFlag=100",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror7"
+   },
+   {
+    "name": "mirror7-fort400",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror7"
+   },
+   {
+    "name": "mirror7-fort800",
+    "a": "brain11:fortFlag=800",
+    "b": "brain11:fortFlag=800",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror7"
+   },
+   {
+    "name": "h2h7-fort25",
+    "a": "brain11:fortFlag=25",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h7"
+   },
+   {
+    "name": "h2h7-fort50",
+    "a": "brain11:fortFlag=50",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h7"
+   },
+   {
+    "name": "h2h7-fort100",
+    "a": "brain11:fortFlag=100",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h7"
+   },
+   {
+    "name": "h2h7-fort400",
+    "a": "brain11",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h7"
+   },
+   {
+    "name": "h2h7-fort800",
+    "a": "brain11:fortFlag=800",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h7"
+   }
+  ],
+  "measures": [
+   "holder_sorties",
+   "sideturn"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "22 matchups, 4400 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 49.5% (h2h5-fort25) to 53.3% (h2h7-fort25). Mirrors ended on the turn limit in 25.1% of games."
+}
