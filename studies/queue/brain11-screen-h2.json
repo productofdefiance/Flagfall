@@ -3,7 +3,7 @@
  "kind": "screen",
  "brief": "040",
  "seed_name": "brain11-screen",
- "question": "Re-run on the corrected threat reading (red team H2: a foe counts only if it can step onto our goal zone and pull; brain11-screen ran before that fix), same deals. Brief 040 Measurements 1, 2 (screen) and 3 (v3.10, 5v5 and 7v7, 200 games per matchup, the same deals for every brain): Brain 10 mirrors against Brain 11 mirrors at fortFlag 100, 200, 400 (as shipped) and 800, with holder sorties split join / threatened / free and whether the flag then lost HP or fell; and Brain 11 at each fortFlag against Brain 10 (sides and move order balanced): win share with KO, TKO, tiebreak wins and draws apart, and each brain's side-turn work.",
+ "question": "Re-run on the corrected threat reading (red team H2: a foe counts only if it can step onto our goal zone and pull; brain11-screen ran before that fix), same deals. Brief 040 Measurements 1, 2 (screen) and 3 (v3.10, 5v5 and 7v7, 200 games per matchup, the same deals for every brain): Brain 10 mirrors against Brain 11 mirrors at fortFlag 25, 50, 100, 400 (as shipped) and 800 (the first screen found 100 to 800 played identical games, so the sweep goes lower), with holder sorties split join / threatened / free and whether the flag then lost HP or fell; and Brain 11 at each fortFlag against Brain 10 (sides and move order balanced): win share with KO, TKO, tiebreak wins and draws apart, and each brain's side-turn work.",
  "tags": [
   "brain11",
   "brain10",
@@ -30,9 +30,9 @@
    "seed_as": "mirror5"
   },
   {
-   "name": "mirror5-fort100",
-   "a": "brain11:fortFlag=100",
-   "b": "brain11:fortFlag=100",
+   "name": "mirror5-fort25",
+   "a": "brain11:fortFlag=25",
+   "b": "brain11:fortFlag=25",
    "rules": "v3.10",
    "format": "blitz5",
    "mix": "mixed",
@@ -40,9 +40,19 @@
    "seed_as": "mirror5"
   },
   {
-   "name": "mirror5-fort200",
-   "a": "brain11:fortFlag=200",
-   "b": "brain11:fortFlag=200",
+   "name": "mirror5-fort50",
+   "a": "brain11:fortFlag=50",
+   "b": "brain11:fortFlag=50",
+   "rules": "v3.10",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 200,
+   "seed_as": "mirror5"
+  },
+  {
+   "name": "mirror5-fort100",
+   "a": "brain11:fortFlag=100",
+   "b": "brain11:fortFlag=100",
    "rules": "v3.10",
    "format": "blitz5",
    "mix": "mixed",
@@ -70,8 +80,8 @@
    "seed_as": "mirror5"
   },
   {
-   "name": "h2h5-fort100",
-   "a": "brain11:fortFlag=100",
+   "name": "h2h5-fort25",
+   "a": "brain11:fortFlag=25",
    "b": "brain10",
    "rules": "v3.10",
    "format": "blitz5",
@@ -80,8 +90,18 @@
    "seed_as": "h2h5"
   },
   {
-   "name": "h2h5-fort200",
-   "a": "brain11:fortFlag=200",
+   "name": "h2h5-fort50",
+   "a": "brain11:fortFlag=50",
+   "b": "brain10",
+   "rules": "v3.10",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 200,
+   "seed_as": "h2h5"
+  },
+  {
+   "name": "h2h5-fort100",
+   "a": "brain11:fortFlag=100",
    "b": "brain10",
    "rules": "v3.10",
    "format": "blitz5",
@@ -120,9 +140,9 @@
    "seed_as": "mirror7"
   },
   {
-   "name": "mirror7-fort100",
-   "a": "brain11:fortFlag=100",
-   "b": "brain11:fortFlag=100",
+   "name": "mirror7-fort25",
+   "a": "brain11:fortFlag=25",
+   "b": "brain11:fortFlag=25",
    "rules": "v3.10",
    "format": "std7",
    "mix": "mixed",
@@ -130,9 +150,19 @@
    "seed_as": "mirror7"
   },
   {
-   "name": "mirror7-fort200",
-   "a": "brain11:fortFlag=200",
-   "b": "brain11:fortFlag=200",
+   "name": "mirror7-fort50",
+   "a": "brain11:fortFlag=50",
+   "b": "brain11:fortFlag=50",
+   "rules": "v3.10",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 200,
+   "seed_as": "mirror7"
+  },
+  {
+   "name": "mirror7-fort100",
+   "a": "brain11:fortFlag=100",
+   "b": "brain11:fortFlag=100",
    "rules": "v3.10",
    "format": "std7",
    "mix": "mixed",
@@ -160,8 +190,8 @@
    "seed_as": "mirror7"
   },
   {
-   "name": "h2h7-fort100",
-   "a": "brain11:fortFlag=100",
+   "name": "h2h7-fort25",
+   "a": "brain11:fortFlag=25",
    "b": "brain10",
    "rules": "v3.10",
    "format": "std7",
@@ -170,8 +200,18 @@
    "seed_as": "h2h7"
   },
   {
-   "name": "h2h7-fort200",
-   "a": "brain11:fortFlag=200",
+   "name": "h2h7-fort50",
+   "a": "brain11:fortFlag=50",
+   "b": "brain10",
+   "rules": "v3.10",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 200,
+   "seed_as": "h2h7"
+  },
+  {
+   "name": "h2h7-fort100",
+   "a": "brain11:fortFlag=100",
    "b": "brain10",
    "rules": "v3.10",
    "format": "std7",
