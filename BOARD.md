@@ -1,12 +1,13 @@
-STATUS · updated 4 Dec 2026, 10:24 am ET
+STATUS · updated 4 Dec 2026, 12:38 pm ET
 
 VERSION
   On main: v3.24.00 · Build 32 · Rules v3.10 · brain10
   Building: 040 → YY · would be v3.25.00 if merged next
 
 RESULTS (last 24 hours)
-  Nightly checks: pass (3 Dec, 5:07 am ET)
-  Queue: clear
+  Nightly checks: pass (4 Dec, 11:52 am ET)
+  Queue: clear · lab using 1 of 20
+  nightly v3.24.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 4 Dec
   same v3.24.00 · 5v5 25.5% · 7v7 15.0% on the turn limit · 3 Dec
   nightly v3.23.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 3 Dec
 
