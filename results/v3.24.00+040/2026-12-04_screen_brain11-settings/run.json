@@ -1,0 +1,76 @@
+{
+ "id": "2026-12-04_screen_brain11-settings",
+ "kind": "screen",
+ "version": "v3.24.00+040",
+ "build": null,
+ "commit": "2af21e572b411b9e0d28144aa4b08d2578bacee2",
+ "brief": "040",
+ "question": "Brief 040 settings review (v3.10, 5v5 and 7v7, 200 games per matchup, on brain11-screen's head-to-head deals): Brain 11 with its holder's leash (model.home, 2.5) halved and doubled, against Brain 10: win share (tiebreak wins apart) and holder sorties.",
+ "tags": [
+  "brain11",
+  "brain10",
+  "screen",
+  "v3.10",
+  "settings-review"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-04T09:24:57.000Z",
+ "finished": "2026-12-04T10:37:19.164Z",
+ "games": 800,
+ "seed_from": "tests/rng.js lab:brain11-screen:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "h2h5-home1-25",
+    "a": "brain11:home=1.25",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h5"
+   },
+   {
+    "name": "h2h5-home5",
+    "a": "brain11:home=5",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h5"
+   },
+   {
+    "name": "h2h7-home1-25",
+    "a": "brain11:home=1.25",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h7"
+   },
+   {
+    "name": "h2h7-home5",
+    "a": "brain11:home=5",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h7"
+   }
+  ],
+  "measures": [
+   "holder_sorties",
+   "sideturn"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "h2h5-home1-25: brain11:home=1.25 took 49.5% of games against brain10 (decisive 77–74, tiebreak 20–25, draws 4); h2h5-home5: brain11:home=5 took 49.0% of games against brain10 (decisive 70–75, tiebreak 26–25, draws 4); h2h7-home1-25: brain11:home=1.25 took 53.0% of games against brain10 (decisive 97–77, tiebreak 7–15, draws 4); h2h7-home5: brain11:home=5 took 52.8% of games against brain10 (decisive 97–81, tiebreak 7–12, draws 3)."
+}
