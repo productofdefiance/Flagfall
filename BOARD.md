@@ -1,4 +1,4 @@
-STATUS · updated 4 Dec 2026, 7:34 am ET
+STATUS · updated 4 Dec 2026, 7:36 am ET
 
 VERSION
   On main: v3.24.00 · Build 32 · Rules v3.10 · brain10
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (3 Dec, 5:07 am ET)
-  Queue: clear
+  Queue: clear · lab using 1 of 20
   same v3.24.00 · 5v5 25.5% · 7v7 15.0% on the turn limit · 3 Dec
   nightly v3.23.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 3 Dec
 
@@ -15,6 +15,8 @@ TRENDS (release runs, last 3 versions)
   7v7 v3.24.00 (same games as v3.23.00): turn limit 15.0% (first version of a new stretch) · first mover 47.3% (first version of a new stretch) · bot turn median 311 / worst 4,868 positions
 
 FLAGS (open, newest first)
+  ! F040-3 · ASK · 4 Dec · Fort defence. The fix turns Brain 10's flag-pull losses into holder KOs on the flag; it…
+  ! F040-2 · ASK · 4 Dec · Measurement 3 asks for the lowest fortFlag that holds the fix. On the corrected reading…
   ! F040-1 · ASK · 4 Dec · The brief's threat reading (canThreaten on our goal zone) adds attack range, but a pull…
     F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…
     F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…
@@ -25,9 +27,7 @@ FLAGS (open, newest first)
     FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…
     FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…
     F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
-    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…
-    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…
-  +6 older in FLAGS.md
+  +8 older in FLAGS.md
 
 BUILDS
   Building
