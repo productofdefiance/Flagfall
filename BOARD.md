@@ -1,4 +1,4 @@
-STATUS · updated 4 Dec 2026, 5:41 am ET
+STATUS · updated 4 Dec 2026, 7:34 am ET
 
 VERSION
   On main: v3.24.00 · Build 32 · Rules v3.10 · brain10
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (3 Dec, 5:07 am ET)
-  Queue: 28 jobs waiting, oldest 3 min · lab using 8 of 20
+  Queue: clear
   same v3.24.00 · 5v5 25.5% · 7v7 15.0% on the turn limit · 3 Dec
   nightly v3.23.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 3 Dec
 
@@ -31,7 +31,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    040 Fort flag · PR #107 · Draft · checks running · release checks failed · not reviewed
+    040 Fort flag · PR #107 · Draft · checks running · not reviewed
   Ready to start
     none
   Waiting
