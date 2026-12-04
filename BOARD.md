@@ -1,4 +1,4 @@
-STATUS · updated 4 Dec 2026, 4:27 am ET
+STATUS · updated 4 Dec 2026, 4:34 am ET
 
 VERSION
   On main: v3.24.00 · Build 32 · Rules v3.10 · brain10
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (3 Dec, 5:07 am ET)
-  Queue: 18 jobs waiting, oldest 2 min · lab using 10 of 20
+  Queue: clear · lab using 19 of 20
   same v3.24.00 · 5v5 25.5% · 7v7 15.0% on the turn limit · 3 Dec
   nightly v3.23.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 3 Dec
 
@@ -31,7 +31,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    040 Fort flag · PR #107 · Draft · checks running · not reviewed
+    040 Fort flag · PR #107 · Draft · checks pass · not reviewed
   Ready to start
     none
   Waiting
@@ -44,12 +44,10 @@ BUILDS
 CHATS
   Open
     FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?
-    FF UI v3.19.00 - Attack UI · attack UI design (every attack, foot specials and Cavalry) and its brief · opened 27 Nov stale?
-    FF UI v3.21.00 - · the bot thinking label (sketch on UI Brainstorm 2, then brief 034) · opened 1 Dec
     FF Cavalry v3.23.00 - · getting Cavalry (brief 012) started: review 039, 038, red team on 012, then the build · opened 3 Dec
   Closed (last 5)
+    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…
+    FF UI v3.19.00 - Attack UI · closed 4 Dec · Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with…
     FF Cavalry v3.21.00 - v3.23.00 · closed 3 Dec · 033, 034, 035, 036, 036-2, 037, 037-2, 037-3 merged (main v3.23.00, Brain 10)…
     FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…
     FF Roadmap+Lab v3.19.00 - v3.21.00 · closed 1 Dec · roadmap around Cavalry set in Next actions; 031, 032 and 030 merged (v3.21.00 ·…
-    FF Docs v3.18.00 - v3.19.00 · closed 27 Nov · brief 031 pushed (version at merge, answers F029-2); 028 merged during the…
-    FF Rules v3.14.01 - v3.19.00 · closed 27 Nov · Arrow Storm x1.5 and minimum damage 0.5 locked, brief 028 written (merged…
