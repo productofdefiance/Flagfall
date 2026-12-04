@@ -126,6 +126,8 @@ for (const format of ["blitz5", "std7"]) for (let g = 0; g < Math.max(1, Math.ce
   const a = W.actionsHash(play(seed, format, { N: B10, S: B10 }).actions), b = W.actionsHash(play(seed, format, { N: withFort(0), S: withFort(0) }).actions);
   ok(a === b, `4. ${format} game ${g}: fortFlag 0 plays the same game as Brain 10 (${a} / ${b})`);
 }
+{ const seed = W.seedFrom(rng("b11-flagdanger", 0)), b = clone(B11); b.model.flagDanger = 0;
+  ok(W.actionsHash(play(seed, "blitz5", { N: B11, S: B11 }).actions) === W.actionsHash(play(seed, "blitz5", { N: b, S: b }).actions), "with the fort flag on, flagDanger has no effect (the fort cost replaces it)"); }
 { let finished = 0, total = 0;
   for (const format of ["blitz5", "std7"]) for (let g = 0; g < games; g++) {
     const seed = W.seedFrom(rng(`b11-legal:${format}`, g));
