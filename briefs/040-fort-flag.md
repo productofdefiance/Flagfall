@@ -94,12 +94,33 @@ On your phone, 7v7 against the bot (Brain 11 is now the default):
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
+- **What's in:** Brain 11 (`brain11`, "Brain 11 (fort flag)"): Brain 10 (work cap included) plus `model.fortFlag` (400), the new default opponent. The fort cost in `bot.js` (`flagThreat`, `fortCost`, `canPullStep`) replaces Brain 10's `flagDanger` line only when `fortFlag` is above 0, and never while B4 (holder joins) is on. The lab measure `holder_sorties` runs on every run (in `ALWAYS`) and has its own lines in each `SUMMARY.md`. `test_brain11.js` (51 checks). Job orders `brain11-screen-h2`, `brain11-settings-h2` (run), and `brain11-study` (queued: 1,000 games per format).
 - **Anything beyond the brief, and why:**
+  - **Threat reading changed from the brief's (red team H2, the Editor, 4 Dec).** The brief says threat = `canThreaten` on our goal zone, as `flagRisk` does. That adds attack range, but a pull is made standing on a goal-zone hex (engine `canPullFrom` on the unit's own hex). Brain 11 counts a foe only if it can step onto our goal zone next turn: its walk after the pull's Stamina cost, within its cap, no range added; a foe that can't afford a pull at all doesn't count. `flagRisk` is unchanged (Brains 5 to 10 must replay identically): F040-1.
+  - The first screen (`brain11-screen`, `brain11-settings`) ran on the brief's reading, before that fix. Kept for comparison only; every number below is from the corrected reading.
+  - `fortFlag` ships at 400, not the lowest value that holds the fix (100). The two play identical games on every screened deal: F040-2.
+  - Under Brain 11, `model.flagDanger` does nothing (the fort cost replaces it; a test proves it). It still shows on the Opponent tab.
 - **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
+  - Release run on the corrected code (2,000 games, Brain 11 mirrors): **all 59 checks passed**, regression hashes included.
+  - Session: `regress_engine.js <board before> 2 all`: all **196** lines (every rule set × every brain up to Brain 10) identical to the board before; Brain 11 adds 14 new lines. v3.10 block: standard 25f542055300212f, easy f82af9817e8194d7, kitA 404a41c47c92a735, kitA2 0d695fdd2c77f6ae, kitC e1d80722f36c55eb, kitB 4ee9e77ef9a6127b, batchC 4ee9e77ef9a6127b, kitD bbdab25eb7f22051, brain5 19299557bfa787de, brain6 19299557bfa787de, brain7 9e3075c251cd66f2, brain8 c4ccd0da0720fbe4, brain9 058e04fa87ce895c, brain10 c4ccd0da0720fbe4 (the session hash run predates the H2 fix, which changes only Brain 11's code path).
+  - Session: `test_brain11.js`, `test_brain8.js`, `test_brain10.js`, `sims/lab/self_test.js`, `tools/test_tools.js` pass. GitHub `checks` passed on every pushed head.
+- **Measurement 1 (corrected reading, screen, 200 mirror games per brain per format, same deals; both sides added; hit / fell = the flag lost HP / fell before a unit stood on it again):**
+  - 5v5, Brain 10: join 148 (0 / 0), threatened 150 (127 / **125**), free 0.
+  - 5v5, Brain 11: join 156 (0 / 0), threatened 12 (2 / **0**), free 151 (0 / 0).
+  - 7v7, Brain 10: join 208 (0 / 0), threatened 147 (120 / **120**), free 3 (0 / 0).
+  - 7v7, Brain 11: join 211 (0 / 0), threatened 4 (0 / **0**), free 116 (2 / 1).
+  - Wanted: threatened sorties that lose the flag to about 0 (125 → 0, 120 → 0: met); joins level (148 → 156, 208 → 211: met); free sorties don't drop (0 → 151, 3 → 116: met; Brain 10's holder almost never stepped out while its flag was safe).
+  - Release run (1,000 Brain 11 mirrors per format): flag fell after a threatened sortie 0 times in 71; after a free sortie 2 times in 1,355.
+- **Measurement 2 (head to head, screen, 200 games per format):** 5v5: Brain 11 97 (71 KO/TKO, 26 tiebreak), Brain 10 99 (69, 30), 4 draws. 7v7: Brain 11 105 (97, 8), Brain 10 92 (81, 11), 3 draws. Both within noise. The 1,000-per-format study (`brain11-study`) is queued; numbers to follow.
+- **Measurement 3 (`fortFlag` sweep, screen, corrected reading):** 25: no fix (threatened sorties that lost the flag: 109 of 142 in 5v5 mirrors, 119 of 151 in 7v7). 50: fixed at 5v5 (0), not at 7v7 (8 falls in mirrors, 3 head to head). 100, 400, 800: 0 falls, and move-for-move identical games in all 2,000 screened games each. Win share against Brain 10 is the same at every value (5v5 49.5%, 7v7 53.3%). **Chosen: 400** (F040-2).
+- **Measurement 4 (fort defence, report only):** the fix changes how Brain 11 loses, not how often. Its KO losses to Brain 10 (screen): 5v5 65 of 69 holder KOs on its flag (at fortFlag 25 the same deals gave 48 pull KOs, 19 TKOs, 2 holder KOs); 7v7 80 of 81. In a session sample of 160 games, the holder was never braced, never had a friend within 2 hexes, and usually stood alone or with one unit left. ASK F040-3 (brace in the fort when the pool can be finished next turn).
+- **Measurement 5 (baseline, brain change, mark it as one on the Trends tab):** screen mirrors on the same deals, Brain 10 → Brain 11. 5v5: holder KO 11 → 139, pull KO 125 → 0, TKO 14 → 1, tiebreak wins 45 → 55, draws 5 → 5, ended on turn limit 25% → 30%, games with a pull 126 → 2, first mover's share of decisive 41% → 44%. 7v7: holder KO 13 → 152, pull KO 120 → 1, TKO 27 → 4, tiebreak wins 36 → 39, draws 4 → 4, turn limit 20% → 21.5%, games with a pull 120 → 2, first mover 56% → 57%. Pull KOs all but vanish; they become holder KOs. Turn-limit share up about 5 points at 5v5, within noise at 7v7. Release run (Brain 11 mirrors, 1,000 per format): 5v5 turn limit 28.3%, holder KO 69.4%, pull KO 0.0%, TKO 2.3%, first mover 39.6%; 7v7 16.1%, 81.2%, 0.2%, 2.5%, 49.3%. The 1,000-game Brain 10 baseline on the same deals is in `brain11-study`.
+- **Measurement 6 (bot turn time, screen mirrors):** positions per side-turn, median / 95th / worst, Brain 10 → Brain 11: 5v5 211 / 1,614 / 2,778 → 202 / 1,614 / 2,778; 7v7 273 / 2,186 / 5,317 → 262 / 2,093 / 5,317. Unchanged within noise.
+- **Baseline table (rule changes only):** no rule change; Measurement 5 above.
+- **Bot minimum (met / not met, with numbers):** met. The bot plays the feature: threatened sorties 297 → 16 and flags lost after them 245 → 0 in 800 mirror games; free sorties 3 → 267; joins 356 → 367.
 - **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - No effect found: `fortFlag` between 100 and 800 (identical games, Measurement 3). `model.flagDanger` in Brain 11 (replaced by the fort cost; proven by a test). `model.home` (holder leash, 2.5) halved to 1.25 or doubled to 5, against Brain 10: 5v5 Brain 11 won 100 / 96 of 200 (shipped 97), 7v7 109 / 104 (shipped 105): all within noise. Doubling it does stop free sorties (5v5 77 → 0, 7v7 50 → 1), so it changes behaviour without moving results here. None retired.
+  - Missing: fort defence (F040-3). The holder never braces when the enemy can finish its pool next turn, in every sampled loss.
+- **Known gaps:** `brain11-study` (Measurement 2 at 1,000 per format and the Brain 10 baseline at 1,000) is queued on this pull request; its numbers aren't in this Report yet. Measurement 4's brace and defender counts are from a session sample (160 games), not the lab.
+- **Flags closed / opened:** opened F040-1 (`flagRisk` keeps the range over-reach in Brains 5 to 10), F040-2 (`fortFlag` 400 vs 100), F040-3 (fort defence). None closed.
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/107, branch `claude/build-brief-040-knni2l`.
