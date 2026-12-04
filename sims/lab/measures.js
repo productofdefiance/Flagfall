@@ -744,5 +744,57 @@ MEASURES.hash = {
 };
 
 // Always collected: the outcome (it feeds the summary's key table), timing, (Brief 016) stall and (Brief 019) lead and alone.
-const ALWAYS = ["outcome", "timing", "stall", "lead", "alone", "victory", "sideturn"];   // sideturn: Brief 033
+// Brief 040: holder sorties. A sortie starts when a side's flag goes from held to empty with the unit that held it still
+// alive (it walked off, by any action); it ends when a unit of that side stands on the flag again, or at the game's end.
+const HS_KINDS = ["join", "threat", "free"], HS_COLS = [];
+for (const who of ["a", "b"]) for (const k of HS_KINDS) HS_COLS.push(`hs_${who}_${k}`, `hs_${who}_${k}_hit`, `hs_${who}_${k}_fell`);
+MEASURES.holder_sorties = {
+  about: "Holder sorties (Brief 040): each time a side's flag holder leaves its own flag (the flag goes from held to empty with that unit alive), per brain (a_ = brain A's side, b_ = brain B's), split at the moment it leaves: join (that side's B4, holder joins the storm, was on in its Brain 7 or Brain 8 reading just before the move), threat (otherwise, and some enemy unit could pull the empty flag next turn: the bot's flagThreat reading) and free (no enemy could). _hit: the flag lost HP before a unit of that side stood on it again (or the game ended); _fell: the flag fell in that time.",
+  columns: HS_COLS,
+  make(ctx) {
+    const { E, Bot } = ctx, o = Object.fromEntries(HS_COLS.map((k) => [k, 0]));
+    if (!Bot || !Bot.flagThreat) return { end: () => ({}) };   // a board from before Brief 040: blank columns
+    const open = {};   // team -> { col, pole } while a sortie is out
+    let held = {}, joinNow = false;
+    const who = (t) => (t === ctx.aTeam ? "a" : "b");
+    const joinOf = (st, t) => {
+      const b = ctx.brains && ctx.brains[t];
+      if (!b) return false;
+      if (b.lead && Bot.lead7Context) { const c = Bot.lead7Context(st, b); if (c && c.join) return true; }
+      if (b.approach && Bot.approach8Context) { const c = Bot.approach8Context(st, b); if (c && c.join) return true; }
+      return false;
+    };
+    const close = (st, t) => {
+      const s = open[t]; if (!s) return;
+      if (st.pole[t] > s.pole) o[s.col + "_hit"]++;
+      if (E.flagLeft(st, t) <= 0) o[s.col + "_fell"]++;
+      delete open[t];
+    };
+    return {
+      before(st, c) {
+        held = {}; joinNow = false;
+        for (const t of ["N", "S"]) { const h = E.holderOf(st, t); if (h) held[t] = h.uid; }
+        const mover = c && c.action && c.action.uid && E.alive(st).find((u) => u.uid === c.action.uid);
+        if (mover && held[mover.team] === mover.uid) joinNow = joinOf(st, mover.team);
+      },
+      after(st, c, r) {
+        if (!r || !r.ok) return;
+        for (const t of ["N", "S"]) {
+          const h = E.holderOf(st, t);
+          if (h) { close(st, t); continue; }
+          if (open[t] || !held[t]) continue;
+          const u = E.alive(st).find((x) => x.uid === held[t]);
+          if (!u) continue;   // the holder fell on its flag: not a sortie
+          const mine = c && c.action && c.action.uid === u.uid;
+          const kind = mine && joinNow ? "join" : Bot.flagThreat(st, t) > 0 ? "threat" : "free";
+          const col = `hs_${who(t)}_${kind}`;
+          o[col]++; open[t] = { col, pole: st.pole[t] };
+        }
+      },
+      end(st) { for (const t of Object.keys(open)) close(st, t); return o; }
+    };
+  }
+};
+
+const ALWAYS = ["outcome", "timing", "stall", "lead", "alone", "victory", "sideturn", "holder_sorties"];   // sideturn: Brief 033; holder_sorties: Brief 040
 module.exports = { MEASURES, ALWAYS };

@@ -99,6 +99,7 @@
   BRAIN_5.plan5 = { beam: 3, perUnit: 5 };   // plans kept at each step; activations kept per unit
   // Brief 033: Brain 10's work cap, in positions scored per side-turn (chosen from the brief 033 timing runs: see its Report)
   const WORK_CAP_10 = 10000;
+  const FORT_FLAG_11 = 400;   // Brief 040: Brain 11's price of a lost match (model.fortFlag); the screen sweep picks the final value
   /* Specials (Brief 011, rule set v3.7 on): read only when the rule set has specials, so every older rule set plays as
      before. Starting values, not tuned (the brief: tune later). */
   Object.assign(BRAIN_5.model, {
@@ -205,6 +206,16 @@
   BRAIN_10.note = "Brain 8 with a ceiling on how hard it thinks in one turn. It plays the same wherever the ceiling isn't reached.";
   BRAIN_10.plan5.workCap = WORK_CAP_10;   // positions per side-turn; 0 = no cap
 
+  /* Brain 11 (Brief 040, 2026-12-04): Brain 10 plus a fort flag (model.fortFlag). Brain 10 charges an empty flag of ours
+     at most flagDanger (20) however close the enemy is to finishing it, so a good attack outweighed losing the match and
+     the holder stepped off its flag. Brain 11 prices our empty flag by the threat to it: nothing when no enemy could pull
+     it next turn, model.pull per point the enemy could pull, and fortFlag (the price of a lost match) when the enemy could
+     finish it. B4 (holder joins) is unchanged. fortFlag 0 is Brain 10. */
+  const BRAIN_11 = JSON.parse(JSON.stringify(BRAIN_10));
+  BRAIN_11.id = "brain11"; BRAIN_11.name = "Brain 11 (fort flag)";
+  BRAIN_11.note = "Brain 10 that treats its flag like a fort: its holder attacks from the flag and steps out only when the enemy couldn't pull the flag down next turn.";
+  BRAIN_11.model.fortFlag = FORT_FLAG_11;
+
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],
     keeperBase: ["Flagkeeper bonus", "Extra value of the Flagkeeper, on either side."],
@@ -234,6 +245,7 @@
     "model.stamina": ["Next turn's Stamina", "Value of each point of Stamina a unit will start next turn with. Bracing costs 1 point (a braced unit starts with 2), so this is what a brace has to beat."],
     "model.advance": ["Advance", "Value of each hex closer to the enemy flag, for every unit except the one holding our flag."],
     "model.home": ["Holder stays home", "Cost of each hex our flag holder is away from our flag."],
+    "model.fortFlag": ["Fort flag", "Fort flag: the price of leaving our flag where the enemy could pull it down next turn. 0 = Brain 10's old cost."],
     "model.flagDanger": ["Empty flag danger", "Cost of leaving our flag empty where enemy units could pull it down next turn."],
     "model.clock": ["Clock weight", "Value of being ahead on the tiebreak (more flag damage, then fewer units lost), and the cost of being behind, on the last turn. Earlier it counts for less, and nothing before the clock starts."],
     "model.clockTurns": ["Turns of clock pressure", "How many turns before the turn limit the clock starts to count. It grows evenly to the full Clock weight on the last turn. 0 turns the clock off."],
@@ -288,7 +300,7 @@
 
   // The brain a new match gives the computer side, and the one the release run plays against itself (Brief 031,
   // amendment 6, H4: moved here from app.js, so a screen change can't change the release exam).
-  const DEFAULT_OPPONENT = "brain10";   // Brief 033 (was brain8)
-  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10 }, BRAIN_LABELS: LABELS };
+  const DEFAULT_OPPONENT = "brain11";   // Brief 040 (was brain10)
+  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11 }, BRAIN_LABELS: LABELS };
   if (typeof module !== "undefined") module.exports = api; else root.GGBrain = api;
 })(this);

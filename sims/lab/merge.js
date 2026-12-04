@@ -117,6 +117,8 @@ function writeRun(order, list) {
   }
   const sl = stallLines(mus);
   if (sl) s += `\n${sl}`;
+  const hl = sortieLines(mus);   // Brief 040
+  if (hl) s += `\n${hl}`;
   s += `\n**Likely or proven:** ${likely(out)}\n\n`;
   s += `**Flags raised:** ${order.flags && order.flags.length ? order.flags.join(", ") : "none"}${unknown.length ? `. Unknown measures skipped: ${unknown.join(", ")} (add them to sims/lab/measures.js)` : ""}\n\n`;
   s += `**Replay the odd games:** each row of \`games.csv\` has a \`replay\` link that opens that game on the board.\n${oddGames(list)}`;
@@ -169,6 +171,18 @@ function stallLines(mus) {
     lines.push(`- ${mu.name}: first attack on turn ${avg(l, "first_attack_turn")} and last damage on turn ${avg(l, "last_damage_turn")} on average (turn-limit games: ${avg(tl, "first_attack_turn")} and ${avg(tl, "last_damage_turn")}). Turn-limit games end with ${avg(tl, "quiet_end")} side-turns without an attack or pull on average. ${pct(long, tl.length)} of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).`);
   }
   return lines.length ? `**Stalls** (\`tables/stall.csv\`):\n${lines.join("\n")}\n` : "";
+}
+/** Brief 040: holder sorties per matchup and brain (the holder_sorties measure): how often each side's holder left its
+    own flag, split join / threatened / free, and how often the flag then lost HP or fell before it came back. */
+function sortieLines(mus) {
+  const sum = (l, c) => l.reduce((a, r) => a + (typeof r[c] === "number" ? r[c] : 0), 0);
+  const lines = [];
+  for (const { mu, list: l } of mus) {
+    if (!l.some((r) => "hs_a_join" in r)) continue;
+    const side = (w) => ["join", "threat", "free"].map((k) => `${k === "threat" ? "threatened" : k} ${sum(l, `hs_${w}_${k}`)} (hit ${sum(l, `hs_${w}_${k}_hit`)}, fell ${sum(l, `hs_${w}_${k}_fell`)})`).join(", ");
+    lines.push(`- ${mu.name}: A (${mu.a}): ${side("a")}. B (${mu.b}): ${side("b")}.`);
+  }
+  return lines.length ? `**Holder sorties** (the holder leaves its own flag: join = B4, threatened = an enemy could pull the empty flag next turn, free = none could; hit / fell = the flag lost HP / fell before a unit stood on it again):\n${lines.join("\n")}\n` : "";
 }
 function autoAnswer(out) {
   // Many matchups (a sweep): one line for the whole run; the per-matchup numbers are in tables/outcomes.csv.
