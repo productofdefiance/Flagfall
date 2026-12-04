@@ -17,7 +17,7 @@
  ],
  "matchups": [
   {
-   "name": "h2h5-home1.25",
+   "name": "h2h5-home1-25",
    "a": "brain11:home=1.25",
    "b": "brain10",
    "rules": "v3.10",
@@ -37,7 +37,7 @@
    "seed_as": "h2h5"
   },
   {
-   "name": "h2h7-home1.25",
+   "name": "h2h7-home1-25",
    "a": "brain11:home=1.25",
    "b": "brain10",
    "rules": "v3.10",
