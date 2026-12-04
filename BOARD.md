@@ -1,4 +1,4 @@
-STATUS · updated 4 Dec 2026, 10:12 am ET
+STATUS · updated 4 Dec 2026, 10:24 am ET
 
 VERSION
   On main: v3.24.00 · Build 32 · Rules v3.10 · brain10
@@ -31,7 +31,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    040 Fort flag · PR #107 · Draft · checks running · not reviewed
+    040 Fort flag · PR #107 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
