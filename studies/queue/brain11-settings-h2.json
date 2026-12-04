@@ -1,0 +1,61 @@
+{
+ "id": "brain11-settings-h2",
+ "kind": "screen",
+ "brief": "040",
+ "seed_name": "brain11-screen",
+ "question": "Re-run on the corrected threat reading (red team H2: a foe counts only if it can step onto our goal zone and pull; brain11-settings ran before that fix), same deals. Brief 040 settings review (v3.10, 5v5 and 7v7, 200 games per matchup, on brain11-screen's head-to-head deals): Brain 11 with its holder's leash (model.home, 2.5) halved and doubled, against Brain 10: win share (tiebreak wins apart) and holder sorties.",
+ "tags": [
+  "brain11",
+  "brain10",
+  "screen",
+  "v3.10",
+  "settings-review",
+  "h2"
+ ],
+ "measures": [
+  "holder_sorties",
+  "sideturn"
+ ],
+ "matchups": [
+  {
+   "name": "h2h5-home1-25",
+   "a": "brain11:home=1.25",
+   "b": "brain10",
+   "rules": "v3.10",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 200,
+   "seed_as": "h2h5"
+  },
+  {
+   "name": "h2h5-home5",
+   "a": "brain11:home=5",
+   "b": "brain10",
+   "rules": "v3.10",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 200,
+   "seed_as": "h2h5"
+  },
+  {
+   "name": "h2h7-home1-25",
+   "a": "brain11:home=1.25",
+   "b": "brain10",
+   "rules": "v3.10",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 200,
+   "seed_as": "h2h7"
+  },
+  {
+   "name": "h2h7-home5",
+   "a": "brain11:home=5",
+   "b": "brain10",
+   "rules": "v3.10",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 200,
+   "seed_as": "h2h7"
+  }
+ ]
+}
