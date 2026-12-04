@@ -1,4 +1,4 @@
-STATUS · updated 3 Dec 2026, 5:28 pm ET
+STATUS · updated 4 Dec 2026, 3:41 am ET
 
 VERSION
   On main: v3.24.00 · Build 32 · Rules v3.10 · brain10
@@ -9,10 +9,6 @@ RESULTS (last 24 hours)
   Queue: clear
   same v3.24.00 · 5v5 25.5% · 7v7 15.0% on the turn limit · 3 Dec
   nightly v3.23.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 3 Dec
-  same v3.22.00 · 5v5 26.4% · 7v7 14.6% on the turn limit · 2 Dec
-  release v3.23.00 · 5v5 25.5% · 7v7 15.0% on the turn limit · 2 Dec
-  release v3.22.01 · 5v5 23.9% · 7v7 16.2% on the turn limit · 2 Dec
-  nightly v3.21.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 2 Dec
 
 TRENDS (release runs, last 3 versions)
   5v5 v3.24.00 (same games as v3.23.00): turn limit 25.5% (first version of a new stretch) · first mover 36.2% (first version of a new stretch) · bot turn median 220 / worst 2,946 positions
