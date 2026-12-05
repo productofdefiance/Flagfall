@@ -427,14 +427,60 @@ v3.10 brain11        6041d4c3e429954f
 
 **Judgement calls at the hold point (no ASK needed, say if any is wrong):** the lab's default mix stays `mixed`, not `default` (same squads, older links unchanged); the test cards carry no trait, brace or special; keeperPick codes other than 0 play as 0 for now; a Random draw at 9v9/13v13 under squad rule Open is made legal too (the brief's "only the cards allowed" read as including the foot unit).
 
-**Waiting on:** the design chat's go for section 1.
+**Waiting on:** the design chat's go for section 1. (Given 5 Dec.)
+
+### The full build (sections 1 to 15, the bot, the screens), 5 Dec
+Branch `claude/elegant-mccarthy-yu8hbr`. Pull request #111 (Draft until the lab's numbers are in and read).
+
+**The replay check (asked with the go):** 200 of main's v3.25.00 release games (`results/v3.25.00/2026-12-04_release_release-v3-25-00`, same seeds, 100 per format) played through this branch's lab path (`play.js`, `order.js`, `watch.js` `rulesFor`): **200 of 200 identical** in every column but timing, version and link. Run three times: after section 1, after the engine sections, and on the final engine and bot (5 Dec, before any measurement).
 
 - **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - **Rules (v3.11, the last preset, so the new-game default):** sections 1 to 13 and 15 behind `cavalry`, `fort`, `markWhereStands` and `aimedReacts`, with the numbers in `data.js`. Section 14 not built (the brief). Rides (Charge, Breakaway) are one action each: the engine walks the ride on a scratch copy, so the preview, the legality and the real action always agree (decision I).
+  - **The bot (Brain 11, same brain number):** a settings group `cav` read only when the rule set has `cavalry`: `taught` (1/0, the bar's switch), `keeperPick`, `rides`, `rideHexes` 4, `rideCands` 12, `chargeGuess` 1.5, `breakGuess` 1.5, `trampleBrace` 0.5, `pursuitBrace` 0.5, `lastFoot` 1. Charge and Breakaway candidates are built in `activations5` from the rider's hex and its best 4 move hexes, at most 12 per starting hex, scored by the engine's exact damage (about 180 positions per rider menu against about 110 per foot menu in a session sample). Brace values for Trample (enemy melee can reach the HC) and Pursuit (enemies next to the LC); the last foot unit valued as that unit plus the flag; a warmed enemy rider's Charge or Breakaway counted in the threat estimate. A bug found on the way: the planner rebuilt a ride without its end hex or taps at its later steps, so most planned Charges became standing ones; fixed (old actions have neither field, so older presets can't move).
+  - **Screens:** Charge (lit end hexes with their multiplier; tap one, its targets light with ×N and head-on chips; then 017's confirm), Breakaway (tap enemies to ride over, the last is the strike; an empty hex is a waypoint; Undo takes back the last tap; the route, ridden-over discs and the landing from 039's `breakawayAim`), the Tackle badge on rides, Trample's aim (039's `trampleAim`) and key row, the Pursuit badge and chip in the move preview, vaulted units ringed on the route, spear-ring hexes closed to Vault, Anti-Cavalry's halved Armor (struck-through stat and key row), the fort's "No parry"/"No Trample" rows, the Pursued chip on the unit card, the Cavalry card lines (Vault, Slips through zones, Trample, Pursuit, Charge, Breakaway, Against Cavalry), a rider tapping its own flag gets the engine's reason. Decision D: 9v9 and 13v13 open at 7v7's hex size (54 px at 393 wide) on your own half; 13v13's 16 Command squares fit the top bar on one line. Riders are hidden from the 5v5 and 7v7 lineup rows (unless a kept lineup holds one).
+  - **Lab:** a `cavalry` measure (every rate and watch-list count the brief names, per side, plus menu work by unit type); `plan.js` adds 9v9 and 13v13 (default mix, 1,000 games each, the default brain) to the release run when the newest rule set has mounted cards; job orders below.
+- **Anything beyond the brief, and why:** the `cav.taught` switch (one setting for the bar instead of seven), the lineup screen hiding riders at 5v5/7v7 (a 5v5 list showed four locked rider rows), and the rider-on-own-flag reason pill (hands-on step 1 asks for "refused, with its reason").
+- **Checks run and results (session runs on the final engine; bot changes after the hashes are counting only):**
+  - `test_v311.js`: **149 checks, 0 failed** (every rule in sections 1 to 13 and 15, including F37 and the two-spear tiebreak; a fix in `specialPreview`'s parry that ignored `aimedReacts` came from `test_spengine.js`).
+  - Foot identity (§6), 200 games per format with the default brain plus 3 with every other brain: **484 of 484 game pairs identical** (5v5 242/242, 7v7 242/242).
+  - Invariants at the night count: 100 v3.11 games plus **33 at 9v9 and 25 at 13v13** with Cavalry lineups, plus the night section (every brain a player can pick, 1 game per Cavalry format with the squad rule rotating, and Brain 11 under all six squad rules: 42 games): **0 problems, 0 refused actions, 0 bot errors** (23,995 actions; 29 minutes on one session machine).
+  - Stamina floor check now reads the stack before the floor and fails on a −9 probe; worst stack per card on v3.11: foot units 1, HC 2, LC 2 (floor holds).
+  - Quick jobs: rules and brains **49 of 49**; board **8 of 8** (after updating `test_gamestart` for 9v9 now open on the newest rule set, and `test_hotseat` for decision D's 13v13 opening zoom); `test_phone` **75 of 75** (new: 9v9 and 13v13 at 393 × 665, hexes at 7v7's size, both ride pickers fire what the sheet shows); `test_ui` 120 of 120 (the no-old-word check now plays a v3.11 9v9 game too); `test_events` 2,535 of 2,535.
+  - `regress_engine.js <board>` (every preset but the newest, 20 games): **14 of 14 lines identical** to the board before section 0:
+```
+match3       ddf688a3163aa93b
+v1           08e9585a14023c3b
+v2           b31cd6031d13dc16
+v3           d5fe2a214c035316
+v3.1         174bdb87819c7562
+v3.2         11397f5ba999c38e
+v3.3         1aa4b2ac7b7420d3
+v3.4         07f7183a62431a7e
+v3.5         5fbacd83f814140a
+v3.6         58b6d960f8b1894f
+v3.7         3bf4cfd680095034
+v3.8         1ee8d6ff90f6d44b
+v3.9         989439bfafde78e9
+v3.10        9cf1a4630697be16
+```
+  - `sims/brainhash.js` (every brain on every preset): **195 of 195 lines identical** to the board before section 0; 15 new v3.11 lines.
+  - v3.11's new lines (3 games each):
+```
+v3.11                e15d49b1439a108e
+v3.11 9v9 brain11    4687f295483245e8
+v3.11 13v13 brain11  802c8146cb0469f6
+```
+- **Baseline table (rule changes only):** LAB_PENDING_M1
+- **Bot minimum (met / not met, with numbers):** LAB_PENDING_BOT
+- **Settings review (brain builds only):** LAB_PENDING_SETTINGS
+- **Known gaps:** LAB_PENDING_GAPS
+- **Judgement calls (say if any is wrong):**
+  - Ride hexes count toward the rider's movement cap; a ride where Pursuit removes the rider is legal and ends with no strike; Pursuit is checked before a ridden-over hit at the same step; a speared rider's limits follow section 5.
+  - Charge targets in E.options list each target's best ride; the screen lets the player pick another end hex first.
+  - A warmed enemy rider's reach for the threat estimate and the enemy preview comes from its movement (rides count toward the cap).
+  - `parryPreview` returns nothing under the fort; the attack preview says "No parry" instead.
+  - Breakaway shading: move hexes before the first tap, then only the enemies the engine still allows as the strike (F012-2).
+  - The bar's untaught side never warms a ride (F012-1).
+  - `CLAUDE.md`'s `v4.00.00 = Cavalry (brief 012)` line: not added. `CLAUDE.md` has no Game version history section, and the brief's Housekeeping also says no version number anywhere in the pull request; the live site's version table carries it once merged. Say if you want the line anyway.
+- **Flags closed / opened:** opened F012-1 (the bar's untaught side), F012-2 (Breakaway shading). F37 closed in `FLAGS.md` (v3.9 and later already play the ruling; `test_v311.js` checks it).
+- **Pull request:** #111.
