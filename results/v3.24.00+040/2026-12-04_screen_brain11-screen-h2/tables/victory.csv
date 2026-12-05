@@ -1,0 +1,23 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+mirror5-brain10,200,ended_earlier:148 level:41 S:6 N:5,2,0,0,0,22,26,0,5,205,205,0,0,26,22,ended_earlier:148 level:41 N:6 S:5,4,48,clock_win:9 finished:2,151,149,76,74,150,859.5,1979.5
+mirror5-fort25,200,ended_earlier:137 level:43 S:12 N:8,2,4,0,0,35,48,0,5,215,215,4,0,48,35,ended_earlier:137 level:43 N:12 S:8,10,83,clock_win:14 finished:2 lost:4,131,155,56,87,143,859.5,1979.5
+mirror5-fort50,200,ended_earlier:133 level:43 S:15 N:9,3,4,0,0,40,58,0,5,215,215,4,0,58,40,ended_earlier:133 level:43 N:15 S:9,11,98,clock_win:17 finished:3 lost:4,127,153,53,87,140,859.5,1979.5
+mirror5-fort100,200,ended_earlier:133 level:43 S:15 N:9,3,4,0,0,40,58,0,5,215,215,4,0,58,40,ended_earlier:133 level:43 N:15 S:9,11,98,clock_win:17 finished:3 lost:4,127,153,53,87,140,859.5,1979.5
+mirror5-fort400,200,ended_earlier:133 level:43 S:15 N:9,3,4,0,0,40,58,0,5,215,215,4,0,58,40,ended_earlier:133 level:43 N:15 S:9,11,98,clock_win:17 finished:3 lost:4,127,153,53,87,140,859.5,1979.5
+mirror5-fort800,200,ended_earlier:133 level:43 S:15 N:9,3,4,0,0,40,58,0,5,215,215,4,0,58,40,ended_earlier:133 level:43 N:15 S:9,11,98,clock_win:17 finished:3 lost:4,127,153,53,87,140,859.5,1979.5
+h2h5-fort25,200,ended_earlier:137 level:48 N:8 S:7,1,2,0,5,30,38,0,0,240,240,0,3,38,30,ended_earlier:137 level:48 S:8 N:7,5,68,clock_win:12 finished:1 lost:2,130,150,57,83,140,841.5,1965.5
+h2h5-fort50,200,ended_earlier:136 level:48 N:8 S:8,2,2,0,5,30,38,0,0,240,240,0,3,38,30,ended_earlier:136 level:48 S:8 N:8,5,68,clock_win:12 finished:2 lost:2,130,150,57,83,140,841.5,1965.5
+h2h5-fort100,200,ended_earlier:136 level:48 N:8 S:8,2,2,0,5,30,38,0,0,240,240,0,3,38,30,ended_earlier:136 level:48 S:8 N:8,5,68,clock_win:12 finished:2 lost:2,130,150,57,83,140,841.5,1965.5
+h2h5-fort400,200,ended_earlier:136 level:48 N:8 S:8,2,2,0,5,30,38,0,0,240,240,0,3,38,30,ended_earlier:136 level:48 S:8 N:8,5,68,clock_win:12 finished:2 lost:2,130,150,57,83,140,841.5,1965.5
+h2h5-fort800,200,ended_earlier:136 level:48 N:8 S:8,2,2,0,5,30,38,0,0,240,240,0,3,38,30,ended_earlier:136 level:48 S:8 N:8,5,68,clock_win:12 finished:2 lost:2,130,150,57,83,140,841.5,1965.5
+mirror7-brain10,200,ended_earlier:160 level:25 S:11 N:4,0,0,0,0,20,55,5,10,125,125,0,3,55,20,ended_earlier:160 level:25 N:11 S:4,0,75,clock_win:15,159,161,77,83,160,1170.5,1889.5
+mirror7-fort25,200,ended_earlier:157 level:24 S:13 N:6,0,0,0,0,30,65,5,5,120,120,0,3,65,30,ended_earlier:157 level:24 N:13 S:6,0,95,clock_win:19,146,168,63,94,157,1170.5,1889.5
+mirror7-fort50,200,ended_earlier:157 level:24 S:13 N:6,0,0,0,0,30,65,5,5,120,120,0,3,65,30,ended_earlier:157 level:24 N:13 S:6,0,95,clock_win:19,146,168,63,94,157,1170.5,1889.5
+mirror7-fort100,200,ended_earlier:157 level:24 S:13 N:6,0,0,0,0,30,65,5,5,120,120,0,3,65,30,ended_earlier:157 level:24 N:13 S:6,0,95,clock_win:19,146,168,63,94,157,1170.5,1889.5
+mirror7-fort400,200,ended_earlier:157 level:24 S:13 N:6,0,0,0,0,30,65,5,5,120,120,0,3,65,30,ended_earlier:157 level:24 N:13 S:6,0,95,clock_win:19,146,168,63,94,157,1170.5,1889.5
+mirror7-fort800,200,ended_earlier:157 level:24 S:13 N:6,0,0,0,0,30,65,5,5,120,120,0,3,65,30,ended_earlier:157 level:24 N:13 S:6,0,95,clock_win:19,146,168,63,94,157,1170.5,1889.5
+h2h7-fort25,200,ended_earlier:178 level:10 S:6 N:6,0,0,0,0,30,30,0,0,50,50,0,0,30,30,ended_earlier:178 level:10 N:6 S:6,0,60,clock_win:12,162,194,69,109,178,1180,1892.5
+h2h7-fort50,200,ended_earlier:178 level:10 S:6 N:6,0,0,0,0,30,30,0,0,50,50,0,0,30,30,ended_earlier:178 level:10 N:6 S:6,0,60,clock_win:12,162,194,69,109,178,1180,1892.5
+h2h7-fort100,200,ended_earlier:178 level:10 S:6 N:6,0,0,0,0,30,30,0,0,50,50,0,0,30,30,ended_earlier:178 level:10 N:6 S:6,0,60,clock_win:12,162,194,69,109,178,1180,1892.5
+h2h7-fort400,200,ended_earlier:178 level:10 S:6 N:6,0,0,0,0,30,30,0,0,50,50,0,0,30,30,ended_earlier:178 level:10 N:6 S:6,0,60,clock_win:12,162,194,69,109,178,1180,1892.5
+h2h7-fort800,200,ended_earlier:178 level:10 S:6 N:6,0,0,0,0,30,30,0,0,50,50,0,0,30,30,ended_earlier:178 level:10 N:6 S:6,0,60,clock_win:12,162,194,69,109,178,1180,1892.5
