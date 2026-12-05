@@ -226,8 +226,8 @@
                       // played like foot units (the standing Charge and the direct Breakaway the engine lands, as any special)
     rideHexes: 4,     // rides tried from the rider's own hex and from its best few move hexes, never every hex it could reach
     rideCands: 12,    // at most this many candidates per special per starting hex (the best by the engine's exact damage)
-    chargeGuess: 1.5, // the multiplier it expects from a warmed Charge next turn (its warm-up value and the threat of an enemy's)
-    breakGuess: 1.5,  // the hits it expects from a warmed Breakaway next turn, in normal hits
+    chargeGuess: 2,   // the multiplier it expects from a warmed Charge next turn (its warm-up value and the threat of an enemy's)
+    breakGuess: 2,    // the hits it expects from a warmed Breakaway next turn, in normal hits
     trampleBrace: 0.5,// value of a braced HC's Trample (in its damage) when enemy melee can reach it next turn
     pursuitBrace: 0.5,// value of a braced LC's Pursuit (in its damage) for each enemy next to it now
     lastFoot: 1       // its last foot unit is valued as that unit plus the flag it alone can hold (and the enemy's the same)
