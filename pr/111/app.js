@@ -1141,7 +1141,8 @@
     const t = App.lineupSide, { rs, format, rule } = lineupCtx(), size = formatOf(format).size;
     const pick = curPick(), col = teamColor(t), used = beingsOf(rs, pick), bot = App.lineupMode === "bot";
     const kc = pick.keeper ? rs.cards[pick.keeper] : null;
-    const cards = Object.keys(rs.cards);
+    // Brief 012: 5v5 and 7v7 stay foot only, so mounted rows aren't listed there (unless a kept lineup holds one: it shows, marked)
+    const cards = Object.keys(rs.cards).filter((code) => Squad.cavalryFormat(size) || !Squad.isMounted(rs.cards[code]) || pick.counts[code]);
     const pips = Array.from({ length: Math.max(size, used) }, (_, i) => `<span class="${i < used ? "on" : ""}" style="${i < used ? `background:${i < size ? col : "var(--attack)"}` : ""}"></span>`).join("");
     const rows = cards.map((code) => {
       const c = rs.cards[code], n = pick.counts[code] || 0, st = Squad.row(rs, code, rule, size, pick);
