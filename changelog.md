@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v3.25.00 | v3.10 | brain11 | v10 | 33 |
 | v3.24.00 | v3.10 | brain10 | v10 | 32 |
 | v3.23.00 | v3.10 | brain10 | v9 | 31 |
 | v3.22.01 | v3.10 | Brain 8 | v9 | 30 |
@@ -34,6 +35,16 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v3.25.00 · Build 33 — Brief 040 · Fort flag (Brain 11) (2026-12-05)
+
+A new brain, no rule or screen change (rule set v3.10 stays the newest). Brain 11 becomes the default opponent.
+
+**What the Editor will notice**
+- The computer's flag holder treats its flag like a fort: with your units in reach of its flag, it attacks from the flag instead of stepping off and letting you pull the flag down.
+- With nothing of yours in reach of its flag, its holder still steps out to join a fight, and it still joins a storm when you're down to your holder alone (B4), as before.
+- A new default opponent, **Brain 11**: Brain 10 plus one setting on the Opponent tab, **Fort flag** (0 plays as Brain 10). Brains 5 to 10 play exactly as before.
+- The lab now counts every holder sortie on every run (joins, sorties with the flag under threat, free sorties) and whether the flag then lost HP or fell, in each run's summary.
 
 ## v3.24.00 · Build 32 — Brief 039 · Attack UI (2026-12-04)
 

@@ -183,6 +183,36 @@
     return W * Math.min(1, pot / left);
   }
 
+  /** Brain 11 (Brief 040, red team H2): can enemy `e` stand on one of our goal-zone hexes next turn and still pull from
+      there? A pull is made from a goal-zone hex (engine canPullFrom on the unit's own hex) and costs an attack's Stamina,
+      so the hexes it may walk are canThreaten's (next turn's Stamina less the attack cost, over its hex cost, within its
+      cap), with no attack range added. Blockers and zones are ignored, as in canThreaten. */
+  function canPullStep(st, e, goal) {
+    const c = E.card(st, e), g = st.rs.game;
+    const steps = Math.max(0, Math.min(E.capOf(st, e), Math.floor((E.nextStamina(st, e) - g.attackCost) / c.hexCost + 1e-9)));
+    if (E.nextStamina(st, e) < g.attackCost - 1e-9) return false;
+    const F = E.fieldOf(st);
+    return goal.some((h) => F.dist(e.hex, h) <= steps);
+  }
+  /** Brain 11 (Brief 040): the enemy's pull threat on our empty flag next turn: each enemy unit that can pull next turn
+      (not reloading) and can step onto our goal zone (canPullStep) adds its average pull, as flagRisk prices a pull.
+      0 when our flag is held or already down. */
+  function flagThreat(st, team) {
+    if (!flagHolderRules(st) || E.holderOf(st, team) || E.flagLeft(st, team) <= 0) return 0;
+    const foe = E.foeOf(team), goal = [...E.fieldOf(st).GOAL[team]];
+    let pot = 0;
+    for (const e of E.alive(st)) if (e.team === foe && canPullNext(st, e) && canPullStep(st, e, goal)) pot += avgDamage(st, pullStr(st, E.card(st, e)));
+    return pot;
+  }
+  /** Brain 11's fort cost (model.fortFlag): no threat costs nothing (the holder may step out); a threat that could finish
+      the flag costs the price of a lost match (fortFlag); a smaller threat costs what the model already charges per point
+      of damage on our flag (model.pull). */
+  function fortCost(st, team, W) {
+    const t = flagThreat(st, team);
+    if (!t) return 0;
+    return t >= E.flagLeft(st, team) ? W.fortFlag : W.pull * t;
+  }
+
   /** Siege (kit batch C): how close our units are to finishing the enemy flag next turn. Counts every unit of ours
       (not our own holder) that could reach the enemy goal zone: against an empty flag, their pulls against what is left;
       against a held flag, their hits on the holder against the pool. Worth up to 40 × raid when they could finish it, so
@@ -515,7 +545,7 @@
     const r = risk5(st, team, B, true);
     v -= (c8 && c8.open && c8.risk !== undefined ? c8.risk : W.risk) * r;
     v += (c8 && c8.open ? c8.pressure : W.pressure) * risk5(st, foe, B);
-    if (!join) v -= W.flagDanger * Math.min(1, flagRisk(st, team, Object.assign({}, B, { weights: Object.assign({}, B.weights, { flagRisk: 1 }) })));
+    if (!join) v -= W.fortFlag > 0 ? fortCost(st, team, W) : W.flagDanger * Math.min(1, flagRisk(st, team, Object.assign({}, B, { weights: Object.assign({}, B.weights, { flagRisk: 1 }) })));
     if (W.clock) { const near = clockNear(st, W); if (near > 0) v += W.clock * near * tiebreakOutlook(st, team); }   // Brain 6 (Brief 007): the clock
     if (c7) v += lead7Value(st, team, B, c7, r);   // Brain 7 (Brief 019)
     if (c8) v -= approach8Cost(st, team, B, c8);   // Brain 8 (Brief 022)
@@ -1250,7 +1280,7 @@
     return beings === size ? Object.assign({}, want) : null;
   }
 
-  const api = { specMult, warmEdge, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
+  const api = { specMult, warmEdge, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
     risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf };
   if (typeof module !== "undefined") module.exports = api; else root.GGBot = api;
 })(this);
