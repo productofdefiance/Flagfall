@@ -113,7 +113,11 @@ const state = () => {
   s = await page.evaluate(state);
   ok(Math.abs(s.hexPx - 54.1) < 1, `zoom in: back to the field's width (${s.hexPx.toFixed(1)})`);
   s = await go({ view: "handoff", size: 13 });
-  ok(s.hexPx < 50 && s.hp === 0 && s.units > 0, `13v13 far: ${s.hexPx.toFixed(1)} px hexes, icons only (${s.hp} numbers on ${s.units} units)`);
+  // Brief 012 (decision D): 13v13 opens with 7v7's hexes and their numbers; zooming all the way out shows icons only
+  ok(Math.abs(s.hexPx - 54.1) < 1 && s.hp > 0 && s.units > 0, `13v13 opens at 7v7's size: ${s.hexPx.toFixed(1)} px hexes with numbers (${s.hp} numbers on ${s.units} units)`);
+  await page.evaluate(() => document.getElementById("zoombtn").click()); await page.waitForTimeout(150);
+  s = await page.evaluate(state);
+  ok(s.hexPx < 50 && s.hp === 0 && s.units > 0, `13v13 zoomed out: ${s.hexPx.toFixed(1)} px hexes, icons only (${s.hp} numbers on ${s.units} units)`);
   s = await page.evaluate(() => { const G = window.GGShots; G.App.ui.zoom = 0.01; G.render(); return null; }).then(() => page.waitForTimeout(80)).then(() => page.evaluate(state));
   ok(s.svgW <= s.wrapW + 1 && s.svgH <= s.wrapH + 1, `13v13 minimum: the whole field in view (${s.svgW.toFixed(0)} × ${s.svgH.toFixed(0)} in ${s.wrapW.toFixed(0)} × ${s.wrapH.toFixed(0)}, ${s.hexPx.toFixed(1)} px hexes)`);
   s = await page.evaluate(() => { const G = window.GGShots; G.App.ui.zoom = 9; G.render(); return null; }).then(() => page.waitForTimeout(80)).then(() => page.evaluate(state));
