@@ -2403,6 +2403,7 @@
           out += `<polygon points="${hexPts(cx, cy, R - 2)}" fill="${gold}" fill-opacity="0.22" stroke="${gold}" stroke-width="2.4" pointer-events="none"/>`;
           if (x.from !== sel.hex) out += chipAt(x.from, multText(1 + per * x.hexes));
         }
+        tackle(rides.find((y) => y.tackle));   // tackle counted in the lit hexes: its badge on the unit the ride leaves
         if (rides.length) keyNote("charge", `${UI.unitName(st, sel)} can end its Charge on the lit hexes: tap one, then a target next to it.`);
       } else {
         const x = rides.find((y) => y.from === r.from), [cx, cy] = pos(r.from);
@@ -2927,7 +2928,7 @@
     let t = "";
     if (o && ui.ghost && o.moves[ui.ghost]) {
       t = "";   // Brief 017: the route, its badges and the Move button say it all
-    } else if (o && ui.armed) t = "Tap a target";   // Brief 026: words name the thing, not the mark
+    } else if (o && ui.armed) { const r = rideNow(); t = r && r.kind === "charge" && !r.from ? "Tap an end hex or a target" : r && r.kind === "breakaway" ? (r.taps.length || r.strike ? "Tap the next enemy, or confirm" : "Tap enemies to ride over, then the strike") : "Tap a target"; }   // Brief 026: words name the thing, not the mark; Brief 012: the ride's taps
     else if (o && o.evading) { const tg = E.unitByUid(st, o.evading); t = Object.keys(o.moves).length ? `Evade: step further from ${tg ? UI.unitName(st, tg) : "the target"}, or End unit` : `Can't evade: ${spWords(E.whyNoMove(st, E.unitByUid(st, ui.sel)))} · End unit`; }
     if (ui.pill && st && st.phase === "play") t = ui.pill;   // Brief 026: a tapped reason, for a moment
     el.hidden = !t || !!ui.sheet; el.textContent = t;
@@ -3028,6 +3029,9 @@
         if (a) { ui.sheet = attackSheet(here.uid); ui.ghost = null; render(); revealAbove(sel.hex); return; }
       }
       if (hex === fld().FLAG[E.foeOf(sel.team)] && o.pull) { ui.sheet = { kind: "pull" }; ui.ghost = null; ui.armed = null; render(); revealAbove(sel.hex); return; }
+      if (!here && !ui.armed && !o.moves[hex] && E.card(st, sel).mounted && hex === fld().FLAG[sel.team]) {   // Brief 012 (4.2): refused, with the engine's reason
+        const r = E.act(E.clone(st), { type: "move", uid: sel.uid, to: hex }); reasonPill(r.ok ? null : r.error); return;
+      }
       if (!here && !ui.armed && o.moves[hex]) {
         if (ui.ghost === hex) { act({ type: "move", uid: sel.uid, to: hex }); return; }
         ui.ghost = hex; ui.sheet = null; render(); return;
