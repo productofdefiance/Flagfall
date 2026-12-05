@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (4 Dec, 11:52 am ET)
-  Queue: 4 jobs waiting, oldest 0 min
+  Queue: clear
   study v3.24.00+040 · 5v5 27.9% · 7v7 13.4% on the turn limit · 4 Dec
   screen v3.24.00+040 · 4 matchups, 800 games · 4 Dec
   screen v3.24.00+040 · 4 matchups, 800 games · 4 Dec
