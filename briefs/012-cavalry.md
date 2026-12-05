@@ -4,16 +4,18 @@
 |---|---|
 | Game version | **X** (a big new system; Cavalry is v4.00.00 unless another X merges first). Size only: the number is counted at merge (brief 031). Add `releases/012.json` with bump `X`, rules `v3.11`, brain as CLAUDE.md says, and `changelog/012.md` |
 | Lane | Rules (also touches Units, UI, Bot and Lab) |
-| Rule set | New preset **v3.11**, a copy of v3.10 (the newest on `main`) with five switches: `cavalry` (the cards, Vault, the spear ring, Trample, Pursuit, Charge, Breakaway, the mounted-unit rules), `fort` (section 12), `markWhereStands` (section 6), `aimedReacts` (section 13) and `arcEmptyCentre` (section 14). Every comparison in this brief is against v3.10. If the order changes, take the next free id and say so in the Report |
-| Date | 19 Nov 2026; revised 1 to 4 Dec (version by size, Waits on, Screens on brief 039, three v4 checks, Brain 11); **rewritten 5 Dec 2026** after two red team reviews (Project, `claude/redteam/2026-12-04_0455-ET_012-design/` and `…_0514-ET_012-design/`) and the Editor's rulings, locked 5 Dec in the Game Laws (change log, 5 Dec) |
-| Goal | Heavy and Light Cavalry join the game with their traits, brace benefits and specials; 9v9 and 13v13 become playable; the fort, the rewritten Mark, the one-reactor rule, Arc Hit on an empty hex, and Command for 9v9 and 13v13 go in (Game Laws 1.12, 2.1, 2.2, 2.7 (the 9v9 and 13v13 limits only), 2.9, 3.4, 3.8, 3.13, 4.2, 4.5, 4.6, 4.8, 4.9, 6.4, 6.5, 6.7, 6.9 to 6.12, 6.14 to 6.17) |
+| Rule set | New preset **v3.11**, a copy of v3.10 (the newest on `main`) with four switches: `cavalry` (the cards, Vault, the spear ring, Trample, Pursuit, Charge, Breakaway, the mounted-unit rules), `fort` (section 12), `markWhereStands` (section 6) and `aimedReacts` (section 13). Every comparison in this brief is against v3.10. If the order changes, take the next free id and say so in the Report |
+| Date | 19 Nov 2026; revised 1 to 4 Dec (version by size, Waits on, Screens on brief 039, three v4 checks, Brain 11); **rewritten 5 Dec 2026, revised again the same day after the red team's second look** (Project, `claude/redteam/2026-12-04_1630-ET_012-second-look/` and `…_1642-ET_012-second-look/`), after two red team reviews (Project, `claude/redteam/2026-12-04_0455-ET_012-design/` and `…_0514-ET_012-design/`) and the Editor's rulings, locked 5 Dec in the Game Laws (change log, 5 Dec) |
+| Goal | Heavy and Light Cavalry join the game with their traits, brace benefits and specials; 9v9 and 13v13 become playable; the fort, the rewritten Mark, the one-reactor rule, and Command for 9v9 and 13v13 go in (Game Laws 1.12, 2.1, 2.2, 2.7 (the 9v9 and 13v13 limits only), 2.9, 3.4, 3.8, 3.13, 4.2, 4.5, 4.6, 4.8, 4.9, 6.4, 6.5, 6.7, 6.9 to 6.12, 6.14 to 6.17) |
 | Branch | Any branch your session may push to, started from `brief/012-cavalry` |
 | Flags | F37 (set spear on a unit that leaves contact and comes back in one move): close it as **built in v3.9** (a move walks its route); keep a test that v3.9 on fires on leaving and coming back. Open new ones in `flags/012.md`. F20 keeps its double-knockout count (see Rules it touches) |
 | Waits on | 011, 014, 017, 018, 025, 026, 028, 030, 031, 032, 033, 034, 035, 036, 038, 039, 040 |
-| Order | **Not startable yet.** A red team takes a second look at this rewrite before the build begins (the Editor, 5 Dec); the design chat removes this sentence when it is answered. 039 (attack UI) is merged: build on it, no mid-build sync for it. 040 (fort flag, Brain 11) merges first: the bot this build teaches is **Brain 11** with 040's final `fortFlag`. **Build in this order:** section 0 (groundwork) first, tested on its own; then sections 1 to 15 (the engine, with the screen facts of 0.6); then the bot; then the measurements; Screens last |
+| Order | **Not startable yet.** A red team takes a final look at this revision before the build begins (the Editor, 5 Dec); the design chat removes this sentence when it is answered. **Hold point:** after section 0, stop: paste its tests and the unchanged hashes in the Report and wait for the design chat's go before section 1. 039 (attack UI) is merged: build on it, no mid-build sync for it. 040 (fort flag, Brain 11) is merged: the bot this build teaches is **Brain 11**, `fortFlag` 400 (F040-2). **Build in this order:** section 0 (groundwork) first, tested on its own, then the hold point; then sections 1 to 15 (the engine, with section 0's screen facts); then the bot; then the measurements; Screens last |
 
 ## Context
 Cavalry is the first new unit type since the board was built. Its cards were locked on 18 Nov (Unit Stats sheet, Test units rows 15–16). The Editor settled the gaps the Laws left on 19 Nov, and on 4 and 5 Dec, after two red team reviews of this brief, he locked twelve more rulings (Game Laws change log, 5 Dec) and seven decisions about this build (A to G below, recorded in the Dev Handover).
+
+A second red team look (4 Dec) found no blockers; the Editor's answers to it are locked in the Game Laws (change log, "5 Dec 2026 (later)") and written in below.
 
 Everything below is in the Game Laws. Where this brief and the Laws disagree, the Laws win: say so in the Report. If a case comes up that neither covers, raise an `ASK`; don't decide it.
 
@@ -24,22 +26,28 @@ Everything below is in the Game Laws. Where this brief and the Laws disagree, th
 - **D.** Default zoom keeps 7v7's hex size on every format (Screens).
 - **E.** Charge, Breakaway and the Mark pick are built from the written description in Screens; the Editor judges them at the hands-on check; changes go in a small follow-up.
 - **F.** Bot thinking time is measured with no pass mark during tuning; turns over 15 s listed; 30 s is the hard limit; the work cap stays at 10,000 positions (Bot minimum).
-- **G.** `aimedReacts` is its own switch with its own column in Measurement 1.
+- **G.** `aimedReacts` is its own switch, measured on its own.
+- **H.** Arc Hit on an empty centre (Game Laws 6.17, locked) is **not in this build**: it is its own small build, the first after this one (the Editor felt its absence in his games).
+- **I.** Breakaway's controls (section 10) are built to be easy to adjust: the Editor judges them in real play and expects to refine them after this build.
 
 ## Scope
-In: section 0's groundwork; preset v3.11; the two Cavalry cards; Vault and the spear ring; Cavalry and zones; Trample; Pursuit and the Pursued status; set spear against Cavalry; Anti-Cavalry halving Cavalry Armor; Charge and Breakaway on 011's special system; the rewritten Mark; the fort; the one-reactor rule; Arc Hit on an empty hex; mounted units never holding a flag; the last-foot-unit rule through 030's squad check; Cavalry only as a squad rule; 9v9 and 13v13 playable on 014's fields; Command for 9v9 and 13v13; screens; Brain 11 playing all of it; the measurements.
+In: section 0's groundwork; preset v3.11; the two Cavalry cards; Vault and the spear ring; Cavalry and zones; Trample; Pursuit and the Pursued status; set spear against Cavalry; Anti-Cavalry halving Cavalry Armor; Charge and Breakaway on 011's special system; the rewritten Mark; the fort; the one-reactor rule; mounted units never holding a flag; the last-foot-unit rule through 030's squad check; Cavalry only as a squad rule; 9v9 and 13v13 playable on 014's fields; Command for 9v9 and 13v13; screens; Brain 11 playing all of it; the measurements.
 
-Out: any change to v3.10 or older presets; Cavalry at 5v5 or 7v7; the 5v5 Command change (5v5 stays 10 and 6); Game Laws 2.7's tiebreak change (units lost still break a tie in v3.11: that change is its own build after this one); Pursuit at 10% or 0% (kept in reserve); set spear's fallback (double damage to Heavy Cavalry): measure only; icons for Charge or Breakaway (text only; Trample's swap and Pursuit's icons are 039's placeholders); horse archers or any other new unit; the zone layer (Ideas Log); a Command sweep at 9v9 and 13v13 (move-order tuning, after this build); the 13v13 lineups on the 9v9 field (the tripwire waits for Cavalry coaching).
+Out: any change to v3.10 or older presets; Cavalry at 5v5 or 7v7; Arc Hit on an empty centre (decision H); the 5v5 Command change (5v5 stays 10 and 6); Game Laws 2.7's tiebreak change (units lost still break a tie in v3.11: that change is its own build after this one); Pursuit at 10% or 0% (kept in reserve); set spear's fallback (double damage to Heavy Cavalry): measure only; icons for Charge or Breakaway (text only; Trample's swap and Pursuit's icons are 039's placeholders); horse archers or any other new unit; the zone layer (Ideas Log); a Command sweep at 9v9 and 13v13 (move-order tuning, after this build); the 13v13 lineups on the 9v9 field (the tripwire waits for Cavalry coaching).
 
 ## What to build
 
-### 0. Groundwork (first; testable on today's cards and a test card list, before any Cavalry rule)
-1. **Lab lineups and squad rules.** A lab matchup may name each side's lineup as a card list (`lineup_a`, `lineup_b`, checked by `squad.js`) and a squad rule (`squad`). Both go into the watch link and the game record, so every lab game replays on the board (`board_check.js` must pass). A named mix `default` reads the rule set's own default lineups (v3.11's data: `lineups: { 9: [...], 13: [...] }`, section 3), so a link plus `rules=v3.11` pins the exam; not in code, not in the brain. Test: for every new mix and squad rule, a lab row's link replays to the same game.
-2. **Random draws only the cards allowed** at that size and under that rule. With no mounted cards in a rule set the draw is exactly today's, so older presets replay. Test: no rider in a 5v5 or 7v7 draw on v3.11; the Random squad rule's Heavy Melee share at 5v5 and 7v7 within noise of v3.10 (today `legalise()` would swap each rider for Heavy Melee: 16% to 46%).
-3. **9v9 and 13v13 replay links open** when the rule set has mounted cards (the same test `app.js` uses, `Squad.hasMounted`); `watch.js` `problem()` stops refusing them. With an older preset they stay refused.
-4. **The keeper is never a mounted unit**, for every brain, on rule sets with mounted cards: `keeperOf` skips mounted cards, and with no foot unit left it returns none. The pick becomes a brain setting (`keeperPick`, starting value "toughest foot unit"; other picks such as a Heavy Anti-Cavalry keeper or a Light Melee sweeper come later with bot styles). Older presets hash-identical. Test: on v3.11 no brain deploys or keeps a rider on its flag, in every lineup in this brief.
-5. **Hash lines that play Cavalry.** `regress_engine.js` adds, for every preset with mounted cards, lines at 9v9 and 13v13 with the default lineups (default brain, 3 games each), as new lines so the old ones still compare. `brainhash.js` prints one line per preset and brain, so adding v3.11 doesn't change every existing line.
-6. **Screen facts come from the engine, in the engine phase** (not at Screens, where a missing fact would mean touching `engine.js` again, a new game key and another release run). The display-only event list and preview functions (039 §1.2) carry: a ride's route and the hexes counted; head-on; each hit on the way, with where the rider stood; Trample's swap hexes and damage; the hex where contact breaks and which rider pursues; a hex closed by a spear ring; a refused Charge line or Breakaway target and why; where a warmed enemy rider can reach when tapped. Tested in `test_events.js` before the measurements run.
+### 0. Groundwork (first; testable on today's cards and a test card list, before any Cavalry rule; then the hold point)
+1. **Lab lineups and squad rules.** A lab matchup may name each side's lineup as a card list (`lineup_a`, `lineup_b`, checked by `squad.js`) and a squad rule (`squad`). Both go into the watch link and the game record, so every lab game replays on the board (`board_check.js` must pass). Where a rule set names default lineups for a size (v3.11's data: `lineups: { 9: [...], 13: [...] }`, section 3), the mixes `default`, `open` and `mixed` all read them, so the board's computer opponent, a lab order with no mix and the release run field the same squad; elsewhere `default` is `mixed`. A link plus `rules=v3.11` pins the exam; not in code, not in the brain. Test: for every new mix and squad rule, a lab row's link replays to the same game.
+2. **Sim-only games replay too.** The watch link also carries rule switches turned off and numbers changed (as the lab's sim-only copies use them), so Measurement 1's "fort only" games and Measurement 4's equal-Command games open on the board. Today those rows read "not replayable"; after this, every lab row has a working link. An older board that meets a link field it doesn't know refuses the link and says so.
+3. **Random draws only the cards allowed** at that size and under that rule. With no mounted cards in a rule set the draw is exactly today's, so older presets replay. Test: no rider in a 5v5 or 7v7 draw on v3.11; the Random squad rule's Heavy Melee share at 5v5 and 7v7 within noise of v3.10 (today `legalise()` would swap each rider for Heavy Melee: 16% to 46%).
+4. **9v9 and 13v13 replay links open** when the rule set has mounted cards (the same test `app.js` uses, `Squad.hasMounted`); `watch.js` `problem()` stops refusing them. With an older preset they stay refused.
+5. **The keeper is never a mounted unit**, for every brain, on rule sets with mounted cards: `keeperOf` skips mounted cards, and with no foot unit left it returns none. The pick becomes a brain setting `keeperPick` with a numeric code (0 = the toughest foot unit, the starting value; other picks such as a Heavy Anti-Cavalry keeper or a Light Melee sweeper come later with bot styles). Older presets hash-identical. Test: on v3.11 no brain deploys or keeps a rider on its flag, in every lineup in this brief.
+6. **Hash lines that play Cavalry.** `regress_engine.js` adds, for every preset with mounted cards, lines at 9v9 and 13v13 with the default lineups, played by `brain11` **named** (like `standard`, `kitB` today), 3 games each, as new lines so the old ones still compare and a later change of default brain can't move them. `brainhash.js` prints one line per preset and brain, so adding v3.11 doesn't change every existing line.
+7. **Links and lab orders carry the new brain settings.** `watch.js` `brainFromSpec`, `bot.js` `GROUPS9` and `sims/brainhash.js` learn the new setting group for Cavalry knowledge and `keeperPick`; a test that a spec with each new setting replays.
+
+**Built with sections 1 to 15, before the measurements (not part of the hold point):**
+- **Screen facts come from the engine, in the engine phase** (not at Screens, where a missing fact would mean touching `engine.js` again, a new game key and another release run). The display-only event list and preview functions (039 §1.2) carry: a ride's route and the hexes counted; head-on; each hit on the way, with where the rider stood; Trample's swap hexes and damage; the hex where contact breaks and which rider pursues; a hex closed by a spear ring; a refused Charge line or Breakaway tap and why; where a warmed enemy rider can reach when tapped. Tested in `test_events.js`.
 
 ### 1. Preset v3.11
 A copy of v3.10 with the five switches in the Rule set row. It becomes the newest preset. Every number lives in the rule set (`data.js`):
@@ -83,15 +91,17 @@ Brief 030 built the New game screen, the Lineup screen and one squad check (`boa
 - No route crosses a flag hex, its own included (Vault never passes a flag, 4.9; Laws 2.11 lets foot routes cross their own empty flag: test that a rider's never does).
 - Once every foot unit of a side is removed, that side can't hold its flag again (4.8). Add a test.
 
-### 5. Vault and the spear ring (6.14, 6.15, 3.13)
+### 5. Vault and the spear ring (6.14, 6.15, 3.13, 1.12)
 Cavalry may move over other units, friend or enemy, **except** Anti-Cavalry (HA, LA), Cavalry (either side) and a flag hex.
 - A vaulted hex costs the same as an empty one (HC 1, LC 0.5) and counts as one hex toward the movement cap. A move must **end on an empty hex** it can afford in Stamina, cap and Command.
-- **The spear ring (6.14, locked 5 Dec; replaces "turned back"):** a rider may not vault over an occupied hex that is next to an enemy braced Heavy Anti-Cavalry whose spear has **not yet fired this turn**, wherever the rider starts, even next to the spearman. Occupied hexes outside that ring vault as usual. Once that spear has fired, its ring opens. So set spear only ever stops a rider on an empty hex, where the player sees it stand.
-- **Set spear against Cavalry (6.15):** a rider that comes onto an empty hex next to a live spear takes 2 (not reduced by Dodge or Armor) and **stops there**. For the rest of the turn it may brace, warm up a special, or attack that spearman; it may not move, swap, pull or attack anyone else. Evade is unchanged.
-- **Two live spears on one hex:** the spearman with more HP fires; equal HP, the lower unit number (1.12). The other stays loaded. A unit takes set spear damage once a turn (3.13).
-- **Leaving and coming back** in one move already takes the spear on v3.9 and later (routes); nothing to build. Keep a test (F37).
+- **Contact is judged hex by hex along the route, hexes passed over with Vault included (1.12):** a unit **arrives** next to another the moment it reaches a hex next to it after one that wasn't; it **leaves** the moment it reaches a hex that isn't. Coming back doesn't undo either. Set spear (arriving) and Pursuit (leaving, section 8) both use this.
+- **The spear ring (6.14):** a rider may not vault over an occupied hex that is next to an enemy braced Heavy Anti-Cavalry whose spear has **not yet fired**, wherever the rider starts, even next to the spearman. Occupied hexes outside that ring vault as usual. Once that spear has fired, its ring opens. So set spear only ever stops a rider on an empty hex, where the player sees it stand.
+- **Set spear against Cavalry (6.15):** a rider that **arrives** on an empty hex next to a live spear takes 2 (not reduced by Dodge or Armor) and **stops there**. Moving along the ring while staying in contact never triggers it (a Light Cavalry already beside the spearman may slide to another hex of the ring freely). For the rest of the turn it may brace, warm up a special, or attack that spearman (a Light Cavalry may fire Breakaway at it as its strike); it may not move, swap, pull or attack anyone else. Evade is unchanged.
+- **A spear fires once per brace (3.13):** one that fires in its own side's turn (on a Trample swap) stays spent until it braces again. A unit takes set spear damage once a turn: a rider that already took one and comes beside a second live spear takes no damage, isn't stopped, and that spear stays loaded (its ring stays closed). (The Editor has pinned this for a later look with the foot-unit tweaks; build it as written.)
+- **Two live spears on one hex:** section 15's order picks which fires; the other stays loaded.
+- **Leaving and coming back** in one move already takes the spear on v3.9 and later (routes). Keep a test (F37).
 - **For Marks**, only the hex the rider comes to stand in counts (section 6). **Tackle** works as today (start hex to end hex).
-- **Which path:** a move names its destination; the engine takes the cheapest legal route (Stamina, cap, Command), then the one with fewer dangers, then a fixed default direction (Laws 2.11). No waypoints. The move preview shows the route, the closed hexes, and where it stops and why. The bot names only destinations.
+- **Which path:** a move names its destination; the engine takes the cheapest legal route (Stamina, cap, Command), then the one with fewer dangers, then a fixed default direction (Laws 2.11). No waypoints on moves. The move preview shows the route, the closed hexes, and where it stops and why. The bot names only destinations.
 - Evade steps (LC) follow the same rules.
 
 ### 6. Mark, rewritten (3.8, behind `markWhereStands`)
@@ -103,46 +113,50 @@ Build Article 3.8 exactly as the Laws word it:
 5. Light Cavalry slips through: enemy Marks never stop it (6.9).
 6. A zone never blocks an attack.
 
-**Foot identity check:** v3.11 with `cavalry`, `fort`, `aimedReacts` and `arcEmptyCentre` off must play v3.10's games exactly at 5v5 and 7v7 (a sim-only copy). It needs its own test, since `regress_engine.js` seeds by rule-set name: v3.10's seeds, 200 games per format with the default brain, 3 with each older brain. If any game differs, stop and raise an `ASK` with the example.
+**Foot identity check:** v3.11 with `cavalry`, `fort` and `aimedReacts` off must play v3.10's games exactly at 5v5 and 7v7 (a sim-only copy). It needs its own test, since `regress_engine.js` seeds by rule-set name: v3.10's seeds, 200 games per format with the default brain, 3 with each older brain. If any game differs, stop and raise an `ASK` with the example.
 
 ### 7. Trample (6.11, HC brace benefit)
 When a braced HC is hit by an **adjacent melee attack** aimed at it (normal attack or special), on the **first such attack each enemy turn**:
 - The hit lands first. If the HC is removed, nothing more: the attacker takes the hex as normal (3.6).
 - If the HC survives, the attacker takes **25% of the HC's own Strength** (2.5), flat, no dice, not reduced by Armor or Dodge (3.4), and the two **swap hexes**. **If that damage removes the attacker, there is no swap.**
 - **Both units arrive:** the swapped attacker counts as entering its new hex (set spear and Marks apply), and so does the HC (it can take a set spear at the attacker's old hex). Neither pays for the swap.
-- **Trample never swaps a flag holder**, with the fort on or off; never onto a flag hex.
-- **Only the unit an attack is aimed at can Trample** (section 13): an HC in the side of an Arc Hit takes its hit with the shared brace reduction and nothing more.
+- **Trample never swaps a flag holder**, with the fort on or off (with the fort off, a holder that attacks a braced HC still takes Trample's damage); never onto or off a flag hex.
+- **Only the unit an attack is aimed at can Trample** (section 13), whatever `aimedReacts` says: an HC in the side of an Arc Hit takes its hit with the shared brace reduction and nothing more, and keeps its Trample for the next attacker.
 - A Light attacker may Evade afterwards, from its new hex, if it has the budget (6.5).
 - Ranged shots and Reach attacks from 2 hexes never trigger it.
 
 ### 8. Pursuit (6.12, LC brace benefit)
-The first enemy each turn to **leave contact** with a braced LC (end up no longer adjacent to it) is **Pursued**:
-- **At the moment it leaves**, during a move, a swap, an Evade, a Charge or a Breakaway alike: it takes **20% of the LC's own Strength** (1.6, so 1.5 on the half-point scale), flat, no dice, not reduced by Armor or Dodge. Hits it already landed stay; if Pursuit removes it, it does nothing more (its move or ride ends there).
-- **Taking a hex after a kill counts as leaving.** **Stepping onto its own flag doesn't** (the fort), and being swapped by Trample isn't leaving (6.12).
-- **Leaving several braced LC at once:** it is Pursued once, by the LC with more HP (equal: the lower number, 1.12); the others keep their Pursuit for the next unit that leaves them.
+The first enemy each turn to **leave contact** with a braced LC is **Pursued**:
+- **Leaving is judged hex by hex (section 5, 1.12):** at the first hex it stands on or passes over (Vault included) that isn't next to the LC, during a move, a swap, an Evade, a Charge or a Breakaway alike. Coming back next to the LC later in the same move doesn't undo it. At that moment it takes **20% of the LC's own Strength** (1.6, so 1.5 on the half-point scale), flat, no dice, not reduced by Armor or Dodge. Hits it already landed stay; if Pursuit removes it, it does nothing more (its move or ride ends there).
+- **Taking a hex after a kill counts as leaving.**
+- **The fort (4.5): stepping onto or off its own flag never triggers Pursuit;** leaving contact anywhere else in the same move does. Examples: off the flag, next to a braced LC, back onto the flag: not Pursued; off the flag, next to the LC, then away to an ordinary hex: Pursued. Being swapped by Trample isn't leaving (6.12).
+- **Leaving several braced LC:** it is Pursued once, by the LC section 15's order picks; the others keep their Pursuit for the next unit that leaves them. The same when it leaves them one after another in one move.
 - It starts its next turn **1 Stamina down**: a new entry in 013's modifier list. Standing rule: **source** an enemy LC; **effect** `pursued`; once per turn; **worst-case stack** brace tiredness −1 plus Pursued −1: a 3-Stamina foot unit starts on exactly 1 (the floor), Cavalry on 2. Second Wind cancels only the Light Ranged's own brace tiredness, never Pursued (3.14).
 - Shown on the unit as status `Pursued` (−1 Stamina next turn) until its next turn starts.
 
 ### 9. Charge (HC special, 6.10, 6.17)
 Built on 011's special system: warm up one turn (1 Stamina, gold ring), fire the next turn at the attack cost (1), no dice, multiplier on the finished hit.
-- **The action:** `{type: "special", uid, target, from}`. It starts from the hex the HC stands on: `from` is the hex it strikes from, 0 to 3 hexes along one of the six straight lines (Vault allowed); `target` is adjacent to `from`. Add `marker` when several Marks stop it (below). The HC may move normally **earlier in the turn**; only the ride counts toward the bonus.
-- **Multiplier:** 1 + 0.25 × hexes ridden (up to 3) + 0.5 if **head-on** (the target is the next hex along the same line, after at least one hex ridden). A Charge from a standing start (0 hexes) is ×1. So ×1 to ×2.25; a full Charge (3 hexes and the strike) costs exactly 4 Stamina.
+- **The ride:** it starts from the hex the HC stands on and rides 0 to 3 hexes along one of the six straight lines (Vault allowed). **Marks and set spear stop it exactly as they stop any move:** at the first enemy zone hex on the line, or on arriving next to a live spear. The HC may move normally **earlier in the turn**; only the ride counts toward the bonus.
+- **The strike: any enemy next to the hex where the ride ends,** the player's choice, as after any move (a Mark never blocks an attack, 3.8). Stopped by a set spear: the spearman only (6.15). **Never a flag holder:** a line that only a holder's spear would stop can't be fired (1.16), and the preview says why.
+- **The action:** `{type: "special", uid, from, target}`. `from` is the hex where the ride **really** ends (the engine refuses a `from` beyond a stop, so the board and the bot can't disagree); `target` is any legal enemy next to `from`. There is no `marker` field: picking among several Marks no longer exists.
+- **Multiplier:** 1 + 0.25 × hexes ridden (up to 3) + 0.5 if **head-on** (the target is the next hex along the same line, after at least one hex ridden). A Charge from a standing start (0 hexes) is ×1; **a Heavy Cavalry already stopped this turn (by a Mark or a spear) may still fire that way**, or keep the warm-up (it then warms up again later, 6.16). So ×1 to ×2.25; a full Charge (3 hexes and the strike) costs exactly 4 Stamina.
 - Damage: the normal hit from `from` (Strength, Support, the target's Armor or Dodge, Brace and its benefits), no dice, × the multiplier, rounded to the half, at least the rule set's minimum (0.5).
-- **Stopped by a Mark** (the first empty zone hex entered): it strikes the enemy whose Mark stopped it, with the bonus earned so far (head-on if that enemy is next in line). Several Marks on that hex: the player picks (`marker`; the bot picks the best).
-- **Stopped by set spear** (an empty hex next to a live spear, section 5): it strikes the spearman with the bonus earned so far. The spearman is always adjacent, so it can always strike.
-- **Never a flag holder (4.9, 6.16):** a line stopped only by a holder's Mark can't be fired (1.16), and the preview says why; with another enemy's Mark there too, it strikes that enemy. A holder is never offered as `target`.
-- If the target survives, the HC stays on `from`; if it dies, the HC takes the hex (3.6; set spear on entering applies).
+- If the target survives, the HC stays on `from`; if it dies, the HC takes the hex (3.6; set spear on arriving applies).
 - A braced HC target triggers Trample as normal.
 
-### 10. Breakaway (LC special, 6.17)
-Also on 011's system.
-- **The action:** `{type: "special", uid, targets: [1 to 3 enemies, in tap order]}`. It starts from the hex the LC stands on; the LC may move normally **earlier in the turn**. The last target is the **final target**, struck from the hex before it; any earlier ones are **ridden over**.
-- **Who can be ridden over:** only Melee and Ranged units. Cavalry and Anti-Cavalry can only be the final target, so tapping one ends the choice. Friendly units are vaulted freely and never count. **One target is a full Breakaway:** the rider goes to it, strikes once, then Evades.
-- **The route:** the engine picks the route and the hex where the ride ends (next to the final target): the cheapest legal route through the ridden-over enemies in order (Vault, slipping through zones, the spear ring), then the one with fewer dangers. The preview shows the route and each hit's damage before confirming. Units it can't reach with its Stamina, cap and Command, and flag holders, can't be tapped.
-- **Hits:** each enemy ridden over takes ×1 as the rider passes: the normal adjacent hit on that unit, counted as if the rider stood on the last empty hex before it (its Dodge room and Support from there), no dice. **None of them reacts** (section 13). A unit removed on the way doesn't stop the rider, and the rider never takes its hex. Then the final target takes ×1 (it may react: parry, Trample). Then Evade (6.5), except after killing the final target (the LC takes the hex and its turn ends, 3.6).
-- **Set spear never stops it partway:** a route that a live spear would stop before the final target is not offered (a target whose only routes do so can't be tapped). The final hex may be next to a spear: the rider arrives, takes the 2, then strikes, all in the preview.
-- **Pursuit** during the ride: section 8.
-- The bot's own candidate list is short (Bot minimum); the player's isn't limited.
+### 10. Breakaway (LC special, 6.17; decision I: built to be adjusted after play)
+Also on 011's system. **It plays as a move followed by an attack, committed as one action.**
+- **The ride, tap by tap:** tap Breakaway and the rider's range shades, as for a move (it starts from the hex the LC stands on; the LC may move normally **earlier in the turn**). The player taps hexes in order:
+  - an **enemy Melee or Ranged unit** to ride over it (up to two). Never Cavalry or Anti-Cavalry (Vault forbids it), and never a unit standing next to a live spear (its hex is in the ring); those are never shaded as ride hexes;
+  - an **empty hex** to steer through. Waypoints exist here because a Breakaway, unlike a move, can't be steered by taking shorter steps.
+
+  The shading shrinks after each tap to what's left. **The last empty hex tapped is the landing hex.** An empty hex next to a live spear can only be the landing hex (the rider takes the 2 there and the strike is then the spearman, section 5). A Breakaway with no ride (landing where it stands) is allowed.
+- **The path between taps** is the engine's: the cheapest legal route through the taps in order (Vault, slipping through zones, the spear ring), then the one with fewer dangers, then the fixed default direction (2.11). It **never vaults an enemy that wasn't tapped** (so the hits are exactly the ones chosen); friendly units are vaulted freely.
+- **The strike:** the enemies next to the landing hex light up as targets with their damage, as after a normal move; Cavalry and Anti-Cavalry can be struck here, flag holders can't. Tap one, confirm.
+- **The action:** `{type: "special", uid, taps: [hexes in order], target}`; the landing hex is the last empty hex in `taps` (or where the LC stands if there is none). Saved matches, lab records and the watch link carry it; `actionsHash` includes it.
+- **Hits:** each enemy ridden over takes ×1 as the rider passes: the normal adjacent hit on that unit, counted as if the rider stood on the last empty hex before it (its Dodge room and Support from there), no dice. **None of them reacts** (section 13, whatever `aimedReacts` says), and none loses its parry. A unit removed on the way doesn't stop the rider, and the rider never takes its hex. Then the struck unit takes ×1 (it may react: parry, Trample). Then Evade (6.5), except after killing the struck unit (the LC takes the hex and its turn ends, 3.6).
+- **Pursuit** during the ride: section 8, hex by hex.
+- The bot's own candidates are short (Bot minimum); the player's aren't limited.
 - 1 to 3 times in total, the Editor's guide (6.16.2).
 
 ### 11. Anti-Cavalry against Cavalry (3.4)
@@ -159,27 +173,30 @@ No brace benefit works against a unit **entering its own flag hex, holding it, a
 The previews say why a reaction doesn't fire (as a chip in 039's style, see Screens). This changes 5v5 and 7v7 play, so it's measured on its own (Measurement 1).
 
 ### 13. Only the aimed unit reacts (1.12, 6.16, behind `aimedReacts`)
-When one attack hits several units (Arc Hit, Skewer, Breakaway, and any future multi-hit special), **only the unit it is aimed at can react against the attacker** (parry, Trample). Every unit hit keeps the brace effects that only reduce its own damage: the shared 2 less, Weave's doubled Dodge, Fend. Older presets keep today's behaviour (any adjacent braced unit hit can parry, one parry per action). This changes 5v5 and 7v7 play (Arc Hit's side units no longer parry), so it has its own switch and column (Measurement 1, decision G).
+When one attack hits several units (Arc Hit, Skewer, Breakaway, and any future multi-hit special), **only the unit it is aimed at can react against the attacker** (parry, Trample). Every unit hit keeps the brace effects that only reduce its own damage: the shared 2 less, Weave's doubled Dodge, Fend. **A hit on a unit that isn't the aimed one never uses up its parry or any other reaction** (today's engine spends the parry of every adjacent braced Heavy Melee a special hits: change that under the switch).
+- **Arc Hit:** the aimed unit is the one in the centre; if it has no reaction ready, nobody reacts (the Editor, 5 Dec: aiming at an unbraced centre beside a braced Heavy Melee is a fair tactic).
+- **Trample and Breakaway always follow this rule**, even in a copy with `aimedReacts` off: the switch only governs the foot specials, so their effect on the foot game can be measured.
+- Older presets keep today's behaviour (any adjacent braced unit hit can parry, one parry per action). This changes 5v5 and 7v7 play (Arc Hit's side units no longer parry), so it has its own switch (decision G).
 
-### 14. Arc Hit on an empty centre (6.17, behind `arcEmptyCentre`)
-The Heavy Melee may pick an **empty hex** next to it as Arc Hit's centre (never a flag hex), as long as at least one enemy is in the arc; the units on the two side hexes take ×1 as usual. **With an empty centre, the aimed unit (section 13) is one with a reaction ready;** if more than one has one, section 15 picks. So an empty-centre Arc Hit never dodges reactions altogether. The action names the centre hex (`target` may be a hex); the preview shows who will react. The bot learns to use it (Bot minimum).
+### 14. (Arc Hit on an empty centre: not in this build)
+Locked in Game Laws 6.17 and built in its own brief, the first after this one (decision H). Nothing here.
 
 ### 15. Two reactions of the same kind (1.12)
-When two reactions of the same kind could fire on one unit (two set spears, two Pursuits, and an empty-centre Arc Hit's aimed unit): the reacting unit with more HP fires; if equal, the lower unit number (Heavy Anti-Cavalry 1 before 2). The others stay ready.
+When two reactions of the same kind could fire on one unit (two set spears, two Pursuits): the reacting unit with **more HP left** fires; if equal, the one with **higher base HP**; then the **lower unit number** (Heavy Anti-Cavalry 1 before 2); then the **order of the cards in the rule set**. It never ties. The others stay ready.
 
 ## Screens
-**Look and layout come from 039's approved Cavalry frames** (brief 039 §9, Approved UI v10 frames 25 to 33, `briefs/img/039/v10-25.png` to `v10-33.png`) and its components and helpers (`chargeAim`, `breakawayAim`, `trampleAim`, `pursuitBadge`, `ride`, `trample`, `pursuit` in `fx.js`). Wire them to the engine's facts (0.6). The normal Cavalry attack uses 039's lance line. Where a frame and this list disagree on look or wording, the frame wins; 039's conventions hold (no sentences while aiming: short chips and icon badges). Frames 27 and 28 show a ride over a Light Anti-Cavalry, which Vault forbids; they illustrate the look only. Every number shown comes from the engine. No new icons.
+**Look and layout come from 039's approved Cavalry frames** (brief 039 §9, Approved UI v10 frames 25 to 33, `briefs/img/039/v10-25.png` to `v10-33.png`) and its components and helpers (`chargeAim`, `breakawayAim`, `trampleAim`, `pursuitBadge`, `ride`, `trample`, `pursuit` in `fx.js`). Wire them to the engine's facts (section 0's screen facts). The normal Cavalry attack uses 039's lance line. Where a frame and this list disagree on look or wording, the frame wins; 039's conventions hold (no sentences while aiming: short chips and icon badges). Frames 27 and 28 show a ride over a Light Anti-Cavalry, which Vault forbids; they illustrate the look only. Every number shown comes from the engine. No new icons.
 
 **Default zoom (decision D):**
-- On a phone, a match opens with hexes at **7v7's default size on every format** (about 54 px at 393 wide), so 9v9 and 13v13 keep HP numbers and the attack graphics at their approved size. Zooming all the way out shows the whole field (smaller hexes, icons only, as today, brief 018).
+- On a phone, **9v9 and 13v13** open with hexes at **7v7's default size** (about 54 px at 393 wide), so they keep HP numbers and the attack graphics at their approved size. 5v5 and 7v7 are unchanged (5v5 keeps brief 025's bigger hexes). Zooming all the way out shows the whole field (smaller hexes, icons only, as today, brief 018).
 - The match opens on **your own half**; in hot-seat it moves to the side whose turn it is.
-- **During the bot's turn the field pans to each attack before it plays**, so nothing happens off-screen.
+- **During the bot's turn the field pans to each attack before it plays**, so nothing happens off-screen. Two actions that 039 would play at once but can't both be in view play one after the other.
 - Units off-screen show on brief 025's edge pill.
 - `test_phone.js` adds 9v9 and 13v13 cases at 393 × 665.
 
 **The three new interactions (decision E), each on an existing pattern:**
-- **Charge:** tap Charge; the hexes it can strike from light up along the straight lines, each with its multiplier (`×1.75`, `×2.25 head-on`); lines it can't fire stay unlit, with the reason on tap. Tap one, then the target, then confirm (017's two-tap confirm). If several Marks would stop it, the sheet lists those enemies and the player taps which one it strikes.
-- **Breakaway:** tap Breakaway; the enemies it can reach light up. Tap up to three in order; after a Cavalry or Anti-Cavalry the choice ends. The route draws on the field with each hit's damage and the Evade after; then confirm.
+- **Charge:** tap Charge; the hexes where a ride can really end light up along the straight lines (a ride stops at the first enemy zone hex or next to a live spear, so hexes beyond a stop don't light), each with its multiplier (`×1.75`); lines it can't fire stay unlit, with the reason on tap. Tap one; the enemies next to it light up as targets, head-on ones marked (`×2.25 head-on`); tap one, then confirm (017's two-tap confirm).
+- **Breakaway:** tap Breakaway; the range shades as for a move. Tap enemies to ride over and empty hexes to steer (section 10); the shading shrinks after each tap, and the route draws with each hit's damage. The last empty hex tapped is the landing; the enemies next to it light up as targets; tap one, then confirm; then the Evade step.
 - **Closed hexes:** the move preview marks hexes closed by a spear ring, and where a rider will stop on a spear.
 
 **What each screen must tell the player** (wording as chips in 039's style):
@@ -197,17 +214,18 @@ When two reactions of the same kind could fire on one unit (two set spears, two 
 Each becomes a test on v3.11 where it applies.
 - Vault: over friends and enemies; never over HA, LA, HC, LC or a flag; cost and cap per vaulted hex; can't end on an occupied hex; never crosses a flag hex, its own included.
 - The spear ring: a rider can't vault an occupied hex next to a live spear, from anywhere, including from next to the spearman; the ring opens once the spear has fired; outside the ring vaulting is unchanged.
-- Set spear (3.13, 6.15): stops a rider on an empty hex; 2 not cut by Dodge or Armor; what a stopped rider may do; first entry per turn; one spear per unit per turn; two live spears: more HP, then the lower number; the fort on stepping onto a flag; leaving and coming back fires on v3.9 and later (F37).
+- Set spear (3.13, 6.15): fires on arriving (hex by hex), stops a rider on an empty hex; sliding along the ring in contact never triggers it; 2 not cut by Dodge or Armor; what a stopped rider may do (including an LC's Breakaway at the spearman); once per brace (a spear fired in its own side's turn stays spent); one spear per unit per turn (a second live spear after one taken: no damage, no stop, stays loaded); two live spears: section 15's order; the fort on stepping onto a flag; leaving and coming back fires on v3.9 and later (F37).
 - Mark (3.8): HC stops on the first empty zone hex; LC never stopped; entering by swap, Evade, taking a hex, Trample swap; starting in a zone; the HC vault within a zone stops; warm-up allowed after stopping.
-- Trample: first adjacent melee attack aimed at it per enemy turn; not ranged, not Reach; HC removed → attacker takes the hex; both units arrive (spear, Mark); damage removes the attacker → no swap; never swaps a holder; LC attacker Evades after; side of an Arc Hit → no Trample.
-- Pursuit: at the moment of leaving, in moves and rides; hits landed stay; removed → nothing more; kill step counts; own flag doesn't; one Pursuit per unit, the others stay ready; damage and −1 Stamina; floor; Second Wind doesn't cancel it; not on a Trample swap; not on a holder leaving its flag.
-- Charge: the action's `from`; bonus per hex up to 3; head-on needs a ridden hex; standing Charge ×1; moved earlier, ride counted only; stopped by a Mark (strike the marker; pick among several); stopped by a spear (strike the spearman); never a holder (refused line; the other Mark); target survives / dies; braced HC target → Trample; no dice; rounding; minimum 0.5.
-- Breakaway: up to three targets in order; only Melee and Ranged ridden over; Cavalry or Anti-Cavalry ends the choice; one target; friends free; moved earlier allowed; route and end hex by the engine; ridden-over hits from the last empty hex; no reactions from those ridden over; a kill on the way doesn't stop it; no route a spear stops partway; final hex next to a spear allowed; Evade after, not after a kill; Pursuit mid-ride.
+- Trample: first adjacent melee attack aimed at it per enemy turn; not ranged, not Reach; HC removed → attacker takes the hex; both units arrive (spear, Mark); damage removes the attacker → no swap; never swaps a holder (fort off: damage, no swap); LC attacker Evades after; side of an Arc Hit → no Trample and Trample not used up.
+- Pursuit: hex by hex, at the first hex out of contact, in moves and rides; coming back doesn't undo it; hits landed stay; removed → nothing more; kill step counts; stepping onto or off its own flag doesn't, leaving elsewhere in the same move does; one Pursuit per unit (section 15's order), the others stay ready, also when left one after another; damage and −1 Stamina; floor; Second Wind doesn't cancel it; not on a Trample swap; not on a holder leaving its flag.
+- Charge: `from` must be where the ride really ends (refused beyond a stop); bonus per hex up to 3; head-on needs a ridden hex; standing Charge ×1, also for an HC already stopped this turn; moved earlier, ride counted only; stopped by a Mark (strike any adjacent enemy); stopped by a spear (the spearman only); never a holder (refused line); target survives / dies; braced HC target → Trample; no dice; rounding; minimum 0.5.
+- Breakaway: taps in order (up to two enemies ridden over, empty hexes to steer); only Melee and Ranged ridden over, never one next to a live spear; the landing is the last empty hex tapped; an empty hex next to a live spear only as the landing (strike the spearman); no-ride Breakaway; friends free; the filled path never vaults an untapped enemy; moved earlier allowed; ridden-over hits from the last empty hex; no reactions and no parry used up by those ridden over; a kill on the way doesn't stop it; strike any adjacent enemy (Cavalry and Anti-Cavalry allowed, never a holder); Evade after, not after a kill; Pursuit mid-ride.
 - Anti-Cavalry halves Cavalry Armor on every attack type; reactions unchanged.
 - Mounted: no deploying, moving, swapping or being swapped onto a flag; may pull an empty enemy flag; at least one foot unit in a lineup; a side with no foot unit can't hold its flag. **Pulls are proven by scripted tests** (Brain 11 rarely leaves a flag pullable, so bot games may show almost none).
 - The fort: no parry, Trample, Weave or Fend against a holder's attacks; no spear stepping on; no Pursuit stepping off; unfired reactions not used up; tackle and every Mark unchanged; the shared 2 less still applies.
-- One reactor: Arc Hit's side units, Skewer's second hit and Breakaway's ridden-over units never react; each keeps its damage-reducing brace effects; older presets unchanged.
-- Arc Hit's empty centre: legal next to the HM with at least one enemy in the arc; never a flag hex; the aimed unit is one with a reaction ready (section 15 for several).
+- One reactor: Arc Hit's side units, Skewer's second hit and Breakaway's ridden-over units never react and never lose their reaction; an unbraced Arc Hit centre means nobody reacts; each keeps its damage-reducing brace effects; Trample and Breakaway follow it with the switch off; older presets unchanged.
+- Contact hex by hex: an LC sliding along a spear's ring from beside the spearman takes nothing; a unit that leaves a braced LC and comes back is still Pursued; off the flag, next to a braced LC, back onto the flag: not Pursued.
+- The tiebreak (section 15): each of its four steps decides a set position.
 - Command and turn limits per format; the tiebreak counts a Cavalry unit as 2 lost.
 - Double knockout (F20): count actions that leave both sides with a win condition over the bot-minimum games. Expected 0, and why (both red teams): every reaction needs a living unit on the reacting side, and no special or Cavalry reaction can bring a flag down. The count is a guard.
 - The turn-1 design rule (014's test) passes with the Cavalry cards: LC reaches 7 (6 + 1), under the gaps of 10 and 12.
@@ -218,39 +236,41 @@ Each becomes a test on v3.11 where it applies.
 **What it must do:**
 - Moves with Vault; reads the spear ring and avoids live spears unless the gain is worth the 2 and the stop; uses LC's slip through zones.
 - Warms up Charge when a good line is likely open next turn and fires for the best multiplier; plans Breakaways over the softest enemies (Ranged, Light) within reach.
-- **Keeps its candidate list short**, as part of teaching it, not tuning the cap: Cavalry's special candidates count against the work cap; Breakaways come from a short list (final targets in reach, the cheapest route through at most two soft enemies, from where the rider stands after its normal moves). Report menu positions by unit type and milliseconds per position by format.
+- **Keeps its candidate list short**, as part of teaching it, not tuning the cap: Cavalry's special candidates count against the work cap; Charge and Breakaway candidates are generated **inside the capped search, for the rider's hex at that step of the plan**, not for every hex in its move menu (a rider that moves and then fires is reached by a move step followed by a special step); at most **12 Breakaway candidates per rider per plan step** (strike targets in reach, the cheapest taps through at most two soft enemies, a few landing hexes), adjusted only if the thinking-time numbers say so. Report menu positions by unit type and milliseconds per position by format.
 - Braces HC where enemy melee is likely to hit it (Trample) and LC where enemies will want to leave it (Pursuit); counts both when attacking or leaving braced Cavalry; counts the one-reactor rule when aiming multi-hit attacks.
 - Counts enemy Cavalry reach (Vault, Charge lines, a warmed special) in its threat estimate.
-- Knows the fort (keyed on `fort`, with its own 5v5 and 7v7 numbers: holder attacks on braced units, before and after) and uses Arc Hit's empty centre when it pays.
+- Knows the fort (keyed on `fort`, with its own 5v5 and 7v7 numbers: holder attacks on braced units, before and after).
 - **The keeper (decision C):** the keeper is never a rider (0.4); the pick starts at the toughest foot unit (`keeperPick`); the bot values its keeper highly whatever kind of unit it is (in Cavalry only it is the one foot unit, which may be Light); the last foot unit is valued as that unit plus the flag; the keeper joins attacks only when the flag isn't under threat (040's fort cost).
 - **Older brains** (a player can pick any) must finish v3.11 games at 9v9 and 13v13 with no illegal action (0.4 fixes their keeper; the night checks prove it).
 
-**Proof, on v3.11** (400 seeded games per format: balanced 9v9 and 13v13 with the default lineups, plus a Cavalry-heavy 9v9: HC, HC, LC + HM, HA, HR; both sides Brain 11):
-- **It plays Cavalry better than without the knowledge:** Brain 11 against itself with its Cavalry settings off (riders played like foot units), default lineups, 400 games per format, sides swapped half the time. The taught side must win by more than the noise (about 5 points at 400 games). This is the bar.
+**Proof, on v3.11** (400 seeded games per format unless said: balanced 9v9 and 13v13 with the default lineups, plus a Cavalry-heavy 9v9: HC, HC, LC + HM, HA, HR; both sides Brain 11):
+- **It plays Cavalry better than without the knowledge (the bar):** Brain 11 against itself with its Cavalry settings off (riders played like foot units), default lineups, **1,000 games per format** (overnight), sides swapped half the time. **Pass:** the taught side's share of decisive games (not ended on the turn limit) is more than 2 standard errors above 50% in each format (about 53% at 1,000 decisive games); print the number of decisive games and the tiebreak wins apart.
 - **Rates, reported per game:** Charge fired in at least 1 of 4 HC appearances; average Charge multiplier at least ×1.5; under half of warm-ups lapsing unfired; at least 1.5 hits per Breakaway; braces made with an enemy in reach; vault moves; Trample and Pursuit counts (they also count the opponent's mistakes, so they report, not judge).
-- **Not met: the pull request stays Draft and you raise an `ASK`** with the numbers and example seeds.
+- **What holds the pull request in Draft:** only the bar above, an illegal action or an unfinished game, and a side-turn over 30 s. The rates are reported; one that misses raises an `ASK` with the numbers and example seeds, and doesn't hold the build.
 - No illegal action; every game finishes.
 - Per special: warmed, fired, lapsed, kills, average damage; Charge's share head-on and full.
 - 040's `holder_sorties` (join, threatened, free) at 9v9 and 13v13; for games after a side lost its last foot unit, the flag damage taken and how those games ended; how often a side lost its keeper, by keeper type. Raise `ASK`s, don't tune here.
 
 **Bot thinking time (decision F; a v4 check):** measured, **no pass mark during tuning**.
-- Formats and squads: 9v9 and 13v13 with the default lineups, all foot, Light only, Cavalry only and Random (200 games each); 7v7 from the release run.
+- Formats and squads: 9v9 and 13v13 with the default lineups, Foot only, Light only, Cavalry only and Random (200 games each); 7v7 from the release run.
 - Report: median, 95th percentile, worst, the share of side-turns over 3 s, 10 s and 15 s, and how often the work cap bit and how far the search stepped down; whose turn the worst was.
-- **Every side-turn over 15 s is listed** with its seed, turn and a watch link; the worst is played again three times to confirm it.
+- **Side-turns over 15 s:** the count, and the 20 slowest listed with seed, turn and a watch link; the worst is played again three times to confirm it.
 - **30 s is the hard limit:** any side-turn over it keeps the pull request Draft and raises an `ASK` with those links. Don't cut the search to pass.
 - **The work cap stays at 10,000 positions.** Its cost with Cavalry: Brain 11 against the same brain with `plan5.workCap` 0, balanced 13v13 and the Cavalry-heavy 9v9, **same seeds**, 200 games per side: report how many games differ at all and the win share among those (tiebreak wins apart).
-- Give the Editor a watch link to the slowest 13v13 turn to time on his phone.
+- Give the Editor a watch link to the slowest 13v13 turn to time on his phone. If a watch link can't open at a given turn today, add a turn field (`t=`) so it can.
 
 **Squad rules at the new formats:** 100 seeded set-ups per squad rule (Open, Light only, Heavy only, Foot only, Cavalry only, Random) at 9v9 and 13v13: the bot's lineup legal every time, every match played to its end; Cavalry only on its own line.
 
 Settings review for the new settings.
+
+**Two tiers of lab runs** (about two nights of lab time per full pass): after each change to the bot, rerun only the bar comparison and the thinking-time runs; everything else once, at the end, on the final bot.
 
 ## Measurements
 On the lab (brief 008), Brain 11, overnight, same seeds on every rule set; 1,000 games per side unless said.
 
 **Noise (replaces "8 points"):** with 1,000 games per column, two independent columns differ by noise up to about 5 points for a share near 50% (the first mover's share), 4 for a share near 20% (turn-limit games), 2 for a rate near 5% (holder KO). A head-to-head at 400 games is ±5 points around 50%. Same seeds narrow it. "Gap" means a difference in share (or wins minus losses, said so).
 
-1. **What the foot game gained or lost**, at 5v5 and 7v7. The full baseline table (holder KO, pull KO, TKO, tiebreak win, draw, ended on the turn limit, games with a pull, average turn, first mover's share of decisive games) in four columns, each step one change: **v3.10 · v3.11 with only `fort` on · plus `aimedReacts` · v3.11 (plus `arcEmptyCentre`)** (sim-only copies; Cavalry plays no part at these sizes). Also per game: reactions the fort blocked (parry, Weave, Fend, spear stepping on, Pursuit stepping off); side reactions `aimedReacts` removed; empty-centre Arc Hits fired; holder KO rate.
+1. **What the foot game gained or lost**, at 5v5 and 7v7. The full baseline table (holder KO, pull KO, TKO, tiebreak win, draw, ended on the turn limit, games with a pull, average turn, first mover's share of decisive games) in three columns, each step one change: **v3.10 · v3.11 with only `fort` on · v3.11 (plus `aimedReacts`)** (the middle one a sim-only copy, replayable by section 0.2; Cavalry plays no part at these sizes). Also per game: reactions the fort blocked (parry, Weave, Fend, spear stepping on, Pursuit stepping off); side reactions `aimedReacts` removed; and how many games differ between the last two columns at all (bots rarely parry an Arc Hit, so this column may read as noise: `aimedReacts` is proven by scripted tests and the Editor's hands-on check, not by this table); holder KO rate.
 2. **The Cavalry formats.** The same table at 9v9 and 13v13, plus first contact, the first mover's share, Light units removed per game, **the earliest KO turn and the first turn a flag is pulled** (an LC can reach an empty flag's goal zone on turn 2 at 9v9: the Editor tracks it), and a Cavalry-only reading.
 3. **Is a Cavalry unit worth 2 UC?** Head to head at 9v9 and 13v13: the default lineup against the same lineup with the HC swapped for HM + LM and the LC for LR + LA. Sides swapped half the time. Win share. (All foot against Cavalry-heavy is the balance study after coaching.)
 4. **First-turn Command** (the Editor's question, FD49-1): at 9v9 Command 12 and 13v13 Command 16, first-turn Command as this brief sets it (7, 10) against equal to full Command for both sides, 1,000 games each: the baseline table and the first mover's share. The Command sweep itself goes to move-order tuning.
@@ -261,6 +281,7 @@ On the lab (brief 008), Brain 11, overnight, same seeds on every rule set; 1,000
    - Trample: swaps per game, swaps into a set spear, attackers removed by it;
    - Pursuit at 20%: units Pursued per game, damage, units removed, Stamina taken away (say plainly if 20% looks too strong);
    - pulls by Cavalry; sides that lost their last foot unit;
+   - games where one side braced three or more Heavy Anti-Cavalry in one turn, and how they ended (the spear line as a counter to Cavalry);
    - specials fired per game by unit type, Charge and Breakaway next to the six foot specials.
 
 ## Housekeeping
@@ -282,8 +303,8 @@ On the lab (brief 008), Brain 11, overnight, same seeds on every rule set; 1,000
 - **The Stamina floor check fails when the stack before the floor goes under it** (today it reads Stamina after the floor, so it can't fail: a red team added −9 and it still passed); the Report prints the worst stack per card.
 - The "no 'being' on screen" check covers the new text.
 - `test_squad.js` covers the real Cavalry cards: every squad rule × every size × a short, full, over-cap, no-foot and forbidden-unit lineup, and Random.
-- `watch.js` `actionsHash` includes the new action fields (`from`, `marker`, `targets`), so two Breakaways with different targets never hash the same.
-- **Night checks** hold Cavalry: invariants at 9v9 and 13v13 with Cavalry lineups, under every squad rule, with every brain a player can pick; measure that the night job stays inside its 120 minutes.
+- `watch.js` `actionsHash` includes the new action fields (`from`, `taps`), so two Breakaways with different taps never hash the same.
+- **Night checks** hold Cavalry: invariants at 9v9 and 13v13 with Cavalry lineups, each brain a player can pick 1 game per format with the squad rule rotating by brain, and Brain 11 under all six squad rules; report the night job's time in the pull request (its limit is 120 minutes).
 
 ## Three v4 checks before merge
 This is the first X build, so it carries three checks no YY build does (the Editor, 27 Nov).
@@ -292,20 +313,24 @@ This is the first X build, so it carries three checks no YY build does (the Edit
 3. **A red team review before merge.** Not yours to run: the Editor opens a red team chat on the pull request once it is out of Draft. Start the description, under "Before you merge:", with `Red team review, then the hands-on check`.
 
 ## The Editor's hands-on check
-First, set-up: New game, 9v9, squad rule Cavalry only, pick your lineup: the foot rows lock once one foot unit is in, and Start match is refused with no foot unit. Random at 13v13: straight to deployment with a legal squad. Random at 7v7: no riders, an ordinary squad.
+First, set-up: New game, 9v9, squad rule Cavalry only, pick your lineup: the foot rows lock once one foot unit is in, and Start match is refused with no foot unit. Random at 13v13: straight to deployment with a legal squad. Random at 7v7: no riders, an ordinary squad. A 5v5: the hexes are as big as before.
 
 Then one 9v9 on the phone against the bot, with one HC and one LC. Check the hexes are the size you know from 7v7, and the field pans to each bot attack.
 1. Try to move a rider onto your own flag: refused, with its reason.
 2. Vault the HC over a friend; see a move stop on a zone hex.
-3. Find a braced Heavy Anti-Cavalry with a unit beside it: the move preview shows that hex closed to vaulting. Step a rider onto an empty hex next to the spear: it takes 2 and stops.
-4. Warm up and fire a Charge down 3 hexes into a target head-on: the preview shows ×2.25. Fire one into a Mark: it strikes the marker.
-5. Warm up and fire a Breakaway over two enemies: three hits, then an Evade step. Try tapping a Heavy Anti-Cavalry first: the choice ends there.
-6. Brace the HC next to an enemy and watch Trample swap them; brace the LC and see an enemy turn Pursued, and start its next turn 1 Stamina down.
-7. Check a Heavy Anti-Cavalry's attack shows the HC's Armor halved (3 → 1.5).
-8. Let the bot's riders come at you: its Charge, Trample and Pursuit on your units; tap a warmed enemy HC to see where it can reach.
-9. Note the first turn your flag comes under real threat from a rider.
+3. Find a braced Heavy Anti-Cavalry with a unit beside it: the move preview shows that hex closed to vaulting. Step a rider onto an empty hex next to the spear: it takes 2 and stops. Then send a second unit in: the ring has opened.
+4. With an LC already beside a braced spear, slide it to another hex next to the spear: no spear.
+5. Warm up and fire a Charge down 3 hexes into a target head-on: the preview shows ×2.25. Charge along a line that crosses a Heavy enemy's zone: the ride stops at the first zone hex, and you choose who to strike there.
+6. Warm up and fire a Breakaway: tap two enemies to ride over and an empty hex to land on, watching the range shrink; strike the enemy next to it; Evade. Try steering with an empty-hex tap. Note what feels wrong: the controls are expected to change after this build.
+7. Brace the HC next to an enemy and watch Trample swap them; brace the LC and see an enemy turn Pursued, and start its next turn 1 Stamina down.
+8. Check a Heavy Anti-Cavalry's attack shows the HC's Armor halved (3 → 1.5).
+9. Let the bot's riders come at you: its Charge, Trample and Pursuit on your units; tap a warmed enemy HC to see where it can reach.
+10. Note the first turn your flag comes under real threat from a rider.
 
-Then one 7v7: attack a braced Heavy Melee from your flag with your holder: no parry; step onto your flag past a braced spear: no spear. Fire an Arc Hit at an empty hex between two enemies: both are hit.
+Then one 7v7:
+- attack a braced Heavy Melee from your flag with your holder: no parry;
+- step onto your flag past a braced spear: no spear;
+- fire an Arc Hit at an unbraced enemy standing next to a braced Heavy Melee: both are hit and nobody parries (is that what you want?).
 
 Then one Cavalry-only game at 9v9: what happens when your foot keeper falls.
 
