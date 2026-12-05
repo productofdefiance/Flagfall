@@ -447,11 +447,16 @@
   // ---------- Specials (v3.7, Brief 011): what a warmed-up special is likely worth next turn ----------
   /* Only units with u.sp (the specials switch) ever reach these, so every older rule set plays exactly as before. */
   const specOn = (B) => !(B.model && B.model.useSpecials === 0);
+  /** Brief 012: the brain's Cavalry settings when the rule set has the Cavalry rules, else null (every older rule set,
+      and every brain without them, plays exactly as before). */
+  const cavOf = (st, B) => (B && B.cav && B.cav.taught !== 0 && st.rs.switches && st.rs.switches.cavalry ? B.cav : null);
   /** Rough multiplier a warmed-up special `e` would put on its usual hit on `u` next turn (rule-set numbers): Arc Hit counts
       half a hit for each friend of `u` that could share the arc, Pick Off its friends, Skewer half a hit behind when `u`
       has a friend next to it. */
-  function specMult(st, e, u) {
+  function specMult(st, e, u, cv) {
     const kind = E.specialOf(st, e); if (!kind || e.sp !== "warm") return 1;
+    if (cv && kind === "charge") return cv.chargeGuess || 1;   // Brief 012: a Charge's multiplier depends on the ride next turn
+    if (cv && kind === "breakaway") return cv.breakGuess || 1; // and a Breakaway's on what it rides over
     const n = (st.rs.specials && st.rs.specials[kind]) || {};
     const near = E.alive(st).filter((f) => f.team === u.team && f !== u && E.fieldOf(st).dist(f.hex, u.hex) === 1).length;
     if (kind === "arcHit") return n.mult * (1 + 0.5 * Math.min(2, near));
@@ -462,12 +467,12 @@
   /** v3.7: what a warmed-up special by `e` would deal to `u` next turn, as the engine works it out: no dice, the
       multiplier on the finished hit, and Arrow Storm with no Dodge (a Light unit's Dodge doesn't save it). Normal
       positions as expectedHit (no Support counted). */
-  function specHit(st, e, u) {
+  function specHit(st, e, u, cv) {
     const c = E.card(st, e);
     if (c.reload && e.attackedThis) return 0;
     const from = c.range > 1 ? e.hex : E.fieldOf(st).NBRS[u.hex][0];
     const b = E.breakdown(st, e, u, from), dodge = E.specialOf(st, e) === "arrowStorm" ? 0 : b.dodge;
-    return Math.max(st.rs.game.minDamage, b.value * (1 - dodge / 100) * specMult(st, e, u));
+    return Math.max(st.rs.game.minDamage, b.value * (1 - dodge / 100) * specMult(st, e, u, cv));
   }
   /** Reach of a warmed-up special next turn: Javelin up to its maxRange; Arc Hit, Pick Off and Skewer only next to the target. */
   function reachNext(st, e) {
@@ -477,7 +482,7 @@
     return ce.range > 1 ? ce.range : (ce.trait === "reach" ? 2 : 1);
   }
   /** Brain 5 under specials: what our warmed-up special adds next turn over a normal hit, at its best reachable target. */
-  function warmEdge(st, u, W) {
+  function warmEdge(st, u, W, cv) {
     let best = 0;
     for (const e of E.alive(st)) {
       if (e.team === u.team || E.isHolder(st, e)) continue;   // no special on a flag hex
@@ -486,7 +491,7 @@
       const d0 = E.fieldOf(st).dist(u.hex, e.hex), kind = E.specialOf(st, u);
       if (d0 > steps + reachNext(st, u) - (W.warmSlack || 0)) continue;
       if (kind === "javelin" && steps === 0 && d0 < 2) continue;
-      const d = expectedHit(st, u, e), ds = specHit(st, u, e), hp = E.effHp(st, e);
+      const d = expectedHit(st, u, e), ds = specHit(st, u, e, cv), hp = E.effHp(st, e);
       // extra HP taken over a normal hit, plus a unit's worth (in HP terms) when only the special removes it
       best = Math.max(best, Math.min(ds, hp) - Math.min(d, hp) + (ds >= hp && d < hp ? W.unit / (W.hp || 1) : 0));
     }
@@ -508,7 +513,7 @@
         if (!canThreaten(st, e, u.hex, sp ? reach : undefined)) continue;
         const steps = Math.max(0, E.fieldOf(st).dist(e.hex, u.hex) - reach);
         // v3.7: a warmed-up enemy special fires next turn as the engine deals it (not on a holder: no special on a flag hex)
-        opts.push({ e, u, d: sp && !E.isHolder(st, u) ? specHit(st, e, u) : expectedHit(st, e, u), cost: g.attackCost + steps * ce.hexCost });
+        opts.push({ e, u, d: sp && !E.isHolder(st, u) ? specHit(st, e, u, cavOf(st, B)) : expectedHit(st, e, u), cost: g.attackCost + steps * ce.hexCost });
       }
     }
     // greedy: the enemy's most valuable hit first, as long as its Command lasts
@@ -545,13 +550,15 @@
       v += u.team === team ? val : -val;
       if (u.team === team) {
         v += W.stamina * E.nextStamina(st, u);                        // next turn: Stamina it starts with (2 after a brace)
-        if (u.sp === "warm" && W.special && specOn(B)) v += W.special * W.hp * warmEdge(st, u, W);   // v3.7: a warmed special's edge next turn
+        if (u.sp === "warm" && W.special && specOn(B)) v += W.special * W.hp * warmEdge(st, u, W, cavOf(st, B));   // v3.7: a warmed special's edge next turn
         if (!isKeeper(st, u)) v -= (c8 && c8.open ? c8.advance : W.advance) * E.fieldOf(st).dist(u.hex, E.fieldOf(st).FLAG[foe]); // placement for the goal (Brain 8 A3: scaled in the opening)
         else if (join) v -= W.advance * E.fieldOf(st).dist(u.hex, E.fieldOf(st).FLAG[foe]);   // Brain 7 / Brain 8 B4: the holder joins the storm
         else if (flagHolderRules(st)) v -= W.home * E.fieldOf(st).dist(u.hex, E.fieldOf(st).FLAG[team]);   // placement for defence
       }
     }
     v += W.pull * (st.pole[foe] - st.pole[team]);
+    const cv = cavOf(st, B);
+    if (cv) v += cav5(st, team, W, cv);   // Brief 012: braced Cavalry's reactions, and a side with no foot unit left
     const r = risk5(st, team, B, true);
     v -= (c8 && c8.open && c8.risk !== undefined ? c8.risk : W.risk) * r;
     v += (c8 && c8.open ? c8.pressure : W.pressure) * risk5(st, foe, B);
@@ -561,6 +568,84 @@
     if (c8) v -= approach8Cost(st, team, B, c8);   // Brain 8 (Brief 022)
     if (c9) { if (c9.values) v += victory9Term(st, team, B); if (c9.spend) v -= spend9Cost(st, team, B); }   // Brain 9 (Brief 020)
     return v;
+  }
+
+  /** Brief 012 (Cavalry, Brain 11's cav settings): what value5 adds on a rule set with the Cavalry rules.
+      Trample: a braced HC with its Trample ready is worth trampleBrace times Trample's damage while an enemy melee unit
+      could reach it next turn. Pursuit: a braced LC with its Pursuit ready, pursuitBrace times Pursuit's damage for each
+      enemy next to it (up to 2), since those must take it to leave. Last foot unit: a side with no foot unit left can't
+      hold its flag again (4.8), which costs lastFoot times the flag points it has left (the enemy's the same, as a gain). */
+  function cav5(st, team, W, cv) {
+    const G = E.fieldOf(st), g = st.rs.game;
+    let v = 0;
+    for (const u of E.alive(st)) {
+      if (u.team !== team || !u.braced) continue;
+      const c = E.card(st, u);
+      if (c.brace === "trample" && !u.trampleUsed && cv.trampleBrace) {
+        if (E.alive(st).some((e) => e.team !== team && E.card(st, e).range === 1 && canThreaten(st, e, u.hex))) v += cv.trampleBrace * W.hp * E.half(c.str * (g.trampleDamagePct || 0) / 100);
+      } else if (c.brace === "pursuit" && !u.pursuitUsed && cv.pursuitBrace) {
+        const near = E.alive(st).filter((e) => e.team !== team && G.dist(e.hex, u.hex) === 1).length;
+        v += cv.pursuitBrace * W.hp * E.half(c.str * (g.pursuitDamagePct || 0) / 100) * Math.min(2, near);
+      }
+    }
+    if (cv.lastFoot) for (const t of [team, E.foeOf(team)]) {
+      if (E.alive(st).some((u) => u.team === t && !isMounted(E.card(st, u)))) continue;
+      v += (t === team ? -1 : 1) * cv.lastFoot * W.pull * E.flagLeft(st, t);
+    }
+    return v;
+  }
+  /** Brief 012: Charge and Breakaway candidates for `uid` from position `s0`, the best rideCands by the engine's exact
+      damage (ridePreview). Charge: every ride end and target (chargeRides). Breakaway: each enemy in reach struck directly,
+      through one or two soft enemies (Ranged or Light, never Cavalry or Anti-Cavalry) ridden over, and one landing of its
+      own choosing per target (the empty hex beside it with the fewest other enemies next to it). Returns actions. */
+  function rideCands5(s0, team, B, uid, cv) {
+    const u = E.unitByUid(s0, uid), kind = E.specialOf(s0, u), G = E.fieldOf(s0), W = B.model, out = [];
+    const score = (p) => {
+      let q = 0;
+      for (const h of p.hits) { const x = E.unitByUid(s0, h.uid); q += Math.min(h.dmg, h.hpBefore) * W.hp + (h.kills ? W.unit + (E.card(s0, x).beings || 1) : 0); }
+      if (p.parry) q -= p.parry.amount * W.hp;
+      if (p.trample) q -= p.trample.amount * W.hp;
+      return q;
+    };
+    if (kind === "charge") {
+      for (const r of E.chargeRides(s0, u)) for (const t of r.targets) {
+        const p = E.ridePreview(s0, u, E.unitByUid(s0, t.target), { from: r.from, ride: r });
+        if (p) out.push({ a: { type: "special", uid, target: t.target, from: r.from }, q: score(p) });
+      }
+    } else if (kind === "breakaway") {
+      const c = E.card(s0, u), g = s0.rs.game;
+      const steps = Math.max(0, Math.min(E.capOf(s0, u) - u.moved, Math.floor((Math.min(u.stam, s0.cmd) - g.attackCost) / c.hexCost + 1e-9)));
+      const foes = E.alive(s0).filter((e) => e.team !== team && !G.onFlag(e.hex));
+      const near = (x) => G.dist(u.hex, x.hex);
+      const targets = foes.filter((t) => near(t) <= steps + 1).sort((a, b) => near(a) - near(b)).slice(0, 4);
+      const soft = foes.filter((e) => near(e) <= steps && !isMounted(E.card(s0, e)) && E.card(s0, e).trait !== "reach" && (E.card(s0, e).range > 1 || classOf(E.card(s0, e)) === "light"))
+        .sort((a, b) => near(a) - near(b)).slice(0, 3);
+      const occ = new Set(E.alive(s0).map((x) => x.hex));
+      for (const t of targets) {
+        const taps = [[]];
+        for (const a of soft) if (a !== t && near(a) + G.dist(a.hex, t.hex) - 1 <= steps) taps.push([a.hex]);
+        for (let i = 0; i < soft.length; i++) for (let j = 0; j < soft.length; j++) {
+          const a = soft[i], b = soft[j];
+          if (i === j || a === t || b === t || near(a) + G.dist(a.hex, b.hex) + G.dist(b.hex, t.hex) - 1 > steps) continue;
+          taps.push([a.hex, b.hex]);
+        }
+        const land = G.NBRS[t.hex].filter((h) => !occ.has(h) && !G.onFlag(h)).map((h) => ({ h, n: foes.filter((e) => e !== t && G.dist(e.hex, h) === 1).length }))
+          .sort((a, b) => a.n - b.n || G.dist(u.hex, a.h) - G.dist(u.hex, b.h))[0];
+        if (land) taps.push([land.h]);
+        const seen = new Set();
+        for (const tp of taps) {
+          const plan = E.breakawayPlan(s0, u, tp, t);
+          if (plan.why || plan.removed) continue;
+          const key = plan.path.join(".");
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const p = E.ridePreview(s0, u, t, { taps: tp, plan });
+          if (p) out.push({ a: { type: "special", uid, target: t.uid, taps: tp }, q: score(p) });
+        }
+      }
+    }
+    out.sort((x, y) => y.q - x.q);
+    return out.slice(0, cv.rideCands || 12).map((x) => x.a);
   }
 
   // ---------- Brain 8: safe approach, respect for a warmed special, opening tempo, holder joins (Brief 022) ----------
@@ -951,9 +1036,9 @@
   const tryAct = (st, a, die) => { const s = E.cloneLite(st); try { E.apply(s, a, () => die || E.normalDie(st)); return s; } catch (e) { return null; } };
   /** Play an attack (and, for an evading Light unit, its best step away) on a copy. Dice: the score is the average over
       the rule set's dice; the plan carries on from the usual roll. Returns { s, acts, v } or null. */
-  function attackLine(st, team, B, pre, uid, target, kind) {
+  function attackLine(st, team, B, pre, uid, target, kind, extra) {
     let v = 0, s;
-    const act = { type: kind || "attack", uid, target };
+    const act = Object.assign({ type: kind || "attack", uid, target }, extra || {});   // extra (Brief 012): Charge's from, Breakaway's taps
     if (act.type === "special") {   // v3.7: no dice. It must beat the normal attack by the margin (model.specialMargin).
       s = tryAct(st, act); if (!s) return null;
       v = value5(s, team, B) - (B.model.specialMargin || 0);
@@ -991,11 +1076,15 @@
     out.push({ acts: [], s: st, v: value5(st, team, B), cost: 0 });   // do nothing
     mark = stats5.values;
     if (o.evading) { for (const h in o.moves) { const s1 = tryAct(st, { type: "move", uid, to: h }); if (s1) add({ acts: [{ type: "move", uid, to: h }], s: s1, v: value5(s1, team, B) }); } return out; }
+    const cv = cavOf(st, B), rides = cv && cv.rides && (E.specialOf(st, u) === "charge" || E.specialOf(st, u) === "breakaway");
+    // Brief 012: a rider's ride candidates (its own hex here; its best few move hexes below, never every move hex)
+    const rideFrom = (s0, pre) => { for (const a of rideCands5(s0, team, B, uid, cv)) add(attackLine(s0, team, B, pre, uid, a.target, "special", a.from !== undefined ? { from: a.from } : { taps: a.taps })); };
     const fromHere = (s0, pre) => {
       const o0 = E.options(s0, uid);
       for (const a of o0.attacks) add(attackLine(s0, team, B, pre, uid, a.target));
       if (o0.special && specOn(B)) {   // v3.7 (Brief 011): fire at every legal target; warm up (no attack, pull or brace after)
-        if (o0.special.fire) for (const t of o0.special.targets) add(attackLine(s0, team, B, pre, uid, t.target, "special"));
+        if (o0.special.fire && rides) { if (!pre.length) rideFrom(s0, pre); }
+        else if (o0.special.fire) for (const t of o0.special.targets) add(attackLine(s0, team, B, pre, uid, t.target, "special"));
         if (o0.special.warmup) { const s1 = tryAct(s0, { type: "warmup", uid }); if (s1) add({ acts: pre.concat([{ type: "warmup", uid }]), s: s1, v: value5(s1, team, B) - warmPen(B) }); }
       }
       if (o0.brace) { const s1 = tryAct(s0, { type: "brace", uid }); if (s1) add({ acts: pre.concat([{ type: "brace", uid }]), s: s1, v: value5(s1, team, B) }); }
@@ -1009,6 +1098,10 @@
       const m1 = { acts: mv, s: s1, v: value5(s1, team, B) };
       add(m1); moved.push(m1);
       const u1 = E.unitByUid(s1, uid); if (u1 && u1.hp > 0 && !u1.done) fromHere(s1, mv);
+    }
+    if (rides && o.special && o.special.fire) {
+      const best = moved.slice().sort((x, y) => y.v - x.v).slice(0, cv.rideHexes || 0);
+      for (const m1 of best) { const u1 = E.unitByUid(m1.s, uid); if (u1 && u1.hp > 0 && !u1.done && E.fireBlock(m1.s, u1) === null) rideFrom(m1.s, m1.acts); }
     }
     // v3.7: warm up, then move. Same end state as moving first, so it is tried after the best few moves only.
     if (o.special && o.special.warmup && specOn(B)) {
@@ -1092,7 +1185,7 @@
             else if (b.s === st) { s2 = a.s; v2 = a.v; pen = a.pen || 0; }
             else {
               const atk = acts.findIndex((x) => x.type === "attack" || x.type === "special");
-              if (atk >= 0) { const s0 = replay5(b.s, acts.slice(0, atk)); if (!s0) continue; const r = attackLine(s0, team, B, acts.slice(0, atk), uid, acts[atk].target, acts[atk].type); if (!r) continue; s2 = r.s; v2 = r.v; acts = r.acts; if (b.pen) v2 += b.pen; if (r.pen) pen += r.pen; }
+              if (atk >= 0) { const s0 = replay5(b.s, acts.slice(0, atk)); if (!s0) continue; const ax = acts[atk], ex = ax.from || ax.taps ? (ax.from ? { from: ax.from } : { taps: ax.taps }) : undefined; const r = attackLine(s0, team, B, acts.slice(0, atk), uid, ax.target, ax.type, ex); if (!r) continue; s2 = r.s; v2 = r.v; acts = r.acts; if (b.pen) v2 += b.pen; if (r.pen) pen += r.pen; }
               else { s2 = replay5(b.s, acts); if (!s2) continue; v2 = value5(s2, team, B) - (acts.some((x) => x.type === "warmup") ? warmPen(B) : 0); if (b.pen) v2 += b.pen; }
             }
             const nb = { s: s2, v: v2, steps: b.steps.concat(acts), left: b.left.filter((x) => x !== uid) };
@@ -1291,6 +1384,6 @@
   }
 
   const api = { specMult, warmEdge, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
-    risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted };
+    risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, cav5 };
   if (typeof module !== "undefined") module.exports = api; else root.GGBot = api;
 })(this);

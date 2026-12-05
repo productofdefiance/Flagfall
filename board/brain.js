@@ -218,8 +218,19 @@
   /* Brief 012 (Cavalry): Brain 11's Cavalry knowledge has a settings group of its own (cav), so it can be switched off and
      reviewed. Read only on rule sets with mounted cards; on every older rule set Brain 11 plays as before. */
   BRAIN_11.cav = {
-    keeperPick: 0     // §0.5: who the bot keeps on its flag, as a code. 0 = the toughest foot unit (the only pick so far;
+    taught: 1,        // 1: it uses everything below except keeperPick. 0: none of it (riders played like foot units): the bar's
+                      // untaught side (Bot minimum). keeperPick applies either way (the keeper is never a rider, §0.5)
+    keeperPick: 0,    // §0.5: who the bot keeps on its flag, as a code. 0 = the toughest foot unit (the only pick so far;
                       // a Heavy Anti-Cavalry keeper or a Light Melee sweeper come later with bot styles). Never a mounted unit
+    rides: 1,         // 1: Charge and Breakaway candidates with their own ride (Charge's end hex, Breakaway's taps); 0: riders
+                      // played like foot units (the standing Charge and the direct Breakaway the engine lands, as any special)
+    rideHexes: 4,     // rides tried from the rider's own hex and from its best few move hexes, never every hex it could reach
+    rideCands: 12,    // at most this many candidates per special per starting hex (the best by the engine's exact damage)
+    chargeGuess: 1.5, // the multiplier it expects from a warmed Charge next turn (its warm-up value and the threat of an enemy's)
+    breakGuess: 1.5,  // the hits it expects from a warmed Breakaway next turn, in normal hits
+    trampleBrace: 0.5,// value of a braced HC's Trample (in its damage) when enemy melee can reach it next turn
+    pursuitBrace: 0.5,// value of a braced LC's Pursuit (in its damage) for each enemy next to it now
+    lastFoot: 1       // its last foot unit is valued as that unit plus the flag it alone can hold (and the enemy's the same)
   };
 
   const LABELS = {
@@ -301,7 +312,16 @@
     "plan5.warmMoves": ["Warm-up moves tried", "Warm up, then move: tried after this many of the unit's best moves. More is slower."],
     "plan5.beam": ["Plans kept per step", "How many whole-turn plans it keeps while it builds them up, unit by unit. More is slower and looks wider."],
     "plan5.perUnit": ["Choices per unit", "How many of each unit's best activations (move, attack, brace, Evade) it combines into plans."],
+    "cav.taught": ["Cavalry taught", "1: it uses its Cavalry knowledge (the settings below). 0: it plays riders like foot units (the keeper pick still applies)."],
     "cav.keeperPick": ["Keeper pick", "Who it keeps on its flag, as a code. 0: its toughest foot unit (the only pick so far). Never a mounted unit; with no foot unit left, none."],
+    "cav.rides": ["Plan rides", "1: it plans Charge's end hex and Breakaway's taps. 0: it plays riders like foot units (standing Charge, direct Breakaway)."],
+    "cav.rideHexes": ["Ride starts", "Rides are tried from the rider's own hex and from this many of its best move hexes."],
+    "cav.rideCands": ["Rides per start", "At most this many Charge or Breakaway candidates per starting hex, the best by exact damage."],
+    "cav.chargeGuess": ["Charge guess", "The multiplier it expects from a warmed Charge next turn, its own or an enemy's."],
+    "cav.breakGuess": ["Breakaway guess", "The hits it expects from a warmed Breakaway next turn, in normal hits."],
+    "cav.trampleBrace": ["Trample worth", "Share of Trample's damage a braced Heavy Cavalry is worth while enemy melee can reach it."],
+    "cav.pursuitBrace": ["Pursuit worth", "Share of Pursuit's damage a braced Light Cavalry is worth for each enemy next to it."],
+    "cav.lastFoot": ["Last foot unit", "Its last foot unit counts as that unit plus the flag it alone can hold (the enemy's too)."],
     "plan5.workCap": ["Work cap", "The most positions it may weigh up in one turn, counting every plan of that turn. When a turn would need more, it searches narrower (fewer choices per unit, then fewer plans) and stops planning again once the cap is spent; every unit still acts. 0 means no cap. It counts work, not seconds, so every device plays the same move."]
   };
 

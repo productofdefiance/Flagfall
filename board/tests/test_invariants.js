@@ -51,6 +51,86 @@ for (let g = 0; g < games; g++) {
   }
   if (!st.result) bad(g, "no result");
 }
+// Brief 012: v3.11's Cavalry formats. Legal 9v9 and 13v13 lineups (the defaults, Cavalry-heavy, Cavalry only, mixed
+// foot), with size; Brain 11 plays a share. Extra invariants: no mounted unit on a flag hex; no vault over a closed hex;
+// no unit Pursued twice a turn; at most one Trample per action; every Charge ride offered can be fired; no unit starts
+// its turn below the Stamina floor. The 9v9 game count is a third of the 7v7 count (at least 4), 13v13 a sixth (at least 2).
+const cav = { 9: 0, 13: 0 };
+if (Object.values(rs.cards).some((c) => c.mounted)) {
+  const SQ = require("../squad.js");
+  const L9 = [rs.lineups[9], ["HC", "HC", "LC", "HM", "HA", "HR"], ["HC", "HC", "LC", "LC", "HA"], ["HM", "LM", "LM", "HR", "LR", "HA", "LA", "HC"]];
+  const L13 = [rs.lineups[13], ["HC", "HC", "LC", "LC", "HM", "HM", "HA", "HR", "LR"], ["HC", "HC", "HC", "LC", "LC", "LC", "LA"]];
+  const brains = [DEFAULT_BRAINS.brain11, DEFAULT_BRAINS.kitB, DEFAULT_BRAINS.standard, DEFAULT_BRAINS.brain8].filter(Boolean);
+  for (const size of [9, 13]) {
+    const n = Math.max(size === 9 ? 4 : 2, Math.floor(games / (size === 9 ? 3 : 4))), pool = size === 9 ? L9 : L13;
+    for (let g = 0; g < n; g++) {
+      const lnN = mk(pool[g % pool.length]), lnS = mk(pool[(g + 1) % pool.length]);
+      for (const ln of [lnN, lnS]) { const c = SQ.checkLineup(rs, size, ln, "open"); if (c.status !== "ok") bad(`${size}v${size} ${g}`, "test lineup not legal: " + c.reason); }
+      const first = g % 2 ? "S" : "N", Bn = brains[g % brains.length], Bs = brains[(g + (g % 2)) % brains.length];
+      const B = { N: Bn, S: g % 3 === 0 ? DEFAULT_BRAINS.brain11 || Bs : Bs };
+      const st = E.newMatch(rs, { first, size, lineups: { N: lnN, S: lnS } }), G = E.fieldOf(st), tag = `${size}v${size} game ${g}`;
+      for (const t of [first, E.foeOf(first)]) E.act(st, { type: "deploy", team: t, placements: Bot.deploy(st, t, B[t], rnd) });
+      let k = 0;
+      while (st.phase === "play" && k++ < 9000) {
+        let a;
+        try { a = Bot.chooseAction(st, B[st.toMove], rnd).action; } catch (e) { botErrors++; bad(tag, "bot threw: " + e.message); a = { type: "end" }; }
+        const u = a.uid ? E.unitByUid(st, a.uid) : null, rider = u && E.card(st, u).mounted;
+        if (a.type === "move" && rider) {   // no vault over a closed hex: Anti-Cavalry, Cavalry, or an occupied hex in a live spear's ring
+          const r = E.route(st, a.uid, a.to), ring = new Set();
+          for (const e of E.alive(st)) if (e.team !== u.team && e.braced && E.card(st, e).brace === "spike" && !e.spikeUsed) for (const h of G.NBRS[e.hex]) ring.add(h);
+          for (const h of (r && r.vaulted) || []) { const x = E.alive(st).find((y) => y.hex === h); if (!x || E.card(st, x).mounted || /anticav/i.test(E.card(st, x).icon) || ring.has(h)) bad(tag, `${a.uid} vaults closed hex ${h}`); }
+        }
+        if (u && u.sp === "charged" && E.specialOf(st, u) === "charge" && !u.done && !u.braced && !u.attackedThis) {   // every ride offered can be fired
+          const o = E.options(st, a.uid);
+          for (const ride of (o.special && o.special.rides) || []) for (const t of ride.targets) {
+            const s2 = E.clone(st); if (!E.act(s2, { type: "special", uid: a.uid, from: ride.from, target: t.target }).ok) bad(tag, `Charge offered from ${ride.from} at ${t.target} but refused`);
+          }
+        }
+        const n0 = st.log.length, side = st.toMove;
+        const r = E.act(st, a, () => E.rollWith(st, rnd)); actions++;
+        if (r.ok && a.type === "special") specials++;
+        if (!r.ok) { refused++; bad(tag, "engine refused a bot action: " + JSON.stringify(a) + " " + r.error); E.act(st, { type: "end" }); }
+        const text = st.log.slice(n0).map((x) => x.text).join(" | ");
+        if ((text.match(/ tramples /g) || []).length > 1) bad(tag, "two Tramples in one action: " + text);
+        if (a.type === "end" && st.phase === "play") for (const x of E.alive(st).filter((y) => y.team === st.toMove)) if (x.stam < Math.min(E.baseStamina(st, x), E.staminaFloor(st)) - EPS) bad(tag, `${x.uid} starts its turn on ${x.stam}, below the floor`);
+        const al = E.alive(st), hexes = al.map((x) => x.hex);
+        if (new Set(hexes).size !== hexes.length) bad(tag, "two units on one hex");
+        for (const x of al) {
+          if (E.card(st, x).mounted && G.onFlag(x.hex)) bad(tag, `${x.uid} (mounted) on a flag hex`);
+          if (!E.isHolder(st, x) && (!isHalf(x.hp) || x.hp < 0.5 - EPS)) bad(tag, `${x.uid} HP ${x.hp} is not a whole half point`);
+          if (x.stam < -EPS) bad(tag, `${x.uid} negative Stamina`);
+          if (!G.CELLSET.has(x.hex)) bad(tag, `${x.uid} off the field`);
+        }
+        if (st.cmd < -EPS) bad(tag, "negative Command");
+        void side;
+      }
+      // No unit Pursued twice in one turn (count the log's Pursuit lines per turn, side and unit).
+      const seen = {};
+      for (const x of st.log) for (const m of x.text.matchAll(/\) pursues (\S+) for/g)) { const key = `${x.turn}|${x.team}|${m[1]}`; seen[key] = (seen[key] || 0) + 1; if (seen[key] > 1) bad(tag, `${m[1]} Pursued twice on turn ${x.turn}`); }
+      if (!st.result) bad(tag, "no result");
+      cav[size]++;
+    }
+  }
+}
+// Night checks (Brief 012): every brain a player can pick plays 1 game per Cavalry format with the squad rule rotating by
+// brain, and Brain 11 plays under all six squad rules; each must finish with no illegal action and no bot error.
+const night = { games: 0 };
+if (games >= 100 && rs.cards && Object.values(rs.cards).some((c) => c && c.mounted)) {
+  const W = require("../watch.js"), RULES = ["open", "light", "heavy", "foot", "cavalry", "random"];
+  const runs = [];
+  Object.keys(DEFAULT_BRAINS).forEach((id, i) => { for (const f of ["s9", "s13"]) runs.push([id, f, RULES[i % RULES.length]]); });
+  for (const r of RULES) for (const f of ["s9", "s13"]) runs.push(["brain11", f, r]);
+  runs.forEach(([id, format, squad], i) => {
+    const tag = `night ${id} ${format} ${squad}`, spec = { rules: rs.id, format, n: id, s: id, first: i % 2 ? "S" : "N", squad, seed: W.seedFrom(require("./rng.js")("invariants-night", i)) };
+    const why = W.problem(spec); if (why) { bad(tag, "can't be set up: " + why); return; }
+    const { st } = W.playOut(spec, {
+      before: (s, c) => { if (/error/i.test(c.reason || "")) { botErrors++; bad(tag, "bot error: " + c.reason); } },
+      after: (s, c, r) => { if (!r.ok) { refused++; bad(tag, "engine refused a bot action: " + JSON.stringify(c.action) + " " + r.error); } }
+    });
+    if (!st.result) bad(tag, "no result");
+    night.games++;
+  });
+}
 // A refused action must leave the match exactly as it was.
 { const st = E.newMatch(rs, { first: "N", lineups: { N: mk(["HM", "LM"]), S: mk(["HM", "LM"]) } });
   for (const t of ["N", "S"]) { const z = E.deployZone(st, t).filter((h) => h !== E.fieldOf(st).FLAG[t]), p = {}; let i = 0; for (const u of st.units.filter((x) => x.team === t)) p[u.uid] = z[i++]; E.act(st, { type: "deploy", team: t, placements: p }); }
@@ -59,6 +139,6 @@ for (let g = 0; g < games; g++) {
     const r = E.act(st, a); if (r.ok || JSON.stringify(st) !== before) bad("restore", "a refused action changed the match: " + JSON.stringify(a));
   }
 }
-console.log(JSON.stringify({ preset: rs.id, games, actions, refused, botErrors, warmups, specials, problems: problems.length }));
+console.log(JSON.stringify({ preset: rs.id, games, games9: cav[9], games13: cav[13], night: night.games, actions, refused, botErrors, warmups, specials, problems: problems.length }));
 for (const p of [...new Set(problems)].slice(0, 10)) console.log("FAIL:", p);
 process.exit(problems.length ? 1 : 0);

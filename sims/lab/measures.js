@@ -796,5 +796,133 @@ MEASURES.holder_sorties = {
   }
 };
 
+// Brief 012 (Cavalry, v3.11): the bot-minimum rates, the watch-list and the fort, per game. a_ = brain A's side, b_ =
+// brain B's. Reads the rules' own log lines and unit state (never st.events, display only). Blank-safe on older rule sets:
+// every column stays 0 there.
+const CAV_SIDE = ["hc_apps", "lc_apps", "charge_warm", "charge_fired", "charge_lapsed", "charge_removed", "charge_kills", "charge_dmg", "charge_mult", "charge_headon", "charge_full",
+  "break_warm", "break_fired", "break_lapsed", "break_removed", "break_kills", "break_hits", "break_over", "break_dmg",
+  "braces", "braces_reach", "vaults", "vault_behind", "trample", "pursuit", "spear_riders", "cav_pulls", "lc_hits_ranged", "lost_last_foot", "lost_keeper_heavy", "lost_keeper_light", "three_ha"];
+const CAV_COLS = [];
+for (const w of ["a", "b"]) for (const k of CAV_SIDE) CAV_COLS.push(`cv_${w}_${k}`);
+CAV_COLS.push("cv_first_removed_turn", "cv_first_pull_turn", "cv_lc_ranged_turn", "cv_trample_swaps", "cv_trample_into_spear", "cv_trample_removed",
+  "cv_pursuit_dmg", "cv_pursuit_removed", "cv_pursuit_stamina", "cv_lastfoot_flag_dmg", "cv_lastfoot_end", "cv_three_ha_end",
+  "cv_fort_parry", "cv_fort_trample", "cv_fort_weave", "cv_fort_fend", "cv_fort_spear", "cv_fort_pursuit", "cv_aimed_removed");
+MEASURES.cavalry = {
+  about: "Brief 012 (v3.11 Cavalry), per side (a_ = brain A's, b_ = brain B's): HC and LC appearances; Charge and Breakaway warmed, fired, lapsed, warmed riders removed before firing, kills, damage; Charge multipliers summed (charge_mult / charge_fired = the average), head-on and full (3 hexes ridden) Charges; Breakaway hits (strike plus ridden over) and ridden-over hits; braces, and braces with an enemy in reach (the bot's canThreaten); vault moves, and HC vaults landing nearer the enemy flag than a unit ridden over (landing behind a line); Tramples and Pursuits made by that side's riders; that side's riders hit by a set spear; pulls by riders; LC attacks or specials on Ranged; the side losing its last foot unit; its keeper lost (by Heavy or Light); a turn with three or more Heavy Anti-Cavalry braced. Game-wide: the first turn a unit was removed and the first pull turn (the game's own KO turn is `turns` where `how` is KO), the first LC hit on a Ranged unit, Trample swaps (into a set spear, attackers removed), Pursuit damage, units removed and Stamina taken, flag damage taken after a side lost its last foot unit and how such games ended, how three-spear games ended, what the fort blocked (parry and Trample from the log; Weave, Fend, spear stepping onto the flag, Pursuit stepping off it, counted where they would have worked), and side parries that only-the-aimed-unit removed.",
+  columns: CAV_COLS,
+  make(ctx) {
+    const { E, Bot } = ctx, o = Object.fromEntries(CAV_COLS.map((k) => [k, 0]));
+    for (const k of ["cv_first_removed_turn", "cv_first_pull_turn", "cv_lc_ranged_turn", "cv_lastfoot_end", "cv_three_ha_end"]) o[k] = "";
+    const who = (t) => (t === ctx.aTeam ? "a" : "b"), inc = (t, k, n) => { o[`cv_${who(t)}_${k}`] += n === undefined ? 1 : n; };
+    const on = (st) => !!(st.rs.switches && st.rs.switches.cavalry);
+    const mounted = (st, u) => !!E.card(st, u).mounted, kindOf = (st, u) => E.specialOf(st, u);
+    const foot = (st, t) => E.alive(st).filter((u) => u.team === t && !mounted(st, u)).length;
+    let started = false, pend = null, n0 = 0, lostFoot = {}, footPole = {}, threeHa = {}, keeper = {};
+    const warm = new Map(), spearSeen = new Set();
+    const start = (st) => {
+      started = true;
+      for (const u of st.units) { const c = E.card(st, u); if (c.special === "charge") inc(u.team, "hc_apps"); if (c.special === "breakaway") inc(u.team, "lc_apps"); }
+      for (const t of ["N", "S"]) { const k = Bot && Bot.keeperOf ? Bot.keeperOf(st, t, ctx.brains && ctx.brains[t]) : null; if (k) keeper[t] = k.uid; }
+    };
+    return {
+      before(st, c) {
+        pend = null; n0 = st.log.length;
+        if (!on(st) || st.phase !== "play") return;
+        if (!started) start(st);
+        const a = c.action, u = a.uid && E.unitByUid(st, a.uid), G = E.fieldOf(st);
+        if (a.type === "end") {
+          for (const x of E.alive(st)) if (x.team === st.toMove && x.sp === "charged" && warm.has(x.uid)) { inc(x.team, warm.get(x.uid) + "_lapsed"); warm.delete(x.uid); }
+          const ha = E.alive(st).filter((x) => x.team === st.toMove && x.braced && E.card(st, x).brace === "spike").length;
+          if (ha >= 3 && !threeHa[st.toMove]) { threeHa[st.toMove] = true; inc(st.toMove, "three_ha"); }
+          return;
+        }
+        if (!u) return;
+        pend = { a, uid: u.uid, team: u.team, hex: u.hex, kind: kindOf(st, u), mounted: mounted(st, u) };
+        const t = a.target && E.unitByUid(st, a.target);
+        if (a.type === "special" && (pend.kind === "charge" || pend.kind === "breakaway") && t) {
+          const p = E.ridePreview(st, u, t, a);
+          if (p) { pend.ride = p; }
+        }
+        if (a.type === "brace") pend.reach = Bot && Bot.canThreaten ? E.alive(st).some((e) => e.team !== u.team && Bot.canThreaten(st, e, u.hex)) : false;
+        if (E.card(st, u).special === "breakaway" && t) {   // an LC reaching a Ranged unit: its attack, or any hit of its Breakaway
+          if (a.type === "attack") pend.lcRanged = E.card(st, t).range > 1;
+          if (a.type === "special" && pend.ride) pend.lcRanged = (pend.ride.hits || []).some((h) => { const x = E.unitByUid(st, h.uid); return x && E.card(st, x).range > 1; });
+        }
+        // The fort, where it would have worked (Weave, Fend: brace benefits against a holder attacking from its flag)
+        const fortOn = st.rs.switches.fort && st.rs.switches.flagHolder;
+        if (fortOn && (a.type === "attack" || a.type === "special") && t && E.isHolder(st, u) && t.braced) {
+          const b = E.card(st, t).brace; if (b === "weave") o.cv_fort_weave++; if (b === "fend") o.cv_fort_fend++;
+        }
+        if (fortOn && a.type === "move" && a.to === G.FLAG[u.team] && E.alive(st).some((e) => e.team !== u.team && e.braced && E.card(st, e).brace === "spike" && !e.spikeUsed && G.dist(e.hex, a.to) === 1 && G.dist(e.hex, u.hex) !== 1)) o.cv_fort_spear++;
+        if (fortOn && a.type === "move" && u.hex === G.FLAG[u.team] && E.alive(st).some((e) => e.team !== u.team && e.braced && E.card(st, e).brace === "pursuit" && G.dist(e.hex, u.hex) === 1)) o.cv_fort_pursuit++;
+        // Only the aimed unit reacts: side hits on braced parriers next to the attacker
+        if (st.rs.switches.aimedReacts && a.type === "special" && t && pend.kind !== "charge" && pend.kind !== "breakaway") {
+          for (const h of E.specialHits(st, u, t, a)) { const x = E.unitByUid(st, h.uid); if (x && x !== t && x.braced && E.card(st, x).brace === "parry" && G.dist(u.hex, x.hex) === 1) o.cv_aimed_removed++; }
+        }
+      },
+      after(st, c, r) {
+        if (!on(st) || !r || !r.ok || c.refusedEnd) { pend = null; return; }
+        const lines = st.log.slice(n0).map((x) => x.text).join(" ");
+        if (pend) {
+          const p = pend, a = p.a, team = p.team, u = E.unitByUid(st, p.uid);
+          if (a.type === "warmup" && (p.kind === "charge" || p.kind === "breakaway")) { const k = p.kind === "charge" ? "charge" : "break"; inc(team, k + "_warm"); warm.set(p.uid, k); }
+          if (a.type === "special" && p.ride) {
+            const k = p.kind === "charge" ? "charge" : "break", hits = p.ride.hits || [];
+            inc(team, k + "_fired"); warm.delete(p.uid);
+            let dmg = 0, kills = 0;
+            for (const h of hits) { dmg += h.dmg || 0; const x = E.unitByUid(st, h.uid); if (x && x.hp <= 0) kills++; }
+            inc(team, k + "_dmg", Math.round(dmg * 100) / 100); inc(team, k + "_kills", kills);
+            if (k === "charge") {
+              inc(team, "charge_mult", p.ride.mult || 1);
+              if (p.ride.headOn) inc(team, "charge_headon");
+              if ((p.ride.hexes || 0) >= (st.rs.game.chargeMaxHexes || 3)) inc(team, "charge_full");
+            } else { inc(team, "break_hits", hits.length); inc(team, "break_over", Math.max(0, hits.length - 1)); }
+          }
+          if (a.type === "brace") { inc(team, "braces"); if (p.reach) inc(team, "braces_reach"); }
+          if (/riding over/.test(lines) && (a.type === "move" || a.type === "special")) {
+            inc(team, "vaults");
+            const m = /riding over ([A-K]\d+(?: [A-K]\d+)*)/.exec(lines), G = E.fieldOf(st), foeFlag = G.FLAG[E.foeOf(team)];
+            if (m && u && E.card(st, u).special === "charge" && m[1].split(" ").some((h) => G.dist(u.hex, foeFlag) < G.dist(h, foeFlag))) inc(team, "vault_behind");
+          }
+          if (a.type === "pull" && p.mounted) inc(team, "cav_pulls");
+          if (p.lcRanged && (a.type === "attack" || a.type === "special")) { inc(team, "lc_hits_ranged"); if (o.cv_lc_ranged_turn === "") o.cv_lc_ranged_turn = st.turn; }
+          if (a.type === "pull" && o.cv_first_pull_turn === "") o.cv_first_pull_turn = st.turn;
+        }
+        // Trample (by the side whose HC was attacked), Pursuit (by the pursuer's side): from the rules' log lines
+        for (const m of lines.matchAll(/; (\S+) tramples (\S+) for ([\d.]+)[^;]*(?:; they swap[^;]*((?:; braced [^;]*)?))?/g)) {
+          const t = st.toMove === "N" ? "S" : "N"; inc(t, "trample");
+          if (/REMOVED/.test(m[0])) o.cv_trample_removed++;
+          if (/they swap/.test(m[0])) { o.cv_trample_swaps++; if (m[4]) o.cv_trample_into_spear++; }
+        }
+        for (const m of lines.matchAll(/pursues (\S+) for ([\d.]+)[^;]*/g)) {
+          const t = st.toMove === "N" ? "S" : "N"; inc(t, "pursuit");
+          o.cv_pursuit_dmg += +m[2];
+          if (/REMOVED/.test(m[0])) o.cv_pursuit_removed++; else o.cv_pursuit_stamina += st.rs.game.pursuitStamina || 0;
+        }
+        if (/no parry \(\S+ attacks from its own flag\)/.test(lines)) o.cv_fort_parry++;
+        if (/no Trample \(/.test(lines)) o.cv_fort_trample++;
+        // Riders hit by a set spear (each rider once a turn: `speared` is set when it stops)
+        for (const u of st.units) if (u.speared && !spearSeen.has(u.uid + ":" + st.turn + st.toMove)) { spearSeen.add(u.uid + ":" + st.turn + st.toMove); inc(u.team, "spear_riders"); }
+        // KOs, last foot unit, keeper
+        if (o.cv_first_removed_turn === "" && st.units.some((u) => u.hp <= 0)) o.cv_first_removed_turn = st.turn;
+        for (const t of ["N", "S"]) {
+          if (!lostFoot[t] && foot(st, t) === 0) { lostFoot[t] = true; footPole[t] = st.pole[t]; inc(t, "lost_last_foot"); }
+          if (keeper[t]) { const k = E.unitByUid(st, keeper[t]); if (k && k.hp <= 0) { inc(t, /^heavy/.test(E.card(st, k).icon || "") ? "lost_keeper_heavy" : "lost_keeper_light"); delete keeper[t]; } }
+        }
+        for (const [uid, k] of [...warm]) { const x = E.unitByUid(st, uid); if (!x || x.hp <= 0) { if (x) inc(x.team, k + "_removed"); warm.delete(uid); } }
+        pend = null;
+      },
+      end(st) {
+        if (!on(st)) return o;
+        const res = st.result, how = !res ? "unfinished" : !res.winner ? "draw" : res.how;
+        for (const t of ["N", "S"]) if (lostFoot[t]) { o.cv_lastfoot_flag_dmg += Math.round((st.pole[t] - footPole[t]) * 100) / 100; o.cv_lastfoot_end = (res && res.winner ? (res.winner === t ? "lost_foot_won" : "lost_foot_lost") : "lost_foot_draw") + ":" + how; }
+        if (threeHa.N || threeHa.S) o.cv_three_ha_end = (res && res.winner ? (threeHa[res.winner] ? "spears_won" : "spears_lost") : "draw") + ":" + how;
+        for (const k in o) if (typeof o[k] === "number") o[k] = Math.round(o[k] * 100) / 100;
+        return o;
+      }
+    };
+  }
+};
+
 const ALWAYS = ["outcome", "timing", "stall", "lead", "alone", "victory", "sideturn", "holder_sorties"];   // sideturn: Brief 033; holder_sorties: Brief 040
 module.exports = { MEASURES, ALWAYS };

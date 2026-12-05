@@ -1501,12 +1501,13 @@
     let s, su, mult, base;
     if (kind === "charge") {
       const from = a && a.from !== undefined && a.from !== null ? a.from : u.hex;
-      const r = chargeRides(st, u).find((x) => x.from === from), tg = r && r.targets.find((x) => x.target === t.uid);
+      // a.ride: one entry of chargeRides(st, u) the caller already holds (the bots), so the rides aren't worked out again
+      const r = a && a.ride && a.ride.from === from ? a.ride : chargeRides(st, u).find((x) => x.from === from), tg = r && r.targets.find((x) => x.target === t.uid);
       if (!tg) return null;
       const scr = rideScratch(st, u, r.path.slice(1), from); s = scr.s; su = scr.su; mult = tg.mult;
       base = { from, hexes: r.hexes, headOn: tg.headOn, path: r.path, stop: r.stop, tackle: r.tackle, cost: r.cost, rideHits: [] };
     } else {
-      const plan = breakawayPlan(st, u, (a && a.taps) || [], t);
+      const plan = a && a.plan ? a.plan : breakawayPlan(st, u, (a && a.taps) || [], t);   // a.plan: one the caller already made
       if (plan.why || plan.removed) return null;
       s = plan.s; su = plan.su; mult = specNums(st, "breakaway").mult || 1;
       base = { taps: ((a && a.taps) || []).slice(), landing: plan.landing, from: plan.landing, path: plan.path, over: plan.over, tackle: plan.tackle, cost: plan.cost, rideHits: plan.rideHits };
@@ -1944,6 +1945,6 @@
      saved matches. Code that works on a match reads the match's field instead: fieldOf(st). */
   const { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, flagBetween, arcOf, hexBehind, lineBetween } = LEGACY;
   const api = { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, deployZone, FIELDS, fieldOf, fieldFor, deployRadiusFor, matchSize, foeOf, clone, card, alive, unitByUid,
-    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, chargeRides, breakawayPlan, ridePreview, rideTargetsNow, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, tramplePreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, staminaStack, nextStamina, breakdown, applyDie, beingsLost, capOf, fmt, d6 };
+    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, chargeRides, breakawayPlan, ridePreview, rideTargetsNow, closedToVault, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, tramplePreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, staminaStack, nextStamina, breakdown, applyDie, beingsLost, capOf, fmt, d6 };
   if (typeof module !== "undefined") module.exports = api; else root.GGEngine = api;
 })(this);
