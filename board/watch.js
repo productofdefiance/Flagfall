@@ -261,7 +261,9 @@
   /** A short fingerprint of every action in a match (its type, unit, target, hex and dice), for the board check. */
   function actionsHash(actions) {
     let h = 2166136261 >>> 0;
-    const s = JSON.stringify(actions.map((a) => [a.type, a.uid || a.team || "", a.target || a.to || "", a.die || 0]));
+    // v3.11 (Brief 012): Charge's `from` and Breakaway's `taps` join the row only when present, so older actions hash as before.
+    const s = JSON.stringify(actions.map((a) => { const r = [a.type, a.uid || a.team || "", a.target || a.to || "", a.die || 0];
+      if (a.from) r.push("from:" + a.from); if (Array.isArray(a.taps)) r.push("taps:" + a.taps.join(".")); return r; }));
     for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
     return h.toString(16).padStart(8, "0") + ":" + actions.length;
   }

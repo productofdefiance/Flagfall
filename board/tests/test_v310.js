@@ -17,7 +17,7 @@ const LINE = [["HM", "HM"], ["HM2", "HM"], ["LM", "LM"], ["HR", "HR"], ["LR", "L
 const copy = (x) => JSON.parse(JSON.stringify(x));
 
 // ---- The preset ----
-ok(V310 && PRESETS[PRESETS.length - 1] === V310, "v3.10 is the newest preset (the new-game default)");
+ok(V310 && PRESETS.indexOf(V310) === PRESETS.findIndex((p) => p.id === "v3.9") + 1, "v3.10 follows v3.9 (v3.11, Brief 012, comes after it)");
 ok(V310.name === "v3.10 (2026-11-23)" && /Arrow Storm 1\.5 times/.test(V310.note) && /minimum damage 0\.5/.test(V310.note), "v3.10's name and note");
 ok(V310.specials.arrowStorm.mult === 1.5 && V310.game.minDamage === 0.5, "Arrow Storm 1.5, minimum damage 0.5");
 ok(V39.specials.arrowStorm.mult === 2 && V39.game.minDamage === 1, "v3.9 unchanged: Arrow Storm 2, minimum damage 1");
@@ -165,7 +165,7 @@ for (const hp of [10.5, 10, 6]) {
 
 // ---- On screen: the special's description comes from the number ----
 ok(UI.specialAbout(V310, "arrowStorm") === "1.5 times a normal shot. Dodge doesn't count.", `v3.10 description: "${UI.specialAbout(V310, "arrowStorm")}"`);
-for (const rs of PRESETS.filter((p) => p.specials && p.id !== "v3.10"))
+for (const rs of PRESETS.filter((p) => p.specials && PRESETS.indexOf(p) < PRESETS.indexOf(V310)))
   ok(UI.specialAbout(rs, "arrowStorm") === "Twice a normal shot. Dodge doesn't count.", `${rs.id} description still says Twice`);
 
 // ---- Minimum damage 0.5 (Game Laws 3.2): each check fails on v3.9 and passes on v3.10 ----

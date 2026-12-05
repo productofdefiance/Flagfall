@@ -123,6 +123,8 @@ for (const size of [9, 13]) for (const rule of SQ.RULES.map((r) => r.id)) {
 if (process.argv.includes("--table")) for (const r of table) console.log(r.join(" | "));
 
 // Random by UC. The old draw, as it was before Brief 035 (watch.js mixCounts "random"):
+/** Brief 012: presets whose cards are all 1 UC (v3.11's Cavalry is 2 UC, so its draw is new by design). */
+const one = (rs) => Object.values(rs.cards).every((c) => (c.beings || 1) === 1);
 function oldRandom(rs, size, seed, team) {
   const noK = !!(rs.switches && rs.switches.noKeeper), slots = noK ? size : size - 1, keeper = noK ? null : (rs.cards.HM ? "HM" : Object.keys(rs.cards)[0]);
   const r = E.seededRandom((seed || "") + "#team" + team), cards = Object.keys(rs.cards), counts = {};
@@ -134,11 +136,11 @@ function oldRandom(rs, size, seed, team) {
   const seeds = rng("f035-random", 1);
   for (let k = 0; k < 200; k++) {
     const seed = W.seedFrom(seeds);
-    for (const rs of D.PRESETS) for (const size of [5, 7]) for (const team of ["N", "S"]) {
+    for (const rs of D.PRESETS.filter(one)) for (const size of [5, 7]) for (const team of ["N", "S"]) {
       all++; if (JSON.stringify(W.mixCounts(rs, size, "random", seed, team)) === JSON.stringify(oldRandom(rs, size, seed, team))) same++;
     }
   }
-  ok(same === all, `Random with every card 1 UC is exactly the old draw: ${same} of ${all} (${D.PRESETS.length} presets × 5 and 7 × 200 seeds × 2 sides)`);
+  ok(same === all, `Random with every card 1 UC is exactly the old draw: ${same} of ${all} (${D.PRESETS.filter(one).length} presets × 5 and 7 × 200 seeds × 2 sides)`);
   let over = 0, shortN = 0;
   for (let k = 0; k < 200; k++) for (const size of [9, 13]) { const u = SQ.used(CAV, W.mixCounts(CAV, size, "random", "S" + k, "N")); if (u > size) over++; if (u < size) shortN++; }
   ok(over === 0 && shortN === 0, `Random with 2-UC cards fills the cap in UC: ${over} over, ${shortN} short in 400 draws`);
@@ -162,13 +164,14 @@ function oldMix(rs, size, mix) {
 }
 {
   let same = 0, all = 0;
-  for (const rs of D.PRESETS.concat([D.DEFAULT_RULESET])) for (const size of [5, 7]) for (const mix of ["heavy", "light", "mixed", "balanced"]) {
+  for (const rs of D.PRESETS.concat([D.DEFAULT_RULESET]).filter(one)) for (const size of [5, 7]) for (const mix of ["heavy", "light", "mixed", "balanced"]) {
     all++; if (JSON.stringify(W.mixCounts(rs, size, mix, "ABCD-EFGH-JKLM", "N")) === JSON.stringify(oldMix(rs, size, mix))) same++;
     all++; if (JSON.stringify(W.balancedCounts(rs, size)) === JSON.stringify(oldMix(rs, size, "balanced"))) same++;
   }
   ok(same === all, `Heavy, Light and the balanced lineup with every card 1 UC are main's exactly: ${same} of ${all}`);
   // A test list where HA, LM and LR are 2 UC: every mix fills 9 and 13 exactly, never over.
   const T = E.clone(NEW); for (const c of ["HA", "LM", "LR"]) T.cards[c].beings = 2;
+  delete T.lineups;   // Brief 012: a preset's own default lineups (0.1) are fixed codes; this checks the fill itself
   for (const size of [9, 13]) for (const mix of ["heavy", "light", "mixed"]) {
     const u = SQ.used(T, W.mixCounts(T, size, mix, "S", "N"));
     ok(u === size, `${mix} with 2-UC cards at ${size}v${size} fills the cap: ${u} UC`);

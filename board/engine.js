@@ -103,6 +103,7 @@
   function deployRadiusFor(rs, size) {
     const g = rs.game;
     if (rs.switches && rs.switches.fields && size === 5 && g.deployRadius5 !== undefined) return g.deployRadius5;
+    if (rs.switches && rs.switches.fields && (size === 9 || size === 13) && g["deployRadius" + size] !== undefined) return g["deployRadius" + size];   // v3.11
     return g.deployRadius;
   }
   /** The hexes a side may deploy on: within the deploy radius of its own flag (the flag hex itself only with the flag
@@ -225,6 +226,66 @@
   /** Hexes of the movement cap that breaking tackle uses up: 1 on v3.3 (tackleUsesCap), else 0. */
   const tackleHexes = (st) => (sw(st, "tackleUsesCap") ? 1 : 0);
 
+  // ---------- Cavalry (v3.11, Brief 012; switch cavalry) ----------
+  /* Mounted units (Heavy and Light Cavalry) never hold a flag (4.2, 4.6, 4.8), never cross a flag hex (4.9), and ride over
+     other units with Vault (6.14) except Anti-Cavalry, Cavalry and a flag; never over an occupied hex next to an enemy
+     braced Heavy Anti-Cavalry whose spear has not fired (the spear ring). Contact is judged hex by hex along a route,
+     hexes ridden over included (1.12). Everything here is read only under the cavalry switch. */
+  const isAntiCavCard = (c) => /anticav/i.test((c && c.icon) || "");
+  const mountedCard = (c) => !!c && c.mounted === true;
+  /** A mounted unit under the cavalry rules. */
+  const mounted = (st, u) => sw(st, "cavalry") && mountedCard(card(st, u));
+  /** Light Cavalry slips through zones: enemy Marks never stop it (6.9). */
+  const slips = (st, u) => mounted(st, u) && !!card(st, u).slips;
+  const MOUNTED_FLAG = "Mounted units can't hold the flag";
+  /** Live spears against `u`: enemy braced Heavy Anti-Cavalry whose spear has not fired. */
+  const liveSpears = (st, u) => alive(st).filter((e) => e.team !== u.team && e.braced && card(st, e).brace === "spike" && !e.spikeUsed);
+  /** The spear ring for `u` (6.14): hexes next to a live enemy spear. */
+  function spearRing(st, u) { const r = new Set(); for (const e of liveSpears(st, u)) for (const n of fieldOf(st).NBRS[e.hex]) r.add(n); return r; }
+  /** Can a rider vault over the unit `x` (not Anti-Cavalry, not Cavalry)? Position rules (ring, flag) are checked apart. */
+  const vaultableUnit = (st, x) => !isAntiCavCard(card(st, x)) && !mountedCard(card(st, x));
+  /** Hexes closed to `u`'s Vault right now: occupied hexes in the spear ring, and units it can never ride over. */
+  function closedToVault(st, u) {
+    const ring = spearRing(st, u), out = new Set();
+    for (const x of alive(st)) if (x !== u && (!vaultableUnit(st, x) || ring.has(x.hex))) out.add(x.hex);
+    return out;
+  }
+  /** What `u` can step onto or over: { stand(h), over(h) }. Flags are never entered by a rider; occupied hexes only
+      ridden over (never stood on). */
+  function vaultMap(st, u) {
+    const G = fieldOf(st), occ = new Map(alive(st).filter((x) => x !== u).map((x) => [x.hex, x])), ring = spearRing(st, u);
+    return {
+      occ,
+      stand: (h) => !occ.has(h) && !G.onFlag(h),
+      over: (h) => occ.has(h) && !G.onFlag(h) && vaultableUnit(st, occ.get(h)) && !ring.has(h)
+    };
+  }
+  /** Section 15 (1.12, cavalry only): which of several reactions of the same kind fires: more HP left, then higher base
+      HP, then the lower unit number (HA before HA2), then the order of the cards in the rule set. Never a tie. */
+  function reactOrder(st, list) {
+    if (list.length < 2 || !sw(st, "cavalry")) return list;
+    const num = (x) => { const m = /(\d+)$/.exec(x.id); return m ? +m[1] : 1; }, cards = Object.keys(st.rs.cards);
+    return list.slice().sort((a, b) => (b.hp - a.hp) || (b.maxHp - a.maxHp) || (num(a) - num(b)) || (cards.indexOf(a.card) - cards.indexOf(b.card)) || (a.uid < b.uid ? -1 : 1));
+  }
+  /** Pursuit (6.12, LC brace benefit): `u` leaves contact with a braced enemy Light Cavalry stepping from `prev` to `next`
+      (any step: a move, a hex ridden over, a swap, an Evade, a ride, taking a hex). The first enemy each turn to leave
+      contact is Pursued once: 20% of the LC's Strength, flat, not reduced; next turn 1 Stamina down. The fort: a step onto
+      or off its own flag never triggers it. Returns the log text ("" if nothing). */
+  function pursuitCheck(st, u, prev, next, events) {
+    if (!sw(st, "cavalry") || u.hp <= 0 || u.pursuedTurn || !prev || prev === next) return "";
+    const G = fieldOf(st);
+    if (sw(st, "fort") && sw(st, "flagHolder") && (prev === G.FLAG[u.team] || next === G.FLAG[u.team])) return "";   // 4.5
+    const lcs = reactOrder(st, alive(st).filter((e) => e.team !== u.team && e.braced && card(st, e).brace === "pursuit" && !e.pursuitUsed && G.dist(e.hex, prev) === 1 && G.dist(e.hex, next) !== 1));
+    if (!lcs.length) return "";
+    const e = lcs[0], g = st.rs.game, amount = half(card(st, e).str * (g.pursuitDamagePct || 0) / 100);
+    e.pursuitUsed = true; u.pursuedTurn = true;
+    const pooled = hurt(st, u, amount);
+    if (u.hp > 0) addStaminaMod(st, u, { effect: "pursued", source: "enemy", amount: -(g.pursuitStamina || 0), by: e.uid });
+    if (events) events.push({ type: "pursuit", hex: next, from: prev, by: e.uid, amount });
+    noteList(st, "pursuit", { uid: u.uid, by: e.uid, byHex: e.hex, hex: next, from: prev, amount, removed: u.hp <= 0 });
+    return `; ${e.id} (${e.hex}) pursues ${u.id} for ${fmt(amount)}${pooled} (${u.id} HP ${fmt(Math.max(u.hp, 0))}${u.hp > 0 ? ", Pursued: −" + fmt(g.pursuitStamina || 0) + " Stamina next turn" : ""})` + (u.hp <= 0 ? ` — ${u.id} REMOVED` : "");
+  }
+
   // ---------- Stamina (Brief 013) ----------
   /* A unit's Stamina at the start of its turn is its base Stamina plus every next-turn modifier on it.
      Every modifier states its source ("self": the unit's own action; "enemy": something an enemy did) and its effect
@@ -238,7 +299,11 @@
     /** Bracing: next turn this much Stamina down (game.braceTiredness; older rule sets: stamina − staminaAfterBrace). */
     braceTiredness: { source: "self", worst: (st) => -braceTiredness(st) },
     /** Second Wind (a "fullStamina" brace, Light Ranged): cancels the unit's own brace tiredness and nothing else. */
-    secondWind: { source: "self", cancels: "braceTiredness", worst: () => 0 }
+    secondWind: { source: "self", cancels: "braceTiredness", worst: () => 0 },
+    /** Pursued (v3.11, Brief 012, 6.12): source an enemy Light Cavalry; effect: next turn game.pursuitStamina (1) down;
+        once per turn. Worst case with brace tiredness: a 3-Stamina foot unit starts on 1 (the floor), Cavalry on 2.
+        Second Wind never cancels it (it cancels only the unit's own brace tiredness, 3.14). */
+    pursued: { source: "enemy", worst: (st) => (sw(st, "cavalry") ? -(st.rs.game.pursuitStamina || 0) : 0) }
   };
   /** The card's own Stamina, or the rule set's for a card without one. */
   const baseStamina = (st, u) => { const c = card(st, u); return c.stamina !== undefined ? c.stamina : st.rs.game.stamina; };
@@ -267,12 +332,16 @@
   /** Stamina a unit starts its turn on, given its modifiers: base, plus each effect once, less what is cancelled, then
       the floor (a penalty takes it no lower than the floor; a card whose base is already lower keeps its base). */
   function staminaWith(st, u, mods) {
+    const base = baseStamina(st, u);
+    return Math.max(Math.min(base, staminaFloor(st)), staminaStack(st, u, mods));
+  }
+  /** Brief 012: the same sum before the floor (base plus each effect once, less what is cancelled). The floor check
+      reads this, so a stack that would go under the floor fails it even though the floor then catches it. */
+  function staminaStack(st, u, mods) {
     const once = [], seen = new Set();
     for (const m of mods) if (!seen.has(m.effect)) { seen.add(m.effect); once.push(m); }
     const cancelled = new Set(once.filter((m) => m.cancels).map((m) => m.source + "|" + m.cancels));
-    const base = baseStamina(st, u);
-    const total = once.reduce((s, m) => s + (cancelled.has(m.source + "|" + m.effect) ? 0 : m.amount || 0), base);
-    return Math.max(Math.min(base, staminaFloor(st)), total);
+    return once.reduce((s, m) => s + (cancelled.has(m.source + "|" + m.effect) ? 0 : m.amount || 0), baseStamina(st, u));
   }
   /** Stamina this unit will start its next turn on. The one source of truth (Brief 013, item 6). */
   const nextStamina = (st, u) => staminaWith(st, u, staminaMods(st, u));
@@ -280,6 +349,7 @@
   // ---------- Movement ----------
   /** Every hex the unit can reach now: hex -> {steps, mode, cost, tackle}. */
   function reachMap(st, u) {
+    if (mounted(st, u)) return reachMapRider(st, u);   // v3.11: Vault, the spear ring, set spear stops, no flag
     const c = card(st, u), z = zoneFor(st, u.team), b = blocked(st, u);
     const lim = Math.min(u.stam, st.cmd) + EPS;
     const budget = Math.min(capOf(st, u) - u.moved, Math.floor(Math.min(u.stam, st.cmd) / c.hexCost + EPS));
@@ -317,6 +387,50 @@
     return res;
   }
 
+  /** v3.11: a rider's reach (6.14, 6.15, 3.8, 6.9). The same search as reachMap, plus: occupied hexes it may vault are
+      passed over (cost and cap as an empty hex; never entered for Marks; never a destination); flags are never entered;
+      a hex where it arrives next to a live enemy spear (not next to that spear on the hex before) stops it there, unless
+      it already took a spear this turn; Light Cavalry is never stopped by a Mark. A rider stopped by a spear this turn
+      can't move (an Evade after an attack still can, 6.5). */
+  function reachMapRider(st, u) {
+    const G = fieldOf(st), c = card(st, u), z = slips(st, u) ? new Set() : zoneFor(st, u.team), V = vaultMap(st, u);
+    const ev = evadeTarget(st, u);
+    if (u.speared && !ev) return {};
+    const lim = Math.min(u.stam, st.cmd) + EPS;
+    const budget = Math.min(capOf(st, u) - u.moved, Math.floor(Math.min(u.stam, st.cmd) / c.hexCost + EPS));
+    const spears = u.spearTaken ? [] : liveSpears(st, u);
+    const arrives = (h, n) => spears.some((e) => G.dist(e.hex, n) === 1 && G.dist(e.hex, h) !== 1);
+    const mode0 = ev && !u.evadeMoved ? (z.has(u.hex) ? "startzone" : "free") : (u.zmode || (z.has(u.hex) ? "startzone" : "free"));
+    const seen = new Set([u.hex + "|" + mode0]), q = [[u.hex, mode0, 0]], out = {};
+    while (q.length) {
+      const [h, m, d] = q.shift();
+      if (d >= budget || m === "shifted" || m === "speared" || (m === "entered" && sw(st, "zoneHardStop"))) continue;
+      for (const n of G.NBRS[h]) {
+        if (ev && G.dist(n, ev.hex) <= G.dist(h, ev.hex)) continue;   // Evade: every step further from the unit attacked
+        let nm;
+        if (V.over(n)) nm = m;                                          // ridden over: no Mark, no stop, never a destination
+        else if (V.stand(n)) {
+          nm = zoneStep(st, m, z.has(n));
+          if (nm === null) continue;
+          if (arrives(h, n)) nm = "speared";                            // set spear stops a rider on the empty hex (6.15)
+        } else continue;
+        const key = n + "|" + nm + (V.over(n) ? "|v" : "");
+        if (seen.has(key)) continue;
+        seen.add(key);
+        q.push([n, nm, d + 1]);
+        if (V.stand(n) && (!out[n] || out[n].steps > d + 1)) out[n] = { steps: d + 1, mode: nm };
+      }
+    }
+    const res = {};
+    for (const h in out) {
+      const tk = tackleApplies(st, u, u.hex, h);
+      const cost = out[h].steps * c.hexCost + (tk ? tackleCostFor(st, u) : 0);
+      if (tk && out[h].steps + tackleHexes(st) > capOf(st, u) - u.moved) continue;
+      if (cost <= lim) res[h] = { steps: out[h].steps, mode: out[h].mode === "speared" ? "free" : out[h].mode, cost, tackle: tk, spear: out[h].mode === "speared" };
+    }
+    return res;
+  }
+
   function spend(st, u, cost) {
     if (u.done) fail(`${u.id} has already ended its turn.`);
     if (u.stam + EPS < cost) fail(`${u.id} has ${fmt(u.stam)} Stamina and needs ${fmt(cost)}.`);
@@ -330,10 +444,13 @@
   function spikeCheck(st, u, hex, from, events) {
     const arrival = sw(st, "spearOnArrival");
     if (arrival && u.spearTaken) return "";
-    for (const e of alive(st)) {
-      if (e.team !== u.team && e.braced && card(st, e).brace === "spike" && !e.spikeUsed && fieldOf(st).dist(e.hex, hex) === 1) {
+    if (sw(st, "fort") && sw(st, "flagHolder") && hex === fieldOf(st).FLAG[u.team]) return "";   // v3.11 the fort (4.5): no spear stepping onto its own flag
+    // v3.11 (section 15): two live spears on one hex: the order picks; older rule sets: the first spearman in unit order.
+    for (const e of reactOrder(st, alive(st).filter((e) => e.team !== u.team && e.braced && card(st, e).brace === "spike" && !e.spikeUsed && fieldOf(st).dist(e.hex, hex) === 1))) {
+      {
         if (arrival && from && fieldOf(st).dist(e.hex, from) === 1) continue;   // already next to this spear: staying, not arriving
         e.spikeUsed = true;
+        if (mounted(st, u)) u.speared = e.uid;   // v3.11 (6.15): a rider that takes set spear stops there
         if (arrival) u.spearTaken = true;
         const pooled = hurt(st, u, st.rs.spikeDamage);
         if (events) events.push({ type: "spear", hex, by: e.uid, amount: st.rs.spikeDamage });   // Brief 017: for route()
@@ -345,6 +462,7 @@
   }
 
   function doMove(st, u, dst) {
+    if (mounted(st, u) && dst === fieldOf(st).FLAG[u.team]) fail(MOUNTED_FLAG);   // v3.11 (4.2)
     if (sw(st, "routeRule211")) { walkPath(st, u, planRoute(st, u, dst).path.slice(1), dst); return; }   // Brief 017 (2.11)
     const rm = reachMap(st, u);
     if (!rm[dst]) fail(`${u.id} cannot reach ${dst}.`);
@@ -387,21 +505,29 @@
   /** Walks `u` along `path` (the hexes after its own), as the move does: each hex entered in turn, set spear checked on
       arrival at each, a stop where it enters a Mark, removal where set spear removes it. Then charges the hexes walked
       (and tackle, by where it ended) and logs the move. Returns what happened. `dst` is the hex the player chose. */
-  function walkPath(st, u, path, dst) {
+  function walkPath(st, u, path, dst, opt) {
     if (u.done) fail(`${u.id} has already ended its turn.`);
-    const G = fieldOf(st), c = card(st, u), z = zoneFor(st, u.team), ev = evadeTarget(st, u), evading = !!ev;
+    const G = fieldOf(st), c = card(st, u), rider = mounted(st, u), z = slips(st, u) ? new Set() : zoneFor(st, u.team), ev = evadeTarget(st, u), evading = !!ev;
     let m = ev && !u.evadeMoved ? (z.has(u.hex) ? "startzone" : "free") : (u.zmode || (z.has(u.hex) ? "startzone" : "free"));
-    const src = u.hex, events = [], walked = [];
-    let left = leaveFlag(st, u), spear = "";
+    const src = u.hex, events = [], walked = [], vaulted = [];
+    if (rider && u.speared && !ev) fail(`${u.id} was stopped by a set spear this turn.`);
+    // v3.11: a rider may pass over the units it can vault (decided as the walk starts); such a hex is never entered for Marks.
+    const V = rider ? vaultMap(st, u) : null;
+    let left = leaveFlag(st, u), spear = "", stopped = false;
     for (const h of path) {
-      const nm = zoneStep(st, m, z.has(h));
+      const over = !!(V && V.over(h));
+      if (rider && !over && !V.stand(h)) break;
+      const nm = over ? m : zoneStep(st, m, z.has(h));
       if (nm === null) break;
       const prev = u.hex;
       if (walked.length && sw(st, "flagHolder") && prev === G.FLAG[u.team]) left += leaveFlag(st, u);   // passing over its own flag
       u.hex = h; m = nm; walked.push(h);
-      if (u.hp > 0) spear += spikeCheck(st, u, h, prev, events);
+      if (over) vaulted.push(h);
+      if (u.hp > 0 && !over) { const sp = spikeCheck(st, u, h, prev, events); spear += sp; if (rider && sp && u.speared) { stopped = true; events.push({ type: "stop", hex: h, by: u.speared, why: "spear" }); } }
+      if (u.hp > 0) spear += pursuitCheck(st, u, prev, h, events);   // v3.11: the spear first, then Pursuit (3.13)
       if (stopMode(m)) events.push({ type: "mark", hex: h, by: markerOf(st, u, h) });
-      if (u.hp <= 0 || stopMode(m)) break;
+      if (opt && opt.onStep && u.hp > 0) spear += opt.onStep(st, u, prev, h, over) || "";   // v3.11: Breakaway's hits as it passes
+      if (u.hp <= 0 || stopMode(m) || stopped) break;
     }
     if (!walked.length) fail(`${u.id} cannot step onto ${path[0]}.`);
     const steps = walked.length, end = u.hex;
@@ -417,12 +543,12 @@
     if (tk) u.tackled = true;
     if (evading) u.evadeMoved = true;
     const short = end !== dst;
-    note(st, { steps, path: walked.slice(), end, short, mark: stopMode(m), evading, tackle: !!tk });
-    let msg = `${u.id} ${src} → ${end} (${steps} hex${steps > 1 ? "es" : ""} via ${walked.join(" ")}, cost ${fmt(cost)}${tk ? ", including " + fmt(tackleCostFor(st, u)) + " for tackle" + (tackleHexes(st) ? " and 1 hex of movement" : "") : ""})` +
-      (evading ? "; evading" : "") + (stopMode(m) ? (short ? `; stopped by Zone of Control short of ${dst}` : "; stopped by Zone of Control") : "") + left + spear;
+    if (!(opt && opt.ride)) note(st, Object.assign({ steps, path: walked.slice(), end, short, mark: stopMode(m), evading, tackle: !!tk }, rider ? { vaulted: vaulted.slice(), spearStop: stopped } : {}));
+    let msg = `${u.id} ${src} → ${end} (${steps} hex${steps > 1 ? "es" : ""} via ${walked.join(" ")}${vaulted.length ? ", riding over " + vaulted.join(" ") : ""}, cost ${fmt(cost)}${tk ? ", including " + fmt(tackleCostFor(st, u)) + " for tackle" + (tackleHexes(st) ? " and 1 hex of movement" : "") : ""})` +
+      (evading ? "; evading" : "") + (stopMode(m) ? (short ? `; stopped by Zone of Control short of ${dst}` : "; stopped by Zone of Control") : "") + left + spear + (stopped ? `; stopped by the set spear${short ? " short of " + dst : ""}` : "");
     if (short && u.hp <= 0 && !stopMode(m)) msg += ` (short of ${dst})`;
-    log(st, msg, "move");
-    return { walked, end, events, cost, steps, removed: u.hp <= 0 };
+    if (!(opt && opt.ride)) log(st, msg, "move");   // v3.11: a special's ride is logged with its strike
+    return { walked, end, events, cost, steps, removed: u.hp <= 0, vaulted, msg, stopped, mark: stopMode(m), tackle: !!tk };
   }
   /** The default-direction key of a hex (rule 4): column steps from the centre column, then distance to its own flag's row. */
   function dirKey(st, u, h) {
@@ -445,8 +571,10 @@
   /** Every path of exactly `L` steps from u's hex to dst over unblocked hexes (an evading unit: every step further from
       the unit it attacked), no hex twice. */
   function pathsOf(st, u, dst, L) {
-    const G = fieldOf(st), b = blocked(st, u), ev = evadeTarget(st, u);
-    const ok = (h, n) => !b.has(n) && (!ev || G.dist(n, ev.hex) > G.dist(h, ev.hex));
+    const G = fieldOf(st), b = blocked(st, u), ev = evadeTarget(st, u), V = mounted(st, u) ? vaultMap(st, u) : null;
+    // v3.11: a rider passes over the units it can vault (never the last hex) and never crosses a flag hex.
+    const free = V ? (n) => V.stand(n) || (n !== dst && V.over(n)) : (n) => !b.has(n);
+    const ok = (h, n) => free(n) && (!ev || G.dist(n, ev.hex) > G.dist(h, ev.hex));
     const out = [], path = [u.hex];
     (function dfs(h, r) {
       if (r === 0) { if (h === dst) out.push(path.slice()); return; }
@@ -465,7 +593,8 @@
     if (!rm[dst]) fail(`${u.id} cannot reach ${dst}.`);
     const G = fieldOf(st), z = zoneFor(st, u.team);
     const spears = alive(st).filter((e) => e.team !== u.team && e.braced && card(st, e).brace === "spike" && !e.spikeUsed);
-    const danger = (h) => z.has(h) || spears.some((e) => G.dist(e.hex, h) === 1);
+    const lcs = sw(st, "cavalry") ? alive(st).filter((e) => e.team !== u.team && e.braced && card(st, e).brace === "pursuit" && !e.pursuitUsed) : [];   // v3.11: Pursuit
+    const danger = (h) => z.has(h) || spears.some((e) => G.dist(e.hex, h) === 1) || lcs.some((e) => G.dist(e.hex, h) <= 2);
     const walk = (p) => {
       const s = cloneLite(st), su = unitByUid(s, u.uid);
       try { return walkPath(s, su, p.slice(1), dst); } catch (e) { if (!e.illegal) throw e; return null; }
@@ -479,7 +608,7 @@
       const cands = [];
       for (const p of paths) { const r = walk(p); if (r) cands.push(Object.assign({ path: p }, r)); }
       if (!cands.length) continue;
-      const dangers = (r) => r.events.filter((e) => e.type === "mark" || e.type === "spear").length;
+      const dangers = (r) => r.events.filter((e) => e.type === "mark" || e.type === "spear" || e.type === "pursuit").length;   // v3.11: a Pursuit taken counts
       cands.sort((a, b) => ((a.end === dst ? 0 : 1) - (b.end === dst ? 0 : 1)) || (dangers(a) - dangers(b)));   // stable: rule 4 order kept
       return cands[0];
     }
@@ -497,7 +626,7 @@
     try {
       if (sw(st, "routeRule211")) {
         const r = planRoute(st, u, dst);
-        return { path: r.path, end: r.end, stoppedShort: r.end !== dst, cost: r.cost, events: r.events };
+        return { path: r.path, end: r.end, stoppedShort: r.end !== dst, cost: r.cost, events: r.events, vaulted: r.vaulted || [] };
       }
       // Older rule sets: a path that the old jump allows (only its last hex in a Mark, as reachMap), and the jump's events.
       const z = zoneFor(st, u.team), ev = evadeTarget(st, u);
@@ -537,6 +666,14 @@
     const normal = (h, d) => d === 1 || (!block(h) && ((c.range > 1 && d <= c.range) || (c.trait === "reach" && d === 2 && G.straight2(fromHex, h))));
     const sk = kind === "special" ? specialOf(st, u) : null;
     if (kind === "special" && !sk) return [];
+    if (sk === "charge" || sk === "breakaway") {   // v3.11: every hex next to a hex the ride could end on, the strike kept back
+      const s = cloneLite(st), su = unitByUid(s, uid), set = new Set();
+      Object.assign(su, { hex: fromHex, sp: "charged", done: false, attackedThis: false, braced: false });
+      const ends = sk === "charge" ? chargeRides(s, su).filter((r) => !r.removed).map((r) => r.from)
+        : [fromHex].concat(Object.entries(reachMap(s, su)).filter(([, m]) => m.cost + s.rs.game.attackCost <= Math.min(su.stam, s.cmd) + EPS).map(([h]) => h));
+      for (const e of ends) for (const n of G.NBRS[e]) if (!G.onFlag(n) && n !== fromHex) set.add(n);
+      return G.CELLS.filter((h) => set.has(h));
+    }
     for (const h of G.CELLS) {
       if (h === fromHex) continue;
       const d = G.dist(fromHex, h);
@@ -606,6 +743,8 @@
       if (u.zmode === "shifted") fail(`${u.id} has already shifted inside a zone.`);
       if (u.zmode === "entered" && !z.has(dst)) fail(`${u.id} stopped in a zone and cannot leave it this turn.`);
       if (u.zmode === "entered" && sw(st, "zoneHardStop")) fail(`${u.id} stopped in a zone and cannot move again this turn.`);
+      if (mounted(st, u) && dst === fieldOf(st).FLAG[u.team]) fail(MOUNTED_FLAG);   // v3.11 (4.2): never swapped onto its flag
+      if (mounted(st, u) && u.speared) fail(`${u.id} was stopped by a set spear this turn.`);   // v3.11 (6.15)
       return card(st, u).hexCost + (tk ? tackleCostFor(st, u) : 0);
     });
   }
@@ -622,7 +761,7 @@
     const ah = a.hex, bh = b.hex;
     [[a, bh, costs[0]], [b, ah, costs[1]]].forEach(([u, dst, c]) => {
       const mode0 = u.zmode || (z.has(u.hex) ? "startzone" : "free");
-      u.zmode = z.has(dst) ? (mode0 === "free" ? "entered" : "shifted") : "free";
+      u.zmode = z.has(dst) && !slips(st, u) ? (mode0 === "free" ? "entered" : "shifted") : "free";   // v3.11: Light Cavalry slips
       const tk = tackleApplies(st, u, u.hex, dst);
       if (tk) u.tackled = true;
       u.stam -= c; st.cmd -= c; u.moved += 1 + (tk ? tackleHexes(st) : 0);
@@ -632,7 +771,9 @@
     note(st, { steps: 1, swap: true });
     let msg = `${a.id} and ${b.id} swap: ${a.id} to ${a.hex} (cost ${fmt(costs[0])}), ${b.id} to ${b.hex} (cost ${fmt(costs[1])})` + left;
     if (a.hp > 0) msg += spikeCheck(st, a, a.hex, ah);
+    if (a.hp > 0) msg += pursuitCheck(st, a, ah, a.hex);   // v3.11: each unit, the spear first, then Pursuit
     if (b.hp > 0) msg += spikeCheck(st, b, b.hex, bh);
+    if (b.hp > 0) msg += pursuitCheck(st, b, bh, b.hex);
     log(st, msg, "move");
   }
 
@@ -644,7 +785,7 @@
   }
   /** Room Dodge (v1): each open hex round the target is worth dodgePerHex %. A unit, the field edge or a flag
       blocks its hex; an enemy next to the target also blocks the two hexes either side of it. */
-  function dodgeRoom(st, t) {
+  function dodgeRoom(st, t, noWeave) {
     const per = st.rs.game.dodgePerHex || 5;
     const nb = fieldOf(st).NBRS[t.hex];
     const blocked = new Set();
@@ -659,9 +800,11 @@
     }
     const open = nb.filter((n) => !blocked.has(n)).length;   // hexes off the field are never open
     let pct = open * per;
-    if (t.braced && card(st, t).brace === "dodgeDouble") pct *= 2;
+    if (t.braced && card(st, t).brace === "dodgeDouble" && !noWeave) pct *= 2;   // v3.11: not against a holder's attack (the fort)
     return { open, pct: Math.min(pct, 95) };
   }
+  /** v3.11 the fort (4.5): is this an attack by a holder from its own flag (no brace benefit works against it)? */
+  const fortAttack = (st, u, h) => sw(st, "fort") && sw(st, "flagHolder") && h === fieldOf(st).FLAG[u.team];
   function canAttackFrom(st, u, h, t) {
     const c = card(st, u), d = fieldOf(st).dist(h, t.hex);
     if (c.reload && u.attackedLast) return false;
@@ -683,6 +826,9 @@
     // opt (Brief 011, specials only): reach true = Reach's −1 at any distance (Javelin at 3); reach false = none (Skewer's
     // second hit). No normal attack passes opt, so normal attacks are worked out exactly as before.
     const reachHere = opt && opt.reach !== undefined ? opt.reach : c.range === 1 && d === 2;
+    // v3.11 the fort (4.5): no brace benefit against a holder attacking from its own flag: Weave doesn't double Dodge and
+    // Fend doesn't remove Support (the shared brace reduction still applies).
+    const fortAtk = fortAttack(st, u, h);
     let v = c.str; const parts = [`Strength ${c.str}`];
     const detail = { str: c.str, reach: 0, halvedBy: null, strAfter: c.str, supporters: [], support: 0, noSupport: false,
       armor: tc.armor || 0, pierce: false, armorTaken: 0, dodge: null, brace: 0, defenderSupport: 0, home: null };
@@ -695,26 +841,30 @@
     const helpers = alive(st).filter((a) => a.team === u.team && a !== u && fieldOf(st).dist(a.hex, t.hex) === 1).length;
     detail.supporters = alive(st).filter((a) => a.team === u.team && a !== u && fieldOf(st).dist(a.hex, t.hex) === 1).map((a) => a.uid);
     if (helpers) {
-      if (t.braced && tc.brace === "noSupport") { parts.push("no Support (braced)"); detail.noSupport = true; }
+      if (t.braced && tc.brace === "noSupport" && !fortAtk) { parts.push("no Support (braced)"); detail.noSupport = true; }
       else {
         const sb = sw(st, "supportPerUnit") ? g.supportBonus * helpers : g.supportBonus;
         v += sb; parts.push(`+${fmt(sb)} Support`); detail.support = sb;
       }
     }
     const pre = v;
-    if (tc.armor && c.trait !== "ignoreArmor") { v -= tc.armor; parts.push(`−${tc.armor} Armor`); detail.armorTaken = tc.armor; }
+    // v3.11 (3.4): Anti-Cavalry attacks count a Cavalry unit's Armor times cavArmorFactorVsAntiCav (HC's 3 counts as 1.5).
+    const armor = tc.armor && sw(st, "cavalry") && isAntiCavCard(c) && mountedCard(tc) ? tc.armor * (g.cavArmorFactorVsAntiCav !== undefined ? g.cavArmorFactorVsAntiCav : 1) : tc.armor;
+    if (armor !== tc.armor) detail.armorHalved = { from: tc.armor, to: armor };
+    if (tc.armor && c.trait !== "ignoreArmor") { v -= armor; parts.push(armor !== tc.armor ? `−${fmt(armor)} Armor (${tc.armor}, halved by Anti-Cavalry)` : `−${tc.armor} Armor`); detail.armorTaken = armor; }
     else if (tc.armor) detail.pierce = true;
     let dodge = 0;
     if (tc.dodge && sw(st, "dodgeRoom")) {
-      const r = dodgeRoom(st, t); dodge = r.pct;
+      const r = dodgeRoom(st, t, fortAtk); dodge = r.pct;
       parts.push(`Dodge ${r.pct}% after the roll (${r.open} open hex${r.open === 1 ? "" : "es"})`);
-      detail.dodge = { pct: r.pct, open: r.open, doubled: !!(t.braced && tc.brace === "dodgeDouble") };
+      detail.dodge = { pct: r.pct, open: r.open, doubled: !!(t.braced && tc.brace === "dodgeDouble" && !fortAtk) };
     } else if (tc.dodge) {
-      const div = t.braced && tc.brace === "dodgeDouble" ? Math.max(1, g.dodgeDivisor / 2) : g.dodgeDivisor;
+      const div = t.braced && tc.brace === "dodgeDouble" && !fortAtk ? Math.max(1, g.dodgeDivisor / 2) : g.dodgeDivisor;
       const dg = Math.floor(pre / div);
       if (dg) { v -= dg; parts.push(`−${dg} Dodge`); }
-      detail.dodge = { flat: dg, per: div, doubled: !!(t.braced && tc.brace === "dodgeDouble") };
+      detail.dodge = { flat: dg, per: div, doubled: !!(t.braced && tc.brace === "dodgeDouble" && !fortAtk) };
     }
+    if (fortAtk && t.braced) detail.fort = true;
     if (t.braced) { v -= g.braceReduction; parts.push(`−${g.braceReduction} Brace`); detail.brace = g.braceReduction; }
     else if (st.rs.switches.defenderSupport && alive(st).some((a) => a.team === t.team && a !== t && fieldOf(st).dist(a.hex, t.hex) === 1)) { v -= 1; parts.push("−1 defender Support"); detail.defenderSupport = 1; }
     if (homeOf(t.team, st).has(t.hex)) {
@@ -762,8 +912,52 @@
     return Math.max(st.rs.game.minDamage, dmg);
   }
 
+  /** v3.11 (6.15): a rider stopped by a set spear this turn may attack only that spearman. */
+  function spearLimit(st, u, t) {
+    if (mounted(st, u) && u.speared && t.uid !== u.speared) { const e = unitByUid(st, u.speared); fail(`${u.id} was stopped by ${e ? e.id + "'s" : "a"} set spear: it may attack only ${e ? e.id : "that spearman"} this turn.`); }
+  }
+  /** v3.11 Trample (6.11, HC brace benefit): `u`'s adjacent melee attack aimed at braced Heavy Cavalry `t` has just landed.
+      The first such attack each enemy turn: if `t` survives, `u` takes trampleDamagePct of t's Strength (flat, no dice,
+      not reduced) and, if it survives, the two swap hexes; both arrive (set spear and Marks apply). Never swaps a holder
+      or onto or off a flag hex. The fort: none against a holder's attack from its flag, and the Trample isn't used up. */
+  function trampleCheck(st, u, t, d) {
+    if (!sw(st, "cavalry") || !t.braced || card(st, t).brace !== "trample" || t.trampleUsed || d !== 1 || card(st, u).range !== 1 || t.hp <= 0 || u.hp <= 0) return "";
+    if (fortAttack(st, u, u.hex)) { note(st, { trample: { by: t.uid, fort: true } }); return `; no Trample (${u.id} attacks from its own flag)`; }
+    const G = fieldOf(st), amount = half(card(st, t).str * (st.rs.game.trampleDamagePct || 0) / 100);
+    t.trampleUsed = true;
+    const pooled = hurt(st, u, amount);
+    let msg = `; ${t.id} tramples ${u.id} for ${fmt(amount)}${pooled} (${u.id} HP ${fmt(Math.max(u.hp, 0))})`;
+    const fact = { by: t.uid, amount, removed: u.hp <= 0, swap: null };
+    if (u.hp <= 0) { note(st, { trample: fact }); return msg + ` — ${u.id} REMOVED; no swap`; }
+    if (isHolder(st, u) || G.onFlag(u.hex) || G.onFlag(t.hex)) { note(st, { trample: fact }); return msg + `; no swap (Trample never moves a flag holder)`; }
+    const uh = u.hex, th = t.hex;
+    u.hex = th; t.hex = uh;
+    fact.swap = { attackerTo: th, cavalryTo: uh };
+    msg += `; they swap: ${u.id} to ${th}, ${t.id} to ${uh}`;
+    // Both arrive (6.11): the attacker counts as entering its new hex (a Mark stops it; set spear), and the HC too.
+    const z = zoneFor(st, u.team);
+    if (z.has(th) && !slips(st, u)) u.zmode = !u.zmode || u.zmode === "free" ? "entered" : "shifted";
+    if (u.hp > 0) msg += spikeCheck(st, u, th, uh);
+    if (t.hp > 0) msg += spikeCheck(st, t, uh, th);
+    note(st, { trample: fact });
+    return msg;
+  }
+  /** v3.11: parry against `u`'s hit on `x` (the aimed unit `t`): the fort (4.5) and the one-reactor rule (1.12). Returns
+      true when the parry must be skipped without being used up. */
+  /** v3.11: what Trample would do if `u`'s normal attack on `t` left it standing, for the attack preview: null (none),
+      { fort: true } (the fort blocks it), or { by, amount, swap: { attackerTo, cavalryTo } | null, removes }. */
+  function tramplePreview(st, u, t) {
+    if (!sw(st, "cavalry") || !t.braced || card(st, t).brace !== "trample" || t.trampleUsed || fieldOf(st).dist(u.hex, t.hex) !== 1 || card(st, u).range !== 1) return null;
+    if (fortAttack(st, u, u.hex)) return { fort: true };
+    const G = fieldOf(st), amount = half(card(st, t).str * (st.rs.game.trampleDamagePct || 0) / 100), removes = amount >= effHp(st, u) - EPS;
+    const swap = removes || isHolder(st, u) || G.onFlag(u.hex) || G.onFlag(t.hex) ? null : { attackerTo: t.hex, cavalryTo: u.hex };
+    return { by: t.uid, amount, swap, removes };
+  }
+  const parrySkip = (st, u, x, t) => (sw(st, "aimedReacts") && x !== t) || fortAttack(st, u, u.hex);
+
   function doAttack(st, u, t, roll) {
     if (t.team === u.team) fail("Cannot attack a friendly unit.");
+    spearLimit(st, u, t);
     const d = fieldOf(st).dist(u.hex, t.hex);
     if (u.sp === "warm") fail(`${u.id} warmed up its special this turn: no attack until it fires.`);   // v3.7 (6.16)
     if (!canAttackFrom(st, u, u.hex, t)) fail(card(st, u).reload && u.attackedLast ? `${u.id} is reloading this turn.` : `${u.id} at ${u.hex} cannot attack ${t.id} at ${t.hex}.`);
@@ -776,7 +970,9 @@
     note(st, { str: card(st, u).str, parts: parts.slice(), value, die, roll: rollPct(st, die), dmg, reach: card(st, u).trait === "reach" && d === 2 });
     const pooled = hurt(st, t, dmg);
     let msg = `${u.id} (${u.hex}) attacks ${t.id} (${t.hex}${wasHolder ? ", holding the flag" : ""}): ${parts.join(", ")} = ${fmt(value)}; ${sw(st, "dice2d6") ? "dice" : "die"} ${die} → ${fmt(dmg)} damage${pooled}; ${t.id} HP ${fmt(Math.max(t.hp, 0))}`;
-    if (t.braced && card(st, t).brace === "parry" && d === 1) {
+    const fortNoParry = t.braced && card(st, t).brace === "parry" && d === 1 && fortAttack(st, u, u.hex);   // v3.11 the fort
+    if (fortNoParry) { msg += `; no parry (${u.id} attacks from its own flag)`; note(st, { parry: { by: t.uid, fort: true } }); }
+    else if (t.braced && card(st, t).brace === "parry" && d === 1) {
       if (sw(st, "parryFirstOnly") && t.parryUsed) msg += `; no parry (${t.id} has already parried this turn)`;   // v3.2
       else if (sw(st, "parryNeedsSurvivor") && t.hp <= 0) msg += `; no parry (${t.id} did not survive the hit)`;  // v3.2
       else {
@@ -788,7 +984,8 @@
     }
     // v3.2 (Game Laws 6.3): the first adjacent attack on a braced unit each enemy turn uses up its parry. A Ranged shot
     // or a Reach attack from 2 hexes never uses it, since it could never be parried (the Editor, 17 Nov, F19).
-    if (sw(st, "parryFirstOnly") && t.braced && d === 1) t.parryUsed = true;
+    if (sw(st, "parryFirstOnly") && t.braced && d === 1 && !fortNoParry) t.parryUsed = true;   // v3.11: a parry the fort blocks isn't used up
+    msg += trampleCheck(st, u, t, d);   // v3.11 (6.11)
     if (t.hp <= 0) {
       msg += ` — ${t.id} REMOVED`;
       const holdsOwnFlag = sw(st, "holderHoldsHex") && isHolder(st, u);   // v3.1 (E1 fix): a holder never leaves its flag to take a hex
@@ -796,6 +993,7 @@
         const was = u.hex;
         u.hex = t.hex; msg += `; ${u.id} takes ${t.hex}`; note(st, { take: t.hex });
         if (st.rs.switches.captureTriggersSpike) msg += spikeCheck(st, u, u.hex, was);
+        msg += pursuitCheck(st, u, was, u.hex);   // v3.11 (6.12): taking a hex after a kill counts as leaving
       }
     }
     // v3.3 Evade: a Light unit whose adjacent attack left the target standing may step away instead of ending its turn.
@@ -825,6 +1023,7 @@
     return { value: v, parts };
   }
   function doPull(st, u, roll) {
+    if (mounted(st, u) && u.speared) fail(`${u.id} was stopped by a set spear: no pull this turn.`);   // v3.11 (6.15)
     if (pullReloading(st, u)) fail(`${u.id} is reloading this turn.`);
     if (u.sp === "warm") fail(`${u.id} warmed up its special this turn: no pull (a pull counts as an attack).`);   // v3.7 (6.16, F8)
     if (!canPullFrom(st, u, u.hex)) fail(`${u.id} is not next to the enemy flag.`);
@@ -846,6 +1045,7 @@
     spend(st, u, st.rs.game.braceCost);
     u.done = true; u.braced = true; u.spikeUsed = false;
     if (sw(st, "parryFirstOnly")) u.parryUsed = false;   // v3.2: a fresh brace has its parry ready
+    if (sw(st, "cavalry")) { u.trampleUsed = false; u.pursuitUsed = false; }   // v3.11: and its Trample or Pursuit
     log(st, `${u.id} braces at ${u.hex}`, "brace");
   }
 
@@ -854,15 +1054,17 @@
      sets never see it): "unused"; "warm" (warmed up this turn: no attack, pull or brace for the rest of it; shown as
      Warming up through the enemy's turn); "charged" (its next turn: it may fire now, or it lapses back to unused when the
      turn ends); "used". The board and the brains read these; nothing keeps its own copy. */
-  const SPECIAL_NAMES = { arcHit: "Arc Hit", pickOff: "Pick Off", bullseye: "Bullseye", arrowStorm: "Arrow Storm", skewer: "Skewer", javelin: "Javelin" };
+  const SPECIAL_NAMES = { arcHit: "Arc Hit", pickOff: "Pick Off", bullseye: "Bullseye", arrowStorm: "Arrow Storm", skewer: "Skewer", javelin: "Javelin", charge: "Charge", breakaway: "Breakaway" };
   /** The unit's special kind under this rule set, or null (no specials switch, or no special on its card). */
-  const specialOf = (st, u) => (sw(st, "specials") && card(st, u).special) || null;
+  const specialOf = (st, u) => { const k = (sw(st, "specials") && card(st, u).special) || null; return k && (k === "charge" || k === "breakaway") && !sw(st, "cavalry") ? null : k; };   // v3.11: the rides need the cavalry rules
   const specialName = (kind) => SPECIAL_NAMES[kind] || kind;
   const specNums = (st, kind) => (st.rs.specials && st.rs.specials[kind]) || {};
   /** Can `u`'s special take `t` as its target from where `u` stands (state and costs aside)? */
   function specialCanTarget(st, u, t) {
     const kind = specialOf(st, u);
     if (!kind || !t || t.hp <= 0 || t.team === u.team || fieldOf(st).onFlag(t.hex)) return false;   // no special on a flag hex (F8)
+    if (kind === "charge") return chargeRides(st, u).some((r) => r.targets.some((x) => x.target === t.uid));   // v3.11: from some legal ride end
+    if (kind === "breakaway") return !breakawayPlan(st, u, [], t).why;
     const d = fieldOf(st).dist(u.hex, t.hex);
     if (kind === "arcHit" || kind === "pickOff" || kind === "skewer") return d === 1;
     if (kind === "bullseye" || kind === "arrowStorm") return canAttackFrom(st, u, u.hex, t);
@@ -885,8 +1087,9 @@
       hpBefore: effHp(st, t), kills: dmg >= effHp(st, t) - EPS, why: (opt && opt.why) || null };
   }
   /** Every hit a special would make on target `t` now, primary first: the exact numbers the engine will deal. */
-  function specialHits(st, u, t) {
+  function specialHits(st, u, t, a) {
     const kind = specialOf(st, u), n = specNums(st, kind), out = [];
+    if (kind === "charge" || kind === "breakaway") { const p = ridePreview(st, u, t, a); return p ? p.hits : []; }   // v3.11: `a` = the action's from or taps
     if (kind === "arcHit") {
       const arc = fieldOf(st).arcOf(u.hex, t.hex);
       out.push(specialHit(st, u, t, n.mult));
@@ -937,6 +1140,9 @@
     const c = st.rs.game.attackCost;
     if (u.stam + EPS < c) return "Not enough Stamina";
     if (st.cmd + EPS < c) return "Not enough Command";   // Brief 026
+    if (u.speared && !alive(st).some((t) => t.uid === u.speared)) return "Stopped by a set spear";
+    const kind = specialOf(st, u);
+    if (kind === "charge") return chargeRides(st, u).some((r) => r.targets.length) ? null : "No target in reach";   // v3.11: computed once
     if (!alive(st).some((t) => specialCanTarget(st, u, t))) return "No target in reach";
     return null;
   }
@@ -949,7 +1155,8 @@
     note(st, { special: specialName(specialOf(st, u)), warm: true });
     log(st, `${u.id} warms up ${specialName(specialOf(st, u))} at ${u.hex}${again ? " (again)" : ""}.`, "special");
   }
-  function doSpecial(st, u, t) {
+  function doSpecial(st, u, t, action) {
+    if (rideKind(st, u)) return doRide(st, u, t, action || {});   // v3.11: Charge and Breakaway
     const kind = specialOf(st, u), why = fireBlock(st, u);
     if (why) fail(`${u.id} cannot fire: ${why}.`);
     if (!specialCanTarget(st, u, t)) fail(`${u.id}'s ${specialName(kind)} cannot target ${t.id} at ${t.hex}.`);
@@ -970,6 +1177,7 @@
     for (const h of hits) {
       const x = unitByUid(st, h.uid);
       if (!(x.braced && card(st, x).brace === "parry" && fieldOf(st).dist(u.hex, x.hex) === 1)) continue;
+      if (parrySkip(st, u, x, t)) { if (x === t) msg += `; no parry (${u.id} attacks from its own flag)`; continue; }   // v3.11: not used up
       if (!parried && u.hp > 0 && !(sw(st, "parryFirstOnly") && x.parryUsed) && !(sw(st, "parryNeedsSurvivor") && x.hp <= 0)) {
         const pd = parryAmount(st, u), pp = hurt(st, u, pd);
         parried = true;
@@ -978,11 +1186,13 @@
       }
       if (sw(st, "parryFirstOnly")) x.parryUsed = true;
     }
+    msg += trampleCheck(st, u, t, d);   // v3.11: only the aimed unit can Trample (1.12)
     // Taking the hex: Pick Off only, as any adjacent melee kill (3.6); Arc Hit and Skewer never step in (6.17).
     if (kind === "pickOff" && t.hp <= 0 && d === 1 && u.hp > 0 && !(sw(st, "holderHoldsHex") && isHolder(st, u))) {
       const was = u.hex;
       u.hex = t.hex; msg += `; ${u.id} takes ${t.hex}`; note(st, { take: t.hex });
       if (st.rs.switches.captureTriggersSpike) msg += spikeCheck(st, u, u.hex, was);
+      msg += pursuitCheck(st, u, was, u.hex);   // v3.11
     }
     // Evade (6.5): a Light unit after an adjacent special that leaves its target standing.
     if (sw(st, "evade") && card(st, u).evade && d === 1 && t.hp > 0 && u.hp > 0) {
@@ -993,14 +1203,15 @@
     return { hits: hits.map((h) => ({ uid: h.uid, dmg: h.dmg })) };
   }
   /** Everything the board shows about firing at `t` now: the hits (exact), the arc, parry and taking the hex. */
-  function specialPreview(st, u, t) {
+  function specialPreview(st, u, t, a) {
+    if (rideKind(st, u)) return ridePreview(st, u, t, a);   // v3.11: Charge (a.from) and Breakaway (a.taps)
     const kind = specialOf(st, u);
     if (!kind || !specialCanTarget(st, u, t)) return null;
     const hits = specialHits(st, u, t), d = fieldOf(st).dist(u.hex, t.hex);
     // Brief 026 (F026-1): the same choice as doSpecial's parry loop: the first braced Heavy Melee hit in order that can
     // parry, skipping one already used (v3.2) and, under parryNeedsSurvivor, one its own hit removes. Display only.
     const parryHit = hits.find((h) => { const x = unitByUid(st, h.uid);
-      return x.braced && card(st, x).brace === "parry" && fieldOf(st).dist(u.hex, x.hex) === 1 && !(sw(st, "parryFirstOnly") && x.parryUsed) && !(sw(st, "parryNeedsSurvivor") && h.kills); });
+      return x.braced && card(st, x).brace === "parry" && fieldOf(st).dist(u.hex, x.hex) === 1 && !parrySkip(st, u, x, t) && !(sw(st, "parryFirstOnly") && x.parryUsed) && !(sw(st, "parryNeedsSurvivor") && h.kills); });   // v3.11: the aimed unit only, never against the fort
     const parryFrom = parryHit ? unitByUid(st, parryHit.uid) : null;
     const n = specNums(st, kind);
     return { kind, name: specialName(kind), target: t.uid, hits, arc: kind === "arcHit" ? fieldOf(st).arcOf(u.hex, t.hex) : null,
@@ -1015,10 +1226,305 @@
     return u.sp === "used" ? "Used" : u.sp === "warm" ? "Warming up" : u.sp === "charged" ? "Charged" : "Unused";
   }
 
+  // ---------- Charge and Breakaway (v3.11, Brief 012 §9-10; switch cavalry) ----------
+  /* Both are rides: a move along a path, then a strike, committed as one action. Legality, the path, the landing and every
+     preview come from the functions here, which play the ride on a scratch copy exactly as the real action walks it (the
+     same walkPath as a move: Vault, Marks, set spear, Pursuit, tackle, cap, Stamina and Command), so the board, the bots
+     and a replay always agree (decision I). The strike's cost is always kept back. */
+  const RIDE_KINDS = ["charge", "breakaway"];
+  const rideKind = (st, u) => { const k = specialOf(st, u); return k && RIDE_KINDS.includes(k) ? k : null; };
+  /** Walks `path` (the hexes after u's own) on a scratch copy as the ride would: { s, su, r }, or null if the walk is
+      illegal (a step it can't take, or more than its Stamina, Command or cap). */
+  function rideScratch(st, u, path, dst, opt) {
+    const s = cloneLite(st), su = unitByUid(s, u.uid);
+    if (!path.length) return { s, su, r: { walked: [], end: su.hex, events: [], cost: 0, steps: 0, removed: false, vaulted: [], msg: "", stopped: false, mark: false, tackle: false } };
+    try { return { s, su, r: walkPath(s, su, path, dst, Object.assign({ ride: true }, opt || {})) }; } catch (e) { if (!e.illegal) throw e; return null; }
+  }
+  const keepsStrike = (s, su) => su.stam + EPS >= s.rs.game.attackCost && s.cmd + EPS >= s.rs.game.attackCost;
+  /** The enemies a rider standing where the ride ended may strike (any enemy next to it; never one on a flag hex; a rider
+      that arrived on a live spear this turn: that spearman only, 6.15). Read on the ride's scratch copy. */
+  function rideTargets(s, su) {
+    const G = fieldOf(s);
+    return alive(s).filter((t) => t.team !== su.team && G.dist(t.hex, su.hex) === 1 && !G.onFlag(t.hex) && !(su.speared && t.uid !== su.speared));
+  }
+  /** Why a ride end offers no strike (for the preview). */
+  function noStrikeWhy(s, su) {
+    if (su.hp <= 0) return "Pursuit removes it on the way";
+    if (su.speared) { const e = unitByUid(s, su.speared); return e && isHolder(s, e) ? `Stopped by ${e.id}'s set spear: the only strike would be the flag holder` : `Stopped by a set spear: it may strike only ${e ? e.id : "the spearman"}`; }
+    return "No enemy next to it";
+  }
+  /** The six straight lines out of u's hex, each up to chargeMaxHexes hexes on the field. */
+  function chargeLines(st, u) {
+    const G = fieldOf(st), max = st.rs.game.chargeMaxHexes || 3, out = [];
+    for (const n of G.NBRS[u.hex]) {
+      const line = [n];
+      while (line.length < max) { const nx = G.hexBehind(line.length > 1 ? line[line.length - 2] : u.hex, line[line.length - 1]); if (!nx || !G.CELLSET.has(nx)) break; line.push(nx); }
+      out.push(line);
+    }
+    return out;
+  }
+  /** Every hex a Charge can end on now (§9), the standing start first, then each line from the hex nearest:
+      [{ from, hexes, path, line (the hex before `from`, for head-on), stop: 'mark'|'spear'|null, removed, cost, tackle,
+         targets: [{ target, headOn, mult }], why }]. A hex the HC can't reach or afford with the strike kept back isn't
+      listed; a hex it reaches with no legal strike is listed with no targets and why (the board leaves it unlit). */
+  function chargeRides(st, u) {
+    const g = st.rs.game, G = fieldOf(st), out = [];
+    if (u.hp <= 0) return out;
+    const add = (k, path, prev, scr) => {
+      const { s, su, r } = scr;
+      const stop = r.stopped ? "spear" : k > 0 && r.mark ? "mark" : null;
+      const targets = su.hp > 0 ? rideTargets(s, su).map((t) => {
+        const headOn = k > 0 && G.hexBehind(prev, su.hex) === t.hex;
+        return { target: t.uid, headOn, mult: 1 + (g.chargePerHex || 0) * k + (headOn ? g.chargeHeadOn || 0 : 0) };
+      }) : [];
+      out.push({ from: su.hex, hexes: k, path: [u.hex].concat(path), prev, stop, removed: su.hp <= 0, cost: r.cost, tackle: !!r.tackle, targets, why: targets.length ? null : noStrikeWhy(s, su) });
+    };
+    add(0, [], null, rideScratch(st, u, [], u.hex));
+    if (u.speared) return out;   // stopped by a set spear: a standing Charge only
+    const V = vaultMap(st, u);
+    for (const line of chargeLines(st, u)) {
+      for (let k = 1; k <= line.length; k++) {
+        const h = line[k - 1];
+        if (V.over(h)) continue;   // ridden over (Vault): never an end
+        if (!V.stand(h)) break;    // Anti-Cavalry, Cavalry, a flag or a closed ring hex ends the line
+        const scr = rideScratch(st, u, line.slice(0, k), h);
+        if (!scr || scr.r.end !== h || !keepsStrike(scr.s, scr.su)) break;   // beyond a stop, or not affordable with the strike
+        add(k, line.slice(0, k), k > 1 ? line[k - 2] : u.hex, scr);
+        if (scr.r.removed || scr.r.stopped || scr.r.mark) break;   // a Mark or a spear stops the ride (§9)
+      }
+    }
+    return out;
+  }
+  /** Breakaway's hits on the units it rides over (§10): each enemy tapped takes ×1 as the rider passes, the normal
+      adjacent hit counted from the last hex before it on the path that was empty when the ride began (Dodge room and
+      Support from there), no dice; none reacts or loses its parry. Returns the hook walkPath calls at each hex. */
+  function breakawayHook(st, u, overHexes, hits) {
+    let lastEmpty = u.hex;
+    return (s, su, prev, h, over) => {
+      if (!over) { lastEmpty = h; return ""; }
+      if (!overHexes.has(h)) return "";
+      const x = alive(s).find((e) => e.hex === h && e.team !== su.team);
+      if (!x) return "";
+      const here = su.hex; su.hex = lastEmpty;
+      const hit = specialHit(s, su, x, specNums(s, "breakaway").mult || 1, { reach: false, why: `ridden over, counted from ${lastEmpty}` });
+      su.hex = here;
+      hurt(s, x, hit.dmg);
+      hit.from = lastEmpty; hits.push(hit);
+      return `; rides over ${x.id} (${h}): ${hit.parts.join(", ")} = ${fmt(hit.value)}; no dice${hit.dodge ? `, Dodge ${hit.dodge}%` : ""}; ×${fmt(hit.mult)} → ${fmt(hit.dmg)} damage; ${x.id} HP ${fmt(Math.max(x.hp, 0))}` + (x.hp <= 0 ? ` — ${x.id} REMOVED` : "");
+    };
+  }
+  /** Breakaway's ride (§10): fills the path through `taps` in order (enemies ridden over and empty waypoints) and lands
+      next to `t`, chosen as any route is: cheapest (Stamina, then cap, then Command), then fewer dangers, then the fixed
+      default direction (2.11). The path never rides over an enemy that wasn't tapped; friends are vaulted freely.
+      Returns { path: [u.hex, ..., landing], landing, over: [uids], steps, cost, tackle, events, removed, s, su, rideHits }
+      (the scratch copy after the ride, before the strike), or { why }. */
+  function breakawayPlan(st, u, taps, t) {
+    const G = fieldOf(st), g = st.rs.game, c = card(st, u), max = g.breakawayMaxTargets || 3;
+    taps = taps || [];
+    if (!Array.isArray(taps)) return { why: "Taps must be a list of hexes" };
+    if (!t || t.hp <= 0 || t.team === u.team) return { why: "No such target" };
+    if (G.onFlag(t.hex)) return { why: "Never a flag holder" };
+    const V = vaultMap(st, u), over = [], overHexes = new Set();
+    for (const h of taps) {
+      if (!G.CELLSET.has(h)) return { why: `${h} is not on the field` };
+      if (h === t.hex) return { why: `${t.id} is the strike: it can't be ridden over too` };
+      const e = alive(st).find((x) => x.hex === h && x !== u);
+      if (e && e.team !== u.team) {
+        if (overHexes.has(h)) return { why: `${e.id} is already tapped: each enemy is hit once` };
+        if (G.onFlag(h)) return { why: "Never a flag holder" };
+        if (!vaultableUnit(st, e)) return { why: `${e.id} can only be the strike: Cavalry and Anti-Cavalry are never ridden over` };
+        if (!V.over(h)) return { why: `${e.id} stands next to a live spear: it can't be ridden over` };
+        overHexes.add(h); over.push(e.uid);
+      } else if (e || !V.stand(h)) return { why: `${h} can't be tapped: tap enemies and empty hexes` };
+    }
+    if (over.length > max - 1) return { why: `At most ${max - 1} ridden over, plus the strike` };
+    if (u.speared && taps.length) return { why: `${u.id} was stopped by a set spear: it may only strike from where it stands` };
+    const budget = Math.min(u.stam, st.cmd) - g.attackCost, capLeft = capOf(st, u) - u.moved;
+    const maxSteps = u.speared ? 0 : Math.max(0, Math.min(capLeft, Math.floor(budget / c.hexCost + EPS)));
+    const spears = u.spearTaken ? [] : liveSpears(st, u);
+    const arrives = (h, n) => spears.some((e) => G.dist(e.hex, n) === 1 && G.dist(e.hex, h) !== 1);
+    const landing = new Set(G.NBRS[t.hex].filter((h) => V.stand(h)));
+    const n = taps.length;
+    // One step from h (tap index i) onto nx: the new index, or -1 if not allowed. A hex where the rider arrives on a
+    // live spear stops it, so it can only be the landing (terminal).
+    const step = (h, i, nx) => {
+      const enemy = V.occ.has(nx) && V.occ.get(nx).team !== u.team;
+      if (enemy) return i < n && taps[i] === nx ? i + 1 : -1;      // only the next tapped enemy is ridden over
+      if (V.over(nx)) return i;                                     // a friend: vaulted freely
+      if (!V.stand(nx)) return -1;
+      const ni = i < n && taps[i] === nx ? i + 1 : i;
+      if (arrives(h, nx)) return ni === n && landing.has(nx) ? ni + 0.5 : -1;   // terminal
+      return ni;
+    };
+    // Fewest steps to each landing (breadth first over (previous hex, hex, tap index)).
+    const best = {}, q = [[null, u.hex, 0, 0]], seen = new Set([`|${u.hex}|0`]);
+    while (q.length) {
+      const [pv, h, i, d] = q.shift();
+      const term = i % 1 !== 0, ii = Math.floor(i);
+      if (ii === n && landing.has(h) && best[h] === undefined) best[h] = d;
+      if (term || d >= maxSteps) continue;
+      for (const nx of G.NBRS[h]) {
+        const ni = step(h, ii, nx);
+        if (ni < 0) continue;
+        const key = `${h}|${nx}|${ni}`;
+        if (seen.has(key)) continue;
+        seen.add(key); q.push([h, nx, ni, d + 1]);
+      }
+    }
+    if (u.hex && landing.size === 0 && G.dist(u.hex, t.hex) !== 1) return { why: `No hex next to ${t.id} where it can land` };
+    // Rank the landings: Stamina, then cap, then Command (2.11 rule 1).
+    const tiers = Object.keys(best).map((L) => {
+      const tk = tackleApplies(st, u, u.hex, L), cost = best[L] * c.hexCost + (tk ? tackleCostFor(st, u) : 0), hexes = best[L] + (tk ? tackleHexes(st) : 0);
+      return { L, steps: best[L], cost, hexes, tk };
+    }).filter((x) => x.cost <= budget + EPS && x.hexes <= capLeft).sort((a, b) => (a.cost - b.cost) || (a.hexes - b.hexes));
+    if (G.dist(u.hex, t.hex) === 1 && !taps.length && !tiers.some((x) => x.L === u.hex)) tiers.unshift({ L: u.hex, steps: 0, cost: 0, hexes: 0, tk: false });
+    if (!tiers.length) return { why: `${t.id} is out of reach with the strike kept back` };
+    const lb = (h, i, L) => { let d = 0, at = h; for (let j = i; j < n; j++) { d += G.dist(at, taps[j]); at = taps[j]; } return d + G.dist(at, L); };
+    const pathsTo = (L, S) => {
+      const out = [], path = [u.hex];
+      (function dfs(h, i, r) {
+        if (r === 0) { if (i === n && h === L) out.push(path.slice()); return; }
+        if (lb(h, i, L) > r) return;
+        for (const nx of G.NBRS[h]) {
+          const ni = step(h, i, nx);
+          if (ni < 0) continue;
+          if (ni % 1 !== 0) { if (r === 1 && nx === L) { path.push(nx); out.push(path.slice()); path.pop(); } continue; }
+          path.push(nx); dfs(nx, ni, r - 1); path.pop();
+        }
+      })(u.hex, 0, S);
+      return out;
+    };
+    let i0 = 0;
+    while (i0 < tiers.length) {
+      const tier = tiers.filter((x) => x.cost === tiers[i0].cost && x.hexes === tiers[i0].hexes);
+      i0 += tier.length;
+      const cands = [];
+      for (const x of tier) for (const p of pathsTo(x.L, x.steps)) {
+        const rideHits = [];
+        const scr = rideScratch(st, u, p.slice(1), x.L, { onStep: breakawayHook(st, u, overHexes, rideHits) });
+        if (!scr || (scr.su.hp > 0 && scr.r.end !== x.L)) continue;
+        if (scr.su.hp > 0 && scr.su.speared && scr.su.speared !== t.uid) continue;   // a spear would leave only another target
+        if (scr.su.hp > 0 && !keepsStrike(scr.s, scr.su)) continue;
+        cands.push({ path: p, landing: x.L, steps: x.steps, cost: scr.r.cost, tackle: !!scr.r.tackle, events: scr.r.events, removed: scr.su.hp <= 0, s: scr.s, su: scr.su, rideHits, over: over.slice() });
+      }
+      if (!cands.length) continue;
+      const dangers = (r) => r.events.filter((e) => e.type === "mark" || e.type === "spear" || e.type === "pursuit").length;
+      cands.sort((a, b) => (dangers(a) - dangers(b)) || dirCompare(st, u, a.path.slice(1), b.path.slice(1)));
+      return cands[0];
+    }
+    return { why: `No hex next to ${t.id} where it can land` };
+  }
+  /** The strike that ends a ride, on `st` with `u` where the ride ended (§9, §10): ×mult on the normal hit, no dice; the
+      aimed unit may react (parry, Trample: 1.12); a kill takes the hex (3.6); Light Cavalry may Evade after a strike that
+      leaves its target standing (6.5). Returns the log text. */
+  function rideStrike(st, u, t, mult, why) {
+    const G = fieldOf(st);
+    spend(st, u, st.rs.game.attackCost);
+    u.done = true; u.attackedThis = true;
+    const h = specialHit(st, u, t, mult, { why });
+    hurt(st, t, h.dmg);
+    let msg = `; strikes ${t.id} (${t.hex}): ${h.parts.join(", ")} = ${fmt(h.value)}; no dice${h.dodge ? `, Dodge ${h.dodge}%` : ""}; ×${fmt(h.mult)} → ${fmt(h.dmg)} damage; ${t.id} HP ${fmt(Math.max(t.hp, 0))}` + (t.hp <= 0 ? ` — ${t.id} REMOVED` : "");
+    if (t.braced && card(st, t).brace === "parry") {
+      if (sw(st, "parryFirstOnly") && t.parryUsed) msg += `; no parry (${t.id} has already parried this turn)`;
+      else if (sw(st, "parryNeedsSurvivor") && t.hp <= 0) msg += `; no parry (${t.id} did not survive the hit)`;
+      else { const pd = parryAmount(st, u), pp = hurt(st, u, pd); note(st, { parry: { amount: pd, by: t.uid, removed: u.hp <= 0 } }); msg += `; ${t.id} parries for ${fmt(pd)}${pp} (${u.id} HP ${fmt(Math.max(u.hp, 0))})` + (u.hp <= 0 ? ` — ${u.id} REMOVED` : ""); }
+      if (sw(st, "parryFirstOnly")) t.parryUsed = true;
+    } else if (sw(st, "parryFirstOnly") && t.braced) t.parryUsed = true;
+    msg += trampleCheck(st, u, t, 1);
+    if (t.hp <= 0 && u.hp > 0 && G.dist(u.hex, t.hex) === 1) {
+      const was = u.hex;
+      u.hex = t.hex; msg += `; ${u.id} takes ${t.hex}`; note(st, { take: t.hex });
+      if (st.rs.switches.captureTriggersSpike) msg += spikeCheck(st, u, u.hex, was);
+      msg += pursuitCheck(st, u, was, u.hex);
+    }
+    if (sw(st, "evade") && card(st, u).evade && t.hp > 0 && u.hp > 0 && G.dist(u.hex, t.hex) === 1) {
+      u.done = false; u.evadeFrom = t.uid; u.evadeMoved = false;
+      msg += `; ${u.id} may evade`; note(st, { mayEvade: true });
+    }
+    return { msg, hit: h };
+  }
+  /** One entry per enemy the ride can strike now, for the board's target list: Charge, the ride end with the highest
+      multiplier (then the fewest hexes, then the order chargeRides lists them); Breakaway, the ride with no taps. Every
+      other ride stays open to the player (chargeRides, breakawayPlan). */
+  function rideTargetsNow(st, u) {
+    const kind = rideKind(st, u), out = [];
+    if (kind === "charge") {
+      const best = {};
+      for (const r of chargeRides(st, u)) for (const x of r.targets) if (!best[x.target] || x.mult > best[x.target].mult + EPS) best[x.target] = { from: r.from, mult: x.mult };
+      for (const t of alive(st)) if (best[t.uid]) { const p = ridePreview(st, u, t, { from: best[t.uid].from }); if (p) out.push(p); }
+    } else for (const t of alive(st)) { if (t.team === u.team) continue; const p = ridePreview(st, u, t, { taps: [] }); if (p) out.push(p); }
+    return out;
+  }
+  /** Fires Charge or Breakaway (the special action's `from` or `taps`). */
+  function doRide(st, u, t, action) {
+    const kind = rideKind(st, u), why = fireBlock(st, u);
+    if (why) fail(`${u.id} cannot fire: ${why}.`);
+    spearLimit(st, u, t);
+    const src = u.hex;
+    let msg, mult, strikeWhy = null, ride;
+    if (kind === "charge") {
+      const from = action.from === undefined || action.from === null ? u.hex : action.from;
+      const r = chargeRides(st, u).find((x) => x.from === from);
+      if (!r) fail(`${u.id}'s Charge can't end at ${from}.`);
+      const tg = r.targets.find((x) => x.target === t.uid);
+      if (!tg) fail(`${u.id}'s Charge from ${from} can't strike ${t.id}${r.why ? ": " + r.why : ""}.`);
+      mult = tg.mult;
+      strikeWhy = `${r.hexes} hex${r.hexes === 1 ? "" : "es"} ridden${tg.headOn ? ", head-on" : ""}: ×${fmt(mult)}`;
+      u.sp = "used";
+      const w = r.hexes ? walkPath(st, u, r.path.slice(1), from, { ride: true }) : null;
+      ride = { kind, path: r.path.slice(), from, hexes: r.hexes, headOn: tg.headOn, mult, stop: r.stop, tackle: r.tackle };
+      msg = `${u.id} (${src}) fires Charge` + (w ? `: rides ${w.msg.slice(u.id.length + 1)}` : " from where it stands");
+    } else {
+      const taps = action.taps || [];
+      const plan = breakawayPlan(st, u, taps, t);
+      if (plan.why) fail(`${u.id}'s Breakaway: ${plan.why}.`);
+      mult = specNums(st, "breakaway").mult || 1;
+      u.sp = "used";
+      const rideHits = [];
+      const w = plan.steps ? walkPath(st, u, plan.path.slice(1), plan.landing, { ride: true, onStep: breakawayHook(st, u, new Set(plan.over.map((x) => unitByUid(st, x).hex)), rideHits) }) : null;
+      ride = { kind, path: plan.path.slice(), taps: taps.slice(), landing: plan.landing, over: plan.over.slice(), overHits: rideHits.map((h) => ({ uid: h.uid, dmg: h.dmg, from: h.from })), tackle: plan.tackle };
+      msg = `${u.id} (${src}) fires Breakaway` + (w ? `: rides ${w.msg.slice(u.id.length + 1)}` : " from where it stands");
+    }
+    note(st, { special: specialName(kind), str: card(st, u).str, ride });
+    if (u.hp <= 0) { u.done = true; u.attackedThis = true; log(st, msg + "; no strike", "special"); return {}; }
+    const s = rideStrike(st, u, t, mult, strikeWhy);
+    note(st, { hits: [{ uid: s.hit.uid, dmg: s.hit.dmg, mult: s.hit.mult, value: s.hit.value, parts: s.hit.parts.slice() }].concat((ride.overHits || [])) });
+    log(st, msg + s.msg, "special");
+    return { hits: [{ uid: s.hit.uid, dmg: s.hit.dmg }] };
+  }
+  /** Everything the board and the bots read about one ride and its strike, before it is fired: the path, the end, the
+      multiplier and the exact hits (ridden over, then the strike), parry, Trample and taking the hex. `a` is the action's
+      `from` (Charge) or `taps` (Breakaway). Null when the ride or the strike isn't legal. */
+  function ridePreview(st, u, t, a) {
+    const kind = rideKind(st, u);
+    if (!kind || !t) return null;
+    let s, su, mult, base;
+    if (kind === "charge") {
+      const from = a && a.from !== undefined && a.from !== null ? a.from : u.hex;
+      const r = chargeRides(st, u).find((x) => x.from === from), tg = r && r.targets.find((x) => x.target === t.uid);
+      if (!tg) return null;
+      const scr = rideScratch(st, u, r.path.slice(1), from); s = scr.s; su = scr.su; mult = tg.mult;
+      base = { from, hexes: r.hexes, headOn: tg.headOn, path: r.path, stop: r.stop, tackle: r.tackle, cost: r.cost, rideHits: [] };
+    } else {
+      const plan = breakawayPlan(st, u, (a && a.taps) || [], t);
+      if (plan.why || plan.removed) return null;
+      s = plan.s; su = plan.su; mult = specNums(st, "breakaway").mult || 1;
+      base = { taps: ((a && a.taps) || []).slice(), landing: plan.landing, from: plan.landing, path: plan.path, over: plan.over, tackle: plan.tackle, cost: plan.cost, rideHits: plan.rideHits };
+    }
+    const st2 = unitByUid(s, t.uid);
+    if (!st2 || st2.hp <= 0) return null;
+    const strike = specialHit(s, su, st2, mult);
+    const parry = st2.braced && card(s, st2).brace === "parry" && !(sw(s, "parryFirstOnly") && st2.parryUsed) && !(sw(s, "parryNeedsSurvivor") && strike.kills) ? { by: st2.uid, amount: parryAmount(s, su), ifSurvives: sw(s, "parryNeedsSurvivor") } : null;
+    const trample = sw(s, "cavalry") && st2.braced && card(s, st2).brace === "trample" && !st2.trampleUsed && !strike.kills ? { by: st2.uid, amount: half(card(s, st2).str * (s.rs.game.trampleDamagePct || 0) / 100) } : null;
+    return Object.assign(base, { kind, name: specialName(kind), target: t.uid, mult, hits: [strike].concat(base.rideHits), strike,
+      parry, trample, capture: capturePreview(s, su, st2), evade: kind === "breakaway" ? evadePreview(s, su, st2) : null, nums: Object.assign({}, specNums(st, kind)) });
+  }
+
   // ---------- Turns and results ----------
   function startTurn(st, team) {
     st.toMove = team;
     if (sw(st, "spearOnArrival")) for (const u of alive(st)) u.spearTaken = false;   // v3.6: at most one set spear per unit per turn
+    if (sw(st, "cavalry")) for (const u of alive(st)) { u.pursuedTurn = false; u.speared = null; }   // v3.11: one Pursuit per unit per turn; a spear stop lasts the turn
     st.cmd = commandFor(st, team);
     for (const u of alive(st)) {
       if (u.team !== team) continue;
@@ -1028,6 +1534,7 @@
       u.braced = false; u.done = false; u.moved = 0; u.zmode = null; u.spikeUsed = false; u.tackled = false;
       u.attackedLast = !!u.attackedThis; u.attackedThis = false;
       if (sw(st, "parryFirstOnly")) u.parryUsed = false;   // v3.2: resets when this side's next turn begins
+      if (sw(st, "cavalry")) { u.trampleUsed = false; u.pursuitUsed = false; }   // v3.11: Trample and Pursuit come with the next brace
       if (sw(st, "evade")) { u.evadeFrom = null; u.evadeMoved = false; }
       if (u.sp === "warm") u.sp = "charged";   // v3.7: warmed last turn, it may fire now
     }
@@ -1155,6 +1662,7 @@
       if (!h) fail(`${u.id} has not been placed.`);
       if (!zone.has(h)) fail(`${h} is outside ${team === "N" ? "North" : "South"}'s deployment area.`);
       if (used.has(h)) fail(`Two units on ${h}.`);
+      if (mounted(st, u) && h === fieldOf(st).FLAG[team]) fail(`${u.id}: ${MOUNTED_FLAG}.`);   // v3.11 (4.2)
       used.add(h);
     }
     for (const u of st.units.filter((x) => x.team === team)) u.hex = placements[u.uid];
@@ -1225,7 +1733,7 @@
       case "special": {
         const t = unitByUid(st, action.target);
         if (!t || t.hp <= 0) fail("No such target.");
-        out = doSpecial(st, u, t); break;
+        out = doSpecial(st, u, t, action); break;
       }
       case "brace": doBrace(st, u); break;
       case "done": if (u.done) fail(`${u.id} has already ended its turn.`); u.done = true; if (u.evadeFrom) u.evadeFrom = null; log(st, `${u.id} ends its turn`, "done"); break;
@@ -1309,7 +1817,7 @@
         const cs = dieCases(st).map(([d, p]) => [applyDie(st, b.value, d, b.dodge), p]);
         attacks.push({ target: t.uid, value: b.value, dodge: b.dodge, parts: b.parts, detail: b.detail, low: cs[0][0], high: cs[cs.length - 1][0], cases: cs,
           killChance: cs.reduce((s2, [dm, p]) => s2 + (dm >= effHp(st, t) - 1e-9 ? p : 0), 0), pooled: isHolder(st, t), effHp: effHp(st, t), capture: isHolder(st, t) ? null : capturePreview(st, u, t),
-          evade: evadePreview(st, u, t) });
+          evade: evadePreview(st, u, t), trample: tramplePreview(st, u, t) });
       }
     }
     let pull = null;
@@ -1326,7 +1834,9 @@
     if (kind) {
       const fb = fireBlock(st, u);
       out.special = { kind, name: specialName(kind), state: specialState(st, u), warmup: !warmupBlock(st, u), warmupCost: g.warmupCost,
-        fire: !fb, targets: fb ? [] : alive(st).filter((t) => specialCanTarget(st, u, t)).map((t) => specialPreview(st, u, t)) };
+        fire: !fb, targets: fb ? [] : rideKind(st, u) ? rideTargetsNow(st, u) : alive(st).filter((t) => specialCanTarget(st, u, t)).map((t) => specialPreview(st, u, t)) };
+      // v3.11: Charge also lists every ride end (lit hexes, multipliers, why a hex stays unlit).
+      if (kind === "charge" && !fb) out.special.rides = chargeRides(st, u);
     }
     return out;
   }
@@ -1335,6 +1845,7 @@
       parried this turn), or {amount, ifSurvives} (ifSurvives: v3.2, it fires only if `t` survives the hit). */
   function parryPreview(st, u, t) {
     if (!(t.braced && card(st, t).brace === "parry" && fieldOf(st).dist(u.hex, t.hex) === 1)) return null;
+    if (fortAttack(st, u, u.hex)) return null;   // v3.11 the fort: no parry against a holder's attack (breakdown's detail.fort says why)
     if (sw(st, "parryFirstOnly") && t.parryUsed) return { used: true };
     return { amount: parryAmount(st, u), ifSurvives: sw(st, "parryNeedsSurvivor") };
   }
@@ -1419,7 +1930,8 @@
     const moving = st.phase === "play" && u.team === st.toMove;
     return { hp: hpShown(st, u), maxHp: u.maxHp, braced: !!u.braced, bracedLast: !!(moving && u.wasBraced && !u.braced), holder: isHolder(st, u), stamNow: moving ? u.stam : null, stamNext: nextStam,
       done: moving && u.done, reloading: !!(c.reload && (moving ? u.attackedLast : u.attackedThis)), zone: projects(st, u),
-      dodge: c.dodge && sw(st, "dodgeRoom") && u.hex ? dodgeRoom(st, u).pct : null, special: specialState(st, u), warming: u.sp === "warm" };
+      dodge: c.dodge && sw(st, "dodgeRoom") && u.hex ? dodgeRoom(st, u).pct : null, special: specialState(st, u), warming: u.sp === "warm",
+      pursued: !!(u.staminaMods && u.staminaMods.some((m) => m.effect === "pursued")) };   // v3.11: the Pursued chip (−1 Stamina next turn)
   }
 
   function zones(st) {
@@ -1432,6 +1944,6 @@
      saved matches. Code that works on a match reads the match's field instead: fieldOf(st). */
   const { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, flagBetween, arcOf, hexBehind, lineBetween } = LEGACY;
   const api = { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, deployZone, FIELDS, fieldOf, fieldFor, deployRadiusFor, matchSize, foeOf, clone, card, alive, unitByUid,
-    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, nextStamina, breakdown, applyDie, beingsLost, capOf, fmt, d6 };
+    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, chargeRides, breakawayPlan, ridePreview, rideTargetsNow, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, tramplePreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, staminaStack, nextStamina, breakdown, applyDie, beingsLost, capOf, fmt, d6 };
   if (typeof module !== "undefined") module.exports = api; else root.GGEngine = api;
 })(this);
