@@ -8,6 +8,7 @@ results/
   README.md       this file
   INDEX.md        one line per run, newest first, written automatically
   index.csv       the same list: id, date, version, kind, brief, tags, question, answer, path (more columns may follow)
+  nightly.csv     quiet nights ("no change, passed"), which have no run folder (Brief 016)
   v3.05.02/       runs grouped under the game version they tested
     2026-11-18_screen_lab-dry-run/
   pre-v3.05.00/   the studies from before the lab (data/sim_study6–10), moved as they were; see its README
@@ -19,7 +20,7 @@ results/
 - the kind (below);
 - the topic: the job order's `id`, lowercase with hyphens.
 
-A second run of the same thing on the same day gets `-2`, then `-3`. The version folder is the board's game version (`board/version.js`) when the run started.
+A second run of the same thing on the same day gets `-2`, then `-3`. The version folder is the board's game version when the run started, as stamped by `tools/stamp-version.js` (Brief 031): main's counted number, or a pull request's label `<version>+NNN` (for example `v3.20.01+029`, the version being main's at the last commit the branch contains), which never changes, so nothing needs refiling. The lab refuses to file results from an unstamped board. A build's branch never carries `INDEX.md` or `index.csv`: main's are rebuilt by the next results pull request.
 
 ## Kinds
 An open list: to add a kind, add a line here. No code refuses a kind it doesn't know.
@@ -28,7 +29,8 @@ An open list: to add a kind, add a line here. No code refuses a kind it doesn't 
 |---|---|
 | `screen` | A quick daytime look, up to about 200 games per side. Not enough to rule on (F23). |
 | `study` | A big run answering one question from a brief, usually overnight, 1,000+ games per side. |
-| `release` | A version's final exam: the baseline table at 1,000 games per format, newest rule set, default brain mirror. One per version. |
+| `release` | A version's final exam: the baseline table at 1,000 games per format, newest rule set, default brain mirror. One per version that changed a game file (Brief 031). |
+| `same` | A version on `main` whose games are the same as a filed release run (same game key, no new rules or brain): one line in `results/same.csv` and the index, `same games as <that version>`, linking to its run (Brief 031). |
 | `nightly` | The health check on `main`. When `main` hasn't changed since the last passing night, only an INDEX line ("no change, passed"). |
 | `experiment` | Anything else, including tests of the lab itself. |
 
@@ -43,14 +45,16 @@ What's kept: all of the above, in the repository, for good. Turn-by-turn logs ar
 ### Column meanings
 - `flag_damage_n` is the damage North did to South's flag (hits on South's holder count, as the tiebreak counts them, F20); `units_lost_n` is North's unit cap (UC) lost.
 - `winner` is N, S, `draw` or `unfinished`; `how` is the engine's own words ("KO", "TKO", "turn limit, more pull damage", ...).
-- `replay` opens that game on the live board, set up and playing. If a brain's settings were changed for the run (a sweep), the board can't replay it and the cell says so.
+- `replay` opens that game on the live board, set up and playing, including a brain's changed settings (Brief 019). If rule switches were changed for the run, the board can't replay it and the cell says so.
 - `a_side` is the side brain A played. `a_result` is `win`, `loss`, `win_tiebreak`, `loss_tiebreak`, `draw` from A's side.
 - The measures and their columns are listed in `sims/lab/measures.js`, each with a line saying what it counts.
+- `bot_pos_hist` and `bot_ms_hist` (Brief 037-2, part of `timing`): every bot side-turn of the game, in positions scored and in milliseconds, as a small histogram (`sims/lab/sideturn.js`: "index:count" pairs, 16 buckets per doubling, `z` for 0). Added after the old timing columns, which are unchanged. Runs before Brief 037-2 don't have them.
+- `tables/sideturn.csv` (Brief 037-2): per matchup, the side-turns the bots played and their median, 95th percentile and worst, in positions (the same on any machine) and milliseconds (the machine that ran it). Median and 95th from the histograms, within 2.2%; worst exact.
 
 ## How a run is made
 1. A **job order** (a small JSON file) goes in `studies/queue/`. The design chat writes them in briefs; Code writes them during a build.
 2. The **lab** (`.github/workflows/lab.yml`) plays it on GitHub: every night after `main`'s night checks, on demand ("Run workflow"), or in a pull request that adds a job order. It splits the games over up to 20 machines, merges them, writes the run folder and the INDEX line, and moves the job order to `studies/done/`.
-3. On `main`, the results reach `main` through an automatic pull request that may only change `results/` and `studies/`, and merges itself once the checks pass.
+3. On `main`, the results reach `main` through an automatic pull request that may only change `results/` and `studies/`, and merges itself once the checks pass. Its head branch is `lab/…`: it runs `checks` (once, its own run, when the lab's key is in use) and the status board, and no play link, night checks or lab run (Brief 027).
 
 ### A job order
 ```json
@@ -67,10 +71,10 @@ What's kept: all of the above, in the repository, for good. Turn-by-turn logs ar
   ]
 }
 ```
-- `a`, `b`: brain ids on the board. `id:key=value,...` changes a setting for a sweep (those games can't be replayed on the board).
+- `a`, `b`: brain ids on the board. `id:key=value,...` changes a setting for a sweep. Since Brief 019 the watch link carries the change (`n=brain7:stormLead=1`), so those games replay on the board too.
 - `format`: the board's format id (`blitz5`, `std7`). `mix`: the Teams screen's mix for both sides (`mixed` = the balanced lineup, `light`, `heavy`, `open` = the brain's own squad, `random`); `mix_a` / `mix_b` set one side.
 - Brain A plays each side and each move order equally, unless the matchup sets `a_side` or `first`.
-- `games` per matchup; `seed_from` (default 0) shifts the seeds. Seeds come from `tests/rng.js` (`lab:<order id>:<matchup name>`, game number), so the same order always plays the same games.
+- `games` per matchup; `seed_from` (default 0) shifts the seeds; `seed_as` (Brief 019) deals a matchup the seeds of another matchup name, so many matchups in one order can play the same deals. Seeds come from `tests/rng.js` (`lab:<order id>:<matchup name>`, game number), so the same order always plays the same games.
 - `measures`: names from `sims/lab/measures.js`, for the whole order or per matchup. `outcome` and `timing` are always collected. An unknown name is skipped and the summary says so.
 - Optional: `answer` (the one-line answer, if already known), `flags`, `seed_name`, and anything else (kept in `run.json` under `extra`).
 
@@ -80,3 +84,9 @@ Extend, never rename:
 - a new **measure**: an entry in `sims/lab/measures.js` (its columns join `games.csv` and it gets its own table);
 - a new **field** in `run.json` or a new **column** in `index.csv`: just write it; readers ignore what they don't know.
 - New formats (9v9), units (Cavalry), specials and brains need no change here: they're values in the core columns.
+
+## The index is rebuilt, never edited (Brief 016, F35)
+`INDEX.md` and `index.csv` are rebuilt from every run folder's `run.json` (and `nightly.csv`) each time the lab files a run: newest date first, then the run that finished last. Two results pull requests can then never leave a conflict that stays: when one falls behind `main`, the `results refresh` workflow (hourly, and on pushes to `main`) merges `main` into it and rebuilds both files (`node sims/lab/index.js --rebuild`). Don't edit either file by hand.
+
+## The Editor's own games (Brief 016)
+`node sims/lab/record.js data/human_records/*.json --out <file.csv>` runs copied match records through the same measures as lab games (see `data/human_records/README.md`).

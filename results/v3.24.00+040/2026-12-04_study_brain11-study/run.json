@@ -1,0 +1,96 @@
+{
+ "id": "2026-12-04_study_brain11-study",
+ "kind": "study",
+ "version": "v3.24.00+040",
+ "build": null,
+ "commit": "e9bf8e40e7d411a7c075ef62926fd8799fcb865d",
+ "brief": "040",
+ "question": "Brief 040 Measurements 2, 5 and 6 (v3.10, corrected threat reading, fortFlag 400): Brain 11 against Brain 10 at 1,000 games per format (sides and move order balanced; KO, TKO, tiebreak wins and draws apart), and Brain 11 mirrors against Brain 10 mirrors on the same deals at 1,000 games per format: the baseline table (turn-limit share, holder KO, pull KO, TKO, tiebreak wins, draws, pulls, first mover's share), holder sorties, and side-turn work.",
+ "tags": [
+  "brain11",
+  "brain10",
+  "study",
+  "v3.10",
+  "fort-flag",
+  "baseline",
+  "holder-sorties"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-04T12:36:57.000Z",
+ "finished": "2026-12-04T15:10:38.675Z",
+ "games": 6000,
+ "seed_from": "tests/rng.js lab:brain11-study:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "h2h5",
+    "a": "brain11",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "mirror5-brain10",
+    "a": "brain10",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 1000,
+    "seed_as": "mirror5"
+   },
+   {
+    "name": "mirror5-brain11",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 1000,
+    "seed_as": "mirror5"
+   },
+   {
+    "name": "h2h7",
+    "a": "brain11",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "mirror7-brain10",
+    "a": "brain10",
+    "b": "brain10",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 1000,
+    "seed_as": "mirror7"
+   },
+   {
+    "name": "mirror7-brain11",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 1000,
+    "seed_as": "mirror7"
+   }
+  ],
+  "measures": [
+   "holder_sorties",
+   "sideturn"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "h2h5: brain11 took 52.3% of games against brain10 (decisive 378–351, tiebreak 136–116, draws 19); mirror5-brain10: mirror, 27.9% ended on the turn limit, A/B 496–488; mirror5-brain11: mirror, 31.6% ended on the turn limit, A/B 497–486; h2h7: brain11 took 50.2% of games against brain10 (decisive 435–408, tiebreak 56–78, draws 23); mirror7-brain10: mirror, 13.4% ended on the turn limit, A/B 512–475; mirror7-brain11: mirror, 14.8% ended on the turn limit, A/B 512–475."
+}

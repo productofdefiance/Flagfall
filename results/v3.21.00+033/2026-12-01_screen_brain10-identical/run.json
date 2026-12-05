@@ -1,0 +1,97 @@
+{
+ "id": "2026-12-01_screen_brain10-identical",
+ "kind": "screen",
+ "version": "v3.21.00+033",
+ "build": null,
+ "commit": "f202857b60ca7e6a0d9d55ea4bbb6ec9b1780292",
+ "brief": "033",
+ "question": "Brief 033 section 4 and Bot minimum: does Brain 10 (Brain 8 with a work cap) play every game exactly as Brain 8 at balanced 5v5 and 7v7 on v3.10 (the cap never bites), on the release run's seeds (v3.20.01's release, first 400 per format)? And at all-Light 7v7 (today's slowest foot game): how often does the cap bite, and the worst side-turn with and without it.",
+ "tags": [
+  "brain10",
+  "brain8",
+  "screen",
+  "v3.10",
+  "work-cap",
+  "f24",
+  "f022-6"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-02T00:45:22.000Z",
+ "finished": "2026-12-02T06:21:32.149Z",
+ "games": 2400,
+ "seed_from": "tests/rng.js lab:release-v3-20-01:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "5v5-b10-vs-b8",
+    "a": "brain10",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "5v5"
+   },
+   {
+    "name": "5v5-b8-mirror",
+    "a": "brain8",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "5v5"
+   },
+   {
+    "name": "7v7-b10-vs-b8",
+    "a": "brain10",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "7v7"
+   },
+   {
+    "name": "7v7-b8-mirror",
+    "a": "brain8",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "7v7"
+   },
+   {
+    "name": "light-7v7-b10-vs-b8",
+    "a": "brain10",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "light",
+    "games": 400,
+    "seed_as": "light-7v7"
+   },
+   {
+    "name": "light-7v7-b8-mirror",
+    "a": "brain8",
+    "b": "brain8",
+    "rules": "v3.10",
+    "format": "std7",
+    "mix": "light",
+    "games": 400,
+    "seed_as": "light-7v7"
+   }
+  ],
+  "measures": [
+   "hash"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "5v5-b10-vs-b8: brain10 took 50.9% of games against brain8 (decisive 145–143, tiebreak 54–49, draws 9); 5v5-b8-mirror: mirror, 28.0% ended on the turn limit, A/B 199–192; 7v7-b10-vs-b8: brain10 took 49.9% of games against brain8 (decisive 167–180, tiebreak 32–20, draws 1); 7v7-b8-mirror: mirror, 13.3% ended on the turn limit, A/B 199–200; light-7v7-b10-vs-b8: brain10 took 50.9% of games against brain8 (decisive 182–175, tiebreak 20–20, draws 3); light-7v7-b8-mirror: mirror, 10.8% ended on the turn limit, A/B 202–195."
+}

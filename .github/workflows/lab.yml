@@ -3,8 +3,12 @@
 # - every night, after main's night checks: whatever is queued in studies/queue/;
 # - on demand: Actions tab → "lab" → "Run workflow" (optionally naming the job orders to play);
 # - on a pull request that adds a job order: plays it and commits the run folder to that pull request;
-# - on a pull request that changes the game version: a `release` run (the version's final exam), posted as a comment;
-#   after the merge it runs again on main (same seeds, same games) and is filed under that version.
+# - on a pull request that changes a game file (sims/lab/release_files.js), or whose replay hashes differ from its base:
+#   a `release` run (the version's final exam), posted as a comment; after the merge it runs again on main (same seeds,
+#   same games) and is filed under the version the build actually got (Brief 031). A screen-only build gets no release
+#   run; on main its version gets one index line, "same games as <last version with a release run>" (sims/lab/same.js).
+# Every job stamps board/version.js straight after checkout (tools/stamp-version.js): main's counted number, or a pull
+# request's label "<main's version>+NNN". The stamp is never committed (deliver.sh adds only results/ and studies/).
 # Results reach main through an automatic pull request that may only change results/ and studies/ and merges itself
 # once the checks pass (sims/lab/deliver.sh).
 name: lab
@@ -13,17 +17,23 @@ on:
   workflow_run:
     workflows: [night-checks]
     types: [completed]
+    branches: [main]   # only main's night checks: a pull request's night-checks run must not start (and queue-jump) a lab run
   workflow_dispatch:
     inputs:
       orders:
         description: "Job orders to play (paths, space-separated). Leave empty to play everything in studies/queue/."
         required: false
         default: ""
+      rush:
+        description: "Take every machine now, even in the daytime (Brief 024)."
+        type: boolean
+        required: false
+        default: false
   pull_request:
-    paths: ["studies/queue/**", "board/version.js", "sims/lab/**"]
+    paths: ["studies/queue/**", "board/**", "sims/lab/**"]
   push:
     branches: [main]
-    paths: ["board/version.js", "studies/queue/**"]
+    paths: ["board/**", "releases/**", "studies/queue/**"]
 
 permissions:
   contents: write
@@ -31,18 +41,80 @@ permissions:
   issues: write
   actions: write
 
+# Brief 036 (F020-3, F022-7, F028-1): GitHub's own cancel-in-progress cancelled a playing run on every push to the pull
+# request, a Report push included, before any job could look at what the push changed. Now each pull request run has
+# a group of its own (no queue-time cancel), and the `gate` job decides from the push's own commits: a push that
+# changes studies/queue/, board/, sims/lab/ or releases/ (or a force push) cancels the older lab runs of that pull
+# request and plays; any other push starts nothing and leaves a playing run alone (sims/lab/cancel.js).
+# Runs on main (the nightly chain, releases after a merge, hand starts) keep one shared queue and are never cancelled.
 concurrency:
-  group: lab-${{ github.event.pull_request.number || 'main' }}
+  group: ${{ github.event_name == 'pull_request' && format('lab-pr-{0}-{1}', github.event.pull_request.number, github.run_id) || 'lab-main' }}
   cancel-in-progress: false
 
 env:
   SITE: https://productofdefiance.github.io/Flagfall/
 
 jobs:
+  # Brief 036: does this run play at all, and does it cancel the older lab runs of its pull request? Only pull request
+  # runs are gated; main and hand starts always go, as before.
+  gate:
+    name: gate
+    # After night checks: only the scheduled (or hand-started) run on main, not a labelled pull request's.
+    # Brief 027: never on a results-only pull request (head branch lab/**): its moved job orders touch studies/queue/,
+    # but there is nothing to play. Every other job needs this one, so the whole run is skipped.
+    if: (github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_branch == 'main')) && (github.event_name != 'pull_request' || !startsWith(github.event.pull_request.head.ref, 'lab/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      go: ${{ steps.decide.outputs.go || 'true' }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          filter: blob:none
+      - name: Does this push change what the lab plays?
+        id: decide
+        if: github.event_name == 'pull_request'
+        env:
+          ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          # Brief 036-2 (F036-2): how many older lab runs of this pull request are still playing or queued (empty if
+          # GitHub can't say), so a skipped push can still wake job orders that nothing is playing.
+          active=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lab.yml/runs?event=pull_request&branch=$HEAD_REF&per_page=100" \
+            --jq "[.workflow_runs[] | select(.status != \"completed\" and .id < $GITHUB_RUN_ID)] | length" 2>/dev/null || true)
+          node sims/lab/cancel.js --push --action "$ACTION" --before "$BEFORE" --after "$AFTER" --base "$BASE" --active "$active" | tee -a "$GITHUB_OUTPUT"
+          grep '^why=' "$GITHUB_OUTPUT" | tail -1 | sed 's/^why=/Lab gate: /' >> "$GITHUB_STEP_SUMMARY"
+      # A push that plays cancels the older lab runs of this pull request (queued or playing) and waits for them to
+      # wind down: their merge job sees the cancel and files nothing (Brief 036, part 1), so the orders are still queued.
+      - name: Cancel the older lab runs of this pull request
+        if: github.event_name == 'pull_request' && steps.decide.outputs.go == 'true' && steps.decide.outputs.cancel != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          older() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lab.yml/runs?event=pull_request&branch=$HEAD_REF&per_page=100" \
+              --jq ".workflow_runs[] | select(.status != \"completed\" and .id < $GITHUB_RUN_ID) | .id" 2>/dev/null || true
+          }
+          ids=$(older)
+          [ -n "$ids" ] || { echo "No older lab run to cancel."; exit 0; }
+          for id in $ids; do echo "Cancelling lab run $id"; gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel" --silent || true; done
+          echo "Cancelled older lab runs: $ids" >> "$GITHUB_STEP_SUMMARY"
+          for _ in $(seq 1 90); do [ -z "$(older)" ] && exit 0; sleep 10; done
+          echo "::warning::An older lab run is still winding down after 15 minutes; this run goes ahead."
+
   plan:
     name: plan
-    # After night checks: only the scheduled (or hand-started) run on main, not a labelled pull request's.
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_branch == 'main')
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -51,17 +123,67 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       has_work: ${{ steps.plan.outputs.has_work }}
       release: ${{ steps.plan.outputs.release }}
+      key: ${{ steps.rel.outputs.key }}
+      same: ${{ steps.rel.outputs.same }}
+      more: ${{ steps.rel.outputs.more }}
+      deferred: ${{ steps.plan.outputs.deferred }}
+      game: ${{ steps.stamp.outputs.game }}
+      build: ${{ steps.stamp.outputs.build }}
+      date: ${{ steps.stamp.outputs.date }}
       site: ${{ steps.where.outputs.site }}
       trigger: ${{ steps.where.outputs.trigger }}
       started: ${{ steps.where.outputs.started }}
+      sha: ${{ steps.sha.outputs.sha }}
+      max_parallel: ${{ steps.share.outputs.max_parallel || 2 }}
+      release_parallel: ${{ steps.share.outputs.release_parallel || 1 }}
+      matrix_w1: ${{ steps.share.outputs.matrix_w1 }}
+      matrix_w2: ${{ steps.share.outputs.matrix_w2 }}
+      has_w2: ${{ steps.share.outputs.has_w2 }}
+      share_line: ${{ steps.share.outputs.line }}
+      share: ${{ steps.share.outputs.share }}
+      checks_waiting: ${{ steps.share.outputs.checks_waiting }}
+      games: ${{ steps.plan.outputs.games }}
     steps:
+      # A pull request's branch as it is when this run starts, not the commit that queued it: a run that waited behind
+      # another sees the job orders that one already played (moved to studies/done) and doesn't play them again.
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha || (github.event_name == 'workflow_run' && 'main') || github.sha }}
+          ref: ${{ github.event.pull_request.head.ref || (github.event_name == 'workflow_run' && 'main') || github.sha }}
           fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-node@v5
         with:
           node-version: 20
+      # Brief 031 (amendment 2, B2): what this run must play. A pull request: from the whole pull request against its
+      # merge-base, every run, by the game key (skipped only when a finished run with that key was posted here). main:
+      # every version since the baseline with neither a release run nor a "same games as" line; the oldest that needs
+      # one is played at its own commit, the ones whose games are the same get their line, and if more are left the
+      # lab starts itself again.
+      - name: Release decision
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch -q --filter=blob:none origin +refs/heads/main:refs/remotes/origin/main || true
+          if [ -n "$PR" ]; then node sims/lab/release_files.js --plan --pr "$PR" --main origin/main; else node sims/lab/release_files.js --plan; fi
+      # Amendment 5 (H3): one stamp per version played, at the commit played; every later job gets it from here.
+      - name: Go to the commit this run plays, and stamp it
+        id: stamp
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          TARGET: ${{ steps.rel.outputs.sha }}
+          TGAME: ${{ steps.rel.outputs.target_game }}
+          TBUILD: ${{ steps.rel.outputs.target_build }}
+          TDATE: ${{ steps.rel.outputs.target_date }}
+        run: |
+          [ "$(git rev-parse HEAD)" = "$TARGET" ] || git checkout -q --detach "$TARGET"
+          if [ -n "$PR" ]; then node tools/stamp-version.js --pr --pr-number "$PR" --github-output
+          elif [ -n "$TGAME" ]; then node tools/stamp-version.js --set "$TGAME" --build "$TBUILD" --date "$TDATE" --github-output
+          else node tools/stamp-version.js --github-output; fi
+      - name: The commit this run plays
+        id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Where the results and replay links go
         id: where
         env:
@@ -78,24 +200,43 @@ jobs:
         env:
           EV: ${{ github.event_name }}
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-          # A release runs when the game version changes: against main when a pull request opens, and on later pushes
-          # only if that push changed it (so a pull request doesn't replay its release on every push).
-          REL_BASE: ${{ (github.event.action == 'synchronize' && github.event.before) || github.event.pull_request.base.sha || github.event.before }}
           ORDERS: ${{ github.event.inputs.orders }}
+          RELEASE: ${{ steps.rel.outputs.release }}
+          KEY: ${{ steps.rel.outputs.key }}
+          WHY: ${{ steps.rel.outputs.why }}
+          TGAME: ${{ steps.rel.outputs.target_game }}
         run: |
-          rel=""
-          if [ -n "$REL_BASE" ] && [ "$REL_BASE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$REL_BASE" 2>/dev/null; then
-            git show "$REL_BASE:board/version.js" > /tmp/version_before.js 2>/dev/null || echo "" > /tmp/version_before.js
-            rel="--release /tmp/version_before.js"
+          rel=""; [ "$RELEASE" = "true" ] && rel="--release 1 --release-key $KEY"
+          if [ "$EV" = "pull_request" ] || [ "$EV" = "push" ]; then
+            # only the job orders this pull request (or push) adds or changes
+            ORDERS=""
+            if [ -n "$BASE" ] && git cat-file -e "$BASE" 2>/dev/null; then ORDERS=$(git diff --name-only --diff-filter=AM "$BASE" HEAD -- 'studies/queue/*.json' | tr '\n' ' '); fi
           fi
-          if [ "$EV" = "pull_request" ]; then
-            # only the job orders this pull request adds or changes
-            ORDERS=$(git diff --name-only --diff-filter=AM "$BASE" HEAD -- 'studies/queue/*.json' | tr '\n' ' ')
+          only=""
+          # A missed version played at its own (older) commit: queued orders wait for the next run (it starts itself).
+          if [ -n "$TGAME" ] && [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            # review F4: queued job orders set aside for this run must get a run of their own, so the lab starts again
+            # (main's queue, not the older commit's)
+            if git ls-tree --name-only origin/main studies/queue/ | grep -q '\.json$' || [ -n "$ORDERS" ]; then echo "deferred=true" >> "$GITHUB_OUTPUT"; fi
+            ORDERS=""; only="--release-only 1"
           fi
-          if [ "$EV" = "push" ]; then
-            ORDERS=$(git diff --name-only --diff-filter=AM "$BASE" HEAD -- 'studies/queue/*.json' | tr '\n' ' ')
-          fi
-          node sims/lab/plan.js --orders "$ORDERS" $rel $( [ "$EV" = "pull_request" ] || [ "$EV" = "push" ] && [ -z "$ORDERS" ] && echo "--release-only 1" )
+          if { [ "$EV" = "pull_request" ] || [ "$EV" = "push" ]; } && [ -z "$ORDERS" ]; then only="--release-only 1"; fi
+          node sims/lab/plan.js --orders "$ORDERS" $rel --release-why "$WHY" $only
+      # Brief 024: how many machines this run takes, from what started it, how big it is and how busy the repository
+      # is (numbers in sims/lab/capacity.json). Big daytime runs play in two waves; the second wave chooses again.
+      - name: Share of machines
+        id: share
+        if: steps.plan.outputs.has_work == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EV: ${{ github.event_name }}
+          RUSH: ${{ github.event.inputs.rush }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR: ${{ github.event.pull_request.number }}
+          ORDERS: ${{ steps.plan.outputs.orders }}
+          PARTS: ${{ steps.plan.outputs.parts }}
+          RELEASE: ${{ steps.plan.outputs.release }}
+        run: node sims/lab/capacity.js --event "$EV" --orders "$ORDERS" --parts "$PARTS" --release "$RELEASE" --rush "${RUSH:-false}" --labels "$LABELS" --pr "$PR"
       - uses: actions/upload-artifact@v4
         if: steps.plan.outputs.has_work == 'true'
         with:
@@ -108,18 +249,22 @@ jobs:
     needs: plan
     if: needs.plan.outputs.has_work == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 20
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+      max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix_w1) }}
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha || (github.event_name == 'workflow_run' && 'main') || github.sha }}
+          ref: ${{ needs.plan.outputs.sha }}
+          fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-node@v5
         with:
           node-version: 20
+      - name: Stamp the version the plan worked out (Brief 031, H3)
+        run: node tools/stamp-version.js --set "${{ needs.plan.outputs.game }}" --build "${{ needs.plan.outputs.build }}" --date "${{ needs.plan.outputs.date }}"
       - uses: actions/download-artifact@v4
         with:
           name: orders
@@ -132,65 +277,163 @@ jobs:
           path: parts/
           retention-days: 90
 
-  # Release runs also run every check in README.md (full counts) and the regression hashes, for the summary. Each check
-  # gets its own machine, so the slowest one (test_v32.js at 400 + 400 games) sets the pace.
+  # Brief 024: the second wave of a big daytime run. Its share is chosen afresh when the first wave ends, so it gives
+  # way if builds arrived meanwhile and speeds up if night fell. The parts are the same as in one pass: same games.
+  wave2:
+    name: second wave share
+    needs: [plan, play]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.has_w2 == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      max_parallel: ${{ steps.share.outputs.max_parallel || 2 }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: orders
+          path: studies/queue/
+      - name: Share of machines (second wave)
+        id: share
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EV: ${{ github.event_name }}
+          RUSH: ${{ github.event.inputs.rush }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR: ${{ github.event.pull_request.number }}
+          ORDERS: ${{ needs.plan.outputs.orders }}
+          PARTS: ${{ needs.plan.outputs.parts }}
+        run: node sims/lab/capacity.js --wave 2 --event "$EV" --orders "$ORDERS" --parts "$PARTS" --release false --rush "${RUSH:-false}" --labels "$LABELS" --pr "$PR"
+
+  play2:
+    name: play part ${{ matrix.part }}
+    needs: [plan, wave2]
+    if: ${{ !cancelled() && needs.wave2.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.wave2.outputs.max_parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix_w2) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Stamp the version the plan worked out (Brief 031, H3)
+        run: node tools/stamp-version.js --set "${{ needs.plan.outputs.game }}" --build "${{ needs.plan.outputs.build }}" --date "${{ needs.plan.outputs.date }}"
+      - uses: actions/download-artifact@v4
+        with:
+          name: orders
+          path: studies/queue/
+      - name: Play this part
+        run: node sims/lab/play.js --part ${{ matrix.part }} --parts ${{ needs.plan.outputs.parts }} --site "${{ needs.plan.outputs.site }}" --out parts/part-${{ matrix.part }}.jsonl ${{ needs.plan.outputs.orders }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: parts/
+          retention-days: 90
+
+  # Release runs also run every check in README.md (full counts) and the regression hashes, for the summary.
+  # Brief 027 (F024-1): the quick checks share one machine, one after another; only the slow ones get their own
+  # (test_v32.js at 400 + 400, test_invariants.js at 100, the other brains at 30, the hashes): 16 jobs became 5. Each
+  # check still writes its own name=outcome line, so tables/checks.csv lists every check by name as before.
   release-checks:
     name: release check ${{ matrix.check.name }}
     needs: plan
     if: needs.plan.outputs.release == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
+    # Brief 031 (amendment 9): the same generated test list as `checks` and night checks (tools/run-tests.js), at
+    # each test's release count, one machine per group, plus the replay hashes of every preset, the newest included.
     strategy:
       fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.release_parallel) }}
       matrix:
         check:
-          - { name: "test_rules.js", cmd: "node tests/test_rules.js" }
-          - { name: "test_v1.js", cmd: "node tests/test_v1.js" }
-          - { name: "test_v3.js", cmd: "node tests/test_v3.js" }
-          - { name: "test_v31.js", cmd: "node tests/test_v31.js" }
-          - { name: "test_v32.js (400 + 400)", cmd: "node tests/test_v32.js 400" }
-          - { name: "test_v33.js", cmd: "node tests/test_v33.js" }
-          - { name: "test_v34.js", cmd: "node tests/test_v34.js" }
-          - { name: "test_reasons.js", cmd: "node tests/test_reasons.js" }
-          - { name: "test_kitd.js (30)", cmd: "node tests/test_kitd.js 30" }
-          - { name: "test_brain5.js (30)", cmd: "node tests/test_brain5.js 30" }
-          - { name: "test_watch.js", cmd: "node tests/test_watch.js" }
-          - { name: "test_rng.js", cmd: "node tests/test_rng.js" }
-          - { name: "test_invariants.js (100)", cmd: "node tests/test_invariants.js 100" }
-          - { name: "test_replay.js", cmd: "node tests/test_replay.js ../data/match3_log.txt" }
-          - { name: "other brain tests (30)", cmd: "for t in tests/test_brain*.js; do [ \"$(basename $t)\" = test_brain5.js ] || node $t 30 || exit 1; done" }
+          - { name: "rules", cmd: "rules" }
+          - { name: "slow", cmd: "slow" }
+          - { name: "brains", cmd: "brains" }
+          - { name: "invariants", cmd: "invariants" }
+          - { name: "board", cmd: "board" }
           - { name: "regression hashes", cmd: "hashes" }
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ needs.plan.outputs.sha }}
           fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-node@v5
         with:
           node-version: 20
+      - name: Stamp the version the plan worked out (Brief 031, H3)
+        run: node tools/stamp-version.js --set "${{ needs.plan.outputs.game }}" --build "${{ needs.plan.outputs.build }}" --date "${{ needs.plan.outputs.date }}"
+      - name: Install a headless browser (Playwright)
+        if: matrix.check.cmd == 'board'
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm install --no-audit --no-fund playwright@1.49.1 > /dev/null
+          npx playwright install --with-deps chromium > /dev/null
       - name: ${{ matrix.check.name }}
-        working-directory: board
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           NAME: ${{ matrix.check.name }}
           CMD: ${{ matrix.check.cmd }}
+          EV: ${{ github.event_name }}
+          NODE_PATH: /tmp/pw/node_modules
         run: |
-          mkdir -p ../out; id=$(echo "$NAME" | tr -c 'a-zA-Z0-9' '_')
+          mkdir -p out
           if [ "$CMD" = "hashes" ]; then
-            : > ../out/hashes.txt
-            if [ -n "$BASE" ] && git cat-file -e "$BASE" 2>/dev/null; then mkdir -p /tmp/base && git -C .. archive "$BASE" board | tar -x -C /tmp/base; echo "Earlier board ($BASE):" >> ../out/hashes.txt; node tests/regress_engine.js /tmp/base/board 3 >> ../out/hashes.txt; fi
-            echo "This board:" >> ../out/hashes.txt; node tests/regress_engine.js . 3 >> ../out/hashes.txt && echo "$NAME=success" > "../out/check-$id.txt" || echo "$NAME=failure" > "../out/check-$id.txt"
+            # Against the board this version started from: the merge-base with main (a pull request), or the commit
+            # before it (a version on main). Every preset, the newest included (regress_engine.js ... all).
+            git fetch -q --filter=blob:none origin +refs/heads/main:refs/remotes/origin/main || true
+            if [ "$EV" = "pull_request" ]; then BASE=$(git merge-base origin/main HEAD); else BASE=$(git rev-parse HEAD^1); fi
+            : > out/hashes.txt
+            mkdir -p /tmp/base && git archive "$BASE" board | tar -x -C /tmp/base
+            echo "Earlier board ($BASE):" >> out/hashes.txt; node board/tests/regress_engine.js /tmp/base/board 3 all >> out/hashes.txt
+            echo "This board:" >> out/hashes.txt
+            if node board/tests/regress_engine.js board 3 all >> out/hashes.txt; then echo "$NAME=success" > out/check-hashes.txt; else echo "$NAME=failure" > out/check-hashes.txt; fi
           else
-            if bash -c "$CMD"; then echo "$NAME=success" > "../out/check-$id.txt"; else echo "$NAME=failure" > "../out/check-$id.txt"; fi
+            node tools/run-tests.js --level release --job "$CMD" --out out || true   # each test writes its own name=outcome
+            ls out/check-*.txt > /dev/null 2>&1 || echo "$NAME (no test ran)=failure" > out/check-none-$CMD.txt
           fi
+          cat out/check-*.txt
       - uses: actions/upload-artifact@v4
         with:
           name: release-check-${{ strategy.job-index }}
           path: out/
 
+  # Brief 031 (amendment 2): versions on main whose games are the same as a filed release run (same game key, no new
+  # rules or brain) get one results index line, "same games as <that version>", so every version points to its numbers.
+  same:
+    name: same games as a filed release
+    needs: plan
+    if: needs.plan.outputs.same != '' && needs.plan.outputs.same != '[]' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          token: ${{ secrets.LAB_TOKEN || github.token }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: File the lines
+        env:
+          GH_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
+          SAME: ${{ needs.plan.outputs.same }}
+        run: |
+          node sims/lab/same.js --list "$SAME" | tee -a "$GITHUB_STEP_SUMMARY"
+          bash sims/lab/deliver.sh main "Lab: same games as a filed release ($(date -u +%Y-%m-%d))"
+
   merge:
     name: merge and file the results
-    needs: [plan, play, release-checks]
+    needs: [plan, play, wave2, play2, release-checks]
     if: always() && needs.plan.outputs.has_work == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -200,9 +443,14 @@ jobs:
           # a pull request's own branch, so the run folder can be committed to it
           ref: ${{ github.event.pull_request.head.ref || 'main' }}
           token: ${{ secrets.LAB_TOKEN || github.token }}
+          fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-node@v5
         with:
           node-version: 20
+      # The version of the commit that was played (main may have moved on since the plan): never re-read main's tip.
+      - name: Stamp the version the plan worked out (Brief 031, H3)
+        run: node tools/stamp-version.js --set "${{ needs.plan.outputs.game }}" --build "${{ needs.plan.outputs.build }}" --date "${{ needs.plan.outputs.date }}"
       - uses: actions/download-artifact@v4
         with:
           name: orders
@@ -220,18 +468,45 @@ jobs:
           path: release/
           merge-multiple: true
         continue-on-error: true
+      # Brief 038: the checks this run should have reported (the release-checks matrix and run-tests.js, as they are at
+      # the commit played); each one with no line (cancelled, timed out) gets a no_result line, so it counts as failed
+      # in the comment, the run folder and every later plan. An unreadable list fails the run too.
       - name: Gather the release checks
         if: needs.plan.outputs.release == 'true'
+        env:
+          SHA: ${{ needs.plan.outputs.sha }}
         run: |
           mkdir -p release; cat release/check-*.txt > release/checks.txt 2>/dev/null || true
+          node sims/lab/release_files.js --expected --at "$SHA" > release/expected.txt || { echo "Could not work out the expected release checks: the run counts as failed."; : > release/expected.txt; }
+          node sims/lab/release_files.js --complete --checks release/checks.txt --expected release/expected.txt
           [ -f release/hashes.txt ] || : > release/hashes.txt
           cat release/checks.txt
+      # Brief 036: did the run get cancelled (a newer push that changes what the lab plays, or by hand)?
+      - name: Was the run cancelled?
+        id: cancel
+        if: cancelled()
+        run: echo "cancelled=true" >> "$GITHUB_OUTPUT"
+      # Brief 036 (F022-7, F028-1): a cancelled run, or one in which no part finished, files nothing, moves no job order
+      # and commits nothing (the newer run, or the next one, plays the same orders). Failed parts: as before.
+      - name: File anything?
+        id: decide
+        if: always()
+        env:
+          CANCELLED: ${{ steps.cancel.outputs.cancelled || 'false' }}
+          PLAY1: ${{ needs.play.result }}
+          PLAY2: ${{ needs.play2.result }}
+        run: |
+          n=$(ls parts/*.jsonl 2>/dev/null | wc -l)
+          node sims/lab/cancel.js --merge --cancelled "$CANCELLED" --play "$PLAY1" --play2 "${PLAY2:-skipped}" --parts-done "$n" | tee -a "$GITHUB_OUTPUT"
+          if grep -q '^file=false' "$GITHUB_OUTPUT"; then { echo "## Lab run"; grep '^why=' "$GITHUB_OUTPUT" | tail -1 | sed 's/^why=//'; } >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Merge
         id: merge
+        if: steps.decide.outputs.file == 'true' && !cancelled()
         env:
           EV: ${{ github.event_name }}
-          PLAY: ${{ needs.play.result }}
-          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          # both waves: a skipped second wave (one-go runs) counts as done
+          PLAY: ${{ (needs.play.result == 'success' && (needs.play2.result == 'success' || needs.play2.result == 'skipped')) && 'success' || format('{0}/{1}', needs.play.result, needs.play2.result) }}
+          COMMIT: ${{ needs.plan.outputs.sha }}
           TRIGGER: ${{ needs.plan.outputs.trigger }}
           ORDERS: ${{ needs.plan.outputs.orders }}
           STARTED: ${{ needs.plan.outputs.started }}
@@ -254,6 +529,7 @@ jobs:
           [ -z "$failed" ] || echo "failed=true" >> "$GITHUB_OUTPUT"
           { echo "## Lab run"; for d in $(cat written.txt release-written.txt 2>/dev/null); do echo; cat "$d/SUMMARY.md"; done; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: steps.decide.outputs.file == 'true' && !cancelled()
         with:
           name: run-folders
           path: |
@@ -261,26 +537,69 @@ jobs:
             /tmp/release-results/
           retention-days: 90
       - name: Post the release summary on the pull request
-        if: github.event_name == 'pull_request' && needs.plan.outputs.release == 'true'
+        if: github.event_name == 'pull_request' && needs.plan.outputs.release == 'true' && steps.decide.outputs.file == 'true' && !cancelled()
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
+          KEY: ${{ needs.plan.outputs.key }}
+          FAILED: ${{ steps.merge.outputs.failed }}
         run: |
-          d=$(head -1 release-written.txt)
-          { echo "**Release run for this version.** It is filed under \`results/\` after the merge, when it runs again on \`main\` with the same seeds (the same games)."; echo; cat "$d/SUMMARY.md"; } > comment.md
+          d=$(head -1 release-written.txt 2>/dev/null || true)
+          [ -n "$d" ] && [ -f "$d/SUMMARY.md" ] || { echo "No release run folder was written: nothing to post."; exit 0; }
+          { echo "**Release run for this version.** It is filed under \`results/\` after the merge, when it runs again on \`main\` with the same seeds (the same games)."; echo; cat "$d/SUMMARY.md"
+            # Brief 031 (B2) and 031-2: the game key and the checks verdict, machine-readable. A later push with the
+            # same game skips the run only if this one's checks passed; a failed one (checks, or machines that failed
+            # while playing) is planned again on the current commit.
+            echo; node sims/lab/release_files.js --comment-lines --key "$KEY" --checks release/checks.txt --expected release/expected.txt ${FAILED:+--failed "some machines failed while playing"}
+          } > comment.md
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md
       - name: Deliver to the pull request
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && steps.decide.outputs.file == 'true' && !cancelled()
         env:
           GH_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
         run: |
           bash sims/lab/deliver.sh branch "Lab - results for this pull request's job orders" "${{ github.event.pull_request.head.ref }}"
       - name: Deliver to main
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.decide.outputs.file == 'true' && !cancelled()
         env:
           GH_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
         run: |
           bash sims/lab/deliver.sh main "Lab results, $(date -u +%Y-%m-%d) (${{ needs.plan.outputs.trigger }})"
+      # Brief 031 (B2): more versions on main still lack a release run: start the lab again (one waiting run per group
+      # means a merge's own run can be dropped; this catches up).
+      - name: Start the lab again (the next missed version, or job orders set aside)
+        if: github.event_name != 'pull_request' && (needs.plan.outputs.more == 'true' || needs.plan.outputs.deferred == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run lab.yml --repo "$GITHUB_REPOSITORY" --ref main
+      # Brief 024: one line per run in the queue log, on the status branch (not the results pull request, where two
+      # runs appending to one file would conflict): the data for tuning the share rules.
+      - name: Queue log
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EV: ${{ github.event_name }}
+          GAMES: ${{ needs.plan.outputs.games }}
+          SHARE: ${{ needs.plan.outputs.share }}
+          LINE: ${{ needs.plan.outputs.share_line }}
+          CHECKS: ${{ needs.plan.outputs.checks_waiting }}
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          row=$(node sims/lab/queuelog.js --run "$GITHUB_RUN_ID" --event "$EV" --games "$GAMES" --share "$SHARE" --why "$LINE" --checks "$CHECKS")
+          echo "$row"; echo "Queue log: $row" >> "$GITHUB_STEP_SUMMARY"
+          for i in 1 2 3 4 5; do
+            rm -rf ql && git init -q ql && cd ql
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git remote add origin "$REPO_URL"
+            git fetch -q --depth 1 origin status || { echo "No status branch yet: queue log skipped."; exit 0; }
+            git checkout -q -B status FETCH_HEAD
+            mkdir -p queue; [ -f queue/queue-log.csv ] || node ../sims/lab/queuelog.js --header > queue/queue-log.csv
+            echo "$row" >> queue/queue-log.csv
+            git add queue/queue-log.csv && git commit -q -m "Queue log: lab run $GITHUB_RUN_ID"
+            if git push -q origin status; then exit 0; fi
+            cd ..; sleep $((i * 4))
+          done
       - name: Open an issue if the run failed
         if: (failure() || steps.merge.outputs.failed == 'true') && github.event_name != 'pull_request'
         env:
@@ -290,3 +609,11 @@ jobs:
           body="A lab run failed ($(date -u +%Y-%m-%d)). Run: $RUN. Its run folder (if one was written) says what failed in SUMMARY.md. Opened automatically by the lab workflow (Brief 008)."
           n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Lab run failed"' --json number --jq '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"; else gh issue create --repo "$GITHUB_REPOSITORY" --title "Lab run failed" --body "$body"; fi
+      # Brief 031-2 (last, after the results are delivered): a pull request's lab run goes red when its release checks
+      # failed, so the pull request never looks green with a broken release run (the status board shows it as Broken).
+      # Brief 038: a check that never reported counts as failed; a release run on main goes red the same way.
+      - name: Fail if the release checks failed
+        if: needs.plan.outputs.release == 'true' && steps.decide.outputs.file == 'true' && !cancelled()
+        run: |
+          v=$(node sims/lab/release_files.js --comment-lines --key x --checks release/checks.txt --expected release/expected.txt | tail -1)
+          echo "$v"; case "$v" in *"release-checks: passed"*) exit 0;; *) echo "The release checks failed: see the lab's comment on the pull request."; exit 1;; esac

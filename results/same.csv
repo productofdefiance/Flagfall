@@ -1,0 +1,4 @@
+id,date,version,kind,brief,tags,question,answer,path,commit,finished
+2026-12-03_same-v3.24.00,2026-12-03,v3.24.00,same,,same,Did v3.24.00 change how games play?,same games as v3.23.00 (same game key),v3.23.00/2026-12-02_release_release-v3-23-00,6f20e4e843a94c0beb8aa1399f3254b696ba2c94,2026-12-03T21:59:16.513Z
+2026-12-02_same-v3.22.00,2026-12-02,v3.22.00,same,,same,Did v3.22.00 change how games play?,same games as v3.21.00 (same game key),v3.21.00/2026-12-01_release_release-v3-21-00,5d88529b587d1211663093698405972288688a59,2026-12-02T10:05:18.120Z
+2026-11-28_same-v3.20.02,2026-11-28,v3.20.02,same,,same,Did v3.20.02 change how games play?,same games as v3.20.01 (same game key),v3.20.01/2026-11-28_release_release-v3-20-01,611c37deec5cf7e0d7ae68ae6b1b1713d2d83f98,2026-11-28T18:35:53.661Z

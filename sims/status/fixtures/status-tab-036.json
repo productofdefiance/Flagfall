@@ -1,0 +1,249 @@
+{
+ "updated": "2026-11-20T08:40:00.000Z",
+ "board": "STATUS · updated 20 Nov 2026, 3:40 am ET\n\nVERSION\n  On main: v3.09.01 · Build 13 · Rules v3.6 · Brain 5\n  ! Lab key expires on 2026-12-01: renew it\n  Building: 037 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (20 Nov, 3:07 am ET)\n  Queue: 3 jobs waiting, oldest 20 min · lab using 2 of 20\n  release v3.09.01 · 5v5 57.0% · 7v7 43.7% on the turn limit · 20 Nov\n\nFLAGS (open, newest first)\n  ! F51 · ASK · 20 Nov · A flag <b>with</b> markup & quotes \"x\"\n    F10 · OPEN · 16 Nov · 5v5 stalls\n\nBUILDS\n  Building\n    037 Trends tab · PR #99 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    040 Next ← 037\n  Merged (last 3)\n    036 key · 19 Nov\n\nCHATS\n  Open\n    FF Cavalry · cavalry · opened 20 Nov\n  Closed (last 5)\n    none\n",
+ "sections": [
+  {
+   "title": "VERSION",
+   "lines": [
+    {
+     "text": "On main: v3.09.01 · Build 13 · Rules v3.6 · Brain 5",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "! Lab key expires on 2026-12-01: renew it",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "Building: 037 → none · no version",
+     "indent": 1,
+     "mark": null
+    }
+   ]
+  },
+  {
+   "title": "RESULTS (last 24 hours)",
+   "lines": [
+    {
+     "text": "Nightly checks: pass (20 Nov, 3:07 am ET)",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "Queue: 3 jobs waiting, oldest 20 min · lab using 2 of 20",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "release v3.09.01 · 5v5 57.0% · 7v7 43.7% on the turn limit · 20 Nov",
+     "indent": 1,
+     "mark": null
+    }
+   ]
+  },
+  {
+   "title": "FLAGS (open, newest first)",
+   "lines": [
+    {
+     "text": "! F51 · ASK · 20 Nov · A flag <b>with</b> markup & quotes \"x\"",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "  F10 · OPEN · 16 Nov · 5v5 stalls",
+     "indent": 1,
+     "mark": null
+    }
+   ]
+  },
+  {
+   "title": "BUILDS",
+   "lines": [
+    {
+     "text": "Building",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "037 Trends tab · PR #99 · Draft · checks running · not reviewed",
+     "indent": 2,
+     "mark": null
+    },
+    {
+     "text": "Ready to start",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "none",
+     "indent": 2,
+     "mark": null
+    },
+    {
+     "text": "Waiting",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "040 Next ← 037",
+     "indent": 2,
+     "mark": null
+    },
+    {
+     "text": "Merged (last 3)",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "036 key · 19 Nov",
+     "indent": 2,
+     "mark": null
+    }
+   ]
+  },
+  {
+   "title": "CHATS",
+   "lines": [
+    {
+     "text": "Open",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "FF Cavalry · cavalry · opened 20 Nov",
+     "indent": 2,
+     "mark": null
+    },
+    {
+     "text": "Closed (last 5)",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "none",
+     "indent": 2,
+     "mark": null
+    }
+   ]
+  }
+ ],
+ "cache": {},
+ "schema": 2,
+ "updatedText": "20 Nov 2026, 3:40 am ET",
+ "main": {
+  "game": "v3.09.01",
+  "build": 13,
+  "rules": "v3.6",
+  "brain": "Brain 5",
+  "broken": null
+ },
+ "labKey": {
+  "state": "soon",
+  "date": "2026-12-01",
+  "text": "Lab key expires on 2026-12-01: renew it"
+ },
+ "queue": {
+  "text": "Queue: 3 jobs waiting, oldest 20 min · lab using 2 of 20",
+  "mark": "running",
+  "jobsWaiting": 3,
+  "oldestWaitMin": 20,
+  "labUsing": 2
+ },
+ "nightly": {
+  "state": "pass",
+  "time": "2026-11-20T08:07:00Z",
+  "timeText": "20 Nov, 3:07 am ET"
+ },
+ "builds": {
+  "building": [
+   {
+    "brief": "037",
+    "name": "Trends tab",
+    "pr": 99,
+    "draft": true,
+    "checks": "running",
+    "review": null,
+    "sync": null,
+    "release": null,
+    "state": "running",
+    "version": null,
+    "next": null,
+    "waitsOn": null,
+    "size": "none",
+    "play": "https://productofdefiance.github.io/Flagfall/pr/99/"
+   }
+  ],
+  "waiting": [
+   {
+    "brief": "040",
+    "name": "Next",
+    "waitsOn": [
+     "037"
+    ],
+    "ready": false,
+    "stated": true
+   }
+  ],
+  "merged": [
+   {
+    "brief": "036",
+    "name": "key",
+    "pr": 90,
+    "version": null,
+    "date": "19 Nov"
+   }
+  ],
+  "mergedLimit": 3
+ },
+ "results": [
+  {
+   "id": "2026-11-20_release_r",
+   "kind": "release",
+   "version": "v3.09.01",
+   "date": "2026-11-20",
+   "dateText": "20 Nov",
+   "share5": 0.57,
+   "share7": 0.437,
+   "line": "x"
+  }
+ ],
+ "resultsMore": 0,
+ "flags": [
+  {
+   "name": "F51",
+   "status": "ASK",
+   "date": "20 Nov",
+   "issue": "A flag <b>with</b> markup & quotes \"x\"",
+   "issueFull": "A flag <b>with</b> markup & quotes \"x\"",
+   "next": ""
+  },
+  {
+   "name": "F10",
+   "status": "OPEN",
+   "date": "16 Nov",
+   "issue": "5v5 stalls",
+   "issueFull": "5v5 stalls",
+   "next": ""
+  }
+ ],
+ "chats": {
+  "open": [
+   {
+    "name": "FF Cavalry",
+    "subject": "cavalry",
+    "opened": "20 Nov",
+    "stale": false
+   }
+  ],
+  "closed": [],
+  "closedLimit": 5
+ },
+ "tiles": {
+  "building": 1,
+  "flagsAsk": 1,
+  "flagsNewest": "F51",
+  "flagsMoreAsk": 0,
+  "flagsMoreOpen": 0
+ }
+}

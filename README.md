@@ -8,7 +8,7 @@ This repository holds the browser playtest board (rules engine and computer oppo
 
 | Folder / file | What it is |
 | --- | --- |
-| `board/` | The playtest board. `engine.js` is the rules (no screen code). `data.js` holds the unit cards and the rule-set presets (match3, v1, v2, v3, v3.1, v3.2, v3.3, v3.4). `bot.js` and `brain.js` are the computer opponent. `app.js`, `ui.js`, `skin.js` and `index.html` are the screen (`ui.js` holds the attack preview's and unit card's wording and logic, with no drawing, so it can be tested). `version.js` holds the game version and the build number (the only place they are kept). `watch.js` sets up and plays a Computer vs Computer match from its seed, for watch links and the lab. Open `index.html` in a browser to play, or use the play links below. |
+| `board/` | The playtest board. `engine.js` is the rules (no screen code). `fields.js` holds the fields, one per format (Brief 014). `data.js` holds the unit cards and the rule-set presets (match3, v1, v2, v3, v3.1 to v3.9). `bot.js` and `brain.js` are the computer opponent (Brain 8 is the default opponent since v3.15.00; Brain 5 plans its turn; Brain 6 knows the clock; Brain 7 keeps its lead; Brain 9 plays to finish). `app.js`, `ui.js`, `skin.js` and `index.html` are the screen (`ui.js` holds the attack preview's and unit card's wording and logic, with no drawing, so it can be tested). `version.js` holds no number in the repository: `tools/stamp-version.js` counts the game version and build from merge order and stamps them into the published copy (Brief 031). `watch.js` sets up and plays a Computer vs Computer match from its seed, for watch links and the lab. `botworker.js` runs the bot's thinking for the board in a Web Worker, so the screen keeps drawing (Brief 034); the lab and simulators still call the bot directly. Open `index.html` in a browser to play, or use the play links below. |
 | `board/tests/` | Automatic pass/fail checks (see below). |
 | `sims/` | Scripts that play games and make results. `sims/lab/` is the lab: it plays job orders on GitHub and files the results (Brief 008). The older scripts (`baseline.js`, `h2h_*.js`, ...) still deal their old seeds, so old studies can be re-run. |
 | `results/` | Every simulation result, one folder per run (`results/README.md` says how). Start at `results/INDEX.md`. The studies from before the lab are in `results/pre-v3.05.00/`. |
@@ -17,6 +17,8 @@ This repository holds the browser playtest board (rules engine and computer oppo
 | `data/` | Records that aren't simulation results: Match 3's move log (used by the replay test) and a summary of recorded human-vs-bot matches. |
 | `briefs/` | **Chat → Code.** One brief per build, numbered. Claude Code adds a `## Report` section to the brief it built. |
 | `FLAGS.md` | **Code → Chat.** Numbered open issues, including questions Claude Code needs answered (`ASK`). |
+| `flags/` | New flags since Brief 021: one file per brief (`flags/NNN.md`, names `FNNN-1`, …) so two builds can't clash on a name. `FLAGS.md` keeps F1 to F48. |
+| `sims/status/` | The status board (Brief 021; page redesign Brief 023): `board.js` builds it, `page.js` draws the page and runs its Refresh button, the `status board` workflow puts it on the `status` branch and at https://productofdefiance.github.io/Flagfall/status/. |
 | `CLAUDE.md` | Standing instructions for Claude Code. |
 | `CHANGELOG.md` | One entry per build, newest first, in plain language. |
 
@@ -37,7 +39,15 @@ The `play-links` workflow publishes these to the `gh-pages` branch. GitHub Pages
 
 ## Running the checks
 
-From the `board/` folder, with Node.js:
+First stamp the version into your working copy (Brief 031; it is never committed, so put `board/version.js` back with `git checkout board/version.js` before you commit):
+
+```
+node tools/stamp-version.js --local
+```
+
+Outside a GitHub workflow the stamp refuses to run without `--local` (Brief 032), so a session can't stamp and commit the number by accident.
+
+Every test declares how it runs in its `// @test` line; `node tools/run-tests.js --level quick` runs them all (add `--job rules` for one group, `--list` to see them). Or one at a time, from the `board/` folder, with Node.js:
 
 ```
 node tests/test_rules.js
@@ -47,12 +57,33 @@ node tests/test_v31.js
 node tests/test_v32.js
 node tests/test_v33.js
 node tests/test_v34.js
+node tests/test_v35.js
+node tests/test_v36.js
+node tests/test_v37.js
+node tests/test_fields.js
+node tests/test_route.js
+node tests/test_v310.js
 node tests/test_stamina.js
 node tests/test_reasons.js
 node tests/test_kitd.js
 node tests/test_brain5.js
+node tests/test_brain6.js
+node tests/test_brain7.js
+node tests/test_brain8.js
+node tests/test_brain9.js
+node tests/test_brain10.js
+node tests/test_brain11.js
+node tests/test_version.js
 node tests/test_watch.js
 node tests/test_ui.js
+node tests/test_phone.js
+node tests/test_spflow.js
+node tests/test_spengine.js
+node tests/test_hotseat.js
+node tests/test_botline.js
+node tests/test_botworker.js
+node tests/test_rematch.js
+node tests/test_events.js
 node tests/test_invariants.js
 node tests/test_rng.js
 node tests/test_replay.js ../data/match3_log.txt
@@ -63,14 +94,23 @@ From the repository's top folder:
 
 ```
 node sims/lab/self_test.js
+node sims/lab/test_stall.js
+node sims/lab/test_lead.js
+node sims/lab/test_capacity.js
+node sims/lab/test_deliver.js
+node sims/lab/test_workflows.js
+node sims/status/test_board.js
+node tools/test_tools.js
 node sims/lab/board_check.js 10
 ```
 
 `board_check.js` plays 10 simulated games and opens the same 10 on the board in a headless browser; their moves must be identical. It needs Playwright (pre-installed in Claude sessions).
 
+`test_phone.js` opens the board at 393 × 665 (the Editor's phone in its browser) in the same headless browser and checks the phone layout (Brief 025): no title bar or key tab in a match, the 84 px top bar, 63 px unit bar and 116 px action panel in every state, the unit bar hidden under a preview sheet, and that no action button's label wraps. It needs Playwright too; GitHub runs it with `board_check.js`.
+
 ## The lab
 
-Simulations run on GitHub, not in a Claude session (Brief 008). Put a job order in `studies/queue/` (the format is in `results/README.md`) and the lab plays it: every night after the night checks, on demand (Actions tab → lab → Run workflow), or in a pull request that adds it. It splits the games over up to 20 machines, writes a run folder in `results/` and a line in `results/INDEX.md`, and gets them to `main` through a pull request that merges itself once the checks pass. Every game in a run's `games.csv` has a `replay` link that opens it on the board. A pull request that changes the game version also gets a `release` run: the baseline table at 1,000 games per format, posted as a comment, and filed after the merge.
+Simulations run on GitHub, not in a Claude session (Brief 008). Put a job order in `studies/queue/` (the format is in `results/README.md`) and the lab plays it: every night after the night checks, on demand (Actions tab → lab → Run workflow), or in a pull request that adds it. It splits the games over up to 20 machines, writes a run folder in `results/` and a line in `results/INDEX.md`, and gets them to `main` through a pull request that merges itself once the checks pass. Every game in a run's `games.csv` has a `replay` link that opens it on the board. A pull request whose game key changes (the six game files, `board/tests/rng.js` and the lab's play scripts), whose releases file names new rules or a new brain, or whose replay hashes differ, also gets a `release` run: the baseline table at 1,000 games per format, posted as a comment with its game key, and filed after the merge under the version the build got. A screen-only build gets none; on `main` every version gets its release run or a `same games as` line (Brief 031).
 
 `regress_engine.js` prints one hash per rule set, leaving out only the newest preset. Run it on the board before and after a change: every rule set the change was not meant to alter must print the same hash.
 
@@ -78,12 +118,22 @@ Simulations run on GitHub, not in a Claude session (Brief 008). Put a job order 
 
 `test_stamina.js` checks the Stamina model (Brief 013): base Stamina per card, next-turn modifiers, and the floor check, which tries every combination of the shipped modifiers on every card of every preset (add `--worst` to print each card's worst case).
 
+`test_brain7.js` checks Brain 7 (Brief 019): with all five lead behaviours off it plays exactly as Brain 5, the five test positions (each printing the model's reasoning), and legal play. `sims/brainhash.js <board> brain7:lead=0@brain5` hashes a brain with changed settings on another brain's seeds. `sims/lab/test_lead.js` checks the lead and alone measures on five saved games.
+
 For a build that must not change play at all, `node tests/regress_engine.js <board folder> 2 all` also hashes the newest preset and prints one hash per rule set and brain (every brain, Brain 5 included). Run it on the board before and after: every line must match.
+
+`test_brain9.js` checks Brain 9 (Brief 020): with victory values and the spent opening off it plays exactly as Brain 8, the five victory positions (press, hold, level, guard, off), each printing the model's reading of how the game will end, how finished games are valued, the spent opening at 5v5 Command 8, per-format settings in watch links (`brain9:tempoSecond.5=0` sets a 5v5-only value), and legal play.
+
+`test_brain11.js` checks Brain 11 (Brief 040): the fort flag (`model.fortFlag`). The brief's four positions (the holder attacks from its flag where Brain 10 steps off and loses it; it still steps out when no enemy can reach the flag; B4 joins as Brain 10; `fortFlag` 0 plays game for game as Brain 10), the fort cost's three cases, and legal play. The lab's `holder_sorties` measure counts every holder sortie on every run.
+
+`test_route.js` checks routes (Brief 017, Game Laws 2.11, rule set v3.9): each set-up in the brief and its mirror, that older rule sets still jump, that the move hexes offered don't change, the board's preview functions, and that `route()` names exactly where a move ends and what it meets on 1,000 random legal moves.
 
 `test_ui.js` checks UI v2 (Brief 009): the outcome bar merges equal neighbours, changed numbers are red only when they hurt the side to move, the preview's Evade equals the engine's, every unit card's text, and that nothing the board shows says "being" (units are counted in unit cap, UC).
 
+`test_events.js` checks the match log's facts (Brief 018): one entry per log line, rebuilt the same on replay, never in a saved record, a holder's HP from the display split. `test_hotseat.js` opens the board at 393 × 665 and checks the turn cue, the three hot-seat views, zoom, gestures (a touch that moves more than 8 px never taps) and the match log; it needs Playwright. `sims/shots_018.js` makes Brief 018's screenshots.
+
 `test_invariants.js` plays 30 bot games on the newest preset and fails on any impossible state.
 
-On GitHub, `checks` runs the quick set on every pull request, in parallel jobs, in a few minutes. `test_v32.js` runs there with a short count (`node tests/test_v32.js 40`). The `night-checks` workflow runs the full 400 + 400 count and 100 impossible-state games every night at 08:07 UTC. It can also be started from the Actions tab (night-checks → Run workflow), or by giving a pull request the label `full checks`. A failing night run opens a "Night checks failed" issue. A pull request that changes `board/` must raise the build number in `board/version.js`.
+On GitHub, `checks` runs the quick set on every pull request, in parallel jobs, in a few minutes. `test_v32.js` runs there with a short count (`node tests/test_v32.js 40`). The `night-checks` workflow runs the full 400 + 400 count and 100 impossible-state games every night at 08:07 UTC. It can also be started from the Actions tab (night-checks → Run workflow), or by giving a pull request the label `full checks`. A failing night run opens a "Night checks failed" issue. A pull request that changes `board/` must add `releases/NNN.json` for its brief (at least ZZ) and `changelog/NNN.md`, and never writes a number in `board/version.js`: the number is counted at merge (`tools/check-release.js`, Brief 031). The `waits-on` check fails while a brief in the brief's `Waits on` row has not merged. A docs-only pull request skips the game jobs.
 
 Last full pass: 17 Nov 2026 (replay: 386 checks, 0 mismatches; match3, v1, v2 and v3 hashes identical to the previous board).

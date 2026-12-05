@@ -1,0 +1,19 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+mirror5-brain10,200,3,S:3,5,27,41,S:18 N:23
+mirror5-fort100,200,3,S:3,5,27,42,S:19 N:23
+mirror5-fort200,200,3,S:3,5,27,42,S:19 N:23
+mirror5-fort400,200,3,S:3,5,27,42,S:19 N:23
+mirror5-fort800,200,3,S:3,5,27,42,S:19 N:23
+h2h5-fort100,200,5,N:3 S:2,10,39,49,S:28 N:21
+h2h5-fort200,200,5,N:3 S:2,10,39,49,S:28 N:21
+h2h5-fort400,200,5,N:3 S:2,10,39,49,S:28 N:21
+h2h5-fort800,200,5,N:3 S:2,10,39,49,S:28 N:21
+mirror7-brain10,200,9,S:3 N:6,17,75,34,S:20 N:14
+mirror7-fort100,200,10,S:4 N:6,18,82,34,S:20 N:14
+mirror7-fort200,200,10,S:4 N:6,18,82,34,S:20 N:14
+mirror7-fort400,200,10,S:4 N:6,18,82,34,S:20 N:14
+mirror7-fort800,200,10,S:4 N:6,18,82,34,S:20 N:14
+h2h7-fort100,200,5,N:4 S:1,9,37,18,S:13 N:5
+h2h7-fort200,200,5,N:4 S:1,9,37,18,S:13 N:5
+h2h7-fort400,200,5,N:4 S:1,9,37,18,S:13 N:5
+h2h7-fort800,200,5,N:4 S:1,9,37,18,S:13 N:5

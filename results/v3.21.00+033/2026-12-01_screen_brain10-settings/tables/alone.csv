@@ -1,0 +1,5 @@
+matchup,games,lost_alone_n,lost_alone_s,lost_together_n,lost_together_s,holder_strikes_solo_n,holder_strikes_solo_s,holder_strikes_group_n,holder_strikes_group_s
+13v13-balanced-c16-cap5000,400,929,989,2793,2744,54,91,127,155
+13v13-balanced-c16-cap20000,400,915,994,2839,2767,78,89,128,147
+13v13-light-c16-cap5000,400,1600,1513,2739,2640,105,135,184,213
+13v13-light-c16-cap20000,400,1566,1574,2753,2670,104,136,182,213
