@@ -196,10 +196,46 @@
   V310.note = "v3.9 with Arrow Storm 1.5 times a normal shot (was 2), still ignoring Dodge, and minimum damage 0.5 (was 1)";
   V310.specials.arrowStorm.mult = 1.5;
   V310.game.minDamage = 0.5;
-  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310];
+  /* Rule set v3.11 (Brief 012, Game Laws 1.12, 2.1, 2.2, 2.9, 3.4, 3.8, 3.13, 4.2, 4.5, 4.6, 4.8, 4.9, 6.4, 6.5, 6.7,
+     6.9 to 6.12, 6.14 to 6.17; locked by the Editor 18 Nov to 5 Dec): v3.10 plus Cavalry. Four switches: `cavalry` (the two
+     cards, Vault, the spear ring, Trample, Pursuit, Charge, Breakaway, the mounted-unit rules, two-reaction order),
+     `fort` (no brace benefit against a unit entering, holding, attacking from or leaving its own flag), `markWhereStands`
+     (Mark judged on the hexes a unit comes to stand in: a hex ridden over with Vault is never entered) and `aimedReacts`
+     (only the unit an attack is aimed at can react). 9v9 and 13v13 become playable; 5v5 and 7v7 stay foot only. */
+  const V311 = JSON.parse(JSON.stringify(V310));
+  V311.id = "v3.11"; V311.name = "v3.11 (2026-12-05)";
+  V311.note = "v3.10 plus Cavalry (Heavy and Light Cavalry at 9v9 and 13v13: Vault, Trample, Pursuit, Charge, Breakaway), the fort (no brace benefit against a holder or a unit stepping onto or off its own flag), Mark where a unit stands, and only the aimed unit reacts.";
+  Object.assign(V311.switches, { cavalry: true, fort: true, markWhereStands: true, aimedReacts: true });
+  Object.assign(V311.game, {
+    command9: 12, firstTurnCommand9: 7, command13: 16, firstTurnCommand13: 10,   // Command per format (2.9); 5v5 and 7v7 stay 10 / 6
+    turnLimit9: 40, turnLimit13: 50,                                             // turn limits (2.7); 5v5 25 and 7v7 35 unchanged
+    deployRadius9: 3, deployRadius13: 3,                                         // deploy radius 3 at 9v9 and 13v13 (2.5)
+    trampleDamagePct: 25,          // Trample: the attacker takes this % of the braced Heavy Cavalry's own Strength, flat (6.11)
+    pursuitDamagePct: 20,          // Pursuit: the unit leaving takes this % of the braced Light Cavalry's own Strength, flat (6.12)
+    pursuitStamina: 1,             // Pursued: it starts its next turn this much Stamina down (6.12)
+    cavArmorFactorVsAntiCav: 0.5,  // Anti-Cavalry attacks count a Cavalry unit's Armor times this (3.4)
+    chargePerHex: 0.25,            // Charge: +0.25 per hex ridden (6.17)
+    chargeMaxHexes: 3,             // Charge: at most 3 hexes ridden count (and are allowed)
+    chargeHeadOn: 0.5,             // Charge: +0.5 when the target is the next hex along the line, after at least one hex ridden
+    breakawayMaxTargets: 3         // Breakaway: at most three enemy taps, two ridden over plus the strike (6.17)
+  });
+  // The two Cavalry cards (Unit Stats sheet, Test units rows 15–16, locked 18 Nov). mounted: a Cavalry unit (squad.js reads it).
+  // vault: rides over other units (6.14). slips: enemy Marks never stop it (6.9). trample / pursuit: the brace benefits.
+  V311.cards.HC = { icon: "heavyCav", name: "Heavy Cavalry", hp: 25, str: 10, range: 1, armor: 3, dodge: false, hexCost: 1, cap: 4, stamina: 4,
+    zone: true, trait: "vault", brace: "trample", reload: false, beings: 2, mounted: true, special: "charge" };
+  V311.cards.LC = { icon: "lightCav", name: "Light Cavalry", hp: 18, str: 8, range: 1, armor: 0, dodge: true, hexCost: 0.5, cap: 6, stamina: 4,
+    zone: false, trait: "vault", brace: "pursuit", reload: false, beings: 2, mounted: true, slips: true, evade: true, special: "breakaway" };
+  V311.specials.charge = { mult: 1 };      // the multiplier is worked out from the ride (game.chargePerHex, chargeHeadOn)
+  V311.specials.breakaway = { mult: 1 };   // each hit is ×1 (6.17)
+  // The computer's default lineups for the Cavalry formats (squad rule Open); 5v5 and 7v7 keep the balanced lineup.
+  V311.lineups = {
+    9: ["HC", "LC", "HM", "HA", "HR", "LR", "LA"],
+    13: ["HC", "LC", "HM", "HM", "HA", "HA", "HR", "LR", "LA", "LM", "LM"]
+  };
+  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311];
 
-  const TRAITS = { tackle: "Tackle", reach: "Reach", ignoreArmor: "Ignores Armor", none: "None" };
-  const BRACES = { parry: "Parry", dodgeDouble: "Dodge doubles", spike: "Set spear", zone: "Projects Zone of Control", fullStamina: "Full Stamina next turn", noSupport: "No Support against it", none: "None" };
+  const TRAITS = { tackle: "Tackle", reach: "Reach", ignoreArmor: "Ignores Armor", vault: "Vault", none: "None" };
+  const BRACES = { parry: "Parry", dodgeDouble: "Dodge doubles", spike: "Set spear", zone: "Projects Zone of Control", fullStamina: "Full Stamina next turn", noSupport: "No Support against it", trample: "Trample", pursuit: "Pursuit", none: "None" };
 
   // Unit-type symbols. Filled = Heavy, hollow = Light.
   const ICONS = {
