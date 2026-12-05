@@ -1,4 +1,4 @@
-STATUS · updated 5 Dec 2026, 3:41 pm ET
+STATUS · updated 5 Dec 2026, 3:52 pm ET
 
 VERSION
   On main: v3.25.00 · Build 33 · Rules v3.10 · brain11
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (5 Dec, 12:03 pm ET)
-  Queue: 10 jobs waiting, oldest 41 min · lab using 5 of 20
+  Queue: clear · lab using 6 of 20
   nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 5 Dec
   study v3.24.00+040 · 5v5 27.9% · 7v7 13.4% on the turn limit · 4 Dec
   screen v3.24.00+040 · 4 matchups, 800 games · 4 Dec
@@ -33,7 +33,7 @@ FLAGS (open, newest first)
     F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…
     F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…
     F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…
-  +6 older in FLAGS.md
+  +4 older in FLAGS.md
 
 BUILDS
   Building
