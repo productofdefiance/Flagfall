@@ -1318,6 +1318,53 @@
       default direction (2.11). The path never rides over an enemy that wasn't tapped; friends are vaulted freely.
       Returns { path: [u.hex, ..., landing], landing, over: [uids], steps, cost, tackle, events, removed, s, su, rideHits }
       (the scratch copy after the ride, before the strike), or { why }. */
+  /** Breakaway's next tap (Laws 6.17, F012-2): the hexes the next tap can reach after `taps` (in order), counted from
+      the rider's hex through every tap so far by the fewest steps, with the Stamina, cap and Command left once the
+      strike's cost is kept back and tackle is counted (as breakawayPlan counts them). The same Vault and spear-ring rules
+      as a move: friends vaulted, an untapped enemy never ridden over, arriving on a live spear's ring ends the ride there.
+      Lists the empty hexes it could stand on and the enemies it could still ride over. Display only: breakawayPlan
+      decides every tap. Returns a list of hexes (empty when the taps so far can't be ridden). */
+  function breakawayReach(st, u, taps) {
+    const G = fieldOf(st), g = st.rs.game, c = card(st, u), max = g.breakawayMaxTargets || 3;
+    taps = taps || [];
+    if (u.speared || !u.hex) return [];
+    const V = vaultMap(st, u), n = taps.length;
+    let overN = 0;
+    for (const h of taps) {
+      const e = V.occ.get(h);
+      if (e && e.team !== u.team) { if (!V.over(h)) return []; overN++; }
+      else if (e || !V.stand(h)) return [];
+    }
+    const budget = Math.min(u.stam, st.cmd) - g.attackCost, capLeft = capOf(st, u) - u.moved;
+    const maxSteps = Math.max(0, Math.min(capLeft, Math.floor(budget / c.hexCost + EPS)));
+    const spears = u.spearTaken ? [] : liveSpears(st, u);
+    const arrives = (h, nx) => spears.some((e) => G.dist(e.hex, nx) === 1 && G.dist(e.hex, h) !== 1);
+    const fits = (h, d) => {
+      const tk = tackleApplies(st, u, u.hex, h);
+      return d * c.hexCost + (tk ? tackleCostFor(st, u) : 0) <= budget + EPS && d + (tk ? tackleHexes(st) : 0) <= capLeft;
+    };
+    const out = new Set(), tapped = new Set(taps), q = [[u.hex, 0, 0, false]], seen = new Set([`|${u.hex}|0`]);
+    while (q.length) {
+      const [h, i, d, stop] = q.shift();
+      if (i === n && d > 0 && !tapped.has(h) && V.stand(h) && fits(h, d)) out.add(h);
+      if (stop || d >= maxSteps) continue;
+      for (const nx of G.NBRS[h]) {
+        const enemy = V.occ.has(nx) && V.occ.get(nx).team !== u.team;
+        if (enemy) {
+          if (i < n && taps[i] === nx) { const key = `${h}|${nx}|${i + 1}`; if (!seen.has(key)) { seen.add(key); q.push([nx, i + 1, d + 1, false]); } }
+          else if (i === n && !tapped.has(nx) && overN < max - 1 && V.over(nx) && fits(nx, d + 1)) out.add(nx);
+          continue;
+        }
+        if (!V.over(nx) && !V.stand(nx)) continue;
+        const ni = i < n && taps[i] === nx ? i + 1 : i, end = V.stand(nx) && arrives(h, nx);
+        if (end && ni < n) continue;   // stopped by a spear before the last tap
+        const key = `${h}|${nx}|${ni}`;
+        if (seen.has(key)) continue;
+        seen.add(key); q.push([nx, ni, d + 1, end]);
+      }
+    }
+    return [...out];
+  }
   function breakawayPlan(st, u, taps, t) {
     const G = fieldOf(st), g = st.rs.game, c = card(st, u), max = g.breakawayMaxTargets || 3;
     taps = taps || [];
@@ -1945,6 +1992,6 @@
      saved matches. Code that works on a match reads the match's field instead: fieldOf(st). */
   const { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, flagBetween, arcOf, hexBehind, lineBetween } = LEGACY;
   const api = { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, deployZone, FIELDS, fieldOf, fieldFor, deployRadiusFor, matchSize, foeOf, clone, card, alive, unitByUid,
-    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, chargeRides, breakawayPlan, ridePreview, rideTargetsNow, closedToVault, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, tramplePreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, staminaStack, nextStamina, breakdown, applyDie, beingsLost, capOf, fmt, d6 };
+    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, chargeRides, breakawayPlan, breakawayReach, ridePreview, rideTargetsNow, closedToVault, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, tramplePreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, staminaStack, nextStamina, breakdown, applyDie, beingsLost, capOf, fmt, d6 };
   if (typeof module !== "undefined") module.exports = api; else root.GGEngine = api;
 })(this);
