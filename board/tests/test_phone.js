@@ -182,6 +182,20 @@ const labels = () => [...document.querySelectorAll("#actions .act")].filter((b) 
   }
   const two = await page.evaluate(() => { const G = window.GGShots, ui = G.App.ui; return { sheet: ui.sheet && ui.sheet.kind, target: ui.sheet && ui.sheet.target, taps: ui.ride && ui.ride.taps, v6: document.getElementById("sheet").classList.contains("v6") }; });
   ok(two.sheet === "special" && two.target === "S-LA" && JSON.stringify(two.taps) === '["D12"]' && two.v6, `9v9 Breakaway: tap D12 then C13 rides over D12 and strikes LA in the gold sheet (${JSON.stringify(two)})`);
+  // F012-2 (Laws 6.17): the shading shrinks after each tap to where the next tap can reach (the engine's breakawayReach)
+  const shade = await (async () => {
+    await go(C9, new Function(`const G = window.GGShots; ${rideRuns["Breakaway armed"]}`));
+    const read = () => page.evaluate(() => { const G = window.GGShots, st = G.App.st, E = G.E || window.Engine, lc = E.unitByUid(st, "N-LC"), r = G.App.ui.ride, s0 = r && r.strike && E.unitByUid(st, r.strike);
+      const taps = r ? (s0 ? r.taps.concat([s0.hex]) : r.taps) : [];
+      return { shown: [...document.querySelectorAll("#board polygon.reach")].map((p) => p.dataset.hex).sort().join(" "), engine: E.breakawayReach(st, lc, taps).sort().join(" ") }; });
+    const before = await read();
+    await page.evaluate(() => window.GGShots.onBoardTap("D12"));
+    return { before, after: await read() };
+  })();
+  const n0 = shade.before.shown.split(" ").filter(Boolean).length, n1 = shade.after.shown.split(" ").filter(Boolean).length;
+  ok(n0 > 0 && shade.before.shown === shade.before.engine, `9v9 Breakaway: before a tap the shading is the engine's reach (${n0} hexes)`);
+  ok(shade.after.shown === shade.after.engine && n1 < n0, `9v9 Breakaway: after tapping D12 the shading shrinks to the engine's reach from D12 (${n0} → ${n1})`);
+  await go(C9, new Function(`const G = window.GGShots; ${rideRuns["Breakaway two taps"]}`));
   await page.evaluate(() => document.querySelector('#sheet [data-act="special-confirm"], #actions [data-act="special-confirm"]').click());
   const fired = await page.evaluate(() => { const st = window.GGShots.App.st, a = st.actions[st.actions.length - 1]; return a && a.type === "special" ? a : null; });
   ok(fired && JSON.stringify(fired.taps) === '["D12"]' && fired.target === "S-LA", `9v9 Breakaway: the confirm fires the ride the sheet showed (${JSON.stringify(fired)})`);

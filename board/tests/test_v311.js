@@ -438,6 +438,33 @@ function pursuitSetup(place, opt) {
   const r = A(st, { type: "special", uid: "N-LC", taps: ["F12", "F14"], target: "S-HM" });
   ok(r.ok && U(st, "S-HR").hp < hr0 && U(st, "S-LR").hp < lr0 && U(st, "S-HM").hp < hm0 && U(st, "N-LC").hex === p.landing, `the ride hits each ridden-over unit once, then the strike: ${lastLog(st)}`);
   ok(U(st, "N-LC").evadeFrom === "S-HM", "then Evade"); }
+{ // F012-2 (Laws 6.17): the range shrinks after each tap, counted from the last tapped hex with what is left.
+  const st = setup({ "N-LC": "F10", "S-HR": "F12", "S-LR": "F14", "S-HM": "F18" });
+  warm(st, "N-LC");
+  const lc = U(st, "N-LC"), G = E.fieldOf(st), g = st.rs.game, steps = Math.floor((Math.min(lc.stam, st.cmd) - g.attackCost) / 0.5 + 1e-9);
+  const r0 = E.breakawayReach(st, lc, []), r1 = E.breakawayReach(st, lc, ["F12"]), r2 = E.breakawayReach(st, lc, ["F12", "F14"]);
+  ok(steps === 6 && r0.length && r0.every((h) => G.dist("F10", h) <= 6), `before a tap: every hex within ${steps} steps, the strike's cost kept back (${r0.length})`);
+  ok(r1.length < r0.length && r1.every((h) => G.dist("F12", h) <= 4) && r1.some((h) => G.dist("F12", h) === 4) && !r1.includes("F12"), `after tapping F12 (2 steps): 4 steps left from F12 (${r1.length})`);
+  ok(r2.length < r1.length && r2.every((h) => G.dist("F14", h) <= 2) && r1.includes("F14") && !r2.includes("F12"), `after F12 and F14: 2 steps left from F14 (${r2.length})`);
+  ok(!E.breakawayReach(st, lc, ["F12", "F14"]).some((h) => h === "F18") && r1.every((h) => h !== "F16" || !st.units.some((u) => u.hex === "F16")), "an enemy out of reach is never shaded");
+  for (const h of r1.filter((x) => !st.units.some((u) => u.hp > 0 && u.hex === x))) {
+    const t = st.units.find((u) => u.hp > 0 && u.team === "S" && G.dist(u.hex, h) === 1 && u.hex !== "F12");
+    if (t) { const p = E.breakawayPlan(st, lc, ["F12", h], t); ok(!p.why || !/out of reach/.test(p.why), `a shaded waypoint ${h} next to ${t.id} is in reach for the strike (${p.why || p.landing})`); }
+  }
+  const s3 = setup({ "N-LC": "F10", "S-HR": "F12", "S-LR": "F14", "S-HM": "F18", "S-LA": "H12", "S-HC": "J18" });
+  warm(s3, "N-LC");
+  ok(E.breakawayReach(s3, U(s3, "N-LC"), ["F12", "F14"]).every((h) => !s3.units.some((u) => u.hp > 0 && u.team === "S" && u.hex === h)), "two ridden over: no third enemy shaded to ride over (the strike is ringed instead)");
+  const s4 = setup({ "N-LC": "F10", "S-LM": "F11", "S-HR": "F14" }, { S: [["HC", "HC"], ["LC", "LC"], ["HM", "HM"], ["HA", "HA"], ["HR", "HR"], ["LR", "LR"], ["LM", "LM"]] });
+  warm(s4, "N-LC");
+  const away = E.breakawayReach(s4, U(s4, "N-LC"), []), tk = E.tackleCostFor(s4, U(s4, "N-LC"));
+  ok(away.every((h) => E.fieldOf(s4).dist("F11", h) === 1 || E.fieldOf(s4).dist("F10", h) * 0.5 + tk <= 3 + 1e-9), `tackle counted: hexes leaving the Light Melee cost ${tk} more`);
+  const s5 = setup({ "N-LC": "F9", "S-HA": "F13", "S-HR": "F16" });
+  warm(s5, "N-LC"); brace(s5, "S-HA");
+  const sp = E.breakawayReach(s5, U(s5, "N-LC"), []);
+  ok(sp.some((h) => E.fieldOf(s5).dist(h, "F13") === 1) && !sp.includes("F15"), `the spear's ring ends the ride there: nothing beyond it through the ring (${sp.filter((h) => E.fieldOf(s5).dist(h, "F13") <= 2).join(" ")})`);
+  const s6 = setup({ "N-LC": "F10", "S-HA": "F12", "S-HM": "F16" });
+  warm(s6, "N-LC");
+  ok(E.breakawayReach(s6, U(s6, "N-LC"), ["F12"]).length === 0, "a tapped enemy that can't be ridden over (Anti-Cavalry): nothing further shaded"); }
 { // Cavalry and Anti-Cavalry only as the strike; never one next to a live spear; untapped enemies never vaulted.
   const st = setup({ "N-LC": "F10", "S-HA": "F12", "S-HR": "E12", "S-HM": "F15", "S-LA": "H12" });
   warm(st, "N-LC");

@@ -2331,6 +2331,13 @@
     }
     return o.special.targets;
   }
+  /** Breakaway: where the next tap can reach after the taps so far, the strike counted as one (the engine's breakawayReach). */
+  function breakReach(st, sel, r) {
+    const s0 = r.strike && E.unitByUid(st, r.strike), taps = s0 ? r.taps.concat([s0.hex]) : r.taps;
+    const key = st.actions.length + "|" + sel.uid + "|" + taps.join(".");
+    if (breakReach.key !== key) { breakReach.key = key; breakReach.list = E.breakawayReach(st, sel, taps); }
+    return breakReach.list;
+  }
   /** The preview for the special sheet's target. */
   const spPick = (st, sel, o, target) => spTargets(st, sel, o).find((x) => x.target === target) || null;
   /** A tap on the field while Charge or Breakaway is armed (decision E). Charge: a lit end hex picks the ride (its
@@ -2377,7 +2384,7 @@
   }
   /** What the field shows while Charge or Breakaway is armed: Charge's lit end hexes with their multiplier (no end hex
       picked yet), the picked end hex and head-on chips (picked); Breakaway's tapped units greyed, waypoints dotted, and
-      the hexes it could ride to shaded before the first tap. The Tackle badge on the unit the ride leaves. */
+      the hexes the next tap can reach shaded after each tap (from its own hex before the first). The Tackle badge on the unit the ride leaves. */
   function rideMarks(st, sel, opts, list, chosen) {
     const r = rideNow();
     if (!r) return "";
@@ -2419,10 +2426,11 @@
       const [x, y] = pos(h), occ = E.alive(st).find((u) => u.hex === h);
       out += occ ? `<circle cx="${x}" cy="${y}" r="${tr + 1}" fill="#fff" fill-opacity="0.55" pointer-events="none"/>` : `<circle cx="${x}" cy="${y}" r="5" fill="${gold}" stroke="#fff" stroke-width="1.4" pointer-events="none"/>`;
     }
-    if (!r.taps.length && !r.strike) {
-      for (const h in opts.moves) { const [x, y] = pos(h); out += `<polygon points="${hexPts(x, y, R - 2)}" fill="${gold}" fill-opacity="0.12" stroke="none" pointer-events="none"/>`; }
-      keyNote("breakaway", `Breakaway: tap enemies to ride over (Light or Heavy foot units, not next to a live spear), the last one is the strike; tap an empty hex to ride through it.`);
-    }
+    // F012-2 (Laws 6.17): the range shrinks after each tap. Shade where the next tap can reach from the last tapped hex
+    // (the strike counts as one: tapping another enemy rides over it), the engine's own count (breakawayReach).
+    for (const h of breakReach(st, sel, r)) { const [x, y] = pos(h); out += `<polygon class="reach" data-hex="${h}" points="${hexPts(x, y, R - 2)}" fill="${gold}" fill-opacity="0.12" stroke="none" pointer-events="none"/>`; }
+    if (!r.taps.length && !r.strike) keyNote("breakaway", `Breakaway: tap enemies to ride over (Light or Heavy foot units, not next to a live spear), the last one is the strike; tap an empty hex to ride through it.`);
+    else keyNote("breakaway", `Breakaway: the shaded hexes are where the next tap can reach with the Stamina, cap and Command left (the strike's cost kept back).`);
     if (chosen) tackle(chosen);
     return out;
   }

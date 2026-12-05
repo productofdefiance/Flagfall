@@ -471,7 +471,7 @@ v3.11 9v9 brain11    85ad3d7e7ec1c2ae
 v3.11 13v13 brain11  dc21fd7ecece7997
 ```
 - **Baseline table (rule changes only):** LAB_PENDING_M1
-- **Bot minimum (met / not met, with numbers):** **not yet known: the 1,000-game bar is queued on the tuned bot.** LAB_PENDING_BOT
+- **Bot minimum (met / not met, with numbers):** **not yet known: the 1,000-game bar is queued on the tuned bot.** Beside the bar: the untaught side never fires a ride (F012-1, accepted), so the bar shows the taught bot beats one that never uses its riders' specials, not that it plays Cavalry well (the rates carry that). LAB_PENDING_BOT
   - First screen (lab, 200 games per format, guesses 1.5): taught side **47.7%** of decisive 9v9 games (82–90; tiebreak wins 11–14 apart, 3 draws) and **51.3%** at 13v13 (96–91; tiebreak 6–6, 1 draw). Within noise: below the bar.
   - Session runs (9v9, 200 games each on the lab's seeds; these numbers are from this session, not GitHub). Rides off but warming kept: 39.6% (−2.8 SE), so warming costs about what a ride gives back. Last-foot value off: all 200 games identical (no effect found). Brace values off: 47.4%. Charge and Breakaway guesses: 1 → 46.7%, 1.25 → 45.3%, 1.5 → 47.7%, 2 → 55.7%, 2.5 → 49.4%, 3 → 43.5%; Charge 2 alone 44.6%, Breakaway 2 alone 52.0%. All but rides-off are within 2 SE of 50%: the curve is mostly noise.
   - Second seed set (9v9) and 13v13, guesses 2 against 1.5 (session): 9v9 49.4% against 45.9%; 13v13 54.7% against 51.3% (lab). Guess 2 was ahead in all three comparisons, pooled about 53% against 48%. Likely, not isolated; adopted as the default because it is the only setting with a consistent direction.
@@ -483,8 +483,8 @@ v3.11 13v13 brain11  dc21fd7ecece7997
   - Charge targets in E.options list each target's best ride; the screen lets the player pick another end hex first.
   - A warmed enemy rider's reach for the threat estimate and the enemy preview comes from its movement (rides count toward the cap).
   - `parryPreview` returns nothing under the fort; the attack preview says "No parry" instead.
-  - Breakaway shading: move hexes before the first tap, then only the enemies the engine still allows as the strike (F012-2).
-  - The bar's untaught side never warms a ride (F012-1).
+  - Breakaway shading (F012-2, fixed in this pull request as the chat asked): after each tap the field shades where the next tap can reach from the last tapped hex (the strike counts as one), with the Stamina, cap and Command left, the strike's cost kept back and tackle counted, by the same Vault and spear-ring rules as a move (engine `breakawayReach`, display only; `breakawayPlan` still decides each tap). Before the first tap it uses the same count from the rider's hex (the strike's cost kept back), so it can be a little smaller than the move area. Enemies still allowed as the strike stay ringed. Tests: `test_v311.js` (the reach shrinks from the last tap; tackle; the spear's ring; a tapped Anti-Cavalry ends it), `test_phone.js` (the shading is the engine's list and shrinks after a tap).
+  - The bar's untaught side never fires a ride (F012-1, accepted by the chat): the bar compares riders that plan their rides against riders that never use their special.
   - `CLAUDE.md`'s `v4.00.00 = Cavalry (brief 012)` line: not added. `CLAUDE.md` has no Game version history section, and the brief's Housekeeping also says no version number anywhere in the pull request; the live site's version table carries it once merged. Say if you want the line anyway.
-- **Flags closed / opened:** opened F012-1 (the bar's untaught side), F012-2 (Breakaway shading). F37 closed in `FLAGS.md` (v3.9 and later already play the ruling; `test_v311.js` checks it).
+- **Flags closed / opened:** opened and closed F012-1 (the bar's untaught side: accepted) and F012-2 (Breakaway shading: fixed). F37 closed in `FLAGS.md` (v3.9 and later already play the ruling; `test_v311.js` checks it).
 - **Pull request:** #111.
