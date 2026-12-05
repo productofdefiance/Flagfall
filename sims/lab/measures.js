@@ -806,9 +806,10 @@ const CAV_COLS = [];
 for (const w of ["a", "b"]) for (const k of CAV_SIDE) CAV_COLS.push(`cv_${w}_${k}`);
 CAV_COLS.push("cv_first_removed_turn", "cv_first_pull_turn", "cv_lc_ranged_turn", "cv_trample_swaps", "cv_trample_into_spear", "cv_trample_removed",
   "cv_pursuit_dmg", "cv_pursuit_removed", "cv_pursuit_stamina", "cv_lastfoot_flag_dmg", "cv_lastfoot_end", "cv_three_ha_end",
-  "cv_fort_parry", "cv_fort_trample", "cv_fort_weave", "cv_fort_fend", "cv_fort_spear", "cv_fort_pursuit", "cv_aimed_removed");
+  "cv_fort_parry", "cv_fort_trample", "cv_fort_weave", "cv_fort_fend", "cv_fort_spear", "cv_fort_pursuit", "cv_aimed_removed",
+  "cv_menu_rider_pos", "cv_menu_rider_n", "cv_menu_foot_pos", "cv_menu_foot_n");
 MEASURES.cavalry = {
-  about: "Brief 012 (v3.11 Cavalry), per side (a_ = brain A's, b_ = brain B's): HC and LC appearances; Charge and Breakaway warmed, fired, lapsed, warmed riders removed before firing, kills, damage; Charge multipliers summed (charge_mult / charge_fired = the average), head-on and full (3 hexes ridden) Charges; Breakaway hits (strike plus ridden over) and ridden-over hits; braces, and braces with an enemy in reach (the bot's canThreaten); vault moves, and HC vaults landing nearer the enemy flag than a unit ridden over (landing behind a line); Tramples and Pursuits made by that side's riders; that side's riders hit by a set spear; pulls by riders; LC attacks or specials on Ranged; the side losing its last foot unit; its keeper lost (by Heavy or Light); a turn with three or more Heavy Anti-Cavalry braced. Game-wide: the first turn a unit was removed and the first pull turn (the game's own KO turn is `turns` where `how` is KO), the first LC hit on a Ranged unit, Trample swaps (into a set spear, attackers removed), Pursuit damage, units removed and Stamina taken, flag damage taken after a side lost its last foot unit and how such games ended, how three-spear games ended, what the fort blocked (parry and Trample from the log; Weave, Fend, spear stepping onto the flag, Pursuit stepping off it, counted where they would have worked), and side parries that only-the-aimed-unit removed.",
+  about: "Brief 012 (v3.11 Cavalry), per side (a_ = brain A's, b_ = brain B's): HC and LC appearances; Charge and Breakaway warmed, fired, lapsed, warmed riders removed before firing, kills, damage; Charge multipliers summed (charge_mult / charge_fired = the average), head-on and full (3 hexes ridden) Charges; Breakaway hits (strike plus ridden over) and ridden-over hits; braces, and braces with an enemy in reach (the bot's canThreaten); vault moves, and HC vaults landing nearer the enemy flag than a unit ridden over (landing behind a line); Tramples and Pursuits made by that side's riders; that side's riders hit by a set spear; pulls by riders; LC attacks or specials on Ranged; the side losing its last foot unit; its keeper lost (by Heavy or Light); a turn with three or more Heavy Anti-Cavalry braced. Game-wide: the first turn a unit was removed and the first pull turn (the game's own KO turn is `turns` where `how` is KO), the first LC hit on a Ranged unit, Trample swaps (into a set spear, attackers removed), Pursuit damage, units removed and Stamina taken, flag damage taken after a side lost its last foot unit and how such games ended, how three-spear games ended, what the fort blocked (parry and Trample from the log; Weave, Fend, spear stepping onto the flag, Pursuit stepping off it, counted where they would have worked), and side parries that only-the-aimed-unit removed. Menu work (both sides): positions scored building riders' and foot units' activation menus, and how many menus (positions per menu by unit type).",
   columns: CAV_COLS,
   make(ctx) {
     const { E, Bot } = ctx, o = Object.fromEntries(CAV_COLS.map((k) => [k, 0]));
@@ -818,6 +819,7 @@ MEASURES.cavalry = {
     const mounted = (st, u) => !!E.card(st, u).mounted, kindOf = (st, u) => E.specialOf(st, u);
     const foot = (st, t) => E.alive(st).filter((u) => u.team === t && !mounted(st, u)).length;
     let started = false, pend = null, n0 = 0, lostFoot = {}, footPole = {}, threeHa = {}, keeper = {};
+    const S = Bot && Bot.stats5, mb0 = S && S.menuBy ? JSON.parse(JSON.stringify(S.menuBy)) : null;   // menu work by card, both sides, this game
     const warm = new Map(), spearSeen = new Set();
     const start = (st) => {
       started = true;
@@ -914,6 +916,10 @@ MEASURES.cavalry = {
       },
       end(st) {
         if (!on(st)) return o;
+        if (mb0) for (const c in S.menuBy) {
+          const b = mb0[c] || { positions: 0, menus: 0 }, rider = !!(st.rs.cards[c] && st.rs.cards[c].mounted), k = rider ? "rider" : "foot";
+          o[`cv_menu_${k}_pos`] += S.menuBy[c].positions - b.positions; o[`cv_menu_${k}_n`] += S.menuBy[c].menus - b.menus;
+        }
         const res = st.result, how = !res ? "unfinished" : !res.winner ? "draw" : res.how;
         for (const t of ["N", "S"]) if (lostFoot[t]) { o.cv_lastfoot_flag_dmg += Math.round((st.pole[t] - footPole[t]) * 100) / 100; o.cv_lastfoot_end = (res && res.winner ? (res.winner === t ? "lost_foot_won" : "lost_foot_lost") : "lost_foot_draw") + ":" + how; }
         if (threeHa.N || threeHa.S) o.cv_three_ha_end = (res && res.winner ? (threeHa[res.winner] ? "spears_won" : "spears_lost") : "draw") + ":" + how;
