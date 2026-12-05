@@ -1,4 +1,4 @@
-STATUS · updated 4 Dec 2026, 11:50 pm ET
+STATUS · updated 5 Dec 2026, 12:26 am ET
 
 VERSION
   On main: v3.25.00 · Build 33 · Rules v3.10 · brain11
@@ -6,7 +6,13 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (4 Dec, 11:52 am ET)
-  Queue: clear · lab using 1 of 20
+  Queue: clear
+  study v3.24.00+040 · 5v5 27.9% · 7v7 13.4% on the turn limit · 4 Dec
+  screen v3.24.00+040 · 4 matchups, 800 games · 4 Dec
+  screen v3.24.00+040 · 4 matchups, 800 games · 4 Dec
+  screen v3.24.00+040 · 5v5 25.0% · 7v7 20.0% on the turn limit · 4 Dec
+  screen v3.24.00+040 · 5v5 25.0% · 7v7 20.0% on the turn limit · 4 Dec
+  release v3.25.00 · 5v5 29.3% · 7v7 18.3% on the turn limit · 4 Dec
   nightly v3.24.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 4 Dec
 
 TRENDS (release runs, last 3 versions)
