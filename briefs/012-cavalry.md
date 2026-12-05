@@ -360,6 +360,75 @@ Last: time the bot on the slowest 13v13 turn from the Report's watch link, and p
 ## Report
 *Filled in by Claude Code.*
 
+### Hold point: section 0 (groundwork), 5 Dec
+Branch `claude/elegant-mccarthy-yu8hbr`, started from `brief/012-cavalry` with `main` merged in (clean); `waits-on --brief 012`: all 17 merged and in the branch. Pull request #111 (Draft). No Cavalry rule is built yet; v3.11 doesn't exist.
+
+**The test rule set.** `test-cav`: v3.10 plus the two cards from section 2's table as test cards (HC 25/10, Armor 3, Stamina 4, cap 4, Mark; LC 18/8, Dodge, Stamina 4, 0.5 per hex, cap 6, Evade; both mounted, 2 UC), with **no trait, brace benefit or special** (so nothing of Vault, Trample, Pursuit, Charge or Breakaway plays), and section 3's default lineups. It lives only inside `board/tests/test_groundwork.js` (pushed into the test's own copy of the presets), never on the board. The same test re-runs on every preset with mounted cards, so after section 2 it runs on v3.11 too.
+
+**What section 0 does (what a player or the lab will notice)**
+- 0.1 A lab matchup can name each side's lineup (`lineup_a`, `lineup_b`) and a squad rule (`squad`); the watch link carries them (`ln=`, `ls=`, `squad=`), the game record has a `squad` column, and the lab's plan step refuses an illegal lineup before the run starts, with squad.js's own words. Where a rule set names default lineups (`lineups: { 9, 13 }`), the mixes `default`, `open` and `mixed` field them; elsewhere `default` is `mixed`. The lab's own default stays `mixed` (it reads the lineups too), so no older order's links change.
+- 0.2 Sim-only games replay: switches turned off and numbers changed ride in the link (`off=`, `set=`); "not replayable" is gone from new rows. The rule-set copy moved from `play.js` into `watch.js` (`rulesFor`), so the lab and the board build it the same way. A link with a field the board doesn't know is refused and named (the board's own `fast` and `shots` still ride along).
+- 0.3 Random draws only the cards allowed at that size; a draw at 9v9 or 13v13 with no foot unit is made legal the bot's way.
+- 0.4 9v9 and 13v13 links open when the rule set has mounted cards (`watch.js` `playable()`, the same test as `app.js`); refused otherwise.
+- 0.5 The keeper is never a mounted unit, for every brain (`keeperOf` skips mounted cards; with no foot unit there is none). New Brain 11 setting `cav.keeperPick` (0 = toughest foot unit, the only code so far; any other code reads as 0 until bot styles add picks).
+- 0.6 `regress_engine.js` adds, for every preset with mounted cards, `<preset> 9v9 brain11` and `<preset> 13v13 brain11` lines (default lineups, 3 games each, Brain 11 named). None print yet (no preset has mounted cards; the newest is left out unless `all`). `sims/brainhash.js` now prints one line per brain and preset.
+- 0.7 `watch.js` `brainFromSpec`, `bot.js` `GROUPS9` and `sims/brainhash.js` know the new `cav` group; a link with `brain11:keeperPick=0` replays.
+
+**Section 0's tests (on the test rule set)** — `node tests/test_groundwork.js 1`: **111 checks, 0 failed** (13 s). Highlights:
+- 0.1: default/open/mixed field the default lineup at 9v9 and 13v13; the board's opponent (Open) and a lab order with no mix field the same squad; v3.10's `default` = `mixed`. Lab-row links set up the same match for every mix (default, open, mixed, random, light, heavy) and squad rule (open, light, heavy, foot, cavalry, random) at 9v9 and 13v13, and for named lineups (the Cavalry-heavy 9v9); Cavalry only always legal with exactly one foot unit. Full games played and compared: 1 at quick (3 at release); set-ups compared for the rest (equal set-up = equal game). Four illegal lineups refused by the plan step (no foot unit, over cap, a rider at 7v7, two foot units under Cavalry only).
+- 0.2: the link's rule set equals the copy the lab used to play, and plays the same game; bad switch, bad number and unknown field refused; an older link round-trips unchanged.
+- 0.3: 3,200 draws per size: **no rider at 5v5 or 7v7**, and every 5v5 and 7v7 draw is **exactly v3.10's draw** for the same seed. Random squad rule's Heavy Melee share at 5v5 and 7v7: **16.9% on both** (9,600 slots), not 16% to 46%. Every 9v9 and 13v13 draw legal and full with a foot unit; riders do appear there.
+- 0.4: 9v9 and 13v13 open on `test-cav`, stay refused on v3.10.
+- 0.5: all 15 brains × 15 lineups (default 9v9 and 13v13, Cavalry-heavy 9v9, Cavalry only at both sizes, 10 Random draws) × both sides: **no keeper or deployed flag holder is ever a rider** (450 side set-ups). No foot unit: no keeper, flag left empty. In the played games, no rider ever stood on its own flag (a session check of 18 more 9v9 games with Brain 11, Brain 5 and Kit B, Open and Cavalry only: 0). Keeping riders off the flag in play becomes an engine rule in section 4.
+- 0.6 (session run, scratch board = this board plus `test-cav` as a preset): `test-cav 9v9 brain11 45004b0efcd23430 {"KO":2,"turn limit, more pull damage":1}` and `test-cav 13v13 brain11 9ec5b5462e3923c3 {"KO":3}`, the same on a second run (about 50 s for both lines). v3.11's real lines come with section 1's checks.
+- 0.7: `brain11:keeperPick=0` parses, a brain without the group refuses it, the link carries it and replays (a 9v9 game).
+- Browser: `board_check.js 10`: 10 of 10 the same, now including 2 links with a named lineup and 2 sim-only links (a switch off, a number changed). 9v9 links in the browser wait for a preset with mounted cards (section 2).
+
+**Unchanged hashes (session runs, base = this branch before section 0's code).**
+- `regress_engine.js <board> 3` (every preset but the newest, as `checks` runs it): all 13 lines identical:
+```
+match3       37397ef2bd3ed86b
+v1           7b25bca651c0cb31
+v2           ddbe5fc437ff4e9d
+v3           26371927b53d4413
+v3.1         c71e4cd12fc984b0
+v3.2         f62a061d2c147d83
+v3.3         e6151bf463d6c9f8
+v3.4         ee6ce003ac760250
+v3.5         fca989aecfaf21c9
+v3.6         a6bf327b54f7d5a1
+v3.7         dd3c27d9dc9aafbb
+v3.8         022a298c49a02540
+v3.9         b3c2d4464b363ba0
+```
+- `regress_engine.js <board> 1 all` (every preset including v3.10, every one of the 15 brains): **210 of 210 lines identical**. v3.10's:
+```
+v3.10 standard       30388e6e55c705db
+v3.10 easy           516fb11d7551b7fa
+v3.10 kitA           b41441c75f409b1d
+v3.10 kitA2          24eb091288ea4d87
+v3.10 kitC           cf4d4320203b103a
+v3.10 kitB           d82e1a731a9d6573
+v3.10 batchC         d82e1a731a9d6573
+v3.10 kitD           a63b3a75ef9eef1d
+v3.10 brain5         9292149d79ee1fc3
+v3.10 brain6         9292149d79ee1fc3
+v3.10 brain7         03101a0042de5d69
+v3.10 brain8         7f7739a4f8f2a367
+v3.10 brain9         7f7739a4f8f2a367
+v3.10 brain10        7f7739a4f8f2a367
+v3.10 brain11        6041d4c3e429954f
+```
+- `sims/brainhash.js` (every brain on every preset, 2 games per format): **195 of 195 lines identical**.
+
+**Other checks run here:** every quick test in the rules, brains, invariants, slow and board jobs passes. Two brain-identity tests (`test_brain8.js`, `test_brain11.js`) now leave Brain 11's `cav` group aside when they check "Brain 11 is Brain 10 plus fortFlag"; nothing else in them changed.
+
+**Beyond the brief (small):** the Opponent tab shows Brain 11's new Cavalry table (one line, `app.js`), so `keeperPick` can be edited like every other setting.
+
+**Judgement calls at the hold point (no ASK needed, say if any is wrong):** the lab's default mix stays `mixed`, not `default` (same squads, older links unchanged); the test cards carry no trait, brace or special; keeperPick codes other than 0 play as 0 for now; a Random draw at 9v9/13v13 under squad rule Open is made legal too (the brief's "only the cards allowed" read as including the foot unit).
+
+**Waiting on:** the design chat's go for section 1.
+
 - **What's in:**
 - **Anything beyond the brief, and why:**
 - **Checks run and results (paste regression hashes):**
