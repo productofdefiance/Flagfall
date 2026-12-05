@@ -440,7 +440,7 @@
   // search; capKept = plans not made because the side-turn's budget was spent (the plan in hand carries on); capFallback
   // = one-unit plans for a unit whose planned steps the engine refused after the budget was spent; widths = plans made
   // under a cap, by width ("perUnit x beam").
-  const stats5 = { plans: 0, values: 0, menu: 0, capNarrow: 0, capKept: 0, capFallback: 0, widths: {} };
+  const stats5 = { plans: 0, values: 0, menu: 0, capNarrow: 0, capKept: 0, capFallback: 0, widths: {}, menuBy: {} };   // menuBy (Brief 012): menu positions and menus by card
   /** What the enemy can realistically do to `team` next turn: each enemy that can reach a unit attacks once, within the
       enemy's Command for the turn (movement plus the attack), damage piling up so focus fire can remove a unit, and each
       extra attacker on the same unit adding Support. Our Armor, Brace, Dodge room and holder pool all count (engine). */
@@ -1155,7 +1155,8 @@
     // Each unit's best few activations from the position as it stands
     const menu = new Map(), v0 = stats5.values;
     for (const uid of units) {
-      const acts = activations5(st, team, B, uid).sort((x, y) => y.v - x.v);
+      const m0 = stats5.values, acts = activations5(st, team, B, uid).sort((x, y) => y.v - x.v);
+      { const c = E.unitByUid(st, uid).card, mb = stats5.menuBy[c] || (stats5.menuBy[c] = { positions: 0, menus: 0 }); mb.positions += stats5.values - m0; mb.menus++; }   // counting only
       const keep = [], seen = new Set();
       for (const a of acts) { const k = JSON.stringify(a.acts); if (!seen.has(k)) { seen.add(k); keep.push(a); } if (keep.length >= M) break; }
       if (!keep.some((a) => !a.acts.length)) keep.push({ acts: [], s: st, v: 0, added: true });
