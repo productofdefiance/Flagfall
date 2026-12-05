@@ -215,6 +215,12 @@
   BRAIN_11.id = "brain11"; BRAIN_11.name = "Brain 11 (fort flag)";
   BRAIN_11.note = "Brain 10 that treats its flag like a fort: its holder attacks from the flag and steps out only when the enemy couldn't pull the flag down next turn.";
   BRAIN_11.model.fortFlag = FORT_FLAG_11;
+  /* Brief 012 (Cavalry): Brain 11's Cavalry knowledge has a settings group of its own (cav), so it can be switched off and
+     reviewed. Read only on rule sets with mounted cards; on every older rule set Brain 11 plays as before. */
+  BRAIN_11.cav = {
+    keeperPick: 0     // §0.5: who the bot keeps on its flag, as a code. 0 = the toughest foot unit (the only pick so far;
+                      // a Heavy Anti-Cavalry keeper or a Light Melee sweeper come later with bot styles). Never a mounted unit
+  };
 
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],
@@ -295,6 +301,7 @@
     "plan5.warmMoves": ["Warm-up moves tried", "Warm up, then move: tried after this many of the unit's best moves. More is slower."],
     "plan5.beam": ["Plans kept per step", "How many whole-turn plans it keeps while it builds them up, unit by unit. More is slower and looks wider."],
     "plan5.perUnit": ["Choices per unit", "How many of each unit's best activations (move, attack, brace, Evade) it combines into plans."],
+    "cav.keeperPick": ["Keeper pick", "Who it keeps on its flag, as a code. 0: its toughest foot unit (the only pick so far). Never a mounted unit; with no foot unit left, none."],
     "plan5.workCap": ["Work cap", "The most positions it may weigh up in one turn, counting every plan of that turn. When a turn would need more, it searches narrower (fewer choices per unit, then fewer plans) and stops planning again once the cap is spent; every unit still acts. 0 means no cap. It counts work, not seconds, so every device plays the same move."]
   };
 

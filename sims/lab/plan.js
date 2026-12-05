@@ -50,7 +50,9 @@ if (release && opt["release-only"]) orders = [];
 const all = orders.concat(release ? [path.relative(process.cwd(), release)] : []);
 
 // Check every order; a broken one stops the run with its problems in plain words.
-const known = { rules: (id) => D.PRESETS.concat([D.DEFAULT_RULESET]).some((p) => p.id === id), brain: (id) => !!BR.DEFAULT_BRAINS[id] };
+const W = require(path.join(board, "watch.js"));
+const { linkProblem } = require("./order.js");
+const known = { rules: (id) => D.PRESETS.concat([D.DEFAULT_RULESET]).some((p) => p.id === id), brain: (id) => !!BR.DEFAULT_BRAINS[id], matchup: (mu) => linkProblem(W, mu) };
 let games = 0; const problems = [];
 for (const f of all) {
   let o; try { o = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { problems.push(`${f}: not valid JSON (${e.message})`); continue; }

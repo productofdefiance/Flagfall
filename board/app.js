@@ -3357,6 +3357,7 @@
       if (b.approach) h += `<p class="note">The approach (Brain 8): four behaviours, each switched on with 1 and off with 0, then the numbers they use. The two opening sliders run from -1 (sit back) to +1 (attack). With all four off it plays exactly like Brain 5.</p>` + table("approach", "Approach");
       if (b.victory) h += `<p class="note">Victory values (Brain 9): how much each way a game can end is worth to it. With "Play to finish" at 0 it plays exactly like Brain 8. These are its taste, not the rules.</p>` + table("victory", "Victory");
       if (b.spend) h += `<p class="note">The opening (Brain 9): whether it spends spare Command on its first turn.</p>` + table("spend", "Opening");
+      if (b.cav) h += `<p class="note">Cavalry (Brief 012): how it plays mounted units and who it keeps on its flag. Read only with rule sets that have mounted units.</p>` + table("cav", "Cavalry");
       if (b.perFormat && Object.values(b.perFormat).some((o) => Object.keys(o).length)) h += `<p class="note">Per-format values: ${esc(Object.entries(b.perFormat).filter(([, o]) => Object.keys(o).length).map(([f, o]) => `${f}v${f}: ` + Object.entries(o).map(([k, v]) => `${k} ${v}`).join(", ")).join("; "))}. They replace the values above in that format.</p>`;
     } else h += table("weights", "Weight");
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Setting</th><th>Value</th><th>What it means</th></tr></thead><tbody>${Object.keys(b.settings).map((k) => row("settings", k)).join("")}</tbody></table></div></div></div>`;

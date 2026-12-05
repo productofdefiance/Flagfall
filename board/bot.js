@@ -15,14 +15,24 @@
   }
 
   const flagHolderRules = (st) => !!(st.rs.switches && st.rs.switches.flagHolder);
-  /** Who plays keeper. A designated Flagkeeper if the lineup has one; under v3 flag-holder rules, the toughest unit
-      (by full HP and Armor), so the choice stays the same while the bot looks ahead. */
-  function keeperOf(st, team) {
+  /** A mounted unit (Cavalry): the card says so, or its icon is a Cavalry icon, not Anti-Cavalry (as squad.js reads it). */
+  const isMounted = (c) => !!c && (c.mounted === true || (c.mounted !== false && /cav/i.test(c.icon || "") && !/anticav/i.test(c.icon || "")));
+  /** Who plays keeper. A designated Flagkeeper if the lineup has one; under v3 flag-holder rules, the brain's keeper pick
+      (Brief 012 §0.5: B.cav.keeperPick; 0, the only pick so far and the default for every brain, is the toughest foot
+      unit by full HP and Armor), so the choice stays the same while the bot looks ahead. The keeper is never a mounted
+      unit; with no foot unit left there is none. Rule sets without mounted cards pick exactly as before. */
+  function keeperOf(st, team, B) {
     const mine = E.alive(st).filter((u) => u.team === team);
     const fk = mine.find((u) => u.fk);
     if (fk || !flagHolderRules(st)) return fk || null;
+    // keeperPick 0 = the toughest foot unit. It is the only code so far: any other reads as 0 until bot styles add picks.
     let best = null, bs = -1;
-    for (const u of mine) { const c = E.card(st, u), sc = u.maxHp + 4 * c.armor + (c.zone ? 3 : 0); if (sc > bs || (sc === bs && u.uid < best.uid)) { bs = sc; best = u; } }
+    for (const u of mine) {
+      const c = E.card(st, u);
+      if (isMounted(c)) continue;
+      const sc = u.maxHp + 4 * c.armor + (c.zone ? 3 : 0);
+      if (sc > bs || (sc === bs && u.uid < best.uid)) { bs = sc; best = u; }
+    }
     return best;
   }
   const isKeeper = (st, u) => { const k = keeperOf(st, u.team); return !!k && k.uid === u.uid; };
@@ -775,7 +785,7 @@
   // A copy of Brain 8 plus two behaviours, each behind its own switch: victory values (B.victory.playToFinish) and the
   // spent opening (B.spend.spendOpening). victory9Context reads the board when a plan is made (start of the turn and after
   // each roll); nothing is carried between turns. With both off it returns null and every Brain 8 sum runs as before.
-  const GROUPS9 = ["model", "plan5", "lead", "approach", "victory", "spend", "planner", "weights", "settings"];
+  const GROUPS9 = ["model", "plan5", "lead", "approach", "victory", "spend", "planner", "weights", "settings", "cav"];   // Brief 012: cav = Cavalry knowledge and keeperPick
   const fmtCache9 = new WeakMap();
   /** Item 7 (F022-10): the brain with its per-format values for this match's format applied (B.perFormat[size]); the
       brain itself when it has none for this format, so a brain with no per-format values plays exactly as before. */
@@ -1250,7 +1260,7 @@
     const central = (h) => -Math.abs(G.offset(h));                    // the middle column is central
     const units = st.units.filter((u) => u.team === team);
     const taken = new Set(), out = {};
-    const keeper = keeperOf(st, team);
+    const keeper = keeperOf(st, team, B);
     const roleScore = (u, h) => {
       const c = E.card(st, u), jitter = rnd() * 0.6;
       if (flagHolderRules(st) && keeper && u.uid === keeper.uid) return (h === flag ? 20 : -10) + jitter;
@@ -1281,6 +1291,6 @@
   }
 
   const api = { specMult, warmEdge, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
-    risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf };
+    risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted };
   if (typeof module !== "undefined") module.exports = api; else root.GGBot = api;
 })(this);
