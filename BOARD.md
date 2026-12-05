@@ -1,4 +1,4 @@
-STATUS · updated 5 Dec 2026, 12:26 am ET
+STATUS · updated 5 Dec 2026, 12:35 am ET
 
 VERSION
   On main: v3.25.00 · Build 33 · Rules v3.10 · brain11
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (4 Dec, 11:52 am ET)
-  Queue: clear
+  Queue: 4 jobs waiting, oldest 0 min
   study v3.24.00+040 · 5v5 27.9% · 7v7 13.4% on the turn limit · 4 Dec
   screen v3.24.00+040 · 4 matchups, 800 games · 4 Dec
   screen v3.24.00+040 · 4 matchups, 800 games · 4 Dec
@@ -16,8 +16,8 @@ RESULTS (last 24 hours)
   nightly v3.24.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 4 Dec
 
 TRENDS (release runs, last 3 versions)
-  5v5 v3.24.00 (same games as v3.23.00): turn limit 25.5% (first version of a new stretch) · first mover 36.2% (first version of a new stretch) · bot turn median 220 / worst 2,946 positions
-  7v7 v3.24.00 (same games as v3.23.00): turn limit 15.0% (first version of a new stretch) · first mover 47.3% (first version of a new stretch) · bot turn median 311 / worst 4,868 positions
+  5v5 v3.25.00: turn limit 29.3% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,196 positions
+  7v7 v3.25.00: turn limit 18.3% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 285 / worst 5,219 positions
 
 FLAGS (open, newest first)
     F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…
