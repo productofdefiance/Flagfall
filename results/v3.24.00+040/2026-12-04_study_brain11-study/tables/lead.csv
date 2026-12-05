@@ -1,0 +1,7 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+h2h5,1000,31,N:15 S:16,60,256,238,N:118 S:120
+mirror5-brain10,1000,19,S:15 N:4,33,168,247,S:135 N:112
+mirror5-brain11,1000,22,S:13 N:9,42,184,294,S:160 N:134
+h2h7,1000,44,S:27 N:17,80,376,125,N:61 S:64
+mirror7-brain10,1000,21,S:11 N:10,41,202,110,S:64 N:46
+mirror7-brain11,1000,25,S:13 N:12,46,254,125,S:71 N:54
