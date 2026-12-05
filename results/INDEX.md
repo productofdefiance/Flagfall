@@ -2,6 +2,7 @@
 
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
+- 2026-12-05 · nightly · v3.25.00 · [2026-12-05_nightly_health](v3.25.00/2026-12-05_nightly_health/SUMMARY.md): passed: all 10 night checks
 - 2026-12-04 · release · v3.25.00 · [2026-12-04_release_release-v3-25-00](v3.25.00/2026-12-04_release_release-v3-25-00/SUMMARY.md): 5v5: mirror, 29.3% ended on the turn limit, A/B 483–498; 7v7: mirror, 18.3% ended on the turn limit, A/B 462–525.
 - 2026-12-04 · nightly · v3.24.00 · [2026-12-04_nightly_health](v3.24.00/2026-12-04_nightly_health/SUMMARY.md): passed: all 9 night checks
 - 2026-12-04 · study · v3.24.00+040 · brief 040 · [2026-12-04_study_brain11-study](v3.24.00+040/2026-12-04_study_brain11-study/SUMMARY.md): h2h5: brain11 took 52.3% of games against brain10 (decisive 378–351, tiebreak 136–116, draws 19); mirror5-brain10: mirror, 27.9% ended on the turn limit, A/B 496–488; mirror5-brain11: mirror, 31.6% ended on the turn limit, A/B 497–486; h2h7: brain11 took 50.2% of games against brain10 (decisive 435–408, tiebreak 56–78, draws 23); mirror7-brain10: mirror, 13.4% ended on the turn limit, A/B 512–475; mirror7-brain11: mirror, 14.8% ended on the turn limit, A/B 512–475.
