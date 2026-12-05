@@ -1,0 +1,11 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+9v9-default,brain11,brain11,v3.11,s9,default,200,80,106,8,3,3,0,0,181,0,5,11,3,14,0,15.22,186,0.4624,0.4475,0.0354
+9v9-foot,brain11,brain11,v3.11,s9,mixed,200,67,75,29,23,6,0,0,140,0,2,52,6,58,0,22.52,142,0.6268,0.495,0.0354
+9v9-light,brain11,brain11,v3.11,s9,mixed,200,85,93,10,11,1,0,0,167,3,8,21,1,22,4,14.2,178,0.2753,0.4775,0.0354
+9v9-cavalry,brain11,brain11,v3.11,s9,mixed,200,94,84,12,8,2,0,0,178,0,0,20,2,22,0,14.47,178,0.6517,0.535,0.0354
+9v9-random,brain11,brain11,v3.11,s9,mixed,200,83,84,12,19,2,0,0,162,1,4,31,2,33,1,17.04,167,0.4611,0.48,0.0354
+13v13-default,brain11,brain11,v3.11,s13,default,200,92,97,5,4,2,0,0,188,0,1,9,2,11,0,17.11,189,0.2751,0.49,0.0354
+13v13-foot,brain11,brain11,v3.11,s13,mixed,200,83,94,11,10,2,0,0,176,0,1,21,2,23,0,21.01,177,0.3842,0.475,0.0354
+13v13-light,brain11,brain11,v3.11,s13,mixed,200,107,82,4,7,0,0,0,178,2,9,11,0,11,2,14.58,189,0.5926,0.555,0.0354
+13v13-cavalry,brain11,brain11,v3.11,s13,mixed,200,105,87,3,5,0,0,0,191,0,1,8,0,8,0,13.24,192,0.6615,0.54,0.0354
+13v13-random,brain11,brain11,v3.11,s13,mixed,200,79,101,12,8,0,0,0,177,1,2,20,0,20,1,17.39,180,0.3556,0.455,0.0354

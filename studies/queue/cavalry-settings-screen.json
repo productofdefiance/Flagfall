@@ -1,0 +1,169 @@
+{
+ "id": "cavalry-settings-screen",
+ "kind": "screen",
+ "brief": "012",
+ "question": "Settings review, screen stage (Brief 012): each new Cavalry setting of Brain 11 moved down and up (or off) against the default Brain 11, v3.11 9v9 default lineups, 200 games per side on the same deals. Any whose change moves the win share by less than the noise (about 7 points at 400 games) is 'no effect found'.",
+ "tags": [
+  "cavalry",
+  "settings-review",
+  "brain11",
+  "v3.11"
+ ],
+ "measures": [
+  "specials",
+  "cavalry",
+  "hash"
+ ],
+ "matchups": [
+  {
+   "name": "rides-0",
+   "a": "brain11:rides=0",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "ride-hexes-2",
+   "a": "brain11:rideHexes=2",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "ride-hexes-8",
+   "a": "brain11:rideHexes=8",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "ride-cands-6",
+   "a": "brain11:rideCands=6",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "ride-cands-24",
+   "a": "brain11:rideCands=24",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "chargeguess-15",
+   "a": "brain11:chargeGuess=1.5",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "chargeguess-25",
+   "a": "brain11:chargeGuess=2.5",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "breakguess-15",
+   "a": "brain11:breakGuess=1.5",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "breakguess-25",
+   "a": "brain11:breakGuess=2.5",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "trample-brace-0",
+   "a": "brain11:trampleBrace=0",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "trample-brace-1",
+   "a": "brain11:trampleBrace=1",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "pursuit-brace-0",
+   "a": "brain11:pursuitBrace=0",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "pursuit-brace-1",
+   "a": "brain11:pursuitBrace=1",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "last-foot-0",
+   "a": "brain11:lastFoot=0",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  },
+  {
+   "name": "last-foot-2",
+   "a": "brain11:lastFoot=2",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "base-9"
+  }
+ ]
+}
