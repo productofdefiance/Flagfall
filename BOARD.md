@@ -1,4 +1,4 @@
-STATUS · updated 6 Dec 2026, 3:44 am ET
+STATUS · updated 6 Dec 2026, 4:44 am ET
 
 VERSION
   On main: v3.25.00 · Build 33 · Rules v3.10 · brain11
@@ -30,7 +30,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    012 Cavalry · PR #111 · Draft · checks pass · not reviewed
+    012 Cavalry · PR #111 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
