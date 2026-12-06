@@ -1,0 +1,4 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+rates-9,400,34,N:17 S:17,74,257,41,N:21 S:20
+rates-13,400,35,S:19 N:15 both:1,86,199,24,N:14 S:10
+rates-heavy-9,400,32,S:22 N:10,78,248,23,S:12 N:11

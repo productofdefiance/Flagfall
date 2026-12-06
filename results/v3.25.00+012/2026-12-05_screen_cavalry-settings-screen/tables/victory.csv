@@ -1,0 +1,16 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+rides-0,400,ended_earlier:367 S:10 level:4 N:19,0,0,0,0,95,50,0,5,20,20,0,0,50,95,ended_earlier:367 N:10 level:4 S:19,0,145,clock_win:29,352,382,167,200,367,2758.5,4642
+ride-hexes-2,400,ended_earlier:358 S:16 level:4 N:22,0,0,0,0,110,80,0,10,20,20,0,0,80,110,ended_earlier:358 N:16 level:4 S:22,0,190,clock_win:38,380,336,208,150,358,2758.5,4642
+ride-hexes-8,400,ended_earlier:357 S:17 level:6 N:20,0,0,0,0,100,85,0,15,30,30,0,0,85,100,ended_earlier:357 N:17 level:6 S:20,0,185,clock_win:37,368,346,193,164,357,2758.5,4642
+ride-cands-6,400,ended_earlier:357 S:16 level:4 N:23,0,0,0,0,115,80,0,10,20,20,0,0,80,115,ended_earlier:357 N:16 level:4 S:23,0,195,clock_win:39,384,330,214,143,357,2758.5,4642
+ride-cands-24,400,ended_earlier:357 S:16 level:4 N:23,0,0,0,0,115,80,0,10,20,20,0,0,80,115,ended_earlier:357 N:16 level:4 S:23,0,195,clock_win:39,376,338,204,153,357,2758.5,4642
+chargeguess-15,400,ended_earlier:353 level:5 N:22 S:20,0,0,5,3,110,100,0,6,25,25,0,0,100,110,ended_earlier:353 level:5 S:22 N:20,0,210,clock_win:42,409,297,247,106,353,2758.5,4642
+chargeguess-25,400,ended_earlier:362 N:21 level:6 S:11,0,0,0,0,105,55,4,6,30,30,0,0,55,105,ended_earlier:362 S:21 level:6 N:11,0,160,clock_win:32,368,356,191,171,362,2758.5,4642
+breakguess-15,400,ended_earlier:368 N:15 level:6 S:11,0,0,0,5,75,55,0,12,30,30,0,0,55,75,ended_earlier:368 S:15 level:6 N:11,0,130,clock_win:26,340,396,150,218,368,2758.5,4619.5
+breakguess-25,400,S:17 ended_earlier:355 N:23 level:5,0,0,0,5,115,85,8,0,25,25,5,11,85,115,N:17 ended_earlier:355 S:23 level:5,0,200,clock_win:40,331,379,149,206,355,2758.5,4614
+trample-brace-0,400,ended_earlier:371 S:12 N:14 level:3,0,0,0,0,70,60,5,10,15,15,0,0,60,70,ended_earlier:371 N:12 S:14 level:3,0,130,clock_win:26,383,359,201,170,371,2758.5,4631
+trample-brace-1,400,ended_earlier:358 level:2 N:28 S:12,0,0,5,0,140,60,0,0,10,10,0,0,60,140,ended_earlier:358 level:2 S:28 N:12,0,200,clock_win:40,358,358,183,175,358,2758.5,4645
+pursuit-brace-0,400,ended_earlier:357 S:16 level:4 N:23,0,0,0,0,115,80,0,10,20,20,0,0,80,115,ended_earlier:357 N:16 level:4 S:23,0,195,clock_win:39,376,338,204,153,357,2758.5,4642
+pursuit-brace-1,400,ended_earlier:357 S:16 level:4 N:23,0,0,0,0,115,80,0,10,20,20,0,0,80,115,ended_earlier:357 N:16 level:4 S:23,0,195,clock_win:39,392,322,224,133,357,2758.5,4642
+last-foot-0,400,ended_earlier:357 S:16 level:4 N:23,0,0,0,0,115,80,0,10,20,20,0,0,80,115,ended_earlier:357 N:16 level:4 S:23,0,195,clock_win:39,368,346,194,163,357,2758.5,4642
+last-foot-2,400,ended_earlier:357 S:16 level:4 N:23,0,0,0,0,115,80,0,10,20,20,0,0,80,115,ended_earlier:357 N:16 level:4 S:23,0,195,clock_win:39,376,338,204,153,357,2758.5,4642
