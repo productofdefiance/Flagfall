@@ -1,8 +1,8 @@
-STATUS · updated 6 Dec 2026, 4:44 am ET
+STATUS · updated 6 Dec 2026, 9:20 am ET
 
 VERSION
   On main: v3.25.00 · Build 33 · Rules v3.10 · brain11
-  Building: 012 → X · would be v4.00.00 if merged next
+  Building: 012 → ZZ · would be v3.25.01 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (5 Dec, 12:03 pm ET)
@@ -30,7 +30,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    012 Cavalry · PR #111 · Ready · checks pass · not reviewed
+    012 2 cavalry follow ups · PR #111 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
