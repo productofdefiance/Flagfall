@@ -1,4 +1,4 @@
-STATUS · updated 5 Dec 2026, 11:16 pm ET
+STATUS · updated 6 Dec 2026, 1:54 am ET
 
 VERSION
   On main: v3.25.00 · Build 33 · Rules v3.10 · brain11
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (5 Dec, 12:03 pm ET)
-  Queue: clear · lab using 10 of 20
+  Queue: clear
   nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 5 Dec
 
 TRENDS (release runs, last 3 versions)
@@ -30,7 +30,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    012 Cavalry · PR #111 · Draft · checks pass · not reviewed
+    012 Cavalry · PR #111 · Draft · checks running · not reviewed
   Ready to start
     none
   Waiting
