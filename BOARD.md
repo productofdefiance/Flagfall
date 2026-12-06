@@ -1,4 +1,4 @@
-STATUS · updated 6 Dec 2026, 3:41 am ET
+STATUS · updated 6 Dec 2026, 3:44 am ET
 
 VERSION
   On main: v3.25.00 · Build 33 · Rules v3.10 · brain11
@@ -34,7 +34,7 @@ BUILDS
   Ready to start
     none
   Waiting
-    none
+    041 Arc empty centre ← 012
   Merged (last 3)
     040 Fort flag · v3.25.00 · 4 Dec
     039 Attack ui · v3.24.00 · 3 Dec
