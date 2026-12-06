@@ -1,4 +1,4 @@
-STATUS · updated 6 Dec 2026, 1:54 am ET
+STATUS · updated 6 Dec 2026, 2:51 am ET
 
 VERSION
   On main: v3.25.00 · Build 33 · Rules v3.10 · brain11
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (5 Dec, 12:03 pm ET)
-  Queue: clear
+  Queue: clear · lab using 1 of 20
   nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 5 Dec
 
 TRENDS (release runs, last 3 versions)
@@ -26,7 +26,7 @@ FLAGS (open, newest first)
     F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…
     F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…
     F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…
-  +4 older in FLAGS.md
+  +9 older in FLAGS.md
 
 BUILDS
   Building
