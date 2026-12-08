@@ -1,4 +1,4 @@
-STATUS · updated 8 Dec 2026, 12:24 am ET
+STATUS · updated 8 Dec 2026, 12:08 pm ET
 
 VERSION
   On main: v3.25.00 · Build 33 · Rules v3.10 · brain11
@@ -43,7 +43,7 @@ BUILDS
 CHATS
   Open
     FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?
-    FF Cavalry v3.25.00 - · clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review · opened 5 Dec
+    FF Cavalry v3.25.00 - · clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review · opened 5 Dec stale?
     FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec
   Closed (last 5)
     FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…
