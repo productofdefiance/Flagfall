@@ -1,4 +1,4 @@
-STATUS · updated 8 Dec 2026, 4:01 pm ET
+STATUS · updated 8 Dec 2026, 9:54 pm ET
 
 VERSION
   On main: v3.25.00 · Build 33 · Rules v3.10 · brain11
@@ -6,9 +6,8 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (8 Dec, 3:15 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: clear
   nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 8 Dec
-  nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 7 Dec
 
 TRENDS (release runs, last 3 versions)
   5v5 v3.25.00: turn limit 29.3% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,196 positions
