@@ -1,4 +1,5 @@
 id,date,version,kind,brief,tags,question,answer,path,commit
+2026-12-09_nightly_health,2026-12-09,v3.25.00,nightly,,nightly,"Do main's full checks still pass, and how do 20 games per format of the default brain against itself end?",passed: all 10 night checks,v3.25.00/2026-12-09_nightly_health,7dbbaf2b17e09fc584b89dcbf16bb4e4ede77f80
 2026-12-07_nightly_health,2026-12-07,v3.25.00,nightly,,nightly,"Do main's full checks still pass, and how do 20 games per format of the default brain against itself end?",passed: all 10 night checks,v3.25.00/2026-12-07_nightly_health,64ab359f3caf757cc459d5d45656330d04a53a6f
 2026-12-06_nightly_health,2026-12-06,v3.25.00,nightly,,nightly,"Do main's full checks still pass, and how do 20 games per format of the default brain against itself end?",passed: all 10 night checks,v3.25.00/2026-12-06_nightly_health,3baf0fe83a1e6431b8bebef6abdeb48e248a44aa
 2026-12-05_nightly_health,2026-12-05,v3.25.00,nightly,,nightly,"Do main's full checks still pass, and how do 20 games per format of the default brain against itself end?",passed: all 10 night checks,v3.25.00/2026-12-05_nightly_health,9a3f02fb2926ae827c35d7211b91896402c92dba
