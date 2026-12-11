@@ -7,7 +7,8 @@
 "use strict";
 const E = require("../engine.js"), W = require("../watch.js");
 const { PRESETS } = require("../data.js");
-const V311 = PRESETS[PRESETS.length - 1], V310 = PRESETS.find((p) => p.id === "v3.10"), V39 = PRESETS.find((p) => p.id === "v3.9");
+const V311 = PRESETS.find((p) => p.id === "v3.11"),   // Brief 041: by name, v3.12 follows it
+      V310 = PRESETS.find((p) => p.id === "v3.10"), V39 = PRESETS.find((p) => p.id === "v3.9");
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
 const copy = (x) => JSON.parse(JSON.stringify(x));
@@ -50,9 +51,9 @@ const brace = (st, uid) => { const u = U(st, uid); u.braced = true; u.spikeUsed 
   ok(E.fieldOf(st).id === "9v9" && JSON.stringify(E.fieldOf(st).NBRS.F10) === JSON.stringify(["E9", "E10", "F9", "F11", "G9", "G10"]) && E.fieldOf(st).hexBehind("F11", "F12") === "F13", "9v9 geometry as the checks expect"); }
 
 // ---------------------------------------------------------------- 1. The preset
-ok(V311.id === "v3.11" && PRESETS[PRESETS.length - 1] === V311, "v3.11 is the newest preset (the new-game default)");
+ok(V311.id === "v3.11" && PRESETS.indexOf(V311) === PRESETS.indexOf(V310) + 1, "v3.11 follows v3.10 (newer rule sets come after it)");
 ok(["cavalry", "fort", "markWhereStands", "aimedReacts"].every((k) => V311.switches[k] === true), "v3.11's four switches are on");
-ok(PRESETS.filter((p) => p !== V311).every((p) => !p.switches.cavalry && !p.switches.fort && !p.switches.markWhereStands && !p.switches.aimedReacts), "no older preset has any of them");
+ok(PRESETS.slice(0, PRESETS.indexOf(V311)).every((p) => !p.switches.cavalry && !p.switches.fort && !p.switches.markWhereStands && !p.switches.aimedReacts), "no older preset has any of them");
 { const g = V311.game;
   ok(g.command9 === 12 && g.firstTurnCommand9 === 7 && g.command13 === 16 && g.firstTurnCommand13 === 10 && g.turnLimit9 === 40 && g.turnLimit13 === 50 && g.deployRadius9 === 3 && g.deployRadius13 === 3, "Command, first-turn Command, turn limits and deploy radius at 9v9 and 13v13");
   ok(g.trampleDamagePct === 25 && g.pursuitDamagePct === 20 && g.pursuitStamina === 1 && g.cavArmorFactorVsAntiCav === 0.5 && g.chargePerHex === 0.25 && g.chargeMaxHexes === 3 && g.chargeHeadOn === 0.5 && g.breakawayMaxTargets === 3 && g.minDamage === 0.5, "the Cavalry numbers live in the rule set");
