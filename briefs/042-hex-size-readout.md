@@ -31,11 +31,13 @@ The Editor wants to fine-tune how big a hex is on the screen he is using, phone 
 5. **Tap to copy.** A tap on the pill copies its line to the clipboard and shows "Copied" for 1 s, so the Editor can paste his numbers into a chat. Only the pill takes the tap; the field under it behaves as before.
 
 **Part B: Format on the New game screen** (the Editor, 12 Dec). Since Cavalry (v4.00.00) the format decides the field, the turn limit, Command and whether the Cavalry-only squad rule is open, so it is the biggest set-up choice and no longer belongs behind the settings line.
+
 6. **New game (`renderSetup`).** A `FORMAT` block is the first block on the screen, above North: the same segmented control Game settings uses today (`5v5 Blitz · 7v7 · 9v9 · 13v13`, same labels, same disabled rule and hint when a rule set has no mounted units), with a one-line hint under it giving the field's turn limit, e.g. `35 turns per player.` (`E.turnLimitFor`). Choosing a format does exactly what it does today (including turning Cavalry only back to Open when the format can't take it, and the squad rules hint).
 7. **Game settings (`view-settings`).** The Format field leaves the MATCH group; Rule set, Overtime and Rounds stay. The Rule set hint keeps naming the turn limit at the chosen format. The note at the top reads: `Kept for your next game. Format, sides, moves first and squad rules are on the New game screen.`
 8. **The settings line** on New game (`settingsLine`) no longer lists the format (it is on the screen now); the rest is unchanged, bold-when-different included.
 9. Nothing else moves: the stored choice (`App.setup.format`, kept on this device), Reset in Game settings (still resets the format to 7v7), the Home menu's "New game" sub-line, links, records and replays are unchanged.
 
+## Screens
 No design round: a tuning switch in the existing Settings screen's style, plus a plain readout (the Editor, 11 Dec); Format moves as it is, built from this description (the Editor, 12 Dec), judged at the hands-on check. Players can see the switch; whether it stays, moves to a developer section or goes is decided before any public release.
 
 ## Must not change
