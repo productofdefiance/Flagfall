@@ -106,6 +106,20 @@ const at = (p, ms) => FX.sample(p, ms);
   const svg = FX.thrust([0, 0], [120, 0], FX.RED, 1, true);
   ok(!/Q[^Z]*Q/.test(svg.split("<path")[1] || "") && /M15 0L/.test(svg), "the thrust's shaft is one straight stroke");
 }
+// ---- Brief 012-2: the fort blocks a parry (a holder attacks a braced Heavy Melee from its own flag, v3.11) ----
+// The engine notes parry { by, fort: true } with no amount: no parry float (it read "NaN"), the HP numbers stay numbers.
+{
+  const G = E.fieldOf(setup(null, [["HM", "HM"]], [["HM", "HM"]], {})), flag = G.FLAG.N, foe = G.NBRS[flag].find((h) => !G.onFlag(h));
+  const st = setup(null, [["HM", "HM"]], [["HM", "HM"]], { "N-HM": flag, "S-HM": foe });
+  U(st, "S-HM").braced = true;
+  const { ev, p } = play(st, { type: "attack", uid: "N-HM", target: "S-HM" });
+  ok(ev.parry && ev.parry.fort && ev.parry.amount === undefined, `the engine: the fort blocks the parry and notes no amount (${JSON.stringify(ev.parry)})`);
+  ok(!p.hits.some((h) => h.icon === "parry" || h.uid === "N-HM"), `no parry float on the holder (${JSON.stringify(p.hits.map((h) => [h.uid, h.text, h.icon]))})`);
+  ok(p.hits.every((h) => !/NaN/.test(h.text)), "no floating number reads NaN");
+  const end = at(p, FX.duration(p) + 1);
+  ok(!/NaN/.test(end.svg) && Object.values(end.tokens).every((t) => t.hp === undefined || isFinite(t.hp)), "no NaN anywhere in the drawn beats or token HP");
+  ok(end.tokens["N-HM"] === undefined || end.tokens["N-HM"].hp === ev.unit.hpAfter, "the holder's HP is the engine's");
+}
 // ---- Parry (6.3) and set spear (3.13): on the right unit, with their icons, after the hit ----
 {
   const st = setup(null, [["LM", "LM"]], [["HM", "HM"]], { "N-LM": "E9", "S-HM": "E10" });
