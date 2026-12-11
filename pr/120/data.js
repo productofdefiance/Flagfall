@@ -205,6 +205,9 @@
   const V311 = JSON.parse(JSON.stringify(V310));
   V311.id = "v3.11"; V311.name = "v3.11 (2026-12-05)";
   V311.note = "v3.10 plus Cavalry (Heavy and Light Cavalry at 9v9 and 13v13: Vault, Trample, Pursuit, Charge, Breakaway), the fort (no brace benefit against a holder or a unit stepping onto or off its own flag), Mark where a unit stands, and only the aimed unit reacts.";
+  // Brief 012-2 (red team L7): `markWhereStands` does nothing on its own. Its rule (a hex ridden over with Vault is never
+  // entered for Marks) lives in the engine under `cavalry`, so turning it off alone changes no game. Kept: retiring a
+  // switch is the Editor's call.
   Object.assign(V311.switches, { cavalry: true, fort: true, markWhereStands: true, aimedReacts: true });
   Object.assign(V311.game, {
     command9: 12, firstTurnCommand9: 7, command13: 16, firstTurnCommand13: 10,   // Command per format (2.9); 5v5 and 7v7 stay 10 / 6

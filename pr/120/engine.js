@@ -1626,6 +1626,8 @@
       const taps = action.taps || [];
       const plan = breakawayPlan(st, u, taps, t);
       if (plan.why) fail(`${u.id}'s Breakaway: ${plan.why}.`);
+      // Brief 012-2 (Laws 6.17, 1.16): a ride Pursuit removes before the strike is refused, as Charge refuses it.
+      if (plan.removed) fail(`${u.id}'s Breakaway can't strike ${t.id}: ${noStrikeWhy(plan.s, plan.su)}.`);
       mult = specNums(st, "breakaway").mult || 1;
       u.sp = "used";
       const rideHits = [];
