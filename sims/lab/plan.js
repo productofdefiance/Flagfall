@@ -41,6 +41,13 @@ const before = null;
         { name: "5v5", a: brain, b: brain, rules, format: "blitz5", mix: "mixed", games: +(opt["release-games"] || 1000) },
         { name: "7v7", a: brain, b: brain, rules, format: "std7", mix: "mixed", games: +(opt["release-games"] || 1000) }
       ], extra: { previous_version: before, game_key: opt["release-key"] || null, why: why || null } };
+    // Brief 012 (the Editor, 1 Dec): when the newest rule set has mounted cards, the release run also plays 9v9 and 13v13
+    // with the default lineups, the same brain against itself, 1,000 games each, the same recipe every version.
+    const newest = D.PRESETS[D.PRESETS.length - 1];
+    if (Object.values(newest.cards || {}).some((c) => c && c.mounted)) {
+      for (const [name, format] of [["9v9", "s9"], ["13v13", "s13"]]) order.matchups.push({ name, a: brain, b: brain, rules, format, mix: "default", games: +(opt["release-games"] || 1000) });
+      order.measures.push("cavalry");
+    }
     fs.mkdirSync(outDir, { recursive: true });
     release = path.join(outDir, order.id + ".json");
     fs.writeFileSync(release, JSON.stringify(order, null, 1) + "\n");
@@ -50,7 +57,9 @@ if (release && opt["release-only"]) orders = [];
 const all = orders.concat(release ? [path.relative(process.cwd(), release)] : []);
 
 // Check every order; a broken one stops the run with its problems in plain words.
-const known = { rules: (id) => D.PRESETS.concat([D.DEFAULT_RULESET]).some((p) => p.id === id), brain: (id) => !!BR.DEFAULT_BRAINS[id] };
+const W = require(path.join(board, "watch.js"));
+const { linkProblem } = require("./order.js");
+const known = { rules: (id) => D.PRESETS.concat([D.DEFAULT_RULESET]).some((p) => p.id === id), brain: (id) => !!BR.DEFAULT_BRAINS[id], matchup: (mu) => linkProblem(W, mu) };
 let games = 0; const problems = [];
 for (const f of all) {
   let o; try { o = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { problems.push(`${f}: not valid JSON (${e.message})`); continue; }

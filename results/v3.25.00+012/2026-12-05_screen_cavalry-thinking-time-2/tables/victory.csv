@@ -1,0 +1,11 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+9v9-default,200,ended_earlier:182 N:7 S:10 level:1,0,0,0,0,35,50,0,0,5,5,5,0,50,35,ended_earlier:182 S:7 N:10 level:1,0,85,clock_win:17,185,179,94,88,182,1375.5,2314.5
+9v9-foot,200,S:5 ended_earlier:150 level:42 N:3,0,0,0,0,15,25,1,0,210,210,0,0,25,15,N:5 ended_earlier:150 level:42 S:3,0,40,clock_win:8,184,116,117,33,150,1376.5,2295
+9v9-light,200,ended_earlier:189 level:6 S:2 N:3,0,0,0,0,15,10,3,0,30,30,0,0,10,15,ended_earlier:189 level:6 N:2 S:3,0,25,clock_win:5,162,216,61,128,189,1400,2286
+9v9-cavalry,200,ended_earlier:175 level:9 N:7 S:9,0,0,0,0,35,45,0,0,45,45,0,0,45,35,ended_earlier:175 level:9 S:7 N:9,0,80,clock_win:16,219,131,142,33,175,1212,2194.5
+9v9-random,200,level:14 ended_earlier:166 N:11 S:9,0,0,0,5,55,45,0,0,70,70,0,2,45,55,level:14 ended_earlier:166 S:11 N:9,0,100,clock_win:20,180,152,101,65,166,1358.5,2306
+13v13-default,200,ended_earlier:184 S:6 level:6 N:4,0,0,0,0,20,30,4,0,30,30,0,0,30,20,ended_earlier:184 N:6 level:6 S:4,0,50,clock_win:10,198,170,109,75,184,1853,3039
+13v13-foot,200,ended_earlier:179 level:18 S:1 N:2,0,0,0,0,10,5,0,0,90,90,0,0,5,10,ended_earlier:179 level:18 N:1 S:2,0,15,clock_win:3,152,206,56,123,179,1871,3003.5
+13v13-light,200,ended_earlier:192 level:5 N:2 S:1,0,0,0,0,10,5,0,2,25,25,0,0,5,10,ended_earlier:192 level:5 S:2 N:1,0,15,clock_win:3,147,237,40,152,192,2000,3042
+13v13-cavalry,200,ended_earlier:193 S:4 N:3,0,0,5,20,15,20,0,0,0,0,0,5,20,15,ended_earlier:193 N:4 S:3,0,35,clock_win:7,196,190,100,93,193,1900,2453.5
+13v13-random,200,ended_earlier:181 level:10 N:6 S:3,0,0,0,0,30,15,4,10,50,50,2,0,15,30,ended_earlier:181 level:10 S:6 N:3,0,45,clock_win:9,132,230,30,151,181,1953,3092

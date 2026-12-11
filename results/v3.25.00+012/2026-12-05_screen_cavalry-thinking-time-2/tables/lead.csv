@@ -1,0 +1,11 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+9v9-default,200,17,S:9 N:8,37,116,15,N:8 S:7
+9v9-foot,200,11,S:5 N:6,22,63,44,N:25 S:19
+9v9-light,200,6,N:4 S:2,13,41,7,S:4 N:3
+9v9-cavalry,200,8,S:4 N:4,25,47,24,S:11 N:13
+9v9-random,200,14,N:7 S:7,30,63,31,S:19 N:12
+13v13-default,200,17,S:11 N:6,48,100,13,N:7 S:6
+13v13-foot,200,22,N:10 S:12,44,123,18,S:8 N:10
+13v13-light,200,17,S:10 N:7,43,131,6,N:3 S:3
+13v13-cavalry,200,7,S:2 N:5,20,34,6,N:5 S:1
+13v13-random,200,17,S:11 N:6,48,103,14,N:9 S:5

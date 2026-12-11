@@ -31,17 +31,18 @@ for (const rs of ALL) {
   for (const code of Object.keys(rs.cards)) {
     const st = setup(rs, [["X", code]], [["Y", "HM"]], { "N-X": "E9", "S-Y": "A6" });
     const u = U(st, "N-X");
-    ok(u.stam === 3 && E.baseStamina(st, u) === 3, `${rs.id} ${code}: base Stamina 3`);
-    ok(E.status(st, u).stamNext === 3, `${rs.id} ${code}: unbraced, next turn 3`);
+    const base = rs.cards[code].stamina !== undefined ? rs.cards[code].stamina : 3;   // Brief 012: Cavalry has 4
+    ok(u.stam === base && E.baseStamina(st, u) === base, `${rs.id} ${code}: base Stamina ${base}`);
+    ok(E.status(st, u).stamNext === base, `${rs.id} ${code}: unbraced, next turn ${base}`);
     const r = E.act(st, { type: "brace", uid: "N-X" }); ok(r.ok, `${rs.id} ${code}: can brace`);
-    const want = rs.cards[code].brace === "fullStamina" ? 3 : 2;
+    const want = rs.cards[code].brace === "fullStamina" ? base : base - 1;
     const shown = E.status(st, u).stamNext;
     ok(shown === want, `${rs.id} ${code}: braced, unit info says next turn ${want} (got ${shown})`);
     ok(shown === E.nextStamina(st, u), `${rs.id} ${code}: unit info reads the engine's next-turn Stamina`);
     end(st); end(st);   // South's turn, then North's again
     ok(st.toMove === "N" && u.stam === want, `${rs.id} ${code}: starts its next turn on ${want} (got ${u.stam})`);
     end(st); end(st);
-    ok(u.stam === 3, `${rs.id} ${code}: back to 3 the turn after`);
+    ok(u.stam === base, `${rs.id} ${code}: back to ${base} the turn after`);
   }
 }
 
@@ -173,22 +174,33 @@ for (const rs of ALL) {
 }
 
 // ---- The floor check: every card, every preset, every combination of the shipped modifiers ----
+// Brief 012: it reads the stack BEFORE the floor (E.staminaStack), so a modifier that would take a unit under the floor
+// fails here even though the floor would catch it in play. Older rule sets whose own numbers start a card below the
+// floor (a base under the floor) are judged against that base, as staminaWith does.
 { const effects = Object.entries(E.STAMINA_EFFECTS);
   ok(effects.every(([, d]) => (d.source === "self" || d.source === "enemy") && typeof d.worst === "function"), "every Stamina modifier states its source and its worst case");
-  const worst = [];
-  for (const rs of ALL) {
-    const st = E.newMatch(rs, { first: "N", lineups: { N: [], S: [] } });
-    for (const code of Object.keys(rs.cards)) {
-      const u = { card: code, braced: false };
-      let low = Infinity;
-      for (let mask = 0; mask < 1 << effects.length; mask++) {
-        const mods = effects.filter((_, i) => mask & (1 << i)).map(([effect, d]) => ({ effect, source: d.source, cancels: d.cancels, amount: d.worst(st, u) }));
-        low = Math.min(low, E.staminaWith(st, u, mods));
-      }
-      ok(low >= 1, `${rs.id} ${code}: worst-case next-turn Stamina ${low}, at least 1`);
-      worst.push(`${rs.id} ${code} ${low}`);
+  const worstOf = (rs, code, list) => {
+    const st = E.newMatch(rs, { first: "N", lineups: { N: [], S: [] } }), u = { card: code, braced: false };
+    let low = Infinity, at = "";
+    for (let mask = 0; mask < 1 << list.length; mask++) {
+      const pick = list.filter((_, i) => mask & (1 << i));
+      const mods = pick.map(([effect, d]) => ({ effect, source: d.source, cancels: d.cancels, amount: d.worst(st, u) }));
+      const v = E.staminaStack(st, u, mods);
+      if (v < low) { low = v; at = pick.map(([e]) => e).join(" + ") || "none"; }
     }
+    return { low, at, need: Math.min(E.baseStamina(st, u), E.staminaFloor(st)) };
+  };
+  const worst = [];
+  for (const rs of ALL) for (const code of Object.keys(rs.cards)) {
+    const w = worstOf(rs, code, effects);
+    ok(w.low >= w.need, `${rs.id} ${code}: worst-case stack ${w.low} (${w.at}) before the floor, at least ${w.need}`);
+    worst.push(`${rs.id} ${code}: base ${w.low - 0} after ${w.at}`);
   }
+  // The check can fail: a test-only −9 modifier on the newest preset is caught (the red team's case).
+  const newest = ALL[ALL.length - 1], probe = worstOf(newest, Object.keys(newest.cards)[0], effects.concat([["redTeam", { source: "enemy", worst: () => -9 }]]));
+  ok(probe.low < probe.need, `the floor check fails a −9 modifier (stack ${probe.low}, floor ${probe.need})`);
+  // The Report prints the worst stack per card on the newest preset.
+  for (const code of Object.keys(newest.cards)) { const w = worstOf(newest, code, effects); console.log(`  worst stack ${newest.id} ${code}: ${w.low} (${w.at})`); }
   if (process.argv.includes("--worst")) console.log(worst.join("\n"));
 }
 

@@ -19,7 +19,7 @@ function setup(arg) {
   const base = arg.rsId ? D.PRESETS.find((p) => p.id === arg.rsId) : D.PRESETS[D.PRESETS.length - 1];
   const rs = JSON.parse(JSON.stringify(base));
   const L = (list) => list.map(([id, card, fk]) => ({ id, card, fk: !!fk }));
-  App.match = { id: "phone", started: new Date().toISOString(), rs, opts: { first: "N", players: { N: { type: "human" }, S: arg.south ? { type: "human" } : { type: "bot", brainId: "brain5" } }, names: { N: "North", S: "South" }, lineups: { N: L(arg.N), S: L(arg.S) }, seed: "phone", format: "std7" }, brains: { S: BR.DEFAULT_BRAINS.brain5 || BR.DEFAULT_BRAINS.standard }, actions: [], draws: 0 };
+  App.match = { id: "phone", started: new Date().toISOString(), rs, opts: { first: "N", players: { N: { type: "human" }, S: arg.south ? { type: "human" } : { type: "bot", brainId: "brain5" } }, names: { N: "North", S: "South" }, lineups: { N: L(arg.N), S: L(arg.S) }, seed: "phone", format: arg.format || "std7", size: arg.size }, brains: { S: BR.DEFAULT_BRAINS.brain5 || BR.DEFAULT_BRAINS.standard }, actions: [], draws: 0 };
   G.rebuild();
   const st = App.st;
   for (const team of ["N", "S"]) {
@@ -29,6 +29,7 @@ function setup(arg) {
   }
   App.match.actions = JSON.parse(JSON.stringify(st.actions));
   for (const uid in arg.place) E.unitByUid(st, uid).hex = arg.place[uid];
+  for (const uid of arg.charged || []) E.unitByUid(st, uid).sp = "charged";
   if (arg.south) { E.act(st, { type: "end" }); App.match.actions = JSON.parse(JSON.stringify(st.actions)); }
   G.resetUi(); document.getElementById("fieldscroll").scrollTop = 0; G.show("play");
 }
@@ -152,6 +153,59 @@ const labels = () => [...document.querySelectorAll("#actions .act")].filter((b) 
     else console.log(`  ${r.name}: ${r.w} of ${r.inner} px`);
   }
   ok(!fit.length, `every special's name fits its idle button on one line at 393 px:\n  ${fit.join("\n  ")}`);
+
+  // ---- Brief 012 (decision D, E): 9v9 and 13v13 at 393 × 665 ----
+  const hexPx7 = await (async () => { await go(BASE); return page.evaluate(() => { const svg = document.getElementById("board"); return svg.getBoundingClientRect().width / svg.viewBox.baseVal.width * 60; }); })();
+  const CAV = [["HC", "HC"], ["LC", "LC"], ["HM", "HM", true], ["HA", "HA"], ["HR", "HR"], ["LR", "LR"], ["LA", "LA"]];
+  const C9 = { N: CAV, S: CAV, format: "s9", size: 9, charged: ["N-HC", "N-LC"], place: { "N-HC": "F9", "N-LC": "D9", "N-HM": "F4", "N-HA": "E6", "N-HR": "G6", "N-LR": "C6", "N-LA": "H7",
+    "S-HC": "J18", "S-LC": "B17", "S-HM": "F20", "S-HA": "F14", "S-HR": "F12", "S-LR": "D12", "S-LA": "C13" } };
+  const C13L = [["HC", "HC"], ["LC", "LC"], ["HM", "HM", true], ["HM2", "HM"], ["HA", "HA"], ["HA2", "HA"], ["HR", "HR"], ["LR", "LR"], ["LA", "LA"], ["LM", "LM"], ["LM2", "LM"]];
+  const C13 = { N: C13L, S: C13L, format: "s13", size: 13, place: {} };
+  for (const [lab, arg] of [["9v9", C9], ["13v13", C13]]) {
+    const m = await go(arg);
+    const px = await page.evaluate(() => { const svg = document.getElementById("board"); return svg.getBoundingClientRect().width / svg.viewBox.baseVal.width * 60; });
+    ok(Math.abs(px - hexPx7) < 1, `${lab}: hexes open at 7v7's size (${px.toFixed(1)} px, 7v7 ${hexPx7.toFixed(1)} px)`);
+    ok(m.unitbar === 63 && m.field === 402 && m.top === 84 && m.panel === 116, `${lab}: the play screen's parts keep their heights (${JSON.stringify(m)})`);
+    const hp = await page.evaluate(() => document.querySelectorAll("#board text.hp").length);
+    ok(hp > 0, `${lab}: HP numbers show at the opening zoom (${hp})`);
+  }
+  // Charge and Breakaway: the end hexes and taps, then the gold sheet, with every label on one line
+  const rideRuns = {
+    "Charge armed": `G.App.ui.sel = "N-HC"; G.render(); document.querySelector('#actions [data-act="special"]').click();`,
+    "Charge end hex": `G.App.ui.sel = "N-HC"; G.render(); document.querySelector('#actions [data-act="special"]').click(); G.App.ui.sheet = null; G.onBoardTap("F11");`,
+    "Breakaway armed": `G.App.ui.sel = "N-LC"; G.render(); document.querySelector('#actions [data-act="special"]').click(); document.querySelector('#actions [data-act="sp-big"]') && document.querySelector('#actions [data-act="sp-big"]').click();`,
+    "Breakaway two taps": `G.App.ui.sel = "N-LC"; G.render(); document.querySelector('#actions [data-act="special"]').click(); document.querySelector('#actions [data-act="sp-big"]') && document.querySelector('#actions [data-act="sp-big"]').click(); G.onBoardTap("D12"); G.onBoardTap("C13");`
+  };
+  for (const k in rideRuns) {
+    await go(C9, new Function(`const G = window.GGShots; ${rideRuns[k]}`));
+    for (const b of await page.evaluate(labels)) bad.push(`9v9 ${k}: ${b}`);
+  }
+  const two = await page.evaluate(() => { const G = window.GGShots, ui = G.App.ui; return { sheet: ui.sheet && ui.sheet.kind, target: ui.sheet && ui.sheet.target, taps: ui.ride && ui.ride.taps, v6: document.getElementById("sheet").classList.contains("v6") }; });
+  ok(two.sheet === "special" && two.target === "S-LA" && JSON.stringify(two.taps) === '["D12"]' && two.v6, `9v9 Breakaway: tap D12 then C13 rides over D12 and strikes LA in the gold sheet (${JSON.stringify(two)})`);
+  // F012-2 (Laws 6.17): the shading shrinks after each tap to where the next tap can reach (the engine's breakawayReach)
+  const shade = await (async () => {
+    await go(C9, new Function(`const G = window.GGShots; ${rideRuns["Breakaway armed"]}`));
+    const read = () => page.evaluate(() => { const G = window.GGShots, st = G.App.st, E = G.E || window.Engine, lc = E.unitByUid(st, "N-LC"), r = G.App.ui.ride, s0 = r && r.strike && E.unitByUid(st, r.strike);
+      const taps = r ? (s0 ? r.taps.concat([s0.hex]) : r.taps) : [];
+      return { shown: [...document.querySelectorAll("#board polygon.reach")].map((p) => p.dataset.hex).sort().join(" "), engine: E.breakawayReach(st, lc, taps).sort().join(" ") }; });
+    const before = await read();
+    await page.evaluate(() => window.GGShots.onBoardTap("D12"));
+    return { before, after: await read() };
+  })();
+  const n0 = shade.before.shown.split(" ").filter(Boolean).length, n1 = shade.after.shown.split(" ").filter(Boolean).length;
+  ok(n0 > 0 && shade.before.shown === shade.before.engine, `9v9 Breakaway: before a tap the shading is the engine's reach (${n0} hexes)`);
+  ok(shade.after.shown === shade.after.engine && n1 < n0, `9v9 Breakaway: after tapping D12 the shading shrinks to the engine's reach from D12 (${n0} → ${n1})`);
+  await go(C9, new Function(`const G = window.GGShots; ${rideRuns["Breakaway two taps"]}`));
+  await page.evaluate(() => document.querySelector('#sheet [data-act="special-confirm"], #actions [data-act="special-confirm"]').click());
+  const fired = await page.evaluate(() => { const st = window.GGShots.App.st, a = st.actions[st.actions.length - 1]; return a && a.type === "special" ? a : null; });
+  ok(fired && JSON.stringify(fired.taps) === '["D12"]' && fired.target === "S-LA", `9v9 Breakaway: the confirm fires the ride the sheet showed (${JSON.stringify(fired)})`);
+  await go(C9, new Function(`const G = window.GGShots; ${rideRuns["Charge end hex"]}`));
+  const ch = await page.evaluate(() => { const G = window.GGShots, ui = G.App.ui; return { from: ui.ride && ui.ride.from, sheet: ui.sheet && ui.sheet.target }; });
+  ok(ch.from === "F11" && ch.sheet === "S-HR", `9v9 Charge: tapping the lit F11 picks the ride and its one target (${JSON.stringify(ch)})`);
+  await page.evaluate(() => document.querySelector('#sheet [data-act="special-confirm"], #actions [data-act="special-confirm"]').click());
+  const fc = await page.evaluate(() => { const st = window.GGShots.App.st, a = st.actions[st.actions.length - 1]; return a && a.type === "special" ? a : null; });
+  ok(fc && fc.from === "F11", `9v9 Charge: the confirm rides to F11 (${JSON.stringify(fc)})`);
+  ok(!bad.length, `no label wraps on the Cavalry screens at 393 px:\n  ${bad.join("\n  ")}`);
 
   // ---- Review of #47 ----
   const HA2 = { N: [["HM", "HM", true], ["HA", "HA"], ["HA2", "HA"], ["HR", "HR"], ["LR", "LR"], ["LM", "LM"], ["LA", "LA"]], S: LINE,

@@ -1,0 +1,75 @@
+{
+ "id": "2026-12-05_study_cavalry-workcap",
+ "kind": "study",
+ "version": "v3.25.00+012",
+ "build": null,
+ "commit": "d867babfa024392e043a3eb42dc33d592e40419d",
+ "brief": "012",
+ "question": "The work cap's cost with Cavalry (Brief 012, decision F): Brain 11 against Brain 11, and Brain 11 with plan5.workCap 0 against Brain 11, on the same deals, balanced 13v13 and the Cavalry-heavy 9v9, 200 games per side. How many games differ at all, and the win share among those (tiebreak wins apart).",
+ "tags": [
+  "cavalry",
+  "workcap",
+  "brain11",
+  "v3.11"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-05T20:53:38.000Z",
+ "finished": "2026-12-06T06:54:09.009Z",
+ "games": 1600,
+ "seed_from": "tests/rng.js lab:cavalry-workcap:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "cap-13",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "s13",
+    "mix": "default",
+    "games": 400
+   },
+   {
+    "name": "nocap-13",
+    "a": "brain11:workCap=0",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "cap-13"
+   },
+   {
+    "name": "cap-heavy-9",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "s9",
+    "lineup_a": "HC HC LC HM HA HR",
+    "lineup_b": "HC HC LC HM HA HR",
+    "games": 400
+   },
+   {
+    "name": "nocap-heavy-9",
+    "a": "brain11:workCap=0",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "s9",
+    "lineup_a": "HC HC LC HM HA HR",
+    "lineup_b": "HC HC LC HM HA HR",
+    "games": 400,
+    "seed_as": "cap-heavy-9"
+   }
+  ],
+  "measures": [
+   "cavalry",
+   "hash"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "cap-13: mirror, 7.3% ended on the turn limit, A/B 203–194; nocap-13: brain11:workCap=0 took 51.4% of games against brain11 (decisive 192–179, tiebreak 12–14, draws 3); cap-heavy-9: mirror, 6.3% ended on the turn limit, A/B 184–214; nocap-heavy-9: brain11:workCap=0 took 46.3% of games against brain11 (decisive 173–202, tiebreak 11–12, draws 2)."
+}

@@ -1,0 +1,108 @@
+{
+ "id": "cavalry-thinking-time",
+ "kind": "screen",
+ "brief": "012",
+ "question": "Bot thinking time (Brief 012, decision F, a v4 check): Brain 11 against itself on v3.11 at 9v9 and 13v13 with the default lineups and under the squad rules Foot only, Light only, Cavalry only and Random, 200 games each. Median, 95th percentile and worst side-turn, the share over 3, 10 and 15 s, how often the work cap bit and how far it stepped down. No pass mark; 30 s is the hard limit.",
+ "tags": [
+  "cavalry",
+  "thinking-time",
+  "brain11",
+  "v3.11"
+ ],
+ "measures": [
+  "specials",
+  "cavalry"
+ ],
+ "matchups": [
+  {
+   "name": "9v9-default",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "games": 200,
+   "mix": "default"
+  },
+  {
+   "name": "9v9-foot",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "games": 200,
+   "squad": "foot"
+  },
+  {
+   "name": "9v9-light",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "games": 200,
+   "squad": "light"
+  },
+  {
+   "name": "9v9-cavalry",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "games": 200,
+   "squad": "cavalry"
+  },
+  {
+   "name": "9v9-random",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "games": 200,
+   "squad": "random"
+  },
+  {
+   "name": "13v13-default",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s13",
+   "games": 200,
+   "mix": "default"
+  },
+  {
+   "name": "13v13-foot",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s13",
+   "games": 200,
+   "squad": "foot"
+  },
+  {
+   "name": "13v13-light",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s13",
+   "games": 200,
+   "squad": "light"
+  },
+  {
+   "name": "13v13-cavalry",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s13",
+   "games": 200,
+   "squad": "cavalry"
+  },
+  {
+   "name": "13v13-random",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s13",
+   "games": 200,
+   "squad": "random"
+  }
+ ]
+}
