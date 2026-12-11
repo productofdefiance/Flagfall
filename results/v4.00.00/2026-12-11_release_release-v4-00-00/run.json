@@ -1,0 +1,82 @@
+{
+ "id": "2026-12-11_release_release-v4-00-00",
+ "kind": "release",
+ "version": "v4.00.00",
+ "build": 34,
+ "commit": "c5816abae116132e400c1fa13a9e8abbcda1e922",
+ "brief": null,
+ "question": "v4.00.00's final exam: how do games end with the default brain (Brain 11 (fort flag)) against itself, newest rule set v3.11, 1,000 games per format?",
+ "tags": [
+  "release",
+  "brain11",
+  "v3.11"
+ ],
+ "trigger": "day",
+ "started": "2026-12-11T17:04:38.000Z",
+ "finished": "2026-12-11T21:27:41.292Z",
+ "games": 4000,
+ "seed_from": "tests/rng.js lab:release-v4-00-00:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "5v5",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "7v7",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "9v9",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000
+   },
+   {
+    "name": "13v13",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "s13",
+    "mix": "default",
+    "games": 1000
+   }
+  ],
+  "measures": [
+   "play",
+   "evade",
+   "light",
+   "clock",
+   "cavalry"
+  ]
+ },
+ "failed": null,
+ "extra": {
+  "extra": {
+   "previous_version": null,
+   "game_key": "3ba38a743403c1cb",
+   "why": "v4.00.00 has no release run yet"
+  },
+  "previous_version": null,
+  "game_key": "3ba38a743403c1cb",
+  "why": "v4.00.00 has no release run yet"
+ },
+ "answer": "5v5: mirror, 31.5% ended on the turn limit, A/B 492–483; 7v7: mirror, 17.4% ended on the turn limit, A/B 485–501; 9v9: mirror, 10.4% ended on the turn limit, A/B 516–478; 13v13: mirror, 7.2% ended on the turn limit, A/B 517–479."
+}
