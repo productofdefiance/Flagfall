@@ -132,10 +132,12 @@ const P2 = { "N-HM": ["D3", 20], "N-HM2": ["F6", 14], "N-LM": ["A7", 5.5], "N-LR
 }
 
 // ---- 4. fortFlag 0 plays game for game as Brain 10; Brain 11 plays legal, finished games ----
+// Brief 041: on v3.12 Brain 11 also differs from Brain 10 by model.arcEmpty, so both are off here.
+const zero = () => { const b = withFort(0); b.model.arcEmpty = 0; return b; };
 const play = (seed, format, brains) => { const { st } = W.playOut({ seed, rules: RS.id, format, n: "brain10", s: "brain10", mixN: "mixed", mixS: "mixed", first: "coin" }, { brains }); return st; };
 for (const format of ["blitz5", "std7"]) for (let g = 0; g < Math.max(1, Math.ceil(games / 5)); g++) {
   const seed = W.seedFrom(rng(`b11-zero:${format}`, g));
-  const a = W.actionsHash(play(seed, format, { N: B10, S: B10 }).actions), b = W.actionsHash(play(seed, format, { N: withFort(0), S: withFort(0) }).actions);
+  const a = W.actionsHash(play(seed, format, { N: B10, S: B10 }).actions), b = W.actionsHash(play(seed, format, { N: zero(), S: zero() }).actions);
   ok(a === b, `4. ${format} game ${g}: fortFlag 0 plays the same game as Brain 10 (${a} / ${b})`);
 }
 { const seed = W.seedFrom(rng("b11-flagdanger", 0)), b = clone(B11); b.model.flagDanger = 0;

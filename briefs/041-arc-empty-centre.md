@@ -133,7 +133,7 @@ A hot-seat 7v7 on v3.12 (quickest to set up), with a Heavy Melee:
   - **Board:** see Screens below. **Lab:** the `specials` measure counts hex-centred Arc Hits (it skipped them) and adds `arc_<enemy|empty|friend>_<fired|hits|kills|parry|trample>`; `specialsafety` and `mindamage` read a centre too. Screen order `studies/queue/arc-empty-centre-screen.json`.
 - **Anything beyond the brief, and why:**
   - One CSS rule: on the gold sheet a long attacker name ("Heavy Melee (Flagkeeper)") now gives way with an ellipsis. Without it, "ARC HIT AT E11" pushed "Sure hit" 33 px off a 393 px screen. Other sheets are unchanged unless they overflowed.
-  - `test_brain11.js`'s "Brain 11 is Brain 10 plus fortFlag" check now also allows `model.arcEmpty`.
+  - Older tests that assumed v3.11 is the newest preset or that Brain 11 differs from Brain 8/10 only by its fort flag (`test_brain8.js`, `test_brain11.js` twice, `test_v311.js`, `test_fields.js`, `test_squad.js`) now allow v3.12 and `model.arcEmpty`. No check was loosened beyond that.
 - **Screens, judgement calls (built from the brief's text, no design round):**
   1. **Ring:** the target ring (red, same width), dashed `5 3`, drawn round the hex at token size, so on a friend it rings the friend's token; the chosen one thickens as an enemy target's does. Key line: "Dashed ring: <unit>'s Arc Hit can be aimed at that hex. Every enemy in its arc is hit; a unit of yours there is never hit."
   2. **Friend tap:** with Arc Hit armed, a friend on a ringed hex aims (the Heavy Melee stays selected); a friend elsewhere selects as before.
@@ -146,13 +146,49 @@ A hot-seat 7v7 on v3.12 (quickest to set up), with a Heavy Melee:
   - `test_v312.js` (new, `// @test job=rules quick=1 release=1`): 123 checks, 0 failures: every item of "Rules it touches" (empty and friend centres both, for every reaction check), the refusals on v3.11 and every older preset with specials, the scripted bot proof and the replaying watch link.
   - `test_invariants.js` covers v3.12: Brain 11 against itself at 7v7 and 9v9; before every action every offered hex centre is fired on a copy (none refused, its preview dealt exactly), and every Arc Hit (on copies and the bot's own) is checked: no friend loses HP, at most one reaction, no hex taken. 10-game run: pass (6 centres tried, 0 problems).
   - `test_events.js`, `test_phone.js` (87/87, 6 new: ring, aim, sheet, header fit, confirm, reason, friend selects), `test_ui`, `test_spflow`, `test_spengine`, `test_reasons`, `test_botline`, `test_replay`, `test_v311`: pass in the session. The full list runs in GitHub's `checks`.
-  - Regression hashes: HASHES_PENDING
-  - `sims/brainhash.js`, every brain on every preset: BRAINHASH_PENDING
-- **Bot minimum (met / not met, with numbers):** SCREEN_PENDING
-- **Baseline table (rule changes only):** BASELINE_PENDING
-- **Settings review (brain builds only):** REVIEW_PENDING
-- **Known gaps:** GAPS_PENDING
-- **Flags closed / opened:** none closed; FLAGS_PENDING
+  - Regression hashes: match3, v1, v2 and v3 to v3.11 (with v3.11's 9v9 and 13v13 Brain 11 lines): identical to `main`. Session run, 20 games per set, this branch against a copy of `main`, `diff` empty:
+    ```
+    match3  ddf688a3163aa93b   v3.4   07f7183a62431a7e   v3.9   989439bfafde78e9
+    v1      08e9585a14023c3b   v3.5   5fbacd83f814140a   v3.10  9cf1a4630697be16
+    v2      b31cd6031d13dc16   v3.6   58b6d960f8b1894f   v3.11  85fed824151b56b8
+    v3      d5fe2a214c035316   v3.7   3bf4cfd680095034   v3.11 9v9 brain11    85ad3d7e7ec1c2ae
+    v3.1    174bdb87819c7562   v3.8   1ee8d6ff90f6d44b   v3.11 13v13 brain11  dc21fd7ecece7997
+    v3.2    11397f5ba999c38e
+    v3.3    1aa4b2ac7b7420d3
+    ```
+    New v3.12 lines (the script skips the newest preset, so printed with a copy that hashes v3.12 only; 5v5 and 7v7 share one line, as for every preset): `v3.12 4fdf5101382ff173`, `v3.12 9v9 brain11 f0cdbe07971aba2b`, `v3.12 13v13 brain11 2b6e2cb3ce54e601`. GitHub's "version check and replay hashes" (its own game count) and the release run's hashes check also passed.
+  - `sims/brainhash.js`, every brain on every preset: 210 lines (15 brains × 14 rule sets up to v3.11) identical to `main`; the only new lines are the 15 for v3.12 (session run).
+- **Bot minimum (met / not met, with numbers):** **met.** Screen `results/v4.00.00+041/2026-12-11_screen_arc-empty-centre-screen` (Brain 11 mirrors, 400 games per format, v3.11 and v3.12 on the same seeds; 0 errors, 0 unfinished, no refused action).
+  - Hex centres fired by the bot on v3.12, per 400 games: 5v5 4 (4 empty), 7v7 22 (empty), 9v9 2 (empty), 13v13 23 (22 empty, 1 on a friend). Share of all Arc Hits fired: 5%, 20%, 2 of 4, 17%. Each caught 2.0 enemies on average (1.95 at 13v13), against 1.1–1.5 for an enemy-centred swing.
+  - Arc Hits warmed / fired / lapsed / kills, v3.11 → v3.12: 5v5 154/79/71/14 → 191/88/100/7; 7v7 183/65/81/30 → 237/108/86/43; 9v9 5/1/4/1 → 8/4/4/4; 13v13 220/104/70/47 → 276/137/89/52. Enemies hit per Arc Hit: 5v5 1.46 → 1.15, 7v7 1.37 → 1.56, 13v13 1.43 → 1.55.
+  - Reactions drawn: 0 parries and 0 Tramples on any centre type, on both rule sets. The bot never fires an Arc Hit into a unit ready to react (`sp_braced_hits` is 0 on v3.11 too), so reactions to a hex centre are proven by `test_v312.js` and the invariants only.
+  - With and without (`brain11` against `brain11:arcEmpty=0`, v3.12, same seeds): games differing from the mirror 80 / 94 / 4 / 111 of 400 (5/7/9/13). In those, the side with the setting on: KO/TKO wins 30–23, 39–33, 2–2, 49–55; tiebreak wins 6–20, 12–8, 0–0, 1–6; draws 1, 2, 0, 0. Overall 139 won, 147 lost, 3 drawn: no edge either way at this size. The 5v5 tiebreak split (6–20) is the one oddity; likely noise, not isolated.
+  - Thinking time (median / worst side-turn, ms), v3.11 → v3.12: 5v5 8.9/698 → 8.2/359; 7v7 15.0/1270 → 13.7/1285; 9v9 28.7/1803 → 27.5/1812; 13v13 84.8/5310 → 84.8/5399. Nothing near 30 s.
+- **Baseline table (rule changes only):** v3.11 against v3.12 on the same seeds, 400 games per format (default lineups), from the screen above:
+
+  | Format | Rules | Holder KO | Pull KO | TKO | Tiebreak win | Draw | Turn limit | Games with a pull | Avg turn | First mover's share | Games differing |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | 5v5 | v3.11 | 67.2% | 0.0% | 1.8% | 29.5% | 1.5% | 31.0% | 0.2% | 15.32 | 37.3% | |
+  | 5v5 | v3.12 | 61.2% | 0.0% | 2.0% | 35.0% | 1.8% | 36.8% | 0.2% | 16.29 | 39.9% | 116 |
+  | 7v7 | v3.11 | 77.5% | 1.0% | 2.8% | 17.5% | 1.2% | 18.8% | 1.0% | 17.56 | 48.6% | |
+  | 7v7 | v3.12 | 76.8% | 0.2% | 2.8% | 19.0% | 1.2% | 20.2% | 0.2% | 17.74 | 50.5% | 141 |
+  | 9v9 | v3.11 | 87.5% | 0.2% | 2.2% | 9.8% | 0.2% | 10.0% | 0.2% | 16.37 | 46.7% | |
+  | 9v9 | v3.12 | 87.5% | 0.2% | 2.2% | 9.8% | 0.2% | 10.0% | 0.2% | 16.38 | 46.7% | 5 |
+  | 13v13 | v3.11 | 91.0% | 0.0% | 0.5% | 7.5% | 1.0% | 8.5% | 0.0% | 17.82 | 27.9% | |
+  | 13v13 | v3.12 | 90.2% | 0.2% | 1.2% | 7.2% | 1.0% | 8.2% | 0.2% | 17.87 | 29.4% | 176 |
+
+  7v7, 9v9 and 13v13 move by under 2 points: noise. **5v5 moves by about 6 points** (holder KO −6.0, turn limit +5.8), over the 4-point line. The release run (1,000 games per format, mixed lineups at 5v5 and 7v7) points the same way against v3.11's own release run (`results/v4.00.00/2026-12-11_release_release-v4-00-00`): 5v5 turn limit 31.5% → 35.4%, holder KO 66.6% → 63.0%; 7v7 17.4% → 15.7%, 9v9 10.4% → 11.8%, 13v13 7.2% → 5.6% turn limit. Cause: Brain 11's use of the new option. A brain with `model.arcEmpty` 0 plays v3.12 exactly as v3.11 (the rule differs only by an action it never takes), so the whole gap is the bot firing or warming for hex centres. Which of the two drives it is likely the warm-up estimate (5v5 warms 37 more Arc Hits and lets 29 more lapse, but fires only 4 hex centres), not isolated. Raised as F041-1.
+
+  Release run (v4.00.00+041, Brain 11 mirror on v3.12, 1,000 games per format): turn limit 35.4% / 15.7% / 11.8% / 5.6%, no errors, every game finished. Its checks first failed on `test_brain11.js` at 10 games: the "fortFlag 0 plays as Brain 10" check now reads v3.12, where Brain 11 also differs by `model.arcEmpty`. Fixed in the test (both settings off for that check), not in the bot.
+- **Settings review (brain builds only):** `model.arcEmpty` (the only setting added; Brain 11's other settings are unchanged and play older presets exactly as before).
+  - **Up/down/off:** it is an on/off switch; 0 is "off" (above values have no meaning). Off against on, same seeds: about 1 game in 5 plays differently at 5v5, 7v7 and 13v13 (1 in 100 at 9v9, where Arc Hit is nearly unused), with **no effect found** on results: 139 won, 147 lost and 3 drawn by the side with it on, a gap within the noise (F23). Kept: it is what the brief asked for, and the 5v5 shift above is visible only through it.
+  - **Missing settings** (harder to prove than the list above): F041-1, how much a possible hex-centre pair counts in the warm-up estimate. Today it counts like a friend next to the target (`specMult`'s 0.5 per pair, at most 2), with no separate number to tune.
+- **Known gaps:** - The bot never fires an Arc Hit (enemy or hex centre) into a unit ready to parry or Trample, so no reaction to a hex centre occurred in 4,800 screen games. The reaction rules are covered by `test_v312.js` and the invariants only.
+  - Brain 7's lone-attack check reads a hex-centred swing as aimed at the first enemy it hits (no exact rule for "alone" without a target).
+  - On v3.12 with Arc Hit armed, tapping an empty hex that is not a legal centre shows a reason and keeps the special armed. Before, it cleared the selection. Older rule sets are unchanged.
+  - The 5v5 turn-limit rise (F041-1).
+  - `test_v312.js` runs once per night only through the invariants test (`night=100`, which plays v3.12 hex centres); `test_v312.js` itself is `night=no`, as `test_v311.js` is.
+- **Flags closed / opened:** none closed; opened F041-1 (ASK) in `flags/041.md`.
 - **Pull request:** https://github.com/productofdefiance/Flagfall/pull/120
 
 After merge, the design chat marks Game Laws 6.17's empty (and friendly) centre as built.
