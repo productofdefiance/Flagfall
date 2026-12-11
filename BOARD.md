@@ -1,4 +1,4 @@
-STATUS · updated 11 Dec 2026, 5:45 pm ET
+STATUS · updated 11 Dec 2026, 6:37 pm ET
 
 VERSION
   On main: v4.00.02 · Build 36 · Rules v3.11 · brain11
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (10 Dec, 8:26 pm ET)
-  Queue: 3 jobs waiting, oldest 77 min · lab using 5 of 20
+  Queue: 1 job waiting, oldest 0 min · lab using 1 of 20
   release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec
   nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec
 
@@ -17,6 +17,7 @@ TRENDS (release runs, last 3 versions)
   13v13 v4.00.00: turn limit 7.2% · first mover 30.0% · bot turn median 880 / worst 11.0k positions
 
 FLAGS (open, newest first)
+  ! F041-1 · ASK · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% →…
     F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how…
     F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes…
     F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0…
@@ -28,12 +29,11 @@ FLAGS (open, newest first)
     F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…
     F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The…
     F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the…
-    F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief…
-  +5 older in FLAGS.md
+  +6 older in FLAGS.md
 
 BUILDS
   Building
-    041 Arc empty centre · PR #120 · needs sync · checks pass · not reviewed
+    041 Arc empty centre · PR #120 · Draft · checks running · release checks failed · not reviewed
   Ready to start
     042 Hex size readout
   Waiting
