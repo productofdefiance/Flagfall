@@ -47,8 +47,8 @@ const B8A = variant({ safe: 1, respect: 1 });   // the positions for A1 and A2 s
   const BRm = require("../brain.js");
   // Brief 033: the default became Brain 10, which is Brain 8 with a work cap and nothing else changed
   // Brief 040: then Brain 11, which is Brain 10 with a fort flag (model.fortFlag) and nothing else changed
-  const strip = (b) => { const c = JSON.parse(JSON.stringify(b)); delete c.id; delete c.name; delete c.note; if (c.plan5) delete c.plan5.workCap; if (c.model) delete c.model.fortFlag; delete c.cav; return JSON.stringify(c); };   // Brief 012: and Brain 11's Cavalry settings
-  ok(strip(BRm.DEFAULT_BRAINS[BRm.DEFAULT_OPPONENT]) === strip(B8), `a new match's computer opponent is Brain 8, or Brain 8 with only a work cap and a fort flag added (found ${BRm.DEFAULT_OPPONENT}; Cavalry settings aside)`);
+  const strip = (b) => { const c = JSON.parse(JSON.stringify(b)); delete c.id; delete c.name; delete c.note; if (c.plan5) delete c.plan5.workCap; if (c.model) { delete c.model.fortFlag; delete c.model.arcEmpty; } delete c.cav; return JSON.stringify(c); };   // Brief 012: and Brain 11's Cavalry settings; Brief 041: and model.arcEmpty (v3.12 only)
+  ok(strip(BRm.DEFAULT_BRAINS[BRm.DEFAULT_OPPONENT]) === strip(B8), `a new match's computer opponent is Brain 8, or Brain 8 with only a work cap and a fort flag added (found ${BRm.DEFAULT_OPPONENT}; Cavalry settings and arcEmpty aside)`);
   // Brief 030: a bot side's brain is "default" until one is chosen, and "default" resolves to DEFAULT_OPPONENT.
   ok(/brainId: BR\.DEFAULT_OPPONENT/.test(app) || /brainId === "default"[^\n]*\? BR\.DEFAULT_OPPONENT/.test(app), "the app's new-match set-up reads brain.js's DEFAULT_OPPONENT");
   ok(!/brainId = "brain5"/.test(app), "a missing saved brain falls back to Brain 8, not Brain 5");
