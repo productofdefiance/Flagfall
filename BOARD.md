@@ -1,12 +1,12 @@
-STATUS · updated 11 Dec 2026, 4:04 pm ET
+STATUS · updated 11 Dec 2026, 4:13 pm ET
 
 VERSION
   On main: v4.00.01 · Build 35 · Rules v3.11 · brain11
-  Building: 041 → YY · would be v4.01.00 if merged next
+  Building: 012-3 → ZZ · would be v4.00.02 if merged next; 041 → YY · would be v4.01.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (10 Dec, 8:26 pm ET)
-  Queue: 7 jobs waiting, oldest 107 min · lab using 7 of 20
+  Queue: 7 jobs waiting, oldest 116 min · lab using 8 of 20
   nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec
 
 TRENDS (release runs, last 3 versions)
@@ -30,6 +30,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
+    012-3 Rides trace their route · PR #121 · Draft · checks running · not reviewed
     041 Arc empty centre · PR #120 · needs sync · checks pass · not reviewed
   Ready to start
     042 Hex size readout
