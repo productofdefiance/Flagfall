@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-11T21:57:29.176Z",
- "board": "STATUS · updated 11 Dec 2026, 4:57 pm ET\n\nVERSION\n  On main: v4.00.01 · Build 35 · Rules v3.11 · brain11\n  Building: 012-3 → ZZ · would be v4.00.02 if merged next; 041 → YY · would be v4.01.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (10 Dec, 8:26 pm ET)\n  Queue: 5 jobs waiting, oldest 29 min · lab using 9 of 20\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.00.00: turn limit 31.5% (first version of a new stretch) · first mover 40.0% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions\n  7v7 v4.00.00: turn limit 17.4% (first version of a new stretch) · first mover 50.4% (first version of a new stretch) · bot turn median 298 / worst 6,203 positions\n  9v9 v4.00.00: turn limit 10.4% · first mover 46.0% · bot turn median 403 / worst 8,123 positions\n  13v13 v4.00.00: turn limit 7.2% · first mover 30.0% · bot turn median 880 / worst 11.0k positions\n\nFLAGS (open, newest first)\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list)…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\"…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned…\n    F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the…\n  +5 older in FLAGS.md\n\nBUILDS\n  Building\n    012-3 Rides trace their route · PR #121 · Ready · checks pass · not reviewed\n    041 Arc empty centre · PR #120 · needs sync · checks pass · not reviewed\n  Ready to start\n    042 Hex size readout\n  Waiting\n    none\n  Merged (last 3)\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n    012 2 cavalry follow ups · v4.00.00 · 11 Dec\n    040 Fort flag · v3.25.00 · 4 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Cavalry v3.25.00 - · clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review · opened 5 Dec stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF Roadmap v3.25.00 - · check-in after time away: next steps, Cavalry (012) cleared and merged, brief 042 hex size readout, Code chat names · opened 11 Dec\n    FF UI v4.00.01 - Status board · Status page redesign, Trends tab first (targets and good zones) · opened 11 Dec\n  Closed (last 5)\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…\n    FF UI v3.19.00 - Attack UI · closed 4 Dec · Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with…\n    FF Cavalry v3.21.00 - v3.23.00 · closed 3 Dec · 033, 034, 035, 036, 036-2, 037, 037-2, 037-3 merged (main v3.23.00, Brain 10)…\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n",
+ "updated": "2026-12-11T22:45:17.652Z",
+ "board": "STATUS · updated 11 Dec 2026, 5:45 pm ET\n\nVERSION\n  On main: v4.00.02 · Build 36 · Rules v3.11 · brain11\n  Building: 041 → YY · would be v4.01.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (10 Dec, 8:26 pm ET)\n  Queue: 3 jobs waiting, oldest 77 min · lab using 5 of 20\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.00.00: turn limit 31.5% (first version of a new stretch) · first mover 40.0% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions\n  7v7 v4.00.00: turn limit 17.4% (first version of a new stretch) · first mover 50.4% (first version of a new stretch) · bot turn median 298 / worst 6,203 positions\n  9v9 v4.00.00: turn limit 10.4% · first mover 46.0% · bot turn median 403 / worst 8,123 positions\n  13v13 v4.00.00: turn limit 7.2% · first mover 30.0% · bot turn median 880 / worst 11.0k positions\n\nFLAGS (open, newest first)\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the…\n    F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief…\n  +5 older in FLAGS.md\n\nBUILDS\n  Building\n    041 Arc empty centre · PR #120 · needs sync · checks pass · not reviewed\n  Ready to start\n    042 Hex size readout\n  Waiting\n    none\n  Merged (last 3)\n    012-3 Rides trace their route · v4.00.02 · 11 Dec\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n    012 2 cavalry follow ups · v4.00.00 · 11 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Cavalry v3.25.00 - · clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review · opened 5 Dec stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF Roadmap v3.25.00 - · check-in after time away: next steps, Cavalry (012) cleared and merged, brief 042 hex size readout, Code chat names · opened 11 Dec\n    FF UI v4.00.01 - Status board · Status page redesign, Trends tab first (targets and good zones) · opened 11 Dec\n  Closed (last 5)\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…\n    FF UI v3.19.00 - Attack UI · closed 4 Dec · Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with…\n    FF Cavalry v3.21.00 - v3.23.00 · closed 3 Dec · 033, 034, 035, 036, 036-2, 037, 037-2, 037-3 merged (main v3.23.00, Brain 10)…\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n",
  "sections": [
   {
    "title": "VERSION",
    "lines": [
     {
-     "text": "On main: v4.00.01 · Build 35 · Rules v3.11 · brain11",
+     "text": "On main: v4.00.02 · Build 36 · Rules v3.11 · brain11",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "Building: 012-3 → ZZ · would be v4.00.02 if merged next; 041 → YY · would be v4.01.00 if merged next",
+     "text": "Building: 041 → YY · would be v4.01.00 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 5 jobs waiting, oldest 29 min · lab using 9 of 20",
+     "text": "Queue: 3 jobs waiting, oldest 77 min · lab using 5 of 20",
      "indent": 1,
      "mark": null
     },
@@ -71,62 +71,62 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "  F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list)…",
+     "text": "  F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the…",
+     "text": "  F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired…",
+     "text": "  F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8…",
+     "text": "  F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\"…",
+     "text": "  F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov…",
+     "text": "  F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn…",
+     "text": "  FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8…",
+     "text": "  FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief…",
+     "text": "  F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned…",
+     "text": "  F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the…",
+     "text": "  F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief…",
      "indent": 1,
      "mark": null
     },
@@ -143,11 +143,6 @@
     {
      "text": "Building",
      "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "012-3 Rides trace their route · PR #121 · Ready · checks pass · not reviewed",
-     "indent": 2,
      "mark": null
     },
     {
@@ -181,17 +176,17 @@
      "mark": null
     },
     {
+     "text": "012-3 Rides trace their route · v4.00.02 · 11 Dec",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "012-2 Cavalry follow-ups · v4.00.01 · 11 Dec",
      "indent": 2,
      "mark": null
     },
     {
      "text": "012 2 cavalry follow ups · v4.00.00 · 11 Dec",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "040 Fort flag · v3.25.00 · 4 Dec",
      "indent": 2,
      "mark": null
     }
@@ -286,21 +281,21 @@
   }
  },
  "schema": 2,
- "updatedText": "11 Dec 2026, 4:57 pm ET",
+ "updatedText": "11 Dec 2026, 5:45 pm ET",
  "main": {
-  "game": "v4.00.01",
-  "build": 35,
+  "game": "v4.00.02",
+  "build": 36,
   "rules": "v3.11",
   "brain": "brain11",
   "broken": null
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 5 jobs waiting, oldest 29 min · lab using 9 of 20",
-  "mark": "running",
-  "jobsWaiting": 5,
-  "oldestWaitMin": 29,
-  "labUsing": 9
+  "text": "Queue: 3 jobs waiting, oldest 77 min · lab using 5 of 20",
+  "mark": "heads",
+  "jobsWaiting": 3,
+  "oldestWaitMin": 77,
+  "labUsing": 5
  },
  "nightly": {
   "state": "pass",
@@ -309,22 +304,6 @@
  },
  "builds": {
   "building": [
-   {
-    "brief": "012-3",
-    "name": "Rides trace their route",
-    "pr": 121,
-    "draft": false,
-    "checks": "pass",
-    "review": null,
-    "sync": null,
-    "release": null,
-    "state": "review",
-    "version": null,
-    "next": "v4.00.02",
-    "waitsOn": null,
-    "size": "ZZ",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/121/"
-   },
    {
     "brief": "041",
     "name": "Arc empty centre",
@@ -353,6 +332,13 @@
   ],
   "merged": [
    {
+    "brief": "012-3",
+    "name": "Rides trace their route",
+    "pr": 121,
+    "version": "v4.00.02",
+    "date": "11 Dec"
+   },
+   {
     "brief": "012-2",
     "name": "Cavalry follow-ups",
     "pr": 118,
@@ -365,13 +351,6 @@
     "pr": 111,
     "version": "v4.00.00",
     "date": "11 Dec"
-   },
-   {
-    "brief": "040",
-    "name": "Fort flag",
-    "pr": 107,
-    "version": "v3.25.00",
-    "date": "4 Dec"
    }
   ],
   "mergedLimit": 3
@@ -8389,7 +8368,7 @@
   "unread": []
  },
  "tiles": {
-  "building": 2,
+  "building": 1,
   "flagsAsk": 1,
   "flagsNewest": "F012-2-1",
   "flagsMoreAsk": 1,
