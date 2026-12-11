@@ -205,6 +205,71 @@ const labels = () => [...document.querySelectorAll("#actions .act")].filter((b) 
   await page.evaluate(() => document.querySelector('#sheet [data-act="special-confirm"], #actions [data-act="special-confirm"]').click());
   const fc = await page.evaluate(() => { const st = window.GGShots.App.st, a = st.actions[st.actions.length - 1]; return a && a.type === "special" ? a : null; });
   ok(fc && fc.from === "F11", `9v9 Charge: the confirm rides to F11 (${JSON.stringify(fc)})`);
+  // ---- Brief 012-2 (red team F2 to F6, L3): the ride screens agree with the engine ----
+  const armLC = `G.App.ui.sel = "N-LC"; G.render(); document.querySelector('#actions [data-act="special"]').click(); document.querySelector('#actions [data-act="sp-big"]') && document.querySelector('#actions [data-act="sp-big"]').click();`;
+  const rideOf = () => { const G = window.GGShots, ui = G.App.ui, r = ui.ride; return { taps: r && r.taps, strike: r && r.strike, sheet: ui.sheet && ui.sheet.target, pill: ui.pill || null, greyed: document.querySelectorAll('#board circle[fill-opacity="0.55"]').length }; };
+  // F2: tap an enemy (Light Ranged D12), an empty hex beyond it (D13), then a second enemy (Light Anti-Cavalry C13): in that order.
+  await go(C9, new Function(`const G = window.GGShots; ${armLC} G.onBoardTap("D12"); G.onBoardTap("D13"); G.onBoardTap("C13");`));
+  const ord = await page.evaluate(rideOf);
+  ok(JSON.stringify(ord.taps) === '["D12","D13"]' && ord.strike === "S-LA" && ord.sheet === "S-LA" && !ord.pill, `F2: enemy, empty hex beyond it, second enemy: taps kept in the order tapped (${JSON.stringify(ord)})`);
+  await page.evaluate(() => document.querySelector('#sheet [data-act="special-confirm"], #actions [data-act="special-confirm"]').click());
+  const ordFired = await page.evaluate(() => { const st = window.GGShots.App.st, a = st.actions[st.actions.length - 1]; return a && a.type === "special" ? { taps: a.taps, target: a.target, log: st.log[st.log.length - 1].text } : null; });
+  ok(ordFired && JSON.stringify(ordFired.taps) === '["D12","D13"]' && ordFired.target === "S-LA" && /via D10 D11 D12 D13, riding over D12/.test(ordFired.log), `F2: the engine rides that route, in that order (${JSON.stringify(ordFired)})`);
+  // F3 and L3: two enemy taps, one Undo: the first enemy is the strike again (not greyed as ridden over).
+  await go(C9, new Function(`const G = window.GGShots; ${armLC} G.onBoardTap("D12"); G.onBoardTap("C13");`));
+  const two2 = await page.evaluate(rideOf);
+  await page.evaluate(() => window.GGShots.undo());
+  const und = await page.evaluate(rideOf);
+  ok(two2.strike === "S-LA" && two2.greyed === 1 && und.strike === "S-LR" && JSON.stringify(und.taps) === "[]" && und.greyed === 0, `F3: after two enemy taps one Undo makes the first the strike again (${JSON.stringify(two2)} → ${JSON.stringify(und)})`);
+  await page.evaluate(() => window.GGShots.undo());
+  const und2 = await page.evaluate(rideOf);
+  ok(und2.strike === null && JSON.stringify(und2.taps) === "[]", `F3: a second Undo takes off the last tap (${JSON.stringify(und2)})`);
+  // F5: a ride refusal in the pill names units in full (no codes).
+  await go(C9, new Function(`const G = window.GGShots; ${armLC} G.onBoardTap("J18");`));
+  const pl = await page.evaluate(rideOf);
+  ok(pl.pill && /^Heavy Cavalry is out of reach/.test(pl.pill) && !/\b(HR|LR|LA|LC|HC|HA|HM)\b/.test(pl.pill), `F5: the refusal pill has full unit names ("${pl.pill}")`);
+  // Breakaway's button: the chosen ride's cost (route plus strike), not a flat −1; and the engine spends exactly that.
+  await go(C9, new Function(`const G = window.GGShots; ${rideRuns["Breakaway two taps"]}`));
+  const cost = await page.evaluate(() => { const G = window.GGShots, st = G.App.st, b = document.querySelector('#actions [data-act="special-confirm"] .go-2, #sheet [data-act="special-confirm"] .go-2');
+    return { text: b ? b.textContent.trim() : null, stam: G.E.unitByUid(st, "N-LC").stam }; });
+  await page.evaluate(() => document.querySelector('#sheet [data-act="special-confirm"], #actions [data-act="special-confirm"]').click());
+  const spent = await page.evaluate((s0) => s0 - window.GGShots.E.unitByUid(window.GGShots.App.st, "N-LC").stam, cost.stam);
+  const shown = cost.text && /^−([\d.]+) Stamina/.exec(cost.text);
+  ok(shown && +shown[1] === spent && spent > 1, `the Breakaway button shows the ride's cost (${cost.text}; the engine spent ${spent})`);
+  // F4: a rider stopped by a set spear, with another enemy beside it: only the spearman, brace, warm up. No pull, no swap.
+  const SP = { ...C9, place: { ...C9.place, "N-HC": "F19", "S-HM": "B19", "S-HA": "E18", "S-HR": "G19", "N-HM": "G18" } };
+  await go(SP, () => { const G = window.GGShots; G.E.unitByUid(G.App.st, "N-HC").speared = "S-HA"; G.App.ui.sel = "N-HC"; G.render(); });
+  const stop = await page.evaluate(() => { const G = window.GGShots, st = G.App.st, eng = G.E.options(st, "N-HC"), o = G.selOptions();
+    return { engAtt: eng.attacks.map((a) => a.target).sort(), engPull: !!eng.pull, att: o.attacks.map((a) => a.target), pull: o.pull, swaps: o.swaps, brace: o.brace, sp: o.special.targets.map((t) => t.target), moves: Object.keys(o.moves).length }; });
+  ok(stop.engAtt.join() === "S-HA,S-HR" && stop.engPull, `F4 set-up: E.options alone would offer Heavy Ranged and a pull (${JSON.stringify(stop)})`);
+  ok(stop.att.join() === "S-HA" && stop.pull === null && stop.swaps.length === 0 && stop.brace && stop.sp.every((t) => t === "S-HA") && stop.moves === 0, `F4: the screen offers only the spearman, brace and the special at it (${JSON.stringify(stop)})`);
+  await page.evaluate(() => window.GGShots.onBoardTap("G19"));
+  const noHr = await page.evaluate(() => window.GGShots.App.ui.sheet && window.GGShots.App.ui.sheet.target);
+  await go(SP, () => { const G = window.GGShots; G.E.unitByUid(G.App.st, "N-HC").speared = "S-HA"; G.App.ui.sel = "N-HC"; G.render(); G.onBoardTap("E18"); });
+  const yesHa = await page.evaluate(() => window.GGShots.App.ui.sheet && window.GGShots.App.ui.sheet.target);
+  ok(noHr !== "S-HR" && yesHa === "S-HA", `F4: tapping Heavy Ranged opens no attack; the spearman does (${noHr}, ${yesHa})`);
+  await go(SP, () => { const G = window.GGShots; G.E.unitByUid(G.App.st, "N-HC").speared = "S-HA"; G.E.unitByUid(G.App.st, "S-HA").hex = "A16"; G.App.ui.sel = "N-HC"; G.render(); });
+  const why = await page.evaluate(() => { const b = document.querySelector('#actions [data-act="arm-attack"]'); return b && b.dataset.why; });
+  ok(why && /Heavy Cavalry was stopped by Heavy Anti-Cavalry's set spear/.test(why), `F4: with the spearman out of reach, Attack says why, in full names ("${why}")`);
+  // F6: a rider starting in an enemy zone (Heavy Cavalry on E13 beside Heavy Anti-Cavalry) never lists its own hex.
+  await go({ ...C9, place: { ...C9.place, "N-HC": "E13" } }, () => { const G = window.GGShots; G.App.ui.sel = "N-HC"; G.render(); });
+  const own = await page.evaluate(() => { const G = window.GGShots, st = G.App.st; return { engine: !!G.E.options(st, "N-HC").moves.E13, screen: !!G.selOptions().moves.E13, shaded: !!document.querySelector('#board g.cell:not(.unit)[data-hex="E13"] polygon[stroke="none"]'), other: !!document.querySelector('#board g.cell:not(.unit)[data-hex="E12"] polygon[stroke="none"]') }; });
+  ok(own.engine && !own.screen && !own.shaded && own.other, `F6: its own hex is not offered or shaded (${JSON.stringify(own)})`);
+  await go({ ...C9, place: { ...C9.place, "N-HC": "E13" } }, () => { const G = window.GGShots, st = G.App.st, hc = G.E.unitByUid(st, "N-HC"); hc.stam = 0.1; G.App.ui.sel = "N-HC"; G.render(); });
+  const none = await page.evaluate(() => { const G = window.GGShots, st = G.App.st; return { engine: Object.keys(G.E.options(st, "N-HC").moves), note: document.querySelector("#unitbar .ub-note, #unitbar .rline") && document.querySelector("#unitbar .ub-note, #unitbar .rline").textContent }; });
+  ok(none.engine.length === 0 || none.note === "No movement available this turn", `F6: "No movement available this turn" when true (${JSON.stringify(none)})`);
+  // Brief 012-2: the fort blocks a parry: no parry line (it read "−NaN") in the match log.
+  const logLine = await page.evaluate(() => { const G = window.GGShots, E = G.E, D = G.D, rs = D.PRESETS[D.PRESETS.length - 1];
+    const L7 = [["HM", "HM"], ["HM2", "HM"], ["LM", "LM"], ["HR", "HR"], ["LR", "LR"], ["HA", "HA"], ["LA", "LA"]].map(([id, card]) => ({ id, card }));
+    const st = E.newMatch(JSON.parse(JSON.stringify(rs)), { first: "N", lineups: { N: L7, S: L7 } }), F = E.fieldOf(st);
+    for (const t of ["N", "S"]) { const z = E.deployZone(st, t).filter((h) => !F.onFlag(h)), p = {}; let i = 0; for (const u of st.units.filter((x) => x.team === t)) p[u.uid] = z[i++]; E.act(st, { type: "deploy", team: t, placements: p }); }
+    const park = F.CELLS.filter((h) => /^A/.test(h)); for (const u of st.units) u.hex = park.shift();
+    const flag = F.FLAG.N, foe = F.NBRS[flag].find((h) => !F.onFlag(h));
+    E.unitByUid(st, "N-HM").hex = flag; E.unitByUid(st, "S-HM").hex = foe; E.unitByUid(st, "S-HM").braced = true;
+    const n0 = st.events.length, r = E.act(st, { type: "attack", uid: "N-HM", target: "S-HM" }, () => 7), ev = st.events.slice(n0).find((e) => e.action);
+    const div = document.createElement("div"); div.innerHTML = window.GGLogRow(st, ev, true);
+    return { ok: r.ok, fort: !!(ev.parry && ev.parry.fort), text: div.textContent.replace(/\s+/g, " "), parryIcon: !!div.querySelector('[aria-label="Parry"]') }; });
+  ok(logLine.ok && logLine.fort && !/NaN/.test(logLine.text) && !logLine.parryIcon, `the fort blocks a parry: no parry entry in the match log, no NaN (${JSON.stringify(logLine)})`);
   ok(!bad.length, `no label wraps on the Cavalry screens at 393 px:\n  ${bad.join("\n  ")}`);
 
   // ---- Review of #47 ----
