@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11T21:28:24.174Z",
- "board": "STATUS · updated 11 Dec 2026, 4:28 pm ET\n\nVERSION\n  On main: v4.00.01 · Build 35 · Rules v3.11 · brain11\n  Building: 012-3 → ZZ · would be v4.00.02 if merged next; 041 → YY · would be v4.01.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (10 Dec, 8:26 pm ET)\n  Queue: 2 jobs waiting, oldest 34 min · lab using 7 of 20\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v3.25.00: turn limit 29.3% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,196 positions\n  7v7 v3.25.00: turn limit 18.3% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 285 / worst 5,219 positions\n\nFLAGS (open, newest first)\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…\n    F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…\n  +5 older in FLAGS.md\n\nBUILDS\n  Building\n    012-3 Rides trace their route · PR #121 · Draft · checks running · not reviewed\n    041 Arc empty centre · PR #120 · needs sync · checks pass · not reviewed\n  Ready to start\n    042 Hex size readout\n  Waiting\n    none\n  Merged (last 3)\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n    012 2 cavalry follow ups · v4.00.00 · 11 Dec\n    040 Fort flag · v3.25.00 · 4 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Cavalry v3.25.00 - · clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review · opened 5 Dec stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF Roadmap v3.25.00 - · check-in after time away: next steps, Cavalry (012) cleared and merged, brief 042 hex size readout, Code chat names · opened 11 Dec\n  Closed (last 5)\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…\n    FF UI v3.19.00 - Attack UI · closed 4 Dec · Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with…\n    FF Cavalry v3.21.00 - v3.23.00 · closed 3 Dec · 033, 034, 035, 036, 036-2, 037, 037-2, 037-3 merged (main v3.23.00, Brain 10)…\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n",
+ "updated": "2026-12-11T21:39:55.586Z",
+ "board": "STATUS · updated 11 Dec 2026, 4:39 pm ET\n\nVERSION\n  On main: v4.00.01 · Build 35 · Rules v3.11 · brain11\n  Building: 012-3 → ZZ · would be v4.00.02 if merged next; 041 → YY · would be v4.01.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (10 Dec, 8:26 pm ET)\n  Queue: 10 jobs waiting, oldest 11 min · lab using 11 of 20\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.00.00: turn limit 31.5% (first version of a new stretch) · first mover 40.0% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions\n  7v7 v4.00.00: turn limit 17.4% (first version of a new stretch) · first mover 50.4% (first version of a new stretch) · bot turn median 298 / worst 6,203 positions\n  9v9 v4.00.00: turn limit 10.4% · first mover 46.0% · bot turn median 403 / worst 8,123 positions\n  13v13 v4.00.00: turn limit 7.2% · first mover 30.0% · bot turn median 880 / worst 11.0k positions\n\nFLAGS (open, newest first)\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The…\n    F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the…\n    F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief…\n  +5 older in FLAGS.md\n\nBUILDS\n  Building\n    012-3 Rides trace their route · PR #121 · Draft · checks running · not reviewed\n    041 Arc empty centre · PR #120 · needs sync · checks pass · not reviewed\n  Ready to start\n    042 Hex size readout\n  Waiting\n    none\n  Merged (last 3)\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n    012 2 cavalry follow ups · v4.00.00 · 11 Dec\n    040 Fort flag · v3.25.00 · 4 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Cavalry v3.25.00 - · clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review · opened 5 Dec stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF Roadmap v3.25.00 - · check-in after time away: next steps, Cavalry (012) cleared and merged, brief 042 hex size readout, Code chat names · opened 11 Dec\n  Closed (last 5)\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…\n    FF UI v3.19.00 - Attack UI · closed 4 Dec · Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with…\n    FF Cavalry v3.21.00 - v3.23.00 · closed 3 Dec · 033, 034, 035, 036, 036-2, 037, 037-2, 037-3 merged (main v3.23.00, Brain 10)…\n    FF Main v3.21.00 · closed 1 Dec · brief 012 revised; work cap (033) and bot thinking (034) put before Cavalry…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 2 jobs waiting, oldest 34 min · lab using 7 of 20",
+     "text": "Queue: 10 jobs waiting, oldest 11 min · lab using 11 of 20",
      "indent": 1,
      "mark": null
     },
@@ -46,12 +46,22 @@
    "title": "TRENDS (release runs, last 3 versions)",
    "lines": [
     {
-     "text": "5v5 v3.25.00: turn limit 29.3% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,196 positions",
+     "text": "5v5 v4.00.00: turn limit 31.5% (first version of a new stretch) · first mover 40.0% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "7v7 v3.25.00: turn limit 18.3% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 285 / worst 5,219 positions",
+     "text": "7v7 v4.00.00: turn limit 17.4% (first version of a new stretch) · first mover 50.4% (first version of a new stretch) · bot turn median 298 / worst 6,203 positions",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "9v9 v4.00.00: turn limit 10.4% · first mover 46.0% · bot turn median 403 / worst 8,123 positions",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "13v13 v4.00.00: turn limit 7.2% · first mover 30.0% · bot turn median 880 / worst 11.0k positions",
      "indent": 1,
      "mark": null
     }
@@ -61,62 +71,62 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "  F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how many moves each…",
+     "text": "  F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list): a limit on how…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes about 34-42%…",
+     "text": "  F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the first mover takes…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0 (v3.9) to 88 in…",
+     "text": "  F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired rise from 0…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games per format…",
+     "text": "  F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8 mirrors, 1,000 games…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the game neither…",
+     "text": "  F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\" list): late in the…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as a stopgap: a…",
+     "text": "  F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov (review of #54) as…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8 played the same…",
+     "text": "  FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn Command 5 and 8…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered. Since brief 017…",
+     "text": "  FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8 as ordered…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…",
+     "text": "  F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…",
+     "text": "  F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…",
+     "text": "  F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief…",
      "indent": 1,
      "mark": null
     },
@@ -271,7 +281,7 @@
   }
  },
  "schema": 2,
- "updatedText": "11 Dec 2026, 4:28 pm ET",
+ "updatedText": "11 Dec 2026, 4:39 pm ET",
  "main": {
   "game": "v4.00.01",
   "build": 35,
@@ -281,11 +291,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 2 jobs waiting, oldest 34 min · lab using 7 of 20",
-  "mark": "running",
-  "jobsWaiting": 2,
-  "oldestWaitMin": 34,
-  "labUsing": 7
+  "text": "Queue: 10 jobs waiting, oldest 11 min · lab using 11 of 20",
+  "mark": null,
+  "jobsWaiting": 10,
+  "oldestWaitMin": 11,
+  "labUsing": 11
  },
  "nightly": {
   "state": "pass",
@@ -510,7 +520,9 @@
   "schema": 2,
   "formats": [
    "5v5",
-   "7v7"
+   "7v7",
+   "9v9",
+   "13v13"
   ],
   "measures": [
    {
@@ -6615,6 +6627,379 @@
       }
      }
     }
+   },
+   {
+    "version": "v4.00.00",
+    "id": "2026-12-11_release_release-v4-00-00",
+    "path": "v4.00.00/2026-12-11_release_release-v4-00-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v4.00.00/2026-12-11_release_release-v4-00-00",
+    "rules": "v3.11",
+    "brain": "Brain 11",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.685,
+      "tiebreak": 0.29,
+      "draw": 0.025,
+      "holder_ko": 0.666,
+      "pull_ko": 0,
+      "tko": 0.019,
+      "turn_limit": 0.315,
+      "pull": 0,
+      "avg_turn": 15.44,
+      "avg_turn_sd": 6.81,
+      "decisive": 685,
+      "first_mover": 0.4,
+      "first_contact": 2.04,
+      "first_contact_sd": 0.29,
+      "first_contact_n": 1000,
+      "pos_median": 202,
+      "pos_p95": 1417,
+      "pos_median_se": 5.83,
+      "pos_p95_se": 20,
+      "pos_worst": 3204,
+      "ms_median": 8.92,
+      "ms_p95": 125.26,
+      "ms_worst": 503
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.826,
+      "tiebreak": 0.16,
+      "draw": 0.014,
+      "holder_ko": 0.804,
+      "pull_ko": 0.002,
+      "tko": 0.02,
+      "turn_limit": 0.174,
+      "pull": 0.004,
+      "avg_turn": 17.09,
+      "avg_turn_sd": 8.55,
+      "decisive": 826,
+      "first_mover": 0.5036,
+      "first_contact": 2.14,
+      "first_contact_sd": 0.36,
+      "first_contact_n": 1000,
+      "pos_median": 298,
+      "pos_p95": 2093,
+      "pos_median_se": 13.88,
+      "pos_p95_se": 17.64,
+      "pos_worst": 6203,
+      "ms_median": 17.07,
+      "ms_p95": 297.91,
+      "ms_worst": 1321
+     },
+     "9v9": {
+      "games": 1000,
+      "ko": 0.896,
+      "tiebreak": 0.098,
+      "draw": 0.006,
+      "holder_ko": 0.858,
+      "pull_ko": 0.004,
+      "tko": 0.034,
+      "turn_limit": 0.104,
+      "pull": 0.007,
+      "avg_turn": 16.81,
+      "avg_turn_sd": 8.51,
+      "decisive": 896,
+      "first_mover": 0.4598,
+      "first_contact": 2.02,
+      "first_contact_sd": 0.13,
+      "first_contact_n": 1000,
+      "pos_median": 403,
+      "pos_p95": 2834,
+      "pos_median_se": 17.13,
+      "pos_p95_se": 21.06,
+      "pos_worst": 8123,
+      "ms_median": 28.72,
+      "ms_p95": 501.03,
+      "ms_worst": 2079
+     },
+     "13v13": {
+      "games": 1000,
+      "ko": 0.928,
+      "tiebreak": 0.068,
+      "draw": 0.004,
+      "holder_ko": 0.909,
+      "pull_ko": 0.002,
+      "tko": 0.017,
+      "turn_limit": 0.072,
+      "pull": 0.002,
+      "avg_turn": 17.57,
+      "avg_turn_sd": 9.61,
+      "decisive": 928,
+      "first_mover": 0.2996,
+      "first_contact": 2,
+      "first_contact_sd": 0.03,
+      "first_contact_n": 1000,
+      "pos_median": 880,
+      "pos_p95": 4978,
+      "pos_median_se": 42.82,
+      "pos_p95_se": 41.82,
+      "pos_worst": 10983,
+      "ms_median": 92.49,
+      "ms_p95": 1479.87,
+      "ms_worst": 6185
+     }
+    },
+    "build": 34,
+    "date": "2026-12-11",
+    "brief": "012",
+    "name": "Cavalry",
+    "change": {
+     "rules": "v3.11",
+     "brain": null
+    },
+    "j": {
+     "5v5": {
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null,
+      "first_contact": null,
+      "pos_median": null,
+      "pos_p95": null
+     },
+     "7v7": {
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null,
+      "first_contact": null,
+      "pos_median": null,
+      "pos_p95": null
+     },
+     "9v9": {
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null,
+      "first_contact": null,
+      "pos_median": null,
+      "pos_p95": null
+     },
+     "13v13": {
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null,
+      "first_contact": null,
+      "pos_median": null,
+      "pos_p95": null
+     }
+    },
+    "step": {
+     "5v5": {
+      "ko": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": -0.022,
+       "z": -1.07,
+       "real": false,
+       "single": true
+      },
+      "tiebreak": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.016,
+       "z": 0.8,
+       "real": false,
+       "single": true
+      },
+      "draw": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.006,
+       "z": 0.91,
+       "real": false,
+       "single": true
+      },
+      "holder_ko": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": -0.018,
+       "z": -0.86,
+       "real": false,
+       "single": true
+      },
+      "pull_ko": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": -0.001,
+       "z": -1,
+       "real": false,
+       "single": true
+      },
+      "tko": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": -0.003,
+       "z": -0.47,
+       "real": false,
+       "single": true
+      },
+      "turn_limit": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.022,
+       "z": 1.07,
+       "real": false,
+       "single": true
+      },
+      "pull": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": -0.001,
+       "z": -1,
+       "real": false,
+       "single": true
+      },
+      "avg_turn": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.41,
+       "z": 1.36,
+       "real": false,
+       "single": true
+      },
+      "first_mover": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": -0.0328,
+       "z": -1.24,
+       "real": false,
+       "single": true
+      },
+      "first_contact": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0,
+       "z": 0,
+       "real": false,
+       "single": true
+      },
+      "pos_median": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0,
+       "z": 0,
+       "real": false,
+       "single": true
+      },
+      "pos_p95": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": -128.26,
+       "z": -4.71,
+       "real": true,
+       "single": true
+      }
+     },
+     "7v7": {
+      "ko": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.009,
+       "z": 0.53,
+       "real": false,
+       "single": true
+      },
+      "tiebreak": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": -0.01,
+       "z": -0.6,
+       "real": false,
+       "single": true
+      },
+      "draw": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.001,
+       "z": 0.19,
+       "real": false,
+       "single": true
+      },
+      "holder_ko": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.005,
+       "z": 0.28,
+       "real": false,
+       "single": true
+      },
+      "pull_ko": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.002,
+       "z": 1.41,
+       "real": false,
+       "single": true
+      },
+      "tko": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.002,
+       "z": 0.33,
+       "real": false,
+       "single": true
+      },
+      "turn_limit": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": -0.009,
+       "z": -0.53,
+       "real": false,
+       "single": true
+      },
+      "pull": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.004,
+       "z": 2,
+       "real": false,
+       "single": true
+      },
+      "avg_turn": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": -0.18,
+       "z": -0.47,
+       "real": false,
+       "single": true
+      },
+      "first_mover": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.0177,
+       "z": 0.72,
+       "real": false,
+       "single": true
+      },
+      "first_contact": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0.02,
+       "z": 1.28,
+       "real": false,
+       "single": true
+      },
+      "pos_median": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 12.63,
+       "z": 0.7,
+       "real": false,
+       "single": true
+      },
+      "pos_p95": {
+       "from": "v3.25.00–v3.25.00",
+       "diff": 0,
+       "z": 0,
+       "real": false,
+       "single": true
+      }
+     }
+    }
    }
   ],
   "stretches": {
@@ -7166,6 +7551,68 @@
        "band": null
       }
      }
+    },
+    {
+     "from": "v4.00.00",
+     "to": "v4.00.00",
+     "rules": "v3.11",
+     "brain": "Brain 11",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.685,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.29,
+       "band": null
+      },
+      "draw": {
+       "value": 0.025,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.666,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0,
+       "band": null
+      },
+      "tko": {
+       "value": 0.019,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.315,
+       "band": null
+      },
+      "pull": {
+       "value": 0,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 15.44,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.4,
+       "band": null
+      },
+      "first_contact": {
+       "value": 2.04,
+       "band": null
+      },
+      "pos_median": {
+       "value": 201.73,
+       "band": null
+      },
+      "pos_p95": {
+       "value": 1417.12,
+       "band": null
+      }
+     }
     }
    ],
    "7v7": [
@@ -7713,6 +8160,196 @@
       },
       "pos_p95": {
        "value": 2092.85,
+       "band": null
+      }
+     }
+    },
+    {
+     "from": "v4.00.00",
+     "to": "v4.00.00",
+     "rules": "v3.11",
+     "brain": "Brain 11",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.826,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.16,
+       "band": null
+      },
+      "draw": {
+       "value": 0.014,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.804,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0.002,
+       "band": null
+      },
+      "tko": {
+       "value": 0.02,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.174,
+       "band": null
+      },
+      "pull": {
+       "value": 0.004,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 17.09,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.5036,
+       "band": null
+      },
+      "first_contact": {
+       "value": 2.14,
+       "band": null
+      },
+      "pos_median": {
+       "value": 297.91,
+       "band": null
+      },
+      "pos_p95": {
+       "value": 2092.85,
+       "band": null
+      }
+     }
+    }
+   ],
+   "9v9": [
+    {
+     "from": "v4.00.00",
+     "to": "v4.00.00",
+     "rules": "v3.11",
+     "brain": "Brain 11",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.896,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.098,
+       "band": null
+      },
+      "draw": {
+       "value": 0.006,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.858,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0.004,
+       "band": null
+      },
+      "tko": {
+       "value": 0.034,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.104,
+       "band": null
+      },
+      "pull": {
+       "value": 0.007,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 16.81,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.4598,
+       "band": null
+      },
+      "first_contact": {
+       "value": 2.02,
+       "band": null
+      },
+      "pos_median": {
+       "value": 403.45,
+       "band": null
+      },
+      "pos_p95": {
+       "value": 2834.25,
+       "band": null
+      }
+     }
+    }
+   ],
+   "13v13": [
+    {
+     "from": "v4.00.00",
+     "to": "v4.00.00",
+     "rules": "v3.11",
+     "brain": "Brain 11",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.928,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.068,
+       "band": null
+      },
+      "draw": {
+       "value": 0.004,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.909,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0.002,
+       "band": null
+      },
+      "tko": {
+       "value": 0.017,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.072,
+       "band": null
+      },
+      "pull": {
+       "value": 0.002,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 17.57,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.2996,
+       "band": null
+      },
+      "first_contact": {
+       "value": 2,
+       "band": null
+      },
+      "pos_median": {
+       "value": 879.93,
+       "band": null
+      },
+      "pos_p95": {
+       "value": 4977.65,
        "band": null
       }
      }
