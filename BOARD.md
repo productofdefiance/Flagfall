@@ -1,12 +1,12 @@
-STATUS · updated 11 Dec 2026, 12:05 pm ET
+STATUS · updated 11 Dec 2026, 12:28 pm ET
 
 VERSION
   On main: v4.00.00 · Build 34 · Rules v3.11 · brain11
-  Building: none
+  Building: 012-2 → ZZ · would be v4.00.01 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (10 Dec, 8:26 pm ET)
-  Queue: 11 jobs waiting, oldest 0 min · lab using 5 of 20
+  Queue: 7 jobs waiting, oldest 24 min · lab using 5 of 20
   nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec
 
 TRENDS (release runs, last 3 versions)
@@ -26,11 +26,11 @@ FLAGS (open, newest first)
     F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief 011). The squad has one Light…
     F022-4 · OPEN · 20 Nov · On the new 5v5 field (v3.8) the brief's premise has turned round: the second mover's…
     F022-1 · TEST · 20 Nov · A1 (safe approach) and A2 (respect a warmed special) as the brief describes them cost…
-  +4 older in FLAGS.md
+  +5 older in FLAGS.md
 
 BUILDS
   Building
-    none
+    012-2 Cavalry follow-ups · PR #118 · Draft · checks running · not reviewed
   Ready to start
     041 Arc empty centre
   Waiting
