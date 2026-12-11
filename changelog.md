@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.00.00 | v3.11 | brain11 | v10 | 34 |
 | v3.25.00 | v3.10 | brain11 | v10 | 33 |
 | v3.24.00 | v3.10 | brain10 | v10 | 32 |
 | v3.23.00 | v3.10 | brain10 | v9 | 31 |
@@ -35,6 +36,18 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.00.00 · Build 34 — Brief 012 · Cavalry (2026-12-11)
+
+The first X build: rule set v3.11, two new units, two new formats. Every older rule set plays and replays exactly as before.
+
+**What the Editor will notice**
+- **9v9 and 13v13** are playable on v3.11, with two mounted units: **Heavy Cavalry** (Mark, brace Trample, special Charge) and **Light Cavalry** (slips through zones, brace Pursuit, Evade, special Breakaway). Each counts 2 UC. 5v5 and 7v7 stay foot only.
+- **Vault:** riders ride over other units (never over Anti-Cavalry, Cavalry or a flag), and never onto a flag. A braced Heavy Anti-Cavalry closes the hexes next to it to vaulting and stops a rider that arrives beside it (2 damage).
+- **Charge:** tap Charge and the hexes where the ride can end light up with their multiplier; tap one, then a target (head-on marked). **Breakaway:** tap enemies to ride over and the last one is the strike; an empty hex is a waypoint; Undo takes back the last tap. After each tap the field shades where the next tap can still reach. Both previews show the exact damage.
+- **Trample and Pursuit:** a braced Heavy Cavalry hits back and swaps hexes with its first melee attacker; a braced Light Cavalry hits a unit stepping away from it and leaves it **Pursued** (1 Stamina down next turn). The attack and move previews show both.
+- **The fort:** a holder attacking from its own flag, or a unit stepping onto or off its own flag, gets no brace reaction against it (no parry, Weave, Fend, spear, Trample or Pursuit). **Only the aimed unit reacts** to an attack that hits several units.
+- On a phone, 9v9 and 13v13 open with 7v7's hex size on your own half; the computer's riders warm up, Charge and Breakaway (Brain 11 learned Cavalry on settings of its own, **Cavalry taught** on the Opponent tab).
 
 ## v3.25.00 · Build 33 — Brief 040 · Fort flag (Brain 11) (2026-12-05)
 
