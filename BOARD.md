@@ -1,12 +1,12 @@
-STATUS · updated 11 Dec 2026, 2:00 pm ET
+STATUS · updated 11 Dec 2026, 2:02 pm ET
 
 VERSION
   On main: v4.00.00 · Build 34 · Rules v3.11 · brain11
-  Building: 012-2 → ZZ · would be v4.00.01 if merged next
+  Building: 012-2 → ZZ · would be v4.00.01 if merged next; 041 → YY · would be v4.01.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (10 Dec, 8:26 pm ET)
-  Queue: 3 jobs waiting, oldest 116 min · lab using 2 of 20
+  Queue: 3 jobs waiting, oldest 118 min · lab using 3 of 20
   nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec
 
 TRENDS (release runs, last 3 versions)
@@ -31,8 +31,8 @@ FLAGS (open, newest first)
 BUILDS
   Building
     012-2 Cavalry follow-ups · PR #118 · Draft · checks running · not reviewed
+    041 Arc empty centre · PR #120 · Draft · checks running · not reviewed
   Ready to start
-    041 Arc empty centre
     042 Hex size readout
   Waiting
     none
