@@ -309,7 +309,8 @@
         const kind = ctx.specialKind, sh = SPECIAL_LINE[kind] || "cut";
         const main = tg.find((x) => x.uid === ev.target) || tg[0];
         if (!main) return null;
-        if (sh === "arc") play.strikes.push({ shape: "arc", from: A, targets: tg.map((x) => pos(x.from)), gold: true });
+        // Brief 041: an Arc Hit centred on a hex (empty or a friend's) sweeps through that hex too
+        if (sh === "arc") play.strikes.push({ shape: "arc", from: A, targets: (ev.centre && !tg.some((x) => x.from === ev.centre) ? [pos(ev.centre)] : []).concat(tg.map((x) => pos(x.from))), gold: true });
         else if (kind === "skewer") play.strikes.push({ shape: "thrust", from: A, to: pos(tg[tg.length - 1].from), gold: true });
         else play.strikes.push({ shape: sh, from: A, to: pos(main.from), gold: true });
       }

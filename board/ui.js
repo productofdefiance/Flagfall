@@ -174,6 +174,8 @@
   /** What a special does, worded from the rule set's numbers (Brief 011, 5e). */
   function specialAbout(rs, kind) {
     const n = (rs.specials && rs.specials[kind]) || {};
+    // Brief 041 (v3.12): aimed at any hex next to it (not a flag hex), as long as an enemy is in the arc
+    if (kind === "arcHit" && rs.switches && rs.switches.arcEmptyCentre) return `${n.mult === 1 ? "A normal hit" : `${times(n.mult)} a normal hit`} on every enemy in a 3-hex arc around any hex next to it (an enemy, an empty hex or one of yours, never a flag hex). Your units in the arc are never hit.`;
     if (kind === "arcHit") return n.mult === 1 ? "A normal hit on every enemy in a 3-hex arc around its target." : `${times(n.mult)} a normal hit on every enemy in a 3-hex arc around its target.`;
     if (kind === "pickOff") return `${times(n.mult)} a normal hit, ${fmt((n.lessPerFriend || 0) * 100)}% less for each friend next to the target (never below ${n.floor === 1 ? "a normal hit" : `${fmt(n.floor)} times a normal hit`}).`;
     if (kind === "bullseye") return `${fmt(n.mult)} times a normal shot, ignoring Armor.`;
@@ -199,7 +201,11 @@
       pv.target.stats = pv.target.stats.filter((x) => x.key !== "dodge");
       pv.rows = pv.rows.filter((r) => r.icon !== "dodge");
     }
-    const p2 = p.parry && p.parry.by !== t.uid ? E.unitByUid(st, p.parry.by) : null;
+    if (p.centre && !p.target) {   // Brief 041: a hex centre: no aimed unit, so the reaction is the engine's pick (p.react)
+      pv.rows = pv.rows.filter((r) => r.icon !== "parry" && r.icon !== "swap");
+      pv.rows.push(...hexReactRows(st, u, p));
+    }
+    const p2 = !(p.centre && !p.target) && p.parry && p.parry.by !== t.uid ? E.unitByUid(st, p.parry.by) : null;
     if (p2) pv.rows.push({ icon: "parry", name: "Parry", red: true, means: `A braced ${E.card(st, p2).name} hits back at the first melee attacker each turn. One parry per action.`,
       why: `${unitName(st, p2)} is braced in the arc${p.parry.ifSurvives ? " and survives its hit" : ""}: you take ${fmt(p.parry.amount)}.` });
     const kind = p.kind, mults = [...new Set(p.hits.map((h) => h.mult))];
@@ -216,6 +222,18 @@
     return pv;
   }
 
+  /** Brief 041: the key rows for an Arc Hit centred on a hex: who reacts (1.12's order picks one enemy hit), or why
+      nobody can (the fort). From the engine's preview (p.react); nothing worked out here. */
+  function hexReactRows(st, u, p) {
+    const r = p.react, rs = st.rs, g = rs.game, aName = unitName(st, u), rows = [];
+    const order = "With no enemy in the centre, one enemy hit with a reaction ready reacts: the one with more HP left, then higher base HP, then the lower unit number.";
+    if (r && r.fort) rows.push({ icon: "parry", name: "No reaction", means: "A braced unit's brace benefit never works against a holder attacking from its own flag.", why: `Your ${aName} attacks from its own flag: nobody reacts.` });
+    else if (r && r.kind === "parry") { const x = E.unitByUid(st, r.by); rows.push({ icon: "parry", name: "Parry", red: true, means: order, why: `${unitName(st, x)} parries: you take ${fmt(r.amount)}${r.removes ? `, which removes your ${aName}` : ""}.` }); }
+    else if (r && r.kind === "trample") { const x = E.unitByUid(st, r.by); rows.push({ icon: "swap", name: `Trample ${minus(r.amount)}`, red: true, means: `${order} A braced Heavy Cavalry hits for ${fmt(g.trampleDamagePct || 0)}% of its Strength, then they swap hexes.`,
+      why: r.removes ? `${unitName(st, x)} tramples your ${aName} for ${fmt(r.amount)}, which removes it.` : r.swap ? `${unitName(st, x)} tramples: you take ${fmt(r.amount)} and move to ${r.swap.attackerTo}.` : `${unitName(st, x)} tramples: you take ${fmt(r.amount)}; no swap (a flag holder never moves).` }); }
+    return rows;
+  }
+
   // ---------- The special sheet (Brief 026, Approved UI v6) ----------
   /** Everything the gold special sheet shows, read from the engine's preview `p` (E.options().special.targets): the
       attacker line (Strength and the multiplier, always), then one row per hit in the engine's hit order with that
@@ -227,7 +245,8 @@
     // A parry fires only if the parrying unit survives its hit (parryNeedsSurvivor); the engine reports who and how much.
     const parryBy = p.parry && E.unitByUid(st, p.parry.by), parryHit = p.parry && p.hits.find((h) => h.uid === p.parry.by);
     const parryFires = !!(p.parry && !(p.parry.ifSurvives && parryHit && parryHit.kills));
-    const removesMe = parryFires && p.parry.amount >= E.effHp(st, u) - 1e-9;
+    const hexC = !!(p.centre && !p.target), tramp = hexC && p.react && p.react.kind === "trample" ? p.react : null;   // Brief 041: a hex centre
+    const removesMe = (parryFires && p.parry.amount >= E.effHp(st, u) - 1e-9) || !!(tramp && tramp.removes);
     const rows = p.hits.map((h, i) => {
       const x = E.unitByUid(st, h.uid), d = h.detail, mods = [];
       if (d.support > 0) mods.push({ key: "support", label: "Support", val: "+" + fmt(d.support) });
@@ -238,13 +257,16 @@
       if (d.defenderSupport) mods.push({ key: "support", label: "Defender Support", val: minus(d.defenderSupport) });
       if (d.home && d.home.amount) mods.push({ key: "hex", label: d.home.keeper ? "Keeper at home" : "Goal zone", val: minus(d.home.amount) });
       if (parryFires && parryBy && parryBy.uid === x.uid) mods.push({ key: "parry", label: "Parry", val: fmt(p.parry.amount), red: true });
-      const kc = i === 0 && h.kills && !removesMe ? E.killConsequences(st, u.uid, t.uid, { special: true }) : null;
+      if (tramp && tramp.by === x.uid) mods.push({ key: "swap", label: "Trample", val: fmt(tramp.amount), red: true });   // Brief 041
+      const kc = i === 0 && h.kills && !removesMe && !hexC ? E.killConsequences(st, u.uid, t.uid, { special: true }) : null;
       return { uid: x.uid, team: x.team, name: unitName(st, x), hp: E.hpShown(st, x), maxHp: x.maxHp, dmg: h.dmg, shown: capShown(h.dmg, hpLeft(st, x)), kills: !!h.kills, mods, pills: kc || [] };
     });
     const notes = [];
     if (p.evade && !h0.kills && !removesMe) notes.push({ key: "evade", text: p.evade.hexes ? `Evade ${p.evade.hexes}: ${fmt(p.evade.stam)} Stamina left after this special, up to ${plural(p.evade.hexes, "hex")}` : `Evade 0: ${say(p.evade.reason || "No legal step")}` });
-    if (parryFires) notes.push({ key: "parry", red: true, text: `Parry: you take ${fmt(p.parry.amount)}` + (removesMe ? `, which removes your ${unitName(st, u)}` : "") });
-    return { kind: p.kind, name: p.name, attacker: { uid: u.uid, team: u.team, name: unitName(st, u), str: fmt(h0.detail.strAfter), mult: mults.map(multText).join(" / ") },
+    if (parryFires) notes.push({ key: "parry", red: true, text: `Parry: ${hexC ? unitName(st, parryBy) + " parries, " : ""}you take ${fmt(p.parry.amount)}` + (removesMe ? `, which removes your ${unitName(st, u)}` : "") });
+    if (tramp) notes.push({ key: "swap", red: true, text: `Trample: ${unitName(st, E.unitByUid(st, tramp.by))} tramples, you take ${fmt(tramp.amount)}` + (tramp.removes ? `, which removes your ${unitName(st, u)}` : tramp.swap ? ` and move to ${tramp.swap.attackerTo}` : "") });
+    if (hexC && p.react && p.react.fort) notes.push({ key: "parry", text: `No reaction: your ${unitName(st, u)} attacks from its own flag` });
+    return { kind: p.kind, name: hexC ? `${p.name} at ${p.centre}` : p.name, centre: hexC ? p.centre : null, attacker: { uid: u.uid, team: u.team, name: unitName(st, u), str: fmt(h0.detail.strAfter), mult: mults.map(multText).join(" / ") },
       rows, notes, parryFires, removesMe };
   }
 

@@ -232,7 +232,14 @@
     9: ["HC", "LC", "HM", "HA", "HR", "LR", "LA"],
     13: ["HC", "LC", "HM", "HM", "HA", "HA", "HR", "LR", "LA", "LM", "LM"]
   };
-  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311];
+  /* Rule set v3.12 (Brief 041, Game Laws 6.17, locked 5 and 6 Dec): v3.11 plus one switch, `arcEmptyCentre`: Heavy Melee's
+     Arc Hit may be centred on any hex next to it but a flag hex (an enemy, an empty hex or a friend, never hit) as long as
+     an enemy is in the arc. With an empty or friendly centre, one enemy hit with a reaction ready reacts, by 1.12's order. */
+  const V312 = JSON.parse(JSON.stringify(V311));
+  V312.id = "v3.12"; V312.name = "v3.12 (2026-12-06)";
+  V312.note = "v3.11 with Arc Hit aimable at an empty hex or a friend's hex next to the Heavy Melee, as long as an enemy is in the arc (the friend is never hit).";
+  V312.switches.arcEmptyCentre = true;
+  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312];
 
   const TRAITS = { tackle: "Tackle", reach: "Reach", ignoreArmor: "Ignores Armor", vault: "Vault", none: "None" };
   const BRACES = { parry: "Parry", dodgeDouble: "Dodge doubles", spike: "Set spear", zone: "Projects Zone of Control", fullStamina: "Full Stamina next turn", noSupport: "No Support against it", trample: "Trample", pursuit: "Pursuit", none: "None" };

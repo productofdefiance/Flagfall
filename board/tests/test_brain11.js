@@ -36,8 +36,9 @@ const holderMoves = (p, uid) => p.steps.some((a) => a.uid === uid && a.type === 
 // ---- The brain and its setting ----
 ok(B11 && B11.id === "brain11" && B11.name === "Brain 11 (fort flag)", "Brain 11 exists, named in full");
 // Brief 012: Brain 11 also carries its Cavalry settings (the cav group), read only on rule sets with mounted cards.
-{ const a = clone(B11), b = clone(B10); for (const x of [a, b]) { delete x.id; delete x.name; delete x.note; } delete a.model.fortFlag; delete a.cav;
-  ok(JSON.stringify(a) === JSON.stringify(b), "Brain 11 is Brain 10 (work cap included) with model.fortFlag set and nothing else changed (Cavalry settings aside)"); }
+// Brief 041: and model.arcEmpty (Arc Hit at a hex), read only on rule sets with arcEmptyCentre (v3.12).
+{ const a = clone(B11), b = clone(B10); for (const x of [a, b]) { delete x.id; delete x.name; delete x.note; } delete a.model.fortFlag; delete a.model.arcEmpty; delete a.cav;
+  ok(JSON.stringify(a) === JSON.stringify(b), "Brain 11 is Brain 10 (work cap included) with model.fortFlag set and nothing else changed (Cavalry settings and arcEmpty aside)"); }
 ok(B11.plan5.workCap === B10.plan5.workCap && B11.plan5.workCap > 0, "Brain 11 keeps Brain 10's work cap");
 ok(B11.model.fortFlag > 0, `Brain 11 ships with a fort flag (${B11.model.fortFlag})`);
 for (const id of Object.keys(DEFAULT_BRAINS)) if (id !== "brain11") ok(!(DEFAULT_BRAINS[id].model && DEFAULT_BRAINS[id].model.fortFlag), `${id} has no fort flag (frozen)`);

@@ -1557,13 +1557,20 @@
     if (opts && ui.drag && ui.drag.active) for (const uid of opts.swaps) { const f = E.unitByUid(st, uid); const [x, y] = pos(f.hex); out += `<circle cx="${x}" cy="${y}" r="${tr + 6}" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-dasharray="5 3" pointer-events="none"/>`; }
     // Firing a special (5c): legal targets ringed as Attack's are; Arc Hit outlines its arc around the chosen target.
     if (opts && ui.armed === "special" && opts.special) {
-      const list = spTargets(st, sel, opts), chosen = ui.sheet && ui.sheet.kind === "special" ? list.find((x) => x.target === ui.sheet.target) : null;
-      const arcFor = chosen || (ui.spHover && list.find((x) => x.target === ui.spHover));
+      const list = spTargets(st, sel, opts), chosen = ui.sheet && ui.sheet.kind === "special" ? list.find((x) => spKey(x) === ui.sheet.target) : null;
+      const arcFor = chosen || (ui.spHover && list.find((x) => spKey(x) === ui.spHover));
       if (arcFor && arcFor.arc) for (const h of arcFor.arc) { const [x, y] = pos(h); out += `<polygon points="${hexPts(x, y, R - 1.5)}" fill="none" stroke="var(--keeper)" stroke-width="3" pointer-events="none"/>`; }
       out += rideMarks(st, sel, opts, list, chosen);
       for (const p of list) {
+        const on = !!chosen && spKey(chosen) === spKey(p);
+        if (p.centre && !p.target) {   // Brief 041: a hex centre (empty or a friend's): the same ring, dashed, on the hex
+          const [x, y] = pos(p.centre);
+          out += ring(x, y, tr + 6, "var(--attack)", on ? 4.5 : 3, "5 3");
+          keyNote("arcCentre", `Dashed ring: ${UI.unitName(st, sel)}'s Arc Hit can be aimed at that hex. Every enemy in its arc is hit; a unit of yours there is never hit.`);
+          continue;
+        }
         const t = E.unitByUid(st, p.target); const [x, y] = pos(t.hex);
-        out += ring(x, y, tr + 6, "var(--attack)", chosen && chosen.target === p.target ? 4.5 : 3);
+        out += ring(x, y, tr + 6, "var(--attack)", on ? 4.5 : 3);
       }
     }
     if (opts && ui.armed !== "special" && !(ui.drag && ui.drag.active)) {
@@ -1589,6 +1596,9 @@
         else if (p && shp === "arc") aim = FXD.strike({ shape: "arc", from: A, targets: hits.map((x) => pos(x.hex)), gold: true }, 1);
         else if (p && kind === "skewer") aim = FXD.strike({ shape: "thrust", from: A, to: pos((hits[hits.length - 1] || t).hex), gold: true }, 1);
         else if (p) aim = FXD.strike({ shape: shp, from: A, to: pos(t.hex), gold: true }, 1);
+      } else if (ui.sheet.kind === "special" && !t && opts.special && String(ui.sheet.target).charAt(0) === "@") {   // Brief 041: the blade through the centre hex and every unit hit
+        const p = spPick(st, sel, opts, ui.sheet.target);
+        if (p) aim = FXD.strike({ shape: "arc", from: A, targets: [pos(p.centre)].concat(p.hits.map((h) => E.unitByUid(st, h.uid)).filter((x) => x && x.hex).map((x) => pos(x.hex))), gold: true }, 1);
       } else if (ui.sheet.kind === "pull" && opts.pull) aim = FXD.strike({ shape: line, from: A, to: pos(G.FLAG[E.foeOf(sel.team)]) }, 1);
       if (aim) aim = `<g class="fxaim" pointer-events="none">${aim}</g>`;
     }
@@ -1629,7 +1639,7 @@
     if (!sh) return out;
     const t = sh.target && E.unitByUid(st, sh.target);
     if ((sh.kind === "attack" || sh.kind === "special") && t) out.push(t.hex);
-    if (sh.kind === "special") { const o = selOptions(), sel = E.unitByUid(st, ui.sel), p = o && o.special && sel && spPick(st, sel, o, sh.target); if (p) { for (const hh of p.hits) { const x = E.unitByUid(st, hh.uid); if (x && x.hex) out.push(x.hex); } if (p.path) out.push(...p.path); } }
+    if (sh.kind === "special") { const o = selOptions(), sel = E.unitByUid(st, ui.sel), p = o && o.special && sel && spPick(st, sel, o, sh.target); if (p) { for (const hh of p.hits) { const x = E.unitByUid(st, hh.uid); if (x && x.hex) out.push(x.hex); } if (p.path) out.push(...p.path); if (p.centre) out.push(p.centre); } }
     if (sh.kind === "pull" && ui.sel) out.push(fld().FLAG[E.foeOf(E.unitByUid(st, ui.sel).team)]);
     return out;
   }
@@ -2280,8 +2290,8 @@
     let first;
     if (sp.state === "Warming up") first = big("sp-big", " warmed", "Warming up instead", ` aria-disabled="true" aria-label="${esc(name)}: warming up instead"`);
     else {
-      const chosen = ui.sheet && ui.sheet.kind === "special" && sp.targets.find((x) => x.target === ui.sheet.target);
-      if (chosen) first = big("special-confirm", "", `−${fmt(st.rs.game.attackCost)} Stamina ${stamSquares(u, u.stam, st.rs.game.attackCost, "ink")}`, ` data-target="${chosen.target}"`);
+      const chosen = ui.sheet && ui.sheet.kind === "special" && spChoices(o).find((x) => spKey(x) === ui.sheet.target);
+      if (chosen) first = big("special-confirm", "", `−${fmt(st.rs.game.attackCost)} Stamina ${stamSquares(u, u.stam, st.rs.game.attackCost, "ink")}`, ` data-target="${esc(spKey(chosen))}"`);
       else if (sp.targets.length) first = big("sp-big", ui.armed === "special" ? " on" : "", sp.targets.length === 1 ? "1 target" : `${sp.targets.length} targets`);
       else { const r = E.fireBlock(st, u); first = big("sp-big", " blocked", esc(spShort(r, ctx)), ` data-why="${esc(spWords(r, ctx))}"`); }
     }
@@ -2329,8 +2339,13 @@
       spTargets.key = key; spTargets.list = list;
       return list;
     }
-    return o.special.targets;
+    return o.special.centres && o.special.centres.length ? o.special.targets.concat(o.special.centres) : o.special.targets;   // Brief 041: Arc Hit's hex centres
   }
+  /** Brief 041: a special preview's key on the sheet: its target unit's uid, or "@<hex>" for an Arc Hit centred on a hex
+      (empty or a friend's: never the friend as a target). */
+  const spKey = (p) => (p && p.centre && !p.target ? "@" + p.centre : p && p.target);
+  /** Every choice the special row counts (enemy targets and hex centres), for "one choice: its sheet at once". */
+  const spChoices = (o) => (o && o.special ? o.special.targets.concat(o.special.centres || []) : []);
   /** Breakaway: where the next tap can reach after the taps so far, the strike counted as one (the engine's breakawayReach). */
   function breakReach(st, sel, r) {
     const s0 = r.strike && E.unitByUid(st, r.strike), taps = s0 ? r.taps.concat([s0.hex]) : r.taps;
@@ -2339,7 +2354,7 @@
     return breakReach.list;
   }
   /** The preview for the special sheet's target. */
-  const spPick = (st, sel, o, target) => spTargets(st, sel, o).find((x) => x.target === target) || null;
+  const spPick = (st, sel, o, target) => spTargets(st, sel, o).find((x) => spKey(x) === target) || null;
   /** A tap on the field while Charge or Breakaway is armed (decision E). Charge: a lit end hex picks the ride (its
       targets light up), an unlit line gives its reason; a target picks the best ride to it if none is picked. Breakaway:
       an enemy becomes the strike (the strike before it is ridden over), an empty hex a waypoint; the engine refuses or
@@ -2436,6 +2451,7 @@
   }
   /** The special action as the sheet shows it: Charge's end hex, Breakaway's taps. */
   function spAction(st, sel, target) {
+    if (String(target).charAt(0) === "@") return { type: "special", uid: sel.uid, centre: String(target).slice(1) };   // Brief 041: a hex centre
     const a = { type: "special", uid: sel.uid, target }, p = spPick(st, sel, selOptions(), target);
     if (p && p.kind === "charge") a.from = p.from;
     if (p && p.kind === "breakaway") a.taps = p.taps.slice();
@@ -2686,7 +2702,7 @@
       const p = spPick(st, u, o, sh.target);
       if (!p) { ui.sheet = null; el.hidden = true; sc.hidden = true; return; }
       el.className = phone ? "preview v6" : "preview v6 wide6"; sc.hidden = true;
-      el.innerHTML = renderSpecialSheet(st, u, E.unitByUid(st, p.target), p);
+      el.innerHTML = renderSpecialSheet(st, u, E.unitByUid(st, p.target || p.hits[0].uid), p);   // Brief 041: a hex centre has no target unit
     } else if (sh.kind === "pull" && o && o.pull && phone) {
       el.className = "preview v5"; sc.hidden = true;
       el.innerHTML = renderPullPhone(st, u, o.pull);
@@ -2803,7 +2819,8 @@
       const tHp = (t) => `<span class="lg-in">${hp2(t.hpBefore, t.hpAfter)}${t.holder ? ` <span class="lg-fl" style="color:${LG.flag}">${ic("flag", 13, LG.flag)}${hp2(e.flag[t.team][0], e.flag[t.team][1])}</span>` : ""}</span>`;
       target = t0 ? tcell(t0) : "";
       result = t0 ? `<b class="lg-dmg${t0.removed ? " k" : ""}">−${fmt(FXD.capTo(t0.dmg, FXD.leftOf(e, t0)))}</b>` : "";
-      l2[0] = a === "special" ? `<span class="lg-in lg-spn s">${esc(e.special)}</span>` : `<span class="lg-in">${u.hpAfter < u.hpBefore ? hp2(u.hpBefore, u.hpAfter) : fmt(u.hpAfter)}</span>`;
+      const atHex = a === "special" && e.centre && !(e.targets || []).some((x) => x.from === e.centre) ? ` · ${e.centre}` : "";   // Brief 041: a hex centre
+      l2[0] = a === "special" ? `<span class="lg-in lg-spn s">${esc(e.special + atHex)}</span>` : `<span class="lg-in">${u.hpAfter < u.hpBefore ? hp2(u.hpBefore, u.hpAfter) : fmt(u.hpAfter)}</span>`;
       l2[1] = `<span class="lg-str" role="img" aria-label="Strength ${e.str}">${ic("maul", 12, LG.ink)}${fmt(e.str)}</span>`;
       l2[2] = t0 ? tHp(t0) : "";
       l2[3] = a === "special" ? (t0 ? `<span class="lg-mult">${ic("special", 12, LG.gold)}${fmt(t0.mult)}×</span>` : "") : rollTxt(e.roll);
@@ -3029,6 +3046,13 @@
     const o = selOptions();
     if (o) {
       if (ui.armed === "special" && o.special && rideTap(st, sel, o, hex, here)) return;   // Brief 012: Charge's end hex, Breakaway's taps
+      // Brief 041: Arc Hit armed on v3.12. A legal hex centre (empty, or a friend's hex: the tap aims, it doesn't select
+      // the friend) opens the sheet; an empty hex that isn't legal gives the engine's reason; a friend on a hex that
+      // isn't a legal centre selects as before (Cancel the special first to switch units on a legal one).
+      if (ui.armed === "special" && o.special && o.special.centres && E.specialOf(st, sel) === "arcHit") {
+        if (o.special.centres.some((c) => c.centre === hex) && (!here || here.team === sel.team)) { ui.sheet = specialSheet("@" + hex); ui.ghost = null; render(); revealAbove(sel.hex); return; }
+        if (!here) { reasonPill(E.arcCentreWhy(st, sel, hex) || "No enemy in that arc"); return; }
+      }
       if (here && here.team !== sel.team && ui.armed === "special" && o.special) {   // Brief 011: fire at a ringed target
         if (spTargets(st, sel, o).some((x) => x.target === here.uid)) { ui.sheet = specialSheet(here.uid); ui.ghost = null; render(); revealAbove(sel.hex); return; }
       }
@@ -3077,7 +3101,8 @@
     }
     if (!d) {   // Brief 011: while a special is armed, hovering a target outlines Arc Hit's arc
       if (App.ui.armed !== "special" || !App.st) return;
-      const h = hexAt(e.clientX, e.clientY), x = h && E.alive(App.st).find((u) => u.hex === h), id = x ? x.uid : null;
+      const h = hexAt(e.clientX, e.clientY), x = h && E.alive(App.st).find((u) => u.hex === h), o = selOptions();
+      const id = h && o && o.special && (o.special.centres || []).some((c) => c.centre === h) ? "@" + h : x ? x.uid : null;   // Brief 041: a hex centre outlines its arc
       if (id !== App.ui.spHover) { App.ui.spHover = id; renderBoard(); }
       return;
     }
@@ -3251,7 +3276,7 @@
         if (o.special.state === "Charged") {
           if (ui.spRow) { ui.spRow = false; ui.armed = null; ui.sheet = null; ui.ghost = null; render(); break; }   // a second tap closes it
           ui.spRow = true; ui.armed = null; ui.ghost = null; ui.sheet = null; ui.ride = null;
-          if (o.special.targets.length === 1) { ui.armed = "special"; ui.sheet = specialSheet(o.special.targets[0].target); }   // one target: its sheet at once
+          if (spChoices(o).length === 1) { ui.armed = "special"; ui.sheet = specialSheet(spKey(spChoices(o)[0])); }   // one target (no hex centre): its sheet at once
           render(); if (ui.sheet) revealAbove(E.unitByUid(st, ui.sel).hex); break;
         }
         if (o.special.state === "Unused" && o.special.warmup) act({ type: "warmup", uid: ui.sel });
@@ -3260,7 +3285,7 @@
       case "sp-big": {   // the big special: several targets → ring them; no target → the reason in the dark pill
         const o = selOptions(); if (!o || !o.special || o.special.state !== "Charged") break;
         if (!o.special.targets.length) { reasonPill(el.dataset.why); break; }
-        if (o.special.targets.length === 1) { ui.armed = "special"; ui.sheet = specialSheet(o.special.targets[0].target); render(); revealAbove(E.unitByUid(st, ui.sel).hex); break; }
+        if (spChoices(o).length === 1) { ui.armed = "special"; ui.sheet = specialSheet(spKey(spChoices(o)[0])); render(); revealAbove(E.unitByUid(st, ui.sel).hex); break; }
         ui.armed = ui.armed === "special" ? null : "special"; ui.sheet = null; ui.ghost = null; ui.ride = null; render(); break;
       }
       case "sp-warm": {   // Warm up in the special row: warms up at once and keeps the row open (§3)

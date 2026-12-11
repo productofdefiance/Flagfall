@@ -264,6 +264,10 @@
       HP, then the lower unit number (HA before HA2), then the order of the cards in the rule set. Never a tie. */
   function reactOrder(st, list) {
     if (list.length < 2 || !sw(st, "cavalry")) return list;
+    return reactSort(st, list);
+  }
+  /** 1.12's order itself, whatever the switches (v3.12's hex-centred Arc Hit reads it directly). */
+  function reactSort(st, list) {
     const num = (x) => { const m = /(\d+)$/.exec(x.id); return m ? +m[1] : 1; }, cards = Object.keys(st.rs.cards);
     return list.slice().sort((a, b) => (b.hp - a.hp) || (b.maxHp - a.maxHp) || (num(a) - num(b)) || (cards.indexOf(a.card) - cards.indexOf(b.card)) || (a.uid < b.uid ? -1 : 1));
   }
@@ -1089,6 +1093,11 @@
   /** Every hit a special would make on target `t` now, primary first: the exact numbers the engine will deal. */
   function specialHits(st, u, t, a) {
     const kind = specialOf(st, u), n = specNums(st, kind), out = [];
+    if (typeof t === "string") {   // v3.12 (6.17): a hex centre (empty or a friend): every enemy in the arc, in arc order
+      if (kind !== "arcHit") return out;
+      for (const h of fieldOf(st).arcOf(u.hex, t)) { const x = alive(st).find((e) => e.hex === h); if (x && x.team !== u.team) out.push(specialHit(st, u, x, n.mult)); }
+      return out;
+    }
     if (kind === "charge" || kind === "breakaway") { const p = ridePreview(st, u, t, a); return p ? p.hits : []; }   // v3.11: `a` = the action's from or taps
     if (kind === "arcHit") {
       const arc = fieldOf(st).arcOf(u.hex, t.hex);
@@ -1112,6 +1121,77 @@
       out.push(specialHit(st, u, t, n.mult, { reach: true, why: `Reach −${st.rs.game.reachPenalty} Strength, then ×${fmt(n.mult)}` }));
     }
     return out;
+  }
+  // ---------- Arc Hit on a hex centre (v3.12, Brief 041, Game Laws 6.17; switch arcEmptyCentre) ----------
+  /* A charged Heavy Melee may centre Arc Hit on a hex next to it that holds no enemy (empty, or a friend: never hit) and
+     is not a flag hex, as long as an enemy is in that arc. Every enemy in the arc takes the same ×1 hit it would take
+     from an enemy-centred Arc Hit. After every hit has landed, at most one enemy hit with a reaction ready (parry or
+     Trample) reacts: the one 1.12's order picks (reactSort). The fort (4.5): a holder firing from its flag meets none.
+     An enemy-centred Arc Hit is unchanged (v3.11). The board, the bots and the lab all read the functions here. */
+  /** Why `u`'s Arc Hit can't be centred on hex `h` (null = it can), position only (state and costs: fireBlock). */
+  function arcCentreWhy(st, u, h) {
+    const G = fieldOf(st);
+    if (!sw(st, "arcEmptyCentre")) return "Arc Hit aims only at an enemy in this rule set";
+    if (specialOf(st, u) !== "arcHit") return `${u.id}'s special doesn't aim at a hex`;
+    if (!G.CELLSET.has(h)) return "That hex is not on the field";
+    if (G.dist(u.hex, h) !== 1) return `Not next to ${u.id}`;
+    if (G.onFlag(h)) return "No special on a flag hex";
+    const x = alive(st).find((e) => e.hex === h);
+    if (x && x.team !== u.team) return `${x.id} is on that hex: aim at it`;
+    if (!G.arcOf(u.hex, h).some((a) => alive(st).some((e) => e.hex === a && e.team !== u.team))) return "No enemy in that arc";
+    return null;
+  }
+  /** The hex centres `u`'s Arc Hit may take now (position only), in the field's neighbour order. */
+  const arcCentres = (st, u) => (sw(st, "arcEmptyCentre") && specialOf(st, u) === "arcHit" ? fieldOf(st).NBRS[u.hex].filter((h) => !arcCentreWhy(st, u, h)) : []);
+  /** Has enemy `x` a reaction ready against `u`'s Arc Hit (the test the engine applies to an aimed unit)? Parry: a braced
+      Heavy Melee whose parry isn't used (parryFirstOnly). Trample: a braced Heavy Cavalry whose Trample isn't used. */
+  function arcReactReady(st, u, x) {
+    if (x.hp <= 0 || !x.braced || u.hp <= 0 || fieldOf(st).dist(u.hex, x.hex) !== 1) return null;
+    const b = card(st, x).brace;
+    if (b === "parry" && !(sw(st, "parryFirstOnly") && x.parryUsed)) return "parry";
+    if (b === "trample" && sw(st, "cavalry") && !x.trampleUsed && card(st, u).range === 1) return "trample";
+    return null;
+  }
+  /** Who reacts to a hex-centred Arc Hit once its hits have landed (on `st` as it stands then): the unit and its kind,
+      or null; `fort` when the fort (4.5) stops a reaction that was ready. */
+  function arcReactor(st, u, uids) {
+    const ready = uids.map((id) => unitByUid(st, id)).filter((x) => arcReactReady(st, u, x));
+    if (!ready.length) return null;
+    if (fortAttack(st, u, u.hex)) return { fort: true };
+    const x = reactSort(st, ready)[0];
+    return { x, kind: arcReactReady(st, u, x) };
+  }
+  function doArcCentre(st, u, hex) {
+    const why = fireBlock(st, u);
+    if (why) fail(`${u.id} cannot fire: ${why}.`);
+    const where = arcCentreWhy(st, u, hex);
+    if (where) fail(`${u.id}'s Arc Hit cannot centre on ${hex}: ${where}.`);
+    const kind = specialOf(st, u);
+    spend(st, u, st.rs.game.attackCost);
+    u.done = true; u.attackedThis = true; u.sp = "used";
+    const hits = specialHits(st, u, hex), pieces = [];
+    // All hits land first (Article 1.12), then at most one reaction.
+    note(st, { special: specialName(kind), str: card(st, u).str, centre: hex, hits: hits.map((h) => ({ uid: h.uid, dmg: h.dmg, mult: h.mult, value: h.value, parts: h.parts.slice() })) });
+    for (const h of hits) {
+      const x = unitByUid(st, h.uid);
+      hurt(st, x, h.dmg);
+      pieces.push(`${x.id} (${x.hex}): ${h.parts.join(", ")} = ${fmt(h.value)}; no dice${h.dodge ? `, Dodge ${h.dodge}%` : ""}; ×${fmt(h.mult)} → ${fmt(h.dmg)} damage; ${x.id} HP ${fmt(Math.max(x.hp, 0))}` + (x.hp <= 0 ? ` — ${x.id} REMOVED` : ""));
+    }
+    const friend = alive(st).find((f) => f.hex === hex && f.team === u.team);
+    let msg = `${u.id} (${u.hex}) fires ${specialName(kind)} centred on ${hex}${friend ? ` (${friend.id}'s hex: never hit)` : " (empty)"}: ` + pieces.join("; ");
+    const r = arcReactor(st, u, hits.map((h) => h.uid));
+    let reacted = null;
+    if (r && r.fort) { msg += `; nobody reacts (${u.id} attacks from its own flag)`; note(st, { fort: true }); }
+    else if (r && r.kind === "parry") {
+      const x = r.x, pd = parryAmount(st, u), pp = hurt(st, u, pd);
+      if (sw(st, "parryFirstOnly")) x.parryUsed = true;
+      reacted = x.uid;
+      note(st, { parry: { amount: pd, by: x.uid, removed: u.hp <= 0 } });
+      msg += `; ${x.id} parries for ${fmt(pd)}${pp} (${u.id} HP ${fmt(Math.max(u.hp, 0))})` + (u.hp <= 0 ? ` — ${u.id} REMOVED` : "");
+    } else if (r && r.kind === "trample") { reacted = r.x.uid; msg += trampleCheck(st, u, r.x, 1); }
+    note(st, { reacted });
+    log(st, msg, "special");
+    return { hits: hits.map((h) => ({ uid: h.uid, dmg: h.dmg })) };
   }
   /** Why the special can't be warmed up now (null = it can). */
   function warmupBlock(st, u) {
@@ -1186,7 +1266,12 @@
       }
       if (sw(st, "parryFirstOnly")) x.parryUsed = true;
     }
+    const tr0 = t.trampleUsed;
     msg += trampleCheck(st, u, t, d);   // v3.11: only the aimed unit can Trample (1.12)
+    if (kind === "arcHit" && sw(st, "arcEmptyCentre")) {   // v3.12 (Brief 041): the event carries the centre and who reacted (display only)
+      const pr = REC && REC.st === st && REC.extra.parry && !REC.extra.parry.fort ? REC.extra.parry.by : null;
+      note(st, { centre: t.hex, reacted: pr || (t.trampleUsed && !tr0 ? t.uid : null) });
+    }
     // Taking the hex: Pick Off only, as any adjacent melee kill (3.6); Arc Hit and Skewer never step in (6.17).
     if (kind === "pickOff" && t.hp <= 0 && d === 1 && u.hp > 0 && !(sw(st, "holderHoldsHex") && isHolder(st, u))) {
       const was = u.hex;
@@ -1205,6 +1290,7 @@
   /** Everything the board shows about firing at `t` now: the hits (exact), the arc, parry and taking the hex. */
   function specialPreview(st, u, t, a) {
     if (rideKind(st, u)) return ridePreview(st, u, t, a);   // v3.11: Charge (a.from) and Breakaway (a.taps)
+    if (typeof t === "string") return arcCentrePreview(st, u, t);   // v3.12: a hex centre
     const kind = specialOf(st, u);
     if (!kind || !specialCanTarget(st, u, t)) return null;
     const hits = specialHits(st, u, t), d = fieldOf(st).dist(u.hex, t.hex);
@@ -1219,6 +1305,21 @@
       parry: parryFrom ? { by: parryFrom.uid, amount: parryAmount(st, u), ifSurvives: sw(st, "parryNeedsSurvivor") } : null,
       capture: kind === "pickOff" && d === 1 && !(sw(st, "holderHoldsHex") && isHolder(st, u)) ? capturePreview(st, u, t) : null,
       evade: kind === "pickOff" || (kind === "arrowStorm" && d === 1) ? evadePreview(st, u, t) : null, nums: Object.assign({}, n) };
+  }
+  /** v3.12: everything the board shows about an Arc Hit centred on hex `h` (empty or a friend): the hits (exact), the arc,
+      who reacts and how (played on a scratch copy after the hits, as doArcCentre does), or why nobody can (the fort). */
+  function arcCentrePreview(st, u, h) {
+    if (arcCentreWhy(st, u, h)) return null;
+    const hits = specialHits(st, u, h), s = cloneLite(st), su = unitByUid(s, u.uid);
+    for (const x of hits) hurt(s, unitByUid(s, x.uid), x.dmg);
+    const r = arcReactor(s, su, hits.map((x) => x.uid)), friend = alive(st).find((f) => f.hex === h && f.team === u.team);
+    let react = null;
+    if (r && r.fort) react = { fort: true };
+    else if (r && r.kind === "parry") react = { kind: "parry", by: r.x.uid, amount: parryAmount(st, u), removes: parryAmount(st, u) >= effHp(st, u) - EPS };
+    else if (r && r.kind === "trample") { const tp = tramplePreview(s, su, r.x); react = Object.assign({ kind: "trample" }, tp); }
+    return { kind: "arcHit", name: specialName("arcHit"), target: null, centre: h, friend: friend ? friend.uid : null, hits, arc: fieldOf(st).arcOf(u.hex, h),
+      behind: null, parry: react && react.kind === "parry" ? { by: react.by, amount: react.amount, ifSurvives: false } : null, react,
+      capture: null, evade: null, nums: Object.assign({}, specNums(st, "arcHit")) };
   }
   /** The special's state as the board shows it: "Unused", "Warming up", "Charged" (its firing turn) or "Used"; null without one. */
   function specialState(st, u) {
@@ -1751,7 +1852,11 @@
     if (st.phase !== "play") fail("The match is not in play.");
     if (action.type === "surrender" && action.team !== undefined && action.team !== "N" && action.team !== "S") fail("Surrender needs a side, N or S.");
     if (action.type === "move" && !fieldOf(st).CELLSET.has(action.to)) fail("That hex is not on the field.");
-    if ((action.type === "swap" && !action.with) || ((action.type === "attack" || action.type === "special") && !action.target)) fail("That action needs a second unit.");
+    if (action.type === "special" && action.centre !== undefined) {   // v3.12 (Brief 041): Arc Hit centred on a hex
+      if (!sw(st, "arcEmptyCentre")) fail("Arc Hit aims only at an enemy in this rule set.");
+      if (action.target !== undefined) fail("An Arc Hit aims at a unit or at a hex, never both.");
+      if (typeof action.centre !== "string" || !fieldOf(st).CELLSET.has(action.centre)) fail("That hex is not on the field.");
+    } else if ((action.type === "swap" && !action.with) || ((action.type === "attack" || action.type === "special") && !action.target)) fail("That action needs a second unit.");
     if (["move", "swap", "attack", "pull", "brace", "done", "warmup", "special"].includes(action.type) && !action.uid) fail("That action needs a unit.");
     const actor = st.toMove;
     let out = {};
@@ -1779,6 +1884,10 @@
       case "pull": out = doPull(st, u, roll); break;
       case "warmup": doWarmup(st, u); break;
       case "special": {
+        if (action.centre !== undefined) {
+          if (specialOf(st, u) !== "arcHit") fail(`${u.id}'s special doesn't aim at a hex.`);
+          out = doArcCentre(st, u, action.centre); break;
+        }
         const t = unitByUid(st, action.target);
         if (!t || t.hp <= 0) fail("No such target.");
         out = doSpecial(st, u, t, action); break;
@@ -1885,6 +1994,8 @@
         fire: !fb, targets: fb ? [] : rideKind(st, u) ? rideTargetsNow(st, u) : alive(st).filter((t) => specialCanTarget(st, u, t)).map((t) => specialPreview(st, u, t)) };
       // v3.11: Charge also lists every ride end (lit hexes, multipliers, why a hex stays unlit).
       if (kind === "charge" && !fb) out.special.rides = chargeRides(st, u);
+      // v3.12: Arc Hit's hex centres (empty or a friend), each with the same preview an enemy target gets.
+      if (kind === "arcHit" && sw(st, "arcEmptyCentre")) out.special.centres = fb ? [] : arcCentres(st, u).map((h) => arcCentrePreview(st, u, h));
     }
     return out;
   }
@@ -1992,6 +2103,6 @@
      saved matches. Code that works on a match reads the match's field instead: fieldOf(st). */
   const { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, flagBetween, arcOf, hexBehind, lineBetween } = LEGACY;
   const api = { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, deployZone, FIELDS, fieldOf, fieldFor, deployRadiusFor, matchSize, foeOf, clone, card, alive, unitByUid,
-    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, chargeRides, breakawayPlan, breakawayReach, ridePreview, rideTargetsNow, closedToVault, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, tramplePreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, staminaStack, nextStamina, breakdown, applyDie, beingsLost, capOf, fmt, d6 };
+    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, arcCentres, arcCentreWhy, arcCentrePreview, arcReactReady, reactSort, chargeRides, breakawayPlan, breakawayReach, ridePreview, rideTargetsNow, closedToVault, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, tramplePreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, staminaStack, nextStamina, breakdown, applyDie, beingsLost, capOf, fmt, d6 };
   if (typeof module !== "undefined") module.exports = api; else root.GGEngine = api;
 })(this);
