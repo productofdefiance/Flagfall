@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.00.02 | v3.11 | brain11 | v10 | 36 |
 | v4.00.01 | v3.11 | brain11 | v10 | 35 |
 | v4.00.00 | v3.11 | brain11 | v10 | 34 |
 | v3.25.00 | v3.10 | brain11 | v10 | 33 |
@@ -37,6 +38,16 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.00.02 · Build 36 — Brief 012-3 · Rides trace their route (2026-12-12)
+
+The Editor's request, 11 Dec. Screen only: every rule set plays and replays exactly as before.
+
+**What the Editor will notice**
+- A Charge or Breakaway no longer jumps straight to its target: the rider moves along its route hex by hex with a gold line tracing it.
+- A unit a Breakaway rides over takes its hit as the rider passes it, then the strike lands on the target.
+- A set spear or Pursuit on the rider on the way shows where it happened.
+- The route line clears once the strike lands, so the HP numbers along it are readable.
 
 ## v4.00.01 · Build 35 — Brief 012-2 · Cavalry follow-ups (2026-12-12)
 
