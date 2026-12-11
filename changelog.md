@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.00.01 | v3.11 | brain11 | v10 | 35 |
 | v4.00.00 | v3.11 | brain11 | v10 | 34 |
 | v3.25.00 | v3.10 | brain11 | v10 | 33 |
 | v3.24.00 | v3.10 | brain10 | v10 | 32 |
@@ -36,6 +37,23 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.00.01 · Build 35 — Brief 012-2 · Cavalry follow-ups (2026-12-12)
+
+Fixes after the red teams' review of Cavalry (#111) and the Editor's hands-on check. No rule changes: every rule set, v3.11 included, plays and replays exactly as before.
+
+**What the Editor will notice**
+- **No more "NaN" when the fort blocks a parry.** When a holder attacks a braced Heavy Melee from its own flag, the attack shows no parry number and the match log has no parry line (they read "NaN" and "−NaN").
+- **Breakaway's taps go in the order you tap them.** An enemy, then an empty hex beyond it, then a second enemy rides that route; before, the screen put the empty hex first and refused. Because of this, an empty hex tapped after an enemy makes that enemy one you ride over, so you then tap the strike.
+- **Undo takes back one tap.** After two enemy taps, one Undo makes the first enemy the strike again.
+- **A rider stopped by a set spear is offered only what the rules allow:** attacking that spearman (its special included), bracing or warming up. No other attack, no flag pull, no swap.
+- **Refusal messages name units in full** ("Heavy Cavalry is out of reach…"), never with codes.
+- **A rider never shows its own hex as a move.** When it truly can't move, "No movement available this turn" shows.
+- **The Charge and Breakaway confirm buttons show what the chosen ride costs** (route plus strike), not a flat −1 Stamina.
+- **Watch links shared through apps open.** Fields that apps and ads add (`fbclid`, `gclid`, `utm_…` and a few others) are ignored. Any other unknown field is still refused.
+- **Watch links can start at a turn:** add `&t=12` and turns 1 to 11 play through with no animation, as Skip does.
+- **Safer watch links.** A link that tries to change something other than the rule set's own numbers and switches is refused with its reason. So is a word where a number belongs, and Cavalry turned off for a lineup that has riders.
+- Under the hood: the engine now refuses a Breakaway that Pursuit would end before the strike, as it already did for Charge (no board, bot or record could make one). The board check now also plays one 9v9 Cavalry game.
 
 ## v4.00.00 · Build 34 — Brief 012 · Cavalry (2026-12-11)
 

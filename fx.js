@@ -323,7 +323,9 @@
       last = T.strike;
       // Beat 2 (Laws 1.12): parry, then taking the hex (a melee kill), then the set spear it sets off.
       let t = T.react, hp = u.hpBefore, here = u.from, left = leftOf(ev, u);
-      if (ev.parry) {
+      // Brief 012-2: the fort blocks a parry (a holder attacking from its own flag) and the engine notes { by, fort: true }
+      // with no amount: no parry float then (it read "NaN").
+      if (ev.parry && !ev.parry.fort) {
         const by = tg.find((x) => x.uid === ev.parry.by);
         hp -= ev.parry.amount; play.uids.add(ev.parry.by);
         const out = ev.parry.removed, n = capTo(ev.parry.amount, left); left -= n;
