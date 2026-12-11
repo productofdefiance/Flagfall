@@ -1,12 +1,12 @@
-STATUS · updated 10 Dec 2026, 9:12 pm ET
+STATUS · updated 11 Dec 2026, 12:04 pm ET
 
 VERSION
-  On main: v3.25.00 · Build 33 · Rules v3.10 · brain11
-  Building: 012 → ZZ · would be v3.25.01 if merged next
+  On main: v4.00.00 · Build 34 · Rules v3.11 · brain11
+  Building: none
 
 RESULTS (last 24 hours)
   Nightly checks: pass (10 Dec, 8:26 pm ET)
-  Queue: clear
+  Queue: clear · lab using 1 of 20
   nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec
 
 TRENDS (release runs, last 3 versions)
@@ -30,15 +30,15 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    012 2 cavalry follow ups · PR #111 · Ready · checks pass · not reviewed
-  Ready to start
     none
+  Ready to start
+    041 Arc empty centre
   Waiting
-    041 Arc empty centre ← 012
+    none
   Merged (last 3)
+    012 2 cavalry follow ups · v4.00.00 · 11 Dec
     040 Fort flag · v3.25.00 · 4 Dec
     039 Attack ui · v3.24.00 · 3 Dec
-    038 Release checks all report · 3 Dec
 
 CHATS
   Open
