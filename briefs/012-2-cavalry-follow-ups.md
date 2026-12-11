@@ -83,18 +83,37 @@ On the pull request's play link, a 9v9 with a Light Cavalry:
 4. Read a refusal pill: full unit names.
 5. Open a watch link from wherever you'd share one (a messaging app): it plays.
 
-## Report back
-- Each item, with its tests; the hashes; the release run's `same games as` line.
-- Any `ASK`.
-
----
-
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
+- **What's in:** all seven items. Branch `claude/compassionate-volta-mmk8cl`, started from `brief/012-2-cavalry-follow-ups` with main brought in.
+  1. **Watch-link guard** (`watch.js` `rulesFor`, `problem`). Refused, each with its reason: any path through `__proto__`, `prototype` or `constructor`; any key that isn't the rule set's own (inherited keys such as `toString` included), for `set=` and `off=`; a non-number for a number, a non-true/false for a switch, a value for a whole group; `off=cavalry` when either side's lineup has riders (own list, mix, Cavalry only). Still open: `off=cavalry` at 5v5 and 7v7 (Measurement 1's fort-only games) and at 9v9 with foot-only lineups. Every watch link in `results/` on main (**309,089** links in csv, csv.gz and md; the red team counted 273,900 before later runs) opens on this board exactly as on main's (0 newly refused, 0 refused by either). Tests: `test_watch.js` §3.
+  2. **Breakaway's back door** (`engine.js` `doRide`). A Breakaway that Pursuit removes before the strike is refused with Charge's reason ("LC's Breakaway can't strike HR: Pursuit removes it on the way."). The refusal changes nothing (rider still charged). Test in `test_v311.js` on the red team's position; it fails on main's engine (main accepts the ride) and passes here.
+  3. **Tracking fields:** `fbclid`, `gclid`, `utm_*` (prefix) are ignored, plus `gbraid`, `wbraid`, `msclkid`, `igshid` (see beyond the brief). Every other unknown field is still refused, also when a tracking field rides beside it. Test: a v3.11 link with them opens, gives the same spec and plays the same game.
+  4. **Ride screens** (`app.js`, screen only):
+     - Tap order (F2): Breakaway's taps are kept as one list in tap order; the strike is the last tap if it is an enemy. Enemy D12, empty D13, enemy C13 rides D9 → D13 over D12 and strikes C13. Main's screen refused this.
+     - Undo (F3, L3): takes off the last tap. After two enemy taps, one Undo makes the first the strike again, with no grey mark.
+     - Spear stop (F4): a spear-stopped rider is offered only an attack on that spearman, brace, and its special (whose targets were already the engine's). No other attack, no pull, no swap. Attack's reason says why when the spearman is out of reach.
+     - Unit codes (F5): every pill goes through the board's naming step ("Heavy Cavalry is out of reach with the strike kept back").
+     - Own hex (F6): a unit's own hex is never offered, shaded or counted as a move (own unit and a tapped enemy). "No movement available this turn" shows when true.
+     - The confirm button shows the chosen ride's cost (route plus strike). On the test ride it showed 3, and the engine spent 3.
+     - Shading before the first tap: unchanged.
+     - Tests: `test_phone.js` (nine new checks). Each fails on main's board.
+  5. **Board check:** one v3.11 9v9 game (default lineups, Brain 11 both sides) added after the ten foot games, its seed dealt after theirs so they keep their seeds. Session run: 11 games, 0 different, all through the worker (the 9v9 game: 132 actions, KO).
+  6. **Paperwork:** `data.js` says beside `markWhereStands` that it does nothing on its own (no engine code reads it; its rule lives under `cavalry`), kept for the Editor to retire. **`t=` added** (it was small): `&t=N` plays turns before N as Skip does (no beats, no pauses), then shows as usual. It is a viewer field like `fast`: never part of the game, round-trips in `toQuery`, refused if it isn't a whole turn number. Tests: `test_watch.js` (same game with and without), `test_fxboard.js` (t=3: 40+ early actions skipped, turn 3 animated, the lab's moves).
+  7. **The fort's parry "NaN"** (the Editor's hands-on check of #111): `fx.js` and the match log skip a parry with `fort` set (it has no amount). Tests: `test_fx.js` (no parry float, no NaN anywhere in the beats) and `test_phone.js` (no parry entry in the match log row). On main's code the float read "−NaN" and the log row "−NaN", so both tests fail there.
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
+  - The ride cost on the confirm button covers Charge too: it is the same button, and Charge's flat −1 was equally wrong.
+  - Four more tracking fields (`gbraid`, `wbraid`, `msclkid`, `igshid`), common in links shared from Instagram and ads. The brief asked for a short list.
+  - A side effect of tap order: an empty hex tapped after an enemy now makes that enemy ridden over (Laws 6.17: in order), so the sheet closes until the strike is tapped. Before, the waypoint went in front of the strike.
+  - "Before that, the warm-up's own cost": a warm-up is one tap with no confirm button (Brief 026), so there was nothing to change there.
+- **Checks run and results:**
+  - Every check in `README.md` ran in the session and passed. Quick list: 48 rules, brains, invariants and slow tests, plus the four lab scripts rerun after a stamp mix-up. Browser: `test_phone` 90/90, `test_fxboard` 40/40, `test_spflow`, `test_hotseat`, `test_rematch`, `test_gamestart`, `test_botworker`, `board_check` 11/11. Also `run-tests --check`, `check-release` OK and `waits-on` OK.
+  - **Replay hashes:** `regress_engine.js <board> 1 all` (every preset × every brain, plus v3.11 9v9 and 13v13 with Brain 11). **All 227 lines identical** to main's board. The v3.11 lines: standard `7df8302cc39ac057`, brain11 `531f5946ab0c3e7f`, 9v9 brain11 `85ad3d7e7ec1c2ae`, 13v13 brain11 `dc21fd7ecece7997`. The rest are in the checks' output.
+  - **brainhash.js:** BRAINHASH_LINE
+  - Release run: `engine.js`, `watch.js` and `data.js` change, so it plays. It must give a `same games as` line against main's v3.11 run: pending on GitHub.
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - `E.options` still lists a rider's own hex as a move that the engine refuses. Hidden on the screen only, since an engine fix belongs where hashes are checked (F012-2-1).
+  - The NaN fix was checked in tests, not by eye on a phone.
+- **Flags closed / opened:** opened F012-2-1 (`ASK`). None closed.
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/118
