@@ -1,0 +1,16 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+rides-0,brain11:rides=0,brain11,v3.11,s9,default,400,140,227,15,16,2,0,0,357,0,10,31,2,33,0,16.1,367,0.4714,0.39,0.025
+ride-hexes-2,brain11:rideHexes=2,brain11,v3.11,s9,default,400,158,200,18,22,2,0,0,352,0,6,40,2,42,1,16.49,358,0.4497,0.4425,0.025
+ride-hexes-8,brain11:rideHexes=8,brain11,v3.11,s9,default,400,172,185,19,21,3,0,0,350,0,7,40,3,43,1,16.61,357,0.4398,0.4813,0.025
+ride-cands-6,brain11:rideCands=6,brain11,v3.11,s9,default,400,161,196,18,23,2,0,0,351,0,6,41,2,43,1,16.59,357,0.437,0.45,0.025
+ride-cands-24,brain11:rideCands=24,brain11,v3.11,s9,default,400,161,196,18,23,2,0,0,351,0,6,41,2,43,1,16.59,357,0.437,0.45,0.025
+chargeguess-15,brain11:chargeGuess=1.5,brain11,v3.11,s9,default,400,162,191,16,27,4,0,0,346,0,7,43,4,47,0,16.82,353,0.3966,0.45,0.025
+chargeguess-25,brain11:chargeGuess=2.5,brain11,v3.11,s9,default,400,153,209,15,18,5,0,0,352,0,10,33,5,38,0,16.5,362,0.4448,0.4263,0.025
+breakguess-15,brain11:breakGuess=1.5,brain11,v3.11,s9,default,400,160,208,12,15,5,0,0,352,2,14,27,5,32,2,15.91,368,0.4674,0.4363,0.025
+breakguess-25,brain11:breakGuess=2.5,brain11,v3.11,s9,default,400,165,190,16,25,4,0,0,345,1,9,41,4,45,1,16.71,355,0.4141,0.4575,0.025
+trample-brace-0,brain11:trampleBrace=0,brain11,v3.11,s9,default,400,198,173,13,16,0,0,0,359,1,11,29,0,29,2,15.77,371,0.4555,0.5275,0.025
+trample-brace-1,brain11:trampleBrace=1,brain11,v3.11,s9,default,400,174,184,14,26,2,0,0,346,0,12,40,2,42,0,16.66,358,0.433,0.4725,0.025
+pursuit-brace-0,brain11:pursuitBrace=0,brain11,v3.11,s9,default,400,161,196,18,23,2,0,0,351,0,6,41,2,43,1,16.57,357,0.437,0.45,0.025
+pursuit-brace-1,brain11:pursuitBrace=1,brain11,v3.11,s9,default,400,159,198,18,23,2,0,0,350,0,7,41,2,43,0,16.53,357,0.4426,0.445,0.025
+last-foot-0,brain11:lastFoot=0,brain11,v3.11,s9,default,400,163,194,18,23,2,0,0,349,0,8,41,2,43,1,16.59,357,0.4426,0.455,0.025
+last-foot-2,brain11:lastFoot=2,brain11,v3.11,s9,default,400,161,196,18,23,2,0,0,351,0,6,41,2,43,1,16.59,357,0.437,0.45,0.025

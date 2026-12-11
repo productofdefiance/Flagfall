@@ -24,7 +24,9 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "applic
   // Mixed formats, lineups and brains, all fast: Standard and Brain 5 at 5v5, and one 7v7.
   const plan = Array.from({ length: games }, (_, i) => ({
     seed: W.seedFrom(rnd), v: V.game || null, rules: "v3.4", format: i % 5 === 4 ? "std7" : "blitz5",
-    n: i % 3 === 0 ? "standard" : "brain5", s: i % 2 ? "standard" : "brain5", mixN: i % 4 === 1 ? "light" : "mixed", mixS: i % 4 === 2 ? "light" : "mixed", first: i % 3 === 2 ? "S" : "coin" }));
+    n: i % 3 === 0 ? "standard" : "brain5", s: i % 2 ? "standard" : "brain5", mixN: i % 4 === 1 ? "light" : "mixed", mixS: i % 4 === 2 ? "light" : "mixed", first: i % 3 === 2 ? "S" : "coin",
+    // Brief 012 §0.1, §0.2: links with a side's own lineup, and sim-only links (a switch off, a number changed), open on the board too
+    ...(i % 5 === 2 ? { lineN: "HM.HM.HA.HR.LR" } : {}), ...(i % 5 === 3 ? { off: ["tackleUsesCap"], set: { "game.poleHP": 12 } } : {}) }));
   for (const spec of plan) {
     const sim = W.playOut(spec), want = W.actionsHash(sim.st.actions);
     const page = await browser.newPage();
@@ -41,7 +43,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "applic
     if (!viaWorker) errors.push(`not through the worker (${via ? `worker ${via.worker}, direct ${via.direct}` : "no GGBotPath"})`);
     const same = got === want && JSON.stringify(res) === JSON.stringify(sim.st.result) && viaWorker;
     if (!same) fails++;
-    console.log(`${same ? "same" : "DIFFERENT"}  ${spec.seed} ${spec.format} ${spec.n} v ${spec.s} (${spec.mixN}/${spec.mixS}, first ${spec.first}): sim ${want} ${sim.st.result && sim.st.result.how} | board ${got} ${res && res.how}${via ? ` | worker ${via.worker}, direct ${via.direct}` : ""}${errors.length ? " | errors: " + errors.join("; ") : ""}`);
+    console.log(`${same ? "same" : "DIFFERENT"}  ${spec.seed} ${spec.format} ${spec.n} v ${spec.s} (${spec.mixN}/${spec.mixS}, first ${spec.first}${spec.lineN ? ", ln " + spec.lineN : ""}${spec.off ? ", off " + spec.off + ", set " + JSON.stringify(spec.set) : ""}): sim ${want} ${sim.st.result && sim.st.result.how} | board ${got} ${res && res.how}${via ? ` | worker ${via.worker}, direct ${via.direct}` : ""}${errors.length ? " | errors: " + errors.join("; ") : ""}`);
     await page.close();
   }
   await browser.close();

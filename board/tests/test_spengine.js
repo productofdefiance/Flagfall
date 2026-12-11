@@ -14,6 +14,8 @@
 const E = require("../engine.js"); const { PRESETS } = require("../data.js"); const UI = require("../ui.js");
 const rng = require("./rng.js");
 const NEW = PRESETS[PRESETS.length - 1];
+// Brief 012: the side parries of Arc Hit (F026-1) exist only before the one-reactor rule (aimedReacts, v3.11).
+const SIDE = PRESETS.filter((p) => !p.switches.aimedReacts && p.switches.specials).pop();
 const N_POS = +(process.argv[2] || 400);
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
@@ -92,7 +94,7 @@ for (const code of ["HM", "HA", "LM"]) {
 // ---- F026-1: the sheet's parry is the one firing makes (the first braced Heavy Melee that survives its hit) ----
 // The flag's own position: Arc Hit on a 1 HP braced Heavy Melee kills it (no parry, parryNeedsSurvivor); the second
 // braced Heavy Melee in the arc survives and parries. The old preview named the first one and the sheet showed nothing.
-{ const st = setup(null, [["HM", "HM"]], [["HM", "HM"], ["HM2", "HM"]], { "N-HM": "C11", "S-HM": "C12", "S-HM2": "B11" });
+{ const st = setup(SIDE, [["HM", "HM"]], [["HM", "HM"], ["HM2", "HM"]], { "N-HM": "C11", "S-HM": "C12", "S-HM2": "B11" });
   U(st, "N-HM").sp = "charged"; U(st, "S-HM").braced = true; U(st, "S-HM2").braced = true; U(st, "S-HM").hp = 1;
   const p = E.options(st, "N-HM").special.targets.find((x) => x.target === "S-HM");
   const sh = UI.specialSheet(st, U(st, "N-HM"), U(st, "S-HM"), p), row2 = sh.rows.find((r) => r.uid === "S-HM2");
@@ -103,11 +105,20 @@ for (const code of ["HM", "HA", "LM"]) {
   const hp0 = U(st, "N-HM").hp, r = E.act(st, { type: "special", uid: "N-HM", target: "S-HM" }, noRoll);
   ok(r.ok && hp0 - U(st, "N-HM").hp === 2, `F026-1: firing takes exactly 2 (took ${hp0 - U(st, "N-HM").hp})`);
 }
-// Seeded: Arc Hits with two braced Heavy Melee in one arc. What the sheet says you take is what firing takes.
-{ const rnd = rng("spengine-parry", 0), pick = (a) => a[Math.floor(rnd() * a.length)];
+// v3.11 (aimedReacts): the same position, nobody parries: the side unit isn't the one aimed at, and the centre is removed.
+{ const st = setup(null, [["HM", "HM"]], [["HM", "HM"], ["HM2", "HM"]], { "N-HM": "C11", "S-HM": "C12", "S-HM2": "B11" });
+  U(st, "N-HM").sp = "charged"; U(st, "S-HM").braced = true; U(st, "S-HM2").braced = true; U(st, "S-HM").hp = 1;
+  const p = E.options(st, "N-HM").special.targets.find((x) => x.target === "S-HM"), hp0 = U(st, "N-HM").hp;
+  ok(NEW.switches.aimedReacts && p && !p.parry, `${NEW.id}: the preview names no parry (only the aimed unit reacts)`);
+  const r = E.act(st, { type: "special", uid: "N-HM", target: "S-HM" }, noRoll);
+  ok(r.ok && hp0 === U(st, "N-HM").hp && !U(st, "S-HM2").parryUsed, `${NEW.id}: firing takes nothing and Heavy Melee 2 keeps its parry`);
+}
+// Seeded: Arc Hits with two braced Heavy Melee in one arc. What the sheet says you take is what firing takes, before the
+// one-reactor rule (SIDE) and with it (NEW).
+for (const RS of [SIDE, NEW]) { const rnd = rng("spengine-parry", 0), pick = (a) => a[Math.floor(rnd() * a.length)], aimed = !!RS.switches.aimedReacts;
   let fired = 0, secondParries = 0, none = 0, bad = [];
   for (let i = 0; i < N_POS; i++) {
-    const st = setup(null, [["HM", "HM"]], [["T", pick(["LR", "LM", "HR", "HM"])], ["HM", "HM"], ["HM2", "HM"]], {});
+    const st = setup(RS, [["HM", "HM"]], [["T", pick(["LR", "LM", "HR", "HM"])], ["HM", "HM"], ["HM2", "HM"]], {});
     const G = E.fieldOf(st), used = () => new Set(st.units.map((u) => u.hex));
     const at = pick(Object.keys(G.NBRS).filter((h) => G.NBRS[h].length === 6 && !G.onFlag(h) && !used().has(h)));
     const a = U(st, "N-HM"); a.hex = at;
@@ -123,13 +134,14 @@ for (const code of ["HM", "HA", "LM"]) {
     if (!r.ok) { bad.push(`#${i} refused: ${r.error}`); continue; }
     fired++;
     const got = hp0 - Math.max(U(s2, "N-HM").hp, 0), ev = (s2.events || []).slice(-1)[0];
-    if (sh.parryFires && p.parry.by !== p.hits.find((h) => !h.kills && U(st, h.uid).braced && E.card(st, U(st, h.uid)).brace === "parry" && !U(st, h.uid).parryUsed)?.uid) bad.push(`#${i}: preview names ${p.parry.by}`);
+    if (sh.parryFires && p.parry.by !== p.hits.find((h) => !h.kills && (!aimed || h.uid === "S-T") && U(st, h.uid).braced && E.card(st, U(st, h.uid)).brace === "parry" && !U(st, h.uid).parryUsed)?.uid) bad.push(`#${i}: preview names ${p.parry.by}`);
     if (sh.parryFires && p.hits.findIndex((h) => h.uid === p.parry.by) > 0 && p.hits.some((h, k) => k < p.hits.findIndex((y) => y.uid === p.parry.by) && h.kills && U(st, h.uid).braced && E.card(st, U(st, h.uid)).brace === "parry")) secondParries++;
     if (!sh.parryFires) none++;
     if (Math.abs(got - want) > 1e-9) bad.push(`#${i}: firing took ${got}, the sheet says ${want} (${at}→${th}, parry ${p.parry && p.parry.by})`);
     if (sh.removesMe !== (U(s2, "N-HM").hp <= 0)) bad.push(`#${i}: removesMe ${sh.removesMe} but attacker HP ${U(s2, "N-HM").hp}`);
   }
-  ok(!bad.length, `seeded Arc Hits with two braced Heavy Melee: the sheet's parry matches firing (${bad.length} bad):\n  ${bad.slice(0, 8).join("\n  ")}`);
+  ok(!bad.length, `${RS.id} seeded Arc Hits with two braced Heavy Melee: the sheet's parry matches firing (${bad.length} bad):\n  ${bad.slice(0, 8).join("\n  ")}`);
+  if (aimed) { ok(fired > 200 && secondParries === 0 && none > 20, `${RS.id}: no second unit ever parries (${secondParries}), ${none} with no parry`); continue; }
   ok(fired > 200 && secondParries >= 10 && none > 20, `the seeded Arc Hits cover a second unit's parry (${secondParries}) and no parry (${none}) in ${fired} fired`);
   console.log(`  ${N_POS} Arc Hits: ${fired} fired, ${secondParries} parried by a second Heavy Melee after the first was removed, ${none} with no parry`);
 }

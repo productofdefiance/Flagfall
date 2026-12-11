@@ -1,0 +1,5 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+cap-13,400,37,N:16 S:21,96,220,22,N:15 S:7
+nocap-13,400,38,N:16 S:22,99,223,22,N:15 S:7
+cap-heavy-9,400,26,S:15 N:11,61,137,21,S:13 N:8
+nocap-heavy-9,400,26,S:15 N:11,61,137,21,S:13 N:8

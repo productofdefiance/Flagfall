@@ -280,7 +280,7 @@
       App.ui.deployView = t;   // drawn by render(): the deploying side's half, phone and desktop alike
     } else {
       App.ui.cover = bothHuman() ? { kind: "start" } : null;
-      App.ui.scrollTo = fld().centre;
+      App.ui.scrollTo = fld().NCOL > 9 ? ownHalf(viewer()) : fld().centre;   // Brief 012 (decision D): 9v9 and 13v13 open on your own half
       App.ui.zoom = null;   // play starts at the default view
     }
   }
@@ -732,11 +732,18 @@
     return null;
   }
   function canUndo() {
+    const r = App.st && App.st.phase === "play" && rideNow();
+    if (r && (r.kind === "charge" ? r.from : r.taps.length || r.strike)) return true;   // Brief 012: Undo takes back a ride's last tap first
     const a = App.match && App.match.actions[App.match.actions.length - 1];
     return !!(a && App.st.phase === "play" && !isBot(App.st.toMove) && ["move", "swap", "brace", "warmup", "done"].includes(a.type));   // Brief 026: a warm-up too (no dice)
   }
   function undo() {
     if (!canUndo()) return;
+    const r = rideNow();
+    if (r && (r.kind === "charge" ? r.from : r.taps.length || r.strike)) {   // Brief 012: the last tap of the ride being aimed
+      if (r.kind === "charge") r.from = null; else if (r.strike) r.strike = null; else r.taps.pop();
+      App.ui.sheet = null; render(); return;
+    }
     finishAll(true);
     App.match.actions.pop();
     rebuild();
@@ -1134,7 +1141,8 @@
     const t = App.lineupSide, { rs, format, rule } = lineupCtx(), size = formatOf(format).size;
     const pick = curPick(), col = teamColor(t), used = beingsOf(rs, pick), bot = App.lineupMode === "bot";
     const kc = pick.keeper ? rs.cards[pick.keeper] : null;
-    const cards = Object.keys(rs.cards);
+    // Brief 012: 5v5 and 7v7 stay foot only, so mounted rows aren't listed there (unless a kept lineup holds one: it shows, marked)
+    const cards = Object.keys(rs.cards).filter((code) => Squad.cavalryFormat(size) || !Squad.isMounted(rs.cards[code]) || pick.counts[code]);
     const pips = Array.from({ length: Math.max(size, used) }, (_, i) => `<span class="${i < used ? "on" : ""}" style="${i < used ? `background:${i < size ? col : "var(--attack)"}` : ""}"></span>`).join("");
     const rows = cards.map((code) => {
       const c = rs.cards[code], n = pick.counts[code] || 0, st = Squad.row(rs, code, rule, size, pick);
@@ -1432,6 +1440,10 @@
     const showMoves = opts && !ui.armed && !(ui.sheet && (ui.sheet.kind === "attack" || ui.sheet.kind === "special"));
     if (showMoves) {
       for (const h in opts.moves) { const [x, y] = pos(h); out += `<g class="cell" data-hex="${h}"><polygon points="${hexPts(x, y, R - 2)}" fill="${mine}" fill-opacity="${rt ? 0.09 : 0.16}" stroke="none"/></g>`; }
+      if (sel && E.card(st, sel).trait === "vault" && st.rs.switches.cavalry) {   // Brief 012: occupied hexes a live spear's ring closes to Vault
+        const ring = new Set(); for (const e of E.alive(st)) if (e.team !== sel.team && e.braced && E.card(st, e).brace === "spike" && !e.spikeUsed) for (const n of G.NBRS[e.hex]) ring.add(n);
+        for (const h of E.closedToVault(st, sel)) if (ring.has(h) && G.dist(h, sel.hex) <= E.capOf(st, sel)) { const [x, y] = pos(h); out += `<polygon points="${hexPts(x, y, R - 2.5)}" fill="none" stroke="var(--attack)" stroke-width="2" stroke-dasharray="5 3" pointer-events="none"/>`; keyNote("closed", `${h} is next to a braced spear: ${UI.unitName(st, sel)} can't ride over it.`); }
+      }
       if (Object.keys(opts.moves).length) keyNote(opts.evading ? "evade" : "moves", opts.evading ? `${UI.unitName(st, sel)} may step further from the unit it attacked.` : `Where ${UI.unitName(st, sel)} can move this turn.`);
     }
     if (ep) {
@@ -1447,7 +1459,7 @@
       const t = E.unitByUid(st, ui.sheet.target);
       let survives = false;
       if (ui.sheet.kind === "attack") { const a = opts.attacks.find((x) => x.target === ui.sheet.target); survives = !!(a && a.cases.some(([dm]) => dm < a.effHp - EPS)); }
-      else { const p = opts.special && opts.special.targets.find((x) => x.target === ui.sheet.target); survives = !!(p && p.evade && !p.hits[0].kills); }
+      else { const p = spPick(st, sel, opts, ui.sheet.target); survives = !!(p && p.evade && !p.hits[0].kills); }
       if (t && survives) {
         const ev = E.evadeHexes(st, sel.uid, t.uid);
         for (const h in ev) { const [x, y] = pos(h); out += `<polygon points="${hexPts(x, y, R - 2)}" fill="${mine}" fill-opacity="0.18" stroke="none" pointer-events="none"/>`; }
@@ -1488,7 +1500,10 @@
         if (e.type === "mark") { badges += badge(e.hex, "mark"); keyNote("mark", `${by ? `The ${UI.unitName(st, by)} on ${by.hex}` : "An enemy"} marks ${e.hex}: the move stops there.`); }
         if (e.type === "spear" && by) { badges += badge(by.hex, "spear"); keyNote("spear", `The braced ${UI.unitName(st, by)} on ${by.hex} deals ${fmt(e.amount)} when ${UI.unitName(st, sel)} arrives on ${e.hex}.`); }
         if (e.type === "tackle" && by) { badges += badge(by.hex, "tackle", e.amount); keyNote("tackle", `Breaking away from ${UI.unitName(st, by)} costs ${fmt(e.amount)} more Stamina.`); }
+        if (e.type === "pursuit" && by) { badges += FXD.pursuitBadge(pos(e.hex), R * AP); keyNote("pursuit", `The braced ${UI.unitName(st, by)} on ${by.hex} pursues ${UI.unitName(st, sel)} for ${fmt(e.amount)} as it steps away: Pursued, ${fmt(st.rs.game.pursuitStamina || 0)} Stamina down next turn.`); }
       }
+      // Brief 012: hexes ridden over with Vault (a gold ring round each unit vaulted)
+      for (const h of rt.vaulted || []) { const [x, y] = pos(h); routeSvg += `<circle cx="${x}" cy="${y}" r="${tr + 5}" fill="none" stroke="var(--keeper)" stroke-width="2.4" stroke-dasharray="4 3" pointer-events="none"/>`; keyNote("vault", `${UI.unitName(st, sel)} rides over ${h} (Vault).`); }
     }
     // Attack picked: the set spear badge on the spearman that a kill would set off.
     if (opts && ui.sheet && ui.sheet.kind === "attack") {
@@ -1497,7 +1512,7 @@
     }
     // Brief 026 §6.4: a killing Pick Off sets off the spear too: the same badge, from the special sheet's own reading.
     if (opts && ui.sheet && ui.sheet.kind === "special" && opts.special) {
-      const p = opts.special.targets.find((x) => x.target === ui.sheet.target), t = p && E.unitByUid(st, p.target);
+      const p = spPick(st, sel, opts, ui.sheet.target), t = p && E.unitByUid(st, p.target);
       const ss = t && UI.specialSheet(st, sel, t, p);
       for (const e of (ss && ss.rows[0].pills) || []) if (e.type === "spear") { const by = E.unitByUid(st, e.by); if (by) { badges += badge(by.hex, "spear"); keyNote("spear", `If ${E.specialName(E.specialOf(st, sel))} kills, ${UI.unitName(st, sel)} takes the hex and the braced ${UI.unitName(st, by)} on ${by.hex} deals ${fmt(e.amount)}.`); } }
     }
@@ -1542,10 +1557,11 @@
     if (opts && ui.drag && ui.drag.active) for (const uid of opts.swaps) { const f = E.unitByUid(st, uid); const [x, y] = pos(f.hex); out += `<circle cx="${x}" cy="${y}" r="${tr + 6}" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-dasharray="5 3" pointer-events="none"/>`; }
     // Firing a special (5c): legal targets ringed as Attack's are; Arc Hit outlines its arc around the chosen target.
     if (opts && ui.armed === "special" && opts.special) {
-      const chosen = ui.sheet && ui.sheet.kind === "special" ? opts.special.targets.find((x) => x.target === ui.sheet.target) : null;
-      const arcFor = chosen || (ui.spHover && opts.special.targets.find((x) => x.target === ui.spHover));
+      const list = spTargets(st, sel, opts), chosen = ui.sheet && ui.sheet.kind === "special" ? list.find((x) => x.target === ui.sheet.target) : null;
+      const arcFor = chosen || (ui.spHover && list.find((x) => x.target === ui.spHover));
       if (arcFor && arcFor.arc) for (const h of arcFor.arc) { const [x, y] = pos(h); out += `<polygon points="${hexPts(x, y, R - 1.5)}" fill="none" stroke="var(--keeper)" stroke-width="3" pointer-events="none"/>`; }
-      for (const p of opts.special.targets) {
+      out += rideMarks(st, sel, opts, list, chosen);
+      for (const p of list) {
         const t = E.unitByUid(st, p.target); const [x, y] = pos(t.hex);
         out += ring(x, y, tr + 6, "var(--attack)", chosen && chosen.target === p.target ? 4.5 : 3);
       }
@@ -1562,11 +1578,15 @@
     let aim = "";
     if (opts && sel && ui.sheet) {
       const A = pos(sel.hex), line = UI.lineKind(st.rs, sel.card), t = ui.sheet.target && E.unitByUid(st, ui.sheet.target);
-      if (ui.sheet.kind === "attack" && t && opts.attacks.some((x) => x.target === t.uid)) aim = FXD.strike({ shape: line, from: A, to: pos(t.hex) }, 1);
+      const at = ui.sheet.kind === "attack" && t && opts.attacks.find((x) => x.target === t.uid);
+      if (at && at.trample && at.trample.swap) { aim = FXD.trampleAim(A, pos(t.hex), line, R * AP); keyNote("trample", `If ${UI.unitName(st, t)} survives, it tramples ${UI.unitName(st, sel)} for ${fmt(at.trample.amount)} and they swap: you'd stand on ${t.hex}.`); }   // Brief 012: frame 29
+      else if (at) aim = FXD.strike({ shape: line, from: A, to: pos(t.hex) }, 1);
       else if (ui.sheet.kind === "special" && t && opts.special) {
-        const p = opts.special.targets.find((x) => x.target === t.uid), kind = E.specialOf(st, sel), shp = FXD.SPECIAL_LINE[kind] || "cut";
+        const p = spPick(st, sel, opts, t.uid), kind = E.specialOf(st, sel), shp = FXD.SPECIAL_LINE[kind] || "cut";
         const hits = ((p && p.hits) || []).map((h) => E.unitByUid(st, h.uid)).filter((x) => x && x.hex);
-        if (p && shp === "arc") aim = FXD.strike({ shape: "arc", from: A, targets: hits.map((x) => pos(x.hex)), gold: true }, 1);
+        if (p && kind === "charge") aim = FXD.chargeAim(p.path.map(pos), pos(t.hex), p.headOn);
+        else if (p && kind === "breakaway") aim = FXD.breakawayAim(p.path.map(pos), (p.over || []).map((uid) => E.unitByUid(st, uid)).filter((x) => x && x.hp > 0).map((x) => pos(x.hex)), pos(t.hex), R * AP);
+        else if (p && shp === "arc") aim = FXD.strike({ shape: "arc", from: A, targets: hits.map((x) => pos(x.hex)), gold: true }, 1);
         else if (p && kind === "skewer") aim = FXD.strike({ shape: "thrust", from: A, to: pos((hits[hits.length - 1] || t).hex), gold: true }, 1);
         else if (p) aim = FXD.strike({ shape: shp, from: A, to: pos(t.hex), gold: true }, 1);
       } else if (ui.sheet.kind === "pull" && opts.pull) aim = FXD.strike({ shape: line, from: A, to: pos(G.FLAG[E.foeOf(sel.team)]) }, 1);
@@ -1586,6 +1606,11 @@
       to the top of the field). */
   const svgOff = (svg) => [parseFloat(svg.style.marginLeft) || 0, parseFloat(svg.style.marginTop) || 0];
   /** Scroll the field so a hex is in view (smoothly), and keep edge markers and fades up to date. */
+  /** Brief 012: the hex halfway between `team`'s flag and the centre (where 9v9 and 13v13 open). */
+  function ownHalf(team) {
+    const G = fld(), f = G.FLAG[team || "N"], c = G.centre, d = G.dist(f, c);
+    return G.CELLS.filter((h) => G.dist(h, f) + G.dist(h, c) === d).sort((a, b) => Math.abs(G.dist(a, f) - d / 2) - Math.abs(G.dist(b, f) - d / 2))[0] || c;
+  }
   function revealHex(h, center) {
     const sc = $("fieldscroll"), svg = $("board");
     if (!sc || !svg.clientHeight) return;
@@ -1604,7 +1629,7 @@
     if (!sh) return out;
     const t = sh.target && E.unitByUid(st, sh.target);
     if ((sh.kind === "attack" || sh.kind === "special") && t) out.push(t.hex);
-    if (sh.kind === "special") { const o = selOptions(), p = o && o.special && o.special.targets.find((x) => x.target === sh.target); if (p) for (const hh of p.hits) { const x = E.unitByUid(st, hh.uid); if (x && x.hex) out.push(x.hex); } }
+    if (sh.kind === "special") { const o = selOptions(), sel = E.unitByUid(st, ui.sel), p = o && o.special && sel && spPick(st, sel, o, sh.target); if (p) { for (const hh of p.hits) { const x = E.unitByUid(st, hh.uid); if (x && x.hex) out.push(x.hex); } if (p.path) out.push(...p.path); } }
     if (sh.kind === "pull" && ui.sel) out.push(fld().FLAG[E.foeOf(E.unitByUid(st, ui.sel).team)]);
     return out;
   }
@@ -1649,7 +1674,8 @@
   const K_CLOSE = 100 / (2 * R), K_MAX = 120 / (2 * R);
   /* The Editor, 23 Nov (fourth review): on a phone "zoom in" is the field's width (the old far view) and "zoom out" is
      the whole field; a phone starts zoomed in. Desktop: in = 100 px hexes, out = the whole field, starts zoomed out. */
-  const kWidth = () => { const v = viewBox(); return v.w ? Math.min(v.w, 560) / boardW() : 1; };
+  // Brief 012 (decision D): fields wider than 7v7's 9 columns (9v9, 13v13) open with 7v7's hexes, not the whole width.
+  const kWidth = () => { const v = viewBox(), cols = Math.min(fld().NCOL, 9); return v.w ? Math.min(v.w, 560) / ((1.5 * (cols - 1) + 2) * R + 2 * PAD) : 1; };
   const kClose = () => (wide() ? K_CLOSE : kWidth());
   const viewBox = () => { const w = $("fieldwrap"); return { w: w.clientWidth, h: w.clientHeight }; };
   function kFar() {
@@ -1910,7 +1936,7 @@
     let centre;
     if (st.phase === "play") {
       const max = E.commandFor(st, st.toMove), n = Math.max(E.commandFor(st, st.toMove, "full"), max), left = st.cmd;   // Brief 035: the one Command reader
-      centre = `<div class="squares" role="img" aria-label="${fmt(left)} of ${fmt(max)} Command left">${Array.from({ length: n }, (_, i) => {
+      centre = `<div class="squares${n > 14 ? " many" : ""}" role="img" aria-label="${fmt(left)} of ${fmt(max)} Command left">${Array.from({ length: n }, (_, i) => {
         const bg = i + 1 <= left + EPS ? "var(--card)" : i < left ? "linear-gradient(to right, var(--card) 50%, rgba(248,249,245,.25) 50%)" : i < max ? "rgba(248,249,245,.25)" : "transparent";
         return `<span style="background:${bg}${i >= max ? ";border:1px dashed rgba(248,249,245,.18)" : ""}"></span>`;
       }).join("")}</div>`;
@@ -2093,7 +2119,7 @@
     const evHexes = () => Object.values(o.moves).reduce((m, x) => Math.max(m, x.steps), 0);
     const chips = [];
     if (o && o.evading) chips.push(evChip(evHexes()));
-    if (rt) for (const e of rt.events) chips.push(e.type === "spear" ? `<span class="uchip hurt">${ic("setspear", 12, "#fff", "", 2.4)}${fmt(e.amount)}</span>` : e.type === "mark" ? `<span class="uchip">${ic("mark", 12, "#fff", "", 2.4)}</span>` : `<span class="uchip">+${fmt(e.amount)}</span>`);
+    if (rt) for (const e of rt.events) chips.push(e.type === "pursuit" ? `<span class="uchip hurt">Pursued −${fmt(e.amount)}</span>` : e.type === "spear" ? `<span class="uchip hurt">${ic("setspear", 12, "#fff", "", 2.4)}${fmt(e.amount)}</span>` : e.type === "mark" ? `<span class="uchip">${ic("mark", 12, "#fff", "", 2.4)}</span>` : `<span class="uchip">+${fmt(e.amount)}</span>`);
     let note = "";
     if (warm && !rt) note = "Fires next turn · no attack or brace";
     else if (!rt && o && !o.evading && !sel.done && !Object.keys(o.moves).length) note = "No movement available this turn";
@@ -2268,6 +2294,153 @@
 
   /** A special's preview on `target` (the key behaves as the attack preview's). */
   function specialSheet(target) { const sh = attackSheet(target); sh.kind = "special"; return sh; }
+  // ---------- Brief 012: Charge and Breakaway, aimed on the field (decision E) ----------
+  /** The ride being aimed for the selected unit while its special is armed: Charge's end hex ({ from }) or Breakaway's
+      taps so far ({ taps: hexes ridden over or waypoints, strike: the last enemy tapped }). Null otherwise. */
+  function rideNow() {
+    const ui = App.ui, st = App.st, sel = ui.sel && E.unitByUid(st, ui.sel), k = sel && E.specialOf(st, sel);
+    if (ui.armed !== "special" || !sel || (k !== "charge" && k !== "breakaway")) return null;
+    if (!ui.ride || ui.ride.uid !== sel.uid) ui.ride = k === "charge" ? { uid: sel.uid, kind: k, from: null } : { uid: sel.uid, kind: k, taps: [], strike: null };
+    return ui.ride;
+  }
+  /** Breakaway: the engine's preview of striking `t` after the taps so far (the current strike, if another enemy is
+      tapped, is ridden over instead). Null when the engine refuses it; `why` gets its reason. */
+  function breakPreview(st, sel, r, t, why) {
+    if (r.strike === t.uid) return E.ridePreview(st, sel, t, { taps: r.taps });
+    const s0 = r.strike && E.unitByUid(st, r.strike), taps = s0 ? r.taps.concat([s0.hex]) : r.taps;
+    if (taps.includes(t.hex)) { if (why) why.text = `${UI.unitName(st, t)} is already ridden over`; return null; }
+    const plan = E.breakawayPlan(st, sel, taps, t);
+    if (plan.why || plan.removed) { if (why) why.text = plan.why || `${UI.unitName(st, sel)} would be removed on the way`; return null; }
+    return E.ridePreview(st, sel, t, { taps, plan });
+  }
+  /** The special's targets as the screen shows them now, each the engine's own preview: Charge with an end hex picked,
+      that ride's targets; Breakaway with taps made, the strikes still legal after them; otherwise E.options' list. */
+  function spTargets(st, sel, o) {
+    if (!o || !o.special) return [];
+    const r = rideNow();
+    if (r && r.kind === "charge" && r.from) {
+      const ride = (o.special.rides || []).find((x) => x.from === r.from);
+      return ride ? ride.targets.map((tg) => E.ridePreview(st, sel, E.unitByUid(st, tg.target), { from: r.from, ride })).filter(Boolean) : [];
+    }
+    if (r && r.kind === "breakaway" && (r.taps.length || r.strike)) {
+      const key = st.actions.length + "|" + sel.uid + "|" + r.taps.join(".") + "|" + r.strike;
+      if (spTargets.key === key) return spTargets.list;
+      const list = E.alive(st).filter((t) => t.team !== sel.team).map((t) => breakPreview(st, sel, r, t)).filter(Boolean);
+      spTargets.key = key; spTargets.list = list;
+      return list;
+    }
+    return o.special.targets;
+  }
+  /** Breakaway: where the next tap can reach after the taps so far, the strike counted as one (the engine's breakawayReach). */
+  function breakReach(st, sel, r) {
+    const s0 = r.strike && E.unitByUid(st, r.strike), taps = s0 ? r.taps.concat([s0.hex]) : r.taps;
+    const key = st.actions.length + "|" + sel.uid + "|" + taps.join(".");
+    if (breakReach.key !== key) { breakReach.key = key; breakReach.list = E.breakawayReach(st, sel, taps); }
+    return breakReach.list;
+  }
+  /** The preview for the special sheet's target. */
+  const spPick = (st, sel, o, target) => spTargets(st, sel, o).find((x) => x.target === target) || null;
+  /** A tap on the field while Charge or Breakaway is armed (decision E). Charge: a lit end hex picks the ride (its
+      targets light up), an unlit line gives its reason; a target picks the best ride to it if none is picked. Breakaway:
+      an enemy becomes the strike (the strike before it is ridden over), an empty hex a waypoint; the engine refuses or
+      allows each tap. Returns true when the tap was the ride's. */
+  function rideTap(st, sel, o, hex, here) {
+    const r = rideNow(), ui = App.ui;
+    if (!r) return false;
+    const open = (target) => { ui.sheet = target ? specialSheet(target) : null; ui.ghost = null; render(); if (target) revealAbove(sel.hex); return true; };
+    if (r.kind === "charge") {
+      if (here && here.team !== sel.team) {
+        const p = spTargets(st, sel, o).find((x) => x.target === here.uid);
+        if (p) { r.from = p.from; return open(here.uid); }
+        if (r.from) { reasonPill(`${UI.unitName(st, here)} isn't next to ${r.from}`); return true; }
+        return false;
+      }
+      const rd = (o.special.rides || []).find((x) => x.from === hex);
+      if (rd && (!here || here.uid === sel.uid)) {
+        if (!rd.targets.length) { reasonPill(rd.why || "No enemy to strike from there"); return true; }
+        r.from = hex;
+        return open(rd.targets.length === 1 ? rd.targets[0].target : null);
+      }
+      return false;
+    }
+    if (here && here.team !== sel.team) {
+      const why = {}, p = breakPreview(st, sel, r, here, why);
+      if (!p) { reasonPill(why.text || "Not a strike it can reach"); return true; }
+      if (r.strike !== here.uid) { const s0 = r.strike && E.unitByUid(st, r.strike); if (s0) r.taps = r.taps.concat([s0.hex]); r.strike = here.uid; }
+      return open(here.uid);
+    }
+    if (!here) {
+      const taps = r.taps.concat([hex]);
+      if (r.strike) {
+        const t = E.unitByUid(st, r.strike), plan = E.breakawayPlan(st, sel, taps, t);
+        if (plan.why || plan.removed) { reasonPill(plan.why || "It would be removed on the way"); return true; }
+        r.taps = taps; return open(t.uid);
+      }
+      const any = E.alive(st).some((t) => t.team !== sel.team && !taps.includes(t.hex) && (() => { const pl = E.breakawayPlan(st, sel, taps, t); return !pl.why && !pl.removed; })());
+      if (!any) { reasonPill(`No strike after ${hex}`); return true; }
+      r.taps = taps; return open(null);
+    }
+    return false;
+  }
+  /** What the field shows while Charge or Breakaway is armed: Charge's lit end hexes with their multiplier (no end hex
+      picked yet), the picked end hex and head-on chips (picked); Breakaway's tapped units greyed, waypoints dotted, and
+      the hexes the next tap can reach shaded after each tap (from its own hex before the first). The Tackle badge on the unit the ride leaves. */
+  function rideMarks(st, sel, opts, list, chosen) {
+    const r = rideNow();
+    if (!r) return "";
+    let out = "";
+    const multText = (m) => "×" + fmt(m);
+    const gold = "var(--keeper)", chipAt = (h, text) => {
+      const [x, y] = pos(h), w = 7 + text.length * 6.2;
+      return `<g pointer-events="none"><rect x="${(x - w / 2).toFixed(1)}" y="${(y + R * 0.38).toFixed(1)}" width="${w.toFixed(1)}" height="15" rx="7.5" fill="${gold}" stroke="#fff" stroke-width="1.2"/><text x="${x}" y="${(y + R * 0.38 + 11).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)" font-family="var(--num)">${esc(text)}</text></g>`;
+    };
+    const tackle = (ride) => {
+      if (!ride || !ride.tackle) return;
+      for (const e of E.alive(st)) if (e.team !== sel.team && E.card(st, e).trait === "tackle" && E.fieldOf(st).dist(e.hex, sel.hex) === 1) {
+        out += badge(e.hex, "tackle", E.tackleCostFor(st, sel)); keyNote("tackle", `Breaking away from ${UI.unitName(st, e)} costs ${fmt(E.tackleCostFor(st, sel))} more Stamina.`);
+      }
+    };
+    if (r.kind === "charge") {
+      const per = st.rs.game.chargePerHex || 0;
+      const rides = (opts.special.rides || []).filter((x) => x.targets.length);
+      if (!r.from) {
+        if (chosen) { tackle(rides.find((y) => y.from === chosen.from)); return out; }   // a target picked straight away: its ride is the aim line
+        for (const x of rides) {
+          const [cx, cy] = pos(x.from);
+          out += `<polygon points="${hexPts(cx, cy, R - 2)}" fill="${gold}" fill-opacity="0.22" stroke="${gold}" stroke-width="2.4" pointer-events="none"/>`;
+          if (x.from !== sel.hex) out += chipAt(x.from, multText(1 + per * x.hexes));
+        }
+        tackle(rides.find((y) => y.tackle));   // tackle counted in the lit hexes: its badge on the unit the ride leaves
+        if (rides.length) keyNote("charge", `${UI.unitName(st, sel)} can end its Charge on the lit hexes: tap one, then a target next to it.`);
+      } else {
+        const x = rides.find((y) => y.from === r.from), [cx, cy] = pos(r.from);
+        out += `<polygon points="${hexPts(cx, cy, R - 2)}" fill="${gold}" fill-opacity="0.3" stroke="${gold}" stroke-width="3.2" pointer-events="none"/>`;
+        if (x && !chosen) out += routeLine(x.path.map(pos), gold);
+        if (!chosen) for (const p of list) { const t = E.unitByUid(st, p.target); out += chipAt(t.hex, multText(p.mult) + (p.headOn ? " head-on" : "")); }   // once a target is picked, the aim line says HEAD-ON
+        tackle(x);
+      }
+      return out;
+    }
+    const greyed = new Set(r.taps);
+    for (const h of greyed) {
+      const [x, y] = pos(h), occ = E.alive(st).find((u) => u.hex === h);
+      out += occ ? `<circle cx="${x}" cy="${y}" r="${tr + 1}" fill="#fff" fill-opacity="0.55" pointer-events="none"/>` : `<circle cx="${x}" cy="${y}" r="5" fill="${gold}" stroke="#fff" stroke-width="1.4" pointer-events="none"/>`;
+    }
+    // F012-2 (Laws 6.17): the range shrinks after each tap. Shade where the next tap can reach from the last tapped hex
+    // (the strike counts as one: tapping another enemy rides over it), the engine's own count (breakawayReach).
+    for (const h of breakReach(st, sel, r)) { const [x, y] = pos(h); out += `<polygon class="reach" data-hex="${h}" points="${hexPts(x, y, R - 2)}" fill="${gold}" fill-opacity="0.12" stroke="none" pointer-events="none"/>`; }
+    if (!r.taps.length && !r.strike) keyNote("breakaway", `Breakaway: tap enemies to ride over (Light or Heavy foot units, not next to a live spear), the last one is the strike; tap an empty hex to ride through it.`);
+    else keyNote("breakaway", `Breakaway: the shaded hexes are where the next tap can reach with the Stamina, cap and Command left (the strike's cost kept back).`);
+    if (chosen) tackle(chosen);
+    return out;
+  }
+  /** The special action as the sheet shows it: Charge's end hex, Breakaway's taps. */
+  function spAction(st, sel, target) {
+    const a = { type: "special", uid: sel.uid, target }, p = spPick(st, sel, selOptions(), target);
+    if (p && p.kind === "charge") a.from = p.from;
+    if (p && p.kind === "breakaway") a.taps = p.taps.slice();
+    return a;
+  }
   /** A new attack preview on `target`. The key starts closed; the first two previews a player opens show
       "Pull up for the key" (counted in this board's local settings). Switching target keeps the key as it was. */
   function attackSheet(target) {
@@ -2439,7 +2612,8 @@
   const KEY_NAMES = { moves: "Move hexes", evade: "Evade", enemyMoves: "Enemy moves", range: "Range", enemyRange: "Enemy range", special: "Special range",
     enemySpecial: "Enemy special", route: "Route", short: "Stops short", mark: "Mark", spear: "Set spear", noattack: "No attack after", tackle: "Tackle",
     hatch: "Set spear", braced: "Braced", bracedLast: "Braced last turn", spReady: "Special ready", spWarm: "Special warming up",
-    enemySpReady: "Enemy special ready", enemySpWarm: "Enemy special warming up", canHit: "It can hit you" };
+    enemySpReady: "Enemy special ready", enemySpWarm: "Enemy special warming up", canHit: "It can hit you",
+    vault: "Vault", closed: "Closed to Vault", pursuit: "Pursuit", charge: "Charge", breakaway: "Breakaway", trample: "Trample" };   // Brief 012
   const KEY_ORDER = Object.keys(KEY_NAMES);
   function keySwatch(kind) {
     const hx = (r, extra) => `<polygon points="${hexPts(14, 14, r)}" ${extra}/>`, c = 14;
@@ -2459,6 +2633,11 @@
       case "spWarm": case "enemySpWarm": g = tok + `<circle cx="14" cy="14" r="9.5" fill="none" stroke="var(--${kind === "spWarm" ? "keeper" : "plum"})" stroke-width="2.6" stroke-dasharray="4 3"/>`; break;
       case "canHit": { let m = ""; for (const deg of [45, 135, 225, 315]) { const a = (deg * Math.PI) / 180; m += `M${(c + Math.cos(a) * 7).toFixed(1)} ${(c + Math.sin(a) * 7).toFixed(1)}L${(c + Math.cos(a) * 12.5).toFixed(1)} ${(c + Math.sin(a) * 12.5).toFixed(1)}`; } g = `<circle cx="14" cy="14" r="5" fill="var(--muted)"/><path d="${m}" stroke="var(--threat)" stroke-width="3.2" stroke-linecap="round"/>`; break; }
       case "mark": case "spear": case "noattack": case "tackle": g = pill(14, 14, kind, 0.5); break;
+      // Brief 012: the Cavalry marks
+      case "vault": g = tok + `<circle cx="14" cy="14" r="10" fill="none" stroke="var(--keeper)" stroke-width="2.4" stroke-dasharray="4 3"/>`; break;
+      case "closed": g = hx(11, `fill="none" stroke="var(--attack)" stroke-width="2" stroke-dasharray="5 3"`); break;
+      case "charge": case "breakaway": g = hx(12, `fill="var(--keeper)" fill-opacity="0.22" stroke="var(--keeper)" stroke-width="2.4"`); break;
+      case "pursuit": case "trample": g = FXD.badgePill([14, 14], kind === "pursuit" ? "pursuit" : "swap"); break;
     }
     return `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="flex-shrink:0"><defs><pattern id="keyhatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#c62828" stroke-width="1.5" stroke-opacity="0.55"/></pattern></defs>${g}</svg>`;
   }
@@ -2504,7 +2683,7 @@
       el.className = phone ? "preview v5" : "preview"; sc.hidden = true;   // the field stays live under the preview: tap another red ring to switch target
       el.innerHTML = phone ? renderPreviewPhone(st, u, t, a) : renderPreview(st, u, t, a);
     } else if (sh.kind === "special" && o && o.special) {
-      const p = o.special.targets.find((x) => x.target === sh.target);
+      const p = spPick(st, u, o, sh.target);
       if (!p) { ui.sheet = null; el.hidden = true; sc.hidden = true; return; }
       el.className = phone ? "preview v6" : "preview v6 wide6"; sc.hidden = true;
       el.innerHTML = renderSpecialSheet(st, u, E.unitByUid(st, p.target), p);
@@ -2525,6 +2704,7 @@
         if (s.reloading) chips.push(chip("Reloading", "var(--attack)"));
         if (s.braced) chips.push(chip("Braced", "var(--brace)"));
         else if (s.bracedLast) chips.push(chip("Braced last turn", "var(--brace)", "hollow"));
+        if (s.pursued) chips.push(chip(`Pursued −${fmt(st.rs.game.pursuitStamina || 0)}`, "var(--attack)"));   // Brief 012: Stamina down next turn (engine state)
         if (s.holder) chips.push(chip("Holding the flag", teamColor(x.team)));
       }
       const status = `<div class="uc-status">${hpLine(s.hp, s.maxHp, x.team, 90)}${x.hp > 0 ? stamSquares(x, mine ? s.stamNow : s.stamNext, 0) : ""}${chips.join("")}</div>`;
@@ -2756,7 +2936,7 @@
     let t = "";
     if (o && ui.ghost && o.moves[ui.ghost]) {
       t = "";   // Brief 017: the route, its badges and the Move button say it all
-    } else if (o && ui.armed) t = "Tap a target";   // Brief 026: words name the thing, not the mark
+    } else if (o && ui.armed) { const r = rideNow(); t = r && r.kind === "charge" && !r.from ? "Tap an end hex or a target" : r && r.kind === "breakaway" ? (r.taps.length || r.strike ? "Tap the next enemy, or confirm" : "Tap enemies to ride over, then the strike") : "Tap a target"; }   // Brief 026: words name the thing, not the mark; Brief 012: the ride's taps
     else if (o && o.evading) { const tg = E.unitByUid(st, o.evading); t = Object.keys(o.moves).length ? `Evade: step further from ${tg ? UI.unitName(st, tg) : "the target"}, or End unit` : `Can't evade: ${spWords(E.whyNoMove(st, E.unitByUid(st, ui.sel)))} · End unit`; }
     if (ui.pill && st && st.phase === "play") t = ui.pill;   // Brief 026: a tapped reason, for a moment
     el.hidden = !t || !!ui.sheet; el.textContent = t;
@@ -2848,14 +3028,18 @@
     const sel = ui.sel && E.unitByUid(st, ui.sel);
     const o = selOptions();
     if (o) {
+      if (ui.armed === "special" && o.special && rideTap(st, sel, o, hex, here)) return;   // Brief 012: Charge's end hex, Breakaway's taps
       if (here && here.team !== sel.team && ui.armed === "special" && o.special) {   // Brief 011: fire at a ringed target
-        if (o.special.targets.some((x) => x.target === here.uid)) { ui.sheet = specialSheet(here.uid); ui.ghost = null; render(); revealAbove(sel.hex); return; }
+        if (spTargets(st, sel, o).some((x) => x.target === here.uid)) { ui.sheet = specialSheet(here.uid); ui.ghost = null; render(); revealAbove(sel.hex); return; }
       }
       if (here && here.team !== sel.team && ui.armed !== "special") {
         const a = targetsFor(o, ui.armed).find((x) => x.target === here.uid);
         if (a) { ui.sheet = attackSheet(here.uid); ui.ghost = null; render(); revealAbove(sel.hex); return; }
       }
       if (hex === fld().FLAG[E.foeOf(sel.team)] && o.pull) { ui.sheet = { kind: "pull" }; ui.ghost = null; ui.armed = null; render(); revealAbove(sel.hex); return; }
+      if (!here && !ui.armed && !o.moves[hex] && E.card(st, sel).mounted && hex === fld().FLAG[sel.team]) {   // Brief 012 (4.2): refused, with the engine's reason
+        const r = E.act(E.clone(st), { type: "move", uid: sel.uid, to: hex }); reasonPill(r.ok ? null : r.error); return;
+      }
       if (!here && !ui.armed && o.moves[hex]) {
         if (ui.ghost === hex) { act({ type: "move", uid: sel.uid, to: hex }); return; }
         ui.ghost = hex; ui.sheet = null; render(); return;
@@ -3066,7 +3250,7 @@
         const o = selOptions(); if (!o || !o.special) break;
         if (o.special.state === "Charged") {
           if (ui.spRow) { ui.spRow = false; ui.armed = null; ui.sheet = null; ui.ghost = null; render(); break; }   // a second tap closes it
-          ui.spRow = true; ui.armed = null; ui.ghost = null; ui.sheet = null;
+          ui.spRow = true; ui.armed = null; ui.ghost = null; ui.sheet = null; ui.ride = null;
           if (o.special.targets.length === 1) { ui.armed = "special"; ui.sheet = specialSheet(o.special.targets[0].target); }   // one target: its sheet at once
           render(); if (ui.sheet) revealAbove(E.unitByUid(st, ui.sel).hex); break;
         }
@@ -3077,7 +3261,7 @@
         const o = selOptions(); if (!o || !o.special || o.special.state !== "Charged") break;
         if (!o.special.targets.length) { reasonPill(el.dataset.why); break; }
         if (o.special.targets.length === 1) { ui.armed = "special"; ui.sheet = specialSheet(o.special.targets[0].target); render(); revealAbove(E.unitByUid(st, ui.sel).hex); break; }
-        ui.armed = ui.armed === "special" ? null : "special"; ui.sheet = null; ui.ghost = null; render(); break;
+        ui.armed = ui.armed === "special" ? null : "special"; ui.sheet = null; ui.ghost = null; ui.ride = null; render(); break;
       }
       case "sp-warm": {   // Warm up in the special row: warms up at once and keeps the row open (§3)
         const uid = ui.sel, r = act({ type: "warmup", uid });
@@ -3086,7 +3270,7 @@
       }
       case "special-confirm": {
         const target = (el && el.dataset.target) || (ui.sheet && ui.sheet.kind === "special" && ui.sheet.target);
-        if (target) act({ type: "special", uid: ui.sel, target });
+        if (target) act(spAction(st, E.unitByUid(st, ui.sel), target));   // Brief 012: with Charge's end hex or Breakaway's taps
         break;
       }
       case "move-confirm": { const r = previewRoute(); if (r) act({ type: "move", uid: ui.sel, to: ui.ghost }); break; }
@@ -3357,6 +3541,7 @@
       if (b.approach) h += `<p class="note">The approach (Brain 8): four behaviours, each switched on with 1 and off with 0, then the numbers they use. The two opening sliders run from -1 (sit back) to +1 (attack). With all four off it plays exactly like Brain 5.</p>` + table("approach", "Approach");
       if (b.victory) h += `<p class="note">Victory values (Brain 9): how much each way a game can end is worth to it. With "Play to finish" at 0 it plays exactly like Brain 8. These are its taste, not the rules.</p>` + table("victory", "Victory");
       if (b.spend) h += `<p class="note">The opening (Brain 9): whether it spends spare Command on its first turn.</p>` + table("spend", "Opening");
+      if (b.cav) h += `<p class="note">Cavalry (Brief 012): how it plays mounted units and who it keeps on its flag. Read only with rule sets that have mounted units.</p>` + table("cav", "Cavalry");
       if (b.perFormat && Object.values(b.perFormat).some((o) => Object.keys(o).length)) h += `<p class="note">Per-format values: ${esc(Object.entries(b.perFormat).filter(([, o]) => Object.keys(o).length).map(([f, o]) => `${f}v${f}: ` + Object.entries(o).map(([k, v]) => `${k} ${v}`).join(", ")).join("; "))}. They replace the values above in that format.</p>`;
     } else h += table("weights", "Weight");
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Setting</th><th>Value</th><th>What it means</th></tr></thead><tbody>${Object.keys(b.settings).map((k) => row("settings", k)).join("")}</tbody></table></div></div></div>`;

@@ -84,6 +84,7 @@ node tests/test_botline.js
 node tests/test_botworker.js
 node tests/test_rematch.js
 node tests/test_events.js
+node tests/test_groundwork.js
 node tests/test_invariants.js
 node tests/test_rng.js
 node tests/test_replay.js ../data/match3_log.txt

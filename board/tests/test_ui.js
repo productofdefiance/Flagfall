@@ -132,12 +132,12 @@ const stat = (side, key) => side.stats.find((s) => s.key === key);
   const check = (where, text) => { if (UI.BANNED.test(UI.say(text))) bad.push(`${where}: ${text}`); };
   // Engine text the board shows: log, result, tiebreak, block reasons, Evade reasons, and the preview key, over seeded games.
   const rnd = rng("ui-being", 0), B = DEFAULT_BRAINS.brain5 || DEFAULT_BRAINS.standard;
-  for (const base of [DEFAULT_RULESET, ...PRESETS]) for (const size of [5, 7]) {
+  for (const base of [DEFAULT_RULESET, ...PRESETS]) for (const size of base.lineups && base.lineups[9] ? [5, 7, 9] : [5, 7]) {   // Brief 012: and a 9v9 with Cavalry
     const rs = JSON.parse(JSON.stringify(base));
-    const codes = size === 5 ? ["HM", "HM", "HA", "LM", "LR"] : ["HM", "HM", "LM", "HR", "LR", "HA", "LA"];
+    const codes = size === 9 ? rs.lineups[9] : size === 5 ? ["HM", "HM", "HA", "LM", "LR"] : ["HM", "HM", "LM", "HR", "LR", "HA", "LA"];
     const cnt = {}; const line = codes.map((c) => { cnt[c] = (cnt[c] || 0) + 1; return { id: cnt[c] === 1 ? c : c + cnt[c], card: c, fk: false }; });
     if (!rs.switches.noKeeper) line[0].fk = true;
-    const st = E.newMatch(rs, { first: "N", lineups: { N: line, S: line } });
+    const st = E.newMatch(rs, Object.assign({ first: "N", lineups: { N: line, S: line } }, size === 9 ? { size } : {}));
     for (const t of ["N", "S"]) E.act(st, { type: "deploy", team: t, placements: Bot.deploy(st, t, B, rnd) });
     let k = 0;
     while (st.phase === "play" && k++ < 3000) {

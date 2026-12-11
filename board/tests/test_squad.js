@@ -16,11 +16,10 @@ const N = Math.max(0, +process.argv[2] || 2);
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
 
-const NEW = D.PRESETS[D.PRESETS.length - 1];
-// The test unit list: the newest preset's six foot cards plus two mounted cards worth 2 UC (as Brief 012's will be).
-const CAV = E.clone(NEW);
-CAV.cards.HC = Object.assign(E.clone(NEW.cards.HM), { icon: "heavyCav", name: "Heavy Cavalry", beings: 2, mounted: true });
-CAV.cards.LC = Object.assign(E.clone(NEW.cards.LM), { icon: "lightCav", name: "Light Cavalry", beings: 2, mounted: true });
+// Brief 012: NEW is the newest foot-only preset (v3.10); CAV is the real Cavalry rule set (the newest preset, v3.11, with
+// its two mounted cards worth 2 UC each). Before Brief 012 CAV was a test list built the same way.
+const NEW = D.PRESETS.filter((p) => !SQ.hasMounted(p)).pop();
+const CAV = D.PRESETS[D.PRESETS.length - 1];
 const pick = (counts) => ({ keeper: null, counts });
 
 // ---- 1. The check table ----
@@ -47,8 +46,8 @@ for (const rs of [NEW, CAV]) for (const size of [5, 7, 9, 13]) for (const rule o
     const r = SQ.check(rs, size, pick(counts), rule);
     let expect = want;
     if (rule === "cavalry" && size < 9) expect = "blocked";   // 2.1: Cavalry only needs 9v9 or 13v13
-    table.push([cav ? "test list" : NEW.id, `${size}v${size}`, rule, name, r.status, r.reason || (r.status === "short" ? `${r.short} UC short` : "")]);
-    ok(r.status === expect, `${cav ? "test list" : NEW.id} ${size}v${size} ${rule} ${name}: ${r.status} (${r.reason || ""}), wanted ${expect}`);
+    table.push([cav ? CAV.id : NEW.id, `${size}v${size}`, rule, name, r.status, r.reason || (r.status === "short" ? `${r.short} UC short` : "")]);
+    ok(r.status === expect, `${cav ? CAV.id : NEW.id} ${size}v${size} ${rule} ${name}: ${r.status} (${r.reason || ""}), wanted ${expect}`);
     if (name === "no foot" && expect === "blocked" && !(rule === "cavalry" && size < 9)) ok(/Add one foot unit|not allowed/.test(r.reason), `no-foot reason: ${r.reason}`);
     if (name === "forbidden" && expect === "blocked" && !(rule === "cavalry" && size < 9)) ok(/is not allowed (under|at) .*Remove it to start\./.test(r.reason), `forbidden reason: ${r.reason}`);
   }
@@ -74,7 +73,8 @@ ok(SQ.row(CAV, "HM", "cavalry", 9, pick({ HA: 1, HC: 2 })).locked === "Squad rul
 ok(!SQ.row(NEW, "HM", "open", 7, pick({ HM: 7 })).canAdd, "no + at the cap");
 ok(!SQ.row(CAV, "HC", "open", 9, pick({ HM: 8 })).canAdd && SQ.row(CAV, "HM", "open", 9, pick({ HM: 8 })).canAdd, "a 2 UC unit can't go in with 1 UC left; a 1 UC unit can");
 ok(SQ.isMounted(CAV.cards.HC) && !SQ.isMounted(NEW.cards.HA) && !SQ.isMounted(NEW.cards.LA), "mounted from the unit data: Cavalry yes, Anti-Cavalry no");
-ok(!SQ.hasMounted(NEW) && SQ.hasMounted(CAV), "no preset has mounted units yet; the test list has");
+ok(!SQ.hasMounted(NEW) && SQ.hasMounted(CAV) && D.PRESETS.filter((p) => SQ.hasMounted(p)).length === 1, "only v3.11 has mounted units (the real cards)");
+ok(CAV.cards.HC.beings === 2 && CAV.cards.LC.beings === 2 && SQ.isMounted(CAV.cards.LC), "the real Cavalry cards: mounted, 2 UC");
 
 // ---- 3. The bot's lineup inside each rule, and the watch link ----
 const brain = BR.DEFAULT_BRAINS[BR.DEFAULT_OPPONENT];
@@ -87,7 +87,7 @@ ok(JSON.stringify(W.squadCounts(NEW, 7, "open", "X", "N", brain).counts) === JSO
 ok(JSON.stringify(W.squadCounts(NEW, 7, "random", "X", "N", brain).counts) === JSON.stringify(W.mixCounts(NEW, 7, "random", "X", "N", brain).counts), "Random is today's random draw");
 for (const size of [9, 13]) {
   const p = W.squadCounts(CAV, size, "cavalry", "X", "S", brain), r = SQ.check(CAV, size, p, "cavalry");
-  ok(r.status === "ok" && p.counts.HA === 1 && p.counts.HC >= p.counts.LC, `test list Cavalry only ${size}v${size}: Heavy Anti-Cavalry plus Cavalry, Heavy first, full (${JSON.stringify(p.counts)}, ${r.status})`);
+  ok(r.status === "ok" && p.counts.HA === 1 && p.counts.HC >= p.counts.LC, `${CAV.id} Cavalry only ${size}v${size}: Heavy Anti-Cavalry plus Cavalry, Heavy first, full (${JSON.stringify(p.counts)}, ${r.status})`);
 }
 ok(W.squadCounts(CAV, 9, "cavalry", "X", "S", Object.assign({}, brain, { cavalryFoot: "LA" })).counts.LA === 1, "Cavalry only: the brain's choice of foot unit");
 { const M3 = D.DEFAULT_RULESET, p = W.squadCounts(M3, 5, "light", "X", "S", brain); ok(SQ.check(M3, 5, p, "light").status === "ok" && p.keeper === "LM", `match3 Light only: a Light keeper (${p.keeper})`); }
@@ -125,6 +125,31 @@ for (const rule of ["open", "light", "heavy", "foot", "random"].filter((r) => !o
   }
   const c = counts[key], sides = 2 * Math.max(N, 1);
   ok(c.legal === sides && c.full === sides, `bot minimum ${key}: legal ${c.legal}/${sides}, full cap ${c.full}/${sides}`);
+  ok(c.ended === c.games, `bot minimum ${key}: ${c.ended}/${c.games} matches played to their end`);
+}
+// Brief 012 (Bot minimum, squad rules at the new formats): every squad rule at 9v9 and 13v13 on v3.11's real cards. The
+// set-up check runs on N set-ups per rule (the brief's count is 100); quick runs play one 9v9 game per rule (13v13 is slow).
+for (const rule of RULES.filter((r) => !only || r === only)) for (const format of ["s9", "s13"]) {
+  const size = format === "s9" ? 9 : 13, key = `${rule} ${size}v${size}`; counts[key] = { legal: 0, full: 0, ended: 0, games: 0, own: 0 };
+  const play = format === "s9" ? Math.max(1, Math.ceil(N / 2)) : Math.floor(N / 4);
+  for (let g = 0; g < Math.max(N, 1); g++) {
+    const seed = W.seedFrom(rng(`squad:${rule}:${format}`, g));
+    for (const t of ["N", "S"]) {
+      const p = W.squadCounts(CAV, size, rule, seed, t, brain), r = SQ.check(CAV, size, p, rule);
+      if (r.status !== "blocked") counts[key].legal++;
+      if (r.status === "ok") counts[key].full++;
+      if (rule !== "cavalry" || (SQ.footCount(CAV, p) === 1 && Object.keys(p.counts).every((c) => p.counts[c] === 0 || SQ.isMounted(CAV.cards[c]) || c === Object.keys(p.counts).find((k) => p.counts[k] && !SQ.isMounted(CAV.cards[k]))))) counts[key].own++;
+    }
+    if (g >= play) continue;
+    try {
+      const { st } = W.playOut({ seed, rules: CAV.id, format, n: BR.DEFAULT_OPPONENT, s: BR.DEFAULT_OPPONENT, first: g % 2 ? "S" : "N", squad: rule });
+      counts[key].games++; games++;
+      if (st.phase === "over") counts[key].ended++;
+    } catch (e) { errors++; console.log("ERROR", key, seed, e.message); }
+  }
+  const c = counts[key], sides = 2 * Math.max(N, 1);
+  ok(c.legal === sides && c.full === sides, `bot minimum ${key}: legal ${c.legal}/${sides}, full cap ${c.full}/${sides}`);
+  ok(c.own === sides, `bot minimum ${key}: ${rule === "cavalry" ? "Cavalry only: one foot unit, the rest mounted" : "inside the rule"} ${c.own}/${sides}`);
   ok(c.ended === c.games, `bot minimum ${key}: ${c.ended}/${c.games} matches played to their end`);
 }
 console.log("Bot minimum (lineups legal / full / matches ended):");

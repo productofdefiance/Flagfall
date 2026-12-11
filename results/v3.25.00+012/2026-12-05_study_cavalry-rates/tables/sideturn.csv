@@ -1,0 +1,4 @@
+matchup,games,side_turns,pos_median,pos_p95,pos_worst,ms_median,ms_p95,ms_worst
+rates-9,400,13532,370,2834,8174,27.5,523.2,1958
+rates-13,400,14249,843,4978,10230,88.6,1417.1,4217
+rates-heavy-9,400,11783,546,2186,6674,44.3,311.1,1329
