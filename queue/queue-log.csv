@@ -67,3 +67,4 @@ date,time_et,run,event,games,share,why,first_job_wait_min,run_min,checks_waiting
 2026-12-06,02:50,47624868317,pull_request,3000,20,Night: 20 of 20 machines,0.6,34.3,0
 2026-12-11,14:02,48853796646,pull_request,8800,5,"Day, busy, big run (13 other jobs running, 2 other lab runs, 1 pull request pushed in 30 min): 5 of 20 machines (4 playing, 1 for the release checks), in waves",0.6,7.4,0
 2026-12-11,14:08,48855002611,pull_request,8800,5,"Day, busy, big run (13 other jobs running, 2 other lab runs, 1 pull request pushed in 30 min): 5 of 20 machines (4 playing, 1 for the release checks), in waves",1.5,8.5,0
+2026-12-11,12:28,48836616162,pull_request,4000,5,"Day, busy, big run (6 other jobs running, 1 other lab run): 5 of 20 machines (4 playing, 1 for the release checks), in waves",0.6,163.7,0
