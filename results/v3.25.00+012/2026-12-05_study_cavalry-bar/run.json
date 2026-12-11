@@ -1,0 +1,54 @@
+{
+ "id": "2026-12-05_study_cavalry-bar",
+ "kind": "study",
+ "version": "v3.25.00+012",
+ "build": null,
+ "commit": "d867babfa024392e043a3eb42dc33d592e40419d",
+ "brief": "012",
+ "question": "The bar (Brief 012, Bot minimum): Brain 11 taught (cav.taught 1) against untaught (cav.taught 0), v3.11, default lineups, 1,000 games per format, sides and move order swapped half the time. Pass: the taught side's share of decisive games more than 2 standard errors above 50% in each format.",
+ "tags": [
+  "cavalry",
+  "bot-minimum",
+  "brain11",
+  "v3.11"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-05T20:53:38.000Z",
+ "finished": "2026-12-06T06:54:03.785Z",
+ "games": 2000,
+ "seed_from": "tests/rng.js lab:cavalry-bar:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "bar-9",
+    "a": "brain11",
+    "b": "brain11:taught=0",
+    "rules": "v3.11",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000
+   },
+   {
+    "name": "bar-13",
+    "a": "brain11",
+    "b": "brain11:taught=0",
+    "rules": "v3.11",
+    "format": "s13",
+    "mix": "default",
+    "games": 1000
+   }
+  ],
+  "measures": [
+   "play",
+   "specials",
+   "cavalry"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "bar-9: brain11 took 53.1% of games against brain11:taught=0 (decisive 474–412, tiebreak 56–55, draws 3); bar-13: brain11 took 51.6% of games against brain11:taught=0 (decisive 482–454, tiebreak 31–27, draws 6)."
+}

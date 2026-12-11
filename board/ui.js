@@ -89,6 +89,7 @@
     if (a.evade) aStats.push({ key: "evade", label: "Evade", val: String(a.evade.hexes) });
     if (d.armor > 0) {
       if (d.pierce) tStats.push({ key: "armor", label: "Armor", old: minus(d.armor), val: "0", tone: changeTone(t.team, mover, d.armor, 0, true) });
+      else if (d.armorTaken && d.armorTaken !== d.armor) tStats.push({ key: "armor", label: "Armor", old: minus(d.armor), val: minus(d.armorTaken), tone: changeTone(t.team, mover, d.armor, d.armorTaken, true) });   // Brief 012 (3.4): halved by Anti-Cavalry
       else tStats.push({ key: "armor", label: "Armor", val: minus(d.armor) });
     }
     if (d.brace > 0) tStats.push({ key: "brace", label: "Brace", val: minus(d.brace) });
@@ -106,6 +107,14 @@
       rows.push({ icon: "maul", name: "Half Strength", means: "Ranged units have half Strength with an enemy next to them.",
         why: `${listWords(near.map((x) => whose(st, x)))} ${near.length > 1 ? "are" : "is"} next to ${u.team === mover ? "your" : "the"} ${aName}.` });
     }
+    if (d.armorTaken && d.armor && d.armorTaken !== d.armor && !d.pierce) rows.push({ icon: "armor", name: `Armor ${minus(d.armorTaken)}`, means: `Anti-Cavalry attacks count a Cavalry unit's Armor ${g.cavArmorFactorVsAntiCav === 0.5 ? "half" : "×" + fmt(g.cavArmorFactorVsAntiCav)}.`, why: `${tName} is Cavalry: Armor ${fmt(d.armor)} counts as ${fmt(d.armorTaken)}.` });
+    // Brief 012 (6.11): Trample, from the engine's preview (E.options().attacks[].trample)
+    const tp = a.trample;
+    if (tp && tp.fort) rows.push({ icon: "swap", name: "No Trample", means: "A braced Heavy Cavalry tramples the first melee attacker each turn.", why: `Your ${aName} attacks from its own flag: no brace benefit works against it.` });
+    else if (tp) rows.push({ icon: "swap", name: `Trample ${minus(tp.amount)}`, red: true, means: `A braced Heavy Cavalry hits the first melee attacker each turn for ${fmt(g.trampleDamagePct || 0)}% of its Strength, then they swap hexes.`,
+      why: tp.removes ? `If ${tName} survives, it tramples your ${aName} for ${fmt(tp.amount)}, which removes it.` : tp.swap ? `If ${tName} survives, your ${aName} takes ${fmt(tp.amount)} and moves to ${tp.swap.attackerTo}.` : `If ${tName} survives, your ${aName} takes ${fmt(tp.amount)}; no swap (a flag holder never moves).` });
+    // Brief 012 (4.5): the fort, a parry that doesn't fire
+    if (!pv && rs.switches.fort && E.isHolder(st, u) && t.braced && E.card(st, t).brace === "parry" && E.fieldOf(st).dist(u.hex, t.hex) === 1 && uc.range === 1) rows.push({ icon: "parry", name: "No parry", means: "A braced unit's brace benefit never works against a holder attacking from its own flag.", why: `Your ${aName} attacks from its own flag.` });
     if (d.reach) rows.push({ icon: "spear", name: `Reach ${minus(d.reach)}`, means: `Attacks 2 hexes away, for ${fmt(d.reach)} less.`, why: `${tName} is 2 hexes away in a straight line.` });
     if (d.support > 0 || d.noSupport) {
       const sup = d.supporters.map(byUid).filter(Boolean);
@@ -170,6 +179,8 @@
     if (kind === "bullseye") return `${fmt(n.mult)} times a normal shot, ignoring Armor.`;
     if (kind === "arrowStorm") return `${n.mult === 2 ? "Twice" : fmt(n.mult) + " times"} a normal shot. Dodge doesn't count.`;
     if (kind === "skewer") return n.first === 1 && n.behind === 1 ? "A full hit on the enemy next to it and on the enemy behind that one." : `${fmt(n.first)} times a hit on the enemy next to it and ${fmt(n.behind)} times a hit on the enemy behind that one.`;
+    if (kind === "charge") return `Rides up to ${fmt(rs.game.chargeMaxHexes || 3)} hexes in a straight line, then strikes an enemy next to it: +${fmt(rs.game.chargePerHex || 0)} for each hex ridden, +${fmt(rs.game.chargeHeadOn || 0)} more head-on.`;
+    if (kind === "breakaway") return `Rides over up to ${fmt((rs.game.breakawayMaxTargets || 3) - 1)} enemies, hitting each once, then strikes a last one. A normal hit each.`;
     if (kind === "javelin") return `Strikes ${fmt(n.minRange || 2)} or ${fmt(n.maxRange || 3)} hexes away in a straight line, ${n.mult === 2 ? "twice" : fmt(n.mult) + " times"} a normal hit. Over friends, never over enemies.`;
     return "";
   }
@@ -293,11 +304,14 @@
       trait.push({ name: "Tackle", text: t });
     }
     if (c.range > 1) trait.push({ name: "Volley", text: `Shoots over any unit.${sw.rangedHalfWhenAdjacent ? " Half Strength with an enemy next to it." : ""}` });
+    if (c.trait === "vault") trait.push({ name: "Vault", text: "Rides over other units, never over Anti-Cavalry, Cavalry or a flag." });   // Brief 012 (6.14)
+    if (sw.cavalry && type === "Anti-Cavalry") trait.push({ name: "Against Cavalry", text: `A Cavalry unit's Armor counts ${g.cavArmorFactorVsAntiCav === 0.5 ? "half" : "×" + fmt(g.cavArmorFactorVsAntiCav)} against its attacks.` });   // Brief 012 (3.4)
     if (c.trait === "reach") trait.push({ name: "Reach", text: `Attacks 2 hexes away, for ${fmt(g.reachPenalty)} less. Can't reach past an enemy.` });
     // Class
     const markText = sw.zoneHardStop ? "Enemies that step next to it stop." : "Enemies that step next to it stop, then may shift one hex.";
     if (c.armor > 0) klass.push({ name: `Armor ${fmt(c.armor)}`, text: `Takes ${fmt(c.armor)} off every hit.` });
     if (c.zone) klass.push({ name: "Mark", text: markText });
+    if (c.slips) klass.push({ name: "Slips through zones", text: "Enemy Marks never stop it." });   // Brief 012 (6.9)
     if (c.hexCost < 1) klass.push({ name: "Swift", text: `${c.hexCost === 0.5 ? "Half" : fmt(c.hexCost)} Stamina per hex, up to ${fmt(c.cap)} hexes.` });
     if (c.dodge) klass.push({ name: "Dodge", text: sw.dodgeRoom ? "Dodges part of a hit, more with open ground around it." : `Takes 1 off for every ${fmt(g.dodgeDivisor)} Strength of a hit.` });
     if (c.evade && sw.evade) klass.push({ name: "Evade", text: "After attacking a unit next to it, may move away with the movement it has left." });
@@ -310,6 +324,9 @@
     if (c.brace === "fullStamina") unit.push({ name: "Second Wind", text: "Its brace costs no Stamina next turn." });
     if (c.brace === "spike") unit.push({ name: "Set Spear", text: `When braced, deals ${fmt(rs.spikeDamage)} to an enemy that steps next to it.` });
     if (c.brace === "noSupport") unit.push({ name: "Fend", text: "When braced, attackers get no Support against it." });
+    // Brief 012 (6.11, 6.12): the Cavalry braces
+    if (c.brace === "trample") unit.push({ name: "Trample", text: `When braced, the first enemy to hit it in melee each turn takes ${fmt(g.trampleDamagePct || 0)}% of its Strength, then they swap hexes.` });
+    if (c.brace === "pursuit") unit.push({ name: "Pursuit", text: `When braced, an enemy stepping away from it takes ${fmt(g.pursuitDamagePct || 0)}% of its Strength and is Pursued: ${fmt(g.pursuitStamina || 0)} Stamina down next turn.` });
     // Special (Brief 011): once a match, on rule sets with specials
     const special = sw.specials && c.special ? [{ name: E.specialName(c.special), text: specialAbout(rs, c.special), special: c.special }] : [];
     return [

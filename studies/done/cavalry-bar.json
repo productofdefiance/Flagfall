@@ -1,0 +1,37 @@
+{
+ "id": "cavalry-bar",
+ "kind": "study",
+ "brief": "012",
+ "question": "The bar (Brief 012, Bot minimum): Brain 11 taught (cav.taught 1) against untaught (cav.taught 0), v3.11, default lineups, 1,000 games per format, sides and move order swapped half the time. Pass: the taught side's share of decisive games more than 2 standard errors above 50% in each format.",
+ "tags": [
+  "cavalry",
+  "bot-minimum",
+  "brain11",
+  "v3.11"
+ ],
+ "measures": [
+  "play",
+  "specials",
+  "cavalry"
+ ],
+ "matchups": [
+  {
+   "name": "bar-9",
+   "a": "brain11",
+   "b": "brain11:taught=0",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 1000
+  },
+  {
+   "name": "bar-13",
+   "a": "brain11",
+   "b": "brain11:taught=0",
+   "rules": "v3.11",
+   "format": "s13",
+   "mix": "default",
+   "games": 1000
+  }
+ ]
+}

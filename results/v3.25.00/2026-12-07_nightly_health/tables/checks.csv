@@ -1,0 +1,11 @@
+check,outcome
+test_brain10.js (20),success
+test_brain11.js (10),success
+test_brain5.js (30),success
+test_brain6.js (30),success
+test_brain7.js (30),success
+test_brain8.js (30),success
+test_brain9.js (30),success
+test_invariants.js (100),success
+test_kitd.js (30),success
+test_v32.js (400),success

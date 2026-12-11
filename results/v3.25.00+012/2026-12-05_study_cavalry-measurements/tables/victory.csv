@@ -1,0 +1,17 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+m1-5-v310,1000,level:203 ended_earlier:712 N:48 S:37,6,6,0,0,216,161,25,5,1016,1016,1,0,161,216,level:203 ended_earlier:712 S:48 N:37,13,378,clock_win:73 finished:6 lost:6,597,851,206,518,724,4260.5,9858
+m1-5-fort,1000,level:203 ended_earlier:712 N:48 S:37,6,6,0,0,216,161,25,5,1016,1016,1,0,161,216,level:203 ended_earlier:712 S:48 N:37,13,378,clock_win:73 finished:6 lost:6,597,851,206,518,724,4260.5,9858
+m1-5-v311,1000,level:203 ended_earlier:712 N:48 S:37,6,6,0,0,216,161,25,5,1016,1016,1,0,161,216,level:203 ended_earlier:712 S:48 N:37,13,378,clock_win:73 finished:6 lost:6,597,851,206,518,724,4260.5,9858
+m1-7-v310,1000,ended_earlier:828 S:51 level:75 N:46,0,0,5,0,230,255,7,4,375,375,0,0,255,230,ended_earlier:828 N:51 level:75 S:46,0,485,clock_win:97,813,843,394,434,828,5878.5,9423
+m1-7-fort,1000,ended_earlier:828 S:51 level:75 N:46,0,0,5,0,230,255,7,4,375,375,0,0,255,230,ended_earlier:828 N:51 level:75 S:46,0,485,clock_win:97,813,843,394,434,828,5878.5,9423
+m1-7-v311,1000,ended_earlier:828 S:51 level:75 N:46,0,0,5,0,230,255,7,4,375,375,0,0,255,230,ended_earlier:828 N:51 level:75 S:46,0,485,clock_win:97,813,843,394,434,828,5878.5,9423
+m2-9,1000,ended_earlier:902 S:45 N:42 level:11,0,0,11,0,210,225,13,10,55,55,5,0,225,210,ended_earlier:902 N:45 S:42 level:11,0,435,clock_win:87,1085,719,679,223,902,6902.5,11612.5
+m2-13,1000,ended_earlier:922 S:22 N:24 level:32,0,0,0,0,120,110,10,0,160,160,0,6,110,120,ended_earlier:922 N:22 S:24 level:32,0,230,clock_win:46,876,968,404,518,922,9255,15192.5
+m2-cav-9,1000,ended_earlier:896 level:45 N:27 S:32,0,0,5,5,135,160,15,15,225,225,5,5,160,135,ended_earlier:896 level:45 S:27 N:32,0,295,clock_win:59,829,963,363,533,896,6054,10937.5
+m2-cav-13,1000,ended_earlier:984 N:9 level:1 S:6,0,0,20,15,45,30,0,0,5,5,5,10,30,45,ended_earlier:984 S:9 level:1 N:6,0,75,clock_win:15,997,971,509,475,984,9500,12259.5
+m3-9,1000,ended_earlier:960 S:15 N:12 level:13,0,0,0,0,60,75,3,2,65,65,0,0,75,60,ended_earlier:960 N:15 S:12 level:13,0,135,clock_win:27,1019,901,553,407,960,6910,11653
+m3-13,1000,ended_earlier:959 level:23 S:11 N:7,0,0,0,0,35,55,5,13,115,115,0,7,55,35,ended_earlier:959 level:23 N:11 S:7,0,90,clock_win:18,1133,785,696,263,959,9647,15383
+m4-9-brief,1000,ended_earlier:881 S:51 N:54 level:14,0,0,0,5,270,255,0,10,70,70,0,5,255,270,ended_earlier:881 N:51 S:54 level:14,0,525,clock_win:105,1076,686,685,196,881,6909.5,11601.5
+m4-9-full,1000,ended_earlier:897 level:9 N:43 S:51,0,0,0,0,215,255,15,5,45,45,0,0,255,215,ended_earlier:897 level:9 S:43 N:51,0,470,clock_win:94,943,851,504,393,897,11949.5,11649
+m4-13-brief,1000,ended_earlier:955 N:15 S:18 level:12,0,0,0,0,75,90,3,0,60,60,9,4,90,75,ended_earlier:955 S:15 N:18 level:12,0,165,clock_win:33,940,970,458,497,955,9250,15179
+m4-13-full,1000,ended_earlier:944 S:14 N:18 level:24,0,0,0,0,90,70,0,7,120,120,8,4,70,90,ended_earlier:944 N:14 S:18 level:24,0,160,clock_win:32,1060,828,618,326,944,15945,15245

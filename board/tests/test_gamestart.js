@@ -85,7 +85,8 @@ const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelect
   const gs = await page.evaluate(() => ({ view: window.GGShots.App.view, groups: [...document.querySelectorAll("#view-settings .grp-t")].map((e) => e.textContent), f9: document.querySelector('#view-settings [data-seg="format"][data-val="s9"]').disabled,
     rs: document.querySelector("#setup-rs").options[0].textContent, brain: document.querySelector("#brain-S") && document.querySelector("#brain-S").options[0].textContent, hs: document.querySelector('#view-settings [data-seg="view"]').disabled, nb: document.querySelectorAll("#view-settings .nb-tag").length }));
   ok(gs.view === "settings" && gs.groups.join(",") === "MATCH,BOT,PLAY,HOT SEAT,SEED", "Game settings: the five groups " + gs.groups);
-  ok(gs.f9 && /^Newest \(Rules v/.test(gs.rs) && /^Default \(/.test(gs.brain) && gs.hs && gs.nb === 3, "9v9 greyed, Newest and Default first, hot-seat view greyed vs a bot, three Not built yet tags");
+  // Brief 012: the newest rule set (v3.11) has mounted cards, so 9v9 is open
+  ok(!gs.f9 && /^Newest \(Rules v/.test(gs.rs) && /^Default \(/.test(gs.brain) && gs.hs && gs.nb === 3, "9v9 open on the newest rule set (v3.11), Newest and Default first, hot-seat view greyed vs a bot, three Not built yet tags");
   await seg("format", "blitz5"); await seg("overtime", "golden"); await seg("dice", "1");
   await click(page, '[data-act="settings-reset"]');
   ok(await page.evaluate(() => { const s = window.GGShots.App.setup; return s.format === "std7" && s.overtime === "none" && s.dice === 2 && s.rulesetId === "newest"; }), "Reset: every Game settings choice back to its default");

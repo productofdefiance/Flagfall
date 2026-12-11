@@ -1,0 +1,58 @@
+{
+ "id": "cavalry-workcap",
+ "kind": "study",
+ "brief": "012",
+ "question": "The work cap's cost with Cavalry (Brief 012, decision F): Brain 11 against Brain 11, and Brain 11 with plan5.workCap 0 against Brain 11, on the same deals, balanced 13v13 and the Cavalry-heavy 9v9, 200 games per side. How many games differ at all, and the win share among those (tiebreak wins apart).",
+ "tags": [
+  "cavalry",
+  "workcap",
+  "brain11",
+  "v3.11"
+ ],
+ "measures": [
+  "cavalry",
+  "hash"
+ ],
+ "matchups": [
+  {
+   "name": "cap-13",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s13",
+   "mix": "default",
+   "games": 400
+  },
+  {
+   "name": "nocap-13",
+   "a": "brain11:workCap=0",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "cap-13"
+  },
+  {
+   "name": "cap-heavy-9",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "lineup_a": "HC HC LC HM HA HR",
+   "lineup_b": "HC HC LC HM HA HR",
+   "games": 400
+  },
+  {
+   "name": "nocap-heavy-9",
+   "a": "brain11:workCap=0",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "lineup_a": "HC HC LC HM HA HR",
+   "lineup_b": "HC HC LC HM HA HR",
+   "games": 400,
+   "seed_as": "cap-heavy-9"
+  }
+ ]
+}

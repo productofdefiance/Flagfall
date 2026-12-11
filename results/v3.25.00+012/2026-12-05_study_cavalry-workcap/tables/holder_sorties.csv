@@ -1,0 +1,5 @@
+matchup,games,hs_a_join,hs_a_join_hit,hs_a_join_fell,hs_a_threat,hs_a_threat_hit,hs_a_threat_fell,hs_a_free,hs_a_free_hit,hs_a_free_fell,hs_b_join,hs_b_join_hit,hs_b_join_fell,hs_b_threat,hs_b_threat_hit,hs_b_threat_fell,hs_b_free,hs_b_free_hit,hs_b_free_fell
+cap-13,400,135,0,0,6,0,0,138,1,0,131,0,0,3,2,1,147,1,0
+nocap-13,400,137,0,0,6,0,0,138,1,0,130,0,0,3,2,1,147,1,0
+cap-heavy-9,400,117,0,0,1,0,0,53,0,0,139,0,0,1,0,0,51,1,1
+nocap-heavy-9,400,117,0,0,1,0,0,53,0,0,139,0,0,1,0,0,51,1,1

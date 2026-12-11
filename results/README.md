@@ -45,7 +45,8 @@ What's kept: all of the above, in the repository, for good. Turn-by-turn logs ar
 ### Column meanings
 - `flag_damage_n` is the damage North did to South's flag (hits on South's holder count, as the tiebreak counts them, F20); `units_lost_n` is North's unit cap (UC) lost.
 - `winner` is N, S, `draw` or `unfinished`; `how` is the engine's own words ("KO", "TKO", "turn limit, more pull damage", ...).
-- `replay` opens that game on the live board, set up and playing, including a brain's changed settings (Brief 019). If rule switches were changed for the run, the board can't replay it and the cell says so.
+- `replay` opens that game on the live board, set up and playing, including a brain's changed settings (Brief 019). Since Brief 012 it also carries a squad rule, each side's own lineup and any rule switches turned off or numbers changed for the run, so every row replays (older rows that read "not replayable" stay as they were).
+- `squad` (Brief 012): the squad rule the matchup played under, when not Open.
 - `a_side` is the side brain A played. `a_result` is `win`, `loss`, `win_tiebreak`, `loss_tiebreak`, `draw` from A's side.
 - The measures and their columns are listed in `sims/lab/measures.js`, each with a line saying what it counts.
 - `bot_pos_hist` and `bot_ms_hist` (Brief 037-2, part of `timing`): every bot side-turn of the game, in positions scored and in milliseconds, as a small histogram (`sims/lab/sideturn.js`: "index:count" pairs, 16 buckets per doubling, `z` for 0). Added after the old timing columns, which are unchanged. Runs before Brief 037-2 don't have them.
@@ -72,7 +73,9 @@ What's kept: all of the above, in the repository, for good. Turn-by-turn logs ar
 }
 ```
 - `a`, `b`: brain ids on the board. `id:key=value,...` changes a setting for a sweep. Since Brief 019 the watch link carries the change (`n=brain7:stormLead=1`), so those games replay on the board too.
-- `format`: the board's format id (`blitz5`, `std7`). `mix`: the Teams screen's mix for both sides (`mixed` = the balanced lineup, `light`, `heavy`, `open` = the brain's own squad, `random`); `mix_a` / `mix_b` set one side.
+- `format`: the board's format id (`blitz5`, `std7`; `s9`, `s13` with a rule set that has mounted units). `mix`: the Teams screen's mix for both sides (`mixed` = the balanced lineup, `light`, `heavy`, `open` = the brain's own squad, `random`, `default`); `mix_a` / `mix_b` set one side. Where the rule set names default lineups for the size (`lineups: { 9: [...], 13: [...] }`, v3.11 on), `default`, `open` and `mixed` all field them; elsewhere `default` is `mixed` (Brief 012).
+- `squad` (Brief 012): a squad rule for both sides (`open`, `light`, `heavy`, `foot`, `cavalry`, `random`); the bots pick inside it. `lineup_a` / `lineup_b`: brain A's or B's own lineup as a card list (`["HC", "LC", "HM", ...]` or `"HC LC HM ..."`), checked by `board/squad.js` before the run starts.
+- `switches_off` (Brief 015) and `set` (Brief 011): a sim-only copy of the rule set, with switches turned off (`["flagBlocksLine"]`) or numbers changed (`{ "specials.arrowStorm.mult": 1.5 }`). Since Brief 012 the replay link carries them (`off=`, `set=`), so these games replay on the board too.
 - Brain A plays each side and each move order equally, unless the matchup sets `a_side` or `first`.
 - `games` per matchup; `seed_from` (default 0) shifts the seeds; `seed_as` (Brief 019) deals a matchup the seeds of another matchup name, so many matchups in one order can play the same deals. Seeds come from `tests/rng.js` (`lab:<order id>:<matchup name>`, game number), so the same order always plays the same games.
 - `measures`: names from `sims/lab/measures.js`, for the whole order or per matchup. `outcome` and `timing` are always collected. An unknown name is skipped and the summary says so.

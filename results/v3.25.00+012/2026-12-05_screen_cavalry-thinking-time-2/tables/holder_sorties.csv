@@ -1,0 +1,11 @@
+matchup,games,hs_a_join,hs_a_join_hit,hs_a_join_fell,hs_a_threat,hs_a_threat_hit,hs_a_threat_fell,hs_a_free,hs_a_free_hit,hs_a_free_fell,hs_b_join,hs_b_join_hit,hs_b_join_fell,hs_b_threat,hs_b_threat_hit,hs_b_threat_fell,hs_b_free,hs_b_free_hit,hs_b_free_fell
+9v9-default,200,64,0,0,1,0,0,37,0,0,92,0,0,3,0,0,40,0,0
+9v9-foot,200,63,0,0,0,0,0,52,0,0,67,0,0,1,0,0,50,0,0
+9v9-light,200,111,0,0,36,0,0,87,1,0,114,0,0,44,0,0,65,2,1
+9v9-cavalry,200,45,0,0,5,0,0,6,0,0,40,0,0,3,0,0,2,0,0
+9v9-random,200,76,0,0,9,0,0,69,0,0,83,0,0,7,1,0,47,0,0
+13v13-default,200,69,0,0,4,1,1,72,0,0,69,0,0,0,0,0,65,0,0
+13v13-foot,200,55,0,0,1,1,1,98,1,1,70,0,0,1,0,0,81,1,1
+13v13-light,200,148,0,0,42,0,0,51,1,1,95,0,0,30,0,0,63,0,0
+13v13-cavalry,200,8,0,0,0,0,0,3,0,0,18,0,0,6,0,0,2,0,0
+13v13-random,200,68,0,0,2,0,0,95,1,1,70,0,0,5,2,1,44,1,1

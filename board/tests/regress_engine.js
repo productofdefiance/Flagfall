@@ -22,18 +22,24 @@ for (const base of sets) {
   if (!ALL) runs.push({ base, label: base.id, pick: (g) => brains[g % brains.length] });
   else for (const b of Object.keys(DEFAULT_BRAINS)) runs.push({ base, label: `${base.id} ${b}`, pick: () => b });
 }
-for (const { base, label, pick } of runs) {
+// Brief 012 §0.6: every preset with mounted cards also gets lines at 9v9 and 13v13 with its default lineups
+// (rs.lineups), played by Brain 11 named, 3 games each. New lines, so the old ones still compare, and a later change of
+// default brain can't move them. Presets without mounted cards add none.
+const mounted = (rs) => Object.values(rs.cards || {}).some((c) => c.mounted === true);
+for (const base of sets) if (mounted(base) && DEFAULT_BRAINS.brain11) for (const size of [9, 13])
+  if (base.lineups && base.lineups[size]) runs.push({ base, label: `${base.id} ${size}v${size} brain11`, pick: () => "brain11", sizes: [size], games: 3 });
+for (const { base, label, pick, sizes, games: own } of runs) {
   const h = crypto.createHash("sha256"); let ends = {};
-  for (let g = 0; g < games; g++) {
-    for (const size of [5, 7]) {
+  for (let g = 0; g < (own || games); g++) {
+    for (const size of sizes || [5, 7]) {
       const rs = JSON.parse(JSON.stringify(base));
-      const codes = size === 5 ? ["HM", "HM", "HA", "LM", "LR"] : ["HM", "HM", "LM", "HR", "LR", "HA", "LA"];
+      const codes = size === 5 ? ["HM", "HM", "HA", "LM", "LR"] : size === 7 ? ["HM", "HM", "LM", "HR", "LR", "HA", "LA"] : rs.lineups[size];
       const n = {}; const line = codes.map((c) => { n[c] = (n[c] || 0) + 1; return { id: n[c] === 1 ? c : c + n[c], card: c, fk: false }; });
       if (!rs.switches.noKeeper) line[0].fk = true;
       if (!rs.cards.LA) { line.forEach((l) => { if (!rs.cards[l.card]) l.card = "HM"; }); }
       const rnd = E.seededRandom(`regress-${base.id}-${size}-${g}`);
       const first = g % 2 ? "S" : "N", B = DEFAULT_BRAINS[pick(g)];
-      const st = E.newMatch(rs, { first, lineups: { N: line, S: line } });
+      const st = E.newMatch(rs, Object.assign({ first, lineups: { N: line, S: line } }, sizes ? { size } : {}));
       for (const t of [first, E.foeOf(first)]) E.act(st, { type: "deploy", team: t, placements: Bot.deploy(st, t, B, rnd) });
       let k = 0;
       while (st.phase === "play" && k++ < 6000) { const a = Bot.chooseAction(st, B, rnd).action; const r = E.act(st, a, () => E.rollWith(st, rnd)); if (!r.ok) E.act(st, { type: "end" }); }
@@ -41,5 +47,5 @@ for (const { base, label, pick } of runs) {
       const key = st.result ? st.result.how : "stuck"; ends[key] = (ends[key] || 0) + 1;
     }
   }
-  console.log(label.padEnd(ALL ? 20 : 12), h.digest("hex").slice(0, 16), JSON.stringify(ends));
+  console.log(label.padEnd(ALL || sizes ? 20 : 12), h.digest("hex").slice(0, 16), JSON.stringify(ends));
 }
