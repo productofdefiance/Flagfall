@@ -50,12 +50,12 @@ function fieldIsEngine() {
   const browser = await chromium.launch();
   const spec = { seed: "FX39-ANIM-0001", v: null, rules: "v3.10", format: "std7", n: "brain8", s: "brain8", first: "N" };
   const lab = W.playOut(spec);
-  const open = async (speed, reduce) => {
+  const open = async (speed, reduce, extra) => {
     const page = await browser.newPage({ viewport: { width: 393, height: 665 }, hasTouch: false });
     const errors = []; page.on("pageerror", (e) => errors.push(e.message));
     if (reduce) await page.emulateMedia({ reducedMotion: "reduce" });
     await page.addInitScript((sp) => { try { if (sp) localStorage.setItem("gg.animSpeed", JSON.stringify(sp)); } catch (e) { /* none */ } }, speed);
-    await page.goto(base + "index.html" + W.toQuery(spec) + "&shots=1");
+    await page.goto(base + "index.html" + W.toQuery(spec) + (extra || "") + "&shots=1");
     await page.waitForFunction(() => window.GGShots && window.GGShots.App.st && window.GGShots.App.st.phase === "play", null, { timeout: 30000 });
     return { page, errors };
   };
@@ -135,6 +135,18 @@ function fieldIsEngine() {
     const want = lab.st.actions.slice(0, got.length);
     ok(got.length > 20 && W.actionsHash(got) === W.actionsHash(want), `Skip leaves the same game as watching it out: the lab's moves, same seed (${got.length} actions)`);
     ok(errors.length === 0, `skip: no page errors (${errors.join("; ")})`);
+    await page.close();
+  }
+  // ---- Brief 012-2: a watch link's t= starts showing at that turn (earlier turns play as Skip plays them) ----
+  {
+    const { page, errors } = await open("slow", false, "&t=3");
+    await page.waitForFunction(() => window.GGAnim().log.some((e) => e.turn === 3 && e.bot && e.type !== "end") || window.GGShots.App.st.phase !== "play", null, { timeout: 180000, polling: 20 });
+    const log = (await anim(page)).log, early = log.filter((e) => e.bot && e.turn < 3), at3 = log.filter((e) => e.bot && e.turn === 3);
+    ok(early.length > 10 && early.every((e) => e.skip && e.dur === 0), `t=3: turns 1 and 2 played with no animation (${early.length} actions)`);
+    ok(at3.length > 0 && at3.every((e) => !e.skip), `t=3: turn 3 plays as usual (${at3.length} actions, none skipped)`);
+    const got = await page.evaluate(() => window.GGShots.App.match.actions);
+    ok(W.actionsHash(got) === W.actionsHash(lab.st.actions.slice(0, got.length)), `t=3: the same game as the lab's (${got.length} actions)`);
+    ok(errors.length === 0, `t=3: no page errors (${errors.join("; ")})`);
     await page.close();
   }
   // ---- Reduced motion ----

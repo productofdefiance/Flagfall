@@ -1,6 +1,7 @@
 // @test job=board quick=10 release=10 night=no browser
 // Board check (Brief 008): N simulated games and the same N games opened on the board from their watch links must
 // play identical moves (same hash). node sims/lab/board_check.js [games, default 10] [board folder, default ../../board]
+// Brief 012-2: plus one v3.11 9v9 Cavalry game with the default lineups (the games count is the foot games before it).
 // Needs Playwright with Chromium (pre-installed in Claude sessions; `npx playwright install chromium` elsewhere).
 // Brief 034: the board is served over a local web server (as GitHub Pages serves it) so its bot thinks in the Web
 // Worker; every game must have gone through the worker (GGBotPath: worker answers > 0, none on the screen's thread).
@@ -27,6 +28,9 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "applic
     n: i % 3 === 0 ? "standard" : "brain5", s: i % 2 ? "standard" : "brain5", mixN: i % 4 === 1 ? "light" : "mixed", mixS: i % 4 === 2 ? "light" : "mixed", first: i % 3 === 2 ? "S" : "coin",
     // Brief 012 §0.1, §0.2: links with a side's own lineup, and sim-only links (a switch off, a number changed), open on the board too
     ...(i % 5 === 2 ? { lineN: "HM.HM.HA.HR.LR" } : {}), ...(i % 5 === 3 ? { off: ["tackleUsesCap"], set: { "game.poleHP": 12 } } : {}) }));
+  // Brief 012-2 (red team F10): one Cavalry game too, v3.11 at 9v9 with the default lineups and Brain 11 on both sides,
+  // its seed dealt after the others so theirs stay as they were.
+  plan.push({ seed: W.seedFrom(rnd), v: V.game || null, rules: "v3.11", format: "s9", n: "brain11", s: "brain11", mixN: "default", mixS: "default", first: "coin" });
   for (const spec of plan) {
     const sim = W.playOut(spec), want = W.actionsHash(sim.st.actions);
     const page = await browser.newPage();
@@ -48,6 +52,6 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "applic
   }
   await browser.close();
   server.close();
-  console.log(`${games} games, ${fails} different`);
+  console.log(`${plan.length} games, ${fails} different`);
   process.exit(fails ? 1 : 0);
 })();

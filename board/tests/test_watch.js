@@ -67,5 +67,49 @@ const rnd = require("./rng.js")("watch-test", 0), s1 = W.seedFrom(rnd);
 ok(/^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(s1), "a dealt seed has the board's form: " + s1);
 ok(W.seedFrom(require("./rng.js")("watch-test", 0)) === s1, "the same stream deals the same seed");
 
+// 3. Brief 012-2 (red team M1, L2): the link guard, tracking fields, the turn field.
+{
+  const base = "?watch=TJBH-QBDJ-395W&rules=v3.11&format=s9&n=brain11&s=brain11&mixn=default&mixs=default&first=N";
+  const why = (q) => W.problem(W.fromQuery(base + q));
+  const protoBefore = Object.getOwnPropertyNames(Object.prototype).join(","), toStr = Object.prototype.toString;
+  for (const [q, re, what] of [
+    ["&set=__proto__.toString:1", /has no __proto__\.toString/, "set=__proto__.toString:1"],
+    ["&set=constructor.prototype.x:1", /has no constructor\.prototype\.x/, "set=constructor.prototype.x:1"],
+    ["&set=game.prototype:1", /has no game\.prototype/, "set=game.prototype:1"],
+    ["&set=game.toString:1", /has no game\.toString/, "set=game.toString:1 (an inherited key, not the rule set's own)"],
+    ["&set=game.hasOwnProperty.x:1", /has no game\.hasOwnProperty\.x/, "a path through an inherited key"],
+    ["&off=constructor", /has no switch constructor/, "off=constructor"],
+    ["&off=__proto__", /has no switch __proto__/, "off=__proto__"],
+    ["&off=toString", /has no switch toString/, "off=toString (inherited)"],
+    ["&set=game.attackCost:abc", /game\.attackCost needs a number, not "abc"/, "set=game.attackCost:abc"],
+    ["&set=game:1", /game is a group/, "set=game:1 (a group, not a number)"],
+    ["&set=switches.fort:2", /switches\.fort needs true or false/, "a number for a switch"],
+    ["&off=cavalry", /North's lineup has mounted units, and the link turns Cavalry off/, "off=cavalry with riders in the 9v9 default lineups"],
+    ["&squad=cavalry&off=cavalry", /mounted units/, "off=cavalry under Cavalry only"],
+    ["&ln=HM.HM.HC.HA.HR.LR.LA&off=cavalry", /North's lineup has mounted units/, "off=cavalry with a rider in North's own lineup"],
+    ["&t=0", /isn't a turn number/, "t=0"], ["&t=abc", /isn't a turn number/, "t=abc"], ["&t=2.5", /isn't a turn number/, "t=2.5"],
+    ["&foo=1", /a field this board doesn't know \(foo\)/, "an unknown field is still refused"],
+    ["&fbclid=x&foo=1", /doesn't know \(foo\)/, "a tracking field doesn't hide another unknown field"]]) {
+    const w = why(q); ok(w && re.test(w), `refused with its reason: ${what} (${w})`);
+  }
+  ok(Object.getOwnPropertyNames(Object.prototype).join(",") === protoBefore && Object.prototype.toString === toStr && ({}).toString === toStr, "no refused link changed Object.prototype");
+  try { W.rulesFor(W.fromQuery(base + "&set=__proto__.toString:1")); ok(false, "rulesFor must throw on __proto__"); } catch (e) { ok(({}).toString === toStr, "rulesFor throws on __proto__ before touching anything: " + e.message); }
+  ok(why("&squad=foot&off=cavalry") === null, "off=cavalry at 9v9 with foot-only lineups still opens (no rider to play)");
+  ok(W.problem(W.fromQuery("?watch=TJBH-QBDJ-395W&rules=v3.11&format=std7&n=brain11&s=brain11&off=cavalry")) === null, "off=cavalry at 7v7 (Measurement 1's fort-only games) still opens");
+  ok(why("&set=game.poleHP:12&off=tackleUsesCap") === null, "a real sim-only link (a number changed, a switch off) still opens");
+  // Tracking fields (L2): ignored, and the game is the same as without them.
+  const t5 = "?watch=TJBH-QBDJ-395W&rules=v3.11&format=blitz5&n=brain11&s=brain11&mixn=mixed&mixs=mixed&first=coin";
+  const tracked = W.fromQuery(t5 + "&fbclid=x&utm_source=y&utm_medium=z&gclid=g&igshid=i&msclkid=m");
+  ok(W.problem(tracked) === null, "a v3.11 link with fbclid, gclid, igshid, msclkid and utm_* opens");
+  ok(W.toQuery(tracked) === W.toQuery(W.fromQuery(t5)), "the tracking fields never reach the spec (its link is the same)");
+  ok(W.actionsHash(W.playOut(tracked).st.actions) === W.actionsHash(W.playOut(W.fromQuery(t5)).st.actions), "and it plays the same game as without them");
+  ok(W.isTracking("utm_campaign") && W.isTracking("fbclid") && !W.isTracking("utm") && !W.isTracking("set"), "utm_ is a prefix; utm alone and real fields are not tracking");
+  // The turn field (brief 012-2 §6): where watching starts; never part of the game.
+  const at = W.fromQuery(t5 + "&t=3");
+  ok(at.t === 3 && W.problem(at) === null && /&t=3$/.test(W.toQuery(at)), "t=3 reads as turn 3 and round-trips in the link");
+  ok(!/[?&]t=/.test(W.toQuery(W.fromQuery(t5))), "a link without t= gets none");
+  ok(W.actionsHash(W.playOut(at).st.actions) === W.actionsHash(W.playOut(W.fromQuery(t5)).st.actions), "t= doesn't change the game");
+}
+
 console.log(`${n} checks, ${fails} failures`);
 process.exit(fails ? 1 : 0);

@@ -15,8 +15,10 @@
 ## Context
 Both red teams on #111 found no illegal state and no changed replay. They found a link field that can break the page, one Breakaway the engine accepts though the Laws forbid it (no board, bot or record can produce it), links refused because sharing apps add tracking fields, and five places where the ride screens offer or order things differently from the engine. None changes how any game plays. Where this brief and the Laws disagree, the Laws win: say so in the Report. A case neither covers is an `ASK`.
 
+**Added 11 Dec, from the Editor's hands-on check of #111 (item 7 below):** when the fort blocks a parry (a holder attacks a braced Heavy Melee from its own flag), the attack animation still floats a parry icon reading "NaN", and the match log line likely shows "−NaN". Cause: the engine notes `parry { by, fort: true }` with no amount; `fx.js` (beat 2, `if (ev.parry)`) and the match log in `app.js` (`if (e.parry)`) read `ev.parry.amount` without checking. Fix: show no parry float and no parry line when `parry.fort` is set (no amount). Display only: replay hashes must stay identical. Test: a fort-blocked parry produces no parry float and no match log parry entry.
+
 ## Scope
-In: the six items below. Out: any change to how a game plays on any preset; the hex-twice rule (041); bot tuning (the Cavalry tuning round after 041); balance.
+In: the seven items below. Out: any change to how a game plays on any preset; the hex-twice rule (041); bot tuning (the Cavalry tuning round after 041); balance.
 
 ## What to build
 
@@ -51,6 +53,9 @@ The engine is right each time; make the screen agree with it.
 ### 6. Paperwork (red team L7, F11)
 - `markWhereStands` does nothing on its own (its rule lives under `cavalry`): say so beside it in `data.js` (don't remove it; retiring a switch is the Editor's call).
 - A turn field `t=` on watch links if it is small (brief 012 asked for it if needed); otherwise say why not in the Report.
+
+### 7. The fort's parry shows "NaN" (the Editor's hands-on check of #111, 11 Dec)
+See Context. `fx.js` and the match log skip a parry with `fort` set. Test in `test_fx.js` (no parry float, no NaN) and `test_phone.js` (no match log parry entry).
 
 ## Rules it touches
 - 6.17 and 1.16: the doomed Breakaway refused (item 2).

@@ -597,5 +597,21 @@ function fort(rs) {
 { const st = setup({}, { size: 13, N: V311.lineups[13].map((c, i) => [c + (i ? i : ""), c]), S: V311.lineups[13].map((c, i) => [c + (i ? i : ""), c]) });
   ok(E.fieldOf(st).id === "13v13" && st.units.length === 22, "13v13 holds both default lineups (11 units each, 13 UC)"); }
 
+// ---------------------------------------------------------------- Brief 012-2: Breakaway's back door (6.17, 1.16)
+{ // The red team's position (M2): LC on 1 HP at F10 beside a braced enemy LC at F9, Breakaway at a unit at F14, no taps.
+  // Pursuit removes the rider before the strike: refused, as the same Charge is, and nothing changes.
+  const st = setup({ "N-LC": "F10", "S-LC": "F9", "S-HR": "F14" });
+  const lc = U(st, "N-LC"); lc.hp = 1; lc.sp = "charged"; brace(st, "S-LC");
+  const before = JSON.stringify(st.units), log0 = st.log.length;
+  const r = A(st, { type: "special", uid: "N-LC", target: "S-HR", taps: [] }, roll7);
+  ok(!r.ok && /Breakaway can't strike HR: Pursuit removes it on the way/.test(r.error), `a Breakaway Pursuit removes before the strike is refused (${r.error})`);
+  const lc1 = U(st, "N-LC");   // a refused action leaves the state as it was (the engine puts its units back)
+  ok(JSON.stringify(st.units) === before && st.log.length === log0 && lc1.sp === "charged", "the refusal changes nothing: the rider is still charged, on F10, on 1 HP");
+  const p = E.breakawayPlan(st, lc1, [], U(st, "S-HR"));
+  ok(p.removed && E.ridePreview(st, lc1, U(st, "S-HR"), { taps: [] }) === null && !E.options(st, "N-LC").special.targets.some((x) => x.target === "S-HR"), "the board's list and the preview already skipped it (no game changes)");
+  lc1.hp = E.card(st, lc1).hp;
+  const ok2 = A(st, { type: "special", uid: "N-LC", target: "S-HR", taps: [] }, roll7);
+  ok(ok2.ok && /strikes HR/.test(lastLog(st)), `on full HP the same Breakaway rides and strikes (${ok2.error || lastLog(st)})`); }
+
 console.log(`${n} checks, ${fails} failures`);
 process.exit(fails ? 1 : 0);
