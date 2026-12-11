@@ -121,20 +121,38 @@ A hot-seat 7v7 on v3.12 (quickest to set up), with a Heavy Melee:
 4. Move one of your own units onto the middle hex and repeat step 1: tapping your unit aims the swing (it doesn't select it), the sheet shows only the two enemies, and your unit takes nothing. Tap a friend whose hex isn't a legal centre: it selects as usual.
 5. Then a game against the bot as usual: watch for a hex-centre swing (rare).
 
-## Report back
-Beyond the standard items: every screen judgement call (ring, the friend tap, sheet header, reason wording, the blade through the centre); the scripted proof; the counts and the with-and-without numbers; the baseline table; thinking time; hashes. Say in a line that the design chat marks Game Laws 6.17's empty centre as built after merge.
-
----
-
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code. Branch `claude/gracious-thompson-393vd6`, started from `brief/041-arc-empty-centre` with `main` merged in (012 merged: `waits-on` OK).*
 
 - **What's in:**
+  - **Rule set v3.12** (`data.js`): v3.11 plus `arcEmptyCentre`, the newest preset (new-game default). The id was free.
+  - **Engine** (`engine.js`): `arcCentreWhy` (why a hex can't be a centre, in the order: no switch, not Arc Hit, off the field, not next to it, flag hex, an enemy's hex, no enemy in the arc), `arcCentres`, `arcCentrePreview` (the hits, the arc, who reacts or `fort`, played on a scratch copy after the hits), `doArcCentre`. Reactions to a hex centre: enemies hit with a parry or Trample ready (parry not used this turn; Trample not used this enemy turn; removed units out), one picked by 1.12's order (`reactSort`, split out of v3.11's `reactOrder` with no change to it), the others keep theirs; the fort blocks all and uses none. A picked Heavy Cavalry runs v3.11's own `trampleCheck`, so damage, swap, both arriving, no swap on a removal and never a holder are exactly as when aimed at. The enemy-centred path is untouched apart from a display-only note.
+  - **Action:** `{ type: "special", uid, centre }`, no `target`; `apply()` refuses it on v3.11 and older, with both `target` and `centre`, from a non-Arc-Hit unit, and at any illegal hex (state unchanged). `watch.js actionsHash` adds `centre:<hex>` only when present.
+  - **Facts for the board and the bot:** `E.options().special.centres` (one preview per legal hex centre, `target: null`, `centre`, `friend`, `react`, and `parry` in the old shape when the reaction is a parry); `specialHits` / `specialPreview` take a hex. The special's event carries `centre` and `reacted` (uid or null) on every Arc Hit under v3.12 (`test_events.js`).
+  - **Brain 11** (`model.arcEmpty` 1, no new brain number): every legal hex centre is a firing candidate, played through the engine and scored as any special (at most 6 per Heavy Melee); its warmed-Arc-Hit estimate (`specMult`, `warmEdge`, the threat reading and Brain 8's A2) counts a pair a hex centre could catch (`arcPairs`), on v3.12 only. Brain 7's lone-attack check reads the first enemy hit as the target of a hex-centred swing. The bot's action line says `fires Arc Hit centred on E11`.
+  - **Board:** see Screens below. **Lab:** the `specials` measure counts hex-centred Arc Hits (it skipped them) and adds `arc_<enemy|empty|friend>_<fired|hits|kills|parry|trample>`; `specialsafety` and `mindamage` read a centre too. Screen order `studies/queue/arc-empty-centre-screen.json`.
 - **Anything beyond the brief, and why:**
+  - One CSS rule: on the gold sheet a long attacker name ("Heavy Melee (Flagkeeper)") now gives way with an ellipsis. Without it, "ARC HIT AT E11" pushed "Sure hit" 33 px off a 393 px screen. Other sheets are unchanged unless they overflowed.
+  - `test_brain11.js`'s "Brain 11 is Brain 10 plus fortFlag" check now also allows `model.arcEmpty`.
+- **Screens, judgement calls (built from the brief's text, no design round):**
+  1. **Ring:** the target ring (red, same width), dashed `5 3`, drawn round the hex at token size, so on a friend it rings the friend's token; the chosen one thickens as an enemy target's does. Key line: "Dashed ring: <unit>'s Arc Hit can be aimed at that hex. Every enemy in its arc is hit; a unit of yours there is never hit."
+  2. **Friend tap:** with Arc Hit armed, a friend on a ringed hex aims (the Heavy Melee stays selected); a friend elsewhere selects as before.
+  3. **Empty hex tap:** any empty hex that isn't a legal centre shows the engine's reason in the dark pill (phone) or a toast (desktop) and keeps Arc Hit armed: "No enemy in that arc", "No special on a flag hex", "Not next to HM". Before, an empty-hex tap while armed cleared the selection; this changes only on v3.12 with Arc Hit armed.
+  4. **One-choice shortcut:** the "one target: its sheet at once" shortcut now counts hex centres too, so a lone enemy with legal hex centres opens the ringed field instead of the sheet.
+  5. **Sheet header:** "ARC HIT AT E11" (the hex, never the friend's name). Rows: the enemies hit, in arc order, with the existing row. Reaction: the parry or Trample mark on the reacting row, a red note naming who reacts ("Parry: Heavy Melee parries, you take 2" / "Trample: … tramples, you take 2.5 and move to F9"), or "No reaction: your Heavy Melee attacks from its own flag". The key's reaction row explains the 1.12 order. The face-off and key rows for Support, Armor and so on are the first enemy hit's (the sheet has no main target).
+  6. **Blade:** 039's gold arc through the centre hex and every unit hit, in the aim and in the fired beat (`fx.js` adds the centre when no unit hit stands on it). The bot's swings play the same; the field pans as for any special (to the attacker).
+  7. **Card and log:** v3.12's card line: "A normal hit on every enemy in a 3-hex arc around any hex next to it (an enemy, an empty hex or one of yours, never a flag hex). Your units in the arc are never hit." The match log shows "Arc Hit · E11" when the centre held no enemy.
 - **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - `test_v312.js` (new, `// @test job=rules quick=1 release=1`): 123 checks, 0 failures: every item of "Rules it touches" (empty and friend centres both, for every reaction check), the refusals on v3.11 and every older preset with specials, the scripted bot proof and the replaying watch link.
+  - `test_invariants.js` covers v3.12: Brain 11 against itself at 7v7 and 9v9; before every action every offered hex centre is fired on a copy (none refused, its preview dealt exactly), and every Arc Hit (on copies and the bot's own) is checked: no friend loses HP, at most one reaction, no hex taken. 10-game run: pass (6 centres tried, 0 problems).
+  - `test_events.js`, `test_phone.js` (87/87, 6 new: ring, aim, sheet, header fit, confirm, reason, friend selects), `test_ui`, `test_spflow`, `test_spengine`, `test_reasons`, `test_botline`, `test_replay`, `test_v311`: pass in the session. The full list runs in GitHub's `checks`.
+  - Regression hashes: HASHES_PENDING
+  - `sims/brainhash.js`, every brain on every preset: BRAINHASH_PENDING
+- **Bot minimum (met / not met, with numbers):** SCREEN_PENDING
+- **Baseline table (rule changes only):** BASELINE_PENDING
+- **Settings review (brain builds only):** REVIEW_PENDING
+- **Known gaps:** GAPS_PENDING
+- **Flags closed / opened:** none closed; FLAGS_PENDING
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/120
+
+After merge, the design chat marks Game Laws 6.17's empty (and friendly) centre as built.
