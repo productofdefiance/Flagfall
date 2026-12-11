@@ -110,7 +110,7 @@ On the pull request's play link, a 9v9 with a Light Cavalry:
 - **Checks run and results:**
   - Every check in `README.md` ran in the session and passed. Quick list: 48 rules, brains, invariants and slow tests, plus the four lab scripts rerun after a stamp mix-up. Browser: `test_phone` 90/90, `test_fxboard` 40/40, `test_spflow`, `test_hotseat`, `test_rematch`, `test_gamestart`, `test_botworker`, `board_check` 11/11. Also `run-tests --check`, `check-release` OK and `waits-on` OK.
   - **Replay hashes:** `regress_engine.js <board> 1 all` (every preset × every brain, plus v3.11 9v9 and 13v13 with Brain 11). **All 227 lines identical** to main's board. The v3.11 lines: standard `7df8302cc39ac057`, brain11 `531f5946ab0c3e7f`, 9v9 brain11 `85ad3d7e7ec1c2ae`, 13v13 brain11 `dc21fd7ecece7997`. The rest are in the checks' output.
-  - **brainhash.js:** BRAINHASH_LINE
+  - **brainhash.js:** all 210 lines (every brain on every preset) identical to main's board; e.g. `brain11 v3.11 14c61e76a888e75d`.
   - Release run: `engine.js`, `watch.js` and `data.js` change, so it plays. It must give a `same games as` line against main's v3.11 run: pending on GitHub.
 - **Known gaps:**
   - `E.options` still lists a rider's own hex as a move that the engine refuses. Hidden on the screen only, since an engine fix belongs where hashes are checked (F012-2-1).
