@@ -3,6 +3,7 @@
 | | |
 |---|---|
 | Game version | <size of the bump only (X, YY, ZZ or none); the number is counted at merge. X: big system, YY: real change, ZZ: tuning or fix> |
+| Chat name | FF Build NNN <Subject, one to three words> (the Code chat's name, e.g. FF Build 041 Arc Hit) |
 | Lane | <Bot, Lab, Units, Rules or UI> |
 | Rule set | <new preset id, or "none" for tooling> |
 | Date | <date> |
