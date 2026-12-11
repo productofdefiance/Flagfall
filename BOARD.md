@@ -1,4 +1,4 @@
-STATUS · updated 11 Dec 2026, 1:13 pm ET
+STATUS · updated 11 Dec 2026, 1:40 pm ET
 
 VERSION
   On main: v4.00.00 · Build 34 · Rules v3.11 · brain11
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (10 Dec, 8:26 pm ET)
-  Queue: 13 jobs waiting, oldest 69 min · lab using 12 of 20
+  Queue: 5 jobs waiting, oldest 95 min · lab using 6 of 20
   nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec
 
 TRENDS (release runs, last 3 versions)
@@ -45,6 +45,7 @@ CHATS
     FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?
     FF Cavalry v3.25.00 - · clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review · opened 5 Dec stale?
     FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?
+    FF Roadmap v3.25.00 - · check-in after time away: next steps, Cavalry (012) cleared and merged, brief 042 hex size readout, Code chat names · opened 11 Dec
   Closed (last 5)
     FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…
     FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…
