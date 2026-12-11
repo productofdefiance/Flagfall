@@ -57,4 +57,4 @@ Start a 9v9 or 13v13 game with Cavalry. Fire a Breakaway that rides over an enem
 - **Bot minimum:** n/a.
 - **Known gaps:** at Fast speed the ride takes 0.08 × its Slow time like every beat, so it is a blur; that is the speed setting doing its job. Plain moves (a rider walking, Pursuit on a walk) still have no animation, as before this build.
 - **Flags closed / opened:** none.
-- **Pull request:** see the pull request on branch `claude/compassionate-volta-mmk8cl`.
+- **Pull request:** [#121](https://github.com/productofdefiance/Flagfall/pull/121), branch `claude/compassionate-volta-mmk8cl`.
