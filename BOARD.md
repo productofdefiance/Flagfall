@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (10 Dec, 8:26 pm ET)
-  Queue: 5 jobs waiting, oldest 95 min · lab using 6 of 20
+  Queue: 5 jobs waiting, oldest 96 min · lab using 6 of 20
   nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec
 
 TRENDS (release runs, last 3 versions)
@@ -33,6 +33,7 @@ BUILDS
     012-2 Cavalry follow-ups · PR #118 · Draft · checks pass · not reviewed
   Ready to start
     041 Arc empty centre
+    042 Hex size readout
   Waiting
     none
   Merged (last 3)
