@@ -195,9 +195,16 @@ n/a.
   - **Merged list**: 041 Arc empty centre (v4.01.00), 012-3 Rides trace their route (v4.00.02), 012-2 Cavalry follow ups (v4.00.01), each under its own name. 012 itself has scrolled off the last 3; a fixture with branches 012, 012-2, 012-3 checks all three names (`test_board.js`, "044:" checks).
   - **Key and refresh**: the workflow uses `LAB_TOKEN` where it exists, else the workflow's own token. The lab key is in use today: lab result pull request #128 was opened and auto-merged under the owner's account, not GitHub's bot (the secrets list itself can't be read from a Code session). So a flag-only merge counts as the Editor's push to main and **starts the status board workflow at once**. If the key is ever removed or expires, the merge still happens but starts nothing, and the board catches up on its **hourly** run (minute 41).
 - **Checks run and results (paste regression hashes):**
-  - `node tools/stamp-version.js --local`, `node tools/run-tests.js --check` (65 test files declare how they run), `node tools/run-tests.js --level quick`: QUICK_RESULT.
+  - `node tools/stamp-version.js --local`, `node tools/run-tests.js --check` (65 test files declare how they run), `node tools/run-tests.js --level quick`: 64 of 64 tests ran, 0 failed (session run, 12 Dec).
   - New and changed checks: `test_board.js` (all pass, incl. 012/012-2/012-3, F038-2, Needs you order, crowded BOARD.md), `test_trends.js`, `test_page.js`, new `test_page_browser.js` (Playwright at 1280 and 393 px: no errors, no sideways scroll, card orders, hover anywhere in a column, arrow keys keep focus, Esc, picker, phone tap opens and closes, no phone marker labels), new `test_flag_guard.js` (only flags/041.md qualifies; plus CLAUDE.md doesn't; Draft, fork, other base, lab branch, deleted/renamed flag file don't; a later code file turns auto-merge off).
-  - **Game untouched**: no file under `board/` or `sims/lab/` changed. `regress_engine.js` on this branch's board and on main's: REGRESS_RESULT
+  - **Game untouched**: no file under `board/` or `sims/lab/` changed. `regress_engine.js` on this branch's board and on main's: every hash identical (`node tests/regress_engine.js <board> 3`, 17 lines, `diff` empty):
+    ```
+    match3 37397ef2bd3ed86b · v1 7b25bca651c0cb31 · v2 ddbe5fc437ff4e9d · v3 26371927b53d4413 · v3.1 c71e4cd12fc984b0
+    v3.2 f62a061d2c147d83 · v3.3 e6151bf463d6c9f8 · v3.4 ee6ce003ac760250 · v3.5 fca989aecfaf21c9 · v3.6 a6bf327b54f7d5a1
+    v3.7 dd3c27d9dc9aafbb · v3.8 022a298c49a02540 · v3.9 b3c2d4464b363ba0 · v3.10 0ceb5d4324aabdfe · v3.11 e15d49b1439a108e
+    v3.11 9v9 brain11 85ad3d7e7ec1c2ae · v3.11 13v13 brain11 dc21fd7ecece7997
+    ```
+    The `all` mode (every rule set × brain) was cut off by a session time limit after 21 lines; those 21 also match main
 - **Baseline table (rule changes only):** n/a
 - **Bot minimum (met / not met, with numbers):** n/a
 - **Settings review (brain builds only):** n/a
@@ -208,4 +215,4 @@ n/a.
   - The Dev Handover's questions can't be counted (the page can't read it), so they're a link at the end of Needs you, not numbered rows.
   - The auto-merge only works while Settings → General → Allow auto-merge stays on (it is on today); if it's turned off, the workflow warns and the pull request waits for a click.
 - **Flags closed / opened:** none closed. Opened in `flags/044.md`: F044-1 (ASK, UI column for "Approved UI v11"), F044-2 (ASK, queue's Running pill dropped as the frames show), F044-3 (ASK, BOARD.md TRENDS shows the indicators), F044-4 (OPEN, release runs that never filed results).
-- **Pull request:** PR_LINK (branch `claude/epic-franklin-5g2fn6`)
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/131 (branch `claude/epic-franklin-5g2fn6`)
