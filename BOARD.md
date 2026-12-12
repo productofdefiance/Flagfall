@@ -1,4 +1,4 @@
-STATUS · updated 11 Dec 2026, 10:19 pm ET
+STATUS · updated 11 Dec 2026, 10:53 pm ET
 
 VERSION
   On main: v4.00.02 · Build 36 · Rules v3.11 · brain11
@@ -35,7 +35,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    041 Arc empty centre · PR #120 · Draft · checks running · not reviewed
+    041 Arc empty centre · PR #120 · Ready · checks pass · not reviewed
   Ready to start
     042 Hex size readout
   Waiting
