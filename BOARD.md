@@ -1,23 +1,22 @@
-STATUS · updated 12 Dec 2026, 2:19 pm ET
+STATUS · updated 12 Dec 2026, 2:20 pm ET
 
-NEEDS YOU · 8
-  1. Review 042 Hex size readout · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/127/
-  2. F044-3 · 12 Dec · BOARD.md's TRENDS lines now read the three indicators ("5v5… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D3
-  3. F044-2 · 12 Dec · The approved frames drop the lab queue's "Running" pill… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D2
-  4. F044-1 · 12 Dec · releases/044.json leaves "ui" null although the brief says… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D1
-  5. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
-  6. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2
-  7. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1
-  8. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…
+NEEDS YOU · 7
+  1. F044-3 · 12 Dec · BOARD.md's TRENDS lines now read the three indicators ("5v5… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D3
+  2. F044-2 · 12 Dec · The approved frames drop the lab queue's "Running" pill… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D2
+  3. F044-1 · 12 Dec · releases/044.json leaves "ui" null although the brief says… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D1
+  4. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
+  5. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2
+  6. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1
+  7. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.01.00 · Build 37 · Rules v3.12 · Brain 11
-  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next
+  On main: v4.01.01 · Build 38 · Rules v3.12 · Brain 11
+  Building: 043 → YY · would be v4.02.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: clear · lab using 2 of 20
+  Queue: clear · lab using 3 of 20
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
   same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
@@ -44,20 +43,22 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    042 Hex size readout · PR #127 · Ready · checks pass · not reviewed
     043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed
   Ready to start
     none
   Waiting
     none
   Merged (last 3)
+    042 Hex size readout · v4.01.01 · 12 Dec
     044 Status board · 12 Dec
     041 Arc empty centre · v4.01.00 · 12 Dec
-    012-3 Rides trace their route · v4.00.02 · 11 Dec
 
 CHATS
   Open
     FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?
     FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?
     FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec
+    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec
+    FF Lab v4.01.00 - · review of brief 044, status board (pull request #131); How we work's review line after it merges · opened 12 Dec
+  Closed (last 5)
 (cut to fit: the rest is on the status page)
