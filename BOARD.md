@@ -1,4 +1,4 @@
-STATUS · updated 11 Dec 2026, 6:37 pm ET
+STATUS · updated 11 Dec 2026, 7:25 pm ET
 
 VERSION
   On main: v4.00.02 · Build 36 · Rules v3.11 · brain11
@@ -6,9 +6,9 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (10 Dec, 8:26 pm ET)
-  Queue: 1 job waiting, oldest 0 min · lab using 1 of 20
+  Queue: 4 jobs waiting, oldest 47 min · lab using 3 of 20
+  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
   release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec
-  nightly v3.25.00 · 5v5 45.0% · 7v7 15.0% on the turn limit · 10 Dec
 
 TRENDS (release runs, last 3 versions)
   5v5 v4.00.00: turn limit 31.5% (first version of a new stretch) · first mover 40.0% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions
@@ -33,7 +33,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    041 Arc empty centre · PR #120 · Draft · checks running · release checks failed · not reviewed
+    041 Arc empty centre · PR #120 · Draft · checks pass · release checks failed · not reviewed
   Ready to start
     042 Hex size readout
   Waiting
