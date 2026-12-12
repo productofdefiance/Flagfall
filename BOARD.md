@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 2:59 pm ET
+STATUS · updated 12 Dec 2026, 3:02 pm ET
 
 NEEDS YOU · 4
   1. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
@@ -13,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: 1 job waiting, oldest 0 min · lab using 2 of 20
+  Queue: 8 jobs waiting, oldest 3 min · lab using 2 of 20
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
