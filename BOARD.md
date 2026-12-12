@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 5:18 am ET
+STATUS · updated 12 Dec 2026, 5:29 am ET
 
 VERSION
   On main: v4.01.00 · Build 37 · Rules v3.12 · brain11
@@ -15,10 +15,10 @@ RESULTS (last 24 hours)
   nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec
 
 TRENDS (release runs, last 3 versions)
-  5v5 v4.00.02 (same games as v4.00.01): turn limit 26.9% (within the stretch) · first mover 39.7% (within the stretch) · bot turn median 211 / worst 3,196 positions
-  7v7 v4.00.02 (same games as v4.00.01): turn limit 15.5% (within the stretch) · first mover 51.8% (within the stretch) · bot turn median 311 / worst 5,220 positions
-  9v9 v4.00.02 (same games as v4.00.01): turn limit 11.1% (within the stretch) · first mover 46.9% (within the stretch) · bot turn median 403 / worst 8,132 positions
-  13v13 v4.00.02 (same games as v4.00.01): turn limit 7.7% (within the stretch) · first mover 32.1% (within the stretch) · bot turn median 843 / worst 10.8k positions
+  5v5 v4.01.00: turn limit 31.9% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions
+  7v7 v4.01.00: turn limit 16.8% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 298 / worst 6,202 positions
+  9v9 v4.01.00: turn limit 9.2% (first version of a new stretch) · first mover 47.8% (first version of a new stretch) · bot turn median 421 / worst 7,556 positions
+  13v13 v4.01.00: turn limit 6.5% (first version of a new stretch) · first mover 29.5% (first version of a new stretch) · bot turn median 880 / worst 11.3k positions
 
 FLAGS (open, newest first)
   ! F042-1 · ASK · 12 Dec · The brief puts the hex size pill in the…
