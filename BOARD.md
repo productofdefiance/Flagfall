@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 2:38 pm ET
+STATUS · updated 12 Dec 2026, 2:59 pm ET
 
 NEEDS YOU · 4
   1. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
@@ -9,11 +9,11 @@ NEEDS YOU · 4
 
 VERSION
   On main: v4.01.01 · Build 38 · Rules v3.12 · Brain 11
-  Building: 043 → YY · would be v4.02.00 if merged next
+  Building: 043 → YY · would be v4.02.00 if merged next; 044-2 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: clear · lab using 2 of 20
+  Queue: 1 job waiting, oldest 0 min · lab using 2 of 20
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
@@ -39,8 +39,9 @@ FLAGS (open, newest first)
 BUILDS
   Building
     043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed
+    044-2 Flag merge fix · PR #134 · Draft · checks running · not reviewed
   Ready to start
-    044-2 Flag merge fix
+    none
   Waiting
     none
   Merged (last 3)
