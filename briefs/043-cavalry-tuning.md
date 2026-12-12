@@ -5,9 +5,9 @@
 | Game version | **YY** (a new brain, Brain 12). Size only: the number is counted at merge. Add `releases/043.json` (`"bump": "YY"`, `"brain": "brain12"` if Brain 12 becomes the default, else `null`) and `changelog/043.md`. If the Report recommends no Brain 12 at all, raise an `ASK` before leaving Draft: the Editor then rules the size |
 | Chat name | FF Build 043 Cavalry Tuning |
 | Lane | Bot (with Lab measures) |
-| Rule set | none (measured on v3.12, the newest). One sim-only rule probe (item 5), reachable only through a lab order's `set`, in no preset |
-| Date | 12 Dec 2026, about 4:45 am EST (chat FF Bot v4.01.00) |
-| Goal | Tune the bot's brain settings so its Cavalry play, its fort defence and its 5v5 Arc Hit warm-ups stop wasting games, and measure one parked Breakaway rule idea, with no screen and no rule change |
+| Rule set | none (measured on v3.12, the newest). One sim-only rule probe (item 5) through an existing number (`game.pursuitDamagePct`), set only by a lab order's `set`, in no preset |
+| Date | 12 Dec 2026, about 4:45 am EST (chat FF Bot v4.01.00); amended 12 Dec, about 8:35 am EST (see Amendments) |
+| Goal | Tune the bot's brain settings so its Cavalry play, its fort defence and its 5v5 Arc Hit warm-ups stop wasting games, and measure one parked Pursuit rule idea, with no screen and no rule change |
 | Branch | Any branch your session may push to, started from `brief/043-cavalry-tuning` |
 | Flags | Takes up F012-3 (trampleBrace 0), F012-7, F040-3 and F041-1 (all ruled into this round by the Editor). Close F041-1 in `flags/041.md` when done. Open new ones in `flags/043.md` |
 | Waits on | none |
@@ -21,12 +21,12 @@ What we know going in (all Brain 11 on v3.11 or v3.12; Reports and flags of 012,
 - **Riders warm up for rides that never come** (F012-7). Breakaway warm-ups lapse unfired 31 to 47% of the time, Charge 20 to 28%; warming without riding costs about 8 points (session probe). The warm-up's worth is a flat guess (`cav.chargeGuess` 2, `cav.breakGuess` 2), whatever the ride next turn.
 - **The holder dies on its own flag** (F040-3). Brain 11's KO losses to Brain 10: 65 of 69 (5v5) and 80 of 81 (7v7) were its holder finished on its flag. In a 160-game sample, every one: holder not braced, no friend within 2 hexes, 1 to 3 enemies next to it. Example seed AKG6-X9EU-QLJV, turn 12 (5v5, brain11 v brain10).
 - **5v5 stalls rose with v3.12** (F041-1). Turn-limit games 31.0% to 36.8% on the same 400 seeds; release runs 26.9% to 33.6%. A brain with `model.arcEmpty` 0 plays v3.12 exactly as v3.11, so the gap is the bot's use of hex centres. Likely the warm-up estimate (37 more Arc Hits warmed, 29 more lapse, 4 hex centres fired), not isolated. The hex-centre pair is weighted like a friend next to the target, 0.5 (`bot.js` `specMult`). Example seed GRVX-RJNA-CB3D.
-- **Breakaway's ridden-over hits** (Ideas Log, parked by the Editor 6 Dec): he wants to test units ridden over still taking their hit with **brace reduction not applying** (reduction 0) and each **losing 1 Stamina**, as a sim-only variant beside today's rule (×1 hit, brace reduction applies). A rule change only on his lock, in its own rule set.
+- **Pursuit without damage** (the Editor's idea, parked 6 Dec; corrected 12 Dec, see Amendments): a unit that is Pursued **only loses Stamina** (−1 next turn, as now) and **takes no HP damage** (today 20% of the Light Cavalry's Strength, 1.5). A sim-only variant beside today's rule; a rule change only on his lock, in its own rule set. Pursuit is rare in bot games: 3 Pursuits in 2,000 of brief 012's games, so the probe may show nothing (see item 9).
 
 What this round can't do, said up front: F012-4 found two riders worth 5.0% (9v9) and 13.0% (13v13) of decisive games against the four foot units they replace. That gap is far bigger than any setting has moved so far. This round makes the bot ride less badly; it is not the balance study (after coaching, separating rider strength from holder depth) and won't make a rider worth 2 UC.
 
 ## Scope
-In: four brain settings (two new, two swept), the fort-defence settings for F040-3, Brain 12 built from the winners, one sim-only rule probe with the engine reading two numbers absent from every preset, the measurements below.
+In: four brain settings (two new, two swept), the fort-defence settings for F040-3, Brain 12 built from the winners, one sim-only rule probe through a number every Cavalry rule set already has (no engine change for it), the measurements below.
 Out: any preset change or new rule set; any screen; the coaching kit and its sliders plan; move-order tuning (13v13's first mover 32.1% is a known reading, not this brief's); Brains 5 to 11 (they keep playing exactly as now); retiring any setting (no setting is retired, the Editor, 18 Nov).
 
 ## What to build
@@ -50,16 +50,12 @@ A copy of Brain 11 with the winning values from Stage A (below), id `brain12`, n
 ### 4. Lab measures (added, never renamed; `sims/lab/measures.js`)
 - **Warm-ups per special**: warmed, fired, lapsed, per game and per side, for every special (riders and foot). This answers F012-7 and F041-1 directly and shows whether other specials lapse too (Arrow Storm did, F028-3).
 - **Fort deaths**: per side, holder finished on its own flag, split by braced or not and friends within 2 hexes (0, 1, 2+), as F040-3's sample read it.
-- **Ride-overs**: units ridden over by Breakaway, how many were braced, Stamina they started their next turn with.
+- **Ride-overs**: units ridden over by Breakaway, and how many were braced.
 
-### 5. The Breakaway probe (sim-only; the one engine read in this brief)
-The engine reads two optional numbers under the rule set's `specials.breakaway`, absent from every preset, so every preset plays and replays exactly as now:
-- **`overBrace`**: absent or 1, brace reduction applies to a ridden-over hit (today); 0, it doesn't (reduction 0 on that hit only; the strike is unchanged).
-- **`overStamina`**: absent or 0, nothing (today); 1, each unit ridden over loses 1 off the Stamina it starts its next turn with.
+### 5. The Pursuit probe (sim-only; no engine change)
+Every Cavalry rule set already has `game.pursuitDamagePct` (20: the unit leaving contact takes 20% of the braced Light Cavalry's Strength, flat) and `game.pursuitStamina` (1). The probe is a lab order with `set: { "game.pursuitDamagePct": 0 }`: Pursuit still fires as today and still costs the Pursued unit 1 Stamina next turn, but deals no damage. The replay link already carries `set=`. No new Stamina modifier, so the floor check is unchanged.
 
-Stamina rule (standing rule, the Editor, 18 Nov): **source** a Breakaway ride over the unit; **effect** −`overStamina` off its next turn's starting Stamina; **worst-case stack**: Code works it out from the cards and squad rules (for example two Light Cavalry riding over one unit in the same enemy turn, on top of bracing's `staminaAfterBrace`) and states it in the Report. A turn still starts on at least 1 Stamina; the floor check must pass on every card with the variant on. A ridden-over unit removed by the hit has nothing to lose.
-
-Lab orders reach it through `set` (`{ "specials.breakaway.overBrace": 0, "specials.breakaway.overStamina": 1 }`); the replay link already carries `set=`. Tests: the variant changes the hit and the Stamina exactly as described; absent numbers change nothing (replay hashes). The bot is not taught the variant (it doesn't value the Stamina loss): say so beside the numbers, since the probe then reads the rule with a bot that doesn't exploit it.
+Read through for the 0 case and say in the Report if anything else reads the damage: the ride's "Pursuit removes the rider on the way" refusals (Charge and Breakaway) and the bot's danger reading should simply never trigger at 0. Test: with the number at 0, a Pursuit deals 0 and still records Pursued (−1 Stamina next turn); with no `set`, every preset replays exactly as now. The bot is not taught the variant: say so beside the numbers.
 
 ### 6. Tests
 A new `board/tests/test_brain12.js` with a `// @test` line:
@@ -69,7 +65,7 @@ A new `board/tests/test_brain12.js` with a `// @test` line:
 - Every new setting at its Brain 11 value: Brain 11 hash-identical (`sims/brainhash.js`).
 
 ## Rules it touches
-None changed by Brain 12. Each needs a test position where the bot reads it: Charge and Breakaway warm-up and firing (6.16, 6.17), Trample and the one-reactor rule (1.12), the fort (4.5: no brace benefit against a holder entering, holding, attacking from or leaving its flag; the holder's own brace still reduces its hits), the holder's pool, Arc Hit's hex centres (6.17, v3.12). The probe touches Breakaway's ridden-over hits (6.17), the shared brace reduction (`braceReduction`, today 2 off a hit on a braced unit) and the Stamina floor (`test_stamina.js`: add the probe's modifier to its combinations when the numbers are set).
+None changed by Brain 12. Each needs a test position where the bot reads it: Charge and Breakaway warm-up and firing (6.16, 6.17), Trample and the one-reactor rule (1.12), the fort (4.5: no brace benefit against a holder entering, holding, attacking from or leaving its flag; the holder's own brace still reduces its hits), the holder's pool, Arc Hit's hex centres (6.17, v3.12). The probe touches Pursuit (6.12) and the rides' doomed-ride refusal (6.17, 1.16) only.
 
 ## Bot minimum
 This build is the bot. The Report proves it with Stage A and B below.
@@ -88,7 +84,7 @@ All on v3.12, default lineups, same seeds across the values compared. Reading: a
 6. **The bar** at 9v9 and 13v13: Brain 12 against Brain 12 untaught, on the bar's deals.
 7. **Baseline table**, Brain 12 mirrors beside Brain 11 mirrors, all four formats: holder KO, pull KO, TKO, tiebreak win, draw, ended on the turn limit, games with a pull, average turn, first mover's share of decisive games. Marked as a brain change for the Trends tab.
 8. **Bot turn time**: median and worst positions per side-turn, Brain 12 beside Brain 11 per format. The work cap stays 10,000; any side-turn over 30 s keeps the pull request Draft.
-9. **The Breakaway probe**, played by Brain 12 (or Brain 11 if no Brain 12) at 9v9 and 13v13: a 200-game-per-side screen of the variant against today's rule on the same seeds, then 1,000 overnight if any of these moves more than 4 points: Breakaways fired and hits per Breakaway; ride-over kills; how many ridden-over units were braced (if few, brace-off barely matters: say so); 012's Measurement 3 recipe (default lineup against the same lineup with HC → HM + LM and LC → LR + LA) to see whether a rider's worth moves; turn-limit share. No recommendation to lock; the Editor decides.
+9. **The Pursuit probe**, played by Brain 12 (or Brain 11 if no Brain 12) at 9v9 and 13v13: a 200-game-per-side screen of the variant against today's rule on the same seeds. Report first how often Pursuit fires (012's `pursuit` and `cv_pursuit_*` columns: Pursuits per game, damage, units removed, Stamina taken). If Pursuit fires in fewer than about 1 game in 10, stop at the screen and say so plainly: the bot doesn't trigger Pursuit, so the lab can't judge the idea yet. Otherwise 1,000 overnight if any of these moves more than 4 points: Pursuits per game, units removed by Pursuit, Light Cavalry braces, 012's Measurement 3 recipe (default lineup against the same lineup with HC → HM + LM and LC → LR + LA), turn-limit share. No recommendation to lock; the Editor decides.
 
 **Rule for the default:** Brain 12 becomes the default only if it loses to Brain 11 beyond 2 SE in no format, and it improves at least one of: the 13v13 bar, the 9v9 bar, 5v5 turn-limit share, or fort deaths. Anything mixed (better in one format, worse in another) is an `ASK` with the numbers, not a call Code makes.
 
@@ -102,9 +98,8 @@ Required (brain build): the standard useless-settings and missing-settings lists
 
 ## Checks before opening the pull request
 - Every check in `README.md` passes; `regress_engine.js` hashes for every preset and brain match the previous board; `sims/brainhash.js` unchanged for Brains 1 to 11.
-- The floor check passes with the probe's numbers set.
 - `board_check.js` passes with the default brain (Brain 12 if it becomes the default).
-- The release run (new default brain, or the engine read) passes, with every release check reporting (brief 038).
+- The release run (new default brain) passes, with every release check reporting (brief 038).
 
 ## The Editor's hands-on check
 On your phone, against the bot (the default after merge):
@@ -115,8 +110,16 @@ On your phone, against the bot (the default after merge):
 ## Report back
 - Stage A's tables per setting and the values chosen, with the reason in a line each.
 - Stage B's results and whether the rule for the default holds.
-- The probe's table with a plain-language read of what the variant did.
+- The probe's table: how often Pursuit fired, and a plain-language read of what the variant did (or that the bot doesn't trigger it enough to tell).
 - Warm-ups per special (all specials) and fort deaths, Brain 12 beside Brain 11.
+
+
+## Amendments
+**12 Dec 2026, about 8:35 am EST (chat FF Bot v4.01.00, the Editor's yes).** The probe in item 5 was a misreading. On 6 Dec the Editor meant **Pursuit** (a Pursued unit loses only Stamina, no HP), not Breakaway's ridden-over hits. So:
+- The Breakaway probe is dropped: remove the engine's `specials.breakaway.overBrace` and `overStamina` reads, their `OPTIONAL_SET` entries in `watch.js`, the `riddenOver` Stamina effect and its block in `test_stamina.js`. Every preset already played without them, so replay hashes are unchanged.
+- F043-1 (the ridden-over Stamina stack under the floor) no longer applies: close it in `flags/043.md` with "Probe replaced by the Pursuit probe (the Editor, 12 Dec)".
+- Item 5 is now the Pursuit probe, through the existing `game.pursuitDamagePct` (0), with no engine change; item 9 measures how often Pursuit fires before reading anything else.
+- The ride-overs measure stays (count and braced), without the Stamina column.
 
 ---
 
