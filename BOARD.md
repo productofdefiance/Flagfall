@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 8:02 am ET
+STATUS · updated 12 Dec 2026, 8:08 am ET
 
 VERSION
   On main: v4.01.00 · Build 37 · Rules v3.12 · brain11
@@ -31,7 +31,7 @@ BUILDS
     042 Hex size readout · PR #127 · Ready · checks pass · not reviewed
     043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed
   Ready to start
-    none
+    044 Status board
   Waiting
     none
   Merged (last 3)
