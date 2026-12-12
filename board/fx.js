@@ -156,10 +156,26 @@
   /** One strike as drawn: `kind` a line (cut, thrust, arrow, lance) or a special shape (arc, storm, javelin). */
   function strike(s, p) {
     const color = s.gold ? GOLD : RED, head = p >= 1;
+    if (s.shape === "route") return routeTrace(s.points, color, p);
     if (s.shape === "arc") return arcBlade(s.from, s.targets, color, p, head);
     if (s.shape === "storm") return storm(s.from, s.to, color, p, head);
     if (s.shape === "javelin") return javelin(s.from, s.to, color, p, head);
     return (LINES[s.shape] || cut)(s.from, s.to, color, p, head);
+  }
+
+  /** Brief 012-3: a ride's route traced behind the rider, solid gold (white edge), drawn out along `points` to the
+      fraction p of its length, so the line follows the rider hex by hex. */
+  function routeTrace(points, color, p) {
+    if (!points || points.length < 2) return "";
+    const segs = []; let total = 0;
+    for (let i = 1; i < points.length; i++) { const l = len(sub(points[i], points[i - 1])); segs.push(l); total += l; }
+    let want = total * clamp(p, 0, 1); const pts = [points[0]];
+    for (let i = 1; i < points.length && want > 0; i++) {
+      if (want >= segs[i - 1]) { pts.push(points[i]); want -= segs[i - 1]; } else { pts.push(lerp(points[i - 1], points[i], want / segs[i - 1])); want = 0; }
+    }
+    if (pts.length < 2) return "";
+    const d = "M" + pts.map(P).join("L");
+    return `<path d="${d}" fill="none" stroke="${WHITE}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
 
   // ---------- §4 The burst and §5 the floating number ----------
@@ -302,6 +318,42 @@
       }
       const tg = ev.targets || [];
       for (const x of tg) play.uids.add(x.uid);
+      // Brief 012-3: Charge and Breakaway ride their route first (the Editor, 11 Dec). The rider slides hex by hex with
+      // the gold route traced behind it; each enemy ridden over takes its hit as the rider reaches its hex, a set spear
+      // or Pursuit on the rider floats where it happened; then the strike from where the ride ended, then the reactions.
+      // A ride from where it stands (no hexes) plays as any special. Every fact is the engine's (ev.ride, ev.spear,
+      // ev.pursuit); the field after the beats is the engine's state.
+      const rideHexes = act === "special" && ev.ride && Array.isArray(ev.ride.path) && ev.ride.path.length > 1 ? ev.ride.path : null;
+      let t0 = 0, from = A, here0 = u.from;
+      const rideHit = new Set();   // spear and Pursuit entries already played during the ride
+      let hpRide = u.hpBefore, leftRide = leftOf(ev, u);
+      if (rideHexes) {
+        const n = rideHexes.length - 1, per = Math.max(T.hex, T.ride / Math.max(n, 3)), at = (i) => per * i;
+        const pts = rideHexes.map(pos);
+        slide(u, rideHexes, 0, per);
+        // The trace stays until the strike lands, then clears, so it doesn't sit on the HP numbers along the route.
+        play.strikes.push({ shape: "route", from: pts[0], to: pts[n], points: pts, gold: true, t: 0, dur: per * n, fadeAt: per * n + T.strike });
+        play.marks.push({ uid: u.uid, t0: 0, t1: per * n, dir: sub(pts[n], pts[0]) });
+        for (const o of ev.ride.overHits || []) {   // ridden over: hit as the rider reaches the unit's hex
+          const x = tg.find((y) => y.uid === o.uid); if (!x) continue;
+          const i = rideHexes.indexOf(x.from), t = at(i > 0 ? i : rideHexes.indexOf(o.from) + 1);
+          const out = x.removed;
+          play.hits.push({ uid: x.uid, at: pos(x.from), text: floatText(capTo(x.dmg, leftOf(ev, x)), out, fmt), kind: out ? "kill" : "special", gold: true, icon: out ? null : "special", t });
+          hpStep(x, t, out ? 0 : x.hpAfter); if (out) killAt(x, t);
+          rideHit.add(x.uid); last = Math.max(last, t);
+        }
+        for (const [key, icon] of [["spear", "setspear"], ["pursuit", "pursuit"]]) for (const r of ev[key] || []) {   // on the rider, on the way
+          const victim = r.victim ? r.victim.uid : r.uid, i = rideHexes.indexOf(r.hex);
+          if (victim !== u.uid || i < 1) continue;
+          const t = at(i), by = r.by && r.by.uid ? r.by.uid : r.by;
+          if (by) play.uids.add(by);
+          hpRide -= r.amount; const out = r.removed, k = capTo(r.amount, leftRide); leftRide -= k;
+          play.hits.push({ uid: u.uid, at: pos(r.hex), text: floatText(k, out, fmt), kind: out ? "kill" : "hit", icon: out ? null : icon, t });
+          hpStep(u, t, out ? 0 : hpRide); if (out) killAt(u, t);
+          rideHit.add(r); last = Math.max(last, t);
+        }
+        t0 = per * n; from = pts[n]; here0 = rideHexes[n];
+      }
       if (act === "attack") {
         const x = tg[0]; if (!x) return null;
         play.strikes.push({ shape: ctx.line(u.card), from: A, to: pos(x.from), gold: false });
@@ -309,21 +361,27 @@
         const kind = ctx.specialKind, sh = SPECIAL_LINE[kind] || "cut";
         const main = tg.find((x) => x.uid === ev.target) || tg[0];
         if (!main) return null;
-        if (sh === "arc") play.strikes.push({ shape: "arc", from: A, targets: tg.map((x) => pos(x.from)), gold: true });
+        // Brief 041: an Arc Hit centred on a hex (empty or a friend's) sweeps through that hex too
+        if (sh === "arc") play.strikes.push({ shape: "arc", from: A, targets: (ev.centre && !tg.some((x) => x.from === ev.centre) ? [pos(ev.centre)] : []).concat(tg.map((x) => pos(x.from))), gold: true });
         else if (kind === "skewer") play.strikes.push({ shape: "thrust", from: A, to: pos(tg[tg.length - 1].from), gold: true });
-        else play.strikes.push({ shape: sh, from: A, to: pos(main.from), gold: true });
+        else play.strikes.push({ shape: rideHexes ? "lance" : sh, from, to: pos(main.from), gold: true, t: t0 });
       }
-      // The hit: every target's number at once (one hit each), its HP changes at the same moment.
+      // The hit: every target's number at once (one hit each), its HP changes at the same moment (after a ride, only
+      // the strike's target: the units ridden over were hit on the way).
+      const tHit = t0 + T.strike;
       for (const x of tg) {
+        if (rideHit.has(x.uid)) continue;
         const out = x.removed;
-        play.hits.push({ uid: x.uid, at: pos(x.from), text: floatText(capTo(x.dmg, leftOf(ev, x)), out, fmt), kind: out ? "kill" : act === "special" ? "special" : "hit", gold: act === "special", icon: act === "special" && !out ? "special" : null, t: T.strike });
-        hpStep(x, T.strike, out ? 0 : x.hpAfter); if (out) killAt(x, T.strike);
+        play.hits.push({ uid: x.uid, at: pos(x.from), text: floatText(capTo(x.dmg, leftOf(ev, x)), out, fmt), kind: out ? "kill" : act === "special" ? "special" : "hit", gold: act === "special", icon: act === "special" && !out ? "special" : null, t: tHit });
+        hpStep(x, tHit, out ? 0 : x.hpAfter); if (out) killAt(x, tHit);
       }
-      for (const team of ["N", "S"]) if (ev.flag && ev.flag[team] && ev.flag[team][0] !== ev.flag[team][1]) play.flags[team] = [{ t: 0, v: ev.flag[team][0] }, { t: T.strike, v: ev.flag[team][1] }];
-      last = T.strike;
+      for (const team of ["N", "S"]) if (ev.flag && ev.flag[team] && ev.flag[team][0] !== ev.flag[team][1]) play.flags[team] = [{ t: 0, v: ev.flag[team][0] }, { t: tHit, v: ev.flag[team][1] }];
+      last = Math.max(last, tHit);
       // Beat 2 (Laws 1.12): parry, then taking the hex (a melee kill), then the set spear it sets off.
-      let t = T.react, hp = u.hpBefore, here = u.from, left = leftOf(ev, u);
-      if (ev.parry) {
+      let t = t0 + T.react, hp = hpRide, here = here0, left = leftRide;
+      // Brief 012-2: the fort blocks a parry (a holder attacking from its own flag) and the engine notes { by, fort: true }
+      // with no amount: no parry float then (it read "NaN").
+      if (ev.parry && !ev.parry.fort) {
         const by = tg.find((x) => x.uid === ev.parry.by);
         hp -= ev.parry.amount; play.uids.add(ev.parry.by);
         const out = ev.parry.removed, n = capTo(ev.parry.amount, left); left -= n;
@@ -332,19 +390,28 @@
         last = t; t += T.step;
       }
       if (ev.take) {
-        const tEnd = slide(u, [u.from, ev.take], t, T.hex); here = ev.take;
+        const tEnd = slide(u, [here0, ev.take], t, T.hex); here = ev.take;
         last = Math.max(last, t); t = tEnd;
       }
       for (const sp of ev.spear || []) {
+        if (rideHit.has(sp)) continue;   // Brief 012-3: already played on the way
         play.uids.add(sp.by.uid);
         hp -= sp.amount; const out = sp.removed, n = capTo(sp.amount, left); left -= n;
         play.hits.push({ uid: u.uid, at: pos(sp.hex || here), text: floatText(n, out, fmt), kind: out ? "kill" : "hit", icon: out ? null : "setspear", t });
         hpStep(u, t, out ? 0 : hp); if (out) killAt(u, t);
         last = t; t += T.step;
       }
+      if (rideHexes) for (const pu of ev.pursuit || []) {   // Brief 012-3: Pursuit after taking the hex (not on the way)
+        if (rideHit.has(pu) || pu.uid !== u.uid) continue;
+        play.uids.add(pu.by);
+        hp -= pu.amount; const out = pu.removed, n = capTo(pu.amount, left); left -= n;
+        play.hits.push({ uid: u.uid, at: pos(pu.hex || here), text: floatText(n, out, fmt), kind: out ? "kill" : "hit", icon: out ? null : "pursuit", t });
+        hpStep(u, t, out ? 0 : hp); if (out) killAt(u, t);
+        last = t; t += T.step;
+      }
       if (hp !== u.hpAfter && !u.removed) hpStep(u, last, u.hpAfter);
       // Lines and numbers hold to 1.4 s and are gone by 1.7 s (§4.4); a later reaction's number still gets 0.6 s up.
-      play.end = Math.max(T.end, t, last + (T.hold - T.react) + T.fade);
+      play.end = Math.max(t0 + T.end, t, last + (T.hold - T.react) + T.fade);
       placeBelow(play);
       return play;
     }
@@ -445,7 +512,9 @@
     if (life > 0) for (const s of play.strikes) {
       const s0 = s.t || 0;
       if (!red && t < s0) continue;
-      lines += strike(s, red ? 1 : clamp((t - s0) / (s.dur || T.strike), 0, 1));
+      if (!red && s.fadeAt != null && t >= s.fadeAt + T.fade) continue;   // Brief 012-3: a route trace clears early
+      const one = strike(s, red ? 1 : clamp((t - s0) / (s.dur || T.strike), 0, 1));
+      lines += !red && s.fadeAt != null && t > s.fadeAt ? `<g opacity="${(1 - (t - s.fadeAt) / T.fade).toFixed(3)}">${one}</g>` : one;
     }
     // Speed marks (Charge and Breakaway only) behind the rider while it rides.
     for (const m of play.marks) if (!red && t >= m.t0 && t < m.t1 && out.tokens[m.uid]) lines += speedMarks(out.tokens[m.uid].p, m.dir);
@@ -483,6 +552,6 @@
   }
 
   const api = { T, SPEEDS, DEFAULT_SPEED, speedOf, ICONS, cut, thrust, arrow, lance, arcBlade, storm, javelin, strike, burst, floatPill, floatText, leftOf, capTo, textW,
-    speedMarks, disc, ride, trample, pursuit, chargeAim, breakawayAim, trampleAim, pursuitBadge, badgePill, build, sample, duration, nextStart, SPECIAL_LINE, arcPts, RED, GOLD, INK };
+    speedMarks, disc, ride, routeTrace, trample, pursuit, chargeAim, breakawayAim, trampleAim, pursuitBadge, badgePill, build, sample, duration, nextStart, SPECIAL_LINE, arcPts, RED, GOLD, INK };
   if (typeof module !== "undefined") module.exports = api; else root.GGFx = api;
 })(this);

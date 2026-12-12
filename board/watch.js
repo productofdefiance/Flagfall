@@ -150,8 +150,12 @@
       set: Object.assign({}, typeof spec.set === "object" && spec.set ? spec.set : {})
     };
     if (spec.unknown && spec.unknown.length) out.unknown = spec.unknown.slice();
+    if (spec.t !== undefined && spec.t !== null && spec.t !== "") out.t = typeof spec.t === "number" ? spec.t : String(spec.t).trim() !== "" && !isNaN(+spec.t) ? +spec.t : spec.t;   // Brief 012-2: where watching starts
     return out;
   }
+  /** Brief 012-2 (red team M1): a link's off= and set= walk only the rule set's own keys, never these. */
+  const BAD_KEY = new Set(["__proto__", "prototype", "constructor"]);
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   /** The rule set a spec plays: the preset, with the spec's switches turned off and numbers changed (Brief 012 §0.2;
       the lab's sim-only copies, Briefs 011 and 015). Each switch and number must already exist in the rule set, so a
       typo is refused rather than playing the wrong rules. Throws in plain words. */
@@ -160,12 +164,23 @@
     if (!base) throw new Error(`Rule set ${s.rules || "(none)"} is not on this board`);
     if (!s.off.length && !Object.keys(s.set).length) return base;
     const rs = E.clone(base);
-    for (const k of s.off) { if (!rs.switches || !(k in rs.switches)) throw new Error(`Rule set ${s.rules} has no switch ${k}`); rs.switches[k] = false; }
-    for (const pth in s.set) {
+    for (const k of s.off) {
+      if (BAD_KEY.has(k) || !rs.switches || !own(rs.switches, k)) throw new Error(`Rule set ${s.rules} has no switch ${k}`);
+      if (typeof rs.switches[k] !== "boolean") throw new Error(`Rule set ${s.rules} has no switch ${k}`);
+      rs.switches[k] = false;
+    }
+    for (const pth of Object.keys(s.set)) {
+      // Brief 012-2 (red team M1): own keys only, never __proto__, prototype or constructor, so a link can't reach
+      // anything but the rule set's own numbers and switches.
       const keys = pth.split("."), last = keys.pop(); let o = rs;
-      for (const k of keys) { if (!o || typeof o[k] !== "object" || o[k] === null) throw new Error(`Rule set ${s.rules} has no ${pth}`); o = o[k]; }
-      if (!o || !(last in o)) throw new Error(`Rule set ${s.rules} has no ${pth}`);
-      o[last] = s.set[pth];
+      if (keys.concat([last]).some((k) => BAD_KEY.has(k))) throw new Error(`Rule set ${s.rules} has no ${pth}`);
+      for (const k of keys) { if (!o || !own(o, k) || typeof o[k] !== "object" || o[k] === null) throw new Error(`Rule set ${s.rules} has no ${pth}`); o = o[k]; }
+      if (!o || !own(o, last)) throw new Error(`Rule set ${s.rules} has no ${pth}`);
+      const was = o[last], v = s.set[pth];
+      if (typeof was === "object" && was !== null) throw new Error(`Rule set ${s.rules}: ${pth} is a group, not one value`);
+      if (typeof was === "number" && (typeof v !== "number" || !isFinite(v))) throw new Error(`Rule set ${s.rules}: ${pth} needs a number, not "${v}"`);
+      if (typeof was === "boolean" && typeof v !== "boolean") throw new Error(`Rule set ${s.rules}: ${pth} needs true or false, not "${v}"`);
+      o[last] = v;
     }
     return rs;
   }
@@ -193,6 +208,16 @@
       else if (brainProblem(id)) out.push(`${side}'s brain: ${brainProblem(id)}.`);
     }
     if (!playable(rulesById(s.rules), s.format)) out.push(`Format ${s.format} is not playable on this board${rs && !SQ.hasMounted(rs) && FORMATS.some((f) => f.id === s.format) ? " with this rule set" : ""}.`);
+    // Brief 012-2 (red team M1): a switch turned off that the lineups need (mounted units with `cavalry` off) is refused,
+    // not guessed: the board has no rules for a rider without Cavalry.
+    if (rs && rs.switches && rs.switches.cavalry === false && s.off.includes("cavalry") && playable(rulesById(s.rules), s.format) && SQ.isRule(s.squad)) {
+      for (const [side, t] of [["North", "N"], ["South", "S"]]) {
+        let line = null;
+        try { line = lineupOf(rs, s, formatOf(s.format).size, t, brainFromSpec(t === "N" ? s.n : s.s).brain); } catch (e) { line = null; }
+        if (line && line.some((x) => SQ.isMounted(rs.cards[x.card]))) { out.push(`${side}'s lineup has mounted units, and the link turns Cavalry off (off=cavalry): the board can't play riders without the Cavalry rules.`); break; }
+      }
+    }
+    if (s.t !== undefined && !(Number.isInteger(s.t) && s.t >= 1)) out.push(`The link's turn (t=${s.t}) isn't a turn number.`);
     if (!SQ.isRule(s.squad)) out.push(`Squad rule ${s.squad} is not on this board.`);
     else if (s.squad === "cavalry" && !SQ.cavalryFormat(formatOf(s.format).size)) out.push("Cavalry only needs 9v9 or 13v13.");
     else if (rs && playable(rs, s.format)) {
@@ -263,24 +288,31 @@
     let h = 2166136261 >>> 0;
     // v3.11 (Brief 012): Charge's `from` and Breakaway's `taps` join the row only when present, so older actions hash as before.
     const s = JSON.stringify(actions.map((a) => { const r = [a.type, a.uid || a.team || "", a.target || a.to || "", a.die || 0];
-      if (a.from) r.push("from:" + a.from); if (Array.isArray(a.taps)) r.push("taps:" + a.taps.join(".")); return r; }));
+      if (a.from) r.push("from:" + a.from); if (Array.isArray(a.taps)) r.push("taps:" + a.taps.join("."));
+      if (a.centre) r.push("centre:" + a.centre);   // v3.12 (Brief 041): an Arc Hit on a hex centre; older actions hash as before
+      return r; }));
     for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
     return h.toString(16).padStart(8, "0") + ":" + actions.length;
   }
 
-  /** The watch link's query: ?watch=<seed>&v=&rules=&format=&n=&s=&mixn=&mixs=&first=&squad=&ln=&ls=&off=&set=
-      squad only when not Open; ln / ls (a side's own lineup, codes joined by dots), off (switches turned off, joined by
+  /** The watch link's query: ?watch=<seed>&v=&rules=&format=&n=&s=&mixn=&mixs=&first=&squad=&ln=&ls=&off=&set=&t=
+      squad only when not Open; t (Brief 012-2: the turn the board starts showing from; earlier turns play with no
+      animation, as Skip does; never part of the game) only when set; ln / ls (a side's own lineup, codes joined by dots), off (switches turned off, joined by
       dots) and set (numbers changed, path:value joined by commas) only when the spec has them (Brief 012 §0.1, §0.2),
       so every older link reads as before. */
   function toQuery(spec) {
     const s = normalise(spec), setText = Object.keys(s.set).map((k) => k + ":" + s.set[k]).join(",");
     const q = [["watch", s.seed], ["v", s.v], ["rules", s.rules], ["format", s.format], ["n", s.n], ["s", s.s], ["mixn", s.mixN], ["mixs", s.mixS], ["first", s.first], ["squad", s.squad === "open" ? null : s.squad],
-      ["ln", s.lineN], ["ls", s.lineS], ["off", s.off.length ? s.off.join(".") : null], ["set", setText || null]];
+      ["ln", s.lineN], ["ls", s.lineS], ["off", s.off.length ? s.off.join(".") : null], ["set", setText || null], ["t", s.t === undefined ? null : s.t]];
     return "?" + q.filter(([, v]) => v !== null && v !== undefined && v !== "").map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
   }
   /** Every field a watch link may carry, and the board's own switches that can ride along (fast: the board check;
       shots: screenshots). Brief 012 §0.2: from this build on, a link with any other field is refused and says so. */
-  const LINK_FIELDS = ["watch", "v", "rules", "format", "n", "s", "mixn", "mixs", "first", "squad", "ln", "ls", "off", "set", "fast", "shots"];
+  const LINK_FIELDS = ["watch", "v", "rules", "format", "n", "s", "mixn", "mixs", "first", "squad", "ln", "ls", "off", "set", "t", "fast", "shots"];
+  /** Brief 012-2 (red team L2): fields that sharing apps and ads add to a link. Ignored (never part of the game); every
+      other unknown field is still refused. `utm_` is a prefix. */
+  const TRACKING = ["fbclid", "gclid", "gbraid", "wbraid", "msclkid", "igshid"];
+  const isTracking = (k) => TRACKING.includes(k) || /^utm_/.test(k);
   /** A set= value back to a number or true / false (anything else stays text). */
   const setValue = (v) => (v === "true" ? true : v === "false" ? false : v !== "" && !isNaN(+v) ? +v : v);
   function fromQuery(search) {
@@ -288,9 +320,9 @@
     if (!p.watch) return null;
     const set = {};
     for (const kv of String(p.set || "").split(",").filter(Boolean)) { const i = kv.lastIndexOf(":"); if (i > 0) set[kv.slice(0, i)] = setValue(kv.slice(i + 1)); }
-    const unknown = Object.keys(p).filter((k) => !LINK_FIELDS.includes(k));
+    const unknown = Object.keys(p).filter((k) => !LINK_FIELDS.includes(k) && !isTracking(k));
     return normalise({ seed: p.watch, v: p.v, rules: p.rules, format: p.format, n: p.n, s: p.s, mixN: p.mixn, mixS: p.mixs, first: p.first, squad: p.squad,
-      lineN: p.ln, lineS: p.ls, off: p.off, set, unknown });
+      lineN: p.ln, lineS: p.ls, off: p.off, set, unknown, t: p.t });
   }
   /** A board seed dealt from a simulator's random stream (tests/rng.js): the same form as the board's own seeds. */
   function seedFrom(rnd) {
@@ -300,6 +332,6 @@
   }
 
   const api = { FORMATS, formatOf, balancedCounts, toLineup, mixCounts, squadCounts, matchRand, setupMatch, deployBots, playOut, actionsHash, toQuery, fromQuery, seedFrom, problem, rulesById, brainFromSpec,
-    rulesFor, playable, defaultLineup, lineCounts, LINK_FIELDS, GROUPS };
+    rulesFor, playable, defaultLineup, lineCounts, LINK_FIELDS, GROUPS, TRACKING, isTracking };
   if (node) module.exports = api; else root.GGWatch = api;
 })(this);

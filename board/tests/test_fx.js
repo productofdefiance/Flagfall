@@ -106,6 +106,75 @@ const at = (p, ms) => FX.sample(p, ms);
   const svg = FX.thrust([0, 0], [120, 0], FX.RED, 1, true);
   ok(!/Q[^Z]*Q/.test(svg.split("<path")[1] || "") && /M15 0L/.test(svg), "the thrust's shaft is one straight stroke");
 }
+// ---- Brief 012-2: the fort blocks a parry (a holder attacks a braced Heavy Melee from its own flag, v3.11) ----
+// The engine notes parry { by, fort: true } with no amount: no parry float (it read "NaN"), the HP numbers stay numbers.
+{
+  const G = E.fieldOf(setup(null, [["HM", "HM"]], [["HM", "HM"]], {})), flag = G.FLAG.N, foe = G.NBRS[flag].find((h) => !G.onFlag(h));
+  const st = setup(null, [["HM", "HM"]], [["HM", "HM"]], { "N-HM": flag, "S-HM": foe });
+  U(st, "S-HM").braced = true;
+  const { ev, p } = play(st, { type: "attack", uid: "N-HM", target: "S-HM" });
+  ok(ev.parry && ev.parry.fort && ev.parry.amount === undefined, `the engine: the fort blocks the parry and notes no amount (${JSON.stringify(ev.parry)})`);
+  ok(!p.hits.some((h) => h.icon === "parry" || h.uid === "N-HM"), `no parry float on the holder (${JSON.stringify(p.hits.map((h) => [h.uid, h.text, h.icon]))})`);
+  ok(p.hits.every((h) => !/NaN/.test(h.text)), "no floating number reads NaN");
+  const end = at(p, FX.duration(p) + 1);
+  ok(!/NaN/.test(end.svg) && Object.values(end.tokens).every((t) => t.hp === undefined || isFinite(t.hp)), "no NaN anywhere in the drawn beats or token HP");
+  ok(end.tokens["N-HM"] === undefined || end.tokens["N-HM"].hp === ev.unit.hpAfter, "the holder's HP is the engine's");
+}
+// ---- Brief 012-3: Charge and Breakaway trace their route, then strike (the Editor, 11 Dec) ----
+// Built from the engine's own match-log entry on a 9v9 v3.11 position: the rider slides along the route hex by hex with
+// a gold line traced behind it, each unit ridden over is hit as the rider reaches its hex, then the strike lands from
+// where the ride ended. A ride from where it stands plays as before.
+{
+  const CAV = [["HC", "HC"], ["LC", "LC"], ["HM", "HM"], ["HA", "HA"], ["HR", "HR"], ["LR", "LR"], ["LA", "LA"]];
+  const ride9 = (place) => {
+    const st = E.newMatch(NEW, { first: "N", size: 9, lineups: { N: L(CAV), S: L(CAV) } }), G = E.fieldOf(st);
+    for (const team of ["N", "S"]) { const z = E.deployZone(st, team).filter((h) => !G.onFlag(h)), p = {}; let i = 0; for (const u of st.units.filter((x) => x.team === team)) p[u.uid] = z[i++]; E.act(st, { type: "deploy", team, placements: p }); }
+    const park = { N: G.CELLS.filter((h) => /^A/.test(h)), S: G.CELLS.filter((h) => new RegExp("^" + G.COLS[G.COLS.length - 1]).test(h)) };
+    for (const u of st.units) u.hex = park[u.team].shift();
+    for (const uid in place) U(st, uid).hex = place[uid];
+    for (const u of st.units) { u.stam = E.baseStamina(st, u); u.done = false; }
+    st.cmd = 99; U(st, "N-LC").sp = "charged"; U(st, "N-HC").sp = "charged";
+    return st;
+  };
+  // Breakaway: Light Cavalry D9 rides over Light Ranged D12 to D13 and strikes Light Anti-Cavalry C13.
+  const sb = ride9({ "N-LC": "D9", "S-LR": "D12", "S-LA": "C13" });
+  const { ev, p, pos } = play(sb, { type: "special", uid: "N-LC", target: "S-LA", taps: ["D12", "D13"] });
+  const route = ev.ride.path, rider = p.tokens["N-LC"], hOver = p.hits.find((h) => h.uid === "S-LR"), hMain = p.hits.find((h) => h.uid === "S-LA");
+  ok(JSON.stringify(route) === '["D9","D10","D11","D12","D13"]', `the engine's route (${route})`);
+  ok(rider && JSON.stringify(rider.path.map((x) => x.p)) === JSON.stringify(route.map(pos)) && rider.path.every((x, i) => i === 0 || x.t > rider.path[i - 1].t), "the rider slides along every hex of the route, in order");
+  const tAt = (hex) => rider.path[route.indexOf(hex)].t;
+  ok(hOver && hMain && hOver.t === tAt("D12") && hOver.t < hMain.t, `the unit ridden over is hit as the rider reaches D12 (${hOver && hOver.t} ms), before the strike (${hMain && hMain.t} ms)`);
+  const lanceS = p.strikes.find((x) => x.shape === "lance"), trace = p.strikes.find((x) => x.shape === "route");
+  ok(trace && trace.t === 0 && trace.dur === tAt("D13") && JSON.stringify(trace.points) === JSON.stringify(route.map(pos)), "a gold line traces the whole route while the rider rides it");
+  ok(lanceS && lanceS.t === tAt("D13") && JSON.stringify(lanceS.from) === JSON.stringify(pos("D13")) && hMain.t === lanceS.t + FX.T.strike, "the strike starts where the ride ended, once it has ended");
+  const mid = at(p, (tAt("D11") + tAt("D12")) / 2);
+  ok(mid.tokens["N-LC"].p[1] > pos("D11")[1] - 1e-6 && mid.tokens["N-LC"].p[1] < pos("D12")[1] + 1e-6 && mid.tokens["S-LR"].hp === ev.targets.find((x) => x.uid === "S-LR").hpBefore && mid.tokens["S-LA"].hp === 15, "mid-ride: the rider is between D11 and D12; nobody's HP has changed yet");
+  const after = at(p, hOver.t + 1);
+  ok(after.tokens["S-LR"].hp === ev.targets.find((x) => x.uid === "S-LR").hpAfter && after.tokens["S-LA"].hp === 15, "after passing D12: the unit ridden over shows its new HP, the target not yet");
+  const half = at(p, tAt("D11")), full = at(p, tAt("D13"));
+  const pathLen = (svg) => ((/<path d="M([^"]+)" fill="none" stroke="#[0-9a-f]+" stroke-width="3.5"/.exec(svg) || [])[1] || "").split("L").length;
+  ok(pathLen(half.svg) < pathLen(full.svg) && pathLen(full.svg) === route.length, `the traced line grows with the rider (${pathLen(half.svg)} → ${pathLen(full.svg)} points)`);
+  ok(p.end * 1 >= hMain.t + FX.T.hold - FX.T.burst, "the play lasts long enough for the strike's number to be read");
+  const whole = FX.routeTrace(trace.points, FX.GOLD, 1), before = at(p, trace.fadeAt - 1), gone = at(p, trace.fadeAt + FX.T.fade + 1);
+  ok(trace.fadeAt === hMain.t && before.svg.includes(whole) && !gone.svg.includes(whole) && gone.svg !== "", "the route stays until the strike lands, then clears (it would cover the HP numbers along it), the rest of the play goes on");
+  const endS = at(p, FX.duration(p) + 1);
+  ok(Object.keys(endS.tokens).length === 0 && endS.svg === "", "after the beats nothing is overridden: the field is the engine's state");
+  // Charge: Heavy Cavalry F9 rides 3 hexes to F12 and strikes Heavy Ranged F13 head-on.
+  const sc = ride9({ "N-HC": "F9", "S-HR": "F13" });
+  const o = E.options(sc, "N-HC").special, r3 = o.rides.find((x) => x.hexes === 3 && x.targets.some((t) => t.target === "S-HR"));
+  if (!r3) ok(false, "set-up: a 3-hex Charge at Heavy Ranged");
+  else {
+    const c = play(sc, { type: "special", uid: "N-HC", target: "S-HR", from: r3.from });
+    const k = c.p.tokens["N-HC"], hit = c.p.hits.find((h) => h.uid === "S-HR"), ln = c.p.strikes.find((x) => x.shape === "lance");
+    ok(JSON.stringify(c.ev.ride.path) === JSON.stringify(r3.path) && k.path.length === 4 + (c.ev.take ? 1 : 0) && JSON.stringify(k.path[3].p) === JSON.stringify(c.pos(r3.from)), `Charge: the rider rides its 3 hexes (${r3.path})`);
+    ok(ln && JSON.stringify(ln.from) === JSON.stringify(c.pos(r3.from)) && ln.t === k.path[3].t && hit.t === ln.t + FX.T.strike, "Charge: the lance strikes from the end of the ride, after it");
+    if (c.ev.take) ok(JSON.stringify(k.path[4].p) === JSON.stringify(c.pos(c.ev.take)) && k.path[4].t > hit.t, "Charge: a rider that knocks its target out takes the hex after the hit");
+  }
+  // From where it stands: no ride, the strike lands as before (at the strike beat).
+  const s0 = ride9({ "N-HC": "F9", "S-HR": "F10" });
+  const c0 = play(s0, { type: "special", uid: "N-HC", target: "S-HR", from: "F9" });
+  ok(!c0.p.strikes.some((x) => x.shape === "route") && c0.p.hits.find((h) => h.uid === "S-HR").t === FX.T.strike && (!c0.p.tokens["N-HC"] || c0.p.tokens["N-HC"].path.length === 1), "a Charge from where it stands plays as before: no route, the hit at the strike beat");
+}
 // ---- Parry (6.3) and set spear (3.13): on the right unit, with their icons, after the hit ----
 {
   const st = setup(null, [["LM", "LM"]], [["HM", "HM"]], { "N-LM": "E9", "S-HM": "E10" });

@@ -36,8 +36,9 @@ const holderMoves = (p, uid) => p.steps.some((a) => a.uid === uid && a.type === 
 // ---- The brain and its setting ----
 ok(B11 && B11.id === "brain11" && B11.name === "Brain 11 (fort flag)", "Brain 11 exists, named in full");
 // Brief 012: Brain 11 also carries its Cavalry settings (the cav group), read only on rule sets with mounted cards.
-{ const a = clone(B11), b = clone(B10); for (const x of [a, b]) { delete x.id; delete x.name; delete x.note; } delete a.model.fortFlag; delete a.cav;
-  ok(JSON.stringify(a) === JSON.stringify(b), "Brain 11 is Brain 10 (work cap included) with model.fortFlag set and nothing else changed (Cavalry settings aside)"); }
+// Brief 041: and model.arcEmpty (Arc Hit at a hex), read only on rule sets with arcEmptyCentre (v3.12).
+{ const a = clone(B11), b = clone(B10); for (const x of [a, b]) { delete x.id; delete x.name; delete x.note; } delete a.model.fortFlag; delete a.model.arcEmpty; delete a.cav;
+  ok(JSON.stringify(a) === JSON.stringify(b), "Brain 11 is Brain 10 (work cap included) with model.fortFlag set and nothing else changed (Cavalry settings and arcEmpty aside)"); }
 ok(B11.plan5.workCap === B10.plan5.workCap && B11.plan5.workCap > 0, "Brain 11 keeps Brain 10's work cap");
 ok(B11.model.fortFlag > 0, `Brain 11 ships with a fort flag (${B11.model.fortFlag})`);
 for (const id of Object.keys(DEFAULT_BRAINS)) if (id !== "brain11") ok(!(DEFAULT_BRAINS[id].model && DEFAULT_BRAINS[id].model.fortFlag), `${id} has no fort flag (frozen)`);
@@ -131,10 +132,12 @@ const P2 = { "N-HM": ["D3", 20], "N-HM2": ["F6", 14], "N-LM": ["A7", 5.5], "N-LR
 }
 
 // ---- 4. fortFlag 0 plays game for game as Brain 10; Brain 11 plays legal, finished games ----
+// Brief 041: on v3.12 Brain 11 also differs from Brain 10 by model.arcEmpty, so both are off here.
+const zero = () => { const b = withFort(0); b.model.arcEmpty = 0; return b; };
 const play = (seed, format, brains) => { const { st } = W.playOut({ seed, rules: RS.id, format, n: "brain10", s: "brain10", mixN: "mixed", mixS: "mixed", first: "coin" }, { brains }); return st; };
 for (const format of ["blitz5", "std7"]) for (let g = 0; g < Math.max(1, Math.ceil(games / 5)); g++) {
   const seed = W.seedFrom(rng(`b11-zero:${format}`, g));
-  const a = W.actionsHash(play(seed, format, { N: B10, S: B10 }).actions), b = W.actionsHash(play(seed, format, { N: withFort(0), S: withFort(0) }).actions);
+  const a = W.actionsHash(play(seed, format, { N: B10, S: B10 }).actions), b = W.actionsHash(play(seed, format, { N: zero(), S: zero() }).actions);
   ok(a === b, `4. ${format} game ${g}: fortFlag 0 plays the same game as Brain 10 (${a} / ${b})`);
 }
 { const seed = W.seedFrom(rng("b11-flagdanger", 0)), b = clone(B11); b.model.flagDanger = 0;

@@ -205,6 +205,9 @@
   const V311 = JSON.parse(JSON.stringify(V310));
   V311.id = "v3.11"; V311.name = "v3.11 (2026-12-05)";
   V311.note = "v3.10 plus Cavalry (Heavy and Light Cavalry at 9v9 and 13v13: Vault, Trample, Pursuit, Charge, Breakaway), the fort (no brace benefit against a holder or a unit stepping onto or off its own flag), Mark where a unit stands, and only the aimed unit reacts.";
+  // Brief 012-2 (red team L7): `markWhereStands` does nothing on its own. Its rule (a hex ridden over with Vault is never
+  // entered for Marks) lives in the engine under `cavalry`, so turning it off alone changes no game. Kept: retiring a
+  // switch is the Editor's call.
   Object.assign(V311.switches, { cavalry: true, fort: true, markWhereStands: true, aimedReacts: true });
   Object.assign(V311.game, {
     command9: 12, firstTurnCommand9: 7, command13: 16, firstTurnCommand13: 10,   // Command per format (2.9); 5v5 and 7v7 stay 10 / 6
@@ -232,7 +235,14 @@
     9: ["HC", "LC", "HM", "HA", "HR", "LR", "LA"],
     13: ["HC", "LC", "HM", "HM", "HA", "HA", "HR", "LR", "LA", "LM", "LM"]
   };
-  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311];
+  /* Rule set v3.12 (Brief 041, Game Laws 6.17, locked 5 and 6 Dec): v3.11 plus one switch, `arcEmptyCentre`: Heavy Melee's
+     Arc Hit may be centred on any hex next to it but a flag hex (an enemy, an empty hex or a friend, never hit) as long as
+     an enemy is in the arc. With an empty or friendly centre, one enemy hit with a reaction ready reacts, by 1.12's order. */
+  const V312 = JSON.parse(JSON.stringify(V311));
+  V312.id = "v3.12"; V312.name = "v3.12 (2026-12-06)";
+  V312.note = "v3.11 with Arc Hit aimable at an empty hex or a friend's hex next to the Heavy Melee, as long as an enemy is in the arc (the friend is never hit).";
+  V312.switches.arcEmptyCentre = true;
+  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312];
 
   const TRAITS = { tackle: "Tackle", reach: "Reach", ignoreArmor: "Ignores Armor", vault: "Vault", none: "None" };
   const BRACES = { parry: "Parry", dodgeDouble: "Dodge doubles", spike: "Set spear", zone: "Projects Zone of Control", fullStamina: "Full Stamina next turn", noSupport: "No Support against it", trample: "Trample", pursuit: "Pursuit", none: "None" };

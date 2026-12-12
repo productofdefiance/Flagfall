@@ -73,7 +73,7 @@ ok(SQ.row(CAV, "HM", "cavalry", 9, pick({ HA: 1, HC: 2 })).locked === "Squad rul
 ok(!SQ.row(NEW, "HM", "open", 7, pick({ HM: 7 })).canAdd, "no + at the cap");
 ok(!SQ.row(CAV, "HC", "open", 9, pick({ HM: 8 })).canAdd && SQ.row(CAV, "HM", "open", 9, pick({ HM: 8 })).canAdd, "a 2 UC unit can't go in with 1 UC left; a 1 UC unit can");
 ok(SQ.isMounted(CAV.cards.HC) && !SQ.isMounted(NEW.cards.HA) && !SQ.isMounted(NEW.cards.LA), "mounted from the unit data: Cavalry yes, Anti-Cavalry no");
-ok(!SQ.hasMounted(NEW) && SQ.hasMounted(CAV) && D.PRESETS.filter((p) => SQ.hasMounted(p)).length === 1, "only v3.11 has mounted units (the real cards)");
+ok(!SQ.hasMounted(NEW) && SQ.hasMounted(CAV) && D.PRESETS.filter((p) => SQ.hasMounted(p)).map((p) => p.id).join() === "v3.11,v3.12", "only v3.11 and v3.12 have mounted units (the real cards)");
 ok(CAV.cards.HC.beings === 2 && CAV.cards.LC.beings === 2 && SQ.isMounted(CAV.cards.LC), "the real Cavalry cards: mounted, 2 UC");
 
 // ---- 3. The bot's lineup inside each rule, and the watch link ----

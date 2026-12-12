@@ -215,6 +215,10 @@
   BRAIN_11.id = "brain11"; BRAIN_11.name = "Brain 11 (fort flag)";
   BRAIN_11.note = "Brain 10 that treats its flag like a fort: its holder attacks from the flag and steps out only when the enemy couldn't pull the flag down next turn.";
   BRAIN_11.model.fortFlag = FORT_FLAG_11;
+  // Brief 041 (v3.12, Game Laws 6.17): Arc Hit on an empty centre or a friend's hex. 1: it lists every legal hex centre as
+  // a firing candidate and counts the pairs a hex centre could catch when it values a warmed Arc Hit (its own and the
+  // enemy's). 0: it aims only at enemies, as on v3.11. Read only on rule sets with arcEmptyCentre (no new brain number).
+  BRAIN_11.model.arcEmpty = 1;
   /* Brief 012 (Cavalry): Brain 11's Cavalry knowledge has a settings group of its own (cav), so it can be switched off and
      reviewed. Read only on rule sets with mounted cards; on every older rule set Brain 11 plays as before. */
   BRAIN_11.cav = {
@@ -262,6 +266,7 @@
     "model.stamina": ["Next turn's Stamina", "Value of each point of Stamina a unit will start next turn with. Bracing costs 1 point (a braced unit starts with 2), so this is what a brace has to beat."],
     "model.advance": ["Advance", "Value of each hex closer to the enemy flag, for every unit except the one holding our flag."],
     "model.home": ["Holder stays home", "Cost of each hex our flag holder is away from our flag."],
+    "model.arcEmpty": ["Arc Hit at a hex", "1: on rule sets that allow it, it may centre Arc Hit on an empty hex or a friend's hex to catch two enemies, and expects the enemy to. 0: Arc Hit aims only at enemies."],
     "model.fortFlag": ["Fort flag", "Fort flag: the price of leaving our flag where the enemy could pull it down next turn. 0 = Brain 10's old cost."],
     "model.flagDanger": ["Empty flag danger", "Cost of leaving our flag empty where enemy units could pull it down next turn."],
     "model.clock": ["Clock weight", "Value of being ahead on the tiebreak (more flag damage, then fewer units lost), and the cost of being behind, on the last turn. Earlier it counts for less, and nothing before the clock starts."],

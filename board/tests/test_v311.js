@@ -7,7 +7,8 @@
 "use strict";
 const E = require("../engine.js"), W = require("../watch.js");
 const { PRESETS } = require("../data.js");
-const V311 = PRESETS[PRESETS.length - 1], V310 = PRESETS.find((p) => p.id === "v3.10"), V39 = PRESETS.find((p) => p.id === "v3.9");
+const V311 = PRESETS.find((p) => p.id === "v3.11"),   // Brief 041: by name, v3.12 follows it
+      V310 = PRESETS.find((p) => p.id === "v3.10"), V39 = PRESETS.find((p) => p.id === "v3.9");
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
 const copy = (x) => JSON.parse(JSON.stringify(x));
@@ -50,9 +51,9 @@ const brace = (st, uid) => { const u = U(st, uid); u.braced = true; u.spikeUsed 
   ok(E.fieldOf(st).id === "9v9" && JSON.stringify(E.fieldOf(st).NBRS.F10) === JSON.stringify(["E9", "E10", "F9", "F11", "G9", "G10"]) && E.fieldOf(st).hexBehind("F11", "F12") === "F13", "9v9 geometry as the checks expect"); }
 
 // ---------------------------------------------------------------- 1. The preset
-ok(V311.id === "v3.11" && PRESETS[PRESETS.length - 1] === V311, "v3.11 is the newest preset (the new-game default)");
+ok(V311.id === "v3.11" && PRESETS.indexOf(V311) === PRESETS.indexOf(V310) + 1, "v3.11 follows v3.10 (newer rule sets come after it)");
 ok(["cavalry", "fort", "markWhereStands", "aimedReacts"].every((k) => V311.switches[k] === true), "v3.11's four switches are on");
-ok(PRESETS.filter((p) => p !== V311).every((p) => !p.switches.cavalry && !p.switches.fort && !p.switches.markWhereStands && !p.switches.aimedReacts), "no older preset has any of them");
+ok(PRESETS.slice(0, PRESETS.indexOf(V311)).every((p) => !p.switches.cavalry && !p.switches.fort && !p.switches.markWhereStands && !p.switches.aimedReacts), "no older preset has any of them");
 { const g = V311.game;
   ok(g.command9 === 12 && g.firstTurnCommand9 === 7 && g.command13 === 16 && g.firstTurnCommand13 === 10 && g.turnLimit9 === 40 && g.turnLimit13 === 50 && g.deployRadius9 === 3 && g.deployRadius13 === 3, "Command, first-turn Command, turn limits and deploy radius at 9v9 and 13v13");
   ok(g.trampleDamagePct === 25 && g.pursuitDamagePct === 20 && g.pursuitStamina === 1 && g.cavArmorFactorVsAntiCav === 0.5 && g.chargePerHex === 0.25 && g.chargeMaxHexes === 3 && g.chargeHeadOn === 0.5 && g.breakawayMaxTargets === 3 && g.minDamage === 0.5, "the Cavalry numbers live in the rule set");
@@ -596,6 +597,22 @@ function fort(rs) {
 // ---------------------------------------------------------------- 13v13 sets up and plays a turn
 { const st = setup({}, { size: 13, N: V311.lineups[13].map((c, i) => [c + (i ? i : ""), c]), S: V311.lineups[13].map((c, i) => [c + (i ? i : ""), c]) });
   ok(E.fieldOf(st).id === "13v13" && st.units.length === 22, "13v13 holds both default lineups (11 units each, 13 UC)"); }
+
+// ---------------------------------------------------------------- Brief 012-2: Breakaway's back door (6.17, 1.16)
+{ // The red team's position (M2): LC on 1 HP at F10 beside a braced enemy LC at F9, Breakaway at a unit at F14, no taps.
+  // Pursuit removes the rider before the strike: refused, as the same Charge is, and nothing changes.
+  const st = setup({ "N-LC": "F10", "S-LC": "F9", "S-HR": "F14" });
+  const lc = U(st, "N-LC"); lc.hp = 1; lc.sp = "charged"; brace(st, "S-LC");
+  const before = JSON.stringify(st.units), log0 = st.log.length;
+  const r = A(st, { type: "special", uid: "N-LC", target: "S-HR", taps: [] }, roll7);
+  ok(!r.ok && /Breakaway can't strike HR: Pursuit removes it on the way/.test(r.error), `a Breakaway Pursuit removes before the strike is refused (${r.error})`);
+  const lc1 = U(st, "N-LC");   // a refused action leaves the state as it was (the engine puts its units back)
+  ok(JSON.stringify(st.units) === before && st.log.length === log0 && lc1.sp === "charged", "the refusal changes nothing: the rider is still charged, on F10, on 1 HP");
+  const p = E.breakawayPlan(st, lc1, [], U(st, "S-HR"));
+  ok(p.removed && E.ridePreview(st, lc1, U(st, "S-HR"), { taps: [] }) === null && !E.options(st, "N-LC").special.targets.some((x) => x.target === "S-HR"), "the board's list and the preview already skipped it (no game changes)");
+  lc1.hp = E.card(st, lc1).hp;
+  const ok2 = A(st, { type: "special", uid: "N-LC", target: "S-HR", taps: [] }, roll7);
+  ok(ok2.ok && /strikes HR/.test(lastLog(st)), `on full HP the same Breakaway rides and strikes (${ok2.error || lastLog(st)})`); }
 
 console.log(`${n} checks, ${fails} failures`);
 process.exit(fails ? 1 : 0);

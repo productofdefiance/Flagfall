@@ -1,0 +1,80 @@
+{
+ "id": "2026-12-11_nightly_health",
+ "kind": "nightly",
+ "version": "v4.00.02",
+ "build": 36,
+ "commit": "be27369fd95fb4b0639832fdc0d92714be859415",
+ "brief": null,
+ "question": "Do main's full checks still pass, and how do 20 games per format of the default brain against itself end?",
+ "tags": [
+  "nightly"
+ ],
+ "trigger": "night",
+ "started": "2026-12-12T03:08:10.690Z",
+ "finished": "2026-12-12T03:08:10.690Z",
+ "games": 80,
+ "seed_from": "tests/rng.js lab:health:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "5v5",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 20
+   },
+   {
+    "name": "7v7",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 20
+   },
+   {
+    "name": "9v9",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "s9",
+    "mix": "default",
+    "games": 20
+   },
+   {
+    "name": "13v13",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.11",
+    "format": "s13",
+    "mix": "default",
+    "games": 20
+   }
+  ],
+  "measures": [
+   "play",
+   "evade",
+   "light",
+   "clock",
+   "cavalry"
+  ]
+ },
+ "failed": null,
+ "extra": {
+  "extra": {
+   "previous_version": null,
+   "game_key": null,
+   "why": null
+  },
+  "previous_version": null,
+  "game_key": null,
+  "why": null
+ },
+ "answer": "passed: all 11 night checks"
+}
