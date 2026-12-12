@@ -1,10 +1,11 @@
-STATUS · updated 12 Dec 2026, 3:04 pm ET
+STATUS · updated 12 Dec 2026, 3:08 pm ET
 
-NEEDS YOU · 4
-  1. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
-  2. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2
-  3. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1
-  4. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…
+NEEDS YOU · 5
+  1. Review 044-2 Flag merge fix · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/134/
+  2. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
+  3. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2
+  4. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1
+  5. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -13,7 +14,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: 1 job waiting, oldest 0 min · lab using 2 of 20
+  Queue: clear · lab using 2 of 20
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
@@ -39,7 +40,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed
-    044-2 Flag merge fix · PR #134 · Draft · checks running · not reviewed
+    044-2 Flag merge fix · PR #134 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
@@ -60,5 +61,4 @@ CHATS
     FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…
     FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00
     FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…
-    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…
-    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…
+(cut to fit: the rest is on the status page)
