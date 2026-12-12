@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.01.00 | v3.12 | brain11 | v10 | 37 |
 | v4.00.02 | v3.11 | brain11 | v10 | 36 |
 | v4.00.01 | v3.11 | brain11 | v10 | 35 |
 | v4.00.00 | v3.11 | brain11 | v10 | 34 |
@@ -38,6 +39,17 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.01.00 · Build 37 — Brief 041 · Arc Hit on an empty centre (2026-12-12)
+
+Rule set v3.12, the new-game default: v3.11 with one change (Game Laws 6.17). Every older rule set plays and replays exactly as before.
+
+**What the Editor will notice**
+- **Arc Hit can aim at a hex, not only an enemy.** A charged Heavy Melee may centre its Arc Hit on any hex next to it that isn't a flag hex: an enemy (as before), an empty hex or a hex with one of its own units, as long as an enemy is in the arc. So two enemies with one hex between them can now be hit together. Your own units in the arc are never hit.
+- **Aiming:** with Arc Hit armed, enemies get the red ring as before and every hex it can be aimed at gets the same ring, dashed. Tap it (or hover on desktop): the arc is outlined, the gold sheet lists every enemy hit, and the blade sweeps through that hex. Tapping your own unit on a ringed hex aims the swing; it doesn't select that unit. An empty hex that can't be aimed at gives its reason ("No enemy in that arc").
+- **Who hits back:** aimed at an enemy, only that unit can react (as on v3.11). Aimed at an empty hex or a friend's hex, one enemy hit with a reaction ready parries or Tramples: the one with more HP left after the hit, then higher base HP, then the lower unit number. The sheet names it, or says nobody can (a holder attacking from its own flag).
+- **The computer uses it** (Brain 11, a setting of its own: **Arc Hit at a hex** on the Opponent tab) and expects you to. It is rare: Arc Hit itself is rare in bot play.
+- The unit card's Arc Hit line, the key and the match log say where an Arc Hit was aimed.
 
 ## v4.00.02 · Build 36 — Brief 012-3 · Rides trace their route (2026-12-12)
 

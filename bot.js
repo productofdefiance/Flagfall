@@ -449,17 +449,35 @@
   const specOn = (B) => !(B.model && B.model.useSpecials === 0);
   /** Brief 012: the brain's Cavalry settings when the rule set has the Cavalry rules, else null (every older rule set,
       and every brain without them, plays exactly as before). */
+  /** Brief 041: does this brain use Arc Hit's hex centres (model.arcEmpty) on a rule set that has them (v3.12)? Every
+      older rule set, and a brain without the setting, plays exactly as before. */
+  const arcEmptyOn = (st, B) => !!(B && B.model && B.model.arcEmpty && st.rs.switches && st.rs.switches.arcEmptyCentre);
+  /** Brief 041: friends of `u` that one hex-centred Arc Hit could catch with it. The two sides of an arc are two hexes
+      apart with two hexes next to both: the centre and the Heavy Melee's own hex. So: a friend two hexes away, off the
+      straight line, where neither of those two hexes is a flag hex or holds u's side (one is the centre, the other where
+      the Heavy Melee stands). */
+  function arcPairs(st, u) {
+    const G = E.fieldOf(st), own = new Set(E.alive(st).filter((f) => f.team === u.team).map((f) => f.hex));
+    let n = 0;
+    for (const f of E.alive(st)) {
+      if (f.team !== u.team || f === u || G.onFlag(f.hex) || G.dist(f.hex, u.hex) !== 2) continue;
+      const mid = G.NBRS[u.hex].filter((m) => G.dist(m, f.hex) === 1);
+      if (mid.length === 2 && mid.every((m) => !G.onFlag(m) && !own.has(m))) n++;
+    }
+    return n;
+  }
   const cavOf = (st, B) => (B && B.cav && B.cav.taught !== 0 && st.rs.switches && st.rs.switches.cavalry ? B.cav : null);
   /** Rough multiplier a warmed-up special `e` would put on its usual hit on `u` next turn (rule-set numbers): Arc Hit counts
       half a hit for each friend of `u` that could share the arc, Pick Off its friends, Skewer half a hit behind when `u`
       has a friend next to it. */
-  function specMult(st, e, u, cv) {
+  function specMult(st, e, u, cv, ae) {
     const kind = E.specialOf(st, e); if (!kind || e.sp !== "warm") return 1;
     if (cv && kind === "charge") return cv.chargeGuess || 1;   // Brief 012: a Charge's multiplier depends on the ride next turn
     if (cv && kind === "breakaway") return cv.breakGuess || 1; // and a Breakaway's on what it rides over
     const n = (st.rs.specials && st.rs.specials[kind]) || {};
     const near = E.alive(st).filter((f) => f.team === u.team && f !== u && E.fieldOf(st).dist(f.hex, u.hex) === 1).length;
-    if (kind === "arcHit") return n.mult * (1 + 0.5 * Math.min(2, near));
+    // Brief 041 (ae: arcEmptyOn): on v3.12 a hex centre also catches `u` with a friend two hexes away (one extra hit at most)
+    if (kind === "arcHit") return n.mult * (1 + 0.5 * Math.min(2, ae ? Math.max(near, Math.min(1, arcPairs(st, u))) : near));
     if (kind === "pickOff") return Math.max(n.floor !== undefined ? n.floor : 1, n.mult - (n.lessPerFriend || 0) * near);
     if (kind === "skewer") return n.first + (near ? n.behind / 2 : 0);   // a second hit only if a friend of `u` could stand behind it
     return n.mult || 1;
@@ -467,12 +485,12 @@
   /** v3.7: what a warmed-up special by `e` would deal to `u` next turn, as the engine works it out: no dice, the
       multiplier on the finished hit, and Arrow Storm with no Dodge (a Light unit's Dodge doesn't save it). Normal
       positions as expectedHit (no Support counted). */
-  function specHit(st, e, u, cv) {
+  function specHit(st, e, u, cv, ae) {
     const c = E.card(st, e);
     if (c.reload && e.attackedThis) return 0;
     const from = c.range > 1 ? e.hex : E.fieldOf(st).NBRS[u.hex][0];
     const b = E.breakdown(st, e, u, from), dodge = E.specialOf(st, e) === "arrowStorm" ? 0 : b.dodge;
-    return Math.max(st.rs.game.minDamage, b.value * (1 - dodge / 100) * specMult(st, e, u, cv));
+    return Math.max(st.rs.game.minDamage, b.value * (1 - dodge / 100) * specMult(st, e, u, cv, ae));
   }
   /** Reach of a warmed-up special next turn: Javelin up to its maxRange; Arc Hit, Pick Off and Skewer only next to the target. */
   function reachNext(st, e) {
@@ -491,7 +509,7 @@
       const d0 = E.fieldOf(st).dist(u.hex, e.hex), kind = E.specialOf(st, u);
       if (d0 > steps + reachNext(st, u) - (W.warmSlack || 0)) continue;
       if (kind === "javelin" && steps === 0 && d0 < 2) continue;
-      const d = expectedHit(st, u, e), ds = specHit(st, u, e, cv), hp = E.effHp(st, e);
+      const d = expectedHit(st, u, e), ds = specHit(st, u, e, cv, !!(W.arcEmpty && st.rs.switches.arcEmptyCentre)), hp = E.effHp(st, e);
       // extra HP taken over a normal hit, plus a unit's worth (in HP terms) when only the special removes it
       best = Math.max(best, Math.min(ds, hp) - Math.min(d, hp) + (ds >= hp && d < hp ? W.unit / (W.hp || 1) : 0));
     }
@@ -513,7 +531,7 @@
         if (!canThreaten(st, e, u.hex, sp ? reach : undefined)) continue;
         const steps = Math.max(0, E.fieldOf(st).dist(e.hex, u.hex) - reach);
         // v3.7: a warmed-up enemy special fires next turn as the engine deals it (not on a holder: no special on a flag hex)
-        opts.push({ e, u, d: sp && !E.isHolder(st, u) ? specHit(st, e, u, cavOf(st, B)) : expectedHit(st, e, u), cost: g.attackCost + steps * ce.hexCost });
+        opts.push({ e, u, d: sp && !E.isHolder(st, u) ? specHit(st, e, u, cavOf(st, B), arcEmptyOn(st, B)) : expectedHit(st, e, u), cost: g.attackCost + steps * ce.hexCost });
       }
     }
     // greedy: the enemy's most valuable hit first, as long as its Command lasts
@@ -708,7 +726,7 @@
       // A2: the full damage of the worst warmed special that can reach it next turn (none on a flag hex)
       if (warm.length && !E.isHolder(st, u)) {
         let d = 0;
-        for (const e of warm) if (canThreaten(st, e, u.hex, reachNext(st, e))) d = Math.max(d, specHit(st, e, u));
+        for (const e of warm) if (canThreaten(st, e, u.hex, reachNext(st, e))) d = Math.max(d, specHit(st, e, u, undefined, arcEmptyOn(st, B)));
         if (d > 0) cost += c8.respect * lose(u, d);
       }
       // A3, sitting back: each hex beyond its own deploy area
@@ -1039,6 +1057,7 @@
   function attackLine(st, team, B, pre, uid, target, kind, extra) {
     let v = 0, s;
     const act = Object.assign({ type: kind || "attack", uid, target }, extra || {});   // extra (Brief 012): Charge's from, Breakaway's taps
+    if (act.centre !== undefined) { delete act.target; target = (E.specialHits(st, E.unitByUid(st, uid), act.centre)[0] || {}).uid; }   // Brief 041: a hex centre; Brain 7 reads its first hit
     if (act.type === "special") {   // v3.7: no dice. It must beat the normal attack by the margin (model.specialMargin).
       s = tryAct(st, act); if (!s) return null;
       v = value5(s, team, B) - (B.model.specialMargin || 0);
@@ -1085,6 +1104,8 @@
       if (o0.special && specOn(B)) {   // v3.7 (Brief 011): fire at every legal target; warm up (no attack, pull or brace after)
         if (o0.special.fire && rides) { if (!pre.length) rideFrom(s0, pre); }
         else if (o0.special.fire) for (const t of o0.special.targets) add(attackLine(s0, team, B, pre, uid, t.target, "special"));
+        // Brief 041 (model.arcEmpty, v3.12): every legal hex centre too, each played through the engine and scored as any special
+        if (o0.special.fire && o0.special.centres && arcEmptyOn(s0, B)) for (const c of o0.special.centres) add(attackLine(s0, team, B, pre, uid, undefined, "special", { centre: c.centre }));
         if (o0.special.warmup) { const s1 = tryAct(s0, { type: "warmup", uid }); if (s1) add({ acts: pre.concat([{ type: "warmup", uid }]), s: s1, v: value5(s1, team, B) - warmPen(B) }); }
       }
       if (o0.brace) { const s1 = tryAct(s0, { type: "brace", uid }); if (s1) add({ acts: pre.concat([{ type: "brace", uid }]), s: s1, v: value5(s1, team, B) }); }
@@ -1186,7 +1207,7 @@
             else if (b.s === st) { s2 = a.s; v2 = a.v; pen = a.pen || 0; }
             else {
               const atk = acts.findIndex((x) => x.type === "attack" || x.type === "special");
-              if (atk >= 0) { const s0 = replay5(b.s, acts.slice(0, atk)); if (!s0) continue; const ax = acts[atk], ex = ax.from || ax.taps ? (ax.from ? { from: ax.from } : { taps: ax.taps }) : undefined; const r = attackLine(s0, team, B, acts.slice(0, atk), uid, ax.target, ax.type, ex); if (!r) continue; s2 = r.s; v2 = r.v; acts = r.acts; if (b.pen) v2 += b.pen; if (r.pen) pen += r.pen; }
+              if (atk >= 0) { const s0 = replay5(b.s, acts.slice(0, atk)); if (!s0) continue; const ax = acts[atk], ex = ax.centre ? { centre: ax.centre } : ax.from || ax.taps ? (ax.from ? { from: ax.from } : { taps: ax.taps }) : undefined; const r = attackLine(s0, team, B, acts.slice(0, atk), uid, ax.target, ax.type, ex); if (!r) continue; s2 = r.s; v2 = r.v; acts = r.acts; if (b.pen) v2 += b.pen; if (r.pen) pen += r.pen; }
               else { s2 = replay5(b.s, acts); if (!s2) continue; v2 = value5(s2, team, B) - (acts.some((x) => x.type === "warmup") ? warmPen(B) : 0); if (b.pen) v2 += b.pen; }
             }
             const nb = { s: s2, v: v2, steps: b.steps.concat(acts), left: b.left.filter((x) => x !== uid) };
@@ -1259,7 +1280,7 @@
     p.at = st.actions.length + 1; p.rolled = a.type === "attack" || a.type === "pull" ? -1 : p.rolled;
     const u = E.unitByUid(st, a.uid), t = a.target && E.unitByUid(st, a.target);
     const nx = p.steps[0], intent = a.type === "move" && nx && nx.uid === a.uid && (nx.type === "attack" || nx.type === "special") ? E.unitByUid(st, nx.target) : null;
-    const why = a.type === "special" ? `${u.id} fires ${E.specialName(E.specialOf(st, u))} at ${t.id}` : a.type === "warmup" ? `${u.id} warms up ${E.specialName(E.specialOf(st, u))}` : a.type === "attack" ? `${u.id} attacks ${t.id}` : a.type === "move" ? `${u.id} moves to ${a.to}${intent ? ` to attack ${intent.id}` : u.evadeFrom ? " (evade)" : ""}` : a.type === "brace" ? `${u.id} braces` : a.type === "pull" ? `${u.id} pulls` : a.type;
+    const why = a.type === "special" ? `${u.id} fires ${E.specialName(E.specialOf(st, u))} ${a.centre ? `centred on ${a.centre}` : `at ${t.id}`}` : a.type === "warmup" ? `${u.id} warms up ${E.specialName(E.specialOf(st, u))}` : a.type === "attack" ? `${u.id} attacks ${t.id}` : a.type === "move" ? `${u.id} moves to ${a.to}${intent ? ` to attack ${intent.id}` : u.evadeFrom ? " (evade)" : ""}` : a.type === "brace" ? `${u.id} braces` : a.type === "pull" ? `${u.id} pulls` : a.type;
     return { action: a, reason: `${why} (plan: ${p.steps.length + 1} step${p.steps.length ? "s" : ""} left)`, score: p.v };
   }
 
@@ -1384,7 +1405,7 @@
     return beings === size ? Object.assign({}, want) : null;
   }
 
-  const api = { specMult, warmEdge, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
+  const api = { specMult, arcPairs, warmEdge, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
     risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, cav5 };
   if (typeof module !== "undefined") module.exports = api; else root.GGBot = api;
 })(this);

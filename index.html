@@ -201,6 +201,9 @@ body.turned { transform: rotate(180deg); }
 .v6 .glow6 { display: inline-flex; border-radius: 50%; box-shadow: 0 0 0 3px rgba(226,181,60,.35), 0 0 12px 3px rgba(226,181,60,.55); }
 .v6 .nm6 { font: 700 13.5px/1 var(--display); white-space: nowrap; }
 .v6 .nm6.big { font-size: 14px; }
+/* Brief 041: a long attacker name gives way (ellipsis) so the special's name with its hex ("ARC HIT AT E11") and "Sure hit" stay on the row */
+.v6 .a6 .nb6.me { flex: 0 1 auto; min-width: 0; }
+.v6 .a6 .nb6.me .nm6.big { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .v6 .spn6 { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; font: 700 12px/1 var(--display); letter-spacing: .08em; color: #8a6410; white-space: nowrap; }
 .v6 .sp6-gap { flex: 1 1 auto; min-width: 0; }
 .v6 .str6 { display: inline-flex; align-items: center; gap: 2px; font: 600 12px/1 var(--num); color: var(--muted); white-space: nowrap; }
