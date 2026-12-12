@@ -244,6 +244,17 @@
                       // stands, is worth at least warmRide x its guess (chargeGuess, breakGuess). 0 = no check (Brain 11)
   };
 
+  /* Brain 12 (Brief 043, 2026-12-12): Brain 11 with Stage A's winners, one value per setting for every format.
+     arcPair 0 (F041-1): a hex-centre pair no longer counts in its Arc Hit estimate, so it stops holding Arc Hit warm for
+     pairs that never form (5v5 turn-limit share 36.8% -> 28.3% on F041-1's seeds, 200 per side). trampleBrace 0: a braced
+     Heavy Cavalry no longer counts its Trample as a reason to brace (9v9 head to head 55.8% of decisive games vs Brain 11,
+     +2.2 SE; flat at 13v13). warmRide, fortBrace and fortGuard stay off: no value helped (Report, Brief 043). */
+  const BRAIN_12 = JSON.parse(JSON.stringify(BRAIN_11));
+  BRAIN_12.id = "brain12"; BRAIN_12.name = "Brain 12 (Cavalry tuning)";
+  BRAIN_12.note = "Brain 11 tuned: it stops holding Arc Hit ready for pairs of enemies that never form, and its Heavy Cavalry braces less for Trample.";
+  BRAIN_12.model.arcPair = 0;
+  BRAIN_12.cav.trampleBrace = 0;
+
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],
     keeperBase: ["Flagkeeper bonus", "Extra value of the Flagkeeper, on either side."],
@@ -344,6 +355,6 @@
   // The brain a new match gives the computer side, and the one the release run plays against itself (Brief 031,
   // amendment 6, H4: moved here from app.js, so a screen change can't change the release exam).
   const DEFAULT_OPPONENT = "brain11";   // Brief 040 (was brain10)
-  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11 }, BRAIN_LABELS: LABELS };
+  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12 }, BRAIN_LABELS: LABELS };
   if (typeof module !== "undefined") module.exports = api; else root.GGBrain = api;
 })(this);
