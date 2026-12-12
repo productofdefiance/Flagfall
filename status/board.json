@@ -1,17 +1,67 @@
 {
- "updated": "2026-12-12T15:37:55.823Z",
- "board": "STATUS · updated 12 Dec 2026, 10:37 am ET\n\nVERSION\n  On main: v4.01.00 · Build 37 · Rules v3.12 · brain11\n  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next; 044 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: 9 jobs waiting, oldest 86 min · lab using 5 of 20\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.01.00: turn limit 31.9% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions\n  7v7 v4.01.00: turn limit 16.8% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 298 / worst 6,202 positions\n  9v9 v4.01.00: turn limit 9.2% (first version of a new stretch) · first mover 47.8% (first version of a new stretch) · bot turn median 421 / worst 7,556 positions\n  13v13 v4.01.00: turn limit 6.5% (first version of a new stretch) · first mover 29.5% (first version of a new stretch) · bot turn median 880 / worst 11.3k positions\n\nFLAGS (open, newest first)\n    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached…\n  ! F044-3 · ASK · 12 Dec · BOARD.md's TRENDS lines now read the three indicators (\"5v5…\n  ! F044-2 · ASK · 12 Dec · The approved frames drop the lab queue's \"Running\" pill…\n  ! F044-1 · ASK · 12 Dec · releases/044.json leaves \"ui\" null although the brief says…\n  ! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and…\n  ! F043-2 · ASK · 12 Dec · Missing setting: fort defence acts too late…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…\n  ! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then…\n\nBUILDS\n  Building\n    042 Hex size readout · PR #127 · Ready · checks pass · not reviewed\n    043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed\n    044 Status board · PR #131 · Ready · checks pass · reviewed: merge\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    041 Arc empty centre · v4.01.00 · 12 Dec\n    012-3 Rides trace their route · v4.00.02 · 11 Dec\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF Lab v4.01.00 - · review of brief 044, status board (pull request #131); How we work's review line after it merges · opened 12 Dec\n  Closed (last 5)\n    FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…\n    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00\n    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…\n    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n",
+ "updated": "2026-12-12T19:19:18.892Z",
+ "board": "STATUS · updated 12 Dec 2026, 2:19 pm ET\n\nNEEDS YOU · 8\n  1. Review 042 Hex size readout · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/127/\n  2. F044-3 · 12 Dec · BOARD.md's TRENDS lines now read the three indicators (\"5v5… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D3\n  3. F044-2 · 12 Dec · The approved frames drop the lab queue's \"Running\" pill… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D2\n  4. F044-1 · 12 Dec · releases/044.json leaves \"ui\" null although the brief says… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D1\n  5. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3\n  6. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2\n  7. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1\n  8. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.01.00 · Build 37 · Rules v3.12 · Brain 11\n  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: clear · lab using 2 of 20\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose…\n  ! F044-3 · ASK · 12 Dec · BOARD.md's TRENDS lines now read the three…\n  ! F044-2 · ASK · 12 Dec · The approved frames drop the lab queue's…\n  ! F044-1 · ASK · 12 Dec · releases/044.json leaves \"ui\" null although…\n  ! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still…\n  ! F043-2 · ASK · 12 Dec · Missing setting: fort defence acts too late…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn…\n  ! F012-2-1 · ASK · 11 Dec · The engine lists a rider's own hex as a move…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    042 Hex size readout · PR #127 · Ready · checks pass · not reviewed\n    043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    044 Status board · 12 Dec\n    041 Arc empty centre · v4.01.00 · 12 Dec\n    012-3 Rides trace their route · v4.00.02 · 11 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n(cut to fit: the rest is on the status page)\n",
  "sections": [
+  {
+   "title": "NEEDS YOU · 8",
+   "lines": [
+    {
+     "text": "1. Review 042 Hex size readout · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/127/",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "2. F044-3 · 12 Dec · BOARD.md's TRENDS lines now read the three indicators (\"5v5… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D3",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "3. F044-2 · 12 Dec · The approved frames drop the lab queue's \"Running\" pill… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D2",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "4. F044-1 · 12 Dec · releases/044.json leaves \"ui\" null although the brief says… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D1",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "5. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "6. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "7. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "8. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "Also: questions waiting in the Dev Handover (Roadmap, Open questions)",
+     "indent": 1,
+     "mark": null
+    }
+   ]
+  },
   {
    "title": "VERSION",
    "lines": [
     {
-     "text": "On main: v4.01.00 · Build 37 · Rules v3.12 · brain11",
+     "text": "On main: v4.01.00 · Build 37 · Rules v3.12 · Brain 11",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next; 044 → none · no version",
+     "text": "Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -26,7 +76,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 9 jobs waiting, oldest 86 min · lab using 5 of 20",
+     "text": "Queue: clear · lab using 2 of 20",
      "indent": 1,
      "mark": null
     },
@@ -63,25 +113,25 @@
    ]
   },
   {
-   "title": "TRENDS (release runs, last 3 versions)",
+   "title": "TRENDS (latest release run: stalls, fairness, bot speed)",
    "lines": [
     {
-     "text": "5v5 v4.01.00: turn limit 31.9% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions",
+     "text": "5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "7v7 v4.01.00: turn limit 16.8% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 298 / worst 6,202 positions",
+     "text": "7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "9v9 v4.01.00: turn limit 9.2% (first version of a new stretch) · first mover 47.8% (first version of a new stretch) · bot turn median 421 / worst 7,556 positions",
+     "text": "9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "13v13 v4.01.00: turn limit 6.5% (first version of a new stretch) · first mover 29.5% (first version of a new stretch) · bot turn median 880 / worst 11.3k positions",
+     "text": "13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under",
      "indent": 1,
      "mark": null
     }
@@ -91,27 +141,27 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "  F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached…",
+     "text": "  F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "! F044-3 · ASK · 12 Dec · BOARD.md's TRENDS lines now read the three indicators (\"5v5…",
+     "text": "! F044-3 · ASK · 12 Dec · BOARD.md's TRENDS lines now read the three…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F044-2 · ASK · 12 Dec · The approved frames drop the lab queue's \"Running\" pill…",
+     "text": "! F044-2 · ASK · 12 Dec · The approved frames drop the lab queue's…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F044-1 · ASK · 12 Dec · releases/044.json leaves \"ui\" null although the brief says…",
+     "text": "! F044-1 · ASK · 12 Dec · releases/044.json leaves \"ui\" null although…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and…",
+     "text": "! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still…",
      "indent": 1,
      "mark": "ask"
     },
@@ -121,19 +171,19 @@
      "mark": "ask"
     },
     {
-     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more…",
+     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then…",
+     "text": "! F012-2-1 · ASK · 11 Dec · The engine lists a rider's own hex as a move…",
      "indent": 1,
      "mark": "ask"
+    },
+    {
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…",
+     "indent": 1,
+     "mark": null
     }
    ]
   },
@@ -152,11 +202,6 @@
     },
     {
      "text": "043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "044 Status board · PR #131 · Ready · checks pass · reviewed: merge",
      "indent": 2,
      "mark": null
     },
@@ -186,17 +231,17 @@
      "mark": null
     },
     {
+     "text": "044 Status board · 12 Dec",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "041 Arc empty centre · v4.01.00 · 12 Dec",
      "indent": 2,
      "mark": null
     },
     {
      "text": "012-3 Rides trace their route · v4.00.02 · 11 Dec",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "012-2 Cavalry follow-ups · v4.00.01 · 11 Dec",
      "indent": 2,
      "mark": null
     }
@@ -293,21 +338,25 @@
   }
  },
  "schema": 2,
- "updatedText": "12 Dec 2026, 10:37 am ET",
+ "updatedText": "12 Dec 2026, 2:19 pm ET",
  "main": {
   "game": "v4.01.00",
   "build": 37,
   "rules": "v3.12",
   "brain": "brain11",
-  "broken": null
+  "brainName": "Brain 11",
+  "broken": null,
+  "brokenKind": null,
+  "brokenReason": null,
+  "brokenLink": null
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 9 jobs waiting, oldest 86 min · lab using 5 of 20",
-  "mark": "heads",
-  "jobsWaiting": 9,
-  "oldestWaitMin": 86,
-  "labUsing": 5
+  "text": "Queue: clear · lab using 2 of 20",
+  "mark": null,
+  "jobsWaiting": 0,
+  "oldestWaitMin": 0,
+  "labUsing": 2
  },
  "nightly": {
   "state": "pass",
@@ -330,7 +379,8 @@
     "next": "v4.01.01",
     "waitsOn": null,
     "size": "ZZ",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/127/"
+    "play": "https://productofdefiance.github.io/Flagfall/pr/127/",
+    "inNeeds": true
    },
    {
     "brief": "043",
@@ -346,27 +396,19 @@
     "next": "v4.02.00",
     "waitsOn": null,
     "size": "YY",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/129/"
-   },
-   {
-    "brief": "044",
-    "name": "Status board",
-    "pr": 131,
-    "draft": false,
-    "checks": "pass",
-    "review": "merge",
-    "sync": null,
-    "release": null,
-    "state": "merge",
-    "version": null,
-    "next": null,
-    "waitsOn": null,
-    "size": "none",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/131/"
+    "play": "https://productofdefiance.github.io/Flagfall/pr/129/",
+    "inNeeds": false
    }
   ],
   "waiting": [],
   "merged": [
+   {
+    "brief": "044",
+    "name": "Status board",
+    "pr": 131,
+    "version": null,
+    "date": "12 Dec"
+   },
    {
     "brief": "041",
     "name": "Arc empty centre",
@@ -379,13 +421,6 @@
     "name": "Rides trace their route",
     "pr": 121,
     "version": "v4.00.02",
-    "date": "11 Dec"
-   },
-   {
-    "brief": "012-2",
-    "name": "Cavalry follow-ups",
-    "pr": 118,
-    "version": "v4.00.01",
     "date": "11 Dec"
    }
   ],
@@ -512,12 +547,12 @@
    "next": "The Editor, 12 Dec: accepted for now (041 merged as v4.01.00). The screen of the hex-centre weight (0, 0.25, 0.5) at 5v5 goes into the Cavalry tuning round (Dev Handover, Roadmap 0b)"
   },
   {
-   "name": "F40",
-   "status": "TEST",
-   "date": "20 Nov",
-   "issue": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it…",
-   "issueFull": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it lapse. A stricter line-up check still gave 0 in 60 local 7v7 games",
-   "next": "Has a home, no answer needed now (the Editor, 20 Nov): decide after Cavalry (brief 012), when Anti-Cavalry has its real targets. Count Skewer firings in brief 012's runs, then choose. Code's options: Not a bot problem. Recommended: in a later preset, give Skewer a reason to fire alone: for example ×1.5 on the first hit (as Bullseye), or a second hit on any enemy next to the first target, not only one directly behind. The Editor picks"
+   "name": "F012-2-1",
+   "status": "ASK",
+   "date": "2026-12-11",
+   "issue": "The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider) lists a rider's start hex when it starts in an enemy zone or beside a live spear (the search walks out and back in); a move there is refused (\"has no route\"). This build hides it on the screen only (item 4, F6)…",
+   "issueFull": "The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider) lists a rider's start hex when it starts in an enemy zone or beside a live spear (the search walks out and back in); a move there is refused (\"has no route\"). This build hides it on the screen only (item 4, F6). Brain 11 never chose it in 12 session games (9v9 and 13v13, 0 such moves, 0 refused actions), but a bot that picks \"the move hex nearest X\" could pick it and lose its turn. Fixing it in the engine is a change to E.options, so it needs the hash check, not this ZZ build. Recommendation: fix it in the engine with 041 or the Cavalry tuning round, and show the hashes are unchanged.",
+   "next": "Chat"
   }
  ],
  "chats": {
@@ -698,6 +733,24 @@
     "label": "Bot side-turn, worst (ms, lab machine)",
     "short": "Worst ms",
     "kind": "ms"
+   },
+   {
+    "key": "holder_left",
+    "label": "Holder left its flag (per side)",
+    "short": "Left its flag",
+    "kind": "side"
+   },
+   {
+    "key": "holder_lost_after",
+    "label": "Of those sides, lost the game",
+    "short": "Lost after leaving",
+    "kind": "side"
+   },
+   {
+    "key": "holder_fell_off",
+    "label": "Of those sides, flag fell while it was off",
+    "short": "Flag fell while off",
+    "kind": "side"
    }
   ],
   "rule": {
@@ -739,7 +792,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 690
+      "ms_worst": 690,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -765,7 +822,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2277
+      "ms_worst": 2277,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 8,
@@ -902,7 +963,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.578,
+       "pooled": 0.578,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3009,
+       "pooled": 0.3009,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 690,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.445,
+       "pooled": 0.445,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4505,
+       "pooled": 0.4505,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 2277,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.06.00",
@@ -937,7 +1062,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 776
+      "ms_worst": 776,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -963,7 +1092,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2393
+      "ms_worst": 2393,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 9,
@@ -1100,7 +1233,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.549,
+       "pooled": 0.5635,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3193,
+       "pooled": 0.3104,
+       "runs": 2,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 776,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.425,
+       "pooled": 0.435,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4313,
+       "pooled": 0.4407,
+       "runs": 2,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 2393,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.07.00",
@@ -1135,7 +1332,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 754
+      "ms_worst": 754,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -1161,7 +1362,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2979
+      "ms_worst": 2979,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 10,
@@ -1298,7 +1503,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.566,
+       "pooled": 0.5643,
+       "runs": 3,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.2926,
+       "pooled": 0.3045,
+       "runs": 3,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 754,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.405,
+       "pooled": 0.425,
+       "runs": 3,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4639,
+       "pooled": 0.4487,
+       "runs": 3,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 2979,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.08.00",
@@ -1333,7 +1602,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 975
+      "ms_worst": 975,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -1359,7 +1632,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 3729
+      "ms_worst": 3729,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 11,
@@ -1541,6 +1818,70 @@
        "single": true
       }
      }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.58,
+       "pooled": 0.58,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4333,
+       "pooled": 0.4333,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 975,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.407,
+       "pooled": 0.407,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5363,
+       "pooled": 0.5363,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 3729,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
     }
    },
    {
@@ -1576,7 +1917,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 968
+      "ms_worst": 968,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -1602,7 +1947,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 3530
+      "ms_worst": 3530,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 12,
@@ -1884,6 +2233,70 @@
        "single": false
       }
      }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.563,
+       "pooled": 0.563,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4096,
+       "pooled": 0.4096,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 968,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.438,
+       "pooled": 0.438,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4715,
+       "pooled": 0.4715,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 3530,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
     }
    },
    {
@@ -1919,7 +2332,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 932
+      "ms_worst": 932,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -1945,7 +2362,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 3322
+      "ms_worst": 3322,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 13,
@@ -2084,7 +2505,71 @@
       "first_contact": null
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.57,
+       "pooled": 0.5665,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.414,
+       "pooled": 0.4118,
+       "runs": 2,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 932,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.437,
+       "pooled": 0.4375,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5044,
+       "pooled": 0.488,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 3322,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.10.00",
@@ -2119,7 +2604,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 797
+      "ms_worst": 797,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -2145,7 +2634,11 @@
       "pos_worst": null,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2080
+      "ms_worst": 2080,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 14,
@@ -2453,6 +2946,70 @@
        "single": false
       }
      }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.37,
+       "pooled": 0.37,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.0413,
+       "pooled": 0.0413,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 797,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.451,
+       "pooled": 0.451,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3188,
+       "pooled": 0.3188,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 2080,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
     }
    },
    {
@@ -2488,7 +3045,11 @@
       "pos_worst": 3317,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 728
+      "ms_worst": 728,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -2514,7 +3075,11 @@
       "pos_worst": 4579,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2191
+      "ms_worst": 2191,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 15,
@@ -2663,7 +3228,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.367,
+       "pooled": 0.3685,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.0458,
+       "pooled": 0.0436,
+       "runs": 2,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 728,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.414,
+       "pooled": 0.4325,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3191,
+       "pooled": 0.319,
+       "runs": 2,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 2191,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.12.00",
@@ -2698,7 +3327,11 @@
       "pos_worst": 1813,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 540
+      "ms_worst": 540,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -2724,7 +3357,11 @@
       "pos_worst": 4579,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2582
+      "ms_worst": 2582,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 16,
@@ -2922,6 +3559,70 @@
        "single": true
       }
      }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.63,
+       "pooled": 0.63,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5946,
+       "pooled": 0.5946,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "speed": {
+       "value": 540,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.439,
+       "pooled": 0.439,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3155,
+       "pooled": 0.3155,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 2582,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
     }
    },
    {
@@ -2957,7 +3658,11 @@
       "pos_worst": 1877,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 540
+      "ms_worst": 540,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -2983,7 +3688,11 @@
       "pos_worst": 4805,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2600
+      "ms_worst": 2600,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 17,
@@ -3291,6 +4000,70 @@
        "single": false
       }
      }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.632,
+       "pooled": 0.632,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.6386,
+       "pooled": 0.6386,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "speed": {
+       "value": 540,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.444,
+       "pooled": 0.444,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.304,
+       "pooled": 0.304,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 2600,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
     }
    },
    {
@@ -3326,7 +4099,11 @@
       "pos_worst": 1930,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 533
+      "ms_worst": 533,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -3352,7 +4129,11 @@
       "pos_worst": 5433,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2601
+      "ms_worst": 2601,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 18,
@@ -3501,7 +4282,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.653,
+       "pooled": 0.6425,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.6686,
+       "pooled": 0.6532,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "speed": {
+       "value": 533,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.433,
+       "pooled": 0.4385,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3122,
+       "pooled": 0.3081,
+       "runs": 2,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 2601,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.14.01",
@@ -3536,7 +4381,11 @@
       "pos_worst": 1831,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 630
+      "ms_worst": 630,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -3562,7 +4411,11 @@
       "pos_worst": 4793,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2701
+      "ms_worst": 2701,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 19,
@@ -3711,7 +4564,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.59,
+       "pooled": 0.625,
+       "runs": 3,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.6537,
+       "pooled": 0.6534,
+       "runs": 3,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "speed": {
+       "value": 630,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.449,
+       "pooled": 0.442,
+       "runs": 3,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.294,
+       "pooled": 0.3035,
+       "runs": 3,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 2701,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.15.00",
@@ -3746,7 +4663,11 @@
       "pos_worst": 1930,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 597
+      "ms_worst": 597,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -3772,7 +4693,11 @@
       "pos_worst": 4998,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2823
+      "ms_worst": 2823,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 20,
@@ -4080,6 +5005,70 @@
        "single": false
       }
      }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.424,
+       "pooled": 0.424,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5469,
+       "pooled": 0.5469,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 597,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.124,
+       "pooled": 0.124,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4737,
+       "pooled": 0.4737,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 2823,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
     }
    },
    {
@@ -4115,7 +5104,11 @@
       "pos_worst": 1930,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 549
+      "ms_worst": 549,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -4141,7 +5134,11 @@
       "pos_worst": 4785,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2908
+      "ms_worst": 2908,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 21,
@@ -4290,7 +5287,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.425,
+       "pooled": 0.4245,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5843,
+       "pooled": 0.5656,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "speed": {
+       "value": 549,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.116,
+       "pooled": 0.12,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4604,
+       "pooled": 0.467,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 2908,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.17.00",
@@ -4325,7 +5386,11 @@
       "pos_worst": 1816,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 596
+      "ms_worst": 596,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -4351,7 +5416,11 @@
       "pos_worst": 5295,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 3007
+      "ms_worst": 3007,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 22,
@@ -4500,7 +5569,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.422,
+       "pooled": 0.4237,
+       "runs": 3,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5709,
+       "pooled": 0.5674,
+       "runs": 3,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "speed": {
+       "value": 596,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.135,
+       "pooled": 0.125,
+       "runs": 3,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4289,
+       "pooled": 0.4545,
+       "runs": 3,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 3007,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.18.00",
@@ -4535,7 +5668,11 @@
       "pos_worst": 1882,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 518
+      "ms_worst": 518,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -4561,7 +5698,11 @@
       "pos_worst": 5172,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2685
+      "ms_worst": 2685,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 23,
@@ -4710,7 +5851,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.436,
+       "pooled": 0.4268,
+       "runs": 4,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5514,
+       "pooled": 0.5634,
+       "runs": 4,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "speed": {
+       "value": 518,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.143,
+       "pooled": 0.1295,
+       "runs": 4,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4656,
+       "pooled": 0.4572,
+       "runs": 4,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 2685,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.19.00",
@@ -4745,7 +5950,11 @@
       "pos_worst": 3198,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 1029
+      "ms_worst": 1029,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -4771,7 +5980,11 @@
       "pos_worst": 5605,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 3055
+      "ms_worst": 3055,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 24,
@@ -5079,6 +6292,70 @@
        "single": false
       }
      }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.259,
+       "pooled": 0.259,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3779,
+       "pooled": 0.3779,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 1029,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.154,
+       "pooled": 0.154,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4764,
+       "pooled": 0.4764,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 3055,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
     }
    },
    {
@@ -5114,7 +6391,11 @@
       "pos_worst": 3068,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 1105
+      "ms_worst": 1105,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -5140,7 +6421,11 @@
       "pos_worst": 5194,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 3242
+      "ms_worst": 3242,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 25,
@@ -5289,7 +6574,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.216,
+       "pooled": 0.2375,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4171,
+       "pooled": 0.3981,
+       "runs": 2,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 1105,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.141,
+       "pooled": 0.1475,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.482,
+       "pooled": 0.4792,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 3242,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.20.01",
@@ -5324,7 +6673,11 @@
       "pos_worst": 2661,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 1247
+      "ms_worst": 1247,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -5350,7 +6703,11 @@
       "pos_worst": 5219,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2616
+      "ms_worst": 2616,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 26,
@@ -5499,7 +6856,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.265,
+       "pooled": 0.2467,
+       "runs": 3,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3728,
+       "pooled": 0.3898,
+       "runs": 3,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 1247,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.132,
+       "pooled": 0.1423,
+       "runs": 3,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4839,
+       "pooled": 0.4808,
+       "runs": 3,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 2616,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.20.02",
@@ -5534,7 +6955,11 @@
       "pos_worst": 2661,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 1247
+      "ms_worst": 1247,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -5560,7 +6985,11 @@
       "pos_worst": 5219,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 2616
+      "ms_worst": 2616,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 27,
@@ -5572,7 +7001,71 @@
      "brain": null
     },
     "j": {},
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.265,
+       "pooled": 0.2467,
+       "runs": 3,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3728,
+       "pooled": 0.3898,
+       "runs": 3,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 1247,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.132,
+       "pooled": 0.1423,
+       "runs": 3,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4839,
+       "pooled": 0.4808,
+       "runs": 3,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 2616,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.21.00",
@@ -5607,7 +7100,11 @@
       "pos_worst": 2984,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 897
+      "ms_worst": 897,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -5633,7 +7130,11 @@
       "pos_worst": 4970,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 3318
+      "ms_worst": 3318,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 28,
@@ -5782,7 +7283,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.264,
+       "pooled": 0.251,
+       "runs": 4,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4239,
+       "pooled": 0.3982,
+       "runs": 4,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 897,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.146,
+       "pooled": 0.1432,
+       "runs": 4,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4813,
+       "pooled": 0.4809,
+       "runs": 4,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 3318,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.22.00",
@@ -5817,7 +7382,11 @@
       "pos_worst": 2984,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 897
+      "ms_worst": 897,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -5843,7 +7412,11 @@
       "pos_worst": 4970,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 3318
+      "ms_worst": 3318,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 29,
@@ -5855,7 +7428,71 @@
      "brain": null
     },
     "j": {},
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.264,
+       "pooled": 0.251,
+       "runs": 4,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4239,
+       "pooled": 0.3982,
+       "runs": 4,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 897,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.146,
+       "pooled": 0.1432,
+       "runs": 4,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4813,
+       "pooled": 0.4809,
+       "runs": 4,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 3318,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.22.01",
@@ -5890,7 +7527,11 @@
       "pos_worst": 2986,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 1207
+      "ms_worst": 1207,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -5916,7 +7557,11 @@
       "pos_worst": 5895,
       "ms_median": null,
       "ms_p95": null,
-      "ms_worst": 3606
+      "ms_worst": 3606,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 30,
@@ -6065,7 +7710,71 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.239,
+       "pooled": 0.2486,
+       "runs": 5,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3982,
+       "pooled": 0.3982,
+       "runs": 5,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 1207,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.162,
+       "pooled": 0.147,
+       "runs": 5,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4833,
+       "pooled": 0.4814,
+       "runs": 5,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 3606,
+       "median": null,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.23.00",
@@ -6100,7 +7809,11 @@
       "pos_worst": 2946,
       "ms_median": 8.92,
       "ms_p95": 119.95,
-      "ms_worst": 724
+      "ms_worst": 724,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -6126,7 +7839,11 @@
       "pos_worst": 4868,
       "ms_median": 17.07,
       "ms_p95": 285.28,
-      "ms_worst": 1106
+      "ms_worst": 1106,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 31,
@@ -6328,6 +8045,70 @@
        "single": true
       }
      }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.255,
+       "pooled": 0.255,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3624,
+       "pooled": 0.3624,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 724,
+       "median": 8.92,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.15,
+       "pooled": 0.15,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4729,
+       "pooled": 0.4729,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 1106,
+       "median": 17.07,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
     }
    },
    {
@@ -6363,7 +8144,11 @@
       "pos_worst": 2946,
       "ms_median": 8.92,
       "ms_p95": 119.95,
-      "ms_worst": 724
+      "ms_worst": 724,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -6389,7 +8174,11 @@
       "pos_worst": 4868,
       "ms_median": 17.07,
       "ms_p95": 285.28,
-      "ms_worst": 1106
+      "ms_worst": 1106,
+      "holder_fell_off": null,
+      "holder_lost_after": null,
+      "holder_left": null,
+      "turn_cap": 35
      }
     },
     "build": 32,
@@ -6401,7 +8190,71 @@
      "brain": null
     },
     "j": {},
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.255,
+       "pooled": 0.255,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3624,
+       "pooled": 0.3624,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 724,
+       "median": 8.92,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.15,
+       "pooled": 0.15,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4729,
+       "pooled": 0.4729,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 1106,
+       "median": 17.07,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v3.25.00",
@@ -6436,7 +8289,11 @@
       "pos_worst": 3196,
       "ms_median": 8.18,
       "ms_p95": 114.86,
-      "ms_worst": 665
+      "ms_worst": 665,
+      "holder_left": 0.6555,
+      "holder_lost_after": 0.426392,
+      "holder_fell_off": 0.000763,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -6462,7 +8319,11 @@
       "pos_worst": 5219,
       "ms_median": 13.75,
       "ms_p95": 261.61,
-      "ms_worst": 1308
+      "ms_worst": 1308,
+      "holder_left": 0.676,
+      "holder_lost_after": 0.337278,
+      "holder_fell_off": 0,
+      "turn_cap": 35
      }
     },
     "build": 33,
@@ -6692,6 +8553,70 @@
        "single": true
       }
      }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.293,
+       "pooled": 0.293,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4328,
+       "pooled": 0.4328,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 665,
+       "median": 8.18,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.183,
+       "pooled": 0.183,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4859,
+       "pooled": 0.4859,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 1308,
+       "median": 13.75,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
     }
    },
    {
@@ -6727,7 +8652,11 @@
       "pos_worst": 3204,
       "ms_median": 8.92,
       "ms_p95": 125.26,
-      "ms_worst": 503
+      "ms_worst": 503,
+      "holder_left": 0.6585,
+      "holder_lost_after": 0.420653,
+      "holder_fell_off": 0,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -6753,7 +8682,11 @@
       "pos_worst": 6203,
       "ms_median": 17.07,
       "ms_p95": 297.91,
-      "ms_worst": 1321
+      "ms_worst": 1321,
+      "holder_left": 0.6885,
+      "holder_lost_after": 0.342048,
+      "holder_fell_off": 0.001452,
+      "turn_cap": 35
      },
      "9v9": {
       "games": 1000,
@@ -6779,7 +8712,11 @@
       "pos_worst": 8123,
       "ms_median": 28.72,
       "ms_p95": 501.03,
-      "ms_worst": 2079
+      "ms_worst": 2079,
+      "holder_left": 0.5455,
+      "holder_lost_after": 0.259395,
+      "holder_fell_off": 0.003666,
+      "turn_cap": 40
      },
      "13v13": {
       "games": 1000,
@@ -6805,7 +8742,11 @@
       "pos_worst": 10983,
       "ms_median": 92.49,
       "ms_p95": 1479.87,
-      "ms_worst": 6185
+      "ms_worst": 6185,
+      "holder_left": 0.602,
+      "holder_lost_after": 0.357143,
+      "holder_fell_off": 0.001661,
+      "turn_cap": 50
      }
     },
     "build": 34,
@@ -7325,6 +9266,132 @@
        "single": false
       }
      }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.315,
+       "pooled": 0.315,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4,
+       "pooled": 0.4,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 503,
+       "median": 8.92,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.174,
+       "pooled": 0.174,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5036,
+       "pooled": 0.5036,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 1321,
+       "median": 17.07,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "9v9": {
+      "stalls": {
+       "value": 0.104,
+       "pooled": 0.104,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4598,
+       "pooled": 0.4598,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 2079,
+       "median": 28.72,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "13v13": {
+      "stalls": {
+       "value": 0.072,
+       "pooled": 0.072,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.2996,
+       "pooled": 0.2996,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 6185,
+       "median": 92.49,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
     }
    },
    {
@@ -7360,7 +9427,11 @@
       "pos_worst": 3196,
       "ms_median": 8.92,
       "ms_p95": 125.26,
-      "ms_worst": 690
+      "ms_worst": 690,
+      "holder_left": 0.645,
+      "holder_lost_after": 0.410078,
+      "holder_fell_off": 0,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -7386,7 +9457,11 @@
       "pos_worst": 5220,
       "ms_median": 17.07,
       "ms_p95": 285.28,
-      "ms_worst": 1277
+      "ms_worst": 1277,
+      "holder_left": 0.6905,
+      "holder_lost_after": 0.349022,
+      "holder_fell_off": 0.001448,
+      "turn_cap": 35
      },
      "9v9": {
       "games": 1000,
@@ -7412,7 +9487,11 @@
       "pos_worst": 8132,
       "ms_median": 26.33,
       "ms_p95": 479.79,
-      "ms_worst": 1661
+      "ms_worst": 1661,
+      "holder_left": 0.5555,
+      "holder_lost_after": 0.273627,
+      "holder_fell_off": 0,
+      "turn_cap": 40
      },
      "13v13": {
       "games": 1000,
@@ -7438,7 +9517,11 @@
       "pos_worst": 10845,
       "ms_median": 77.78,
       "ms_p95": 1357.04,
-      "ms_worst": 5530
+      "ms_worst": 5530,
+      "holder_left": 0.624,
+      "holder_lost_after": 0.363782,
+      "holder_fell_off": 0.002404,
+      "turn_cap": 50
      }
     },
     "build": 35,
@@ -7771,7 +9854,133 @@
       }
      }
     },
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.269,
+       "pooled": 0.292,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3967,
+       "pooled": 0.3983,
+       "runs": 2,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 690,
+       "median": 8.92,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.155,
+       "pooled": 0.1645,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5183,
+       "pooled": 0.511,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 1277,
+       "median": 17.07,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "9v9": {
+      "stalls": {
+       "value": 0.111,
+       "pooled": 0.1075,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4691,
+       "pooled": 0.4644,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 1661,
+       "median": 26.33,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "13v13": {
+      "stalls": {
+       "value": 0.077,
+       "pooled": 0.0745,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3207,
+       "pooled": 0.3101,
+       "runs": 2,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 5530,
+       "median": 77.78,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v4.00.02",
@@ -7806,7 +10015,11 @@
       "pos_worst": 3196,
       "ms_median": 8.92,
       "ms_p95": 125.26,
-      "ms_worst": 690
+      "ms_worst": 690,
+      "holder_left": 0.645,
+      "holder_lost_after": 0.410078,
+      "holder_fell_off": 0,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -7832,7 +10045,11 @@
       "pos_worst": 5220,
       "ms_median": 17.07,
       "ms_p95": 285.28,
-      "ms_worst": 1277
+      "ms_worst": 1277,
+      "holder_left": 0.6905,
+      "holder_lost_after": 0.349022,
+      "holder_fell_off": 0.001448,
+      "turn_cap": 35
      },
      "9v9": {
       "games": 1000,
@@ -7858,7 +10075,11 @@
       "pos_worst": 8132,
       "ms_median": 26.33,
       "ms_p95": 479.79,
-      "ms_worst": 1661
+      "ms_worst": 1661,
+      "holder_left": 0.5555,
+      "holder_lost_after": 0.273627,
+      "holder_fell_off": 0,
+      "turn_cap": 40
      },
      "13v13": {
       "games": 1000,
@@ -7884,7 +10105,11 @@
       "pos_worst": 10845,
       "ms_median": 77.78,
       "ms_p95": 1357.04,
-      "ms_worst": 5530
+      "ms_worst": 5530,
+      "holder_left": 0.624,
+      "holder_lost_after": 0.363782,
+      "holder_fell_off": 0.002404,
+      "turn_cap": 50
      }
     },
     "build": 36,
@@ -7896,7 +10121,133 @@
      "brain": null
     },
     "j": {},
-    "step": {}
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.269,
+       "pooled": 0.292,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3967,
+       "pooled": 0.3983,
+       "runs": 2,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 690,
+       "median": 8.92,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.155,
+       "pooled": 0.1645,
+       "runs": 2,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5183,
+       "pooled": 0.511,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 1277,
+       "median": 17.07,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "9v9": {
+      "stalls": {
+       "value": 0.111,
+       "pooled": 0.1075,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4691,
+       "pooled": 0.4644,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 1661,
+       "median": 26.33,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "13v13": {
+      "stalls": {
+       "value": 0.077,
+       "pooled": 0.0745,
+       "runs": 2,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3207,
+       "pooled": 0.3101,
+       "runs": 2,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 5530,
+       "median": 77.78,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    },
    {
     "version": "v4.01.00",
@@ -7931,7 +10282,11 @@
       "pos_worst": 3204,
       "ms_median": 8.92,
       "ms_p95": 125.26,
-      "ms_worst": 726
+      "ms_worst": 726,
+      "holder_left": 0.697,
+      "holder_lost_after": 0.411047,
+      "holder_fell_off": 0.000717,
+      "turn_cap": 25
      },
      "7v7": {
       "games": 1000,
@@ -7957,7 +10312,11 @@
       "pos_worst": 6202,
       "ms_median": 17.07,
       "ms_p95": 297.91,
-      "ms_worst": 1534
+      "ms_worst": 1534,
+      "holder_left": 0.681,
+      "holder_lost_after": 0.331865,
+      "holder_fell_off": 0.001468,
+      "turn_cap": 35
      },
      "9v9": {
       "games": 1000,
@@ -7983,7 +10342,11 @@
       "pos_worst": 7556,
       "ms_median": 29.99,
       "ms_p95": 501.03,
-      "ms_worst": 2062
+      "ms_worst": 2062,
+      "holder_left": 0.568,
+      "holder_lost_after": 0.275528,
+      "holder_fell_off": 0.001761,
+      "turn_cap": 40
      },
      "13v13": {
       "games": 1000,
@@ -8009,7 +10372,11 @@
       "pos_worst": 11327,
       "ms_median": 92.49,
       "ms_p95": 1417.12,
-      "ms_worst": 5336
+      "ms_worst": 5336,
+      "holder_left": 0.612,
+      "holder_lost_after": 0.366013,
+      "holder_fell_off": 0.000817,
+      "turn_cap": 50
      }
     },
     "build": 37,
@@ -8453,6 +10820,132 @@
        "z": 0,
        "real": false,
        "single": true
+      }
+     }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.319,
+       "pooled": 0.319,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4332,
+       "pooled": 0.4332,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 726,
+       "median": 8.92,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.168,
+       "pooled": 0.168,
+       "runs": 1,
+       "verdict": {
+        "state": "above",
+        "word": "Above",
+        "full": "Above the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4856,
+       "pooled": 0.4856,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 1534,
+       "median": 17.07,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "9v9": {
+      "stalls": {
+       "value": 0.092,
+       "pooled": 0.092,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.478,
+       "pooled": 0.478,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 2062,
+       "median": 29.99,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "13v13": {
+      "stalls": {
+       "value": 0.065,
+       "pooled": 0.065,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.2952,
+       "pooled": 0.2952,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 5336,
+       "median": 92.49,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
       }
      }
     }
@@ -10077,15 +12570,304 @@
    "pos_worst": "v3.11.00",
    "ms_median": "v3.23.00",
    "ms_p95": "v3.23.00",
-   "ms_worst": "v3.05.02"
+   "ms_worst": "v3.05.02",
+   "holder_left": "v3.25.00",
+   "holder_lost_after": "v3.25.00",
+   "holder_fell_off": "v3.25.00"
   },
-  "unread": []
+  "unread": [],
+  "targets": {
+   "stalls": {
+    "name": "Stalls",
+    "what": "Share of games that end on the turn limit (single-round games, bot against bot).",
+    "measure": "turn_limit",
+    "target": 0.1,
+    "zone": [
+     0,
+     0.15
+    ]
+   },
+   "fairness": {
+    "name": "Fairness",
+    "what": "The first mover's share of decisive games (KO or TKO).",
+    "measure": "first_mover",
+    "target": 0.5,
+    "zone": [
+     0.45,
+     0.55
+    ]
+   },
+   "speed": {
+    "name": "Bot speed",
+    "what": "The bot's slowest turn in the release run, in seconds on the lab machine.",
+    "measure": "ms_worst",
+    "ceiling_ms": 10000,
+    "median_measure": "ms_median",
+    "median_ceiling_ms": 3000
+   }
+  },
+  "latest": "v4.01.00",
+  "latestStretchRuns": 1
  },
+ "needsYou": {
+  "count": 8,
+  "rows": [
+   {
+    "kind": "review",
+    "pill": "Review",
+    "title": "Review 042 Hex size readout",
+    "body": "Your move: play it, then type “review” in a design chat.",
+    "action": {
+     "text": "Play this build",
+     "href": "https://productofdefiance.github.io/Flagfall/pr/127/"
+    },
+    "pr": 127
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F044-3 · 12 Dec",
+    "body": "BOARD.md's TRENDS lines now read the three indicators (\"5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.7 s Within\") instead of the old…",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D3"
+    },
+    "flag": "F044-3"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F044-2 · 12 Dec",
+    "body": "The approved frames drop the lab queue's \"Running\" pill from the status line; the Queue cell now reads only \"Queue: N waiting · …\" or \"Queue clear\".",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D2"
+    },
+    "flag": "F044-2"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F044-1 · 12 Dec",
+    "body": "releases/044.json leaves \"ui\" null although the brief says \"Approved UI v11\".",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D1"
+    },
+    "flag": "F044-1"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F043-3 · 12 Dec",
+    "body": "Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a cliff, not a dial.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3"
+    },
+    "flag": "F043-3"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F043-2 · 12 Dec",
+    "body": "Missing setting: fort defence acts too late. model.fortBrace and model.fortGuard change no result at any value (5v5 and 7v7, 400 games each against Brain 11…",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2"
+    },
+    "flag": "F043-2"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F012-2-1 · 11 Dec",
+    "body": "The engine lists a rider's own hex as a move it then refuses.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1"
+    },
+    "flag": "F012-2-1"
+   },
+   {
+    "kind": "stale",
+    "pill": "Stale?",
+    "title": "2 chats look stale",
+    "body": "FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00 (opened 6 Dec). Your move: say “end” in each, or carry on there.",
+    "action": {
+     "text": "See chats",
+     "href": "#chats"
+    }
+   }
+  ],
+  "last": {
+   "kind": "questions",
+   "pill": "Open questions",
+   "title": "Questions waiting in the Dev Handover",
+   "body": "This page can’t read the Dev Handover, so it can’t count them.",
+   "action": {
+    "text": "Roadmap, Open questions",
+    "href": "https://claude.ai/artifact/KhpffTCgS7PbfDPo5UMmct#159e39c5-a970"
+   }
+  }
+ },
+ "release": {
+  "version": "v4.01.00",
+  "id": "2026-12-12_release_release-v4-01-00",
+  "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v4.01.00/2026-12-12_release_release-v4-01-00",
+  "date": "2026-12-12",
+  "dateText": "12 Dec",
+  "recent": true,
+  "gamesText": "1,000 games per format",
+  "formats": [
+   "5v5",
+   "7v7",
+   "9v9",
+   "13v13"
+  ],
+  "rows": [
+   {
+    "key": "stalls",
+    "name": "Stalls",
+    "cells": [
+     {
+      "f": "5v5",
+      "text": "31.9%",
+      "state": "above",
+      "full": "Above the good zone"
+     },
+     {
+      "f": "7v7",
+      "text": "16.8%",
+      "state": "above",
+      "full": "Above the good zone"
+     },
+     {
+      "f": "9v9",
+      "text": "9.2%",
+      "state": "in",
+      "full": "In the good zone"
+     },
+     {
+      "f": "13v13",
+      "text": "6.5%",
+      "state": "in",
+      "full": "In the good zone"
+     }
+    ]
+   },
+   {
+    "key": "fairness",
+    "name": "Fairness",
+    "cells": [
+     {
+      "f": "5v5",
+      "text": "43.3%",
+      "state": "below",
+      "full": "Below the good zone"
+     },
+     {
+      "f": "7v7",
+      "text": "48.6%",
+      "state": "in",
+      "full": "In the good zone"
+     },
+     {
+      "f": "9v9",
+      "text": "47.8%",
+      "state": "in",
+      "full": "In the good zone"
+     },
+     {
+      "f": "13v13",
+      "text": "29.5%",
+      "state": "below",
+      "full": "Below the good zone"
+     }
+    ]
+   },
+   {
+    "key": "speed",
+    "name": "Bot speed",
+    "cells": [
+     {
+      "f": "5v5",
+      "text": "0.73 s",
+      "state": "under",
+      "full": "Under the ceiling"
+     },
+     {
+      "f": "7v7",
+      "text": "1.5 s",
+      "state": "under",
+      "full": "Under the ceiling"
+     },
+     {
+      "f": "9v9",
+      "text": "2.1 s",
+      "state": "under",
+      "full": "Under the ceiling"
+     },
+     {
+      "f": "13v13",
+      "text": "5.3 s",
+      "state": "under",
+      "full": "Under the ceiling"
+     }
+    ]
+   }
+  ]
+ },
+ "otherRuns": [
+  {
+   "id": "2026-12-11_screen_arc-empty-centre-screen",
+   "title": "041 test screen",
+   "dateText": "11 Dec",
+   "line": "12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv)."
+  },
+  {
+   "id": "2026-12-11_same-v4.00.02",
+   "title": "Same games as v4.00.01",
+   "dateText": "11 Dec",
+   "line": "v4.00.02 changed no game, so the lab reused v4.00.01’s release games."
+  },
+  {
+   "id": "earlier-releases",
+   "title": "Earlier release runs",
+   "dateText": "11 Dec",
+   "line": "v4.00.01 and v4.00.00, both on Trends."
+  }
+ ],
+ "openFlags": [
+  {
+   "name": "F044-4",
+   "status": "OPEN",
+   "date": "12 Dec",
+   "issue": "F038-2 can only see a release run whose folder reached results/ with a tables/checks.csv.",
+   "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D4"
+  },
+  {
+   "name": "F041-1",
+   "status": "OPEN",
+   "date": "11 Dec",
+   "issue": "At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% → 36.8% on the same 400 seeds (holder KO 67.2% → 61.2%); the 1,000-game release runs agree…",
+   "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/041.md#:~:text=F041%2D1"
+  },
+  {
+   "name": "F40",
+   "status": "TEST",
+   "date": "20 Nov",
+   "issue": "Skewer almost never fires (brief 011 bot minimum: 50+ firings).",
+   "href": "https://github.com/productofdefiance/Flagfall/blob/main/FLAGS.md#:~:text=F40"
+  }
+ ],
+ "openFlagsCount": 3,
+ "openFlagsMore": 0,
  "tiles": {
-  "building": 3,
+  "building": 2,
   "flagsAsk": 6,
   "flagsNewest": "F044-3",
-  "flagsMoreAsk": 1,
-  "flagsMoreOpen": 0
+  "flagsMoreAsk": 0,
+  "flagsMoreOpen": 1
  }
 }
