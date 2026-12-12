@@ -321,6 +321,39 @@ const labels = () => [...document.querySelectorAll("#actions .act")].filter((b) 
     return ["E17", "E16", "D16", "F16"].map((h) => { const r = document.querySelector(`#board [data-hex="${h}"]`).getBoundingClientRect(); return { h, ok: r.top >= fw.top - 1 && r.bottom <= sh.top + 1 }; }); });
   ok(seen.every((x) => x.ok), `Arc Hit from E17: the attacker and all three targets are above the sheet (${JSON.stringify(seen)})`);
 
+  // ---- Brief 041 (v3.12): Arc Hit at an empty hex or a friend's hex, at 393 × 665 ----
+  // North's charged Heavy Melee on E10, enemies on D10 and F10: only the arc centred on E11 hits both.
+  const ARC = (friend) => ({ N: LINE, S: LINE, charged: ["N-HM"], place: { ...PLACE, "N-HM": "E10", "S-LM": "D10", "S-HR": "F10", "N-LA": friend ? "E11" : "D7" } });
+  const armArc = () => { const G = window.GGShots; G.App.ui.sel = "N-HM"; G.render(); document.querySelector('#actions [data-act="special"]').click(); const b = document.querySelector('#actions [data-act="sp-big"]'); if (b) b.click(); };
+  const arcRead = () => { const G = window.GGShots, ui = G.App.ui, sh = document.getElementById("sheet");
+    const dashed = [...document.querySelectorAll("#board circle")].filter((c) => c.getAttribute("stroke-dasharray") === "5 3" && /attack/.test(c.getAttribute("stroke") || "")).map((c) => [+c.getAttribute("cx"), +c.getAttribute("cy")]);
+    const [ex, ey] = G.pos("E11");
+    return { sel: ui.sel, armed: ui.armed, sheet: ui.sheet && ui.sheet.target, v6: !sh.hidden && /v6/.test(sh.className), rows: sh.hidden ? 0 : sh.querySelectorAll(".r6").length,
+      names: sh.hidden ? [] : [...sh.querySelectorAll(".r6 .nm6")].map((x) => x.textContent), head: sh.hidden ? "" : (sh.querySelector(".spn6") || {}).textContent || "",
+      ringE11: dashed.some(([x, y]) => Math.hypot(x - ex, y - ey) < 1), aim: !!document.querySelector("#board .fxaim path"), pill: ui.pill || null,
+      headFits: sh.hidden || !sh.querySelector(".a6") || sh.querySelector(".a6").scrollWidth <= sh.querySelector(".a6").clientWidth + 0.5,
+      sheetFits: sh.hidden || sh.getBoundingClientRect().bottom <= window.innerHeight + 0.5, unitbar: (() => { const u = document.getElementById("unitbar"); return !!u && getComputedStyle(u).display !== "none" && u.getBoundingClientRect().height > 0; })() }; };
+  for (const friend of [false, true]) {
+    const tag = friend ? "friend on E11" : "empty E11";
+    await go(ARC(friend), armArc);
+    const armed = await page.evaluate(arcRead);
+    ok(armed.armed === "special" && armed.ringE11 && !armed.sheet, `041 ${tag}: armed, E11 has the dashed ring, no sheet yet (${JSON.stringify(armed)})`);
+    await page.evaluate(() => window.GGShots.onBoardTap("E11")); await page.waitForTimeout(30);
+    const r = await page.evaluate(arcRead);
+    ok(r.sel === "N-HM" && r.sheet === "@E11" && r.v6 && r.rows === 2 && /E11/.test(r.head) && r.names.every((x) => !/Light Anti/.test(x)) && r.aim && r.sheetFits && r.headFits && !r.unitbar,
+      `041 ${tag}: the tap aims (Heavy Melee still selected), the gold sheet shows the two enemies only, named with its centre, the blade drawn, the header fits with the keeper's long name (${JSON.stringify(r)})`);
+    ok(!(await page.evaluate(labels)).length, `041 ${tag}: no label wraps with the sheet open`);
+    await page.evaluate(() => document.querySelector('#sheet [data-act="special-confirm"], #actions [data-act="special-confirm"]').click());
+    const fired = await page.evaluate(() => { const st = window.GGShots.App.st, a = st.actions[st.actions.length - 1]; return a && a.type === "special" ? a : null; });
+    ok(fired && fired.centre === "E11" && !fired.target, `041 ${tag}: the confirm fires at the hex (${JSON.stringify(fired)})`);
+  }
+  await go(ARC(false), armArc); await page.evaluate(() => window.GGShots.onBoardTap("E9")); await page.waitForTimeout(30);
+  const nope = await page.evaluate(arcRead);
+  ok(nope.pill === "No enemy in that arc" && !nope.sheet && nope.armed === "special", `041: an empty hex with no enemy in its arc gives the reason, nothing fires (${JSON.stringify(nope)})`);
+  await go(ARC(false), armArc); await page.evaluate(() => window.GGShots.onBoardTap("E7")); await page.waitForTimeout(30);
+  const other = await page.evaluate(arcRead);
+  ok(other.sel === "N-HR" && !other.sheet, `041: a friend whose hex isn't a legal centre selects as before (${JSON.stringify(other)})`);
+
   ok(!errors.length, `no page errors (${errors.join(" | ")})`);
   await browser.close();
   console.log(`${n - fails}/${n} phone checks passed`);

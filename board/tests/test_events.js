@@ -101,5 +101,21 @@ ok(kinds.attack > 0 && kinds.move > 0 && kinds.turn > 0, `bot games logged attac
   }
 }
 
+// Brief 041 (v3.12): an Arc Hit's entry carries its centre hex and the unit that reacted (or null), so the drawing and
+// the match log work nothing out; a hex centre's entry lists only the enemies hit, never the friend in the centre.
+{
+  const rs = JSON.parse(JSON.stringify(PRESETS.find((p) => p.switches.arcEmptyCentre)));
+  const L = ["HM", "LM", "LA"].map((c) => ({ id: c, card: c })), S = ["HM", "HM2", "LM"].map((c) => ({ id: c, card: c === "HM2" ? "HM" : c }));
+  const st = E.newMatch(rs, { first: "N", lineups: { N: L, S } });
+  for (const t of ["N", "S"]) { const z = E.deployZone(st, t).filter((h) => h !== E.fieldOf(st).FLAG[t]), p = {}; let i = 0; for (const u of st.units.filter((x) => x.team === t)) p[u.uid] = z[i++]; E.act(st, { type: "deploy", team: t, placements: p }); }
+  const U = (id) => E.unitByUid(st, id), put = { "N-HM": "E10", "S-HM": "D10", "S-HM2": "F10", "N-LA": "E11", "N-LM": "A2", "S-LM": "I2" };
+  for (const id in put) U(id).hex = put[id];
+  U("N-HM").sp = "charged"; U("S-HM2").braced = true; U("S-HM2").parryUsed = false;
+  const r = E.act(st, { type: "special", uid: "N-HM", centre: "E11" });
+  const ev = st.events.slice().reverse().find((e) => e.action === "special");
+  ok(r.ok && ev && ev.centre === "E11" && ev.reacted === "S-HM2", `a hex-centred Arc Hit's entry: centre E11, reacted S-HM2 (${ev && JSON.stringify({ c: ev.centre, r: ev.reacted })})`);
+  ok(ev && ev.targets.map((t) => t.uid).sort().join() === "S-HM,S-HM2" && ev.parry && ev.parry.by === "S-HM2", "its targets are the two enemies hit (never the friend), and the parry is noted");
+}
+
 console.log(fails ? `${fails} of ${n} checks FAILED` : `All ${n} checks passed`);
 process.exit(fails ? 1 : 0);

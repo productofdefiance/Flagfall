@@ -160,10 +160,11 @@ const MEASURES = {
   },
 
   specials: {
-    about: "Brief 011 (v3.7): per special, times warmed up, fired, lapsed, warmed units removed before firing, kills, damage dealt and the average normal hit it replaced (engine preview, from the same hex); special hits on braced targets; and actions that left both sides with a win condition (F20).",
+    about: "Brief 011 (v3.7): per special, times warmed up, fired, lapsed, warmed units removed before firing, kills, damage dealt and the average normal hit it replaced (engine preview, from the same hex); special hits on braced targets; and actions that left both sides with a win condition (F20). Brief 041 (v3.12): Arc Hits by centre (arc_<centre>_*, centre = enemy, empty or friend: fired, enemies hit, kills, parries and Tramples drawn); a hex-centred Arc Hit also counts in the sp_arcHit_* columns, its normal hit being the first enemy hit's.",
     columns: (() => {
       const c = ["sp_warm", "sp_fired", "sp_lapsed", "sp_removed", "sp_braced_hits", "sp_braced_dmg", "both_win_actions"];
       for (const k of ["arcHit", "pickOff", "bullseye", "arrowStorm", "skewer", "javelin"]) for (const x of ["warm", "fired", "lapsed", "removed", "kills", "hits", "dmg", "normal"]) c.push(`sp_${k}_${x}`);
+      for (const k of ["enemy", "empty", "friend"]) for (const x of ["fired", "hits", "kills", "parry", "trample"]) c.push(`arc_${k}_${x}`);   // Brief 041
       return c;
     })(),
     make(ctx) {
@@ -191,11 +192,15 @@ const MEASURES = {
           const kind = E.specialOf(st, u);
           if (a.type === "warmup" && kind) pend = { type: "warmup", uid: u.uid, kind, again: warm.has(u.uid) };
           if (a.type === "special" && kind) {
-            const t = E.unitByUid(st, a.target);
-            if (!t || !E.specialCanTarget(st, u, t)) return;
-            const hits = E.specialHits(st, u, t), b = E.breakdown(st, u, t, u.hex);
+            // Brief 041: an Arc Hit on a hex centre (empty or a friend) has no target unit: its first enemy hit stands in
+            const hex = a.centre !== undefined && E.arcCentreWhy && !E.arcCentreWhy(st, u, a.centre) ? a.centre : null;
+            const hits0 = hex ? E.specialHits(st, u, hex) : null;
+            const t = hex ? hits0[0] && E.unitByUid(st, hits0[0].uid) : E.unitByUid(st, a.target);
+            if (!t || (!hex && !E.specialCanTarget(st, u, t))) return;
+            const hits = hits0 || E.specialHits(st, u, t), b = E.breakdown(st, u, t, u.hex);
             const normal = E.dieCases(st).reduce((s2, [d, p]) => s2 + p * E.applyDie(st, b.value, d, b.dodge), 0);
-            pend = { type: "special", uid: u.uid, kind, hits: hits.map((h) => ({ uid: h.uid, dmg: h.dmg, braced: !!E.unitByUid(st, h.uid).braced })), normal };
+            const centre = kind !== "arcHit" ? null : !hex ? "enemy" : E.alive(st).some((f) => f.hex === hex && f.team === u.team) ? "friend" : "empty";
+            pend = { type: "special", uid: u.uid, kind, centre, n0: st.log.length, hits: hits.map((h) => ({ uid: h.uid, dmg: h.dmg, braced: !!E.unitByUid(st, h.uid).braced })), normal };
           }
         },
         after(st, c, r) {
@@ -212,6 +217,13 @@ const MEASURES = {
               o[`sp_${k}_hits`]++; o[`sp_${k}_dmg`] += h.dmg;
               if (E.unitByUid(st, h.uid).hp <= 0) o[`sp_${k}_kills`]++;
               if (h.braced) { o.sp_braced_hits++; o.sp_braced_dmg += h.dmg; }
+            }
+            if (pend.centre) {   // Brief 041: by centre; the reaction read from the action's own log line
+              const c0 = pend.centre, text = st.log.slice(pend.n0).map((l) => l.text).join(" ");
+              o[`arc_${c0}_fired`]++; o[`arc_${c0}_hits`] += pend.hits.length;
+              o[`arc_${c0}_kills`] += pend.hits.filter((h) => E.unitByUid(st, h.uid).hp <= 0).length;
+              if (/ parries for /.test(text)) o[`arc_${c0}_parry`]++;
+              if (/ tramples /.test(text)) o[`arc_${c0}_trample`]++;
             }
           }
           pend = null;
@@ -270,6 +282,7 @@ const MEASURES = {
           if (watch && watch.turn === k && c.action.type === "special" && watch.warmers.has(c.action.uid)) {
             const u = E.unitByUid(st, c.action.uid), t = E.unitByUid(st, c.action.target);
             if (u && t && E.specialCanTarget(st, u, t)) pend = E.specialHits(st, u, t).map((h) => h.uid);
+            else if (u && c.action.centre !== undefined && E.arcCentreWhy && !E.arcCentreWhy(st, u, c.action.centre)) pend = E.specialHits(st, u, c.action.centre).map((h) => h.uid);   // Brief 041
           }
         },
         after(st, c, r) {
@@ -666,8 +679,8 @@ MEASURES.mindamage = {
           if (a.type === "attack") { const t = E.unitByUid(st, a.target); if (t) { const b = E.breakdown(st, u, t, u.hex); pend = { kind: "attack", value: b.value, dodge: b.dodge }; } }
           else if (a.type === "pull") { pend = { kind: "pull", value: E.pullValue(st, u).value, dodge: 0 }; }
           else if (a.type === "special") {
-            const t = E.unitByUid(st, a.target);
-            if (t && E.specialCanTarget(st, u, t)) pend = { kind: "special", raws: E.specialHits(st, u, t).map((h) => { const x = h.value * (1 - (h.dodgeIgnored ? 0 : h.dodge) / 100) * h.mult; return st.rs.switches.halfPoints ? E.half(x) : Math.round(x); }) };
+            const t = a.centre !== undefined ? a.centre : E.unitByUid(st, a.target);   // Brief 041: a hex centre
+            if (t && (a.centre !== undefined ? E.arcCentreWhy && !E.arcCentreWhy(st, u, t) : E.specialCanTarget(st, u, t))) pend = { kind: "special", raws: E.specialHits(st, u, t).map((h) => { const x = h.value * (1 - (h.dodgeIgnored ? 0 : h.dodge) / 100) * h.mult; return st.rs.switches.halfPoints ? E.half(x) : Math.round(x); }) };
           }
         } catch (e) { pend = null; }
       },

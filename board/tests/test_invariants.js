@@ -112,6 +112,56 @@ if (Object.values(rs.cards).some((c) => c.mounted)) {
     }
   }
 }
+// Brief 041 (v3.12, arcEmptyCentre): Brain 11 against itself at 7v7 and 9v9. Before every action, each charged Arc Hit of
+// the side to move fires at every hex centre the engine offers, on a copy: none may be refused, no friend of the Heavy
+// Melee loses HP, at most one reaction fires, and the Heavy Melee stays on its hex (only a Trample's swap moves it). The
+// bot's own Arc Hits are checked the same way.
+const arc = { games: 0, centres: 0, fired: 0 };
+if (rs.switches.arcEmptyCentre && DEFAULT_BRAINS.brain11) {
+  const B11 = DEFAULT_BRAINS.brain11;
+  const L9a = rs.lineups && rs.lineups[9] ? [rs.lineups[9], ["HM", "HM", "HC", "LC", "HA", "HR"]] : [];
+  const runs = [];
+  for (let g = 0; g < Math.max(2, Math.floor(games / 10)); g++) runs.push({ size: 7, N: lines[g % 4], S: lines[(g + 2) % 4], g });
+  for (let g = 0; g < Math.max(1, Math.floor(games / 20)) && L9a.length; g++) runs.push({ size: 9, N: L9a[g % 2], S: L9a[(g + 1) % 2], g });
+  /** One Arc Hit (`a`) on `st`, checked; returns the act's result. */
+  const checkArc = (st, a, tag) => {
+    const u = E.unitByUid(st, a.uid), hex0 = u.hex, n0 = st.log.length;
+    const friends = E.alive(st).filter((f) => f.team === u.team && f !== u).map((f) => [f, E.effHp(st, f)]);
+    const r = E.act(st, a, () => E.rollWith(st, rnd));
+    if (!r.ok) return r;
+    const text = st.log.slice(n0).map((x) => x.text).join(" | ");
+    for (const [f, hp] of friends) if (E.effHp(st, f) < hp - EPS) bad(tag, `Arc Hit hurt a friend ${f.uid}: ${text}`);
+    if ((text.match(/ parries for | tramples /g) || []).length > 1) bad(tag, "two reactions to one Arc Hit: " + text);
+    if (u.hp > 0 && u.hex !== hex0 && !/they swap/.test(text)) bad(tag, "an Arc Hit took a hex: " + text);
+    return r;
+  };
+  for (const run of runs) {
+    const first = run.g % 2 ? "S" : "N", tag = `arc ${run.size}v${run.size} game ${run.g}`;
+    const st = E.newMatch(rs, { first, size: run.size, lineups: { N: mk(run.N), S: mk(run.S) } });
+    for (const t of [first, E.foeOf(first)]) E.act(st, { type: "deploy", team: t, placements: Bot.deploy(st, t, B11, rnd) });
+    let k = 0;
+    while (st.phase === "play" && k++ < 9000) {
+      for (const u of E.alive(st)) {
+        if (u.team !== st.toMove || u.sp !== "charged" || E.specialOf(st, u) !== "arcHit") continue;
+        const o = E.options(st, u.uid);
+        for (const c of (o.special && o.special.centres) || []) {
+          arc.centres++;
+          const s2 = E.clone(st), r = checkArc(s2, { type: "special", uid: u.uid, centre: c.centre }, tag);
+          if (!r.ok) bad(tag, `hex centre ${c.centre} offered to ${u.uid} but refused: ${r.error}`);
+          else for (const h of c.hits) { const x = E.unitByUid(s2, h.uid), x0 = E.unitByUid(st, h.uid); if (Math.abs(E.effHp(s2, x) - Math.max(0, E.effHp(st, x0) - h.dmg)) > EPS && x.hp > 0) bad(tag, `preview ${h.dmg} on ${h.uid} not dealt`); }
+        }
+      }
+      let a;
+      try { a = Bot.chooseAction(st, B11, rnd).action; } catch (e) { botErrors++; bad(tag, "bot threw: " + e.message); a = { type: "end" }; }
+      const isArc = a.type === "special" && E.specialOf(st, E.unitByUid(st, a.uid)) === "arcHit";
+      const r = isArc ? checkArc(st, a, tag) : E.act(st, a, () => E.rollWith(st, rnd)); actions++;
+      if (r.ok && isArc) { specials++; if (a.centre) arc.fired++; }
+      if (!r.ok) { refused++; bad(tag, "engine refused a bot action: " + JSON.stringify(a) + " " + r.error); E.act(st, { type: "end" }); }
+    }
+    if (!st.result) bad(tag, "no result");
+    arc.games++;
+  }
+}
 // Night checks (Brief 012): every brain a player can pick plays 1 game per Cavalry format with the squad rule rotating by
 // brain, and Brain 11 plays under all six squad rules; each must finish with no illegal action and no bot error.
 const night = { games: 0 };
@@ -139,6 +189,6 @@ if (games >= 100 && rs.cards && Object.values(rs.cards).some((c) => c && c.mount
     const r = E.act(st, a); if (r.ok || JSON.stringify(st) !== before) bad("restore", "a refused action changed the match: " + JSON.stringify(a));
   }
 }
-console.log(JSON.stringify({ preset: rs.id, games, games9: cav[9], games13: cav[13], night: night.games, actions, refused, botErrors, warmups, specials, problems: problems.length }));
+console.log(JSON.stringify({ preset: rs.id, games, games9: cav[9], games13: cav[13], night: night.games, arc, actions, refused, botErrors, warmups, specials, problems: problems.length }));
 for (const p of [...new Set(problems)].slice(0, 10)) console.log("FAIL:", p);
 process.exit(problems.length ? 1 : 0);
