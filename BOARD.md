@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 3:28 pm ET
+STATUS · updated 12 Dec 2026, 3:32 pm ET
 
 NEEDS YOU · 4
   1. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a cliff… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
@@ -40,7 +40,7 @@ BUILDS
   Building
     043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed
   Ready to start
-    none
+    045 App split
   Waiting
     none
   Merged (last 3)
