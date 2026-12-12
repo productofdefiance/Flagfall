@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 3:55 pm ET
+STATUS · updated 12 Dec 2026, 4:00 pm ET
 
 NEEDS YOU · 5
   1. F045-1 · 12 Dec · Five code comments in game files still point readers to… · https://github.com/productofdefiance/Flagfall/blob/claude/ecstatic-pasteur-rv7bua/flags/045.md#:~:text=F045%2D1
@@ -14,7 +14,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: 8 jobs waiting, oldest 0 min · lab using 2 of 20
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
@@ -41,7 +41,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed
-    045 App split · PR #137 · Draft · checks running · not reviewed
+    045 App split · PR #137 · Draft · no checks yet · not reviewed
   Ready to start
     none
   Waiting
