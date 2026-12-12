@@ -53,7 +53,7 @@ None beyond merging. The test pull requests in step 3 prove it. If one of them w
   - The new check on brief 044's file (main before this fix): `FAIL flag-automerge.yml: line 61, column 122: bad indentation of a mapping entry`, the line and column the brief names. On the fixed file, and on all eight workflow files: pass. PyYAML agrees (all parse).
   - `node tools/run-tests.js --check` (67 test files declare how they run), `test_workflows_yaml.js`, `test_flag_guard.js`, `test_tools.js`: all pass. GitHub's `checks` workflow runs the rest.
   - Skipped locally: the quick level and the regression hashes. No game, rule or bot file changed (only a workflow file and a tools test); `checks` runs both on GitHub.
-- **Live proof (step 3):** STEP3
+- **Live proof (step 3):** runs after this pull request merges (the fixed workflow only exists on main then). Two flags-only test pull requests (a one-word edit to F044-4's next-step text in `flags/044.md`, then the word put back); the second also records the outcome as a closed row in `flags/044-2.md` (still flags only), since this Report will have merged by then. On this pull request itself the workflow now shows up by name and its job runs (and correctly skips: more than flags) once it's Ready, which proves GitHub reads the file.
 - **Known gaps:** a YAML parser can't catch GitHub-only mistakes (a misspelt key like `runs_on`, a bad expression). Those still show up only when GitHub runs the file.
 - **Flags closed / opened:** none.
 - **Pull request:** https://github.com/productofdefiance/Flagfall/pull/134 (branch `claude/epic-franklin-5g2fn6`)
