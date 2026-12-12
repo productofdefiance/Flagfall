@@ -1,0 +1,68 @@
+{
+ "id": "cavtune-pursuit-screen",
+ "kind": "screen",
+ "brief": "043",
+ "seed_name": "cavtune-pursuit",
+ "question": "Brief 043 item 9, the Pursuit probe: Brain 12 mirrors at 9v9 and 13v13, v3.12, default lineups, 400 games each (200 per side), today's Pursuit (20% of the Light Cavalry's Strength) against Pursuit without damage (set game.pursuitDamagePct 0: still fires, still costs 1 Stamina next turn), on the same deals. First: how often Pursuit fires (games with a Pursuit, Pursuits per game, damage, units removed). Under about 1 game in 10: stop at the screen, the bot doesn't trigger Pursuit enough to judge. The bot isn't taught the variant. A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brain12",
+  "cavalry",
+  "pursuit",
+  "probe",
+  "v3.12",
+  "brief043"
+ ],
+ "measures": [
+  "cavalry",
+  "rideovers",
+  "warmups"
+ ],
+ "matchups": [
+  {
+   "name": "today-9",
+   "a": "brain12",
+   "b": "brain12",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "p-9"
+  },
+  {
+   "name": "nodamage-9",
+   "a": "brain12",
+   "b": "brain12",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "p-9",
+   "set": {
+    "game.pursuitDamagePct": 0
+   }
+  },
+  {
+   "name": "today-13",
+   "a": "brain12",
+   "b": "brain12",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "p-13"
+  },
+  {
+   "name": "nodamage-13",
+   "a": "brain12",
+   "b": "brain12",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "p-13",
+   "set": {
+    "game.pursuitDamagePct": 0
+   }
+  }
+ ]
+}

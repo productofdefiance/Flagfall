@@ -207,5 +207,26 @@ const fort = (b, g) => { const x = clone(B11); x.model.fortBrace = b; x.model.fo
   ok(h0 === h1, `Pursuit probe: set= of today's number plays the same game as the preset (${h0} / ${h1})`);
 }
 
+// ---- Brain 12: Brain 11 with Stage A's winners (arcPair 0, trampleBrace 0), nothing else changed
+{ const B12 = DEFAULT_BRAINS.brain12;
+  ok(B12 && B12.id === "brain12" && B12.name === "Brain 12 (Cavalry tuning)" && B12.note, "Brain 12 exists with its name and note");
+  ok(B12.model.arcPair === 0 && B12.cav.trampleBrace === 0, "Brain 12: arcPair 0, trampleBrace 0");
+  const back = clone(B12); back.id = B11.id; back.name = B11.name; back.note = B11.note; back.model.arcPair = B11.model.arcPair; back.cav.trampleBrace = B11.cav.trampleBrace;
+  ok(JSON.stringify(back) === JSON.stringify(B11), "Brain 12 differs from Brain 11 only in id, name, note, arcPair and trampleBrace");
+  ok(B11.model.arcPair === 0.5 && B11.cav.trampleBrace === 0.5, "Brain 11 keeps arcPair 0.5 and trampleBrace 0.5");
+  // game for game: Brain 12 with Brain 11's two values written out plays Brain 11's games (5v5 and 9v9)
+  for (const format of ["blitz5", "s9"]) for (let g = 0; g < Math.max(1, games); g++) {
+    const seed = W.seedFrom(rng("b12-brain12-" + format, g));
+    const a = W.actionsHash(play({ seed, format }).actions);
+    const b = W.actionsHash(play({ seed, format, n: "brain12:arcPair=0.5,trampleBrace=0.5", s: "brain12:arcPair=0.5,trampleBrace=0.5" }).actions);
+    ok(a === b, `Brain 12 with arcPair 0.5 and trampleBrace 0.5 plays Brain 11's ${format} game ${g} (${a} / ${b})`);
+  }
+  // the link carries the brain and replays
+  const spec = { seed: W.seedFrom(rng("b12-brain12-link", 0)), rules: RS.id, format: "s9", n: "brain12", s: "brain11", first: "coin", mixN: "default", mixS: "default" };
+  const q = W.toQuery(spec), back2 = W.fromQuery(q);
+  ok(/n=brain12/.test(q) && W.problem(back2) === null, "a Brain 12 watch link opens");
+  ok(W.actionsHash(W.playOut(spec).st.actions) === W.actionsHash(W.playOut(back2).st.actions), "a Brain 12 watch link replays the same game");
+}
+
 console.log(fails ? `${fails} of ${n} checks FAILED` : `All ${n} Brief 043 checks passed.`);
 process.exit(fails ? 1 : 0);
