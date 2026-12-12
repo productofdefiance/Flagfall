@@ -1,32 +1,27 @@
 {
- "updated": "2026-12-12T20:08:41.511Z",
- "board": "STATUS · updated 12 Dec 2026, 3:08 pm ET\n\nNEEDS YOU · 5\n  1. Review 044-2 Flag merge fix · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/134/\n  2. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3\n  3. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2\n  4. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1\n  5. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.01.01 · Build 38 · Rules v3.12 · Brain 11\n  Building: 043 → YY · would be v4.02.00 if merged next; 044-2 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: clear · lab using 2 of 20\n  same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose…\n  ! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still…\n  ! F043-2 · ASK · 12 Dec · Missing setting: fort defence acts too late…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn…\n  ! F012-2-1 · ASK · 11 Dec · The engine lists a rider's own hex as a move…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed\n    044-2 Flag merge fix · PR #134 · Ready · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    042 Hex size readout · v4.01.01 · 12 Dec\n    044 Status board · 12 Dec\n    041 Arc empty centre · v4.01.00 · 12 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF Lab v4.01.00 - · review of brief 044, status board (pull request #131); How we work's review line after it merges · opened 12 Dec\n  Closed (last 5)\n    FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…\n    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00\n    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…\n(cut to fit: the rest is on the status page)\n",
+ "updated": "2026-12-12T20:26:17.817Z",
+ "board": "STATUS · updated 12 Dec 2026, 3:26 pm ET\n\nNEEDS YOU · 4\n  1. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a cliff… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3\n  2. F043-2 · 12 Dec · Missing setting: fort defence acts too late. model.fortBrace and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2\n  3. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then refuses. · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1\n  4. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00 (opened 6 Dec). Your move…\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.01.01 · Build 38 · Rules v3.12 · Brain 11\n  Building: 043 → YY · would be v4.02.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: clear · lab using 1 of 20\n  same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached…\n  ! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and…\n  ! F043-2 · ASK · 12 Dec · Missing setting: fort defence acts too late…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more…\n  ! F012-2-1 · ASK · 11 Dec · The engine lists a rider's own hex as a move it then…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…\n\nBUILDS\n  Building\n    043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    044-2 Flag merge fix · 12 Dec\n    042 Hex size readout · v4.01.01 · 12 Dec\n    044 Status board · 12 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF Lab v4.01.00 - · review of brief 044, status board (pull request #131); How we work's review line after it merges · opened 12 Dec\n  Closed (last 5)\n    FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…\n    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00\n    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…\n    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 5",
+   "title": "NEEDS YOU · 4",
    "lines": [
     {
-     "text": "1. Review 044-2 Flag merge fix · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/134/",
+     "text": "1. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a cliff… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "2. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3",
+     "text": "2. F043-2 · 12 Dec · Missing setting: fort defence acts too late. model.fortBrace and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "3. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2",
+     "text": "3. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then refuses. · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "4. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "5. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…",
+     "text": "4. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00 (opened 6 Dec). Your move…",
      "indent": 1,
      "mark": "ask"
     },
@@ -46,7 +41,7 @@
      "mark": null
     },
     {
-     "text": "Building: 043 → YY · would be v4.02.00 if merged next; 044-2 → none · no version",
+     "text": "Building: 043 → YY · would be v4.02.00 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -61,7 +56,7 @@
      "mark": null
     },
     {
-     "text": "Queue: clear · lab using 2 of 20",
+     "text": "Queue: clear · lab using 1 of 20",
      "indent": 1,
      "mark": null
     },
@@ -131,12 +126,12 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "  F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose…",
+     "text": "  F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still…",
+     "text": "! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and…",
      "indent": 1,
      "mark": "ask"
     },
@@ -146,17 +141,17 @@
      "mark": "ask"
     },
     {
-     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn…",
+     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "! F012-2-1 · ASK · 11 Dec · The engine lists a rider's own hex as a move…",
+     "text": "! F012-2-1 · ASK · 11 Dec · The engine lists a rider's own hex as a move it then…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…",
      "indent": 1,
      "mark": null
     }
@@ -172,11 +167,6 @@
     },
     {
      "text": "043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "044-2 Flag merge fix · PR #134 · Ready · checks pass · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -206,17 +196,17 @@
      "mark": null
     },
     {
+     "text": "044-2 Flag merge fix · 12 Dec",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "042 Hex size readout · v4.01.01 · 12 Dec",
      "indent": 2,
      "mark": null
     },
     {
      "text": "044 Status board · 12 Dec",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "041 Arc empty centre · v4.01.00 · 12 Dec",
      "indent": 2,
      "mark": null
     }
@@ -314,7 +304,7 @@
   }
  },
  "schema": 2,
- "updatedText": "12 Dec 2026, 3:08 pm ET",
+ "updatedText": "12 Dec 2026, 3:26 pm ET",
  "main": {
   "game": "v4.01.01",
   "build": 38,
@@ -328,11 +318,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear · lab using 2 of 20",
+  "text": "Queue: clear · lab using 1 of 20",
   "mark": null,
   "jobsWaiting": 0,
   "oldestWaitMin": 0,
-  "labUsing": 2
+  "labUsing": 1
  },
  "nightly": {
   "state": "pass",
@@ -357,27 +347,17 @@
     "size": "YY",
     "play": "https://productofdefiance.github.io/Flagfall/pr/129/",
     "inNeeds": false
-   },
-   {
-    "brief": "044-2",
-    "name": "Flag merge fix",
-    "pr": 134,
-    "draft": false,
-    "checks": "pass",
-    "review": null,
-    "sync": null,
-    "release": null,
-    "state": "review",
-    "version": null,
-    "next": null,
-    "waitsOn": null,
-    "size": "none",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/134/",
-    "inNeeds": true
    }
   ],
   "waiting": [],
   "merged": [
+   {
+    "brief": "044-2",
+    "name": "Flag merge fix",
+    "pr": 134,
+    "version": null,
+    "date": "12 Dec"
+   },
    {
     "brief": "042",
     "name": "Hex size readout",
@@ -390,13 +370,6 @@
     "name": "Status board",
     "pr": 131,
     "version": null,
-    "date": "12 Dec"
-   },
-   {
-    "brief": "041",
-    "name": "Arc empty centre",
-    "pr": 120,
-    "version": "v4.01.00",
     "date": "12 Dec"
    }
   ],
@@ -12847,19 +12820,8 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 5,
+  "count": 4,
   "rows": [
-   {
-    "kind": "review",
-    "pill": "Review",
-    "title": "Review 044-2 Flag merge fix",
-    "body": "Your move: play it, then type “review” in a design chat.",
-    "action": {
-     "text": "Play this build",
-     "href": "https://productofdefiance.github.io/Flagfall/pr/134/"
-    },
-    "pr": 134
-   },
    {
     "kind": "ask",
     "pill": "Needs an answer",
@@ -13074,7 +13036,7 @@
  "openFlagsCount": 3,
  "openFlagsMore": 0,
  "tiles": {
-  "building": 2,
+  "building": 1,
   "flagsAsk": 3,
   "flagsNewest": "F043-3",
   "flagsMoreAsk": 0,
