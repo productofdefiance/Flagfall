@@ -1,0 +1,5 @@
+matchup,games,lost_alone_n,lost_alone_s,lost_together_n,lost_together_s,holder_strikes_solo_n,holder_strikes_solo_s,holder_strikes_group_n,holder_strikes_group_s
+5v5,20,28,35,42,39,7,8,16,16
+7v7,20,54,43,65,68,19,16,13,17
+9v9,20,52,61,53,61,34,22,15,8
+13v13,20,64,75,104,111,13,13,22,14
