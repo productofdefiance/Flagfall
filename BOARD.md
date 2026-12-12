@@ -1,8 +1,8 @@
-STATUS · updated 12 Dec 2026, 5:29 am ET
+STATUS · updated 12 Dec 2026, 5:55 am ET
 
 VERSION
   On main: v4.01.00 · Build 37 · Rules v3.12 · brain11
-  Building: 042 → ZZ · would be v4.01.01 if merged next
+  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
@@ -21,6 +21,7 @@ TRENDS (release runs, last 3 versions)
   13v13 v4.01.00: turn limit 6.5% (first version of a new stretch) · first mover 29.5% (first version of a new stretch) · bot turn median 880 / worst 11.3k positions
 
 FLAGS (open, newest first)
+  ! F043-1 · ASK · 12 Dec · The Breakaway probe's Stamina loss…
   ! F042-1 · ASK · 12 Dec · The brief puts the hex size pill in the…
     F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn…
     F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the…
@@ -32,14 +33,14 @@ FLAGS (open, newest first)
     FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5)…
     FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures…
     F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…
-    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under…
-  +7 older in FLAGS.md
+  +8 older in FLAGS.md
 
 BUILDS
   Building
     042 Hex size readout · PR #127 · Ready · checks pass · not reviewed
+    043 Cavalry tuning · PR #129 · Draft · checks running · not reviewed
   Ready to start
-    043 Cavalry tuning
+    none
   Waiting
     none
   Merged (last 3)
