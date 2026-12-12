@@ -1,12 +1,12 @@
-STATUS · updated 12 Dec 2026, 8:34 am ET
+STATUS · updated 12 Dec 2026, 8:42 am ET
 
 VERSION
   On main: v4.01.00 · Build 37 · Rules v3.12 · brain11
-  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next
+  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next; 044 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: clear · lab using 3 of 20
+  Queue: clear · lab using 1 of 20
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
   same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
@@ -21,17 +21,22 @@ TRENDS (release runs, last 3 versions)
   13v13 v4.01.00: turn limit 6.5% (first version of a new stretch) · first mover 29.5% (first version of a new stretch) · bot turn median 880 / worst 11.3k positions
 
 FLAGS (open, newest first)
-  ! F043-1 · ASK · 12 Dec · The Breakaway probe's Stamina loss (overStamina 1, sim-only) breaks the standing floor…
-    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% → 36.8% on the same…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
-  ! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider)…
+    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached results/ with a…
+  ! F044-3 · ASK · 12 Dec · BOARD.md's TRENDS lines now read the three indicators ("5v5 v4.01.00…
+  ! F044-2 · ASK · 12 Dec · The approved frames drop the lab queue's "Running" pill from the status…
+  ! F044-1 · ASK · 12 Dec · releases/044.json leaves "ui" null although the brief says "Approved UI…
+  ! F043-1 · ASK · 12 Dec · The Breakaway probe's Stamina loss (overStamina 1, sim-only) breaks the…
+    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% →…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…
+  ! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then refuses. E.options…
 
 BUILDS
   Building
     042 Hex size readout · PR #127 · Ready · checks pass · not reviewed
     043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed
+    044 Status board · PR #131 · Draft · checks running · not reviewed
   Ready to start
-    044 Status board
+    none
   Waiting
     none
   Merged (last 3)
@@ -44,6 +49,7 @@ CHATS
     FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?
     FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?
     FF UI v4.00.01 - Status board · Status page redesign, Trends tab first (targets and good zones) · opened 11 Dec
+    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec
   Closed (last 5)
     FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00
     FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…

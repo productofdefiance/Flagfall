@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12T13:34:13.916Z",
- "board": "STATUS · updated 12 Dec 2026, 8:34 am ET\n\nVERSION\n  On main: v4.01.00 · Build 37 · Rules v3.12 · brain11\n  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: clear · lab using 3 of 20\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.01.00: turn limit 31.9% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions\n  7v7 v4.01.00: turn limit 16.8% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 298 / worst 6,202 positions\n  9v9 v4.01.00: turn limit 9.2% (first version of a new stretch) · first mover 47.8% (first version of a new stretch) · bot turn median 421 / worst 7,556 positions\n  13v13 v4.01.00: turn limit 6.5% (first version of a new stretch) · first mover 29.5% (first version of a new stretch) · bot turn median 880 / worst 11.3k positions\n\nFLAGS (open, newest first)\n  ! F043-1 · ASK · 12 Dec · The Breakaway probe's Stamina loss (overStamina 1, sim-only) breaks the standing floor…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% → 36.8% on the same…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n  ! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider)…\n\nBUILDS\n  Building\n    042 Hex size readout · PR #127 · Ready · checks pass · not reviewed\n    043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed\n  Ready to start\n    044 Status board\n  Waiting\n    none\n  Merged (last 3)\n    041 Arc empty centre · v4.01.00 · 12 Dec\n    012-3 Rides trace their route · v4.00.02 · 11 Dec\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF UI v4.00.01 - Status board · Status page redesign, Trends tab first (targets and good zones) · opened 11 Dec\n  Closed (last 5)\n    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00\n    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…\n    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…\n",
+ "updated": "2026-12-12T13:42:51.955Z",
+ "board": "STATUS · updated 12 Dec 2026, 8:42 am ET\n\nVERSION\n  On main: v4.01.00 · Build 37 · Rules v3.12 · brain11\n  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next; 044 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: clear · lab using 1 of 20\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.01.00: turn limit 31.9% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions\n  7v7 v4.01.00: turn limit 16.8% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 298 / worst 6,202 positions\n  9v9 v4.01.00: turn limit 9.2% (first version of a new stretch) · first mover 47.8% (first version of a new stretch) · bot turn median 421 / worst 7,556 positions\n  13v13 v4.01.00: turn limit 6.5% (first version of a new stretch) · first mover 29.5% (first version of a new stretch) · bot turn median 880 / worst 11.3k positions\n\nFLAGS (open, newest first)\n    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached results/ with a…\n  ! F044-3 · ASK · 12 Dec · BOARD.md's TRENDS lines now read the three indicators (\"5v5 v4.01.00…\n  ! F044-2 · ASK · 12 Dec · The approved frames drop the lab queue's \"Running\" pill from the status…\n  ! F044-1 · ASK · 12 Dec · releases/044.json leaves \"ui\" null although the brief says \"Approved UI…\n  ! F043-1 · ASK · 12 Dec · The Breakaway probe's Stamina loss (overStamina 1, sim-only) breaks the…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% →…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…\n  ! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then refuses. E.options…\n\nBUILDS\n  Building\n    042 Hex size readout · PR #127 · Ready · checks pass · not reviewed\n    043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed\n    044 Status board · PR #131 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    041 Arc empty centre · v4.01.00 · 12 Dec\n    012-3 Rides trace their route · v4.00.02 · 11 Dec\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF UI v4.00.01 - Status board · Status page redesign, Trends tab first (targets and good zones) · opened 11 Dec\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n  Closed (last 5)\n    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00\n    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…\n    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -11,7 +11,7 @@
      "mark": null
     },
     {
-     "text": "Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next",
+     "text": "Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next; 044 → none · no version",
      "indent": 1,
      "mark": null
     }
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: clear · lab using 3 of 20",
+     "text": "Queue: clear · lab using 1 of 20",
      "indent": 1,
      "mark": null
     },
@@ -91,22 +91,42 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "! F043-1 · ASK · 12 Dec · The Breakaway probe's Stamina loss (overStamina 1, sim-only) breaks the standing floor…",
+     "text": "  F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached results/ with a…",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "! F044-3 · ASK · 12 Dec · BOARD.md's TRENDS lines now read the three indicators (\"5v5 v4.01.00…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% → 36.8% on the same…",
+     "text": "! F044-2 · ASK · 12 Dec · The approved frames drop the lab queue's \"Running\" pill from the status…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F044-1 · ASK · 12 Dec · releases/044.json leaves \"ui\" null although the brief says \"Approved UI…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F043-1 · ASK · 12 Dec · The Breakaway probe's Stamina loss (overStamina 1, sim-only) breaks the…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% →…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider)…",
+     "text": "! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then refuses. E.options…",
      "indent": 1,
      "mark": "ask"
     }
@@ -131,12 +151,17 @@
      "mark": null
     },
     {
+     "text": "044 Status board · PR #131 · Draft · checks running · not reviewed",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "Ready to start",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "044 Status board",
+     "text": "none",
      "indent": 2,
      "mark": null
     },
@@ -192,6 +217,11 @@
     },
     {
      "text": "FF UI v4.00.01 - Status board · Status page redesign, Trends tab first (targets and good zones) · opened 11 Dec",
+     "indent": 2,
+     "mark": null
+    },
+    {
+     "text": "FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec",
      "indent": 2,
      "mark": null
     },
@@ -252,7 +282,7 @@
   }
  },
  "schema": 2,
- "updatedText": "12 Dec 2026, 8:34 am ET",
+ "updatedText": "12 Dec 2026, 8:42 am ET",
  "main": {
   "game": "v4.01.00",
   "build": 37,
@@ -262,11 +292,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear · lab using 3 of 20",
+  "text": "Queue: clear · lab using 1 of 20",
   "mark": null,
   "jobsWaiting": 0,
   "oldestWaitMin": 0,
-  "labUsing": 3
+  "labUsing": 1
  },
  "nightly": {
   "state": "pass",
@@ -306,17 +336,25 @@
     "waitsOn": null,
     "size": "YY",
     "play": "https://productofdefiance.github.io/Flagfall/pr/129/"
-   }
-  ],
-  "waiting": [
+   },
    {
     "brief": "044",
     "name": "Status board",
+    "pr": 131,
+    "draft": true,
+    "checks": "running",
+    "review": null,
+    "sync": null,
+    "release": null,
+    "state": "running",
+    "version": null,
+    "next": null,
     "waitsOn": null,
-    "ready": true,
-    "stated": true
+    "size": "none",
+    "play": "https://productofdefiance.github.io/Flagfall/pr/131/"
    }
   ],
+  "waiting": [],
   "merged": [
    {
     "brief": "041",
@@ -407,6 +445,38 @@
  "resultsMore": 0,
  "flags": [
   {
+   "name": "F044-4",
+   "status": "OPEN",
+   "date": "12 Dec",
+   "issue": "F038-2 can only see a release run whose folder reached results/ with a tables/checks.csv. A release run that failed before filing its results (cancelled, or its delivery pull request never merged) doesn't mark main Broken; the checks workflow on main still does. Recommendation: accept for now; a…",
+   "issueFull": "F038-2 can only see a release run whose folder reached results/ with a tables/checks.csv. A release run that failed before filing its results (cancelled, or its delivery pull request never merged) doesn't mark main Broken; the checks workflow on main still does. Recommendation: accept for now; a later lab build can file a stub folder for a failed release run.",
+   "next": "Next lab build that touches release-run delivery"
+  },
+  {
+   "name": "F044-3",
+   "status": "ASK",
+   "date": "12 Dec",
+   "issue": "BOARD.md's TRENDS lines now read the three indicators (\"5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.7 s Within\") instead of the old measure list, so a design chat reading BOARD.md sees the same verdicts as the Trends tab. Beyond the brief's \"BOARD.md's order\"…",
+   "issueFull": "BOARD.md's TRENDS lines now read the three indicators (\"5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.7 s Within\") instead of the old measure list, so a design chat reading BOARD.md sees the same verdicts as the Trends tab. Beyond the brief's \"BOARD.md's order\". Recommendation: keep; revert is one function (boardLines in trends.js).",
+   "next": "The Editor"
+  },
+  {
+   "name": "F044-2",
+   "status": "ASK",
+   "date": "12 Dec",
+   "issue": "The approved frames drop the lab queue's \"Running\" pill from the status line; the Queue cell now reads only \"Queue: N waiting · …\" or \"Queue clear\". A run that is in progress shows in Builds and Other runs, not on the status line. Built as the frames show. Recommendation: keep it as built; the…",
+   "issueFull": "The approved frames drop the lab queue's \"Running\" pill from the status line; the Queue cell now reads only \"Queue: N waiting · …\" or \"Queue clear\". A run that is in progress shows in Builds and Other runs, not on the status line. Built as the frames show. Recommendation: keep it as built; the Needs you list is the place for anything that blocks the Editor.",
+   "next": "The Editor"
+  },
+  {
+   "name": "F044-1",
+   "status": "ASK",
+   "date": "12 Dec",
+   "issue": "releases/044.json leaves \"ui\" null although the brief says \"Approved UI v11\". The version table's UI column has so far named the game screen's UI (v8 Game start, v9 Bot thinking, v10 Attack UI); a none brief adds no version row, so \"v11\" would first appear on whatever build bumps next and read as a…",
+   "issueFull": "releases/044.json leaves \"ui\" null although the brief says \"Approved UI v11\". The version table's UI column has so far named the game screen's UI (v8 Game start, v9 Bot thinking, v10 Attack UI); a none brief adds no version row, so \"v11\" would first appear on whatever build bumps next and read as a game UI change that never happened. Recommendation: keep the UI column for the game screen and leave 044's null; if the Editor wants the status board's approvals counted there, a one-line follow-up (releases/044-2.json, bump none, \"ui\": \"v11\") adds it.",
+   "next": "The Editor"
+  },
+  {
    "name": "F043-1",
    "status": "ASK",
    "date": "12 Dec",
@@ -457,6 +527,12 @@
     "name": "FF UI v4.00.01 - Status board",
     "subject": "Status page redesign, Trends tab first (targets and good zones)",
     "opened": "11 Dec",
+    "stale": false
+   },
+   {
+    "name": "FF Bot v4.01.00 -",
+    "subject": "brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit",
+    "opened": "12 Dec",
     "stale": false
    }
   ],
@@ -9989,9 +10065,9 @@
   "unread": []
  },
  "tiles": {
-  "building": 2,
-  "flagsAsk": 2,
-  "flagsNewest": "F043-1",
+  "building": 3,
+  "flagsAsk": 5,
+  "flagsNewest": "F044-3",
   "flagsMoreAsk": 0,
   "flagsMoreOpen": 0
  }
