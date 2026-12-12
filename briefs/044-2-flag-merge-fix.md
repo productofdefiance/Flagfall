@@ -56,4 +56,4 @@ None beyond merging. The test pull requests in step 3 prove it. If one of them w
 - **Live proof (step 3):** STEP3
 - **Known gaps:** a YAML parser can't catch GitHub-only mistakes (a misspelt key like `runs_on`, a bad expression). Those still show up only when GitHub runs the file.
 - **Flags closed / opened:** none.
-- **Pull request:** PR_LINK
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/134 (branch `claude/epic-franklin-5g2fn6`)
