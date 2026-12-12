@@ -1,6 +1,6 @@
 // The Editor's own games through the lab's measures (Brief 016).
 // node sims/lab/record.js <record.json> [more.json ...] [--out <file.csv>] [--board <board folder>]
-// A record is what the Matches screen copies ("Copy match record for Claude", app.js recordText): rule set, options,
+// A record is what the Matches screen copies ("Copy match record for Claude", board/app/matches.js recordText): rule set, options,
 // brains, actions (with their dice) and result. Each record is replayed action by action through every lab measure
 // (timing left blank: human turns have no thinking time) and printed as one games.csv-shaped row. A record whose
 // actions don't replay, or replay to a different result than it saved, is reported and skipped, never guessed.

@@ -200,7 +200,7 @@ ok(E.turnLimitFor(V38, 5) === 25 && E.turnLimitFor(V38, 7) === 35, "v3.8: 25 tur
 
 // ---- No board code uses the legacy field's exports or a fixed hex name ----
 { const fs = require("fs");
-  for (const f of ["bot.js", "brain.js", "app.js", "ui.js", "watch.js"]) {
+  for (const f of ["bot.js", "brain.js", ...fs.readdirSync(path.join(__dirname, "..", "app")).filter((f) => f.endsWith(".js")).sort().map((f) => "app/" + f), "ui.js", "watch.js"]) {   // board/app/: the screen code (Brief 045)
     const src = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
     const legacy = src.match(/\bE\.(dist|FLAG|CELLS|CELLSET|NBRS|GOAL|COLS|NCOL|NROW|parse|geo|homeOf|arcOf|hexBehind|lineBetween|flagBetween)\b/g);
     ok(!legacy, `${f}: no legacy field export (${legacy})`);

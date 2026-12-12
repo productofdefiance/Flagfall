@@ -1,7 +1,7 @@
 /* Flagfall Arena — UI v2 wording and screen logic (Brief 009). No drawing, no rules.
    Everything here reads the engine's state and preview output and turns it into words and numbers the board shows:
    the attack preview (face-off stats, outcome bar, the key), the unit card's ability text, and say() for engine text.
-   It never works a number out itself: every value comes from engine.js (pitfall 1). Kept apart from app.js so the
+   It never works a number out itself: every value comes from engine.js (pitfall 1). Kept apart from board/app/ so the
    tests can check it in Node. */
 (function (root) {
   "use strict";
