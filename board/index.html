@@ -145,6 +145,11 @@ h3 { margin: 0 0 8px; font: 700 17px/1.1 var(--display); text-transform: upperca
 body.turned { transform: rotate(180deg); }
 #fieldscroll.panx { }
 #view-play.log-open #namesbtn, #view-play.log-open #zoombtn { display: none; }
+/* Brief 042: the hex size readout (Settings → FIELD → Hex size, this phone only). Top left of the field, under the
+   corner button (Options on a phone, the log on desktop), so it never meets the turn tag or the "more field" chip;
+   under the sheet, scrim and log (z 5 to 8). */
+#hexpill { position: absolute; left: 8px; top: 88px; z-index: 4; border: 0; margin: 0; padding: 5px 9px; border-radius: 11px; background: rgba(31,36,33,.72); color: #fff; font: 600 12px/1.2 var(--num); white-space: nowrap; cursor: pointer; }
+#hexpill[hidden] { display: none; }
 #view-play.log-open #menubtn { z-index: 6; }   /* F018-1: Options stays reachable over the log */
 #unitbar { grid-row: 3; grid-column: 1; background: var(--card); border-top: 1px solid var(--line); padding: 10px 14px; display: flex; align-items: center; gap: 12px; min-height: 66px; }
 .ub-name { font: 700 18px/1 var(--display); letter-spacing: .02em; }
@@ -658,6 +663,7 @@ table.data td.desc { white-space: normal; color: var(--muted); font-size: 13px; 
     <button type="button" class="fbtn" id="menubtn" data-act="options" aria-label="Options" aria-haspopup="menu" aria-expanded="false"></button>
     <button type="button" class="iconbtn" id="namesbtn" aria-label="Show hex names" aria-pressed="false"></button>
     <button type="button" class="fbtn" id="zoombtn" aria-label="Zoom in"></button>
+    <button type="button" id="hexpill" aria-label="Hex size readout: tap to copy" hidden></button>
     <section id="logview" hidden aria-label="Match log"></section>
     <button type="button" class="fbtn" id="logbtn" data-act="log" aria-label="Show match log"></button>
     <div id="edgetag" class="edgetag up" role="status" aria-live="polite" aria-hidden="true"></div>
