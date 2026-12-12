@@ -1,15 +1,15 @@
-STATUS · updated 12 Dec 2026, 3:26 pm ET
+STATUS · updated 12 Dec 2026, 3:27 pm ET
 
 NEEDS YOU · 4
-  1. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
-  2. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2
-  3. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1
-  4. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…
+  1. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a cliff… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
+  2. F043-2 · 12 Dec · Missing setting: fort defence acts too late. model.fortBrace and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2
+  3. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then refuses. · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1
+  4. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00 (opened 6 Dec). Your move…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.01.01 · Build 38 · Rules v3.12 · Brain 11
-  Building: 043 → YY · would be v4.02.00 if merged next; 044-2 → none · no version
+  Building: 043 → YY · would be v4.02.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
@@ -29,17 +29,16 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under
 
 FLAGS (open, newest first)
-    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose…
-  ! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still…
+    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached…
+  ! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and…
   ! F043-2 · ASK · 12 Dec · Missing setting: fort defence acts too late…
-    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn…
-  ! F012-2-1 · ASK · 11 Dec · The engine lists a rider's own hex as a move…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…
+    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more…
+  ! F012-2-1 · ASK · 11 Dec · The engine lists a rider's own hex as a move it then…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
 
 BUILDS
   Building
     043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed
-    044-2 Flag merge fix · PR #135 · Ready · checks running · not reviewed
   Ready to start
     none
   Waiting
