@@ -1,0 +1,67 @@
+# Flags that close themselves (Brief 044, decided by the Editor, 12 Dec).
+# A pull request into main that changes only FLAGS.md or flags/*.md, from a branch in this repository and not a Draft,
+# gets GitHub's auto-merge turned on, with the lab results' method and key (sims/lab/deliver.sh: squash, LAB_TOKEN).
+# GitHub merges it once the required checks pass; nothing here merges directly or skips a check.
+# - Any other file: no auto-merge; it waits for the Editor as before. If a flag-only pull request later gains another
+#   file, its auto-merge is turned off again.
+# - With the lab's key (LAB_TOKEN) the merge counts as the Editor's, so it starts the status board workflow at once;
+#   with the workflow's own token it starts nothing, and the board catches up on its hourly run.
+# - Lab results branches (lab/…) are never touched. The guard is main's own sims/status/flag_guard.js.
+name: flags merge themselves
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  guard:
+    name: flag-only pull request → auto-merge
+    # Never a Draft, never a fork (a fork's token is read-only, and its branch isn't ours).
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: flag-automerge-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    steps:
+      # Always main's guard, whatever the pull request changes.
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: sims/status
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Which files, and is it flags only?
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > pr.json
+          echo "[" > files.json
+          for page in $(seq 1 30); do
+            chunk=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100&page=$page")
+            [ "$page" -gt 1 ] && echo "," >> files.json
+            echo "$chunk" >> files.json
+            [ "$(echo "$chunk" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).length))')" -lt 100 ] && break
+          done
+          echo "]" >> files.json
+          node sims/status/flag_guard.js pr.json files.json | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+      - name: Turn on auto-merge (GitHub merges once the required checks pass)
+        if: steps.guard.outputs.action == 'enable'
+        env:
+          GH_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --squash || echo "::warning::Auto-merge isn't available: turn on Settings → General → Allow auto-merge. The pull request waits for a click."
+      - name: Turn auto-merge off (it changes more than flags now)
+        if: steps.guard.outputs.action == 'disable'
+        env:
+          GH_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --disable-auto

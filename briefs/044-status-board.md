@@ -176,11 +176,36 @@ n/a.
 *Filled in by Claude Code.*
 
 - **What's in:**
+  - **Status tab** (frames 01, 02): status line (On main with brain name, Nightly checks, Lab queue), **Needs you** (main broken, builds to review, builds to merge, flags asking a question newest first, stale chats as one row, the Dev Handover link last; count in the heading; one line when empty), Builds (Building, Ready to start, Waiting, Merged · last 3), Chats (closed ones folded), **Results** (latest release run, the three indicators for 5v5/7v7/9v9/13v13, Other runs), Open flags as links (ASK/DECIDE rows live in Needs you only), Key (Broken, Needs sync and Ready to merge only when on screen). Desktop and phone orders as the brief lists.
+  - **Trends tab** (frames 03, 04): top strip (latest version, key, stretch note), three indicator cards with a 300 px panel and a chart of every release run (zone band, dashed target, red ceiling, new rule set / brain markers, latest column), hover/tap card with every format sorted high to low and "New here", arrow keys/Home/End/Esc, then Minor data points (four plain tables, version picker, tap a row for what it counts, average turn with "/ 25").
+  - **Verdicts**: stalls and fairness judged on the pooled share of the version's stretch (same rule set and brain, its own release runs up to it), bot speed on the slowest turn ≤ 10 s and median ≤ 3 s. Every pill carries an icon and a word, plus a hidden full label for screen readers. Targets live in `sims/status/targets.json` only.
+  - **012 / 012-2 names**: brief numbers read with their follow-up suffix (`012-2-…` is 012-2, not 012), so Merged reads "041 Arc empty centre · 012-3 Rides trace their route · 012-2 Cavalry follow ups" on the live board.
+  - **F038-2**: main shows Broken (status line, Needs you row 1, BOARD.md VERSION) when the checks workflow failed on main's head **or** the newest release run on main has a failing `tables/checks.csv`; the reason names which.
+  - **BOARD.md**: NEEDS YOU first, then the old sections; stays under 4,096 bytes (live: 4,042 bytes; a 30-question fixture still fits by folding).
+  - **Flags close themselves**: `.github/workflows/flag-automerge.yml` with main's own guard `sims/status/flag_guard.js`. Only FLAGS.md / flags/*.md (added or modified), branch in this repository, not a Draft → `gh pr merge --auto --squash` (the lab's method). Never merges directly, never skips a check, never touches a Draft or a `lab/` branch.
 - **Anything beyond the brief, and why:**
+  - BOARD.md's TRENDS lines show the three indicator verdicts instead of the old measure list, so a design chat reads the same verdicts as the page (F044-3).
+  - If a flag-only pull request later gains another file, the workflow turns its auto-merge off again, so a code push can't ride an earlier "flags only" decision. This is the brief's "any other file means no auto-merge", applied to later pushes.
+  - Flag holder measures (left flag, lost after leaving, fell while off) added to the trend rows from the existing `hs_*` columns (no lab measure key changed), stored at 6 decimals so the page's 0.1% doesn't round twice.
+  - BOARD.md FLAGS dates now read "11 Dec" for flags written with ISO dates (F012-2-1 showed "2026-12-11").
+  - Removed `sims/status/fixtures/status-tab-036.html`: the old Status tab's byte-for-byte fixture, which the redesign replaces (nothing reads it now).
+- **Report back:**
+  - **Screenshots** (live data, 12 Dec 8:41 am ET), beside frames 01–04: `briefs/img/044/report/desk-status.png` (01), `phone-status.png` (02), `desk-trends.png` (03), `phone-trends.png` (04), plus the hover card `hover-desk.png` and the phone tap card `hover-phone.png`. Layout, order, words and colours match the frames; numbers differ only where the live data moved (e.g. lab using 2 of 20).
+  - **Needs you vs the live board** (8:41 am ET): 1. Review 042 Hex size readout (play pr/127); 2. F043-1 · 12 Dec (flags/043.md on 043's branch); 3. F012-2-1 · 11 Dec (flags/012-2.md on main); 4. 2 chats look stale (FF UI v3.17.00, FF Rules v3.25.00); then the Dev Handover link. Checked against the open pull requests (#127 Ready, not reviewed; #129 Draft) and the ASK rows on main and in open pull requests: nothing missing, nothing extra. Main is not broken (checks pass, v4.01.00 release checks pass).
+  - **Merged list**: 041 Arc empty centre (v4.01.00), 012-3 Rides trace their route (v4.00.02), 012-2 Cavalry follow ups (v4.00.01), each under its own name. 012 itself has scrolled off the last 3; a fixture with branches 012, 012-2, 012-3 checks all three names (`test_board.js`, "044:" checks).
+  - **Key and refresh**: the workflow uses `LAB_TOKEN` where it exists, else the workflow's own token. The lab key is in use today: lab result pull request #128 was opened and auto-merged under the owner's account, not GitHub's bot (the secrets list itself can't be read from a Code session). So a flag-only merge counts as the Editor's push to main and **starts the status board workflow at once**. If the key is ever removed or expires, the merge still happens but starts nothing, and the board catches up on its **hourly** run (minute 41).
 - **Checks run and results (paste regression hashes):**
+  - `node tools/stamp-version.js --local`, `node tools/run-tests.js --check` (65 test files declare how they run), `node tools/run-tests.js --level quick`: QUICK_RESULT.
+  - New and changed checks: `test_board.js` (all pass, incl. 012/012-2/012-3, F038-2, Needs you order, crowded BOARD.md), `test_trends.js`, `test_page.js`, new `test_page_browser.js` (Playwright at 1280 and 393 px: no errors, no sideways scroll, card orders, hover anywhere in a column, arrow keys keep focus, Esc, picker, phone tap opens and closes, no phone marker labels), new `test_flag_guard.js` (only flags/041.md qualifies; plus CLAUDE.md doesn't; Draft, fork, other base, lab branch, deleted/renamed flag file don't; a later code file turns auto-merge off).
+  - **Game untouched**: no file under `board/` or `sims/lab/` changed. `regress_engine.js` on this branch's board and on main's: REGRESS_RESULT
 - **Baseline table (rule changes only):** n/a
 - **Bot minimum (met / not met, with numbers):** n/a
 - **Settings review (brain builds only):** n/a
+- **Skipped:** no simulations and no release run (no game file changed, so the game key is the same as main's); the full release/night test levels (quick level run instead; the board-only browser test runs in `checks`).
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - A release run that failed before its folder reached `results/` can't mark main Broken (F044-4); the checks workflow on main still does.
+  - On an absurd board (dozens of open questions), BOARD.md drops the lower sections and folds Needs you ("+N more on the status page") to stay under 4,096 bytes; the page shows everything.
+  - The Dev Handover's questions can't be counted (the page can't read it), so they're a link at the end of Needs you, not numbered rows.
+  - The auto-merge only works while Settings → General → Allow auto-merge stays on (it is on today); if it's turned off, the workflow warns and the pull request waits for a click.
+- **Flags closed / opened:** none closed. Opened in `flags/044.md`: F044-1 (ASK, UI column for "Approved UI v11"), F044-2 (ASK, queue's Running pill dropped as the frames show), F044-3 (ASK, BOARD.md TRENDS shows the indicators), F044-4 (OPEN, release runs that never filed results).
+- **Pull request:** PR_LINK (branch `claude/epic-franklin-5g2fn6`)
