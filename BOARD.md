@@ -1,12 +1,12 @@
-STATUS · updated 11 Dec 2026, 10:53 pm ET
+STATUS · updated 12 Dec 2026, 3:45 am ET
 
 VERSION
-  On main: v4.00.02 · Build 36 · Rules v3.11 · brain11
-  Building: 041 → YY · would be v4.01.00 if merged next
+  On main: v4.01.00 · Build 37 · Rules v3.12 · brain11
+  Building: none
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: clear
+  Queue: clear · lab using 1 of 20
   same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
   release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
   release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec
@@ -35,15 +35,15 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    041 Arc empty centre · PR #120 · Ready · checks pass · not reviewed
+    none
   Ready to start
     042 Hex size readout
   Waiting
     none
   Merged (last 3)
+    041 Arc empty centre · v4.01.00 · 12 Dec
     012-3 Rides trace their route · v4.00.02 · 11 Dec
     012-2 Cavalry follow-ups · v4.00.01 · 11 Dec
-    012 2 cavalry follow ups · v4.00.00 · 11 Dec
 
 CHATS
   Open
