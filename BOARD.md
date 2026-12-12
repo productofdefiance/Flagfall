@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 9:08 am ET
+STATUS · updated 12 Dec 2026, 9:10 am ET
 
 VERSION
   On main: v4.01.00 · Build 37 · Rules v3.12 · brain11
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: 6 jobs waiting, oldest 20 min · lab using 5 of 20
+  Queue: clear · lab using 6 of 20
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
   same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
@@ -32,7 +32,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     042 Hex size readout · PR #127 · Ready · checks pass · not reviewed
-    043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed
+    043 Cavalry tuning · PR #129 · Draft · checks running · not reviewed
     044 Status board · PR #131 · Ready · checks pass · not reviewed
   Ready to start
     none
