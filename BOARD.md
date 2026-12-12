@@ -1,11 +1,12 @@
-STATUS · updated 12 Dec 2026, 4:36 pm ET
+STATUS · updated 12 Dec 2026, 5:20 pm ET
 
-NEEDS YOU · 5
-  1. F045-1 · 12 Dec · Five code comments in game files still point readers to… · https://github.com/productofdefiance/Flagfall/blob/claude/ecstatic-pasteur-rv7bua/flags/045.md#:~:text=F045%2D1
-  2. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
-  3. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2
-  4. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1
-  5. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…
+NEEDS YOU · 6
+  1. Review 045 App split · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/137/
+  2. F045-1 · 12 Dec · Five code comments in game files still point readers to… · https://github.com/productofdefiance/Flagfall/blob/claude/ecstatic-pasteur-rv7bua/flags/045.md#:~:text=F045%2D1
+  3. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
+  4. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2
+  5. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1
+  6. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -14,7 +15,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: 5 jobs waiting, oldest 30 min · lab using 5 of 20
+  Queue: 5 jobs waiting, oldest 74 min · lab using 5 of 20
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
@@ -41,7 +42,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed
-    045 App split · PR #137 · Draft · checks running · not reviewed
+    045 App split · PR #137 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
@@ -60,5 +61,4 @@ CHATS
   Closed (last 5)
     FF Lab v4.01.00 - v4.01.01 · closed 12 Dec · 044 reviewed (merged by the Editor); brief 045 app split pushed and building…
     FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…
-    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00
 (cut to fit: the rest is on the status page)
