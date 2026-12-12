@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.01.01 | v3.12 | brain11 | v10 | 38 |
 | v4.01.00 | v3.12 | brain11 | v10 | 37 |
 | v4.00.02 | v3.11 | brain11 | v10 | 36 |
 | v4.00.01 | v3.11 | brain11 | v10 | 35 |
@@ -39,6 +40,15 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.01.01 · Build 38 — Brief 042 · Hex size readout, and Format on New game (2026-12-13)
+
+Screens only: no rule, brain or game file changes; every match plays and replays exactly as before.
+
+**What the Editor will notice**
+- **Hex size readout (a tuning tool).** In a match, Settings → FIELD → Hex size: Off (the default) or On. On shows a small dark pill at the bottom left of the field, just above the unit bar: `Hex 54 px · view 393 × 402 · ×3 · 7v7 · default` (the hex's width corner to corner, the field area, the screen's pixel ratio, the format, and the zoom: default, in, out or custom). It follows every pinch, wheel turn, zoom button, + and − key, rotation and the deployment fit. Tap it to copy the line ("Copied" for a second). Kept on this phone only: never in a match, record, link or replay.
+- **Format is the first thing on New game**, above North, with the turn limit under it (`35 turns per player.`). It works as before: 9v9 and 13v13 open Cavalry only; going back to 5v5 or 7v7 turns Cavalry only back to Open.
+- **Game settings no longer shows Format**; its note now says Format is on the New game screen. Reset still returns 7v7. The Game settings line on New game no longer lists the format.
 
 ## No game version · Build 37 — Brief 044 · Status board (2026-12-13)
 
