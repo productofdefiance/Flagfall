@@ -4,7 +4,7 @@
 //   the view, the pixel ratio, the format and the zoom state, and it follows a pinch-like zoom, the wheel and a resize;
 // - the switch (in-match Settings → FIELD → Hex size): Off on a fresh phone, remembered across a reload, never in the
 //   match, its record, the set-up or the address;
-// - the pill: never over the scoreboard, the turn tag, the field buttons, the "more field" chip, the unit bar or an
+// - the pill: at the field's bottom left, just above the unit bar; never over the scoreboard, the turn tag, the field buttons, the "more field" chips, the unit bar or an
 //   open sheet; a tap copies the line, shows "Copied" for 1 s and touches nothing on the field;
 // - Format on New game: each format chosen there plays the same match as choosing it in Game settings did (field,
 //   turn limit, Command, Cavalry only back to Open), and Game settings' Reset still returns 7v7.
@@ -42,12 +42,14 @@ const read = () => {
 const clash = () => {
   const vis = (e) => !!e && !e.hidden && getComputedStyle(e).display !== "none" && getComputedStyle(e).opacity !== "0" && e.getBoundingClientRect().width > 0;
   const p = document.getElementById("hexpill").getBoundingClientRect(), out = [];
-  for (const id of ["topbar", "edgetag", "menubtn", "logbtn", "zoombtn", "namesbtn", "edgeTop", "unitbar", "actions", "sheet"]) {
+  for (const id of ["topbar", "edgetag", "menubtn", "logbtn", "zoombtn", "namesbtn", "edgeTop", "edgeBottom", "unitbar", "actions", "sheet"]) {
     const e = document.getElementById(id); if (!vis(e) || (id === "edgetag" && e.classList.contains("up"))) continue;
     const r = e.getBoundingClientRect();
     if (p.left < r.right && r.left < p.right && p.top < r.bottom && r.top < p.bottom) out.push(id);
   }
   const fw = document.getElementById("fieldwrap").getBoundingClientRect();
+  // The Editor, 12 Dec: just above the unit bar (the field's bottom left, over the "more field below" chip's row)
+  if (Math.abs(fw.bottom - p.bottom - 46) > 0.5 || Math.abs(p.left - fw.left - 8) > 0.5) out.push(`not at the bottom left (${Math.round(fw.bottom - p.bottom)} px up)`);
   if (p.left < fw.left || p.top < fw.top || p.right > fw.right || p.bottom > fw.bottom) out.push("outside the field");
   return out;
 };

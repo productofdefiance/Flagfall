@@ -62,7 +62,7 @@ Note for the Report: the number is in CSS pixels. The same CSS size looks about 
 
 ## Report
 
-**Result.** Built as briefed, with one placement choice raised as F042-1. Screens only: no game file changed, so no release run; replay hashes identical (below). With the switch Off the play screen is byte-identical to `main` at 393 × 665 and 1440 × 900 (7v7 and 13v13).
+**Result.** Built as briefed; the pill's place was changed by the Editor after review (F042-1, closed). Screens only: no game file changed, so no release run; replay hashes identical (below). With the switch Off the play screen is byte-identical to `main` at 393 × 665 and 1440 × 900 (7v7 and 13v13).
 
 **Branch.** `claude/funny-gates-wa6nsb`, started from `brief/042-hex-size-readout` with `main` merged in (041, 012-2, 012-3 all in). Pull request #127.
 
@@ -85,7 +85,7 @@ The phone's field area is 393 × 402 in a match (the scoreboard, unit bar and ac
 - In-match Settings: a FIELD group (under ANIMATIONS, and under HOT SEAT when that shows), Hex size Off/On, Off by default, the brief's hint. Kept with `Store.local("hexSize")` on this device only; not in the match, its record, the set-up, a link or the address (tested).
 - The pill reads `Hex 54 px · view 393 × 402 · ×3 · 7v7 · default`. It is refreshed from `applyZoom()`, so pinch, wheel, the zoom button, + and −, a resize or rotation, the deployment fit and a new match all update it. A tap copies the line and shows "Copied" for 1 s; the tap doesn't reach the field (the pill has its own listener, so it doesn't even cancel a pending End turn confirm).
 - **Zoom word:** `default` whenever no zoom is chosen. The zoom button sets "no zoom" when it lands on the default view, so on a phone the button's "in" reads `default` and on desktop its "out" reads `default`; `in` and `out` show when the button lands on the other one. A pinch, the wheel or the deployment fit reads `custom`, unless it lands exactly on the in or out size.
-- **Placement (beyond the brief, F042-1):** the top-left corner also holds a button the brief doesn't mention (Options on a phone, the log on desktop, 38 to 82 px down), and the "more field" chip sits top centre. A pill at the very top would jump between three heights as turns pass. It sits at the top left just under that button (88 px down) on phone and desktop, where it never meets the turn tag, the buttons or the chip. It sits under the sheet, scrim, log and hot-seat cover, so it never covers them.
+- **Placement (F042-1, closed):** first built at the top left under the corner button (Options on a phone, the log on desktop), since a pill at the very top would have jumped between three heights. The Editor (12 Dec, after review): just above the unit preview. Now: the field's bottom left, 46 px up, on phone (directly above the unit bar) and desktop (the field's bottom left; the unit bar is in the right-hand column there). 46 px puts it just over the "more field below" chip (10 to 40 px up), which the pill would otherwise cover on a phone. It sits under the sheet, scrim, log and hot-seat cover, and under the aiming hint ("Tap a target", 52 px up, centred): while that hint shows, the hint covers part of the pill.
 
 **Part B, Format on New game.**
 - FORMAT is the first block on New game, with the Game settings control unchanged: labels `5v5 · 7v7 · 9v9 · 13v13`, the same disabled rule and hint for a rule set without mounted units. The brief writes "5v5 Blitz", but Game settings showed "5v5" and the brief also says "same labels", so I kept "5v5". The hint gives the turn limit (`35 turns per player.`, from `E.turnLimitFor`).
@@ -94,7 +94,7 @@ The phone's field area is 393 × 402 in a match (the scoreboard, unit bar and ac
 - The settings line no longer lists the format. "Different from your last game" bolding is unchanged for the rest. A game started before this build remembers a format item, which is now simply ignored.
 
 **Tests.**
-- New `board/tests/test_hexsize.js` (quick, browser), 93 checks: readout = `hexPx()` at default/in/out for all four formats at both sizes; the line's view, ratio (×2.63 at 2.625), format and zoom word; a pinch-like zoom, the wheel and a rotation update it; Off on a fresh phone, kept across a reload, never in the match, record, set-up or address; the pill clashes with nothing in play or deployment; a tap copies (clipboard read back), shows Copied for 1 s and changes nothing on the field; Off removes it; Format on New game equals the old Game settings path; Cavalry only resets; Reset gives 7v7.
+- New `board/tests/test_hexsize.js` (quick, browser), 93 checks: readout = `hexPx()` at default/in/out for all four formats at both sizes; the line's view, ratio (×2.63 at 2.625), format and zoom word; a pinch-like zoom, the wheel and a rotation update it; Off on a fresh phone, kept across a reload, never in the match, record, set-up or address; the pill sits at the field's bottom left just above the unit bar and clashes with nothing in play or deployment; a tap copies (clipboard read back), shows Copied for 1 s and changes nothing on the field; Off removes it; Format on New game equals the old Game settings path; Cavalry only resets; Reset gives 7v7.
 - `test_gamestart.js` updated for the move: six blocks on New game, FORMAT first, the settings line without the format, no Format in Game settings and the new note, Reset back to 7v7.
 - Screenshots: `briefs/img/042/build/` (`sims/shots_042.js`), phone and desktop: New game at 7v7 and 13v13, Game settings, in-match Settings Off/On, readout default/in/out/mid-pinch/Copied, 13v13 default, and the field with the readout Off.
 
@@ -105,4 +105,4 @@ The phone's field area is 393 × 402 in a match (the scoreboard, unit bar and ac
 - Off-screen compare: `sims/shots_042.js off` on a copy of the board from before the build and on this one: the play screen at 393 × 665 and 1440 × 900 (7v7 and 13v13) byte-identical.
 - No simulations: screens only, no release run (the brief says so).
 
-**Open.** F042-1 (where the pill sits), for the hands-on check.
+**Open.** Nothing.
