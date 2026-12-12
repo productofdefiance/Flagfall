@@ -45,8 +45,15 @@ None beyond merging. The test pull requests in step 3 prove it. If one of them w
 *Filled in by Claude Code.*
 
 - **What's in:**
-- **Anything beyond the brief, and why:**
+  - `.github/workflows/flag-automerge.yml`: the "turn on" and "turn off" steps are block scalars (`run: |`). Same commands, same guard, same key; nothing else in the file changed. `sims/status/flag_guard.js` untouched.
+  - `tools/test_workflows_yaml.js` (`// @test job=rules quick=yes`): parses every `.github/workflows/*.yml` and fails naming the file, line and column; also fails a file with no `on:` or `jobs:`. Carries its own proof: brief 044's broken line fails at line 9 of a small sample, the `run: |` form passes.
+  - Parser: js-yaml 4.1.0 (MIT), vendored as `tools/vendor/js-yaml.min.js` with `tools/vendor/js-yaml.LICENSE`. No network or package install at test time.
+- **Anything beyond the brief, and why:** none.
 - **Checks run and results:**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - The new check on brief 044's file (main before this fix): `FAIL flag-automerge.yml: line 61, column 122: bad indentation of a mapping entry`, the line and column the brief names. On the fixed file, and on all eight workflow files: pass. PyYAML agrees (all parse).
+  - `node tools/run-tests.js --check` (67 test files declare how they run), `test_workflows_yaml.js`, `test_flag_guard.js`, `test_tools.js`: all pass. GitHub's `checks` workflow runs the rest.
+  - Skipped locally: the quick level and the regression hashes. No game, rule or bot file changed (only a workflow file and a tools test); `checks` runs both on GitHub.
+- **Live proof (step 3):** STEP3
+- **Known gaps:** a YAML parser can't catch GitHub-only mistakes (a misspelt key like `runs_on`, a bad expression). Those still show up only when GitHub runs the file.
+- **Flags closed / opened:** none.
+- **Pull request:** PR_LINK
