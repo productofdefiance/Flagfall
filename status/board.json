@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12T14:10:34.608Z",
- "board": "STATUS · updated 12 Dec 2026, 9:10 am ET\n\nVERSION\n  On main: v4.01.00 · Build 37 · Rules v3.12 · brain11\n  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next; 044 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: clear · lab using 6 of 20\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.01.00: turn limit 31.9% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions\n  7v7 v4.01.00: turn limit 16.8% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 298 / worst 6,202 positions\n  9v9 v4.01.00: turn limit 9.2% (first version of a new stretch) · first mover 47.8% (first version of a new stretch) · bot turn median 421 / worst 7,556 positions\n  13v13 v4.01.00: turn limit 6.5% (first version of a new stretch) · first mover 29.5% (first version of a new stretch) · bot turn median 880 / worst 11.3k positions\n\nFLAGS (open, newest first)\n    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached results/ with a tables/checks.csv…\n  ! F044-3 · ASK · 12 Dec · BOARD.md's TRENDS lines now read the three indicators (\"5v5 v4.01.00: stalls 31.9% Above…\n  ! F044-2 · ASK · 12 Dec · The approved frames drop the lab queue's \"Running\" pill from the status line; the Queue…\n  ! F044-1 · ASK · 12 Dec · releases/044.json leaves \"ui\" null although the brief says \"Approved UI v11\". The version…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% → 36.8% on the same…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n  ! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider)…\n\nBUILDS\n  Building\n    042 Hex size readout · PR #127 · Ready · checks pass · not reviewed\n    043 Cavalry tuning · PR #129 · Draft · checks running · not reviewed\n    044 Status board · PR #131 · Ready · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    041 Arc empty centre · v4.01.00 · 12 Dec\n    012-3 Rides trace their route · v4.00.02 · 11 Dec\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n  Closed (last 5)\n    FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…\n    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00\n    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…\n    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n",
+ "updated": "2026-12-12T14:12:25.111Z",
+ "board": "STATUS · updated 12 Dec 2026, 9:12 am ET\n\nVERSION\n  On main: v4.01.00 · Build 37 · Rules v3.12 · brain11\n  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next; 044 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: 11 jobs waiting, oldest 1 min · lab using 5 of 20\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.01.00: turn limit 31.9% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions\n  7v7 v4.01.00: turn limit 16.8% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 298 / worst 6,202 positions\n  9v9 v4.01.00: turn limit 9.2% (first version of a new stretch) · first mover 47.8% (first version of a new stretch) · bot turn median 421 / worst 7,556 positions\n  13v13 v4.01.00: turn limit 6.5% (first version of a new stretch) · first mover 29.5% (first version of a new stretch) · bot turn median 880 / worst 11.3k positions\n\nFLAGS (open, newest first)\n    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached results/ with a…\n  ! F044-3 · ASK · 12 Dec · BOARD.md's TRENDS lines now read the three indicators (\"5v5 v4.01.00…\n  ! F044-2 · ASK · 12 Dec · The approved frames drop the lab queue's \"Running\" pill from the status…\n  ! F044-1 · ASK · 12 Dec · releases/044.json leaves \"ui\" null although the brief says \"Approved UI…\n  ! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a…\n  ! F043-2 · ASK · 12 Dec · Missing setting: fort defence acts too late. model.fortBrace and…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% →…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…\n  ! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then refuses. E.options…\n\nBUILDS\n  Building\n    042 Hex size readout · PR #127 · Ready · checks pass · not reviewed\n    043 Cavalry tuning · PR #129 · Draft · checks running · not reviewed\n    044 Status board · PR #131 · Ready · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    041 Arc empty centre · v4.01.00 · 12 Dec\n    012-3 Rides trace their route · v4.00.02 · 11 Dec\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n  Closed (last 5)\n    FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…\n    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00\n    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…\n    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: clear · lab using 6 of 20",
+     "text": "Queue: 11 jobs waiting, oldest 1 min · lab using 5 of 20",
      "indent": 1,
      "mark": null
     },
@@ -91,37 +91,47 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "  F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached results/ with a tables/checks.csv…",
+     "text": "  F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached results/ with a…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "! F044-3 · ASK · 12 Dec · BOARD.md's TRENDS lines now read the three indicators (\"5v5 v4.01.00: stalls 31.9% Above…",
+     "text": "! F044-3 · ASK · 12 Dec · BOARD.md's TRENDS lines now read the three indicators (\"5v5 v4.01.00…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F044-2 · ASK · 12 Dec · The approved frames drop the lab queue's \"Running\" pill from the status line; the Queue…",
+     "text": "! F044-2 · ASK · 12 Dec · The approved frames drop the lab queue's \"Running\" pill from the status…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F044-1 · ASK · 12 Dec · releases/044.json leaves \"ui\" null although the brief says \"Approved UI v11\". The version…",
+     "text": "! F044-1 · ASK · 12 Dec · releases/044.json leaves \"ui\" null although the brief says \"Approved UI…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% → 36.8% on the same…",
+     "text": "! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F043-2 · ASK · 12 Dec · Missing setting: fort defence acts too late. model.fortBrace and…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more often: 31.0% →…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider)…",
+     "text": "! F012-2-1 · ASK · 2026-12-11 · The engine lists a rider's own hex as a move it then refuses. E.options…",
      "indent": 1,
      "mark": "ask"
     }
@@ -273,7 +283,7 @@
   }
  },
  "schema": 2,
- "updatedText": "12 Dec 2026, 9:10 am ET",
+ "updatedText": "12 Dec 2026, 9:12 am ET",
  "main": {
   "game": "v4.01.00",
   "build": 37,
@@ -283,11 +293,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear · lab using 6 of 20",
+  "text": "Queue: 11 jobs waiting, oldest 1 min · lab using 5 of 20",
   "mark": null,
-  "jobsWaiting": 0,
-  "oldestWaitMin": 0,
-  "labUsing": 6
+  "jobsWaiting": 11,
+  "oldestWaitMin": 1,
+  "labUsing": 5
  },
  "nightly": {
   "state": "pass",
@@ -468,6 +478,22 @@
    "next": "The Editor"
   },
   {
+   "name": "F043-3",
+   "status": "ASK",
+   "date": "12 Dec",
+   "issue": "Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a cliff, not a dial. At 0 (Brain 11) and 0.5, Breakaway warm-ups lapse 33% (9v9) and 55% (13v13) of the time and Charge 31 to 36%, above 012's readings; at 0.75 lapses fall to about 11 to 25%, but the riders warm and fire three…",
+   "issueFull": "Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a cliff, not a dial. At 0 (Brain 11) and 0.5, Breakaway warm-ups lapse 33% (9v9) and 55% (13v13) of the time and Charge 31 to 36%, above 012's readings; at 0.75 lapses fall to about 11 to 25%, but the riders warm and fire three quarters fewer Breakaways (9v9 0.52 → 0.13 fired per game), and at 1 the 9v9 bar is lost (43.1%, −2.6 SE). Likely cause, not isolated: a Breakaway's ride next turn is worth (1 + units ridden over) × the target's multiplier, so a need of 1 (0.5 × breakGuess 2) passes almost every ride and 1.5 fails nearly every ride without a ride-over. Suggests replacing the threshold with the ride's own worth in the warm-up value (warm-up worth = the best ride next turn, not breakGuess), so a warm-up with a weak ride is worth less instead of nothing. Recommendation: with the \"warm only when a fire is there\" brief for every special (settings review), not alone",
+   "next": ""
+  },
+  {
+   "name": "F043-2",
+   "status": "ASK",
+   "date": "12 Dec",
+   "issue": "Missing setting: fort defence acts too late. model.fortBrace and model.fortGuard change no result at any value (5v5 and 7v7, 400 games each against Brain 11: the games are identical at 5v5 and differ by one at 7v7). At fortBrace 2 the holder braces on its last turn, yet dies on its flag just as…",
+   "issueFull": "Missing setting: fort defence acts too late. model.fortBrace and model.fortGuard change no result at any value (5v5 and 7v7, 400 games each against Brain 11: the games are identical at 5v5 and differ by one at 7v7). At fortBrace 2 the holder braces on its last turn, yet dies on its flag just as often (5v5 0.35 per game, now 0.225 of them braced). Both read only when the enemy could finish the flag next turn; by then 1 to 3 enemies are already next to the holder and no brace or late guard saves it (F040-3's 160-game sample). Suggests a setting that starts guarding earlier, e.g. fortWatch: keep up to 2 friends within 2 hexes of the holder while any enemy is within N hexes of our flag, or while our pool is below N. Harder to prove than a \"no effect\" reading. Recommendation: a later brain brief with that setting, screened at 5v5 and 7v7 against fort deaths (fort_deaths)",
+   "next": ""
+  },
+  {
    "name": "F041-1",
    "status": "OPEN",
    "date": "11 Dec",
@@ -482,14 +508,6 @@
    "issue": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it…",
    "issueFull": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it lapse. A stricter line-up check still gave 0 in 60 local 7v7 games",
    "next": "Has a home, no answer needed now (the Editor, 20 Nov): decide after Cavalry (brief 012), when Anti-Cavalry has its real targets. Count Skewer firings in brief 012's runs, then choose. Code's options: Not a bot problem. Recommended: in a later preset, give Skewer a reason to fire alone: for example ×1.5 on the first hit (as Bullseye), or a second hit on any enemy next to the first target, not only one directly behind. The Editor picks"
-  },
-  {
-   "name": "F012-2-1",
-   "status": "ASK",
-   "date": "2026-12-11",
-   "issue": "The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider) lists a rider's start hex when it starts in an enemy zone or beside a live spear (the search walks out and back in); a move there is refused (\"has no route\"). This build hides it on the screen only (item 4, F6)…",
-   "issueFull": "The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider) lists a rider's start hex when it starts in an enemy zone or beside a live spear (the search walks out and back in); a move there is refused (\"has no route\"). This build hides it on the screen only (item 4, F6). Brain 11 never chose it in 12 session games (9v9 and 13v13, 0 such moves, 0 refused actions), but a bot that picks \"the move hex nearest X\" could pick it and lose its turn. Fixing it in the engine is a change to E.options, so it needs the hash check, not this ZZ build. Recommendation: fix it in the engine with 041 or the Cavalry tuning round, and show the hashes are unchanged.",
-   "next": "Chat"
   }
  ],
  "chats": {
@@ -10043,9 +10061,9 @@
  },
  "tiles": {
   "building": 3,
-  "flagsAsk": 4,
+  "flagsAsk": 6,
   "flagsNewest": "F044-3",
-  "flagsMoreAsk": 0,
+  "flagsMoreAsk": 1,
   "flagsMoreOpen": 0
  }
 }
