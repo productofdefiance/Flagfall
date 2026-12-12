@@ -452,6 +452,10 @@
   /** Brief 041: does this brain use Arc Hit's hex centres (model.arcEmpty) on a rule set that has them (v3.12)? Every
       older rule set, and a brain without the setting, plays exactly as before. */
   const arcEmptyOn = (st, B) => !!(B && B.model && B.model.arcEmpty && st.rs.switches && st.rs.switches.arcEmptyCentre);
+  /** Brief 043 (model.arcPair, F041-1): the weight of a hex-centre pair in specMult's Arc Hit estimate, when this brain
+      uses hex centres on this rule set (arcEmptyOn); null otherwise. Brains without the setting weigh it 0.5, as before. */
+  const pairWeight = (W) => (W && W.arcPair !== undefined ? W.arcPair : 0.5);
+  const arcPairOn = (st, B) => (arcEmptyOn(st, B) ? pairWeight(B.model) : null);
   /** Brief 041: friends of `u` that one hex-centred Arc Hit could catch with it. The two sides of an arc are two hexes
       apart with two hexes next to both: the centre and the Heavy Melee's own hex. So: a friend two hexes away, off the
       straight line, where neither of those two hexes is a flag hex or holds u's side (one is the centre, the other where
@@ -476,8 +480,10 @@
     if (cv && kind === "breakaway") return cv.breakGuess || 1; // and a Breakaway's on what it rides over
     const n = (st.rs.specials && st.rs.specials[kind]) || {};
     const near = E.alive(st).filter((f) => f.team === u.team && f !== u && E.fieldOf(st).dist(f.hex, u.hex) === 1).length;
-    // Brief 041 (ae: arcEmptyOn): on v3.12 a hex centre also catches `u` with a friend two hexes away (one extra hit at most)
-    if (kind === "arcHit") return n.mult * (1 + 0.5 * Math.min(2, ae ? Math.max(near, Math.min(1, arcPairs(st, u))) : near));
+    // Brief 041 (ae: arcEmptyOn): on v3.12 a hex centre also catches `u` with a friend two hexes away (one extra hit at most).
+    // Brief 043: ae is the pair's weight (model.arcPair; true reads as 0.5), split from a friend next to `u` (0.5 each, up
+    // to 2). At 0.5 this is Brief 041's 0.5 x min(2, max(near, min(1, pairs))) exactly.
+    if (kind === "arcHit") { const nb = 0.5 * Math.min(2, near); return n.mult * (1 + (ae ? Math.max(nb, (ae === true ? 0.5 : ae) * Math.min(1, arcPairs(st, u))) : nb)); }
     if (kind === "pickOff") return Math.max(n.floor !== undefined ? n.floor : 1, n.mult - (n.lessPerFriend || 0) * near);
     if (kind === "skewer") return n.first + (near ? n.behind / 2 : 0);   // a second hit only if a friend of `u` could stand behind it
     return n.mult || 1;
@@ -509,11 +515,85 @@
       const d0 = E.fieldOf(st).dist(u.hex, e.hex), kind = E.specialOf(st, u);
       if (d0 > steps + reachNext(st, u) - (W.warmSlack || 0)) continue;
       if (kind === "javelin" && steps === 0 && d0 < 2) continue;
-      const d = expectedHit(st, u, e), ds = specHit(st, u, e, cv, !!(W.arcEmpty && st.rs.switches.arcEmptyCentre)), hp = E.effHp(st, e);
+      const d = expectedHit(st, u, e), ds = specHit(st, u, e, cv, W.arcEmpty && st.rs.switches.arcEmptyCentre ? pairWeight(W) : null), hp = E.effHp(st, e);
       // extra HP taken over a normal hit, plus a unit's worth (in HP terms) when only the special removes it
       best = Math.max(best, Math.min(ds, hp) - Math.min(d, hp) + (ds >= hp && d < hp ? W.unit / (W.hp || 1) : 0));
     }
+    // Brief 043 (cav.warmRide, F012-7): a rider's warm-up is worth nothing unless its best ride next turn, from where it
+    // stands, is worth at least warmRide x its guess. 0 (Brain 11) skips the check.
+    if (best > 0 && cv && cv.warmRide) {
+      const kind = E.specialOf(st, u), need = kind === "charge" ? cv.warmRide * (cv.chargeGuess || 1) : kind === "breakaway" ? cv.warmRide * (cv.breakGuess || 1) : 0;
+      if (need && rideNext5(st, u, need) < need - 1e-9) return 0;
+    }
     return best;
+  }
+  /** Brief 043 (cav.warmRide): the best ride `u` could make next turn from the hex it stands on, with the enemy where
+      they stand now, as `u` will start that turn (next turn's Stamina, its side's full Command, charged). In the guess's
+      units: a Charge's multiplier (chargeRides), a Breakaway's hits (the strike plus the enemies ridden over, each x the
+      special's mult; the same taps rideCands5 tries). Stops once `need` is met. No plan search: it adds no positions. */
+  const rideMemo = new Map();
+  function rideNext5(st, u, need) {
+    const kind = E.specialOf(st, u);
+    const key = kind + "|" + u.uid + "|" + u.hex + "|" + E.nextStamina(st, u) + "|" + E.alive(st).map((x) => x.uid + ":" + x.hex + ":" + x.hp + (x.braced ? "b" : "")).join(",");
+    if (rideMemo.has(key)) return rideMemo.get(key);
+    const s = E.cloneLite(st), su = E.unitByUid(s, u.uid), G = E.fieldOf(s), g = s.rs.game;
+    s.toMove = u.team; s.cmd = E.commandFor(st, u.team, "full");
+    Object.assign(su, { stam: E.nextStamina(st, u), sp: "charged", braced: false, done: false, moved: 0, zmode: null, tackled: false, evadeFrom: null, evadeMoved: false, spearTaken: false, speared: null, attackedThis: false });
+    let best = 0;
+    if (kind === "charge") {
+      for (const r of E.chargeRides(s, su)) if (!r.removed) for (const t of r.targets) best = Math.max(best, t.mult);
+    } else if (kind === "breakaway") {
+      const c = E.card(s, su), mult = ((s.rs.specials && s.rs.specials.breakaway) || {}).mult || 1;
+      const steps = Math.max(0, Math.min(E.capOf(s, su), Math.floor((Math.min(su.stam, s.cmd) - g.attackCost) / c.hexCost + 1e-9)));
+      const foes = E.alive(s).filter((e) => e.team !== su.team && !G.onFlag(e.hex)), near = (x) => G.dist(su.hex, x.hex);
+      const targets = foes.filter((t) => near(t) <= steps + 1).sort((a, b) => near(a) - near(b)).slice(0, 4);
+      const soft = foes.filter((e) => near(e) <= steps && !isMounted(E.card(s, e)) && E.card(s, e).trait !== "reach" && (E.card(s, e).range > 1 || classOf(E.card(s, e)) === "light"))
+        .sort((a, b) => near(a) - near(b)).slice(0, 3);
+      const tries = (t) => {
+        const out = [[]];
+        for (const a of soft) if (a !== t && near(a) + G.dist(a.hex, t.hex) - 1 <= steps) out.push([a.hex]);
+        for (let i = 0; i < soft.length; i++) for (let j = 0; j < soft.length; j++) {
+          const a = soft[i], b = soft[j];
+          if (i !== j && a !== t && b !== t && near(a) + G.dist(a.hex, b.hex) + G.dist(b.hex, t.hex) - 1 <= steps) out.push([a.hex, b.hex]);
+        }
+        return out;
+      };
+      outer: for (const t of targets) for (const tp of tries(t)) {
+        if ((1 + tp.length) * mult <= best + 1e-9) continue;
+        const plan = E.breakawayPlan(s, su, tp, t);
+        if (plan.why || plan.removed) continue;
+        best = Math.max(best, (1 + plan.over.length) * mult);
+        if (best >= need - 1e-9) break outer;
+      }
+    }
+    if (rideMemo.size > 20000) rideMemo.clear();
+    rideMemo.set(key, best);
+    return best;
+  }
+  /** Brief 043 (F040-3, model.fortBrace and model.fortGuard): our holder on its flag where the enemy could finish its pool
+      next turn: every enemy that could reach it (canThreaten) adds its expected hit on the holder as if unbraced, and the
+      sum reaches the pool (holder HP plus flag): the same could-finish reading as the fort flag's and siege's. Then a braced
+      holder is worth fortBrace x the pool HP its brace saves over those hits, and each friend within 2 hexes of it (up to
+      2) fortGuard x model.pull. No such threat: nothing. */
+  function fortDefence(st, team, W) {
+    const h = E.holderOf(st, team);
+    if (!h) return 0;
+    const foes = E.alive(st).filter((e) => e.team !== team && canThreaten(st, e, h.hex));
+    if (!foes.length) return 0;
+    const was = h.braced;
+    let open = 0, shut = 0;
+    try {
+      h.braced = false; for (const e of foes) open += expectedHit(st, e, h);
+      if (was && W.fortBrace) { h.braced = was; for (const e of foes) shut += expectedHit(st, e, h); }
+    } finally { h.braced = was; }
+    if (open < E.effHp(st, h) - 1e-9) return 0;
+    let v = 0;
+    if (was && W.fortBrace) v += W.fortBrace * W.hp * Math.max(0, open - shut);
+    if (W.fortGuard) {
+      const G = E.fieldOf(st), n = E.alive(st).filter((f) => f.team === team && f !== h && G.dist(f.hex, h.hex) <= 2).length;
+      v += W.fortGuard * W.pull * Math.min(2, n);
+    }
+    return v;
   }
 
   /** `foeSpecials` (v3.7): count the attackers' warmed-up specials. On for the risk to us, off for our own pressure (our
@@ -531,7 +611,7 @@
         if (!canThreaten(st, e, u.hex, sp ? reach : undefined)) continue;
         const steps = Math.max(0, E.fieldOf(st).dist(e.hex, u.hex) - reach);
         // v3.7: a warmed-up enemy special fires next turn as the engine deals it (not on a holder: no special on a flag hex)
-        opts.push({ e, u, d: sp && !E.isHolder(st, u) ? specHit(st, e, u, cavOf(st, B), arcEmptyOn(st, B)) : expectedHit(st, e, u), cost: g.attackCost + steps * ce.hexCost });
+        opts.push({ e, u, d: sp && !E.isHolder(st, u) ? specHit(st, e, u, cavOf(st, B), arcPairOn(st, B)) : expectedHit(st, e, u), cost: g.attackCost + steps * ce.hexCost });
       }
     }
     // greedy: the enemy's most valuable hit first, as long as its Command lasts
@@ -581,6 +661,7 @@
     v -= (c8 && c8.open && c8.risk !== undefined ? c8.risk : W.risk) * r;
     v += (c8 && c8.open ? c8.pressure : W.pressure) * risk5(st, foe, B);
     if (!join) v -= W.fortFlag > 0 ? fortCost(st, team, W) : W.flagDanger * Math.min(1, flagRisk(st, team, Object.assign({}, B, { weights: Object.assign({}, B.weights, { flagRisk: 1 }) })));
+    if (W.fortBrace || W.fortGuard) v += fortDefence(st, team, W);   // Brief 043 (F040-3): both 0 on Brain 11
     if (W.clock) { const near = clockNear(st, W); if (near > 0) v += W.clock * near * tiebreakOutlook(st, team); }   // Brain 6 (Brief 007): the clock
     if (c7) v += lead7Value(st, team, B, c7, r);   // Brain 7 (Brief 019)
     if (c8) v -= approach8Cost(st, team, B, c8);   // Brain 8 (Brief 022)
@@ -726,7 +807,7 @@
       // A2: the full damage of the worst warmed special that can reach it next turn (none on a flag hex)
       if (warm.length && !E.isHolder(st, u)) {
         let d = 0;
-        for (const e of warm) if (canThreaten(st, e, u.hex, reachNext(st, e))) d = Math.max(d, specHit(st, e, u, undefined, arcEmptyOn(st, B)));
+        for (const e of warm) if (canThreaten(st, e, u.hex, reachNext(st, e))) d = Math.max(d, specHit(st, e, u, undefined, arcPairOn(st, B)));
         if (d > 0) cost += c8.respect * lose(u, d);
       }
       // A3, sitting back: each hex beyond its own deploy area
@@ -1405,7 +1486,7 @@
     return beings === size ? Object.assign({}, want) : null;
   }
 
-  const api = { specMult, arcPairs, warmEdge, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
+  const api = { specMult, arcPairs, warmEdge, rideNext5, fortDefence, arcPairOn, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
     risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, cav5 };
   if (typeof module !== "undefined") module.exports = api; else root.GGBot = api;
 })(this);

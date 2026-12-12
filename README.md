@@ -73,6 +73,7 @@ node tests/test_brain8.js
 node tests/test_brain9.js
 node tests/test_brain10.js
 node tests/test_brain11.js
+node tests/test_brain12.js
 node tests/test_version.js
 node tests/test_watch.js
 node tests/test_ui.js
@@ -126,6 +127,8 @@ For a build that must not change play at all, `node tests/regress_engine.js <boa
 `test_brain9.js` checks Brain 9 (Brief 020): with victory values and the spent opening off it plays exactly as Brain 8, the five victory positions (press, hold, level, guard, off), each printing the model's reading of how the game will end, how finished games are valued, the spent opening at 5v5 Command 8, per-format settings in watch links (`brain9:tempoSecond.5=0` sets a 5v5-only value), and legal play.
 
 `test_brain11.js` checks Brain 11 (Brief 040): the fort flag (`model.fortFlag`). The brief's four positions (the holder attacks from its flag where Brain 10 steps off and loses it; it still steps out when no enemy can reach the flag; B4 joins as Brain 10; `fortFlag` 0 plays game for game as Brain 10), the fort cost's three cases, and legal play. The lab's `holder_sorties` measure counts every holder sortie on every run.
+
+`test_brain12.js` checks Brief 043's Cavalry tuning round: the four settings added to Brain 11 at values that play as before (`cav.warmRide`, `model.arcPair`, `model.fortBrace`, `model.fortGuard`), each one's test position (a rider with and without a ride next turn, the hex-centre pair at 0 and 0.5, the fort position from seed 9XUU-W3YG-CHDB turn 12), and the sim-only Pursuit probe (`game.pursuitDamagePct` 0 through a lab order's `set`: Pursuit still fires and costs 1 Stamina, with no damage; no engine change), and Brain 12 (Brain 11 with `arcPair` 0 and `trampleBrace` 0, nothing else; with Brain 11's two values written out it plays Brain 11's games). The lab's `warmups`, `fort_deaths` and `rideovers` measures count warm-ups per special, holders finished on their flag and units ridden over.
 
 `test_route.js` checks routes (Brief 017, Game Laws 2.11, rule set v3.9): each set-up in the brief and its mirror, that older rule sets still jump, that the move hexes offered don't change, the board's preview functions, and that `route()` names exactly where a move ends and what it meets on 1,000 random legal moves.
 

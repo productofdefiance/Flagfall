@@ -943,5 +943,116 @@ MEASURES.cavalry = {
   }
 };
 
+// Brief 043 (F012-7, F041-1, F028-3): warm-ups per special, per side (a_ = brain A's, b_ = brain B's), riders and foot:
+// warmed, fired, lapsed. A warm-up fires when that unit's special is fired on its next turn; it lapses when that turn
+// ends unfired (or the unit warms again instead). A warmed unit removed before its turn counts in none of fired or lapsed.
+const WU_KINDS = ["arcHit", "pickOff", "bullseye", "arrowStorm", "skewer", "javelin", "charge", "breakaway"], WU_COLS = [];
+for (const w of ["a", "b"]) for (const k of WU_KINDS) for (const x of ["warm", "fired", "lapsed"]) WU_COLS.push(`wu_${w}_${k}_${x}`);
+MEASURES.warmups = {
+  about: "Warm-ups per special (Brief 043), per side (a_ = brain A's, b_ = brain B's), every special (riders and foot): warmed, fired (on the turn after the warm-up) and lapsed (that turn ended unfired, or it warmed again instead). A warmed unit removed before it could fire counts in neither.",
+  columns: WU_COLS,
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(WU_COLS.map((k) => [k, 0])), warm = new Map();   // uid -> kind
+    const who = (t) => (t === ctx.aTeam ? "a" : "b");
+    let pend = null;
+    return {
+      before(st, c) {
+        pend = null;
+        const a = c.action;
+        if (a.type === "end") {
+          for (const x of E.alive(st)) if (x.team === st.toMove && x.sp === "charged" && warm.has(x.uid)) { o[`wu_${who(x.team)}_${warm.get(x.uid)}_lapsed`]++; warm.delete(x.uid); }
+          return;
+        }
+        const u = a.uid && E.unitByUid(st, a.uid), kind = u && E.specialOf(st, u);
+        if (kind && WU_KINDS.includes(kind) && (a.type === "warmup" || a.type === "special")) pend = { type: a.type, uid: u.uid, team: u.team, kind, again: a.type === "warmup" && warm.has(u.uid) };
+      },
+      after(st, c, r) {
+        if (!r || !r.ok || c.refusedEnd) { pend = null; return; }
+        if (pend) {
+          const col = `wu_${who(pend.team)}_${pend.kind}_`;
+          if (pend.type === "warmup") { if (pend.again) o[col + "lapsed"]++; o[col + "warm"]++; warm.set(pend.uid, pend.kind); }
+          else if (warm.has(pend.uid)) { o[col + "fired"]++; warm.delete(pend.uid); }
+        }
+        pend = null;
+        for (const uid of [...warm.keys()]) { const x = E.unitByUid(st, uid); if (!x || x.hp <= 0) warm.delete(uid); }
+      },
+      end() { return o; }
+    };
+  }
+};
+
+// Brief 043 (F040-3): fort deaths. Per side (a_ / b_, the side whose holder fell): its holder removed while on its own
+// flag, split by whether it was braced and by its friends within 2 hexes (0, 1, 2+), both read just before the action
+// that removed it (as F040-3's sample read them).
+const FD_COLS = [];
+for (const w of ["a", "b"]) { FD_COLS.push(`fd_${w}_n`); for (const b of ["braced", "open"]) for (const f of ["f0", "f1", "f2"]) FD_COLS.push(`fd_${w}_${b}_${f}`); }
+MEASURES.fort_deaths = {
+  about: "Fort deaths (Brief 043, F040-3): per side (a_ = brain A's, b_ = brain B's), its holder removed on its own flag; split by braced or open (not braced) and by friends within 2 hexes (f0, f1, f2 = 2 or more), read just before the action that removed it.",
+  columns: FD_COLS,
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(FD_COLS.map((k) => [k, 0]));
+    const who = (t) => (t === ctx.aTeam ? "a" : "b");
+    let snap = [];
+    return {
+      before(st) {
+        snap = [];
+        if (!st.rs.switches || !st.rs.switches.flagHolder) return;
+        const G = E.fieldOf(st);
+        for (const t of ["N", "S"]) {
+          const h = E.holderOf(st, t);
+          if (h) snap.push({ uid: h.uid, team: t, braced: !!h.braced, friends: E.alive(st).filter((f) => f.team === t && f !== h && G.dist(f.hex, h.hex) <= 2).length });
+        }
+      },
+      after(st, c, r) {
+        if (!r || !r.ok) return;
+        for (const x of snap) {
+          const h = E.unitByUid(st, x.uid);
+          if (!h || h.hp > 0) continue;
+          const w = who(x.team);
+          o[`fd_${w}_n`]++; o[`fd_${w}_${x.braced ? "braced" : "open"}_f${Math.min(2, x.friends)}`]++;
+        }
+        snap = [];
+      },
+      end() { return o; }
+    };
+  }
+};
+
+// Brief 043: ride-overs. Units ridden over by a Breakaway, per side of the unit ridden over (a_ / b_): how many, how many
+// were braced, and how many the ride removed.
+const RO_COLS = [];
+for (const w of ["a", "b"]) RO_COLS.push(`ro_${w}_n`, `ro_${w}_braced`, `ro_${w}_removed`);
+MEASURES.rideovers = {
+  about: "Ride-overs (Brief 043): units ridden over by a Breakaway, per side of the unit ridden over (a_ = brain A's, b_ = brain B's): how many, how many were braced, and how many the ride removed.",
+  columns: RO_COLS,
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(RO_COLS.map((k) => [k, 0]));
+    const who = (t) => (t === ctx.aTeam ? "a" : "b");
+    let pend = null;
+    return {
+      before(st, c) {
+        pend = null;
+        const a = c.action;
+        if (a.type !== "special") return;
+        const u = a.uid && E.unitByUid(st, a.uid), t = a.target && E.unitByUid(st, a.target);
+        if (!u || !t || E.specialOf(st, u) !== "breakaway") return;
+        const p = E.ridePreview(st, u, t, a);
+        if (!p) return;
+        pend = (p.hits || []).filter((h) => h.uid !== t.uid).map((h) => { const x = E.unitByUid(st, h.uid); return { uid: x.uid, team: x.team, braced: !!x.braced }; });
+      },
+      after(st, c, r) {
+        if (!r || !r.ok || !pend) { pend = null; return; }
+        for (const x of pend) {
+          const w = who(x.team), u = E.unitByUid(st, x.uid);
+          o[`ro_${w}_n`]++; if (x.braced) o[`ro_${w}_braced`]++;
+          if (!u || u.hp <= 0) o[`ro_${w}_removed`]++;
+        }
+        pend = null;
+      },
+      end() { return o; }
+    };
+  }
+};
+
 const ALWAYS = ["outcome", "timing", "stall", "lead", "alone", "victory", "sideturn", "holder_sorties"];   // sideturn: Brief 033; holder_sorties: Brief 040
 module.exports = { MEASURES, ALWAYS };

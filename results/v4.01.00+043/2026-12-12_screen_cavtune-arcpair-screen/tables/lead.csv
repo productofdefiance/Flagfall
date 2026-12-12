@@ -1,0 +1,7 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+pair0-mirror-5,400,8,N:5 S:3,16,69,105,S:54 N:51
+pair025-mirror-5,400,9,N:5 S:4,18,71,117,N:57 S:60
+pair05-mirror-5,400,10,N:5 S:5,20,81,138,N:72 S:66
+v311-mirror-5,400,9,N:5 S:4,17,68,115,N:54 S:61
+pair0-h2h-5,400,7,S:6 N:1,14,54,116,N:59 S:57
+pair025-h2h-5,400,7,S:6 N:1,14,54,118,N:57 S:61

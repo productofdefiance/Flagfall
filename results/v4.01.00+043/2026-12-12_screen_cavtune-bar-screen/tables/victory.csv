@@ -1,0 +1,13 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+bar-9,400,N:25 ended_earlier:353 S:22,0,0,0,0,125,110,0,0,0,0,0,0,110,125,S:25 ended_earlier:353 N:22,0,235,clock_win:47,416,290,256,97,353,2765,4623.5
+tb0-bar-9,400,ended_earlier:353 N:21 S:24 level:2,0,0,0,0,105,120,0,0,10,10,0,3,120,105,ended_earlier:353 S:21 N:24 level:2,0,225,clock_win:45,426,280,267,86,353,2765,4618.5
+tb025-bar-9,400,S:25 ended_earlier:351 N:22 level:2,0,0,0,0,110,125,0,0,10,10,0,3,125,110,N:25 ended_earlier:351 S:22 level:2,0,235,clock_win:47,424,278,266,85,351,2765,4618.5
+wr05-bar-9,400,ended_earlier:354 S:21 N:25,0,0,0,0,125,105,0,0,0,0,0,0,105,125,ended_earlier:354 N:21 S:25,0,230,clock_win:46,430,278,273,81,354,2765,4623.5
+wr075-bar-9,400,ended_earlier:350 S:29 level:3 N:18,0,0,0,0,90,145,5,0,15,15,0,0,145,90,ended_earlier:350 N:29 level:3 S:18,0,235,clock_win:47,413,287,251,99,350,2765,4594.5
+wr1-bar-9,400,ended_earlier:357 S:25 level:3 N:15,0,0,5,0,75,125,5,0,15,15,0,0,125,75,ended_earlier:357 N:25 level:3 S:15,0,200,clock_win:40,461,253,306,51,357,2765,4597
+bar-13,400,ended_earlier:376 level:13 S:4 N:7,0,0,0,3,35,20,10,0,65,65,4,0,20,35,ended_earlier:376 level:13 N:4 S:7,0,55,clock_win:11,397,355,215,161,376,3703,5981.5
+tb0-bar-13,400,ended_earlier:382 level:9 N:7 S:2,0,0,0,3,35,10,5,3,45,45,4,3,10,35,ended_earlier:382 level:9 S:7 N:2,0,45,clock_win:9,433,331,256,126,382,3703,5983
+tb025-bar-13,400,ended_earlier:377 N:9 level:8 S:6,0,0,0,3,45,30,5,0,40,40,8,0,30,45,ended_earlier:377 S:9 level:8 N:6,0,75,clock_win:15,424,330,248,129,377,3703,5981.5
+wr05-bar-13,400,ended_earlier:377 level:15 N:5 S:3,0,0,0,0,25,15,13,0,75,75,0,0,15,25,ended_earlier:377 level:15 S:5 N:3,0,40,clock_win:8,389,365,204,173,377,3703,5981.5
+wr075-bar-13,400,ended_earlier:377 level:10 S:8 N:5,0,0,0,0,25,40,9,0,50,50,0,0,40,25,ended_earlier:377 level:10 N:8 S:5,0,65,clock_win:13,462,292,294,83,377,3703,5910.5
+wr1-bar-13,400,ended_earlier:375 level:9 S:9 N:7,0,0,0,0,35,45,6,0,45,45,0,3,45,35,ended_earlier:375 level:9 N:9 S:7,0,80,clock_win:16,487,263,327,48,375,3703,5910.5
