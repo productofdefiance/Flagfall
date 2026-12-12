@@ -307,11 +307,7 @@
     /** Pursued (v3.11, Brief 012, 6.12): source an enemy Light Cavalry; effect: next turn game.pursuitStamina (1) down;
         once per turn. Worst case with brace tiredness: a 3-Stamina foot unit starts on 1 (the floor), Cavalry on 2.
         Second Wind never cancels it (it cancels only the unit's own brace tiredness, 3.14). */
-    pursued: { source: "enemy", worst: (st) => (sw(st, "cavalry") ? -(st.rs.game.pursuitStamina || 0) : 0) },
-    /** Ridden over (Brief 043, sim-only probe): source an enemy Breakaway riding over the unit; effect: next turn
-        specials.breakaway.overStamina down; once per turn (two rides over it in one enemy turn still cost it once). Absent
-        from every preset (worst case 0). */
-    riddenOver: { source: "enemy", worst: (st) => (sw(st, "cavalry") ? -(((st.rs.specials || {}).breakaway || {}).overStamina || 0) : 0) }
+    pursued: { source: "enemy", worst: (st) => (sw(st, "cavalry") ? -(st.rs.game.pursuitStamina || 0) : 0) }
   };
   /** The card's own Stamina, or the rule set's for a card without one. */
   const baseStamina = (st, u) => { const c = card(st, u); return c.stamina !== undefined ? c.stamina : st.rs.game.stamina; };
@@ -873,10 +869,7 @@
       detail.dodge = { flat: dg, per: div, doubled: !!(t.braced && tc.brace === "dodgeDouble" && !fortAtk) };
     }
     if (fortAtk && t.braced) detail.fort = true;
-    // Brief 043 probe (opt.braceOff: a Breakaway's ridden-over hit with specials.breakaway.overBrace 0): the target is still
-    // braced (no defender Support, its brace's own effects stand), but the shared brace reduction doesn't come off.
-    if (t.braced && opt && opt.braceOff) { parts.push("Brace: no reduction (ridden over)"); detail.braceOff = true; }
-    else if (t.braced) { v -= g.braceReduction; parts.push(`−${g.braceReduction} Brace`); detail.brace = g.braceReduction; }
+    if (t.braced) { v -= g.braceReduction; parts.push(`−${g.braceReduction} Brace`); detail.brace = g.braceReduction; }
     else if (st.rs.switches.defenderSupport && alive(st).some((a) => a.team === t.team && a !== t && fieldOf(st).dist(a.hex, t.hex) === 1)) { v -= 1; parts.push("−1 defender Support"); detail.defenderSupport = 1; }
     if (homeOf(t.team, st).has(t.hex)) {
       if (t.fk) { v -= g.keeperHomeReduction; parts.push(`−${g.keeperHomeReduction} keeper at home`); detail.home = { keeper: true, amount: g.keeperHomeReduction }; }
@@ -1089,7 +1082,7 @@
   }
   /** One special hit on `t` from `u`'s hex: the normal value without the roll, times the multiplier (6.16.3). */
   function specialHit(st, u, t, mult, opt) {
-    const b = breakdown(st, u, t, u.hex, opt && opt.reach !== undefined ? (opt.braceOff ? { reach: opt.reach, braceOff: true } : { reach: opt.reach }) : undefined);
+    const b = breakdown(st, u, t, u.hex, opt && opt.reach !== undefined ? { reach: opt.reach } : undefined);
     const dodge = opt && opt.noDodge ? 0 : b.dodge;
     let dmg = b.value * (1 - dodge / 100) * mult;
     dmg = sw(st, "halfPoints") ? half(dmg) : Math.round(dmg);
@@ -1414,11 +1407,9 @@
       const x = alive(s).find((e) => e.hex === h && e.team !== su.team);
       if (!x) return "";
       const here = su.hex; su.hex = lastEmpty;
-      const bn = specNums(s, "breakaway");   // Brief 043 probe: overBrace 0 = no brace reduction; overStamina n = n off next turn
-      const hit = specialHit(s, su, x, bn.mult || 1, bn.overBrace === 0 ? { reach: false, braceOff: true, why: `ridden over, counted from ${lastEmpty}` } : { reach: false, why: `ridden over, counted from ${lastEmpty}` });
+      const hit = specialHit(s, su, x, specNums(s, "breakaway").mult || 1, { reach: false, why: `ridden over, counted from ${lastEmpty}` });
       su.hex = here;
       hurt(s, x, hit.dmg);
-      if (bn.overStamina && x.hp > 0) addStaminaMod(s, x, { effect: "riddenOver", source: "enemy", amount: -bn.overStamina, by: su.uid });
       hit.from = lastEmpty; hits.push(hit);
       return `; rides over ${x.id} (${h}): ${hit.parts.join(", ")} = ${fmt(hit.value)}; no dice${hit.dodge ? `, Dodge ${hit.dodge}%` : ""}; ×${fmt(hit.mult)} → ${fmt(hit.dmg)} damage; ${x.id} HP ${fmt(Math.max(x.hp, 0))}` + (x.hp <= 0 ? ` — ${x.id} REMOVED` : "");
     };

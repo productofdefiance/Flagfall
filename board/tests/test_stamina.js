@@ -202,26 +202,6 @@ for (const rs of ALL) {
   // The Report prints the worst stack per card on the newest preset.
   for (const code of Object.keys(newest.cards)) { const w = worstOf(newest, code, effects); console.log(`  worst stack ${newest.id} ${code}: ${w.low} (${w.at})`); }
   if (process.argv.includes("--worst")) console.log(worst.join("\n"));
-  // Brief 043: the Breakaway probe's Ridden over (specials.breakaway.overStamina, sim-only, absent from every preset: its
-  // worst case is 0 above). With the probe's numbers set (a lab order's set=), the same combinations, every card. In play
-  // the floor must hold. Before the floor, a 3-Stamina foot unit that can be ridden over (not Anti-Cavalry or Cavalry)
-  // and has no Second Wind stacks brace, Pursued and Ridden over to 0: the floor catches it (starts on 1), which the
-  // standing floor check would fail. F043-1 asks the Editor; the probe stays sim-only meanwhile.
-  const W = require("../watch.js"), V = W.rulesFor({ rules: newest.id, set: { "specials.breakaway.overBrace": 0, "specials.breakaway.overStamina": 1 } });
-  ok(E.STAMINA_EFFECTS.riddenOver && E.STAMINA_EFFECTS.riddenOver.source === "enemy", "Ridden over (Brief 043 probe) states its source (an enemy) and its worst case");
-  ok(worstOf(newest, "HM", [["riddenOver", E.STAMINA_EFFECTS.riddenOver]]).low === E.baseStamina(E.newMatch(newest, { first: "N", lineups: { N: [], S: [] } }), { card: "HM" }), "with no probe numbers (every preset) Ridden over costs nothing");
-  const under = [];
-  for (const code of Object.keys(V.cards)) {
-    const w = worstOf(V, code, effects), st = E.newMatch(V, { first: "N", lineups: { N: [], S: [] } }), u = { card: code, braced: false };
-    const mods = effects.map(([effect, d]) => ({ effect, source: d.source, cancels: d.cancels, amount: d.worst(st, u) }));
-    ok(E.staminaWith(st, u, mods) >= E.staminaFloor(st) || E.staminaWith(st, u, mods) >= E.baseStamina(st, u), `probe ${code}: in play it still starts its turn on at least the floor (${E.staminaWith(st, u, mods)})`);
-    if (w.low < w.need) under.push(`${code} ${w.low}`);
-    console.log(`  worst stack ${newest.id} + probe ${code}: ${w.low} (${w.at})`);
-  }
-  // The check's combinations ignore which cards can be ridden over or have Second Wind, so every foot card shows 0; in
-  // play Heavy Melee, Light Melee and Heavy Ranged can reach it (LR's Second Wind cancels its brace; HA and LA are never
-  // ridden over). Riders keep 1.
-  ok(under.join(",") === "HM 0,LM 0,HR 0,LR 0,HA 0,LA 0", `probe: every foot card goes under the floor before it (${under.join(", ")}): F043-1`);
 }
 
 console.log(`${n} checks, ${fails} failures`);

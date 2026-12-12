@@ -1,7 +1,7 @@
 // @test job=brains quick=2 release=6 night=6
 // Brief 043 checks (Cavalry tuning round): the four settings added to Brain 11 at values that play as before
-// (cav.warmRide, model.arcPair, model.fortBrace, model.fortGuard), their test positions, and the sim-only Breakaway
-// probe the engine reads (specials.breakaway.overBrace and overStamina, absent from every preset).
+// (cav.warmRide, model.arcPair, model.fortBrace, model.fortGuard), their test positions, and the sim-only Pursuit probe
+// (game.pursuitDamagePct 0 through a lab order's set; no engine change).
 // node tests/test_brain12.js [games, default 2]
 const E = require("../engine.js"), Bot = require("../bot.js"), W = require("../watch.js"), rng = require("./rng.js");
 const { PRESETS } = require("../data.js"), { DEFAULT_BRAINS, BRAIN_LABELS } = require("../brain.js");
@@ -170,42 +170,41 @@ const fort = (b, g) => { const x = clone(B11); x.model.fortBrace = b; x.model.fo
   ok(Bot.fortDefence(st3, "S", fort(2, 1).model) === 0, "fort: a pool bigger than the enemy's hits next turn: no fort value");
 }
 
-// ---- The Breakaway probe (sim-only): specials.breakaway.overBrace and overStamina ----
-{ const LCN = [["LC", "LC"], ["HM", "HM"], ["HA", "HA"], ["LM", "LM"], ["LR", "LR"]];
-  const V = W.rulesFor({ rules: RS.id, set: { "specials.breakaway.overBrace": 0, "specials.breakaway.overStamina": 1 } });
-  const ride = (rs, braced) => {
-    const st = setup(rs, LCN, FIVE, { "N-LC": ["E8", 14], "S-LR": ["E9", 9], "S-HM": ["E11", 20] }, { keep: ["N-LC"] });
-    U(st, "N-LC").sp = "charged"; U(st, "S-LR").braced = braced;
-    const r = E.act(st, { type: "special", uid: "N-LC", target: "S-HM", taps: ["E9"] }, () => E.normalDie(st));
-    return { st, r, lr: U(st, "S-LR"), hm: U(st, "S-HM") };
+// ---- The Pursuit probe (sim-only, amendment of 12 Dec): game.pursuitDamagePct 0 through a lab order's set, no engine change ----
+// A Pursued unit loses only Stamina: Pursuit still fires, still marks the unit Pursued (1 Stamina down next turn), but
+// deals 0. Read through for the 0 case: nothing else reads Pursuit's damage except the bot's value of a braced Light
+// Cavalry (cav.pursuitBrace x the damage: 0 at 0, so the bot isn't taught the variant) and the unit card's wording.
+{ const LCN = [["LC", "LC"], ["HM", "HM"], ["HA", "HA"], ["LM", "LM"], ["LR", "LR"]], HCS = [["HC", "HC"], ["HM2", "HM"], ["HA", "HA"], ["LM", "LM"], ["LR", "LR"]];
+  const V = W.rulesFor({ rules: RS.id, set: { "game.pursuitDamagePct": 0 } });
+  ok(V.game.pursuitDamagePct === 0 && RS.game.pursuitDamagePct > 0 && V.game.pursuitStamina === RS.game.pursuitStamina, "Pursuit probe: set= turns Pursuit's damage to 0 and keeps its Stamina loss");
+  const step = (rs, hp) => {   // South's Light Melee steps away from North's braced Light Cavalry
+    const st = setup(rs, LCN, FIVE, { "N-LC": ["E8", 14], "S-LM": ["E9", hp] }, { first: "S" });
+    st.toMove = "S"; U(st, "N-LC").braced = true; U(st, "S-LM").stam = 3; U(st, "S-LM").moved = 0;
+    const r = E.act(st, { type: "move", uid: "S-LM", to: "E10" });
+    return { st, r, lm: U(st, "S-LM") };
   };
-  for (const rs of PRESETS) ok(!(rs.specials && rs.specials.breakaway && ("overBrace" in rs.specials.breakaway || "overStamina" in rs.specials.breakaway)), `${rs.id}: no probe numbers (absent: today's rule)`);
-  const a = ride(RS, true), b = ride(V, true), c = ride(RS, false), d = ride(V, false);
-  console.log(`  probe: braced Light Ranged ridden over: today ${9 - a.lr.hp} damage, Stamina next turn ${E.nextStamina(a.st, a.lr)}; variant ${9 - b.lr.hp} damage, Stamina ${E.nextStamina(b.st, b.lr)}`);
-  ok(a.r.ok && b.r.ok, "probe: the ride is legal under both");
-  ok(b.lr.hp === c.lr.hp && a.lr.hp > c.lr.hp, "probe overBrace 0: a braced unit ridden over takes the hit an unbraced one takes (no brace reduction); today it takes less");
-  ok(b.hm.hp === a.hm.hp, "probe: the strike is unchanged");
-  ok(E.nextStamina(b.st, b.lr) === E.nextStamina(a.st, a.lr) - 1 && E.nextStamina(d.st, d.lr) === E.nextStamina(c.st, c.lr) - 1, "probe overStamina 1: the unit ridden over starts its next turn 1 Stamina down");
-  ok(E.nextStamina(a.st, a.lr) === E.nextStamina(ride(RS, true).st, ride(RS, true).lr) && !(a.lr.staminaMods || []).length, "probe: today no Stamina is lost");
-  ok(!(U(b.st, "S-HM").staminaMods || []).length, "probe: the strike's target loses no Stamina (only units ridden over)");
-  ok(/no reduction \(ridden over\)/.test(b.st.log.map((l) => l.text).join(" ")), "probe: the log says the brace didn't reduce the ridden-over hit");
-  { // removed by the hit: nothing to lose
-    const st = setup(V, LCN, FIVE, { "N-LC": ["E8", 14], "S-LR": ["E9", 1], "S-HM": ["E11", 20] }, { keep: ["N-LC"] }); U(st, "N-LC").sp = "charged";
-    E.act(st, { type: "special", uid: "N-LC", target: "S-HM", taps: ["E9"] }, () => E.normalDie(st));
-    ok(U(st, "S-LR").hp <= 0 && !(U(st, "S-LR").staminaMods || []).length, "probe: a unit the ride removes carries no Stamina loss"); }
-  { // the preview the board and bot read matches what the ride deals
-    const st = setup(V, LCN, FIVE, { "N-LC": ["E8", 14], "S-LR": ["E9", 9], "S-HM": ["E11", 20] }, { keep: ["N-LC"] }); U(st, "N-LC").sp = "charged"; U(st, "S-LR").braced = true;
-    const p = E.ridePreview(st, U(st, "N-LC"), U(st, "S-HM"), { taps: ["E9"] });
-    ok(p && p.hits.find((x) => x.uid === "S-LR").dmg === 9 - b.lr.hp, "probe: the ride preview shows the variant's hit"); }
-  // the link: set= may add these two numbers; any other missing number is still refused
-  let err = ""; try { W.rulesFor({ rules: RS.id, set: { "specials.breakaway.overBraces": 0 } }); } catch (e) { err = e.message; }
-  ok(/has no specials.breakaway.overBraces/.test(err), "probe: set= still refuses a number the rule set doesn't have (a typo)");
-  err = ""; try { W.rulesFor({ rules: "v3.10", set: { "specials.breakaway.overBrace": 0 } }); } catch (e) { err = e.message; }
-  ok(/has no/.test(err), "probe: and refuses the probe on a rule set without Breakaway");
-  // absent numbers: a set= of today's values plays the same game as the preset (9v9)
-  const seed = W.seedFrom(rng("b12-probe", 0));
-  const h0 = W.actionsHash(play({ seed, format: "s9" }).actions), h1 = W.actionsHash(play({ seed, format: "s9", set: { "specials.breakaway.overBrace": 1, "specials.breakaway.overStamina": 0 } }).actions);
-  ok(h0 === h1, `probe: overBrace 1 and overStamina 0 play the same game as the preset (${h0} / ${h1})`);
+  const a = step(RS, 12), b = step(V, 12), c = step(RS, 1), d = step(V, 1);
+  console.log(`  Pursuit probe: today ${12 - a.lm.hp} damage, Stamina next turn ${E.nextStamina(a.st, a.lm)}; at 0: ${12 - b.lm.hp} damage, Stamina ${E.nextStamina(b.st, b.lm)}`);
+  ok(a.r.ok && b.r.ok && /pursues/.test(a.st.log.map((l) => l.text).join(" ")) && /pursues/.test(b.st.log.map((l) => l.text).join(" ")), "Pursuit probe: Pursuit fires under both");
+  ok(a.lm.hp < 12 && b.lm.hp === 12, "Pursuit probe: at 0 it deals no damage (today it does)");
+  ok(b.lm.pursuedTurn && (b.lm.staminaMods || []).some((m) => m.effect === "pursued") && E.nextStamina(b.st, b.lm) === E.nextStamina(a.st, a.lm), "Pursuit probe: at 0 the unit is still Pursued, 1 Stamina down next turn as today");
+  ok(U(b.st, "N-LC").pursuitUsed, "Pursuit probe: the Light Cavalry's Pursuit is still spent for the turn");
+  ok(c.lm.hp <= 0 && d.lm.hp === 1, "Pursuit probe: a 1-HP unit Pursuit removes today survives at 0");
+  { // a ride: a 1-HP Heavy Cavalry whose Charge line leaves a braced Light Cavalry; today the ride lists "Pursuit removes it", at 0 never
+    const ride = (rs) => { const st = setup(rs, HCS, LCN, { "N-HC": ["E8", 1], "S-LC": ["D8", 14], "S-HM": ["E12", 20] }, { keep: ["N-HC"] }); U(st, "S-LC").braced = true; U(st, "N-HC").sp = "charged"; return E.chargeRides(st, U(st, "N-HC")); };
+    const r0 = ride(RS), r1 = ride(V);
+    ok(r0.some((r) => r.removed && r.why === "Pursuit removes it on the way"), "Pursuit probe: today a 1-HP rider's ride past a braced Light Cavalry is refused (Pursuit removes it)");
+    ok(!r1.some((r) => r.removed) && r1.length >= r0.length, "Pursuit probe: at 0 no ride is refused for Pursuit");
+  }
+  { // the bot's value of a braced Light Cavalry with Pursuit ready: pursuitBrace x the damage, so 0 at 0
+    const mk = (rs) => { const st = setup(rs, LCN, FIVE, { "N-LC": ["E8", 14], "S-LM": ["E9", 12] }); U(st, "N-LC").braced = true; return st; };
+    const cv = B11.cav, M = B11.model;
+    ok(Bot.cav5(mk(RS), "N", M, cv) > Bot.cav5(mk(V), "N", M, cv) && Bot.cav5(mk(V), "N", M, Object.assign({}, cv, { pursuitBrace: 0 })) === Bot.cav5(mk(V), "N", M, cv), "Pursuit probe: the bot values a braced Light Cavalry's Pursuit at nothing at 0 (it isn't taught the Stamina loss)");
+  }
+  // with today's number written out, a 9v9 game plays as the preset (no engine change, so every preset replays as now)
+  const seed = W.seedFrom(rng("b12-pursuit", 0));
+  const h0 = W.actionsHash(play({ seed, format: "s9" }).actions), h1 = W.actionsHash(play({ seed, format: "s9", set: { "game.pursuitDamagePct": RS.game.pursuitDamagePct } }).actions);
+  ok(h0 === h1, `Pursuit probe: set= of today's number plays the same game as the preset (${h0} / ${h1})`);
 }
 
 console.log(fails ? `${fails} of ${n} checks FAILED` : `All ${n} Brief 043 checks passed.`);

@@ -1019,27 +1019,19 @@ MEASURES.fort_deaths = {
 };
 
 // Brief 043: ride-overs. Units ridden over by a Breakaway, per side of the unit ridden over (a_ / b_): how many, how many
-// were braced, how many it removed, and the Stamina the survivors started their next turn with (ro_*_stam summed over
-// ro_*_stam_n units; the probe's overStamina shows here).
+// were braced, and how many the ride removed.
 const RO_COLS = [];
-for (const w of ["a", "b"]) RO_COLS.push(`ro_${w}_n`, `ro_${w}_braced`, `ro_${w}_removed`, `ro_${w}_stam`, `ro_${w}_stam_n`);
+for (const w of ["a", "b"]) RO_COLS.push(`ro_${w}_n`, `ro_${w}_braced`, `ro_${w}_removed`);
 MEASURES.rideovers = {
-  about: "Ride-overs (Brief 043): units ridden over by a Breakaway, per side of the unit ridden over (a_ = brain A's, b_ = brain B's): how many, how many were braced, how many the ride removed, and the Stamina the survivors started their next turn with (ro_*_stam over ro_*_stam_n).",
+  about: "Ride-overs (Brief 043): units ridden over by a Breakaway, per side of the unit ridden over (a_ = brain A's, b_ = brain B's): how many, how many were braced, and how many the ride removed.",
   columns: RO_COLS,
   make(ctx) {
     const { E } = ctx, o = Object.fromEntries(RO_COLS.map((k) => [k, 0]));
     const who = (t) => (t === ctx.aTeam ? "a" : "b");
-    let pend = null, wait = [];
+    let pend = null;
     return {
       before(st, c) {
         pend = null;
-        // a survivor's next turn has begun: read the Stamina it started on
-        wait = wait.filter((x) => {
-          if (st.toMove !== x.team) return true;   // the ride came in the enemy's turn: the first turn of its side is its next
-          const u = E.unitByUid(st, x.uid);
-          if (u && u.hp > 0) { o[`ro_${who(x.team)}_stam`] += u.stam; o[`ro_${who(x.team)}_stam_n`]++; }
-          return false;
-        });
         const a = c.action;
         if (a.type !== "special") return;
         const u = a.uid && E.unitByUid(st, a.uid), t = a.target && E.unitByUid(st, a.target);
@@ -1053,7 +1045,7 @@ MEASURES.rideovers = {
         for (const x of pend) {
           const w = who(x.team), u = E.unitByUid(st, x.uid);
           o[`ro_${w}_n`]++; if (x.braced) o[`ro_${w}_braced`]++;
-          if (!u || u.hp <= 0) o[`ro_${w}_removed`]++; else wait.push({ uid: x.uid, team: x.team });
+          if (!u || u.hp <= 0) o[`ro_${w}_removed`]++;
         }
         pend = null;
       },
