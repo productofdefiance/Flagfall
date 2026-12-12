@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12T10:13:38.956Z",
- "board": "STATUS · updated 12 Dec 2026, 5:13 am ET\n\nVERSION\n  On main: v4.01.00 · Build 37 · Rules v3.12 · brain11\n  Building: 042 → ZZ · would be v4.01.01 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: clear · lab using 1 of 20\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.00.02 (same games as v4.00.01): turn limit 26.9% (within the stretch) · first mover 39.7% (within the stretch) · bot turn median 211 / worst 3,196 positions\n  7v7 v4.00.02 (same games as v4.00.01): turn limit 15.5% (within the stretch) · first mover 51.8% (within the stretch) · bot turn median 311 / worst 5,220 positions\n  9v9 v4.00.02 (same games as v4.00.01): turn limit 11.1% (within the stretch) · first mover 46.9% (within the stretch) · bot turn median 403 / worst 8,132 positions\n  13v13 v4.00.02 (same games as v4.00.01): turn limit 7.7% (within the stretch) · first mover 32.1% (within the stretch) · bot turn median 843 / worst 10.8k positions\n\nFLAGS (open, newest first)\n  ! F042-1 · ASK · 12 Dec · The brief puts the hex size pill in the field's top-left…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more…\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list)…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\"…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief…\n  +7 older in FLAGS.md\n\nBUILDS\n  Building\n    042 Hex size readout · PR #127 · Ready · checks pass · not reviewed\n  Ready to start\n    043 Cavalry tuning\n  Waiting\n    none\n  Merged (last 3)\n    041 Arc empty centre · v4.01.00 · 12 Dec\n    012-3 Rides trace their route · v4.00.02 · 11 Dec\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Cavalry v3.25.00 - · clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review · opened 5 Dec stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF UI v4.00.01 - Status board · Status page redesign, Trends tab first (targets and good zones) · opened 11 Dec\n    FF Bot v4.01.00 - · Cavalry tuning round brief (Roadmap 0b), brain settings only · opened 12 Dec\n  Closed (last 5)\n    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…\n    FF UI v3.19.00 - Attack UI · closed 4 Dec · Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with…\n    FF Cavalry v3.21.00 - v3.23.00 · closed 3 Dec · 033, 034, 035, 036, 036-2, 037, 037-2, 037-3 merged (main v3.23.00, Brain 10)…\n",
+ "updated": "2026-12-12T10:18:36.738Z",
+ "board": "STATUS · updated 12 Dec 2026, 5:18 am ET\n\nVERSION\n  On main: v4.01.00 · Build 37 · Rules v3.12 · brain11\n  Building: 042 → ZZ · would be v4.01.01 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: clear\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.00.02 (same games as v4.00.01): turn limit 26.9% (within the stretch) · first mover 39.7% (within the stretch) · bot turn median 211 / worst 3,196 positions\n  7v7 v4.00.02 (same games as v4.00.01): turn limit 15.5% (within the stretch) · first mover 51.8% (within the stretch) · bot turn median 311 / worst 5,220 positions\n  9v9 v4.00.02 (same games as v4.00.01): turn limit 11.1% (within the stretch) · first mover 46.9% (within the stretch) · bot turn median 403 / worst 8,132 positions\n  13v13 v4.00.02 (same games as v4.00.01): turn limit 7.7% (within the stretch) · first mover 32.1% (within the stretch) · bot turn median 843 / worst 10.8k positions\n\nFLAGS (open, newest first)\n  ! F042-1 · ASK · 12 Dec · The brief puts the hex size pill in the…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn…\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5)…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under…\n  +7 older in FLAGS.md\n\nBUILDS\n  Building\n    042 Hex size readout · PR #127 · Ready · checks pass · not reviewed\n  Ready to start\n    043 Cavalry tuning\n  Waiting\n    none\n  Merged (last 3)\n    041 Arc empty centre · v4.01.00 · 12 Dec\n    012-3 Rides trace their route · v4.00.02 · 11 Dec\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Cavalry v3.25.00 - · clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review · opened 5 Dec stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF UI v4.00.01 - Status board · Status page redesign, Trends tab first (targets and good zones) · opened 11 Dec\n    FF Bot v4.01.00 - · Cavalry tuning round brief (Roadmap 0b), brain settings only · opened 12 Dec\n  Closed (last 5)\n    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…\n    FF UI v3.19.00 - Attack UI · closed 4 Dec · Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with…\n    FF Cavalry v3.21.00 - v3.23.00 · closed 3 Dec · 033, 034, 035, 036, 036-2, 037, 037-2, 037-3 merged (main v3.23.00, Brain 10)…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -26,7 +26,17 @@
      "mark": null
     },
     {
-     "text": "Queue: clear · lab using 1 of 20",
+     "text": "Queue: clear",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec",
      "indent": 1,
      "mark": null
     },
@@ -81,62 +91,62 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "! F042-1 · ASK · 12 Dec · The brief puts the hex size pill in the field's top-left…",
+     "text": "! F042-1 · ASK · 12 Dec · The brief puts the hex size pill in the…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more…",
+     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list)…",
+     "text": "  F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the…",
+     "text": "  F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired…",
+     "text": "  F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8…",
+     "text": "  F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\"…",
+     "text": "  F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov…",
+     "text": "  F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn…",
+     "text": "  FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5)…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8…",
+     "text": "  FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief…",
+     "text": "  F39 · TEST · 20 Nov · Move order decides balanced 5v5 under…",
      "indent": 1,
      "mark": null
     },
@@ -292,7 +302,7 @@
   }
  },
  "schema": 2,
- "updatedText": "12 Dec 2026, 5:13 am ET",
+ "updatedText": "12 Dec 2026, 5:18 am ET",
  "main": {
   "game": "v4.01.00",
   "build": 37,
@@ -302,11 +312,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear · lab using 1 of 20",
+  "text": "Queue: clear",
   "mark": null,
   "jobsWaiting": 0,
   "oldestWaitMin": 0,
-  "labUsing": 1
+  "labUsing": 0
  },
  "nightly": {
   "state": "pass",
@@ -367,6 +377,26 @@
   "mergedLimit": 3
  },
  "results": [
+  {
+   "id": "2026-12-12_release_release-v4-01-00",
+   "kind": "release",
+   "version": "v4.01.00",
+   "date": "2026-12-12",
+   "dateText": "12 Dec",
+   "share5": 0.319,
+   "share7": 0.168,
+   "line": "4 matchups, 4,000 games"
+  },
+  {
+   "id": "2026-12-11_screen_arc-empty-centre-screen",
+   "kind": "screen",
+   "version": "v4.00.00+041",
+   "date": "2026-12-11",
+   "dateText": "11 Dec",
+   "share5": 0.31,
+   "share7": 0.1875,
+   "line": "12 matchups, 4,800 games"
+  },
   {
    "id": "2026-12-11_same-v4.00.02",
    "kind": "same",
