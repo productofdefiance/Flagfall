@@ -58,10 +58,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
           PR: ${{ github.event.pull_request.number }}
-        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --squash || echo "::warning::Auto-merge isn't available: turn on Settings → General → Allow auto-merge. The pull request waits for a click."
+        run: |
+          gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --squash || echo "::warning::Auto-merge isn't available: turn on Settings → General → Allow auto-merge. The pull request waits for a click."
       - name: Turn auto-merge off (it changes more than flags now)
         if: steps.guard.outputs.action == 'disable'
         env:
           GH_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
           PR: ${{ github.event.pull_request.number }}
-        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --disable-auto
+        run: |
+          gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --disable-auto
