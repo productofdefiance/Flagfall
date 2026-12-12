@@ -1,0 +1,11 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+tb0-h2h-9,brain11:trampleBrace=0,brain11,v3.12,s9,default,400,203,161,23,10,3,0,0,350,0,14,33,3,36,0,16.26,364,0.4423,0.5687,0.025
+tb025-h2h-9,brain11:trampleBrace=0.25,brain11,v3.12,s9,default,400,204,161,18,11,6,0,0,354,0,11,29,6,35,0,16.21,365,0.4411,0.5625,0.025
+wr05-h2h-9,brain11:warmRide=0.5,brain11,v3.12,s9,default,400,186,180,16,13,5,0,0,345,1,20,29,5,34,1,16.17,366,0.3989,0.5112,0.025
+wr075-h2h-9,brain11:warmRide=0.75,brain11,v3.12,s9,default,400,178,181,24,12,5,0,0,345,1,13,36,5,41,1,16.39,359,0.4123,0.5112,0.025
+wr1-h2h-9,brain11:warmRide=1,brain11,v3.12,s9,default,400,173,186,21,15,5,0,0,345,0,14,36,5,41,0,16.17,359,0.4262,0.4913,0.025
+tb0-h2h-13,brain11:trampleBrace=0,brain11,v3.12,s13,default,400,189,189,5,15,2,0,0,371,0,7,20,2,22,0,16.99,378,0.3016,0.4875,0.025
+tb025-h2h-13,brain11:trampleBrace=0.25,brain11,v3.12,s13,default,400,193,184,4,16,3,0,0,370,0,7,20,3,23,0,17.15,377,0.3077,0.4963,0.025
+wr05-h2h-13,brain11:warmRide=0.5,brain11,v3.12,s13,default,400,185,192,4,16,3,0,0,367,0,10,20,3,23,0,17.46,377,0.3103,0.4763,0.025
+wr075-h2h-13,brain11:warmRide=0.75,brain11,v3.12,s13,default,400,189,194,1,11,5,0,0,378,0,5,12,5,17,0,16.84,383,0.2611,0.4813,0.025
+wr1-h2h-13,brain11:warmRide=1,brain11,v3.12,s13,default,400,175,196,11,13,5,0,0,365,1,5,24,5,29,1,17.73,371,0.2722,0.4713,0.025
