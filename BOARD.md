@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: 19 jobs waiting, oldest 0 min · lab using 8 of 20
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
   same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
