@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 2:20 pm ET
+STATUS · updated 12 Dec 2026, 2:21 pm ET
 
 NEEDS YOU · 7
   1. F044-3 · 12 Dec · BOARD.md's TRENDS lines now read the three indicators ("5v5… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044.md#:~:text=F044%2D3
@@ -16,7 +16,8 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: clear · lab using 3 of 20
+  Queue: 1 job waiting, oldest 0 min · lab using 2 of 20
+  same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
   same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
@@ -59,6 +60,4 @@ CHATS
     FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?
     FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec
     FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec
-    FF Lab v4.01.00 - · review of brief 044, status board (pull request #131); How we work's review line after it merges · opened 12 Dec
-  Closed (last 5)
 (cut to fit: the rest is on the status page)
