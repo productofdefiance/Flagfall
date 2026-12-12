@@ -900,7 +900,7 @@
   function settingsItems(s0) {
     const s = Object.assign({}, SETTINGS_DEFAULTS, s0);
     const fm = formatOf(s.format), rsId = rsIdOf(s), follow = !s.rulesetId || s.rulesetId === "newest";
-    const out = [["format", sizeLabel(fm), s.format], ["rules", `Rules ${rsId}${follow ? " (newest)" : ""}`, rsId]];
+    const out = [["rules", `Rules ${rsId}${follow ? " (newest)" : ""}`, rsId]];   // Brief 042: the format is on the New game screen itself
     for (const t of ["N", "S"]) {
       const p = s.players[t]; if (p.type !== "bot") continue;
       const id = brainIdOf(p);
@@ -946,8 +946,13 @@
     const cavOk = Squad.cavalryFormat(fm.size);
     const sq = Squad.RULES.map((r) => [r.id, r.label, r.id === "cavalry" && !cavOk]);
     const line = settingsLine(s);
+    // Brief 042 (the Editor, 12 Dec): the format decides the field, the turn limit, Command and Cavalry only, so it is
+    // the first block on New game (moved from Game settings, unchanged).
+    const rs = App.rulesets[rsIdOf(s)] || D.DEFAULT_RULESET, mounted = Squad.hasMounted(rs);
+    const formatBlk = `<div class="blk"><div class="blk-t">FORMAT</div>${seg("format", FORMATS.map((f) => [f.id, sizeLabel(f), f.size >= 9 && !mounted]), s.format)}<span class="hint">${E.turnLimitFor(rs, fm.size)} turns per player.${mounted ? "" : " 9v9 and 13v13 come with Cavalry."}</span></div>`;
     $("view-setup").innerHTML = `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
       ${backbar("New game")}
+      ${formatBlk}
       ${side("N")}
       <div class="swaprow"><span class="hair"></span><span class="vs">VS</span><button type="button" class="swapbtn" data-act="swap-ends">${ic("swap", 18)}Swap ends</button><span class="hair"></span></div>
       ${side("S")}
@@ -971,14 +976,15 @@
     const s = App.setup;
     if (name === "hsview") { if (App.match) { App.match.view = val; Store.saveLive(App.match); } renderMenu(); render(); if (App.view === "prefs") renderPrefs(); return; }
     if (name === "animspeed") { Store.local("animSpeed", FXD.speedOf(val)); renderPrefs(); return; }   // Brief 039 §11.5: this phone only
+    if (name === "hexsize") { Store.local("hexSize", val === "on"); renderPrefs(); return; }   // Brief 042: this phone only
     if (name === "first") s.first = val;
     else if (name === "squad") s.squad = val;
+    else if (name === "format") { s.format = val; if (s.squad === "cavalry" && !Squad.cavalryFormat(formatOf(val).size)) s.squad = "open"; }   // Brief 042: on New game now
     else if (name.startsWith("player-")) {
       const t = name.slice(7), p = s.players[t];
       if (p.type !== val) { p.type = val; if (App.botPicks) delete App.botPicks[t]; }
     } else if (App.view === "settings") {
-      if (name === "format") { s.format = val; if (s.squad === "cavalry" && !Squad.cavalryFormat(formatOf(val).size)) s.squad = "open"; }
-      else if (name === "overtime") s.overtime = val;
+      if (name === "overtime") s.overtime = val;
       else if (name === "rounds") s.rounds = +val;
       else if (name === "dice") s.dice = +val;
       else if (name === "view") s.view = val;
@@ -1021,16 +1027,15 @@
 
   // ---------- Game settings (Brief 030 §2) ----------
   function renderSettings() {
-    const s = App.setup, rs = App.rulesets[rsIdOf(s)] || D.DEFAULT_RULESET, fm = formatOf(s.format), mounted = Squad.hasMounted(rs);
+    const s = App.setup, rs = App.rulesets[rsIdOf(s)] || D.DEFAULT_RULESET, fm = formatOf(s.format);
     const lab = (t, tag) => `<div class="pk-l set-l"><span>${t}</span>${tag ? notBuilt : ""}</div>`;
     const rsOpts = `<option value="newest" ${!s.rulesetId || s.rulesetId === "newest" ? "selected" : ""}>Newest (Rules ${esc(newestId())})</option>` + Object.values(App.rulesets).sort((a, b) => a.name.localeCompare(b.name)).map((r) => `<option value="${esc(r.id)}" ${r.id === s.rulesetId ? "selected" : ""}>${esc(r.name)}</option>`).join("");
     const brainOpts = (sel) => `<option value="default" ${!sel || sel === "default" ? "selected" : ""}>Default (${esc(App.brains[BR.DEFAULT_OPPONENT] ? App.brains[BR.DEFAULT_OPPONENT].name : BR.DEFAULT_OPPONENT)})</option>` + Object.values(App.brains).sort((a, b) => a.name.localeCompare(b.name)).map((b) => `<option value="${esc(b.id)}" ${b.id === sel ? "selected" : ""}>${esc(b.name)}</option>`).join("");
     const bots = ["N", "S"].filter((t) => s.players[t].type === "bot"), both = !bots.length;
     $("view-settings").innerHTML = `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
       ${backbar("Game settings", "setup").replace('aria-label="Back"', 'aria-label="Back to New game"')}
-      <p class="note">Kept for your next game. Sides, moves first and squad rules are on the New game screen.</p>
+      <p class="note">Kept for your next game. Format, sides, moves first and squad rules are on the New game screen.</p>
       <div class="blk"><div class="grp-t">MATCH</div>
-        <div class="field">${lab("Format")}${seg("format", FORMATS.map((f) => [f.id, sizeLabel(f), f.size >= 9 && !mounted]), s.format)}${mounted ? "" : `<span class="hint">9v9 and 13v13 come with Cavalry.</span>`}</div>
         <div class="field"><label class="set-l" for="setup-rs">Rule set</label><select class="inp" id="setup-rs" data-setup="rs">${rsOpts}</select><span class="hint">${E.turnLimitFor(rs, fm.size)} turns per player at ${esc(sizeLabel(fm))}.</span></div>
         <div class="field">${lab("Overtime", true)}${seg("overtime", OVERTIME.map(([v, l]) => [v, l]), s.overtime)}<span class="hint">${s.overtime === "none" ? "A level game is settled by the turn-limit order (Game Laws 2.7)." : "Not built yet: a level game is settled by the turn-limit order."}</span></div>
         <div class="field">${lab("Rounds", true)}${seg("rounds", ROUNDS.map(([v, l]) => [v, l]), s.rounds)}<span class="hint">${s.rounds === 1 ? "One game." : "Not built yet: one game is played."}</span></div></div>
@@ -1052,6 +1057,7 @@
       <p class="note">How the game looks on this phone. Nothing here changes the rules.</p>
       <div class="blk"><div class="grp-t">ANIMATIONS</div><div class="field"><span class="lab set-l">Animation speed</span>${seg("animspeed", Object.keys(S).map((k) => [k, S[k].label]), sp)}<span class="hint">${esc(S[sp].hint + tail)}</span></div></div>
       ${hs ? `<div class="blk"><div class="grp-t">HOT SEAT</div>${viewField("hsview", App.match.view || "handoff").replace('<span class="lab">', '<span class="lab set-l">')}</div>` : ""}
+      <div class="blk"><div class="grp-t">FIELD</div><div class="field"><span class="lab set-l">Hex size</span>${seg("hexsize", [["off", "Off"], ["on", "On"]], hexPillOn() ? "on" : "off")}<span class="hint">Shows the hex size on the field as you zoom.</span></div></div>
     </div><div class="footer"><button class="btn primary" data-act="go" data-to="play" style="flex:1">Done</button></div></div>`;
   }
 
@@ -1736,7 +1742,42 @@
     svg.style.marginTop = h < v.h && App.ui.zoom != null ? ((v.h - h) / 2).toFixed(1) + "px" : "0";
     sc.classList.toggle("panx", w > v.w + 1);
     if ((hexPx() < 50) !== !!App.ui.iconsOnly && App.view === "play") renderBoard();
-    renderZoomBtn();
+    renderZoomBtn(); renderHexPill();
+  }
+  // ---- Brief 042: the hex size readout, a tuning tool (Settings → FIELD → Hex size; kept on this phone only) ----
+  const hexPillOn = () => Store.local("hexSize") === true;
+  /** The zoom state's word: default (no zoom chosen), in, out, or custom (a pinch, the wheel or the deployment fit
+      landing anywhere else). */
+  function zoomWord() {
+    if (App.ui.zoom == null) return "default";
+    const k = curK(), near = (x) => Math.abs(k - x) / x < 1e-3;
+    return near(kClose()) ? "in" : near(kFar()) ? "out" : "custom";
+  }
+  /** The readout's line: the hex's width corner to corner (hexPx, CSS px), the field area, the screen's pixel ratio,
+      the match's format and the zoom state. */
+  function hexLine() {
+    const v = viewBox(), r = window.devicePixelRatio || 1, o = (App.match && App.match.opts) || {};
+    const fm = o.format ? formatOf(o.format) : FORMATS.find((f) => f.size === o.size) || formatOf(null);
+    return `Hex ${Math.round(hexPx())} px \u00b7 view ${Math.round(v.w)} \u00d7 ${Math.round(v.h)} \u00b7 \u00d7${Number.isInteger(r) ? r : r.toFixed(2)} \u00b7 ${sizeLabel(fm)} \u00b7 ${zoomWord()}`;
+  }
+  function renderHexPill() {
+    const el = $("hexpill"); if (!el) return;
+    const on = hexPillOn() && App.view === "play" && !!App.st && !!viewBox().w;
+    el.hidden = !on;
+    if (!on) return;
+    const line = hexLine();
+    el.dataset.line = line;
+    if (!(App.ui.hexCopied > Date.now())) el.textContent = line;
+  }
+  async function copyHexLine() {
+    const el = $("hexpill"), line = el.dataset.line || hexLine();
+    try { await navigator.clipboard.writeText(line); } catch (e) {
+      const ta = document.createElement("textarea"); ta.value = line; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (err) { /* nothing more to try */ } ta.remove();
+    }
+    App.ui.hexCopied = Date.now() + 1000; el.textContent = "Copied";
+    clearTimeout(App.ui.hexCopyTimer);
+    App.ui.hexCopyTimer = setTimeout(() => { App.ui.hexCopied = 0; renderHexPill(); }, 1000);
   }
   /** The board point (field units) under a point of the field view (px from its top left). */
   function boardAt(fx, fy) {
@@ -3688,6 +3729,7 @@
     window.addEventListener("pointermove", gMove, { passive: false });
     window.addEventListener("pointerup", gUp); window.addEventListener("pointercancel", gUp);
     $("fieldscroll").addEventListener("wheel", gWheel, { passive: false });
+    $("hexpill").addEventListener("click", (e) => { e.stopPropagation(); copyHexLine(); });   // Brief 042: only the pill takes the tap
     $("fieldscroll").addEventListener("touchmove", (e) => { if (GS.mode === "pan" || GS.mode === "pinch") e.preventDefault(); }, { passive: false });
     $("zoombtn").dataset.act = "zoom";
     // §2: the first touch or click anywhere after the tag shows sends it up; the touch still does what it does.
@@ -3788,6 +3830,6 @@
     if (spec) startWatch(spec, /[?&]fast=1/.test(location.search));
   }
   // For the build's screenshots only (a "?shots=1" link): lets a test script set up a position. Nothing reads it in play.
-  if (/[?&]shots=1/.test(location.search)) { window.GGShots = { App, Think, botTick, updateTurnLine, render, act, show, rebuild, resetUi, onBoardTap, E, D, revealHex, beginDeploy, startMatch, onAction, Store, rematchOf, liveSummary, renderHome, undo, SP_WORDS, spWords, startRematch, setupNext, lineupNext, loadSetup, Squad, WT, settingsItems, Anim, FXD, fxPaint, pos, renderPrefs, selOptions }; window.GGLogRow = logRow; }
+  if (/[?&]shots=1/.test(location.search)) { window.GGShots = { App, Think, botTick, updateTurnLine, render, act, show, rebuild, resetUi, onBoardTap, E, D, revealHex, beginDeploy, startMatch, onAction, Store, rematchOf, liveSummary, renderHome, undo, SP_WORDS, spWords, startRematch, setupNext, lineupNext, loadSetup, Squad, WT, settingsItems, Anim, FXD, fxPaint, pos, renderPrefs, selOptions, hexPx, hexLine, zoomStep, zoomTo, renderSettings, renderSetup, onSeg, recordText }; window.GGLogRow = logRow; }
   boot();
 })();
