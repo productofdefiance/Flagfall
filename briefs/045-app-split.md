@@ -161,7 +161,7 @@ v3.11        e15d49b1439a108e {"turn limit, fewer beings lost":3,"turn limit, mo
 v3.11 9v9 brain11    85ad3d7e7ec1c2ae {"KO":3}
 v3.11 13v13 brain11  dc21fd7ecece7997 {"KO":2,"turn limit, more pull damage":1}
 ```
-  - `all` mode: running (main and branch in parallel; the line is updated when both finish).
+  - `all` mode (1 game per set, as the checks run it for a screen-only build; 3 games per set ran past the session's 30-minute limit): main and branch print the same 244 lines (sha-256 of the output `e78ce1fbae250fca`).
   - **Screenshot comparison** (`sims/screens/compare.js`, session): main against main showed 0 pixels differing on all 52 shots in five full runs. Main against the branch: **0 pixels differing in every state at both sizes**, body HTML equal on every shot (script tags aside), no page or console errors, 73 s a run. Every row below is 0 at both 393 × 665 and 1280 × 800:
     1 Home · 2 New game (default, 13v13) · 3 Game settings · 4 Lineup with a unit card · 5 Deployment, 3 placed · 6 Unit selected, Move previewed · 7 Attack sheet · 8 Special row, Special sheet (warmed) · 9 Charge aimed, Breakaway route (9v9) · 10 Bot's turn with the turn line · 11 Overlay mid-beat (Fast) · 12 Options menu · 13 Settings · 14 Match log open · 15 End sheet, Rematch sheet · 16 Unit data, Rules, Opponent, Matches · 17 Flip view (hot seat) · 18 Hex size on.
     No state was unreachable. Limits, to be read with the result: the script blocks requests to other hosts, so both boards draw with the same fallback fonts, not the web fonts. The bot thinks on the page's own thread, not in its worker (worker timing can't be frozen). The worker path is covered by test_botworker and board_check above.
