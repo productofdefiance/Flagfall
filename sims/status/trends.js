@@ -47,8 +47,15 @@ const MEASURES = [
   { key: "pos_worst", label: "Bot side-turn, worst (positions)", short: "Bot turn, worst", kind: "max", head: 5, ms: "ms_worst" },
   { key: "ms_median", label: "Bot side-turn, median (ms, lab machine)", short: "Median ms", kind: "ms" },
   { key: "ms_p95", label: "Bot side-turn, 95th percentile (ms, lab machine)", short: "95th ms", kind: "ms" },
-  { key: "ms_worst", label: "Bot side-turn, worst (ms, lab machine)", short: "Worst ms", kind: "ms" }
+  { key: "ms_worst", label: "Bot side-turn, worst (ms, lab machine)", short: "Worst ms", kind: "ms" },
+  // Brief 044: the flag holder, per side (two per game), from brief 040's hs_* columns. Context only, never judged.
+  { key: "holder_left", label: "Holder left its flag (per side)", short: "Left its flag", kind: "side" },
+  { key: "holder_lost_after", label: "Of those sides, lost the game", short: "Lost after leaving", kind: "side" },
+  { key: "holder_fell_off", label: "Of those sides, flag fell while it was off", short: "Flag fell while off", kind: "side" }
 ];
+/** Brief 044: the three key indicators and their targets (sims/status/targets.json: a design chat edits only that file). */
+const TARGETS = JSON.parse(fs.readFileSync(path.join(__dirname, "targets.json"), "utf8"));
+const INDICATORS = ["stalls", "fairness", "speed"];
 const JUDGED = (m) => m.kind === "share" || m.kind === "mean" || m.kind === "quant";
 
 // ---------- small helpers ----------
@@ -145,6 +152,29 @@ function summarize(rows, columns) {
   o.ms_median = ST.count(ms) ? r2(q(ms, 0.5)) : null;
   o.ms_p95 = ST.count(ms) ? r2(q(ms, 0.95)) : null;
   o.ms_worst = worst("bot_ms_max_turn");
+  // Brief 044: the flag holder per side. A side "left" when its holder left its flag at least once (join, threat or free
+  // sorties); of those, the share that lost the game (tiebreak losses included) and the share whose flag fell meanwhile.
+  if (has("hs_a_join") && has("a_result")) {
+    let sides = 0, left = 0, lost = 0, fell = 0;
+    const n = (r, s, k) => Number(r[`hs_${s}_${k}`]) || 0;
+    for (const r of ok) {
+      for (const s of ["a", "b"]) {
+        sides++;
+        if (n(r, s, "join") + n(r, s, "threat") + n(r, s, "free") <= 0) continue;
+        left++;
+        if (s === "a" ? /^loss/.test(r.a_result) : /^win/.test(r.a_result)) lost++;
+        if (n(r, s, "join_fell") + n(r, s, "threat_fell") + n(r, s, "free_fell") > 0) fell++;
+      }
+    }
+    // Six decimals, not four: shown to 0.1%, and four would round twice (0.1468% stored as 0.0015 shows as 0.2%).
+    const r6 = (x) => Math.round(x * 1e6) / 1e6;
+    o.holder_left = sides ? r6(left / sides) : null;
+    o.holder_lost_after = left ? r6(lost / left) : null;
+    o.holder_fell_off = left ? r6(fell / left) : null;
+  } else o.holder_left = o.holder_lost_after = o.holder_fell_off = null;
+  // Brief 044: the format's turn limit, as the games show it (the longest game that ended on the limit); null when none did.
+  const capped = has("turn_limit") ? ok.filter((r) => Number(r.turn_limit) === 1).map((r) => num(r.turns)).filter((x) => x != null) : [];
+  o.turn_cap = capped.length ? Math.max(...capped) : null;
   Object.defineProperty(o, "_pos", { value: posCells, enumerable: false });   // for pooling; never written out
   return o;
 }
@@ -379,8 +409,8 @@ function buildTrends(runs, same, meta) {
   // Where the bot's numbers start (per measure, the first version with the number in any format).
   const since = {};
   for (const m of MEASURES) { const p = versions.find((q) => formats.some((f) => q.formats[f] && q.formats[f][m.key] != null)); since[m.key] = p ? p.version : null; }
-  return { schema: 2, formats, measures: MEASURES.map((m) => Object.assign({}, m)), rule: { outside: OUTSIDE, drift: DRIFT, driftRun: DRIFT_RUN },
-    versions, stretches, since, unread };
+  return addIndicators({ schema: 2, formats, measures: MEASURES.map((m) => Object.assign({}, m)), rule: { outside: OUTSIDE, drift: DRIFT, driftRun: DRIFT_RUN },
+    versions, stretches, since, unread });
 }
 
 // ---------- verdicts (shared by BOARD.md; the page has its own copy in page.js) ----------
@@ -397,6 +427,65 @@ function verdictOf(p, f, key) {
   return { word: j.mark === "outside" ? "outside the stretch" : j.mark === "drifting" ? "drifting" : "within the stretch", diff: j.diff, against: "its stretch", marked: !!j.mark };
 }
 
+// ---------- Brief 044: the three key indicators ----------
+
+const VERDICT_WORDS = {
+  in: { word: "In zone", full: "In the good zone" },
+  above: { word: "Above", full: "Above the good zone" },
+  below: { word: "Below", full: "Below the good zone" },
+  under: { word: "Under", full: "Under the ceiling" },
+  over: { word: "Over", full: "Over the ceiling" }
+};
+/** The one verdict function (Brief 044). spec: a targets.json entry. Stalls and Fairness: value is the pooled share of
+    the stretch; lo ≤ v ≤ hi is "in" (both edges in), above hi "above", below lo "below". Bot speed: value is the slowest
+    side-turn in ms, median the median side-turn in ms; "under" when value ≤ ceiling_ms and median ≤ median_ceiling_ms
+    (a missing median judges on the slowest alone), else "over". null when there is no number. Returns
+    { state, word, full }. */
+function indicatorVerdict(spec, value, median) {
+  if (!spec || value == null || !isFinite(value)) return null;
+  let state;
+  if (spec.zone) state = value < spec.zone[0] ? "below" : value > spec.zone[1] ? "above" : "in";
+  else if (spec.ceiling_ms != null) state = value <= spec.ceiling_ms && (median == null || !(median > spec.median_ceiling_ms)) ? "under" : "over";
+  else return null;
+  return Object.assign({ state }, VERDICT_WORDS[state]);
+}
+/** Per version and format, the three indicators: p.ind[f] = { stalls, fairness, speed }. Stalls and Fairness: the
+    version's own value, the stretch's pooled value through this version (its own release runs on the same rule set and
+    brain), how many runs that pools, and the verdict on the pooled value. Bot speed: the version's slowest and median
+    side-turn (ms) and the verdict. Also sets t.targets, t.latest (the newest version with its own release run) and
+    t.latestStretchRuns (that version's stretch, runs so far). */
+function addIndicators(t, targets) {
+  targets = targets || TARGETS;
+  t.targets = targets;
+  for (const f of t.formats) {
+    for (const s of stretchesOf(t.versions, f)) {
+      for (const p of s.versions) {
+        const pts = s.real.filter((q) => verCmp(q.version, p.version) <= 0).map((q) => q.formats[f]);
+        const x = p.formats[f], o = {};
+        for (const k of ["stalls", "fairness"]) {
+          const spec = targets[k], m = MEASURES.find((mm) => mm.key === spec.measure);
+          const pl = m ? pool(m, pts) : null;
+          o[k] = { value: x[spec.measure] == null ? null : x[spec.measure], pooled: pl ? r4(pl.value) : null, runs: pts.filter((q) => q[spec.measure] != null).length,
+            verdict: pl ? indicatorVerdict(spec, r4(pl.value)) : null };
+        }
+        const sp = targets.speed;
+        o.speed = { value: x[sp.measure] == null ? null : x[sp.measure], median: x[sp.median_measure] == null ? null : x[sp.median_measure],
+          verdict: indicatorVerdict(sp, x[sp.measure], x[sp.median_measure]) };
+        p.ind = p.ind || {};
+        p.ind[f] = o;
+      }
+    }
+  }
+  const real = t.versions.filter((p) => !p.same);
+  t.latest = real.length ? real[real.length - 1].version : null;
+  const f0 = t.formats[0];
+  const ss = f0 ? t.stretches[f0] : null;
+  t.latestStretchRuns = ss && ss.length ? ss[ss.length - 1].runs : 0;
+  return t;
+}
+/** The versions drawn on the x axis: every version with its own release run (same-games versions are skipped). */
+function chartVersions(t) { return ((t && t.versions) || []).filter((p) => !p.same); }
+
 // ---------- BOARD.md ----------
 
 const pct1 = (x) => (x == null ? "–" : `${(Math.round(x * 1000) / 10).toFixed(1)}%`);
@@ -407,21 +496,24 @@ function posText(x) {
   if (x < 1e6) return `${(x / 1000).toPrecision(3)}k`;
   return `${(x / 1e6).toPrecision(3)}M`;
 }
-/** The TRENDS section: per format, the latest version's turn-limit share and first mover's share with their verdict
-    word, and the bot's median and worst side-turn in positions once there is data. At most four lines. */
+/** Seconds from milliseconds as the page writes them: 0.73 s, 1.5 s (fixed: always two decimals, as 0.09 s). */
+function secText(ms, fixed) {
+  if (ms == null || !isFinite(ms)) return "–";
+  const s = ms / 1000;
+  return `${fixed || s < 1 ? s.toFixed(2) : s < 10 ? s.toFixed(1) : String(Math.round(s))} s`;
+}
+/** The TRENDS section (Brief 044): per format, the latest release run's three key indicators with their verdicts
+    (Stalls and Fairness on the stretch's pooled share, as the page judges them). At most four lines. */
 function boardLines(trends) {
   if (!trends || !trends.versions || !trends.versions.length) return ["none"];
+  const p = trends.versions.find((q) => q.version === trends.latest);
+  if (!p || !p.ind) return ["none"];
   const lines = [];
-  const vs = trends.versions;
   for (const f of trends.formats.slice(0, 4)) {
-    const last = [...vs].reverse().find((p) => p.formats[f]);
-    if (!last) continue;
-    const src = last.same ? vs.find((p) => p.version === last.same) || last : last;
-    const part = (key) => { const v = verdictOf(src, f, key); return `${pct1(last.formats[f][key])}${v ? ` (${v.word})` : ""}`; };
-    let line = `${f} ${last.version}${last.same ? ` (same games as ${last.same})` : ""}: turn limit ${part("turn_limit")} · first mover ${part("first_mover")}`;
-    const fx = last.formats[f];
-    if (fx.pos_median != null) line += ` · bot turn median ${posText(fx.pos_median)} / worst ${posText(fx.pos_worst)} positions`;
-    lines.push(line);
+    const o = p.ind[f];
+    if (!o) continue;
+    const w = (v) => (v && v.verdict ? ` ${v.verdict.word}` : "");
+    lines.push(`${f} ${p.version}: stalls ${pct1(o.stalls.pooled)}${w(o.stalls)} · fairness ${pct1(o.fairness.pooled)}${w(o.fairness)} · bot speed ${secText(o.speed.value)}${w(o.speed)}`);
   }
   return lines.length ? lines : ["none"];
 }
@@ -462,7 +554,7 @@ function fileReader(top) {
   };
 }
 
-module.exports = { MEASURES, OUTSIDE, DRIFT, DRIFT_RUN, summarize, summarizeRun, realOrNoise, pool, against, judge, stretchesOf, verdictOf, posText,
+module.exports = { TARGETS, INDICATORS, VERDICT_WORDS, indicatorVerdict, addIndicators, chartVersions, MEASURES, OUTSIDE, DRIFT, DRIFT_RUN, summarize, summarizeRun, realOrNoise, pool, against, judge, stretchesOf, verdictOf, posText, secText,
   versionOfId, formatLabel, brainName, versionMeta, buildTrends, boardLines, gather, fileReader, parseCsv, verCmp };
 
 if (require.main === module) {
