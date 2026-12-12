@@ -1,4 +1,4 @@
-STATUS · updated 11 Dec 2026, 10:08 pm ET
+STATUS · updated 11 Dec 2026, 10:18 pm ET
 
 VERSION
   On main: v4.00.02 · Build 36 · Rules v3.11 · brain11
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: clear · lab using 2 of 20
+  Queue: 1 job waiting, oldest 0 min
   same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
   release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
   release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec
@@ -35,7 +35,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    041 Arc empty centre · PR #120 · Draft · checks pass · release checks failed · not reviewed
+    041 Arc empty centre · PR #120 · Draft · no checks yet · not reviewed
   Ready to start
     042 Hex size readout
   Waiting
