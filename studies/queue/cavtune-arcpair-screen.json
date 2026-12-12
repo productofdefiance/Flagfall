@@ -1,0 +1,82 @@
+{
+ "id": "cavtune-arcpair-screen",
+ "seed_name": "arc-empty-centre-screen",
+ "kind": "screen",
+ "brief": "043",
+ "question": "Brief 043 Stage A 3 (F041-1): model.arcPair 0, 0.25, 0.5 at 5v5, v3.12, Brain 11 mirrors on F041-1's 400 seeds (arc-empty-centre-screen v311-5; v3.11 31.0% and v3.12 36.8% turn-limit games there), with a v3.11 mirror on the same seeds as the yardstick: turn-limit share, Arc Hits warmed, fired, lapsed, hex centres fired. Then arcPair 0 and 0.25 head to head against Brain 11 (400 games, 200 per side). A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brain11",
+  "arc-hit",
+  "v3.12",
+  "f041-1",
+  "brief043",
+  "stage-a"
+ ],
+ "measures": [
+  "specials",
+  "warmups",
+  "fort_deaths"
+ ],
+ "matchups": [
+  {
+   "name": "pair0-mirror-5",
+   "a": "brain11:arcPair=0",
+   "b": "brain11:arcPair=0",
+   "rules": "v3.12",
+   "format": "blitz5",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "v311-5"
+  },
+  {
+   "name": "pair025-mirror-5",
+   "a": "brain11:arcPair=0.25",
+   "b": "brain11:arcPair=0.25",
+   "rules": "v3.12",
+   "format": "blitz5",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "v311-5"
+  },
+  {
+   "name": "pair05-mirror-5",
+   "a": "brain11:arcPair=0.5",
+   "b": "brain11:arcPair=0.5",
+   "rules": "v3.12",
+   "format": "blitz5",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "v311-5"
+  },
+  {
+   "name": "v311-mirror-5",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "blitz5",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "v311-5"
+  },
+  {
+   "name": "pair0-h2h-5",
+   "a": "brain11:arcPair=0",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "blitz5",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-5"
+  },
+  {
+   "name": "pair025-h2h-5",
+   "a": "brain11:arcPair=0.25",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "blitz5",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-5"
+  }
+ ]
+}

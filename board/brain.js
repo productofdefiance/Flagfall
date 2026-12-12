@@ -219,6 +219,11 @@
   // a firing candidate and counts the pairs a hex centre could catch when it values a warmed Arc Hit (its own and the
   // enemy's). 0: it aims only at enemies, as on v3.11. Read only on rule sets with arcEmptyCentre (no new brain number).
   BRAIN_11.model.arcEmpty = 1;
+  /* Brief 043 (Cavalry tuning round): four settings added to Brain 11 at values that play exactly as before (no new brain
+     number; sims/brainhash.js unchanged). arcPair (F041-1): the weight of a hex-centre pair in the Arc Hit estimate, split
+     from a friend next to the target (0.5, as before). fortBrace and fortGuard (F040-3): fort defence, read only while our
+     holder is on its flag and the enemy could finish its pool next turn; 0 = off. */
+  Object.assign(BRAIN_11.model, { arcPair: 0.5, fortBrace: 0, fortGuard: 0 });
   /* Brief 012 (Cavalry): Brain 11's Cavalry knowledge has a settings group of its own (cav), so it can be switched off and
      reviewed. Read only on rule sets with mounted cards; on every older rule set Brain 11 plays as before. */
   BRAIN_11.cav = {
@@ -234,7 +239,9 @@
     breakGuess: 2,    // the hits it expects from a warmed Breakaway next turn, in normal hits
     trampleBrace: 0.5,// value of a braced HC's Trample (in its damage) when enemy melee can reach it next turn
     pursuitBrace: 0.5,// value of a braced LC's Pursuit (in its damage) for each enemy next to it now
-    lastFoot: 1       // its last foot unit is valued as that unit plus the flag it alone can hold (and the enemy's the same)
+    lastFoot: 1,      // its last foot unit is valued as that unit plus the flag it alone can hold (and the enemy's the same)
+    warmRide: 0       // Brief 043 (F012-7): a rider warms Charge or Breakaway only when its best ride next turn, from where it
+                      // stands, is worth at least warmRide x its guess (chargeGuess, breakGuess). 0 = no check (Brain 11)
   };
 
   const LABELS = {
@@ -267,6 +274,9 @@
     "model.advance": ["Advance", "Value of each hex closer to the enemy flag, for every unit except the one holding our flag."],
     "model.home": ["Holder stays home", "Cost of each hex our flag holder is away from our flag."],
     "model.arcEmpty": ["Arc Hit at a hex", "1: on rule sets that allow it, it may centre Arc Hit on an empty hex or a friend's hex to catch two enemies, and expects the enemy to. 0: Arc Hit aims only at enemies."],
+    "model.arcPair": ["Arc Hit pair", "Weight of two enemies one hex-centred Arc Hit could catch together, when it values a warmed Arc Hit (its own and the enemy's). 0.5 = the same as a friend next to the target."],
+    "model.fortBrace": ["Fort brace", "While our holder is on its flag and the enemy could finish it next turn: value of bracing it, times the HP the brace would save over the enemy's hits. 0 = off."],
+    "model.fortGuard": ["Fort guard", "While our holder is on its flag and the enemy could finish it next turn: value of each friend within 2 hexes of it (up to 2), times the value per flag point. 0 = off."],
     "model.fortFlag": ["Fort flag", "Fort flag: the price of leaving our flag where the enemy could pull it down next turn. 0 = Brain 10's old cost."],
     "model.flagDanger": ["Empty flag danger", "Cost of leaving our flag empty where enemy units could pull it down next turn."],
     "model.clock": ["Clock weight", "Value of being ahead on the tiebreak (more flag damage, then fewer units lost), and the cost of being behind, on the last turn. Earlier it counts for less, and nothing before the clock starts."],
@@ -326,6 +336,7 @@
     "cav.breakGuess": ["Breakaway guess", "The hits it expects from a warmed Breakaway next turn, in normal hits."],
     "cav.trampleBrace": ["Trample worth", "Share of Trample's damage a braced Heavy Cavalry is worth while enemy melee can reach it."],
     "cav.pursuitBrace": ["Pursuit worth", "Share of Pursuit's damage a braced Light Cavalry is worth for each enemy next to it."],
+    "cav.warmRide": ["Warm only for a ride", "A rider warms Charge or Breakaway only when its best ride next turn, from where it stands, is worth at least this times its guess. 0 = no check."],
     "cav.lastFoot": ["Last foot unit", "Its last foot unit counts as that unit plus the flag it alone can hold (the enemy's too)."],
     "plan5.workCap": ["Work cap", "The most positions it may weigh up in one turn, counting every plan of that turn. When a turn would need more, it searches narrower (fewer choices per unit, then fewer plans) and stops planning again once the cap is spent; every unit still acts. 0 means no cap. It counts work, not seconds, so every device plays the same move."]
   };
