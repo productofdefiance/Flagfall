@@ -24,9 +24,10 @@
  * Both boards are served one after the other from the same local address, so their pages have the same URL.
  *
  * For each shot it prints the pixels that differ (or "unreachable: why") and whether document.body.innerHTML matches
- * (extra evidence; <script> tags left out, as they name the files each board loads). PNGs of both boards and a diff image (red = differing pixel) go to --out (default: a new temporary
- * image (red = differing pixel) go to --out (default: a new temporary folder) for every shot that differs; --save-all saves every shot. Page errors and console errors from either board
- * are listed and count as a failure. Exits 1 if anything differs, is unreachable or logged an error.
+ * (extra evidence; <script> tags left out, as they name the files each board loads). PNGs of both boards and a diff
+ * image (red = differing pixel) go to --out (default: a new temporary folder) for every shot that differs; --save-all
+ * saves every shot. Page errors and console errors from either board are listed and count as a failure. Exits 1 if
+ * anything differs, is unreachable or logged an error.
  * Not a test (no @test line, not named test_*.js): run it by hand. Needs Playwright with Chromium. */
 "use strict";
 const path = require("path"), fs = require("fs"), os = require("os"), http = require("http"), crypto = require("crypto");
