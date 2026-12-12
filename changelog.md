@@ -40,6 +40,20 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 37 — Brief 044 · Status board (2026-12-13)
+
+The status page answers "what needs the Editor now?" first, and Trends shows three key indicators against their targets. No game file changed: every match plays and replays exactly as before.
+
+**What the Editor will notice**
+- **Needs you** at the top of the Status tab and of `BOARD.md`: a numbered list of what waits on him (main broken, builds to review or merge, flags asking a question, stale chats), each with one action link. When nothing does, one line says so.
+- **Trends** is three cards, one per key indicator (stalls, fairness, bot speed), each with a chart of every release run against its target zone. Hover or tap a version to see every format's number. The old tiles and tables are gone; the minor measures sit below in plain tables with a version picker.
+- **Results** on the Status tab shows all four formats (5v5, 7v7, 9v9, 13v13) against the targets, with a word and an icon in every pill, not colour alone.
+- **Merged** names follow-up builds correctly: 012-2 and 012-3 show their own names, not 012's.
+- **Broken** also shows when the newest release run on main failed its release checks (F038-2), not only when the checks workflow failed.
+- **Flags close themselves**: a pull request into main that changes only `FLAGS.md` or `flags/*.md` (not a Draft, not a fork) merges by itself once the checks pass. Anything else still waits for the Editor.
+
+Targets live in `sims/status/targets.json`; a design chat changes a target by editing that file only.
+
 ## v4.01.00 · Build 37 — Brief 041 · Arc Hit on an empty centre (2026-12-12)
 
 Rule set v3.12, the new-game default: v3.11 with one change (Game Laws 6.17). Every older rule set plays and replays exactly as before.
