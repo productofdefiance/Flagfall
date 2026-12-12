@@ -156,9 +156,6 @@
   /** Brief 012-2 (red team M1): a link's off= and set= walk only the rule set's own keys, never these. */
   const BAD_KEY = new Set(["__proto__", "prototype", "constructor"]);
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-  /** Brief 043: sim-only numbers the engine reads but no preset carries (absent = today's rule). A link's set= may add
-      these where the rule set has the group above them; every other number must already be in the rule set. */
-  const OPTIONAL_SET = new Set(["specials.breakaway.overBrace", "specials.breakaway.overStamina"]);
   /** The rule set a spec plays: the preset, with the spec's switches turned off and numbers changed (Brief 012 §0.2;
       the lab's sim-only copies, Briefs 011 and 015). Each switch and number must already exist in the rule set, so a
       typo is refused rather than playing the wrong rules. Throws in plain words. */
@@ -178,8 +175,8 @@
       const keys = pth.split("."), last = keys.pop(); let o = rs;
       if (keys.concat([last]).some((k) => BAD_KEY.has(k))) throw new Error(`Rule set ${s.rules} has no ${pth}`);
       for (const k of keys) { if (!o || !own(o, k) || typeof o[k] !== "object" || o[k] === null) throw new Error(`Rule set ${s.rules} has no ${pth}`); o = o[k]; }
-      if (!o || (!own(o, last) && !OPTIONAL_SET.has(pth))) throw new Error(`Rule set ${s.rules} has no ${pth}`);
-      const was = own(o, last) ? o[last] : 0, v = s.set[pth];   // an optional number (Brief 043) counts as a number
+      if (!o || !own(o, last)) throw new Error(`Rule set ${s.rules} has no ${pth}`);
+      const was = o[last], v = s.set[pth];
       if (typeof was === "object" && was !== null) throw new Error(`Rule set ${s.rules}: ${pth} is a group, not one value`);
       if (typeof was === "number" && (typeof v !== "number" || !isFinite(v))) throw new Error(`Rule set ${s.rules}: ${pth} needs a number, not "${v}"`);
       if (typeof was === "boolean" && typeof v !== "boolean") throw new Error(`Rule set ${s.rules}: ${pth} needs true or false, not "${v}"`);
