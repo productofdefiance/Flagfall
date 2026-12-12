@@ -2,9 +2,11 @@
 
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
+- 2026-12-12 · release · v4.01.00 · [2026-12-12_release_release-v4-01-00](v4.01.00/2026-12-12_release_release-v4-01-00/SUMMARY.md): 5v5: mirror, 31.9% ended on the turn limit, A/B 476–496; 7v7: mirror, 16.8% ended on the turn limit, A/B 463–520; 9v9: mirror, 9.2% ended on the turn limit, A/B 466–529; 13v13: mirror, 6.5% ended on the turn limit, A/B 475–517.
 - 2026-12-11 · nightly · v4.00.02 · [2026-12-11_nightly_health](v4.00.02/2026-12-11_nightly_health/SUMMARY.md): passed: all 11 night checks
 - 2026-12-11 · same · v4.00.02 · [2026-12-11_same-v4.00.02](v4.00.01/2026-12-11_release_release-v4-00-01/SUMMARY.md): same games as v4.00.01 (same game key)
 - 2026-12-11 · release · v4.00.01 · [2026-12-11_release_release-v4-00-01](v4.00.01/2026-12-11_release_release-v4-00-01/SUMMARY.md): 5v5: mirror, 26.9% ended on the turn limit, A/B 463–516; 7v7: mirror, 15.5% ended on the turn limit, A/B 477–508; 9v9: mirror, 11.1% ended on the turn limit, A/B 465–529; 13v13: mirror, 7.7% ended on the turn limit, A/B 486–506.
+- 2026-12-11 · screen · v4.00.00+041 · brief 041 · [2026-12-11_screen_arc-empty-centre-screen](v4.00.00+041/2026-12-11_screen_arc-empty-centre-screen/SUMMARY.md): 12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 46.1% (off-5) to 51.6% (off-13). Mirrors ended on the turn limit in 17.9% of games.
 - 2026-12-11 · release · v4.00.00 · [2026-12-11_release_release-v4-00-00](v4.00.00/2026-12-11_release_release-v4-00-00/SUMMARY.md): 5v5: mirror, 31.5% ended on the turn limit, A/B 492–483; 7v7: mirror, 17.4% ended on the turn limit, A/B 485–501; 9v9: mirror, 10.4% ended on the turn limit, A/B 516–478; 13v13: mirror, 7.2% ended on the turn limit, A/B 517–479.
 - 2026-12-10 · nightly · v3.25.00 · [2026-12-10_nightly_health](v3.25.00/2026-12-10_nightly_health/SUMMARY.md): passed: all 10 night checks
 - 2026-12-09 · nightly · v3.25.00 · [2026-12-09_nightly_health](v3.25.00/2026-12-09_nightly_health/SUMMARY.md): passed: all 10 night checks
