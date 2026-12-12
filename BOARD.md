@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 8:53 am ET
+STATUS · updated 12 Dec 2026, 8:59 am ET
 
 VERSION
   On main: v4.01.00 · Build 37 · Rules v3.12 · brain11
@@ -6,7 +6,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: 11 jobs waiting, oldest 5 min · lab using 5 of 20
+  Queue: 11 jobs waiting, oldest 12 min · lab using 5 of 20
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
   same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
@@ -33,7 +33,7 @@ BUILDS
   Building
     042 Hex size readout · PR #127 · Ready · checks pass · not reviewed
     043 Cavalry tuning · PR #129 · Draft · checks running · not reviewed
-    044 Status board · PR #131 · Draft · checks pass · not reviewed
+    044 Status board · PR #131 · Draft · checks running · not reviewed
   Ready to start
     none
   Waiting
@@ -47,11 +47,10 @@ CHATS
   Open
     FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?
     FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?
-    FF UI v4.00.01 - Status board · Status page redesign, Trends tab first (targets and good zones) · opened 11 Dec
     FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec
   Closed (last 5)
+    FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…
     FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00
     FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…
     FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…
     FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…
-    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…
