@@ -91,23 +91,96 @@ The Editor starts this before bed and won't answer for about 8 hours. Don't stop
 1. Open the pull request's play link on your phone. Start a 9v9 game against the bot and play a few turns: select units, attack, warm a special, open the match log, open Settings.
 2. Nothing should look or feel different from the live game. That is the whole test.
 
-## Report back
-- The final file map with line counts.
-- Every edit made inside a function body that isn't a pure move (expect only `GGApp` prefixes), with the reason.
-- The screenshot comparison table (state × size × pixels differing) and the match-record comparison.
-- Every place `app.js` was renamed in docs, tests and comments, and any left as they were.
-
----
-
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code. Branch `claude/ecstatic-pasteur-rv7bua`, started from `brief/045-app-split` with `main` merged in (already up to date).*
 
 - **What's in:**
+  - `board/app.js` is deleted. Its code is in 15 files under `board/app/`, loaded by `index.html` after `fx.js`, `core.js` first and `main.js` last. Final map (lines include each file's header, its imports from `GGApp` and its exports):
+
+    | Load order | File | Lines | Sections from app.js |
+    |---|---|---|---|
+    | 1 | `core.js` | 303 | header constants, Skin, Line icons, Storage, Formats, App state, Unit-type icons, Navigation, Dialog |
+    | 2 | `matches.js` | 234 | Matches (saving), Rematch, Watch a simulated game, Matches (the screen) |
+    | 3 | `field.js` | 481 | Board geometry, Drawing: field |
+    | 4 | `ride.js` | 179 | Charge and Breakaway, aimed on the field |
+    | 5 | `sheets.js` | 302 | Drawing: sheet, The phone's sheet |
+    | 6 | `zoom.js` | 331 | Field zoom, gestures, hot-seat views and the turn cue; The hot-seat snap |
+    | 7 | `overlay.js` | 158 | The attack overlay |
+    | 8 | `bars.js` | 392 | Drawing: top bar, Options menu, Drawing: unit bar, Drawing: action bar |
+    | 9 | `newgame.js` | 304 | Home, New game, Game settings, Settings in a match, Personality sheet and the discard prompt |
+    | 10 | `lineup.js` | 139 | Lineup |
+    | 11 | `botturn.js` | 196 | Bot turns |
+    | 12 | `datasheets.js` | 222 | Data sheet: rule sets, Opponent: brains |
+    | 13 | `matchlog.js` | 184 | The match log |
+    | 14 | `taps.js` | 450 | Drawing: side column, Hint over the field, Covers, Taps on the field, Drag one unit onto a friend to swap, Actions |
+    | 15 | `main.js` | 155 | Wiring, Start-up |
+
+    The grouping is the brief's map exactly. Only the load order of the middle files differs from the brief's listing: it was chosen to put as many files as possible after the files they call, which cut the `GGApp.` prefixes from 117 to 67.
+  - How the files share: `core.js` creates `window.GGApp`. Each file is its own `(function () { "use strict"; … })()`. At its top it reads, in one line per source file, the functions and constants it uses from files loaded before it. At its end it puts what other files use on `GGApp` with one `Object.assign`. **The shared-`let` trap didn't come up.** app.js had exactly one top-level `let` (`Line`, the bot turn line), and it's used only in `botturn.js`. Every other piece of shared state (App, Anim, Think, the zoom state in `App.ui`, …) was already a `const` object changed through its properties, so every file holds the same object. No value was copied.
+  - Start-up is unchanged: `main.js` runs `boot()` and sets up `GGShots` exactly as app.js's Start-up did, after every other file has loaded. No top-level code runs out of order where it matters. The only load-time statements that reach into another file read earlier files (`SK`, `P` from core, `R` from field). The extra icons that `zoom.js` and `matchlog.js` add to `P` are added in the same order as before.
+  - `sims/screens/compare.js`, the screenshot comparison, is kept for later refactors. Its top comment lists the 18 states and how it stays deterministic.
+  - `sims/lab/release_files.js`: every file under `board/app/` is a screen file (it matches the folder). `board/app.js` stays on the screen list so the pull request that deletes it, and older commits, still read as screen-only. The new case is in `sims/lab/test_release_checks.js`: board/app/ files (a later one too) are screen, none is in the game key, and the split itself (app.js deleted, board/app/ added) gets no release run. Without the folder rule its first check fails.
+- **Every edit inside a function body that isn't a pure move:** only `GGApp.` prefixes, 67 of them, each on a reference to a function or constant defined in a file that loads later. No shorthand properties needed rewriting. By file:
+  - core 17: Think×2, stopWorker, ticketLive, renderHome, renderSetup, renderSettings, renderPrefs, renderPersona, renderLineupCard, renderLineup, renderMenu, render, renderUnits, renderRules, renderOpponent, renderMatchView
+  - field 14: fxPaint, hexPx, spTargets, spKey×4, spPick×5, rideMarks, fieldRoom
+  - matches 11: buildNote, rsIdOf, brainIdOf, rememberGame, openLineup, fld×2, viewer, ownHalf, logHtml, TRAIL
+  - ride 6: reasonPill×4, specialSheet, render
+  - overlay 4: Think, botTick, render×2
+  - bars 4: botBarLine×2, renderHint×2
+  - botturn 3: render×3
+  - zoom 2: sizeLabel, render
+  - newgame 2: openLineup, render
+  - sheets 2: stamSquares, hpLine
+  - lineup 1: showCover
+  - matchlog 1: render
+
+  **Proof that nothing else changed (session check).** Rebuilding app.js's body from the 15 files (drop each file's wrapper, imports and exports, strip the 67 prefixes, put the sections back in app.js's order) gives app.js line for line. The only difference is 12 blank lines that ended a section at what is now the end of a file.
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
+  - Tool tests that use `board/app.js` as a sample board file in scratch git histories (`tools/test_tools.js`, `tools/test_count_git.js`, `board/tests/test_version.js`, `sims/lab/test_release_checks.js`) now use `board/app/main.js`. This keeps their "a screen file changed" cases meaning what they say.
+  - `test_groundwork.js`: one test message said "the same test as app.js". It now says "the board's screen code".
+- **Checks run and results:**
+  - The quick level of `tools/run-tests.js` (session): 66 tests ran, 65 passed. `test_version.js` failed because the local version stamp was older than my commits. Re-stamped, it passes 41/41. The run included every `browser` test: botworker 50/50, gamestart 64, rematch 49/49, hotseat 47, hexsize 93, phone 100/100, spflow 61/61, fxboard 40/40, status page browser OK, and `sims/lab/board_check.js` (10): 11 games, 0 different.
+  - **Replay hashes** (`regress_engine.js`, main's board against the branch's): identical in the default mode. The `all` mode: see the line below the hashes. No game file changed (`git diff main` on engine, bot, brain, data, fields, watch, squad, fx, skin and botworker is empty), so the game key is unchanged (`2a409f154235fad3`). `release_files.js` says "screen files only": no release run.
+
+```
+match3       37397ef2bd3ed86b {"turn limit, more pull damage":1,"TKO":2,"KO":1,"turn limit, draw":1,"turn limit, fewer beings lost":1}
+v1           7b25bca651c0cb31 {"turn limit, more pull damage":1,"TKO":2,"turn limit, fewer beings lost":1,"turn limit, draw":1,"KO":1}
+v2           ddbe5fc437ff4e9d {"turn limit, more pull damage":2,"KO":2,"TKO":1,"turn limit, draw":1}
+v3           26371927b53d4413 {"turn limit, fewer beings lost":1,"KO":2,"turn limit, draw":3}
+v3.1         c71e4cd12fc984b0 {"turn limit, draw":3,"turn limit, fewer beings lost":2,"turn limit, more pull damage":1}
+v3.2         f62a061d2c147d83 {"turn limit, fewer beings lost":3,"turn limit, draw":2,"turn limit, more pull damage":1}
+v3.3         e6151bf463d6c9f8 {"turn limit, fewer beings lost":1,"KO":1,"turn limit, draw":3,"turn limit, more pull damage":1}
+v3.4         ee6ce003ac760250 {"turn limit, fewer beings lost":2,"turn limit, more pull damage":1,"turn limit, draw":2,"KO":1}
+v3.5         fca989aecfaf21c9 {"turn limit, fewer beings lost":1,"turn limit, more pull damage":1,"turn limit, draw":3,"KO":1}
+v3.6         a6bf327b54f7d5a1 {"turn limit, fewer beings lost":1,"turn limit, more pull damage":1,"KO":2,"turn limit, draw":2}
+v3.7         dd3c27d9dc9aafbb {"turn limit, fewer beings lost":3,"turn limit, more pull damage":1,"turn limit, draw":2}
+v3.8         022a298c49a02540 {"turn limit, fewer beings lost":1,"turn limit, more pull damage":1,"KO":4}
+v3.9         b3c2d4464b363ba0 {"turn limit, more pull damage":2,"turn limit, fewer beings lost":1,"KO":3}
+v3.10        0ceb5d4324aabdfe {"turn limit, fewer beings lost":2,"KO":3,"turn limit, more pull damage":1}
+v3.11        e15d49b1439a108e {"turn limit, fewer beings lost":3,"turn limit, more pull damage":1,"KO":2}
+v3.11 9v9 brain11    85ad3d7e7ec1c2ae {"KO":3}
+v3.11 13v13 brain11  dc21fd7ecece7997 {"KO":2,"turn limit, more pull damage":1}
+```
+  - `all` mode: running (main and branch in parallel; the line is updated when both finish).
+  - **Screenshot comparison** (`sims/screens/compare.js`, session): main against main showed 0 pixels differing on all 52 shots in five full runs. Main against the branch: **0 pixels differing in every state at both sizes**, body HTML equal on every shot (script tags aside), no page or console errors, 73 s a run. Every row below is 0 at both 393 × 665 and 1280 × 800:
+    1 Home · 2 New game (default, 13v13) · 3 Game settings · 4 Lineup with a unit card · 5 Deployment, 3 placed · 6 Unit selected, Move previewed · 7 Attack sheet · 8 Special row, Special sheet (warmed) · 9 Charge aimed, Breakaway route (9v9) · 10 Bot's turn with the turn line · 11 Overlay mid-beat (Fast) · 12 Options menu · 13 Settings · 14 Match log open · 15 End sheet, Rematch sheet · 16 Unit data, Rules, Opponent, Matches · 17 Flip view (hot seat) · 18 Hex size on.
+    No state was unreachable. Limits, to be read with the result: the script blocks requests to other hosts, so both boards draw with the same fallback fonts, not the web fonts. The bot thinks on the page's own thread, not in its worker (worker timing can't be frozen). The worker path is covered by test_botworker and board_check above.
+  - **Match record:** a whole Computer vs Computer 9v9 game played through the page (seed APPS-PLIT-0045, newest rules, default brain, same clock), on main and on the branch. 147 actions, North won by KO. The copied records are **byte-identical** (sha-256 `feb32b92…6f536a`).
+  - `tools/check-release.js` against main: OK (releases/045.json, bump ZZ, matches the title and the brief). `waits-on`: none.
+  - **Play link:** `pr/137/` on gh-pages holds `app/` with all 15 files.
 - **Baseline table (rule changes only):** n/a
 - **Bot minimum (met / not met, with numbers):** n/a
 - **Settings review (brain builds only):** n/a
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+- **Where `app.js` was renamed:**
+  - README's `board/` row, CLAUDE.md's `sync` example, and the comment in `.github/workflows/checks.yml`
+  - the comments in `board/ui.js`, `sims/lab/record.js` and `board/tests/test_watch.js` (the last now reads "app.js before Brief 045", as it describes history)
+  - the file lists in `test_ui.js` (both), `test_fields.js` and `test_botworker.js`, which now read every file in `board/app/`
+  - the source reads in `test_brain8.js`, `test_format_size.js`, `test_fx.js` (both) and `test_version.js`, which now read all of `board/app/*.js`
+
+  **Left as they were:**
+  - `board/watch.js` (lines 15, 110, 195, 233, 249) and `board/brain.js` (line 334): game files, where a comment edit would change the game key and start a release run. See F045-1.
+  - `sims/lab/release_files.js` keeps `board/app.js` on its screen list, with a comment saying why.
+  - `board/app/main.js`'s header, `CHANGELOG.md`, old briefs, Reports, changelog entries and flags: history.
+- **Known gaps:** none in the code. The screenshot comparison uses fallback fonts and the page-thread bot, as noted above. No bug was found in the moved code, so no bug flag was opened.
+- **Flags closed / opened:** none closed. Opened F045-1 (ASK): the `app.js` comments left in watch.js and brain.js.
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/137
