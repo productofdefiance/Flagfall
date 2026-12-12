@@ -41,6 +41,12 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 38 — Brief 044-2 · Flag merge fix (2026-12-13)
+
+Flags that close themselves now actually run. Brief 044's workflow file had a typo-level YAML error (a colon inside a warning message), so GitHub refused to read it and flag-only pull requests never turned on auto-merge. The two steps are rewritten so GitHub can read them; what they do is unchanged.
+
+A new check reads every workflow file the way GitHub does and fails, naming the file and line, if one can't be read, so this can't slip through again.
+
 ## v4.01.01 · Build 38 — Brief 042 · Hex size readout, and Format on New game (2026-12-13)
 
 Screens only: no rule, brain or game file changes; every match plays and replays exactly as before.
