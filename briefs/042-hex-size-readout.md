@@ -99,3 +99,10 @@ The phone's field area is 393 × 402 in a match (the scoreboard, unit bar and ac
 - Screenshots: `briefs/img/042/build/` (`sims/shots_042.js`), phone and desktop: New game at 7v7 and 13v13, Game settings, in-match Settings Off/On, readout default/in/out/mid-pinch/Copied, 13v13 default, and the field with the readout Off.
 
 **Checks run in this session.**
+- Board and rules quick jobs (`run-tests.js --level quick --job board,rules`): 52 of 52 pass, `test_hexsize.js` and `test_gamestart.js` included. `test_version.js` failed once only because my local stamp predated my own commit; re-stamped, 41/41 pass.
+- Brain jobs not run here (slow, and no brain or game file changed); GitHub ran them: green.
+- Replay hashes: no game file differs from `main` (engine, bot, brain, data, fields, watch, squad, `tests/rng.js`, the lab's play scripts). `regress_engine.js <board> 2 all` before the change printed 34 lines; the session run on the new board was stopped by its time limit after 24 lines, all 24 identical. GitHub's `version check and replay hashes` (the full compare): green.
+- Off-screen compare: `sims/shots_042.js off` on a copy of the board from before the build and on this one: the play screen at 393 × 665 and 1440 × 900 (7v7 and 13v13) byte-identical.
+- No simulations: screens only, no release run (the brief says so).
+
+**Open.** F042-1 (where the pill sits), for the hands-on check.
