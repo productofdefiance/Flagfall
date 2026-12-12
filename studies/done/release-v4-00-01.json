@@ -1,0 +1,61 @@
+{
+ "id": "release-v4-00-01",
+ "kind": "release",
+ "brief": null,
+ "question": "v4.00.01's final exam: how do games end with the default brain (Brain 11 (fort flag)) against itself, newest rule set v3.11, 1,000 games per format?",
+ "tags": [
+  "release",
+  "brain11",
+  "v3.11"
+ ],
+ "measures": [
+  "play",
+  "evade",
+  "light",
+  "clock",
+  "cavalry"
+ ],
+ "matchups": [
+  {
+   "name": "5v5",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 1000
+  },
+  {
+   "name": "7v7",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 1000
+  },
+  {
+   "name": "9v9",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s9",
+   "mix": "default",
+   "games": 1000
+  },
+  {
+   "name": "13v13",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.11",
+   "format": "s13",
+   "mix": "default",
+   "games": 1000
+  }
+ ],
+ "extra": {
+  "previous_version": null,
+  "game_key": "208300bc8da3c6ab",
+  "why": "v4.00.01 has no release run yet"
+ }
+}

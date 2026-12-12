@@ -1,0 +1,5 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+5v5,brain11,brain11,v3.11,blitz5,mixed,1000,324,407,139,109,21,0,0,708,0,23,248,21,269,1,14.77,731,0.3967,0.4735,0.0158
+7v7,brain11,brain11,v3.11,std7,mixed,1000,408,437,69,71,15,0,0,823,2,20,140,15,155,3,16.84,845,0.5183,0.4845,0.0158
+9v9,brain11,brain11,v3.11,s9,default,1000,416,473,49,56,6,0,0,851,0,38,105,6,111,1,16.82,889,0.4691,0.468,0.0158
+13v13,brain11,brain11,v3.11,s13,default,1000,455,468,31,38,8,0,0,908,3,12,69,8,77,4,18.02,923,0.3207,0.49,0.0158
