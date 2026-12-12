@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 3:32 pm ET
+STATUS · updated 12 Dec 2026, 3:43 pm ET
 
 NEEDS YOU · 4
   1. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a cliff… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
@@ -54,10 +54,9 @@ CHATS
     FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?
     FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec
     FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec
-    FF Lab v4.01.00 - · review of brief 044, status board (pull request #131); How we work's review line after it merges · opened 12 Dec
   Closed (last 5)
+    FF Lab v4.01.00 - v4.01.01 · closed 12 Dec · 044 reviewed (merged by the Editor); brief 045 app split pushed and building…
     FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…
     FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00
     FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…
     FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…
-    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…
