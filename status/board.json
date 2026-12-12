@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12T12:04:11.997Z",
- "board": "STATUS · updated 12 Dec 2026, 7:04 am ET\n\nVERSION\n  On main: v4.01.00 · Build 37 · Rules v3.12 · brain11\n  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: 4 jobs waiting, oldest 54 min · lab using 17 of 20\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.01.00: turn limit 31.9% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions\n  7v7 v4.01.00: turn limit 16.8% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 298 / worst 6,202 positions\n  9v9 v4.01.00: turn limit 9.2% (first version of a new stretch) · first mover 47.8% (first version of a new stretch) · bot turn median 421 / worst 7,556 positions\n  13v13 v4.01.00: turn limit 6.5% (first version of a new stretch) · first mover 29.5% (first version of a new stretch) · bot turn median 880 / worst 11.3k positions\n\nFLAGS (open, newest first)\n  ! F043-1 · ASK · 12 Dec · The Breakaway probe's Stamina loss…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn…\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5)…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under…\n  +7 older in FLAGS.md\n\nBUILDS\n  Building\n    042 Hex size readout · PR #127 · Draft · checks running · not reviewed\n    043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    041 Arc empty centre · v4.01.00 · 12 Dec\n    012-3 Rides trace their route · v4.00.02 · 11 Dec\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Cavalry v3.25.00 - · clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review · opened 5 Dec stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF UI v4.00.01 - Status board · Status page redesign, Trends tab first (targets and good zones) · opened 11 Dec\n  Closed (last 5)\n    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…\n    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…\n    FF UI v3.19.00 - Attack UI · closed 4 Dec · Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with…\n",
+ "updated": "2026-12-12T12:05:41.158Z",
+ "board": "STATUS · updated 12 Dec 2026, 7:05 am ET\n\nVERSION\n  On main: v4.01.00 · Build 37 · Rules v3.12 · brain11\n  Building: 042 → ZZ · would be v4.01.01 if merged next; 043 → YY · would be v4.02.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (11 Dec, 8:24 pm ET)\n  Queue: 4 jobs waiting, oldest 55 min · lab using 17 of 20\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec\n  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec\n  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec\n  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec\n\nTRENDS (release runs, last 3 versions)\n  5v5 v4.01.00: turn limit 31.9% (first version of a new stretch) · first mover 43.3% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions\n  7v7 v4.01.00: turn limit 16.8% (first version of a new stretch) · first mover 48.6% (first version of a new stretch) · bot turn median 298 / worst 6,202 positions\n  9v9 v4.01.00: turn limit 9.2% (first version of a new stretch) · first mover 47.8% (first version of a new stretch) · bot turn median 421 / worst 7,556 positions\n  13v13 v4.01.00: turn limit 6.5% (first version of a new stretch) · first mover 29.5% (first version of a new stretch) · bot turn median 880 / worst 11.3k positions\n\nFLAGS (open, newest first)\n  ! F043-1 · ASK · 12 Dec · The Breakaway probe's Stamina loss (overStamina 1…\n    F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more…\n    F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list)…\n    F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the…\n    F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired…\n    F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8…\n    F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\"…\n    F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov…\n    FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn…\n    FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…\n    F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief…\n  +7 older in FLAGS.md\n\nBUILDS\n  Building\n    042 Hex size readout · PR #127 · Ready · checks pass · not reviewed\n    043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    041 Arc empty centre · v4.01.00 · 12 Dec\n    012-3 Rides trace their route · v4.00.02 · 11 Dec\n    012-2 Cavalry follow-ups · v4.00.01 · 11 Dec\n\nCHATS\n  Open\n    FF UI v3.17.00 - · review of brief 026, specials flow (pull request #59) · opened 24 Nov stale?\n    FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?\n    FF UI v4.00.01 - Status board · Status page redesign, Trends tab first (targets and good zones) · opened 11 Dec\n  Closed (last 5)\n    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00\n    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…\n    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…\n    FF Cavalry v3.23.00 - v3.25.00 · closed 5 Dec · 012 rewritten and red-teamed; four rulings and one-line fixes left before it…\n    FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…\n",
  "sections": [
   {
    "title": "VERSION",
@@ -26,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 4 jobs waiting, oldest 54 min · lab using 17 of 20",
+     "text": "Queue: 4 jobs waiting, oldest 55 min · lab using 17 of 20",
      "indent": 1,
      "mark": null
     },
@@ -91,62 +91,62 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "! F043-1 · ASK · 12 Dec · The Breakaway probe's Stamina loss…",
+     "text": "! F043-1 · ASK · 12 Dec · The Breakaway probe's Stamina loss (overStamina 1…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn…",
+     "text": "  F041-1 · OPEN · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the…",
+     "text": "  F033-3 · OPEN · 2 Dec · Missing setting (harder to prove than the no-effect list)…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order…",
+     "text": "  F028-4 · OPEN · 27 Nov · 5v5 needs a different lever for move order. On v3.10 the…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups…",
+     "text": "  F028-3 · OPEN · 24 Nov · Bot minimum: at 5v5, Arrow Storm warm-ups that end unfired…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310…",
+     "text": "  F028-2 · OPEN · 24 Nov · 5v5 now favours the second mover. storm-v310 (Brain 8…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the…",
+     "text": "  F020-5 · TEST · 23 Nov · Missing setting (harder to prove than the \"no effect\"…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked…",
+     "text": "  F018-6 · OPEN · 22 Nov · Desktop match log, built as the Editor asked on 22 Nov…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5)…",
+     "text": "  FD49-4 · OPEN · 21 Nov · At 5v5 (v3.8, Command 8, Arrow Storm × 1.5) first-turn…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures…",
+     "text": "  FD49-3 · TEST · 21 Nov · Job order move-order-command-storm measures rule set v3.8…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F39 · TEST · 20 Nov · Move order decides balanced 5v5 under…",
+     "text": "  F39 · TEST · 20 Nov · Move order decides balanced 5v5 under specials (v3.7, brief…",
      "indent": 1,
      "mark": null
     },
@@ -166,7 +166,7 @@
      "mark": null
     },
     {
-     "text": "042 Hex size readout · PR #127 · Draft · checks running · not reviewed",
+     "text": "042 Hex size readout · PR #127 · Ready · checks pass · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -231,11 +231,6 @@
      "mark": null
     },
     {
-     "text": "FF Cavalry v3.25.00 - · clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review · opened 5 Dec stale?",
-     "indent": 2,
-     "mark": null
-    },
-    {
      "text": "FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?",
      "indent": 2,
      "mark": null
@@ -248,6 +243,11 @@
     {
      "text": "Closed (last 5)",
      "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00",
+     "indent": 2,
      "mark": null
     },
     {
@@ -267,11 +267,6 @@
     },
     {
      "text": "FF UI v3.21.00 - v3.24.00 · closed 4 Dec · Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9)…",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "FF UI v3.19.00 - Attack UI · closed 4 Dec · Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with…",
      "indent": 2,
      "mark": null
     }
@@ -302,7 +297,7 @@
   }
  },
  "schema": 2,
- "updatedText": "12 Dec 2026, 7:04 am ET",
+ "updatedText": "12 Dec 2026, 7:05 am ET",
  "main": {
   "game": "v4.01.00",
   "build": 37,
@@ -312,10 +307,10 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 4 jobs waiting, oldest 54 min · lab using 17 of 20",
+  "text": "Queue: 4 jobs waiting, oldest 55 min · lab using 17 of 20",
   "mark": "heads",
   "jobsWaiting": 4,
-  "oldestWaitMin": 54,
+  "oldestWaitMin": 55,
   "labUsing": 17
  },
  "nightly": {
@@ -329,12 +324,12 @@
     "brief": "042",
     "name": "Hex size readout",
     "pr": 127,
-    "draft": true,
-    "checks": "running",
+    "draft": false,
+    "checks": "pass",
     "review": null,
     "sync": null,
     "release": null,
-    "state": "running",
+    "state": "review",
     "version": null,
     "next": "v4.01.01",
     "waitsOn": null,
@@ -522,12 +517,6 @@
     "stale": true
    },
    {
-    "name": "FF Cavalry v3.25.00 -",
-    "subject": "clearing brief 012 to start: four Breakaway and ride rulings, Laws and brief fixes, then the hold-point review",
-    "opened": "5 Dec",
-    "stale": true
-   },
-   {
     "name": "FF Rules v3.25.00 -",
     "subject": "brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry",
     "opened": "6 Dec",
@@ -541,6 +530,11 @@
    }
   ],
   "closed": [
+   {
+    "name": "FF Cavalry v3.25.00 - v4.01.00",
+    "closed": "12 Dec",
+    "outcome": "Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00"
+   },
    {
     "name": "FF Bot v4.01.00",
     "closed": "12 Dec",
@@ -560,11 +554,6 @@
     "name": "FF UI v3.21.00 - v3.24.00",
     "closed": "4 Dec",
     "outcome": "Bot thinking page Rounds 1 and 2 drawn; Round 2 approved (Approved UI v9); brief 034 written and pushed, merged 2 Dec…"
-   },
-   {
-    "name": "FF UI v3.19.00 - Attack UI",
-    "closed": "4 Dec",
-    "outcome": "Approved UI v10 (40 frames); brief 039 written, built and merged (PR 104) with speeds, Skip, Settings and the damage…"
    }
   ],
   "closedLimit": 5
