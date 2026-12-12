@@ -1,4 +1,4 @@
-STATUS · updated 11 Dec 2026, 7:35 pm ET
+STATUS · updated 11 Dec 2026, 7:43 pm ET
 
 VERSION
   On main: v4.00.02 · Build 36 · Rules v3.11 · brain11
@@ -6,16 +6,16 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (10 Dec, 8:26 pm ET)
-  Queue: 10 jobs waiting, oldest 57 min · lab using 6 of 20
-  same v4.00.02 · same games as v4.00.01 (same game key) · 11 Dec
+  Queue: 4 jobs waiting, oldest 65 min · lab using 6 of 20
+  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
   release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
   release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec
 
 TRENDS (release runs, last 3 versions)
-  5v5 v4.00.00: turn limit 31.5% (first version of a new stretch) · first mover 40.0% (first version of a new stretch) · bot turn median 202 / worst 3,204 positions
-  7v7 v4.00.00: turn limit 17.4% (first version of a new stretch) · first mover 50.4% (first version of a new stretch) · bot turn median 298 / worst 6,203 positions
-  9v9 v4.00.00: turn limit 10.4% · first mover 46.0% · bot turn median 403 / worst 8,123 positions
-  13v13 v4.00.00: turn limit 7.2% · first mover 30.0% · bot turn median 880 / worst 11.0k positions
+  5v5 v4.00.02 (same games as v4.00.01): turn limit 26.9% (within the stretch) · first mover 39.7% (within the stretch) · bot turn median 211 / worst 3,196 positions
+  7v7 v4.00.02 (same games as v4.00.01): turn limit 15.5% (within the stretch) · first mover 51.8% (within the stretch) · bot turn median 311 / worst 5,220 positions
+  9v9 v4.00.02 (same games as v4.00.01): turn limit 11.1% (within the stretch) · first mover 46.9% (within the stretch) · bot turn median 403 / worst 8,132 positions
+  13v13 v4.00.02 (same games as v4.00.01): turn limit 7.7% (within the stretch) · first mover 32.1% (within the stretch) · bot turn median 843 / worst 10.8k positions
 
 FLAGS (open, newest first)
   ! F041-1 · ASK · 11 Dec · At 5v5, v3.12 with Brain 11 ends on the turn limit more…
