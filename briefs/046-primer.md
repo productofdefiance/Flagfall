@@ -191,7 +191,277 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
   - `test_primerboard.js` (browser, phone and desktop): 124/124 passed. Home order with and without a match in progress, the chapter rows (done / next / locked, a locked row does nothing), each lesson played to done by taps, a missed turn and Try again, untaught actions dimmed and inert, the steady box, Next / All lessons, progress after a reload, Replay, Exit, and no match record, Matches entry or saved live match written by a lesson (and a match in progress left untouched).
   - Steady dice (in `test_primer.js`): an attack and a pull land the normal result on d6 and 2d6 rule sets; a special on 2d6 lands the same with and without the flag when the roll is the normal one, and a different roll changes nothing under the flag.
   - Every check in `README.md`: `node tools/run-tests.js --level quick` ran all 69 test files (board, lab, status and tools, including `board_check.js 10`, `test_phone.js`, `test_ui.js`, `test_replay.js` and the two new tests): 68 passed first time. `test_version.js` failed only because the board had been stamped before `releases/046.json` was committed (it read v4.02.00, the count was v4.03.00); re-stamped, it passes 41/41. Run in this session.
-  - `regress_engine.js <board> 2 all`, main (MAINSHA) against this build, every preset and brain: HASHRESULT
+  - `regress_engine.js <board> 2 all`, main (`02f5732`) against this build, every preset and brain: all 264 lines identical (every preset, the newest included, for every brain, plus the 9v9 and 13v13 lines). Run in this session; GitHub's release run checks it again.
+
+    <details><summary>The 264 hashes (this build; main prints the same)</summary>
+
+    ```
+    match3 standard      9e3823bacc87624c {"turn limit, more pull damage":3,"TKO":1}
+    match3 easy          e5d74944b50de5e5 {"turn limit, more pull damage":2,"KO":2}
+    match3 kitA          2f0824553337f543 {"KO":2,"turn limit, more pull damage":2}
+    match3 kitA2         0ee5aa3c1b06fa6e {"KO":2,"turn limit, fewer beings lost":1,"TKO":1}
+    match3 kitC          8fcd16702426aed7 {"KO":3,"TKO":1}
+    match3 kitB          8fdc408fd2b365a7 {"turn limit, fewer beings lost":1,"TKO":2,"KO":1}
+    match3 batchC        8fdc408fd2b365a7 {"turn limit, fewer beings lost":1,"TKO":2,"KO":1}
+    match3 kitD          328da73d09a05369 {"turn limit, fewer beings lost":1,"TKO":3}
+    match3 brain5        8d04251dfed748de {"KO":3,"turn limit, more pull damage":1}
+    match3 brain6        8d04251dfed748de {"KO":3,"turn limit, more pull damage":1}
+    match3 brain7        767f4463c87355d2 {"KO":2,"TKO":1,"turn limit, draw":1}
+    match3 brain8        06db418e4761e319 {"TKO":2,"KO":1,"turn limit, fewer beings lost":1}
+    match3 brain9        06db418e4761e319 {"TKO":2,"KO":1,"turn limit, fewer beings lost":1}
+    match3 brain10       06db418e4761e319 {"TKO":2,"KO":1,"turn limit, fewer beings lost":1}
+    match3 brain11       06db418e4761e319 {"TKO":2,"KO":1,"turn limit, fewer beings lost":1}
+    match3 brain12       06db418e4761e319 {"TKO":2,"KO":1,"turn limit, fewer beings lost":1}
+    v1 standard          a61b8a999bfce149 {"turn limit, more pull damage":2,"TKO":2}
+    v1 easy              e017ef4eeed57090 {"turn limit, more pull damage":2,"turn limit, fewer beings lost":1,"turn limit, draw":1}
+    v1 kitA              01c130691675558a {"turn limit, draw":1,"TKO":1,"KO":2}
+    v1 kitA2             254faf3f00e19d09 {"turn limit, fewer beings lost":1,"KO":2,"turn limit, more pull damage":1}
+    v1 kitC              6387ad27baac2106 {"turn limit, more pull damage":2,"turn limit, draw":2}
+    v1 kitB              d86beb0227aca07f {"turn limit, draw":1,"KO":1,"turn limit, fewer beings lost":1,"TKO":1}
+    v1 batchC            d86beb0227aca07f {"turn limit, draw":1,"KO":1,"turn limit, fewer beings lost":1,"TKO":1}
+    v1 kitD              3145150e9cdd505d {"turn limit, draw":1,"TKO":2,"turn limit, fewer beings lost":1}
+    v1 brain5            6f1b73d2ca73d363 {"KO":1,"TKO":1,"turn limit, more pull damage":1,"turn limit, fewer beings lost":1}
+    v1 brain6            6f1b73d2ca73d363 {"KO":1,"TKO":1,"turn limit, more pull damage":1,"turn limit, fewer beings lost":1}
+    v1 brain7            34d90755dabdde3a {"KO":2,"turn limit, fewer beings lost":1,"turn limit, more pull damage":1}
+    v1 brain8            160d96f8ebfa076a {"turn limit, more pull damage":1,"TKO":1,"KO":2}
+    v1 brain9            160d96f8ebfa076a {"turn limit, more pull damage":1,"TKO":1,"KO":2}
+    v1 brain10           160d96f8ebfa076a {"turn limit, more pull damage":1,"TKO":1,"KO":2}
+    v1 brain11           160d96f8ebfa076a {"turn limit, more pull damage":1,"TKO":1,"KO":2}
+    v1 brain12           160d96f8ebfa076a {"turn limit, more pull damage":1,"TKO":1,"KO":2}
+    v2 standard          dfc6f605c786a1ef {"turn limit, more pull damage":2,"KO":1,"TKO":1}
+    v2 easy              d916fe61bb7ae714 {"turn limit, more pull damage":2,"TKO":2}
+    v2 kitA              c056c0b62d38bb56 {"TKO":2,"turn limit, draw":1,"turn limit, fewer beings lost":1}
+    v2 kitA2             ace221f995340345 {"KO":3,"TKO":1}
+    v2 kitC              14373cbc8b64a49f {"KO":1,"TKO":1,"turn limit, more pull damage":1,"turn limit, fewer beings lost":1}
+    v2 kitB              62cb8db770689457 {"KO":2,"TKO":1,"turn limit, more pull damage":1}
+    v2 batchC            62cb8db770689457 {"KO":2,"TKO":1,"turn limit, more pull damage":1}
+    v2 kitD              bf38bcf45f07b09c {"KO":1,"TKO":3}
+    v2 brain5            3f633aad1b3a8174 {"KO":3,"TKO":1}
+    v2 brain6            3f633aad1b3a8174 {"KO":3,"TKO":1}
+    v2 brain7            7e5985e95e36e5f5 {"KO":3,"turn limit, draw":1}
+    v2 brain8            d49f4e9baa835eae {"turn limit, more pull damage":1,"KO":2,"turn limit, fewer beings lost":1}
+    v2 brain9            5e7cc325a85bbb8a {"turn limit, more pull damage":1,"KO":2,"TKO":1}
+    v2 brain10           d49f4e9baa835eae {"turn limit, more pull damage":1,"KO":2,"turn limit, fewer beings lost":1}
+    v2 brain11           d49f4e9baa835eae {"turn limit, more pull damage":1,"KO":2,"turn limit, fewer beings lost":1}
+    v2 brain12           d49f4e9baa835eae {"turn limit, more pull damage":1,"KO":2,"turn limit, fewer beings lost":1}
+    v3 standard          7ad4314b71bc28a4 {"turn limit, fewer beings lost":2,"KO":1,"turn limit, draw":1}
+    v3 easy              2bc36efa8c829618 {"KO":3,"TKO":1}
+    v3 kitA              914dd3250a1fbcf0 {"turn limit, fewer beings lost":2,"turn limit, more pull damage":1,"turn limit, draw":1}
+    v3 kitA2             bc14e8e5ad3a839d {"KO":3,"turn limit, fewer beings lost":1}
+    v3 kitC              05f33b19629b361a {"turn limit, draw":1,"turn limit, more pull damage":2,"turn limit, fewer beings lost":1}
+    v3 kitB              8d66981ae7d2d8ac {"turn limit, draw":3,"KO":1}
+    v3 batchC            8d66981ae7d2d8ac {"turn limit, draw":3,"KO":1}
+    v3 kitD              dabe6e44d89e6bec {"turn limit, draw":1,"turn limit, more pull damage":2,"KO":1}
+    v3 brain5            7a1162a7d975ca34 {"turn limit, fewer beings lost":2,"turn limit, more pull damage":1,"KO":1}
+    v3 brain6            7b601031ca169614 {"turn limit, fewer beings lost":2,"turn limit, more pull damage":1,"KO":1}
+    v3 brain7            02f06ab9569b2d82 {"KO":3,"turn limit, fewer beings lost":1}
+    v3 brain8            1602fb40e54c4b74 {"turn limit, more pull damage":1,"KO":3}
+    v3 brain9            a15a31ae433b31a3 {"TKO":1,"KO":3}
+    v3 brain10           1602fb40e54c4b74 {"turn limit, more pull damage":1,"KO":3}
+    v3 brain11           b853c40186873ce2 {"turn limit, more pull damage":1,"KO":3}
+    v3 brain12           b853c40186873ce2 {"turn limit, more pull damage":1,"KO":3}
+    v3.1 standard        9e7700b9ba877a36 {"turn limit, draw":1,"turn limit, fewer beings lost":2,"KO":1}
+    v3.1 easy            721e979054eec77b {"turn limit, more pull damage":2,"turn limit, draw":1,"KO":1}
+    v3.1 kitA            1df2ee7c9b950c0e {"turn limit, fewer beings lost":4}
+    v3.1 kitA2           ba4bdc7f1b3fa010 {"turn limit, more pull damage":3,"turn limit, draw":1}
+    v3.1 kitC            6e9d150fafc1f94e {"turn limit, more pull damage":1,"turn limit, fewer beings lost":2,"turn limit, draw":1}
+    v3.1 kitB            18554d7c7a33f924 {"turn limit, draw":2,"KO":1,"turn limit, more pull damage":1}
+    v3.1 batchC          18554d7c7a33f924 {"turn limit, draw":2,"KO":1,"turn limit, more pull damage":1}
+    v3.1 kitD            d17c28926a371eea {"turn limit, draw":2,"turn limit, more pull damage":1,"TKO":1}
+    v3.1 brain5          f2e6b03e127c2194 {"turn limit, fewer beings lost":1,"TKO":1,"KO":2}
+    v3.1 brain6          f2e6b03e127c2194 {"turn limit, fewer beings lost":1,"TKO":1,"KO":2}
+    v3.1 brain7          5ed6d28ba1be7428 {"KO":3,"TKO":1}
+    v3.1 brain8          62dd4f33adb72b03 {"KO":3,"TKO":1}
+    v3.1 brain9          62dd4f33adb72b03 {"KO":3,"TKO":1}
+    v3.1 brain10         62dd4f33adb72b03 {"KO":3,"TKO":1}
+    v3.1 brain11         f38eb5f62db46ae6 {"KO":4}
+    v3.1 brain12         f38eb5f62db46ae6 {"KO":4}
+    v3.2 standard        20a1316975dfb1a3 {"turn limit, fewer beings lost":2,"KO":2}
+    v3.2 easy            243c95d67ee089fc {"turn limit, more pull damage":3,"KO":1}
+    v3.2 kitA            b5b5dd9c87a12d45 {"turn limit, fewer beings lost":3,"turn limit, more pull damage":1}
+    v3.2 kitA2           9065d92619dae890 {"turn limit, more pull damage":3,"KO":1}
+    v3.2 kitC            9c5550c12bac4928 {"turn limit, more pull damage":2,"turn limit, draw":1,"KO":1}
+    v3.2 kitB            ace5709173952db1 {"turn limit, draw":2,"KO":1,"turn limit, fewer beings lost":1}
+    v3.2 batchC          ace5709173952db1 {"turn limit, draw":2,"KO":1,"turn limit, fewer beings lost":1}
+    v3.2 kitD            b5d411d06bd208d9 {"turn limit, draw":2,"KO":1,"turn limit, more pull damage":1}
+    v3.2 brain5          850a72ea70e5e511 {"turn limit, fewer beings lost":2,"KO":2}
+    v3.2 brain6          850a72ea70e5e511 {"turn limit, fewer beings lost":2,"KO":2}
+    v3.2 brain7          ecd2616e53e64b97 {"KO":2,"TKO":2}
+    v3.2 brain8          d8abc7479c33c859 {"KO":4}
+    v3.2 brain9          d8abc7479c33c859 {"KO":4}
+    v3.2 brain10         d8abc7479c33c859 {"KO":4}
+    v3.2 brain11         9972b6f32f43f089 {"KO":4}
+    v3.2 brain12         9972b6f32f43f089 {"KO":4}
+    v3.3 standard        fcc78a544111a6fb {"turn limit, fewer beings lost":3,"KO":1}
+    v3.3 easy            25210cf5d93535ea {"KO":1,"turn limit, more pull damage":3}
+    v3.3 kitA            126e11002eb0ec53 {"turn limit, fewer beings lost":3,"turn limit, draw":1}
+    v3.3 kitA2           ed530e07cfa44034 {"turn limit, more pull damage":2,"turn limit, draw":1,"KO":1}
+    v3.3 kitC            45232bdbbac93033 {"turn limit, draw":1,"turn limit, fewer beings lost":2,"KO":1}
+    v3.3 kitB            6b65fff1bfe24797 {"turn limit, draw":2,"KO":1,"turn limit, more pull damage":1}
+    v3.3 batchC          6b65fff1bfe24797 {"turn limit, draw":2,"KO":1,"turn limit, more pull damage":1}
+    v3.3 kitD            ea89cb784de90475 {"turn limit, draw":2,"TKO":1,"KO":1}
+    v3.3 brain5          39da06ddc31fd2ef {"turn limit, more pull damage":1,"TKO":2,"KO":1}
+    v3.3 brain6          39da06ddc31fd2ef {"turn limit, more pull damage":1,"TKO":2,"KO":1}
+    v3.3 brain7          046390824771f296 {"turn limit, fewer beings lost":1,"KO":2,"TKO":1}
+    v3.3 brain8          918ed5bf0e5033bd {"turn limit, fewer beings lost":2,"KO":2}
+    v3.3 brain9          1d1e60ec431c87b1 {"turn limit, draw":1,"KO":2,"turn limit, more pull damage":1}
+    v3.3 brain10         918ed5bf0e5033bd {"turn limit, fewer beings lost":2,"KO":2}
+    v3.3 brain11         2c44e66dea7e0c3f {"turn limit, fewer beings lost":2,"KO":2}
+    v3.3 brain12         2c44e66dea7e0c3f {"turn limit, fewer beings lost":2,"KO":2}
+    v3.4 standard        a8f8270aceb1eb9e {"turn limit, fewer beings lost":2,"turn limit, more pull damage":1,"KO":1}
+    v3.4 easy            4d9a73c80a3cb225 {"turn limit, more pull damage":3,"KO":1}
+    v3.4 kitA            f65eba492e49eaaa {"turn limit, draw":1,"turn limit, fewer beings lost":1,"turn limit, more pull damage":2}
+    v3.4 kitA2           31439db204aa5ac0 {"KO":2,"turn limit, fewer beings lost":1,"turn limit, more pull damage":1}
+    v3.4 kitC            de370a3a914caa7f {"turn limit, draw":1,"turn limit, more pull damage":3}
+    v3.4 kitB            88c03eedc951d875 {"turn limit, draw":2,"KO":2}
+    v3.4 batchC          88c03eedc951d875 {"turn limit, draw":2,"KO":2}
+    v3.4 kitD            73631bc545ab6f1a {"turn limit, draw":2,"KO":2}
+    v3.4 brain5          a8bc0b017ad55a10 {"turn limit, fewer beings lost":2,"TKO":1,"KO":1}
+    v3.4 brain6          a8bc0b017ad55a10 {"turn limit, fewer beings lost":2,"TKO":1,"KO":1}
+    v3.4 brain7          d7d8656b0a96c97a {"turn limit, fewer beings lost":2,"KO":2}
+    v3.4 brain8          42f1d356ab46fae3 {"KO":3,"turn limit, fewer beings lost":1}
+    v3.4 brain9          7f9883885f1a49a9 {"KO":3,"turn limit, fewer beings lost":1}
+    v3.4 brain10         42f1d356ab46fae3 {"KO":3,"turn limit, fewer beings lost":1}
+    v3.4 brain11         5a88795f6faf0f99 {"KO":3,"turn limit, fewer beings lost":1}
+    v3.4 brain12         5a88795f6faf0f99 {"KO":3,"turn limit, fewer beings lost":1}
+    v3.5 standard        3b4d8fef6069ff6e {"turn limit, fewer beings lost":3,"turn limit, more pull damage":1}
+    v3.5 easy            c4fd685946d0479a {"KO":3,"turn limit, more pull damage":1}
+    v3.5 kitA            87958ee26c312c45 {"turn limit, draw":1,"turn limit, fewer beings lost":2,"KO":1}
+    v3.5 kitA2           d706bac749f2c41b {"KO":3,"turn limit, draw":1}
+    v3.5 kitC            abfaa0c96e1fc84e {"turn limit, more pull damage":2,"KO":2}
+    v3.5 kitB            5aee7f383d6fae0f {"turn limit, draw":3,"KO":1}
+    v3.5 batchC          5aee7f383d6fae0f {"turn limit, draw":3,"KO":1}
+    v3.5 kitD            f19fee3f46e8a186 {"turn limit, draw":2,"KO":1,"turn limit, more pull damage":1}
+    v3.5 brain5          e36005ac8e28c39b {"turn limit, fewer beings lost":1,"TKO":1,"turn limit, draw":1,"KO":1}
+    v3.5 brain6          39d6c1623675a289 {"turn limit, fewer beings lost":2,"TKO":1,"KO":1}
+    v3.5 brain7          a0eb8e37baefa628 {"TKO":1,"KO":3}
+    v3.5 brain8          f658d289388a376b {"turn limit, more pull damage":3,"TKO":1}
+    v3.5 brain9          a1dbbef9f283ae20 {"TKO":3,"turn limit, more pull damage":1}
+    v3.5 brain10         f658d289388a376b {"turn limit, more pull damage":3,"TKO":1}
+    v3.5 brain11         bdd3157575aeea98 {"turn limit, more pull damage":3,"KO":1}
+    v3.5 brain12         bdd3157575aeea98 {"turn limit, more pull damage":3,"KO":1}
+    v3.6 standard        7cef7428821f4b6f {"turn limit, fewer beings lost":2,"turn limit, more pull damage":2}
+    v3.6 easy            a74f8f276aff5ed2 {"turn limit, more pull damage":3,"KO":1}
+    v3.6 kitA            490e28b917f2543e {"turn limit, fewer beings lost":3,"turn limit, more pull damage":1}
+    v3.6 kitA2           c482f0be6d450aad {"KO":3,"turn limit, more pull damage":1}
+    v3.6 kitC            aa79d4eeb2586595 {"turn limit, more pull damage":1,"turn limit, fewer beings lost":2,"turn limit, draw":1}
+    v3.6 kitB            983474198c6369ef {"turn limit, more pull damage":1,"KO":3}
+    v3.6 batchC          983474198c6369ef {"turn limit, more pull damage":1,"KO":3}
+    v3.6 kitD            59bef5b405201ef0 {"KO":3,"turn limit, more pull damage":1}
+    v3.6 brain5          da8bf6315ff5ebca {"turn limit, fewer beings lost":1,"KO":2,"turn limit, draw":1}
+    v3.6 brain6          30809624beccfebb {"turn limit, fewer beings lost":1,"KO":2,"turn limit, more pull damage":1}
+    v3.6 brain7          a05555438780c486 {"turn limit, fewer beings lost":2,"turn limit, more pull damage":1,"KO":1}
+    v3.6 brain8          062e4586ac2b284e {"TKO":1,"KO":3}
+    v3.6 brain9          062e4586ac2b284e {"TKO":1,"KO":3}
+    v3.6 brain10         062e4586ac2b284e {"TKO":1,"KO":3}
+    v3.6 brain11         8d1c215326563d70 {"KO":4}
+    v3.6 brain12         8d1c215326563d70 {"KO":4}
+    v3.7 standard        293cc61e9cd9e9eb {"turn limit, fewer beings lost":3,"KO":1}
+    v3.7 easy            07cf196e66a09477 {"turn limit, more pull damage":3,"KO":1}
+    v3.7 kitA            7a6edea427b27a23 {"KO":1,"turn limit, fewer beings lost":3}
+    v3.7 kitA2           7d9c422129de5bd0 {"KO":2,"turn limit, fewer beings lost":1,"turn limit, more pull damage":1}
+    v3.7 kitC            8cf41a10d6b73b02 {"turn limit, more pull damage":1,"KO":1,"turn limit, fewer beings lost":2}
+    v3.7 kitB            56a72c4dfc3674cf {"turn limit, more pull damage":2,"KO":1,"turn limit, fewer beings lost":1}
+    v3.7 batchC          56a72c4dfc3674cf {"turn limit, more pull damage":2,"KO":1,"turn limit, fewer beings lost":1}
+    v3.7 kitD            14b985890bb8f54d {"KO":4}
+    v3.7 brain5          160781c5b3a6b068 {"KO":4}
+    v3.7 brain6          160781c5b3a6b068 {"KO":4}
+    v3.7 brain7          f7c47619471a3b89 {"KO":4}
+    v3.7 brain8          967233fb915da51a {"turn limit, more pull damage":1,"KO":2,"TKO":1}
+    v3.7 brain9          de15c87d5a7ddcf3 {"turn limit, more pull damage":1,"KO":2,"TKO":1}
+    v3.7 brain10         967233fb915da51a {"turn limit, more pull damage":1,"KO":2,"TKO":1}
+    v3.7 brain11         88a45f16a13a5238 {"turn limit, more pull damage":1,"KO":3}
+    v3.7 brain12         88a45f16a13a5238 {"turn limit, more pull damage":1,"KO":3}
+    v3.8 standard        d28fa9b9c05b1338 {"turn limit, fewer beings lost":1,"turn limit, more pull damage":3}
+    v3.8 easy            bdc596ffd85f50a9 {"KO":3,"turn limit, more pull damage":1}
+    v3.8 kitA            050bca2b3dc85080 {"turn limit, fewer beings lost":3,"turn limit, more pull damage":1}
+    v3.8 kitA2           a310c081d24103de {"KO":1,"turn limit, fewer beings lost":3}
+    v3.8 kitC            4b9910185f5520d8 {"turn limit, fewer beings lost":2,"KO":1,"turn limit, draw":1}
+    v3.8 kitB            724ded0ea8a8a1e3 {"KO":4}
+    v3.8 batchC          724ded0ea8a8a1e3 {"KO":4}
+    v3.8 kitD            cc877638e5a5b905 {"KO":1,"turn limit, more pull damage":2,"TKO":1}
+    v3.8 brain5          8f51cc9185148518 {"turn limit, more pull damage":2,"turn limit, fewer beings lost":1,"TKO":1}
+    v3.8 brain6          8f51cc9185148518 {"turn limit, more pull damage":2,"turn limit, fewer beings lost":1,"TKO":1}
+    v3.8 brain7          34b8222fd45c0bfb {"KO":3,"TKO":1}
+    v3.8 brain8          92ac15a2cb562570 {"KO":4}
+    v3.8 brain9          92ac15a2cb562570 {"KO":4}
+    v3.8 brain10         92ac15a2cb562570 {"KO":4}
+    v3.8 brain11         37210237f8cc8151 {"KO":4}
+    v3.8 brain12         37210237f8cc8151 {"KO":4}
+    v3.9 standard        8532f632ee81487d {"turn limit, more pull damage":2,"turn limit, fewer beings lost":2}
+    v3.9 easy            f633c5d91751e94e {"turn limit, more pull damage":2,"KO":2}
+    v3.9 kitA            c03796203eef4e2d {"turn limit, fewer beings lost":4}
+    v3.9 kitA2           cba6d74dbe54d054 {"turn limit, more pull damage":1,"turn limit, fewer beings lost":2,"KO":1}
+    v3.9 kitC            a3172505860875ac {"turn limit, fewer beings lost":2,"KO":1,"turn limit, more pull damage":1}
+    v3.9 kitB            c984be2882409f14 {"KO":4}
+    v3.9 batchC          c984be2882409f14 {"KO":4}
+    v3.9 kitD            07d7031480c6d37a {"KO":3,"turn limit, more pull damage":1}
+    v3.9 brain5          9ffd27f1174f842b {"turn limit, fewer beings lost":1,"TKO":1,"KO":1,"turn limit, more pull damage":1}
+    v3.9 brain6          9ffd27f1174f842b {"turn limit, fewer beings lost":1,"TKO":1,"KO":1,"turn limit, more pull damage":1}
+    v3.9 brain7          f52be94828dbcd7f {"KO":3,"TKO":1}
+    v3.9 brain8          d6362d330225307d {"turn limit, fewer beings lost":1,"KO":3}
+    v3.9 brain9          bfd79cf651b6ac84 {"turn limit, more pull damage":1,"KO":3}
+    v3.9 brain10         d6362d330225307d {"turn limit, fewer beings lost":1,"KO":3}
+    v3.9 brain11         3a2f492acb8e04ac {"turn limit, fewer beings lost":1,"KO":3}
+    v3.9 brain12         3a2f492acb8e04ac {"turn limit, fewer beings lost":1,"KO":3}
+    v3.10 standard       25f542055300212f {"turn limit, fewer beings lost":4}
+    v3.10 easy           f82af9817e8194d7 {"turn limit, more pull damage":3,"KO":1}
+    v3.10 kitA           404a41c47c92a735 {"turn limit, draw":1,"turn limit, more pull damage":2,"turn limit, fewer beings lost":1}
+    v3.10 kitA2          0d695fdd2c77f6ae {"KO":3,"turn limit, more pull damage":1}
+    v3.10 kitC           e1d80722f36c55eb {"turn limit, more pull damage":1,"KO":1,"turn limit, fewer beings lost":2}
+    v3.10 kitB           4ee9e77ef9a6127b {"KO":3,"turn limit, draw":1}
+    v3.10 batchC         4ee9e77ef9a6127b {"KO":3,"turn limit, draw":1}
+    v3.10 kitD           bbdab25eb7f22051 {"KO":2,"turn limit, draw":1,"TKO":1}
+    v3.10 brain5         19299557bfa787de {"turn limit, fewer beings lost":1,"KO":2,"turn limit, more pull damage":1}
+    v3.10 brain6         19299557bfa787de {"turn limit, fewer beings lost":1,"KO":2,"turn limit, more pull damage":1}
+    v3.10 brain7         9e3075c251cd66f2 {"KO":3,"TKO":1}
+    v3.10 brain8         c4ccd0da0720fbe4 {"KO":3,"turn limit, fewer beings lost":1}
+    v3.10 brain9         058e04fa87ce895c {"KO":3,"turn limit, draw":1}
+    v3.10 brain10        c4ccd0da0720fbe4 {"KO":3,"turn limit, fewer beings lost":1}
+    v3.10 brain11        08fee117056f40d2 {"KO":3,"turn limit, fewer beings lost":1}
+    v3.10 brain12        08fee117056f40d2 {"KO":3,"turn limit, fewer beings lost":1}
+    v3.11 standard       7bc9bccb1f9d17f7 {"turn limit, fewer beings lost":3,"turn limit, more pull damage":1}
+    v3.11 easy           2bf9625fe2f435d7 {"KO":2,"turn limit, fewer beings lost":1,"turn limit, more pull damage":1}
+    v3.11 kitA           e32e2e351805605d {"turn limit, fewer beings lost":3,"KO":1}
+    v3.11 kitA2          90eb605efeaef79d {"KO":2,"turn limit, more pull damage":1,"turn limit, fewer beings lost":1}
+    v3.11 kitC           8889b520471d5ad9 {"turn limit, more pull damage":1,"KO":1,"turn limit, fewer beings lost":2}
+    v3.11 kitB           af683c84ed6be282 {"KO":2,"turn limit, draw":1,"turn limit, more pull damage":1}
+    v3.11 batchC         af683c84ed6be282 {"KO":2,"turn limit, draw":1,"turn limit, more pull damage":1}
+    v3.11 kitD           4e0a266db53bae46 {"turn limit, more pull damage":3,"KO":1}
+    v3.11 brain5         5975a577e90015e8 {"turn limit, more pull damage":4}
+    v3.11 brain6         12eda2bfaae459d0 {"turn limit, more pull damage":4}
+    v3.11 brain7         f88b6c270c8f235e {"turn limit, more pull damage":1,"KO":2,"TKO":1}
+    v3.11 brain8         7f0d45f139644f72 {"KO":3,"TKO":1}
+    v3.11 brain9         7f0d45f139644f72 {"KO":3,"TKO":1}
+    v3.11 brain10        7f0d45f139644f72 {"KO":3,"TKO":1}
+    v3.11 brain11        292defb61f6a4c35 {"KO":4}
+    v3.11 brain12        292defb61f6a4c35 {"KO":4}
+    v3.12 standard       e32647126ad72793 {"KO":1,"turn limit, more pull damage":2,"turn limit, draw":1}
+    v3.12 easy           8d44de44c962f3b8 {"KO":4}
+    v3.12 kitA           5a2db99acd273abf {"turn limit, fewer beings lost":3,"turn limit, more pull damage":1}
+    v3.12 kitA2          5748c0bf43c8133d {"turn limit, more pull damage":1,"turn limit, fewer beings lost":1,"KO":2}
+    v3.12 kitC           4d7be5380861aad6 {"turn limit, fewer beings lost":2,"turn limit, draw":1,"turn limit, more pull damage":1}
+    v3.12 kitB           00adccd5a85bd870 {"KO":3,"turn limit, more pull damage":1}
+    v3.12 batchC         00adccd5a85bd870 {"KO":3,"turn limit, more pull damage":1}
+    v3.12 kitD           1155b846260105fd {"turn limit, more pull damage":2,"KO":2}
+    v3.12 brain5         6269550da2290068 {"KO":1,"turn limit, more pull damage":3}
+    v3.12 brain6         6269550da2290068 {"KO":1,"turn limit, more pull damage":3}
+    v3.12 brain7         cadf0b66abdc1042 {"KO":3,"TKO":1}
+    v3.12 brain8         2b7bd012f92aae11 {"turn limit, fewer beings lost":1,"KO":2,"TKO":1}
+    v3.12 brain9         9110f5173537e39a {"KO":3,"TKO":1}
+    v3.12 brain10        2b7bd012f92aae11 {"turn limit, fewer beings lost":1,"KO":2,"TKO":1}
+    v3.12 brain11        d017b7f1349b373c {"turn limit, fewer beings lost":1,"KO":3}
+    v3.12 brain12        038311a04af0d608 {"turn limit, fewer beings lost":1,"KO":3}
+    v3.11 9v9 brain11    85ad3d7e7ec1c2ae {"KO":3}
+    v3.11 13v13 brain11  dc21fd7ecece7997 {"KO":2,"turn limit, more pull damage":1}
+    v3.12 9v9 brain11    f0cdbe07971aba2b {"KO":3}
+    v3.12 13v13 brain11  2b6e2cb3ce54e601 {"KO":3}
+    v3.11 9v9 brain12    5901725c37fb9839 {"KO":2,"turn limit, more pull damage":1}
+    v3.11 13v13 brain12  f8d014b884a03d21 {"KO":3}
+    v3.12 9v9 brain12    fddff0fcfaa86be3 {"KO":3}
+    v3.12 13v13 brain12  c3dc5092257b2135 {"turn limit, more pull damage":1,"turn limit, draw":1,"KO":1}
+    ```
+    </details>
   - Screens outside a lesson: `sims/screens/compare.js` main against this build: 52 shots (26 states × 393 × 665 and 1280 × 800); 50 are 0 pixels different. The 2 that differ are Home at both sizes (32,472 and 43,160 pixels): the new Learn to play card, as intended (v12-01). The body HTML differs on every shot only because the hidden Home view holds that card. Run in this session.
 - **Baseline table (rule changes only):** n/a, no rule change (steady dice is off in every match but a lesson).
 - **Bot minimum (met / not met, with numbers):** n/a (the brief: the bot takes no part in lessons).
