@@ -1,4 +1,4 @@
-STATUS · updated 13 Dec 2026, 7:59 am ET
+STATUS · updated 13 Dec 2026, 8:02 am ET
 
 NEEDS YOU · 5
   1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2
@@ -14,7 +14,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: 30 jobs waiting, oldest 12 min · lab using 8 of 20
+  Queue: 26 jobs waiting, oldest 16 min · lab using 8 of 20
   same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
