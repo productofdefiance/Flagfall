@@ -1,21 +1,20 @@
-STATUS · updated 13 Dec 2026, 5:37 am ET
+STATUS · updated 13 Dec 2026, 5:59 am ET
 
-NEEDS YOU · 6
-  1. Hands-on check, then merge 043 Cavalry tuning · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/129
-  2. F045-1 · 12 Dec · Five code comments in game files still point readers to… · https://github.com/productofdefiance/Flagfall/blob/main/flags/045.md#:~:text=F045%2D1
-  3. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D3
-  4. F043-2 · 12 Dec · Missing setting: fort defence acts too late… · https://github.com/productofdefiance/Flagfall/blob/claude/optimistic-dijkstra-no6ziq/flags/043.md#:~:text=F043%2D2
-  5. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then… · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1
-  6. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00…
+NEEDS YOU · 5
+  1. F045-1 · 12 Dec · Five code comments in game files still point readers to app.js: board/watch.js… · https://github.com/productofdefiance/Flagfall/blob/main/flags/045.md#:~:text=F045%2D1
+  2. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a cliff… · https://github.com/productofdefiance/Flagfall/blob/main/flags/043.md#:~:text=F043%2D3
+  3. F043-2 · 12 Dec · Missing setting: fort defence acts too late. model.fortBrace and… · https://github.com/productofdefiance/Flagfall/blob/main/flags/043.md#:~:text=F043%2D2
+  4. F012-2-1 · 11 Dec · The engine lists a rider's own hex as a move it then refuses. · https://github.com/productofdefiance/Flagfall/blob/main/flags/012-2.md#:~:text=F012%2D2%2D1
+  5. 2 chats look stale · FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00 (opened 6 Dec). Your move…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.01.02 · Build 39 · Rules v3.12 · Brain 11
-  Building: 043 → YY · would be v4.02.00 if merged next
+  On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12
+  Building: none
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: clear
+  Queue: clear · lab using 1 of 20
   same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
@@ -28,24 +27,24 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under
 
 FLAGS (open, newest first)
-  ! F045-1 · ASK · 12 Dec · Five code comments in game files still point…
-    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose…
-  ! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still…
+  ! F045-1 · ASK · 12 Dec · Five code comments in game files still point readers to…
+    F044-4 · OPEN · 12 Dec · F038-2 can only see a release run whose folder reached…
+  ! F043-3 · ASK · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and…
   ! F043-2 · ASK · 12 Dec · Missing setting: fort defence acts too late…
-  ! F012-2-1 · ASK · 11 Dec · The engine lists a rider's own hex as a move…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…
+  ! F012-2-1 · ASK · 11 Dec · The engine lists a rider's own hex as a move it then…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
 
 BUILDS
   Building
-    043 Cavalry tuning · PR #129 · Ready · checks pass · reviewed: merge
+    none
   Ready to start
     046 Primer
   Waiting
     none
   Merged (last 3)
+    043 Cavalry tuning · v4.02.00 · 13 Dec
     045 App split · v4.01.02 · 12 Dec
     044-2 Flag merge fix · 12 Dec
-    042 Hex size readout · v4.01.01 · 12 Dec
 
 CHATS
   Open
@@ -53,10 +52,11 @@ CHATS
     FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?
     FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec
     FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec
-    FF UI v4.01.01 - Primer · learn-to-play primer design (Round 2: layered lessons, direction A) · opened 12 Dec
+    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec
     FF Main v4.01.02 - · status; review 043 for merge; F045-1 and F012-2-1; rules pass suggestions; weigh the two v4 red team reports · opened 13 Dec
   Closed (last 5)
     FF Docs v4.01.01 - v4.01.02 · closed 13 Dec · trunk cut from 158,815 to 45,500 bytes after an archive and an independent…
     FF Lab v4.01.00 - v4.01.01 · closed 12 Dec · 044 reviewed (merged by the Editor); brief 045 app split pushed and building…
     FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…
-(cut to fit: the rest is on the status page)
+    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00
+    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…
