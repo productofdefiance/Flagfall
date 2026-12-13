@@ -52,7 +52,7 @@ const V310 = rules("v3.10");
   // The board and watch links set opts.size from the format.
   const m = W.setupMatch({ seed: "ABCD-EFGH-JKLM", rules: "v3.10", format: "blitz5", n: "standard", s: "standard" });
   ok(m.opts.size === 5 && m.opts.format === "blitz5", "a watch link's match carries opts.size from its format");
-  const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+  const app = (() => { const d = path.join(__dirname, "..", "app"); return fs.readdirSync(d).filter((f) => f.endsWith(".js")).sort().map((f) => fs.readFileSync(path.join(d, f), "utf8")).join("\n"); })();   // the screen code, board/app/ (Brief 045)
   ok(/format: fm\.id, size: fm\.size/.test(app), "the board's new game passes opts.size from the format");
 }
 

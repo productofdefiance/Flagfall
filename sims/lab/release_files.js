@@ -29,7 +29,12 @@ const GAME = ["engine.js", "bot.js", "brain.js", "data.js", "fields.js", "watch.
 // botworker.js (Brief 034) is the board's own way of calling the bot off the screen's thread: the lab never loads it, so
 // it can't change which games the lab plays (sims/lab/board_check.js proves the board's worker plays the lab's moves).
 // fx.js (Brief 039) is the attack overlay: drawing and timing only, loaded by the board's page and never by the lab.
+// board/app/ (Brief 045) is the screen code, one file per screen area: the whole folder is screen, so a later screen file
+// is never counted as a game file or as "other". board/app.js (the screen code before Brief 045) stays listed so the
+// pull request that deleted it, and older commits, still read as screen-only.
 const SCREEN = ["app.js", "ui.js", "skin.js", "index.html", "botworker.js", "fx.js"].map((f) => `board/${f}`);
+const SCREEN_DIR = "board/app/";
+const isScreen = (f) => SCREEN.includes(f) || f.startsWith(SCREEN_DIR);
 const KEYED = GAME.concat(["board/tests/rng.js", "sims/lab/play.js", "sims/lab/order.js", "sims/lab/plan.js"]);
 // Never part of a game: the stamped version line and the tests (rng.js is in the key on its own).
 const IGNORED = (f) => f === "board/version.js" || f.startsWith("board/tests/");
@@ -42,7 +47,7 @@ const git = (root, args) => cp.execFileSync("git", args, { cwd: root, encoding: 
 /** Sort changed paths into game, screen and other board files (non-board paths are dropped). */
 function classify(files) {
   const board = files.filter((f) => f.startsWith("board/") && !IGNORED(f));
-  return { game: board.filter((f) => GAME.includes(f)), screen: board.filter((f) => SCREEN.includes(f)), other: board.filter((f) => !GAME.includes(f) && !SCREEN.includes(f)) };
+  return { game: board.filter((f) => GAME.includes(f)), screen: board.filter(isScreen), other: board.filter((f) => !GAME.includes(f) && !isScreen(f)) };
 }
 /** Docs only: every path is under briefs/ or flags/, or a .md file outside board/ and sims/. */
 function docsOnly(files) {
@@ -277,7 +282,7 @@ function backlog(root, results, ref, waiting) {
   return { same, play, more, broken };
 }
 
-module.exports = { GAME, SCREEN, KEYED, MAX_ATTEMPTS, classify, docsOnly, gameKey, decidePr, backlog, filed, pending, hashes, boardAt,
+module.exports = { GAME, SCREEN, SCREEN_DIR, isScreen, KEYED, MAX_ATTEMPTS, classify, docsOnly, gameKey, decidePr, backlog, filed, pending, hashes, boardAt,
   checksVerdict, commentLines, postedRuns, latestRelease, planKeys, matrixChecks, expectedChecks, completeChecks, NO_RESULT };
 
 /** The lab's plan step: what this run plays, written to $GITHUB_OUTPUT.

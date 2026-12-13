@@ -71,7 +71,7 @@ for (const RS of SETS) {
     ok(!W.problem({ seed: "X", rules: RS.id, format, n: "brain11", s: "brain11" }), `0.4 ${RS.id} ${format} link opens`);
     ok(/not playable/.test(W.problem({ seed: "X", rules: "v3.10", format, n: "brain11", s: "brain11" }) || ""), `0.4 v3.10 ${format} link stays refused`);
   }
-  ok(W.playable(RS, "s13") && !W.playable(V310, "s13") && W.playable(V310, "std7"), "0.4 playable(): the same test as app.js (Squad.hasMounted)");
+  ok(W.playable(RS, "s13") && !W.playable(V310, "s13") && W.playable(V310, "std7"), "0.4 playable(): the same test as the board's screen code (Squad.hasMounted)");
 
   // ---- 0.1: the default lineups and the mixes ----
   for (const size of [9, 13]) {

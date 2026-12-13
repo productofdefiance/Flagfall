@@ -62,7 +62,7 @@ const at = (p, ms) => FX.sample(p, ms);
   ok(!/damage|pulled|→/.test(UI.diceToast({ rs: NEW }, 7)), "the pill never carries the damage");
   ok(FX.floatText(6, false, E.fmt) === "−6" && FX.floatText(4.5, false, E.fmt) === "−4.5" && FX.floatText(16, false, E.fmt) === "−16", "−6, −4.5, −16 (U+2212)");
   ok(FX.floatText(9, true, E.fmt) === "−9 · OUT", `a kill: "${FX.floatText(9, true, E.fmt)}"`);
-  const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+  const app = (() => { const d = path.join(__dirname, "..", "app"); return fs.readdirSync(d).filter((f) => f.endsWith(".js")).sort().map((f) => fs.readFileSync(path.join(d, f), "utf8")).join("\n"); })();   // the screen code, board/app/ (Brief 045)
   ok(/toast\(UI\.diceToast\(st, r\.die\)\)/.test(app) && !/Die"\} \$\{r\.die\} →/.test(app), "the board's act() toasts only the dice");
 }
 
@@ -357,7 +357,7 @@ const at = (p, ms) => FX.sample(p, ms);
 }
 // ---- The speed is in no watch link and no game record; nothing outside the screen loads fx.js ----
 {
-  const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+  const app = (() => { const d = path.join(__dirname, "..", "app"); return fs.readdirSync(d).filter((f) => f.endsWith(".js")).sort().map((f) => fs.readFileSync(path.join(d, f), "utf8")).join("\n"); })();   // the screen code, board/app/ (Brief 045)
   const uses = app.match(/animSpeed/g) || [];
   ok(/Store\.local\("animSpeed", /.test(app) && !/opts\.animSpeed|match\.animSpeed|speed: animSpeed\(\)\s*[,}]\s*\)\s*;?\s*\/\/ record/.test(app), "the speed is kept only with this phone's preferences (Store.local)");
   ok(uses.length > 0 && !/animSpeed/.test(fs.readFileSync(path.join(__dirname, "..", "watch.js"), "utf8")), "watch.js (watch links, the lab's game record) never reads the speed");

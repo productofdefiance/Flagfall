@@ -212,7 +212,7 @@ const DYING_WORKER = (k) => {
   }
 
   // (f) no "Thinking…" anywhere the player can read
-  for (const f of ["app.js", "ui.js", "index.html"]) ok(!/Thinking…|Thinking\.\.\./.test(fs.readFileSync(path.join(boardDir, f), "utf8")), `(f) ${f} has no "Thinking…"`);
+  for (const f of [...fs.readdirSync(path.join(boardDir, "app")).filter((x) => x.endsWith(".js")).sort().map((x) => "app/" + x), "ui.js", "index.html"]) ok(!/Thinking…|Thinking\.\.\./.test(fs.readFileSync(path.join(boardDir, f), "utf8")), `(f) ${f} has no "Thinking…"`);
 
   await browser.close();
   server.close();

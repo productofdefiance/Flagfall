@@ -124,7 +124,7 @@ jobs:
             node tools/check-release.js --base "${{ steps.base.outputs.sha }}" --push | tee build-number.txt
           fi
       # Report only for a build that changes a game file (a rule change is meant to change one rule set's hash).
-      # Brief 031: must pass for a screen-only build (app.js, ui.js, skin.js, index.html): every preset, the newest
+      # Brief 031: must pass for a screen-only build (board/app/, ui.js, skin.js, index.html): every preset, the newest
       # included, must replay exactly as on its base, since it gets no release run.
       - name: Replay regression hashes
         id: regress
