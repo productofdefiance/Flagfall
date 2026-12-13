@@ -9,8 +9,9 @@
  * Tags are annotated ("Brief 043 · YY · Build 39"), dated with the commit's own date, so the Tags page reads in merge
  * order even for the ones the first run fills in. Tags never move and are never deleted: a tag that already exists on
  * another commit means the count changed; the script stops, pushes nothing and asks for an ASK row. A tag already on
- * the right commit is left alone, so a second run pushes nothing. Versions before releases/BASE.json are not tagged
- * (the history can't name the commit that first produced them).
+ * the right commit is left alone, so a second run pushes nothing. The baseline version (releases/BASE.json: v3.20.00) is
+ * tagged on the commit BASE.json names, where counting started (the Editor, 13 Dec, F048-1); older versions are not
+ * tagged (the history can't name the commit that first produced them).
  *
  * Run by play-links.yml on every publish of main; the first publish after Brief 048 merged is the backfill.
  *   node tools/tag-versions.js                  create and push the missing tags (origin, HEAD's history)
@@ -23,9 +24,13 @@ const SV = require("./stamp-version.js");
 const git = (repo, args, env) => cp.execFileSync("git", args, { cwd: repo, encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "pipe"], env: Object.assign({}, process.env, env || {}) });
 
 /** The tags the count asks for, oldest first: one per game version, on the first commit that produced it.
-    history: stamp-version.js count(...).history. */
-function wanted(history) {
+    history: stamp-version.js count(...).history; base: releases/BASE.json (its version on its commit, F048-1), or null. */
+function wanted(history, base) {
   const out = [], seen = new Set();
+  if (base && SV.parse(base.game) && base.commit) {
+    seen.add(base.game);
+    out.push({ tag: base.game, sha: base.commit, brief: null, bump: null, build: base.build == null ? null : base.build, date: base.date || null, baseline: true });
+  }
   for (const h of history || []) {
     if (!SV.parse(h.game) || seen.has(h.game)) continue;
     seen.add(h.game);
@@ -34,7 +39,7 @@ function wanted(history) {
   return out;
 }
 /** The tag message: what produced the version. */
-const message = (w) => `Flagfall: Arena ${w.tag}${w.brief ? ` · Brief ${w.brief} · ${w.bump}` : ""}${w.build != null ? ` · Build ${w.build}` : ""}`;
+const message = (w) => `Flagfall: Arena ${w.tag}${w.baseline ? " · baseline (Brief 031)" : w.brief ? ` · Brief ${w.brief} · ${w.bump}` : ""}${w.build != null ? ` · Build ${w.build}` : ""}`;
 
 /** The remote's version tags: { "v4.02.00": "<commit sha>" } (annotated tags read as the commit they point at). */
 function remoteTags(repo, remote) {
@@ -68,7 +73,7 @@ function run(repo, opts) {
   opts = opts || {};
   const remote = opts.remote || "origin", ref = opts.ref || "HEAD";
   const c = SV.countAt(repo, ref);
-  const p = plan(wanted(c.history), remoteTags(repo, remote), (t) => localTag(repo, t));
+  const p = plan(wanted(c.history, SV.readBase(repo)), remoteTags(repo, remote), (t) => localTag(repo, t));
   if (p.clash.length) {
     const lines = p.clash.map((x) => `${x.tag} is on ${x.has.slice(0, 7)} (${x.where}) but the count puts it on ${x.want.slice(0, 7)}`);
     const e = new Error(`a version tag exists on another commit, which means the count changed. Tags never move: nothing was pushed. Raise an ASK.\n  ${lines.join("\n  ")}`);

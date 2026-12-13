@@ -43,23 +43,24 @@ commit("docs only", { "README.md": "y\n" });
 const c3 = commit("034 ZZ fix", { "releases/034.json": rel("034", "ZZ"), "board/engine.js": "// 3\n" });
 g("push", "-q", "origin", "main");
 
-const want = TV.wanted(SV.countAt(tmp, "HEAD").history);
-const expected = [["v3.20.01", c1], ["v3.20.02", c1], ["v3.21.00", c2], ["v3.21.01", c3]];
-ok(JSON.stringify(want.map((w) => [w.tag, w.sha])) === JSON.stringify(expected), "the tags --history asks for: one per version, on the first commit that produced it (two on one commit when two releases files landed together; none for a none bump)", JSON.stringify(want.map((w) => [w.tag, w.sha.slice(0, 7)])));
+const want = TV.wanted(SV.countAt(tmp, "HEAD").history, SV.readBase(tmp));
+const expected = [["v3.20.00", base], ["v3.20.01", c1], ["v3.20.02", c1], ["v3.21.00", c2], ["v3.21.01", c3]];
+ok(JSON.stringify(want.map((w) => [w.tag, w.sha])) === JSON.stringify(expected), "the tags asked for: the baseline on the commit BASE.json names (F048-1), then one per version in --history, on the first commit that produced it (two on one commit when two releases files landed together; none for a none bump)", JSON.stringify(want.map((w) => [w.tag, w.sha.slice(0, 7)])));
 
 const remoteNow = () => TV.remoteTags(tmp, "origin");
 const dry = TV.run(tmp, { dryRun: true });
-ok(dry.create.length === 4 && Object.keys(remoteNow()).length === 0, "a dry run lists the four tags and pushes nothing");
+ok(dry.create.length === 5 && Object.keys(remoteNow()).length === 0, "a dry run lists the five tags and pushes nothing");
 
 const first = TV.run(tmp, {});
 const pushed = remoteNow();
-ok(first.create.length === 4 && JSON.stringify(Object.entries(pushed).sort()) === JSON.stringify(expected.slice().sort()), "the first run (the backfill) pushes exactly those tags, each on its commit", JSON.stringify(pushed));
+ok(first.create.length === 5 && JSON.stringify(Object.entries(pushed).sort()) === JSON.stringify(expected.slice().sort()), "the first run (the backfill) pushes exactly those tags, each on its commit", JSON.stringify(pushed));
 ok(run(bare, ["cat-file", "-t", "v3.21.00"]) === "tag", "the tags are annotated");
+ok(/v3\.20\.00 · baseline \(Brief 031\) · Build 25/.test(run(bare, ["tag", "-l", "--format=%(contents)", "v3.20.00"])), "the baseline tag says it is the baseline");
 ok(/Brief 030 · YY · Build 27/.test(run(bare, ["tag", "-l", "--format=%(contents)", "v3.21.00"])), "the tag message names the brief, the bump and the build");
 ok(run(bare, ["tag", "-l", "--format=%(taggerdate:iso-strict)", "v3.21.00"]).startsWith("2026-12-03"), "the tag is dated with its commit, so the Tags page reads in merge order");
 
 const second = TV.run(tmp, {});
-ok(second.create.length === 0 && second.have.length === 4 && JSON.stringify(remoteNow()) === JSON.stringify(pushed), "a second run pushes nothing");
+ok(second.create.length === 0 && second.have.length === 5 && JSON.stringify(remoteNow()) === JSON.stringify(pushed), "a second run pushes nothing");
 
 // A fresh clone (as on GitHub: the tags come from the remote) also pushes nothing.
 const clone = path.join(top, "clone");
