@@ -29,6 +29,9 @@
 ## Bot minimum
 <For any new unit, action or rule: what the computer opponent must do with it, and how the Report proves it (for example: in 100 seeded bot games the bot uses the new action at least N times and never loses a unit to an obvious misuse). Write "n/a" only when the build changes nothing the bot can do.>
 
+## Primer
+<For any new or changed rule, unit, action or mechanic: does it earn a lesson in the learn-to-play primer, change an existing lesson, or neither? Name the chapter (1 the rules, 2 unit types and match rules, 3 one class) and the one concept and one goal. Write "none" with a one-line reason when nothing a player must learn changes. Lessons read every number from the rule set, so tuning alone is "none".>
+
 ## Must not change
 <At minimum: every existing preset plays and replays identically.>
 
@@ -53,6 +56,7 @@
 - **Checks run and results (paste regression hashes):**
 - **Baseline table (rule changes only):**
 - **Bot minimum (met / not met, with numbers):**
+- **Primer (lessons added or changed, or none):**
 - **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
 - **Known gaps:**
 - **Flags closed / opened:**
