@@ -136,7 +136,7 @@ On your phone, against the bot (the default after merge):
 - **Anything beyond the brief, and why:** one extra screen (`cavtune-arcpair-sizes-screen`, Brain 11 with arcPair 0 against Brain 11 at 7v7, 9v9 and 13v13). Stage A screened arcPair only at 5v5, and the brief asks for one value for every format.
 - **Checks run and results (paste regression hashes):**
   - Local, Brain 12 build: `test_brain12` 82/0, the quick brains and rules tests (51) pass, `test_watch` 51/0, `test_groundwork` 287/0, `board_check` 11 games with 0 different, `self_test` 35/0, `waits-on` OK.
-  - After making Brain 12 the default: `test_brain8`, `test_brain10`, `test_brain11`, `test_brain12` and `test_botline` (results in the PR's checks).
+  - After making Brain 12 the default: `test_brain8` 42/0, `test_brain10` 94/0, `test_brain11` 53/0 (one check that named Brain 11 as the default now accepts Brain 12), `test_brain12` 83/0 (now also checks the default), `test_botline` 26/0, `board_check` 11 games, 0 different.
   - `regress_engine.js 2 all` against the board from before the change: all 244 existing lines are identical, and 20 new Brain 12 lines were added. The default change moves no hash, since `regress_engine` names its brains.
   - `brainhash.js`: Brains 1 to 11 unchanged.
   - Browser tests (`test_botworker` and the like) were not run in the session; they run on GitHub's checks.
