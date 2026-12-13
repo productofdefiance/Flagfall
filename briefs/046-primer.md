@@ -192,7 +192,7 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
   - Steady dice (in `test_primer.js`): an attack and a pull land the normal result on d6 and 2d6 rule sets; a special on 2d6 lands the same with and without the flag when the roll is the normal one, and a different roll changes nothing under the flag.
   - Every check in `README.md`: QUICKRESULT
   - `regress_engine.js <board> 2 all`, main (MAINSHA) against this build, every preset and brain: HASHRESULT
-  - Screens outside a lesson: `sims/screens/compare.js` main against this build: COMPARERESULT
+  - Screens outside a lesson: `sims/screens/compare.js` main against this build: 52 shots (26 states × 393 × 665 and 1280 × 800); 50 are 0 pixels different. The 2 that differ are Home at both sizes (32,472 and 43,160 pixels): the new Learn to play card, as intended (v12-01). The body HTML differs on every shot only because the hidden Home view holds that card. Run in this session.
 - **Baseline table (rule changes only):** n/a, no rule change (steady dice is off in every match but a lesson).
 - **Bot minimum (met / not met, with numbers):** n/a (the brief: the bot takes no part in lessons).
 - **Settings review (brain builds only):** n/a.
