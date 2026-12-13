@@ -1,0 +1,140 @@
+{
+ "id": "2026-12-12_screen_cavtune-cav-h2h-screen",
+ "kind": "screen",
+ "version": "v4.01.00+043",
+ "build": null,
+ "commit": "8ceb41455d72c9f3a452350a27fdcaf36a0979f0",
+ "brief": "043",
+ "question": "Brief 043 Stage A 1 and 2, head to head: cav.trampleBrace 0 and 0.25, cav.warmRide 0.5, 0.75 and 1, each alone against Brain 11, v3.12, 9v9 and 13v13 default lineups, 400 games (200 per side) on the same deals. Rider warm-ups warmed, fired and lapsed per side (warmups, cavalry). A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brain11",
+  "cavalry",
+  "v3.12",
+  "f012-3",
+  "f012-7",
+  "brief043",
+  "stage-a"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-12T11:10:13.000Z",
+ "finished": "2026-12-12T13:47:01.193Z",
+ "games": 4000,
+ "seed_from": "tests/rng.js lab:cavtune:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "tb0-h2h-9",
+    "a": "brain11:trampleBrace=0",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "tb025-h2h-9",
+    "a": "brain11:trampleBrace=0.25",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "wr05-h2h-9",
+    "a": "brain11:warmRide=0.5",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "wr075-h2h-9",
+    "a": "brain11:warmRide=0.75",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "wr1-h2h-9",
+    "a": "brain11:warmRide=1",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "tb0-h2h-13",
+    "a": "brain11:trampleBrace=0",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "tb025-h2h-13",
+    "a": "brain11:trampleBrace=0.25",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "wr05-h2h-13",
+    "a": "brain11:warmRide=0.5",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "wr075-h2h-13",
+    "a": "brain11:warmRide=0.75",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "wr1-h2h-13",
+    "a": "brain11:warmRide=1",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   }
+  ],
+  "measures": [
+   "warmups",
+   "cavalry",
+   "rideovers",
+   "fort_deaths"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "10 matchups, 4000 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 47.1% (wr1-h2h-13) to 56.9% (tb0-h2h-9)."
+}

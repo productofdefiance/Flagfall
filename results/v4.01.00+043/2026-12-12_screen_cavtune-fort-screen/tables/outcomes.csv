@@ -1,0 +1,13 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+b05-5,brain11:fortBrace=0.5,brain11,v3.12,blitz5,default,400,130,145,58,54,13,0,0,266,0,9,112,13,125,0,15.54,275,0.4582,0.4863,0.025
+b1-5,brain11:fortBrace=1,brain11,v3.12,blitz5,default,400,130,145,58,54,13,0,0,266,0,9,112,13,125,0,15.54,275,0.4582,0.4863,0.025
+b2-5,brain11:fortBrace=2,brain11,v3.12,blitz5,default,400,130,145,58,54,13,0,0,266,0,9,112,13,125,0,15.59,275,0.4582,0.4863,0.025
+g05-5,brain11:fortGuard=0.5,brain11,v3.12,blitz5,default,400,130,145,58,54,13,0,0,266,0,9,112,13,125,0,15.54,275,0.4582,0.4863,0.025
+g1-5,brain11:fortGuard=1,brain11,v3.12,blitz5,default,400,130,145,58,54,13,0,0,266,0,9,112,13,125,0,15.54,275,0.4582,0.4863,0.025
+mirror-5,brain11,brain11,v3.12,blitz5,default,400,130,145,58,54,13,0,0,266,0,9,112,13,125,0,15.54,275,0.4582,0.4863,0.025
+b05-7,brain11:fortBrace=0.5,brain11,v3.12,std7,default,400,157,172,34,32,5,0,0,319,0,10,66,5,71,0,17.3,329,0.5502,0.4838,0.025
+b1-7,brain11:fortBrace=1,brain11,v3.12,std7,default,400,157,171,34,33,5,0,0,318,0,10,67,5,72,0,17.38,328,0.5488,0.4838,0.025
+b2-7,brain11:fortBrace=2,brain11,v3.12,std7,default,400,157,171,34,33,5,0,0,318,0,10,67,5,72,0,17.43,328,0.5488,0.4838,0.025
+g05-7,brain11:fortGuard=0.5,brain11,v3.12,std7,default,400,157,172,34,32,5,0,0,319,0,10,66,5,71,0,17.3,329,0.5502,0.4838,0.025
+g1-7,brain11:fortGuard=1,brain11,v3.12,std7,default,400,157,172,34,32,5,0,0,319,0,10,66,5,71,0,17.3,329,0.5502,0.4838,0.025
+mirror-7,brain11,brain11,v3.12,std7,default,400,157,172,34,32,5,0,0,319,0,10,66,5,71,0,17.3,329,0.5502,0.4838,0.025

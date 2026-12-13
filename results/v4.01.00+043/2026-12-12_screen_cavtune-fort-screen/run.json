@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-12_screen_cavtune-fort-screen",
+ "kind": "screen",
+ "version": "v4.01.00+043",
+ "build": null,
+ "commit": "8ceb41455d72c9f3a452350a27fdcaf36a0979f0",
+ "brief": "043",
+ "question": "Brief 043 Stage A 4 (F040-3): fort defence, each setting alone against Brain 11, v3.12, 5v5 and 7v7, 400 games (200 per side) on the same deals: model.fortBrace 0.5, 1 and 2 (2 is beyond the brief: in the test position 1 doesn't make the holder brace, 2 does) and model.fortGuard 0.5 and 1; a Brain 11 mirror on the same deals for the fort-deaths baseline. Wanted: holder KOs on its flag down, games not lost elsewhere instead, free sorties (holder_sorties) not frozen. A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brain11",
+  "fort",
+  "v3.12",
+  "f040-3",
+  "brief043",
+  "stage-a"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-12T11:10:13.000Z",
+ "finished": "2026-12-12T13:47:01.872Z",
+ "games": 4800,
+ "seed_from": "tests/rng.js lab:cavtune:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "b05-5",
+    "a": "brain11:fortBrace=0.5",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "b1-5",
+    "a": "brain11:fortBrace=1",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "b2-5",
+    "a": "brain11:fortBrace=2",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "g05-5",
+    "a": "brain11:fortGuard=0.5",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "g1-5",
+    "a": "brain11:fortGuard=1",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "mirror-5",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "b05-7",
+    "a": "brain11:fortBrace=0.5",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "std7",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-7"
+   },
+   {
+    "name": "b1-7",
+    "a": "brain11:fortBrace=1",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "std7",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-7"
+   },
+   {
+    "name": "b2-7",
+    "a": "brain11:fortBrace=2",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "std7",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-7"
+   },
+   {
+    "name": "g05-7",
+    "a": "brain11:fortGuard=0.5",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "std7",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-7"
+   },
+   {
+    "name": "g1-7",
+    "a": "brain11:fortGuard=1",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "std7",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-7"
+   },
+   {
+    "name": "mirror-7",
+    "a": "brain11",
+    "b": "brain11",
+    "rules": "v3.12",
+    "format": "std7",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-7"
+   }
+  ],
+  "measures": [
+   "fort_deaths",
+   "holder_sorties",
+   "play"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 48.4% (b05-7) to 48.6% (b05-5). Mirrors ended on the turn limit in 24.5% of games."
+}

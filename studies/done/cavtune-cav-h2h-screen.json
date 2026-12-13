@@ -1,0 +1,124 @@
+{
+ "id": "cavtune-cav-h2h-screen",
+ "seed_name": "cavtune",
+ "kind": "screen",
+ "brief": "043",
+ "question": "Brief 043 Stage A 1 and 2, head to head: cav.trampleBrace 0 and 0.25, cav.warmRide 0.5, 0.75 and 1, each alone against Brain 11, v3.12, 9v9 and 13v13 default lineups, 400 games (200 per side) on the same deals. Rider warm-ups warmed, fired and lapsed per side (warmups, cavalry). A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brain11",
+  "cavalry",
+  "v3.12",
+  "f012-3",
+  "f012-7",
+  "brief043",
+  "stage-a"
+ ],
+ "measures": [
+  "warmups",
+  "cavalry",
+  "rideovers",
+  "fort_deaths"
+ ],
+ "matchups": [
+  {
+   "name": "tb0-h2h-9",
+   "a": "brain11:trampleBrace=0",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-9"
+  },
+  {
+   "name": "tb025-h2h-9",
+   "a": "brain11:trampleBrace=0.25",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-9"
+  },
+  {
+   "name": "wr05-h2h-9",
+   "a": "brain11:warmRide=0.5",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-9"
+  },
+  {
+   "name": "wr075-h2h-9",
+   "a": "brain11:warmRide=0.75",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-9"
+  },
+  {
+   "name": "wr1-h2h-9",
+   "a": "brain11:warmRide=1",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-9"
+  },
+  {
+   "name": "tb0-h2h-13",
+   "a": "brain11:trampleBrace=0",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-13"
+  },
+  {
+   "name": "tb025-h2h-13",
+   "a": "brain11:trampleBrace=0.25",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-13"
+  },
+  {
+   "name": "wr05-h2h-13",
+   "a": "brain11:warmRide=0.5",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-13"
+  },
+  {
+   "name": "wr075-h2h-13",
+   "a": "brain11:warmRide=0.75",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-13"
+  },
+  {
+   "name": "wr1-h2h-13",
+   "a": "brain11:warmRide=1",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-13"
+  }
+ ]
+}

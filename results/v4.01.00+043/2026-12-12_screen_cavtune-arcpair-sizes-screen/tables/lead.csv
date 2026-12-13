@@ -1,0 +1,4 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+arcpair0-7,400,6,N:3 S:3,8,44,58,S:30 N:28
+arcpair0-9,400,39,S:21 N:18,95,304,29,N:16 S:13
+arcpair0-13,400,37,N:18 S:19,98,205,20,N:12 S:8

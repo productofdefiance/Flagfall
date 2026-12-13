@@ -1,0 +1,4 @@
+matchup,games,hs_a_join,hs_a_join_hit,hs_a_join_fell,hs_a_threat,hs_a_threat_hit,hs_a_threat_fell,hs_a_free,hs_a_free_hit,hs_a_free_fell,hs_b_join,hs_b_join_hit,hs_b_join_fell,hs_b_threat,hs_b_threat_hit,hs_b_threat_fell,hs_b_free,hs_b_free_hit,hs_b_free_fell
+arcpair0-7,400,159,1,0,5,0,0,109,2,2,196,0,0,1,0,0,135,1,0
+arcpair0-9,400,166,0,0,4,1,1,78,1,1,149,0,0,5,0,0,61,0,0
+arcpair0-13,400,129,0,0,2,0,0,152,0,0,153,0,0,3,1,0,141,0,0
