@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.02.00 | v3.12 | brain12 | v10 | 40 |
 | v4.01.02 | v3.12 | brain11 | v10 | 39 |
 | v4.01.01 | v3.12 | brain11 | v10 | 38 |
 | v4.01.00 | v3.12 | brain11 | v10 | 37 |
@@ -41,6 +42,26 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## No game version · Build 40 — Brief 047 · Night window (2026-12-13)
+
+The lab's full-machine night now runs from 7 pm to 4 am ET (was 11 pm to 7 am), and main's night checks start at 7:07 pm ET in winter (8:07 pm in summer time), so the queued lab runs start when the window opens. No game file changed: every match plays and replays exactly as before.
+
+**What the Editor will notice**
+- The status board's Results line shows the night checks at about 7:10 pm ET from the evening after the merge.
+- Lab runs started between 7 pm and 4 am take all 20 machines; from 4 am to 7 pm the daytime shares apply as before.
+
+**Under the hood**
+- `sims/lab/capacity.json` (`nightStartHourET` 19, `nightEndHourET` 4) and `night-checks.yml` (`7 0 * * *`) set the window; `CLAUDE.md` says to change both together.
+- The flag auto-merge workflow now runs on `pull_request_target`, so a pull request that edits it runs main's copy, not its own.
+
+## v4.02.00 · Build 40 — Brief 043 · Cavalry tuning (2026-12-13)
+
+**What the Editor will notice**
+- The computer opponent is now **Brain 12 (Cavalry tuning)**. It no longer holds Arc Hit ready for two enemies who never line up, so fewer 5v5 games run out the clock: 27% end on the turn limit against itself, down from 32% with Brain 11. Its Heavy Cavalry braces less for Trample. At 7v7, 9v9 and 13v13 it plays as well as Brain 11, within the noise.
+- Four new settings on the Opponent tab, each at a value that plays exactly as before on Brain 11: **Warm only for a ride**, **Arc Hit pair**, **Fort brace** and **Fort guard**.
+- No rule set plays differently. The lab can try one sim-only Pursuit idea (a Pursued unit loses only its Stamina, no HP) through a lab order; no preset has it. The bot almost never triggers Pursuit, so the idea isn't judged yet.
+- New lab measures: warm-ups per special, fort deaths (holder removed on its own flag) and ride-overs.
 
 ## v4.01.02 · Build 39 — Brief 045 · App split (2026-12-13)
 
