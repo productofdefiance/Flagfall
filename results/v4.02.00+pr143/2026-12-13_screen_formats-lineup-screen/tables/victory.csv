@@ -1,0 +1,31 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+foot-v-foot-9,200,ended_earlier:180 N:8 level:9 S:3,0,0,0,0,40,15,4,0,45,45,0,3,15,40,ended_earlier:180 S:8 level:9 N:3,0,55,clock_win:11,159,201,65,115,180,1400,2207
+foot-v-rider1-9,200,ended_earlier:183 N:8 S:4 level:5,0,0,0,0,40,20,0,0,25,25,0,5,20,40,ended_earlier:183 S:8 N:4 level:5,0,60,clock_win:12,189,177,100,83,183,1310.5,2293.5
+foot-v-default-9,200,ended_earlier:193 level:2 S:3 N:2,0,0,0,0,10,15,0,0,10,10,0,0,15,10,ended_earlier:193 level:2 N:3 S:2,0,25,clock_win:5,204,182,110,83,193,1378,2324.5
+foot-v-cav-9,200,ended_earlier:198 S:2,0,0,0,0,0,10,0,0,0,0,0,0,10,0,ended_earlier:198 N:2,0,10,clock_win:2,196,200,96,102,198,1359,2211
+foot-v-random-9,200,ended_earlier:166 level:20 N:8 S:6,0,0,0,0,40,30,11,0,100,100,0,0,30,40,ended_earlier:166 level:20 S:8 N:6,0,70,clock_win:14,168,164,86,80,166,1369,2279.5
+rider1-v-rider1-9,200,ended_earlier:173 level:19 S:4 N:4,0,0,0,0,20,20,3,0,95,95,0,0,20,20,ended_earlier:173 level:19 N:4 S:4,0,40,clock_win:8,175,171,89,84,173,1375.5,2325.5
+rider1-v-default-9,200,ended_earlier:178 level:11 N:7 S:4,0,0,0,0,35,20,0,3,55,55,0,0,20,35,ended_earlier:178 level:11 S:7 N:4,0,55,clock_win:11,171,185,81,97,178,1370.5,2334
+rider1-v-cav-9,200,ended_earlier:196 level:2 S:2,0,0,0,0,0,10,2,0,10,10,5,0,10,0,ended_earlier:196 level:2 N:2,0,10,clock_win:2,206,186,110,86,196,1317.5,2219.5
+rider1-v-random-9,200,ended_earlier:170 S:10 N:5 level:15,0,0,0,0,25,50,0,0,75,75,0,0,50,25,ended_earlier:170 N:10 S:5 level:15,0,75,clock_win:15,151,189,60,110,170,1337.5,2286.5
+default-v-default-9,200,ended_earlier:181 N:9 S:6 level:4,0,0,0,0,45,30,0,0,20,20,0,0,30,45,ended_earlier:181 S:9 N:6 level:4,0,75,clock_win:15,200,162,115,66,181,1387.5,2304.5
+default-v-cav-9,200,ended_earlier:197 N:2 level:1,0,0,0,0,10,0,5,0,5,5,0,0,0,10,ended_earlier:197 S:2 level:1,0,10,clock_win:2,201,193,104,93,197,1338,2237.5
+default-v-random-9,200,ended_earlier:173 S:4 level:16 N:7,0,0,0,0,35,20,6,7,80,80,0,0,20,35,ended_earlier:173 N:4 level:16 S:7,0,55,clock_win:11,132,214,36,137,173,1359,2311
+cav-v-cav-9,200,ended_earlier:174 level:4 N:11 S:11,0,0,0,10,55,55,0,0,20,20,0,0,55,55,ended_earlier:174 level:4 S:11 N:11,0,110,clock_win:22,170,178,82,92,174,1210.5,2143.5
+cav-v-random-9,200,ended_earlier:194 S:2 N:3 level:1,0,0,0,0,15,10,0,0,5,5,3,3,10,15,ended_earlier:194 N:2 S:3 level:1,0,25,clock_win:5,157,231,51,143,194,1333,2188
+random-v-random-9,200,ended_earlier:172 level:15 S:9 N:4,0,0,0,2,20,45,5,3,75,75,0,0,45,20,ended_earlier:172 level:15 N:9 S:4,0,65,clock_win:13,197,147,116,56,172,1355,2271.5
+foot-v-foot-13,200,ended_earlier:181 level:10 N:5 S:4,0,0,0,0,25,20,4,3,50,50,0,0,20,25,ended_earlier:181 level:10 S:5 N:4,0,45,clock_win:9,170,192,77,104,181,2000,3126.5
+foot-v-rider1-13,200,ended_earlier:185 S:3 level:10 N:2,0,0,0,0,10,15,3,0,50,50,0,0,15,10,ended_earlier:185 N:3 level:10 S:2,0,25,clock_win:5,160,210,61,124,185,1951,3057
+foot-v-default-13,200,ended_earlier:188 S:5 level:3 N:4,0,0,0,0,20,25,0,4,15,15,5,0,25,20,ended_earlier:188 N:5 level:3 S:4,0,45,clock_win:9,177,199,80,108,188,1928,3075.5
+foot-v-cav-13,200,ended_earlier:200,,,0,0,0,0,0,0,0,0,0,0,0,0,ended_earlier:200,0,0,,200,200,100,100,200,1850,3070.5
+foot-v-random-13,200,ended_earlier:188 level:7 N:2 S:3,0,0,0,0,10,15,0,2,35,35,5,0,15,10,ended_earlier:188 level:7 S:2 N:3,0,25,clock_win:5,197,179,105,83,188,1978.5,3096.5
+rider1-v-rider1-13,200,ended_earlier:179 S:5 level:13 N:3,0,0,0,0,15,25,3,1,65,65,0,0,25,15,ended_earlier:179 N:5 level:13 S:3,0,40,clock_win:8,191,167,104,75,179,1897,2987.5
+rider1-v-default-13,200,ended_earlier:186 level:9 S:1 N:4,0,0,0,0,20,5,0,4,45,45,0,0,5,20,ended_earlier:186 level:9 N:1 S:4,0,25,clock_win:5,203,169,115,71,186,1874,3015
+rider1-v-cav-13,200,ended_earlier:197 N:1 S:2,0,0,0,0,5,10,0,0,0,0,0,0,10,5,ended_earlier:197 S:1 N:2,0,15,clock_win:3,208,186,112,85,197,1795,3102.5
+rider1-v-random-13,200,ended_earlier:180 level:15 S:3 N:2,0,0,0,0,10,15,13,2,75,75,0,0,15,10,ended_earlier:180 level:15 N:3 S:2,0,25,clock_win:5,177,183,86,94,180,1924.5,3065.5
+default-v-default-13,200,ended_earlier:186 level:6 N:5 S:3,0,0,0,0,25,15,0,0,30,30,4,4,15,25,ended_earlier:186 level:6 S:5 N:3,0,40,clock_win:8,152,220,51,135,186,1848,3018
+default-v-cav-13,200,ended_earlier:194 S:3 N:3,0,0,10,0,15,15,0,0,0,0,0,0,15,15,ended_earlier:194 N:3 S:3,0,30,clock_win:6,246,142,162,32,194,1780,3077
+default-v-random-13,200,ended_earlier:182 S:4 N:5 level:9,0,0,0,0,25,20,2,0,45,45,0,0,20,25,ended_earlier:182 N:4 S:5 level:9,0,45,clock_win:9,213,151,130,52,182,1907.5,3053
+cav-v-cav-13,200,ended_earlier:199 S:1,0,0,0,0,0,5,0,0,0,0,0,0,5,0,ended_earlier:199 N:1,0,5,clock_win:1,238,160,148,51,199,1900,2380
+cav-v-random-13,200,ended_earlier:195 N:2 level:2 S:1,0,0,5,10,10,5,5,0,10,10,0,0,5,10,ended_earlier:195 S:2 level:2 N:1,0,15,clock_win:3,184,206,84,111,195,1879,3055.5
+random-v-random-13,200,S:9 ended_earlier:175 level:13 N:3,0,0,0,0,15,45,2,2,65,65,0,0,45,15,N:9 ended_earlier:175 level:13 S:3,0,60,clock_win:12,139,211,41,134,175,1963,3046
