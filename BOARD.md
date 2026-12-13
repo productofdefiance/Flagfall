@@ -1,7 +1,8 @@
-STATUS · updated 13 Dec 2026, 2:20 pm ET
+STATUS · updated 13 Dec 2026, 2:28 pm ET
 
-NEEDS YOU · 1
-  1. Review 048 Lab prep · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/145/
+NEEDS YOU · 2
+  1. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/147/
+  2. Review 048 Lab prep · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/145/
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -37,7 +38,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    046 Primer · PR #147 · Draft · checks running · not reviewed
+    046 Primer · PR #147 · Ready · checks pass · not reviewed
     048 Lab prep · PR #145 · Ready · checks pass · not reviewed
   Ready to start
     049 Turn limit
