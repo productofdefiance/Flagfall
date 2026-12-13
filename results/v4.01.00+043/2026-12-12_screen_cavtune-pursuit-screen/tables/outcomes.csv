@@ -1,0 +1,5 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+today-9,brain12,brain12,v3.12,s9,default,400,193,165,17,24,1,0,0,344,0,14,41,1,42,0,16.61,358,0.4777,0.5262,0.025
+nodamage-9,brain12,brain12,v3.12,s9,default,400,194,165,16,24,1,0,0,344,1,14,40,1,41,1,16.54,359,0.4791,0.5262,0.025
+today-13,brain12,brain12,v3.12,s13,default,400,180,188,15,13,4,0,0,362,1,5,28,4,32,1,17.9,368,0.2962,0.4925,0.025
+nodamage-13,brain12,brain12,v3.12,s13,default,400,180,188,15,13,4,0,0,362,1,5,28,4,32,1,17.9,368,0.2962,0.4925,0.025

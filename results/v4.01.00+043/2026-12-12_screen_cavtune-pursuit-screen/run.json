@@ -1,0 +1,84 @@
+{
+ "id": "2026-12-12_screen_cavtune-pursuit-screen",
+ "kind": "screen",
+ "version": "v4.01.00+043",
+ "build": null,
+ "commit": "17b981f231938ad721249f88052fdcaa605bce82",
+ "brief": "043",
+ "question": "Brief 043 item 9, the Pursuit probe: Brain 12 mirrors at 9v9 and 13v13, v3.12, default lineups, 400 games each (200 per side), today's Pursuit (20% of the Light Cavalry's Strength) against Pursuit without damage (set game.pursuitDamagePct 0: still fires, still costs 1 Stamina next turn), on the same deals. First: how often Pursuit fires (games with a Pursuit, Pursuits per game, damage, units removed). Under about 1 game in 10: stop at the screen, the bot doesn't trigger Pursuit enough to judge. The bot isn't taught the variant. A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brain12",
+  "cavalry",
+  "pursuit",
+  "probe",
+  "v3.12",
+  "brief043"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-12T14:11:13.000Z",
+ "finished": "2026-12-13T02:37:03.700Z",
+ "games": 1600,
+ "seed_from": "tests/rng.js lab:cavtune-pursuit:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "today-9",
+    "a": "brain12",
+    "b": "brain12",
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "p-9"
+   },
+   {
+    "name": "nodamage-9",
+    "a": "brain12",
+    "b": "brain12",
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "p-9",
+    "set": {
+     "game.pursuitDamagePct": 0
+    }
+   },
+   {
+    "name": "today-13",
+    "a": "brain12",
+    "b": "brain12",
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "p-13"
+   },
+   {
+    "name": "nodamage-13",
+    "a": "brain12",
+    "b": "brain12",
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "p-13",
+    "set": {
+     "game.pursuitDamagePct": 0
+    }
+   }
+  ],
+  "measures": [
+   "cavalry",
+   "rideovers",
+   "warmups"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "today-9: mirror, 10.5% ended on the turn limit, A/B 210–189; nodamage-9: mirror, 10.3% ended on the turn limit, A/B 210–189; today-13: mirror, 8.0% ended on the turn limit, A/B 195–201; nodamage-13: mirror, 8.0% ended on the turn limit, A/B 195–201."
+}
