@@ -1,4 +1,4 @@
-STATUS · updated 13 Dec 2026, 12:12 am ET
+STATUS · updated 13 Dec 2026, 2:26 am ET
 
 NEEDS YOU · 6
   1. Hands-on check, then merge 043 Cavalry tuning · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/129
@@ -15,7 +15,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: clear
   same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
@@ -37,7 +37,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    043 Cavalry tuning · PR #129 · Draft · checks pass · reviewed: merge
+    043 Cavalry tuning · PR #129 · Draft · checks running · reviewed: merge
   Ready to start
     none
   Waiting
