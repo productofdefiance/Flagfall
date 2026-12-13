@@ -1,4 +1,4 @@
-STATUS · updated 13 Dec 2026, 8:15 am ET
+STATUS · updated 13 Dec 2026, 8:16 am ET
 
 NEEDS YOU · 5
   1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2
@@ -40,8 +40,8 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    046 Primer · PR #147 · Draft · checks running · not reviewed
-    048 Lab prep · PR #145 · Draft · checks running · not reviewed
+    046 Primer · PR #147 · Draft · checks pass · not reviewed
+    048 Lab prep · PR #145 · Draft · checks pass · not reviewed
   Ready to start
     049 Turn limit
   Waiting
