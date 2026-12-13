@@ -158,13 +158,48 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
+- **What's in:** everything in sections A to E. Lessons are data in `board/primer/lessons.js`; the runner, goal checks, number tokens and the search are in `board/primer/primer.js`; the screens are in `board/app/primer.js` with small hooks in `core.js`, `matches.js`, `botturn.js`, `taps.js`, `bars.js`, `field.js`, `sheets.js` and `newgame.js`. The one engine change is the steady-dice flag (`opts.steadyDice` in `newMatch`, read in `apply`). Branch: `claude/admiring-dijkstra-xljneg`, started from `brief/046-primer` with `main` merged in.
+  - **Set-ups on v3.12** (from `test_primer.js`; the player is South, the dummy North):
+    - ch1.move: your Heavy Melee D9 (HP 20); goal hex D7 (two steps, 2 of 3 Stamina); a dummy far off at D4 (HP 20); Command 10.
+    - ch1.attack: you D9, dummy D8 with HP 7 = your normal hit (strength 10 − its armour 3).
+    - ch1.support: you D9, friend C8, dummy D8 with HP 8. Unsupported hit 7, supported hit 8 (+1 for the friend). Without the friend the lesson can't be done (the must-fail check).
+  - **Lines written for lessons 1 and 3** (lesson 2's are as drawn in v12-11 and the brief):
+    - Lesson 1 done: "Moved" / "Your Heavy Melee stepped onto the marked hex. Each step costs Stamina, and every unit gets more next turn."
+    - Lesson 1 missed: "Not there yet" / "The turn ended before your Heavy Melee reached the marked hex."
+    - Lesson 3 done: "Teamed up" / "Your friend beside the dummy added to the hit, and one hit was enough."
+    - Lesson 3 missed: "Still standing" / "The turn ended with the dummy still on the field. Attack it while your friend is beside it."
+    - (Lesson 2 missed, written too: "Still standing" / "The turn ended with the dummy still on the field. Tap Attack to hit it.")
+  - **Screenshots next to their v12 artboards:** `briefs/img/046/` (393-… phone at 393 × 665, 1440-… desktop at 1440 × 900; desktop artboards are drawn at 1280 × 800 and scaled to match). Lesson 1 has no artboard, so its image shows the build alone.
 - **Anything beyond the brief, and why:**
+  - The player is **South**, not North as section B says: every lesson drawing has the player as South, and the brief says the drawing wins on layout (F046-1).
+  - The steady attack bar keeps every segment with a gold box round the normal one, as v12-06 draws it, not "only the boxed result" (F046-2).
+  - Undo is dimmed in lessons (it isn't in the never-dimmed list; F046-3).
+  - The game's "Dice 7" toast is skipped under steady dice (nothing was rolled), and the top bar shows nothing instead of "FULL TIME" when the dummy's knockout ends the lesson match.
+  - On the phone the field scrolls so the lesson's hexes sit below the card, also when the attack sheet opens.
+  - `test_primer.js` also runs on the legacy `match3` rule set, the only d6 one, so steady dice is tested with d6 and 2d6.
 - **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Primer (lessons added or changed, or none):**
+  - `test_primer.js`: 149/149 passed. Every lesson ok on all 16 shipped rule sets (match3, v1 to v3.12); no old preset needed skipping.
+  - Acceptance test (copies of v3.12, no edit to `lessons.js`):
+    ```
+    Heavy Melee strength +2: every lesson builds, is solvable, not trivial; must-fail still fails; card numbers 10|1|3|1|3|10 → 12|1|3|1|3|10; ch1.attack dummy HP 7 → 9, ch1.support dummy HP 8 → 10
+    Heavy hex cost halved: every lesson builds, is solvable, not trivial; must-fail still fails; card numbers 10|1|3|1|3|10 → 10|0.5|3|1|3|10; ch1.attack dummy HP 7 → 7, ch1.support dummy HP 8 → 8
+    Stamina +1: every lesson builds, is solvable, not trivial; must-fail still fails; card numbers 10|1|3|1|3|10 → 10|1|4|1|3|10; ch1.attack dummy HP 7 → 7, ch1.support dummy HP 8 → 8
+    support bonus doubled: every lesson builds, is solvable, not trivial; must-fail still fails; card numbers 10|1|3|1|3|10 → 10|1|3|2|3|10; ch1.attack dummy HP 7 → 7, ch1.support dummy HP 8 → 9
+    support bonus 0: ch1.support on v3.12 (support bonus 0): must-fail solvable
+    ```
+    (Card numbers: strength | Heavy hex cost | Stamina | support bonus | Heavy move cap | Command.)
+  - `test_primerboard.js` (browser, phone and desktop): 124/124 passed. Home order with and without a match in progress, the chapter rows (done / next / locked, a locked row does nothing), each lesson played to done by taps, a missed turn and Try again, untaught actions dimmed and inert, the steady box, Next / All lessons, progress after a reload, Replay, Exit, and no match record, Matches entry or saved live match written by a lesson (and a match in progress left untouched).
+  - Steady dice (in `test_primer.js`): an attack and a pull land the normal result on d6 and 2d6 rule sets; a special on 2d6 lands the same with and without the flag when the roll is the normal one, and a different roll changes nothing under the flag.
+  - Every check in `README.md`: QUICKRESULT
+  - `regress_engine.js <board> 2 all`, main (MAINSHA) against this build, every preset and brain: HASHRESULT
+  - Screens outside a lesson: `sims/screens/compare.js` main against this build: COMPARERESULT
+- **Baseline table (rule changes only):** n/a, no rule change (steady dice is off in every match but a lesson).
+- **Bot minimum (met / not met, with numbers):** n/a (the brief: the bot takes no part in lessons).
+- **Settings review (brain builds only):** n/a.
+- **Primer (lessons added or changed, or none):** added chapter 1 lessons 1 Move, 2 Attack, 3 Support.
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - Learn to play shows only chapters that have lessons, so for now it holds chapter 1 alone (v12-02 draws all three); chapters 2 and 3 appear, from the data, once their lessons are built. The chapter 1 list shows the three built lessons plus the "Then: a real match" line.
+  - The Learn to play card's line counts only built lessons.
+  - Lessons use the 5v5 Blitz format for the match name in the left panel on desktop; nothing records it.
+- **Flags closed / opened:** none closed. Opened in `flags/046.md`: F046-1 (player side, ASK), F046-2 (steady bar, ASK), F046-3 (Undo dimmed, ASK), F046-4 (`commandFor` argument, OPEN), F046-5 (v12-10 shows lesson 5, OPEN).
+- **Pull request:** PRLINK
