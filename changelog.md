@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.01.02 | v3.12 | brain11 | v10 | 39 |
 | v4.01.01 | v3.12 | brain11 | v10 | 38 |
 | v4.01.00 | v3.12 | brain11 | v10 | 37 |
 | v4.00.02 | v3.11 | brain11 | v10 | 36 |
@@ -40,6 +41,19 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.01.02 · Build 39 — Brief 045 · App split (2026-12-13)
+
+The board's screen code, one 3,835-line file (`board/app.js`), is now fifteen smaller files in `board/app/`, one per screen area. Nothing a player sees, taps or saves changes: every screen, word and timing is as before, and every match plays and replays exactly as before.
+
+**What the Editor will notice**
+- Nothing in the game. That is the point: the screenshots of every approved screen are pixel-identical to the live board, and a whole Computer vs Computer game copies the same match record, byte for byte.
+- Two screen builds can now run side by side without a painful sync, as long as they touch different screen areas.
+
+**Under the hood**
+- `board/app/core.js` loads first and `board/app/main.js` last; the files share what they need through one namespace on the board page only. The lab, the bot and the tests that load the engine never see it.
+- `sims/screens/compare.js` screenshots the same 18 states on two boards and counts the pixels that differ, so any later tidy-up of the screen code can prove the same thing.
+- The lab counts every file in `board/app/` as a screen file: a change there never starts a release run.
 
 ## No game version · Build 38 — Brief 044-2 · Flag merge fix (2026-12-13)
 
