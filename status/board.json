@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-13T13:16:21.345Z",
- "board": "STATUS · updated 13 Dec 2026, 8:16 am ET\n\nNEEDS YOU · 5\n  1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2\n  2. F048-1 · 13 Dec · Versions before the baseline get no tag. --history starts… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D1\n  3. F046-3 · 13 Dec · Undo is dimmed in lessons. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D3\n  4. F046-2 · 13 Dec · What the attack bar shows under steady dice. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D2\n  5. F046-1 · 13 Dec · Which side the player is. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12\n  Building: 046 → YY · would be v4.03.00 if merged next; 048 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (12 Dec, 6:58 pm ET)\n  Queue: 7 jobs waiting, oldest 29 min · lab using 6 of 20\n  same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  nightly v4.01.01 · 5v5 45.0% · 7v7 20.0% on the turn limit · 12 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n  ! F048-2 · ASK · 13 Dec · A release run that passes but whose results…\n  ! F048-1 · ASK · 13 Dec · Versions before the baseline get no tag…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed…\n    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\")…\n  ! F046-3 · ASK · 13 Dec · Undo is dimmed in lessons. The brief names…\n  ! F046-2 · ASK · 13 Dec · What the attack bar shows under steady dice…\n  ! F046-1 · ASK · 13 Dec · Which side the player is. Section B says the…\n    F045-1 · OPEN · 12 Dec · Five code comments in game files still point…\n    F012-2-1 · OPEN · 11 Dec · The engine lists a rider's own hex as a move…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    046 Primer · PR #147 · Draft · checks pass · not reviewed\n    048 Lab prep · PR #145 · Draft · checks pass · not reviewed\n  Ready to start\n    049 Turn limit\n  Waiting\n    none\n  Merged (last 3)\n    047 Night window · 13 Dec\n    043 Cavalry tuning · v4.02.00 · 13 Dec\n    045 App split · v4.01.02 · 12 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n  Closed (last 5)\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n(cut to fit: the rest is on the status page)\n",
+ "updated": "2026-12-13T13:16:59.747Z",
+ "board": "STATUS · updated 13 Dec 2026, 8:16 am ET\n\nNEEDS YOU · 5\n  1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2\n  2. F048-1 · 13 Dec · Versions before the baseline get no tag. --history starts… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D1\n  3. F046-3 · 13 Dec · Undo is dimmed in lessons. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D3\n  4. F046-2 · 13 Dec · What the attack bar shows under steady dice. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D2\n  5. F046-1 · 13 Dec · Which side the player is. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12\n  Building: 046 → YY · would be v4.03.00 if merged next; 048 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (12 Dec, 6:58 pm ET)\n  Queue: 15 jobs waiting, oldest 30 min · lab using 5 of 20\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec\n  study v4.01.00+043 · 5v5 27.3% · 7v7 15.7% on the turn limit · 12 Dec\n  screen v4.01.00+043 · 4 matchups, 1,600 games · 12 Dec\n  screen v4.01.00+043 · 5v5 31.3% · 7v7 17.8% on the turn limit · 12 Dec\n  screen v4.01.00+043 · 10 matchups, 4,000 games · 12 Dec\n  screen v4.01.00+043 · 12 matchups, 4,800 games · 12 Dec\n  screen v4.01.00+043 · 7v7 16.5% on the turn limit · 12 Dec\n  screen v4.01.00+043 · 5v5 28.3% on the turn limit · 12 Dec\n  +4 more in results/INDEX.md\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n  ! F048-2 · ASK · 13 Dec · A release run that passes but whose results…\n  ! F048-1 · ASK · 13 Dec · Versions before the baseline get no tag…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed…\n    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\")…\n  ! F046-3 · ASK · 13 Dec · Undo is dimmed in lessons. The brief names…\n  ! F046-2 · ASK · 13 Dec · What the attack bar shows under steady dice…\n  ! F046-1 · ASK · 13 Dec · Which side the player is. Section B says the…\n    F045-1 · OPEN · 12 Dec · Five code comments in game files still point…\n    F012-2-1 · OPEN · 11 Dec · The engine lists a rider's own hex as a move…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    046 Primer · PR #147 · Draft · checks pass · not reviewed\n    048 Lab prep · PR #145 · Ready · checks running · not reviewed\n  Ready to start\n    049 Turn limit\n  Waiting\n    none\n  Merged (last 3)\n    047 Night window · 13 Dec\n    043 Cavalry tuning · v4.02.00 · 13 Dec\n    045 App split · v4.01.02 · 12 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n  Closed (last 5)\n(cut to fit: the rest is on the status page)\n",
  "sections": [
   {
    "title": "NEEDS YOU · 5",
@@ -61,27 +61,52 @@
      "mark": null
     },
     {
-     "text": "Queue: 7 jobs waiting, oldest 29 min · lab using 6 of 20",
+     "text": "Queue: 15 jobs waiting, oldest 30 min · lab using 5 of 20",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec",
+     "text": "release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec",
+     "text": "study v4.01.00+043 · 5v5 27.3% · 7v7 15.7% on the turn limit · 12 Dec",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec",
+     "text": "screen v4.01.00+043 · 4 matchups, 1,600 games · 12 Dec",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "nightly v4.01.01 · 5v5 45.0% · 7v7 20.0% on the turn limit · 12 Dec",
+     "text": "screen v4.01.00+043 · 5v5 31.3% · 7v7 17.8% on the turn limit · 12 Dec",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "screen v4.01.00+043 · 10 matchups, 4,000 games · 12 Dec",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "screen v4.01.00+043 · 12 matchups, 4,800 games · 12 Dec",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "screen v4.01.00+043 · 7v7 16.5% on the turn limit · 12 Dec",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "screen v4.01.00+043 · 5v5 28.3% on the turn limit · 12 Dec",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "+4 more in results/INDEX.md",
      "indent": 1,
      "mark": null
     }
@@ -181,7 +206,7 @@
      "mark": null
     },
     {
-     "text": "048 Lab prep · PR #145 · Draft · checks pass · not reviewed",
+     "text": "048 Lab prep · PR #145 · Ready · checks running · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -332,11 +357,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 7 jobs waiting, oldest 29 min · lab using 6 of 20",
+  "text": "Queue: 15 jobs waiting, oldest 30 min · lab using 5 of 20",
   "mark": "running",
-  "jobsWaiting": 7,
-  "oldestWaitMin": 29,
-  "labUsing": 6
+  "jobsWaiting": 15,
+  "oldestWaitMin": 30,
+  "labUsing": 5
  },
  "nightly": {
   "state": "pass",
@@ -366,8 +391,8 @@
     "brief": "048",
     "name": "Lab prep",
     "pr": 145,
-    "draft": true,
-    "checks": "pass",
+    "draft": false,
+    "checks": "running",
     "review": null,
     "sync": null,
     "release": null,
@@ -416,47 +441,87 @@
  },
  "results": [
   {
-   "id": "2026-12-12_same-v4.01.02",
-   "kind": "same",
-   "version": "v4.01.02",
-   "date": "2026-12-12",
-   "dateText": "12 Dec",
-   "share5": 0.319,
-   "share7": 0.168,
-   "line": "4 matchups, 4,000 games"
-  },
-  {
-   "id": "2026-12-12_same-v4.01.01",
-   "kind": "same",
-   "version": "v4.01.01",
-   "date": "2026-12-12",
-   "dateText": "12 Dec",
-   "share5": 0.319,
-   "share7": 0.168,
-   "line": "4 matchups, 4,000 games"
-  },
-  {
-   "id": "2026-12-12_release_release-v4-01-00",
+   "id": "2026-12-13_release_release-v4-02-00",
    "kind": "release",
-   "version": "v4.01.00",
-   "date": "2026-12-12",
-   "dateText": "12 Dec",
-   "share5": 0.319,
-   "share7": 0.168,
+   "version": "v4.02.00",
+   "date": "2026-12-13",
+   "dateText": "13 Dec",
+   "share5": 0.262,
+   "share7": 0.16,
    "line": "4 matchups, 4,000 games"
   },
   {
-   "id": "2026-12-12_nightly_health",
-   "kind": "nightly",
-   "version": "v4.01.01",
+   "id": "2026-12-12_study_cavtune-stage-b",
+   "kind": "study",
+   "version": "v4.01.00+043",
    "date": "2026-12-12",
    "dateText": "12 Dec",
-   "share5": 0.45,
-   "share7": 0.2,
-   "line": "4 matchups, 80 games"
+   "share5": 0.273,
+   "share7": 0.157,
+   "line": "16 matchups, 24,000 games"
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-pursuit-screen",
+   "kind": "screen",
+   "version": "v4.01.00+043",
+   "date": "2026-12-12",
+   "dateText": "12 Dec",
+   "share5": null,
+   "share7": null,
+   "line": "4 matchups, 1,600 games"
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-fort-screen",
+   "kind": "screen",
+   "version": "v4.01.00+043",
+   "date": "2026-12-12",
+   "dateText": "12 Dec",
+   "share5": 0.3125,
+   "share7": 0.1775,
+   "line": "12 matchups, 4,800 games"
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-cav-h2h-screen",
+   "kind": "screen",
+   "version": "v4.01.00+043",
+   "date": "2026-12-12",
+   "dateText": "12 Dec",
+   "share5": null,
+   "share7": null,
+   "line": "10 matchups, 4,000 games"
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-bar-screen",
+   "kind": "screen",
+   "version": "v4.01.00+043",
+   "date": "2026-12-12",
+   "dateText": "12 Dec",
+   "share5": null,
+   "share7": null,
+   "line": "12 matchups, 4,800 games"
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-arcpair-sizes-screen",
+   "kind": "screen",
+   "version": "v4.01.00+043",
+   "date": "2026-12-12",
+   "dateText": "12 Dec",
+   "share5": null,
+   "share7": 0.165,
+   "line": "3 matchups, 1,200 games"
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-arcpair-screen",
+   "kind": "screen",
+   "version": "v4.01.00+043",
+   "date": "2026-12-12",
+   "dateText": "12 Dec",
+   "share5": 0.2825,
+   "share7": null,
+   "line": "6 matchups, 2,400 games"
   }
  ],
- "resultsMore": 0,
+ "resultsMore": 4,
  "flags": [
   {
    "name": "F048-2",
@@ -13284,6 +13349,48 @@
  },
  "otherRuns": [
   {
+   "id": "2026-12-12_study_cavtune-stage-b",
+   "title": "Brief 043 Stage B (items 5 to 8), v3.12, default lineups: Brain 12…",
+   "dateText": "12 Dec",
+   "line": "16 matchups, 24000 games (per-matchup numbers in tables/outcomes.csv)."
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-pursuit-screen",
+   "title": "043 test screen",
+   "dateText": "12 Dec",
+   "line": "today-9: mirror, 10.5% ended on the turn limit, A/B 210–189; nodamage-9: mirror, 10.3% ended on the turn limit, A/B 210–189; today-13: mirror, 8.0% ended on…"
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-fort-screen",
+   "title": "043 test screen",
+   "dateText": "12 Dec",
+   "line": "12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv)."
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-cav-h2h-screen",
+   "title": "043 test screen",
+   "dateText": "12 Dec",
+   "line": "10 matchups, 4000 games (per-matchup numbers in tables/outcomes.csv)."
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-bar-screen",
+   "title": "043 test screen",
+   "dateText": "12 Dec",
+   "line": "12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv)."
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-arcpair-sizes-screen",
+   "title": "043 test screen",
+   "dateText": "12 Dec",
+   "line": "arcpair0-7: brain11:arcPair=0 took 45.4% of games against brain11 (decisive 147–187, tiebreak 33–30, draws 3); arcpair0-9: brain11:arcPair=0 took 55.5% of…"
+  },
+  {
+   "id": "2026-12-12_screen_cavtune-arcpair-screen",
+   "title": "043 test screen",
+   "dateText": "12 Dec",
+   "line": "pair0-mirror-5: mirror, 28.3% ended on the turn limit, A/B 182–212; pair025-mirror-5: mirror, 31.3% ended on the turn limit, A/B 181–213; pair05-mirror-5…"
+  },
+  {
    "id": "2026-12-12_same-v4.01.02",
    "title": "Same games as v4.01.00",
    "dateText": "12 Dec",
@@ -13294,6 +13401,12 @@
    "title": "Same games as v4.01.00",
    "dateText": "12 Dec",
    "line": "v4.01.01 changed no game, so the lab reused v4.01.00’s release games."
+  },
+  {
+   "id": "earlier-releases",
+   "title": "Earlier release runs",
+   "dateText": "13 Dec",
+   "line": "v4.02.00, on Trends."
   }
  ],
  "openFlags": [
