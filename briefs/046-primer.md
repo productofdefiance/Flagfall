@@ -1,0 +1,170 @@
+# Brief 046 — The learn-to-play primer: the lesson runner and lessons 1 to 3
+
+| | |
+|---|---|
+| Game version | **YY** (a new mode on screen, one small engine flag). Size only: the number is counted at merge. Add `releases/046.json` (`{ "brief": "046", "bump": "YY", "rules": null, "brain": null, "ui": "v12" }`) and `changelog/046.md` |
+| Chat name | FF Build 046 Primer |
+| Lane | UI |
+| Rule set | None. No rule changes. Steady dice is a match flag that lessons switch on; a match without it plays and replays exactly as today |
+| Date | 13 Dec 2026 (chat FF UI v4.01.01 - Primer; screens approved by the Editor the same day as Approved UI v12) |
+| Goal | The primer's foundation, built once: lessons written as data, goals checked against the match, every number read from the rule set, and a check that fails the build when a rule change breaks a lesson. Ships with chapter 1's first three lessons: Move, Attack, Support |
+| Branch | Any branch your session may push to, started from `brief/046-primer` |
+| Flags | None to close. Open new ones in `flags/046.md` |
+| Waits on | none |
+| Order | Can start now, alongside 043 (tuning in `data.js`). If 043 merges first, merge `main` in before opening the pull request |
+
+## Context
+A new player has no way in today: the game opens on a real match against the bot. The Editor wants a learn-to-play primer (1 Dec, shaped 12–13 Dec): a super-basic walkthrough for an absolute beginner, built as a special state of the real game so that it follows every rule change without being rebuilt. "This is foundational. I want to build it once and have it be built." So this brief builds the machinery properly and only three lessons on top of it. Later briefs add lessons as data, plus the few engine pieces they need (for example, a dummy that attacks, for the Brace lesson).
+
+The approved screens are **Approved UI v12** (17 artboards, `v12-01` to `v12-17`). Build what they show. Where this text and a drawing disagree, the drawing wins on layout and wording; numbers on the drawings are examples from rule set v3.12 and always come from the rule set at run time.
+
+The full primer, for orientation (only lessons 1–3 are in this build):
+- **Chapter 1, The rules** (a set path, 13 lessons, in this order): Move, Attack, Support, Stamina, Command, Brace, Block the way, Special attacks, Take the flag, Hold the flag, Deploy, Real dice, How a match ends. Then "Your first match": a real 5v5, Heavy only.
+- **Chapter 2, Unit types**: Read a unit, then four short paths in any order (Light, Ranged, Mounted, Match rules).
+- **Chapter 3, The units**: a library, one card per class.
+
+## Scope
+**In:**
+- The lesson runner, lessons as data, objective goals, steady dice, dimmed untaught actions, the lesson card, the missed-goal and lesson-done sheets.
+- Home's Learn to play card, the Learn to play screen and the chapter 1 list, all built from the lesson data. Progress kept on the device.
+- Lessons 1 (Move), 2 (Attack) and 3 (Support).
+- The every-lesson check in the automatic checks, and the acceptance test below.
+
+**Out (later briefs):**
+- Lessons 4–13, chapters 2 and 3, and Your first match. The screens for these exist in v12; they appear on their own once their lessons are in the data.
+- A dummy that acts on its own turn (needed for Brace).
+- The shared ability text file. Lessons 1–3 don't describe abilities, so it moves to the brief that first needs it (lesson 8, Special attacks).
+- The practice arena, the set-up builder, and saved or exported positions. These are ideas in the Ideas Log, not designs.
+
+## What to build
+
+### A. Lessons are data
+1. **One data file**, `board/primer/lessons.js`, lists every lesson in order. No lesson-specific code anywhere else. Each lesson has:
+   - `id`: a stable string such as `ch1.move`. Progress is keyed by id, never by position, so reordering lessons keeps a player's progress.
+   - `chapter`, `name` (the row title) and `subject` (the row's grey line, a subject and not the goal).
+   - `teaches`: the actions that are live in this lesson. Everything else in the action panel is dimmed (§C.3).
+   - `setup`: the field, and the units by class and place (§B).
+   - `goal`: one entry from the objective vocabulary (§A.3).
+   - `text`: `goal` and `why`, as on the lesson card, with `{tokens}` for any number (§A.4).
+   - `done`: the lesson-done sheet's title and line.
+   - `missed`: the missed-goal sheet's title and line.
+   - `mustFail` (optional): a variant of the set-up in which the goal must be impossible (§D.2).
+2. **Chapters and lesson counts come from the data.** "Lesson 2 of 3" in this build becomes "of 13" on its own as lessons are added. A chapter with no lessons doesn't show. Chapter 1's "Your first match" row shows only once lesson 13 exists.
+3. **Objective goals, never a number.** A goal is checked against the match state after every action. This build needs:
+   - `reach`: a named unit stands on a named hex.
+   - `removed`: a named unit has left the field (0 HP).
+
+   Later briefs add more types the same way (for example, flag taken, unit still standing at the end of the dummy's turn). A goal never says "deal 7 damage".
+4. **Numbers in lesson text come from the rule set.** The text holds tokens such as `{stamina}`, `{heavyHexCost}`, `{heavyMoveCap}` and `{command}`. They are filled when the lesson loads from the rule set it runs on (the newest preset, as a real match uses). The same goes for unit class names and action names: the text says `{unit:HM}`, and the player sees the name the game uses today. Lessons 1–3 need no number tokens; build and test the filler anyway, because lesson 4 depends on it.
+
+### B. A lesson is a real match
+1. **Built with the engine's own new-match path**, as a real match is, on the 5v5 field, with the human side North. The set-up then places the units and sets the dummy's HP before the first action. The lesson starts on a normal turn, not the first turn, so Command is `commandFor(st, team, "command")`, not the first-turn amount.
+2. **Units are named by class and by a place relative to an anchor hex** (the field's centre, "ahead" meaning toward the enemy end), never by a hex id that a field change could move.
+3. **The dummy** is an ordinary enemy unit, chosen by class. Its HP is computed when the lesson loads, from the same numbers the attack sheet shows: `breakdown(...)` then `applyDie(st, value, normalDie(st), dodge)`. Call this the normal hit. "Exactly one hit" means HP equal to the normal hit, so the attack knocks it out.
+4. **Steady dice.** A match flag (for example `opts.steadyDice: true`). With it set, every roll is `normalDie(st)`, and the attack bar shows only the boxed normal result, as drawn in v12-06. Add it at the one place a roll is drawn, so pulls and specials follow too. With the flag absent nothing changes, and every replay hash stays identical. This is the build's only engine change.
+5. **The dummy never takes a turn in lessons 1–3.** In a lesson, End turn ends the attempt. If the goal is met by then, the lesson is done; if not, the goal was missed.
+6. **The lesson is done as soon as its goal is met**, mid-turn. Show the lesson-done sheet; there's no need to press End turn.
+7. **Lessons stay out of the record.** No match record, no stats, no Matches list, no "match in progress" on Home, no links. Leaving a lesson discards it.
+
+### C. Screens (phone 393 × 665 first; desktop as drawn)
+1. **Home** (v12-01): the Learn to play card is first, with chapter progress, e.g. "Chapter 1 · 1 of 3". The rest of Home is unchanged.
+2. **Learn to play** (v12-02, desktop v12-16) lists the chapters that have lessons. **Chapter 1** (v12-03) shows the lessons in order:
+   - All rows are the same height, with room for two lines; the body text is pulled in from the right, as drawn.
+   - Each row shows its title and subject line, plus a state: done, next (outlined) or locked. Chapter 1 is a set path, so only the next lesson and finished ones can be opened.
+   - A finished row has Replay (the icon, as drawn).
+3. **In a lesson** (v12-06 to v12-08; desktop v12-17):
+   - The lesson card sits at the top of the field on a phone and in the left panel on desktop. It shows "Lesson N of M · Name", then the goal, then the why line. The goal hex is marked "Go here" for `reach`.
+   - The field has no tint and looks like a real match.
+   - Actions not in `teaches` are dimmed and do nothing when tapped. This is display only: the engine still allows them. Cancel, End unit and End turn are never dimmed.
+   - There is a way back to Learn to play, as drawn.
+4. **Missed goal** (v12-10): a sheet titled with what went wrong, from `missed`, plus one plain line. It has two buttons: All lessons, and Try again (the main button). There is no hint. Try again rebuilds the lesson from scratch.
+5. **Lesson done** (v12-11): a sheet titled from `done` (e.g. "Knocked out"), plus one line. Next: <next lesson> is the main button, with All lessons beside it and Replay (icon and word) under them. After the last built lesson, Next becomes "All lessons".
+6. **Progress is kept on this device** (`Store.local("primer")`: ids of finished lessons). It is never sent anywhere and isn't part of any match. Replaying a finished lesson keeps it finished.
+7. Words are the game's own: Stamina, Command, the unit names, Attack. No new terms.
+
+### D. The three lessons (text as drawn; numbers from the rule set)
+| # | id | Name · subject | Set-up | Goal | Card text |
+|---|---|---|---|---|---|
+| 1 | `ch1.move` | Move · Getting around the field. | One Heavy Melee. Goal hex 2 hexes ahead (reachable this turn on v3.12). No enemy near | `reach` | "Move your {unit:HM} to the marked hex." / "Tap a hex it can reach, then tap it again to go." |
+| 2 | `ch1.attack` | Attack · Striking an enemy beside you. | Heavy Melee next to a Heavy Melee dummy with HP = one normal hit | `removed` (dummy) | "Knock out the dummy: tap Attack." / "A unit at 0 HP leaves the field. Lessons use steady dice: every attack lands its normal result, boxed on the bar." |
+| 3 | `ch1.support` | Support · Teaming up on one target. | Heavy Melee next to the dummy, and a friendly Heavy Melee already beside the dummy. Dummy HP = one supported normal hit, which must be more than one unsupported hit | `removed` (dummy) | "Knock out the dummy in one hit." / "Alone, your {unit:HM} can't do it. Each friend beside the target adds to your hit, and one is already there." |
+
+Done and missed lines are as drawn for lesson 2 (v12-11 and v12-10). For the other two, write lines in the same style, one plain sentence each, and list them in the Report.
+
+1. **Lesson 3's must-fail variant:** the same set-up without the friend. The goal must be impossible.
+2. **Lessons 1 to 3 teach** Move (lesson 1), and Move and Attack (lessons 2 and 3).
+
+### E. The every-lesson check
+1. **`board/tests/test_primer.js`**, in the quick board job. It runs in node, with no browser, on every rule set the game ships (the presets). For each lesson it:
+   - builds the set-up and fills the text, then fails on any unfilled `{token}` or unknown class;
+   - searches the human side's possible actions within the turn, using the engine's own action functions, with a depth cap of 8 actions and a cap of 20,000 positions;
+   - fails if the goal can't be reached ("impossible"), if it is already met with no action ("trivial"), or if a `mustFail` variant can reach it ("must-fail solvable").
+2. **Failures name the lesson and the rule set**, e.g. `ch1.support on v3.12: must-fail solvable`. A lesson over the search cap fails as "too big to check": a lesson should be small.
+3. **The check only runs on the presets the game offers.** Old presets that no longer play may be skipped, if the test says which ones and why.
+
+## Rules it touches
+- **Rolls and dice** (`rollWith`, `normalDie`, `applyDie`): only under the steady-dice flag. Test that steady dice gives the normal result for an attack, a pull and a special, with d6 and with 2d6 rule sets.
+- **Movement and Stamina** (Heavy hex cost, move cap): lesson 1's goal hex must stay reachable or the check fails.
+- **Support** (+ per friend beside the target): lesson 3 depends on it.
+- **Command per turn** (`commandFor`): lessons start on a normal turn.
+- **Match records and stats:** lessons write none.
+
+## Bot minimum
+n/a. The bot takes no part in lessons, and nothing it can do changes.
+
+## Primer
+This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) and 3 (Support). (`briefs/TEMPLATE.md` gains this section in pull request #140; until that merges, this line stands in for it.)
+
+## Must not change
+- Every existing preset plays and replays identically. `regress_engine.js` hashes match `main`. Without the flag, steady dice changes nothing.
+- Every approved play screen is pixel-identical at 393 × 665 and 1440 × 900, outside a lesson. Home gains only the Learn to play card (v12-01).
+- New game, Matches, the match record, stats, links and the bot are untouched.
+
+## Checks before opening the pull request
+- Every check in `README.md` passes.
+- `regress_engine.js` hashes for every preset match `main`.
+- `test_primer.js` passes on every shipped preset.
+- **Acceptance test (the build-once promise).** The test makes copies of the newest rule set with changed numbers and checks that the lessons still work with no edit to `lessons.js`:
+  - Heavy Melee strength +2;
+  - Heavy hex cost halved;
+  - Stamina +1;
+  - support bonus doubled.
+
+  On each copy, every lesson must still build, be solvable and not trivial; its card numbers must change to match; and lesson 3's must-fail must still fail. Then a copy with the support bonus at 0 must make the check fail, naming `ch1.support`. Paste the output in the Report.
+- **A browser test:**
+  - Home → Learn to play → Chapter 1 → each lesson played to done, and once missed via End turn → Try again.
+  - Progress survives a reload, and Replay works.
+  - Untaught actions are dimmed and inert.
+  - No match record or Matches entry is written.
+- **Screenshots at 393 × 665 and 1440 × 900**, matched against the v12 artboards with the same names: Home, Learn to play, Chapter 1 (fresh, and with lesson 1 done), lessons 1–3 open, the missed sheet and the done sheet.
+
+## The Editor's hands-on check
+1. On your phone, open the game: Learn to play is first on Home.
+2. Do Move, Attack and Support in order. On Attack, tap End turn without attacking once: the missed sheet, then Try again.
+3. Close the game and reopen it: your progress is still there. Replay Move from its row.
+4. Then the same on desktop: the card is in the left panel.
+5. Look for any number on the cards that feels wrong.
+
+## Report back
+- The result and the play link.
+- The set-up each lesson computed on v3.12: goal hex, dummy HP, unsupported and supported hit.
+- The done and missed lines you wrote for lessons 1 and 3.
+- The `test_primer.js` and acceptance-test output.
+- Screenshots next to their v12 artboards.
+- Anything beyond the brief, and why.
+
+---
+
+## Report
+*Filled in by Claude Code.*
+
+- **What's in:**
+- **Anything beyond the brief, and why:**
+- **Checks run and results (paste regression hashes):**
+- **Baseline table (rule changes only):**
+- **Bot minimum (met / not met, with numbers):**
+- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
+- **Primer (lessons added or changed, or none):**
+- **Known gaps:**
+- **Flags closed / opened:**
+- **Pull request:**
