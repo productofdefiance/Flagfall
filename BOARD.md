@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 5:20 pm ET
+STATUS · updated 12 Dec 2026, 7:31 pm ET
 
 NEEDS YOU · 6
   1. Review 045 App split · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/137/
@@ -15,14 +15,9 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (11 Dec, 8:24 pm ET)
-  Queue: 5 jobs waiting, oldest 74 min · lab using 5 of 20
+  Queue: clear · lab using 5 of 20
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
-  screen v4.00.00+041 · 5v5 31.0% · 7v7 18.8% on the turn limit · 11 Dec
-  same v4.00.02 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
-  release v4.00.01 · 5v5 26.9% · 7v7 15.5% on the turn limit · 11 Dec
-  release v4.00.00 · 5v5 31.5% · 7v7 17.4% on the turn limit · 11 Dec
-  nightly v4.00.02 · 5v5 45.0% · 7v7 15.0% on the turn limit · 11 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under
@@ -61,4 +56,6 @@ CHATS
   Closed (last 5)
     FF Lab v4.01.00 - v4.01.01 · closed 12 Dec · 044 reviewed (merged by the Editor); brief 045 app split pushed and building…
     FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…
-(cut to fit: the rest is on the status page)
+    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00
+    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…
+    FF Roadmap v3.25.00 - v4.01.00 · closed 12 Dec · 012, 012-2, 012-3, 041 merged (v4.01.00); brief 042 pushed with Format on New…
