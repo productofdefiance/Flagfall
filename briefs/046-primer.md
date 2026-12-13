@@ -462,6 +462,7 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
     v3.12 13v13 brain12  c3dc5092257b2135 {"turn limit, more pull damage":1,"turn limit, draw":1,"KO":1}
     ```
     </details>
+  - GitHub: every pull request check passed, and the release run (4,000 games on v3.12, Brain 12 against itself, posted on the pull request) passed all 70 of its checks, regression hashes included.
   - Screens outside a lesson: `sims/screens/compare.js` main against this build: 52 shots (26 states × 393 × 665 and 1280 × 800); 50 are 0 pixels different. The 2 that differ are Home at both sizes (32,472 and 43,160 pixels): the new Learn to play card, as intended (v12-01). The body HTML differs on every shot only because the hidden Home view holds that card. Run in this session.
 - **Baseline table (rule changes only):** n/a, no rule change (steady dice is off in every match but a lesson).
 - **Bot minimum (met / not met, with numbers):** n/a (the brief: the bot takes no part in lessons).
@@ -472,4 +473,4 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
   - The Learn to play card's line counts only built lessons.
   - Lessons use the 5v5 Blitz format for the match name in the left panel on desktop; nothing records it.
 - **Flags closed / opened:** none closed. Opened in `flags/046.md`: F046-1 (player side, ASK), F046-2 (steady bar, ASK), F046-3 (Undo dimmed, ASK), F046-4 (`commandFor` argument, OPEN), F046-5 (v12-10 shows lesson 5, OPEN).
-- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/147 (Draft). Play this build: https://productofdefiance.github.io/Flagfall/pr/147/
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/147. Play this build: https://productofdefiance.github.io/Flagfall/pr/147/
