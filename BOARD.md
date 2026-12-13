@@ -1,4 +1,4 @@
-STATUS · updated 13 Dec 2026, 5:12 pm ET
+STATUS · updated 13 Dec 2026, 5:14 pm ET
 
 NEEDS YOU · 1
   1. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/147/
@@ -41,7 +41,7 @@ BUILDS
   Ready to start
     049 Turn limit
   Waiting
-    none
+    050 Banked evade ← 049
   Merged (last 3)
     048 Lab prep · 13 Dec
     047 Night window · 13 Dec
