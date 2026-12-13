@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 8:54 pm ET
+STATUS · updated 12 Dec 2026, 9:37 pm ET
 
 NEEDS YOU · 6
   1. Review 045 App split · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/137/
@@ -15,7 +15,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: 1 job waiting, oldest 0 min · lab using 5 of 20
+  Queue: clear
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   nightly v4.01.01 · 5v5 45.0% · 7v7 20.0% on the turn limit · 12 Dec
@@ -37,7 +37,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    043 Cavalry tuning · PR #129 · Draft · checks pass · not reviewed
+    043 Cavalry tuning · PR #129 · Draft · checks running · not reviewed
     045 App split · PR #137 · Ready · checks pass · not reviewed
   Ready to start
     none
