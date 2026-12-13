@@ -1,17 +1,32 @@
 {
- "updated": "2026-12-13T12:27:05.201Z",
- "board": "STATUS · updated 13 Dec 2026, 7:27 am ET\n\nNEEDS YOU · 2\n  1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull request (lab/) never merges still doesn't show as Broken: the… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2\n  2. F048-1 · 13 Dec · Versions before the baseline get no tag. --history starts after releases/BASE.json, so it can't name the commit that… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12\n  Building: 047 → none · no version; 048 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (12 Dec, 6:58 pm ET)\n  Queue: 21 jobs waiting, oldest 39 min · lab using 17 of 20\n  same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  nightly v4.01.01 · 5v5 45.0% · 7v7 20.0% on the turn limit · 12 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n  ! F048-2 · ASK · 13 Dec · A release run that passes but whose results delivery pull request (lab/) never merges…\n  ! F048-1 · ASK · 13 Dec · Versions before the baseline get no tag. --history starts after releases/BASE.json, so it…\n    F045-1 · OPEN · 12 Dec · Five code comments in game files still point readers to app.js: board/watch.js lines 15…\n    F012-2-1 · OPEN · 11 Dec · The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider)…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    047 Night window · PR #144 · Draft · checks running · not reviewed\n    048 Lab prep · PR #145 · Draft · checks running · not reviewed\n  Ready to start\n    046 Primer\n  Waiting\n    none\n  Merged (last 3)\n    043 Cavalry tuning · v4.02.00 · 13 Dec\n    045 App split · v4.01.02 · 12 Dec\n    044-2 Flag merge fix · 12 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n  Closed (last 5)\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n    FF UI v3.17.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 026…\n    FF Docs v4.01.01 - v4.01.02 · closed 13 Dec · trunk cut from 158,815 to 45,500 bytes after an archive and an independent…\n    FF Lab v4.01.00 - v4.01.01 · closed 12 Dec · 044 reviewed (merged by the Editor); brief 045 app split pushed and building…\n",
+ "updated": "2026-12-13T12:35:21.765Z",
+ "board": "STATUS · updated 13 Dec 2026, 7:35 am ET\n\nNEEDS YOU · 5\n  1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2\n  2. F048-1 · 13 Dec · Versions before the baseline get no tag. --history starts… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D1\n  3. F046-3 · 13 Dec · Undo is dimmed in lessons. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D3\n  4. F046-2 · 13 Dec · What the attack bar shows under steady dice. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D2\n  5. F046-1 · 13 Dec · Which side the player is. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12\n  Building: 046 → YY · would be v4.03.00 if merged next; 047 → none · no version; 048 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (12 Dec, 6:58 pm ET)\n  Queue: 30 jobs waiting, oldest 47 min · lab using 11 of 20\n  same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  nightly v4.01.01 · 5v5 45.0% · 7v7 20.0% on the turn limit · 12 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n  ! F048-2 · ASK · 13 Dec · A release run that passes but whose results…\n  ! F048-1 · ASK · 13 Dec · Versions before the baseline get no tag…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed…\n    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\")…\n  ! F046-3 · ASK · 13 Dec · Undo is dimmed in lessons. The brief names…\n  ! F046-2 · ASK · 13 Dec · What the attack bar shows under steady dice…\n  ! F046-1 · ASK · 13 Dec · Which side the player is. Section B says the…\n    F045-1 · OPEN · 12 Dec · Five code comments in game files still point…\n    F012-2-1 · OPEN · 11 Dec · The engine lists a rider's own hex as a move…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    046 Primer · PR #147 · Draft · checks running · not reviewed\n    047 Night window · PR #144 · Draft · checks running · not reviewed\n    048 Lab prep · PR #145 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    043 Cavalry tuning · v4.02.00 · 13 Dec\n    045 App split · v4.01.02 · 12 Dec\n    044-2 Flag merge fix · 12 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n  Closed (last 5)\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n(cut to fit: the rest is on the status page)\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 2",
+   "title": "NEEDS YOU · 5",
    "lines": [
     {
-     "text": "1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull request (lab/) never merges still doesn't show as Broken: the… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2",
+     "text": "1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "2. F048-1 · 13 Dec · Versions before the baseline get no tag. --history starts after releases/BASE.json, so it can't name the commit that… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D1",
+     "text": "2. F048-1 · 13 Dec · Versions before the baseline get no tag. --history starts… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D1",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "3. F046-3 · 13 Dec · Undo is dimmed in lessons. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D3",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "4. F046-2 · 13 Dec · What the attack bar shows under steady dice. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D2",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "5. F046-1 · 13 Dec · Which side the player is. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D1",
      "indent": 1,
      "mark": "ask"
     },
@@ -31,7 +46,7 @@
      "mark": null
     },
     {
-     "text": "Building: 047 → none · no version; 048 → none · no version",
+     "text": "Building: 046 → YY · would be v4.03.00 if merged next; 047 → none · no version; 048 → none · no version",
      "indent": 1,
      "mark": null
     }
@@ -46,7 +61,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 21 jobs waiting, oldest 39 min · lab using 17 of 20",
+     "text": "Queue: 30 jobs waiting, oldest 47 min · lab using 11 of 20",
      "indent": 1,
      "mark": null
     },
@@ -101,27 +116,52 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "! F048-2 · ASK · 13 Dec · A release run that passes but whose results delivery pull request (lab/) never merges…",
+     "text": "! F048-2 · ASK · 13 Dec · A release run that passes but whose results…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F048-1 · ASK · 13 Dec · Versions before the baseline get no tag. --history starts after releases/BASE.json, so it…",
+     "text": "! F048-1 · ASK · 13 Dec · Versions before the baseline get no tag…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "  F045-1 · OPEN · 12 Dec · Five code comments in game files still point readers to app.js: board/watch.js lines 15…",
+     "text": "  F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F012-2-1 · OPEN · 11 Dec · The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider)…",
+     "text": "  F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\")…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…",
+     "text": "! F046-3 · ASK · 13 Dec · Undo is dimmed in lessons. The brief names…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F046-2 · ASK · 13 Dec · What the attack bar shows under steady dice…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F046-1 · ASK · 13 Dec · Which side the player is. Section B says the…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "  F045-1 · OPEN · 12 Dec · Five code comments in game files still point…",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "  F012-2-1 · OPEN · 11 Dec · The engine lists a rider's own hex as a move…",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…",
      "indent": 1,
      "mark": null
     }
@@ -133,6 +173,11 @@
     {
      "text": "Building",
      "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "046 Primer · PR #147 · Draft · checks running · not reviewed",
+     "indent": 2,
      "mark": null
     },
     {
@@ -151,7 +196,7 @@
      "mark": null
     },
     {
-     "text": "046 Primer",
+     "text": "none",
      "indent": 2,
      "mark": null
     },
@@ -273,11 +318,12 @@
    "133": null,
    "140": null,
    "141": null,
-   "142": null
+   "142": null,
+   "146": null
   }
  },
  "schema": 2,
- "updatedText": "13 Dec 2026, 7:27 am ET",
+ "updatedText": "13 Dec 2026, 7:35 am ET",
  "main": {
   "game": "v4.02.00",
   "build": 40,
@@ -291,11 +337,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 21 jobs waiting, oldest 39 min · lab using 17 of 20",
-  "mark": "running",
-  "jobsWaiting": 21,
-  "oldestWaitMin": 39,
-  "labUsing": 17
+  "text": "Queue: 30 jobs waiting, oldest 47 min · lab using 11 of 20",
+  "mark": "heads",
+  "jobsWaiting": 30,
+  "oldestWaitMin": 47,
+  "labUsing": 11
  },
  "nightly": {
   "state": "pass",
@@ -304,6 +350,23 @@
  },
  "builds": {
   "building": [
+   {
+    "brief": "046",
+    "name": "Primer",
+    "pr": 147,
+    "draft": true,
+    "checks": "running",
+    "review": null,
+    "sync": null,
+    "release": null,
+    "state": "running",
+    "version": null,
+    "next": "v4.03.00",
+    "waitsOn": null,
+    "size": "YY",
+    "play": "https://productofdefiance.github.io/Flagfall/pr/147/",
+    "inNeeds": false
+   },
    {
     "brief": "047",
     "name": "Night window",
@@ -339,15 +402,7 @@
     "inNeeds": false
    }
   ],
-  "waiting": [
-   {
-    "brief": "046",
-    "name": "Primer",
-    "waitsOn": null,
-    "ready": true,
-    "stated": true
-   }
-  ],
+  "waiting": [],
   "merged": [
    {
     "brief": "043",
@@ -434,28 +489,52 @@
    "next": "The Editor or a design chat"
   },
   {
+   "name": "F046-5",
+   "status": "OPEN",
+   "date": "13 Dec",
+   "issue": "v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5 (Command), \"Out of Command\", which isn't built yet. The build uses the drawing's layout with the missed lines written for lessons 1 to 3 (listed in the Report). No decision needed; the lesson 5 brief should…",
+   "issueFull": "v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5 (Command), \"Out of Command\", which isn't built yet. The build uses the drawing's layout with the missed lines written for lessons 1 to 3 (listed in the Report). No decision needed; the lesson 5 brief should write its own missed line.",
+   "next": "Layout as v12-10."
+  },
+  {
+   "name": "F046-4",
+   "status": "OPEN",
+   "date": "13 Dec",
+   "issue": "The brief's commandFor(st, team, \"command\") call doesn't exist. The engine's Command reader takes \"full\" or \"first\". Lessons start on a normal turn, so the build uses \"full\" (10 Command on v3.12, not the first turn's smaller number). No decision needed unless the design meant something else.",
+   "issueFull": "The brief's commandFor(st, team, \"command\") call doesn't exist. The engine's Command reader takes \"full\" or \"first\". Lessons start on a normal turn, so the build uses \"full\" (10 Command on v3.12, not the first turn's smaller number). No decision needed unless the design meant something else.",
+   "next": "Built with \"full\"."
+  },
+  {
+   "name": "F046-3",
+   "status": "ASK",
+   "date": "13 Dec",
+   "issue": "Undo is dimmed in lessons. The brief names Cancel, End unit and End turn as never dimmed, so Undo is dimmed and inert like any untaught action (v12-06 also draws it dimmed). A beginner who takes a wrong step must end the turn, see the missed sheet and tap Try again. Recommendation: keep it dimmed…",
+   "issueFull": "Undo is dimmed in lessons. The brief names Cancel, End unit and End turn as never dimmed, so Undo is dimmed and inert like any untaught action (v12-06 also draws it dimmed). A beginner who takes a wrong step must end the turn, see the missed sheet and tap Try again. Recommendation: keep it dimmed for chapter 1; teach Undo in a later lesson or add it to the never-dimmed list when lesson 4 (Stamina) lands, where a wrong step costs the lesson.",
+   "next": "Built dimmed."
+  },
+  {
+   "name": "F046-2",
+   "status": "ASK",
+   "date": "13 Dec",
+   "issue": "What the attack bar shows under steady dice. Section B says the bar \"shows only the boxed normal result\". v12-06 and v12-07 draw the full bar with a gold box round the normal result's segment (and v12-17, on desktop, draws it with no box). The build follows v12-06: full bar, gold box, on phone and…",
+   "issueFull": "What the attack bar shows under steady dice. Section B says the bar \"shows only the boxed normal result\". v12-06 and v12-07 draw the full bar with a gold box round the normal result's segment (and v12-17, on desktop, draws it with no box). The build follows v12-06: full bar, gold box, on phone and desktop. Showing every possible result while only one can happen may confuse a first-time player; the box is meant to answer that. Recommendation: keep the full bar with the box (it teaches the bar that lesson 12, Real dice, uses).",
+   "next": "Built as v12-06."
+  },
+  {
+   "name": "F046-1",
+   "status": "ASK",
+   "date": "13 Dec",
+   "issue": "Which side the player is. Section B says the player is North. Every v12 lesson drawing has the player as South (red, bottom of the field, \"South plays\" tag), and on the phone the lesson card sits at the top of the field, where a North player's units would be hidden under it. The brief says the…",
+   "issueFull": "Which side the player is. Section B says the player is North. Every v12 lesson drawing has the player as South (red, bottom of the field, \"South plays\" tag), and on the phone the lesson card sits at the top of the field, where a North player's units would be hidden under it. The brief says the drawing wins on layout, so the build plays you as South, the side that moves first. It is one value in lessons.js (side: \"S\") and the lessons check passes for both. Recommendation: keep South; correct the brief text.",
+   "next": "Built as South."
+  },
+  {
    "name": "F045-1",
    "status": "OPEN",
    "date": "12 Dec",
    "issue": "Five code comments in game files still point readers to app.js: board/watch.js lines 15, 110, 195, 233, 249 and board/brain.js line 334. Editing them would change those files' git ids, so the game key, and start a 2,000-game release run for a comment, so they were left as they are (brief, Must not…",
    "issueFull": "Five code comments in game files still point readers to app.js: board/watch.js lines 15, 110, 195, 233, 249 and board/brain.js line 334. Editing them would change those files' git ids, so the game key, and start a 2,000-game release run for a comment, so they were left as they are (brief, Must not change). The functions they name now live in board/app/ (rand(), startMatch and beginDeploy are in matches.js). Recommendation: the next build that changes watch.js or brain.js anyway updates these comments in passing; no build of its own.",
    "next": "Ruled (the Editor, 13 Dec, chat FF Main v4.01.02): the Game Laws 2.7 rules brief fixes the five watch.js comments (lines 15, 110, 195, 233, 249: now app/core.js and app/newgame.js for the formats list, app/matches.js for rand(), startMatch and beginDeploy, app/newgame.js for the Squad.hasMounted test); it runs a release run anyway. The brain.js line now reads \"moved here from app.js\" (brief 043), which is true history: leave it."
-  },
-  {
-   "name": "F012-2-1",
-   "status": "OPEN",
-   "date": "2026-12-11",
-   "issue": "The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider) lists a rider's start hex when it starts in an enemy zone or beside a live spear (the search walks out and back in); a move there is refused (\"has no route\"). This build hides it on the screen only (item 4, F6)…",
-   "issueFull": "The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider) lists a rider's start hex when it starts in an enemy zone or beside a live spear (the search walks out and back in); a move there is refused (\"has no route\"). This build hides it on the screen only (item 4, F6). Brain 11 never chose it in 12 session games (9v9 and 13v13, 0 such moves, 0 refused actions), but a bot that picks \"the move hex nearest X\" could pick it and lose its turn. Fixing it in the engine is a change to E.options, so it needs the hash check, not this ZZ build. Recommendation: fix it in the engine with 041 or the Cavalry tuning round, and show the hashes are unchanged.",
-   "next": "Ruled (the Editor, 13 Dec, chat FF Main v4.01.02): a bug, not a rule. A plain move that ends on the hex it started from is an empty action (Game Laws 1.16), so the engine stops listing it; two separate moves out and back, an Evade back to the hex the unit started its turn on, and a Breakaway path that returns to its starting hex (6.17, 13 Dec) all stay legal. Fix in the next build that changes engine.js, the Game Laws 2.7 rules brief, with the hash check showing every older rule set unchanged and a test that the start hex is no longer offered."
-  },
-  {
-   "name": "F40",
-   "status": "TEST",
-   "date": "20 Nov",
-   "issue": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it…",
-   "issueFull": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it lapse. A stricter line-up check still gave 0 in 60 local 7v7 games",
-   "next": "Has a home, no answer needed now (the Editor, 20 Nov): decide after Cavalry (brief 012), when Anti-Cavalry has its real targets. Count Skewer firings in brief 012's runs, then choose. Code's options: Not a bot problem. Recommended: in a later preset, give Skewer a reason to fire alone: for example ×1.5 on the first hit (as Bullseye), or a second hit on any enemy next to the first target, not only one directly behind. The Editor picks"
   }
  ],
  "chats": {
@@ -13041,7 +13120,7 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 2,
+  "count": 5,
   "rows": [
    {
     "kind": "ask",
@@ -13064,6 +13143,39 @@
      "href": "https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D1"
     },
     "flag": "F048-1"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F046-3 · 13 Dec",
+    "body": "Undo is dimmed in lessons.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D3"
+    },
+    "flag": "F046-3"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F046-2 · 13 Dec",
+    "body": "What the attack bar shows under steady dice.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D2"
+    },
+    "flag": "F046-2"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F046-1 · 13 Dec",
+    "body": "Which side the player is.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D1"
+    },
+    "flag": "F046-1"
    }
   ],
   "last": {
@@ -13200,6 +13312,20 @@
  ],
  "openFlags": [
   {
+   "name": "F046-5",
+   "status": "OPEN",
+   "date": "13 Dec",
+   "issue": "v12-10 draws a different lesson's missed sheet.",
+   "href": "https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D5"
+  },
+  {
+   "name": "F046-4",
+   "status": "OPEN",
+   "date": "13 Dec",
+   "issue": "The brief's commandFor(st, team, \"command\") call doesn't exist.",
+   "href": "https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D4"
+  },
+  {
    "name": "F045-1",
    "status": "OPEN",
    "date": "12 Dec",
@@ -13221,13 +13347,13 @@
    "href": "https://github.com/productofdefiance/Flagfall/blob/main/FLAGS.md#:~:text=F40"
   }
  ],
- "openFlagsCount": 3,
+ "openFlagsCount": 5,
  "openFlagsMore": 0,
  "tiles": {
-  "building": 2,
-  "flagsAsk": 2,
+  "building": 3,
+  "flagsAsk": 5,
   "flagsNewest": "F048-2",
   "flagsMoreAsk": 0,
-  "flagsMoreOpen": 0
+  "flagsMoreOpen": 2
  }
 }
