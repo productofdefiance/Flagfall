@@ -6,7 +6,7 @@
 | Chat name | FF Build 046 Primer |
 | Lane | UI |
 | Rule set | None. No rule changes. Steady dice is a match flag that lessons switch on; a match without it plays and replays exactly as today |
-| Date | 13 Dec 2026 (chat FF UI v4.01.01 - Primer; screens approved by the Editor the same day as Approved UI v12) |
+| Date | 13 Dec 2026 (chat FF UI v4.01.01 - Primer; screens approved by the Editor the same day as Approved UI v12; Home order changed by him the same day: Learn to play under New game) |
 | Goal | The primer's foundation, built once: lessons written as data, goals checked against the match, every number read from the rule set, and a check that fails the build when a rule change breaks a lesson. Ships with chapter 1's first three lessons: Move, Attack, Support |
 | Branch | Any branch your session may push to, started from `brief/046-primer` |
 | Flags | None to close. Open new ones in `flags/046.md` |
@@ -16,7 +16,7 @@
 ## Context
 A new player has no way in today: the game opens on a real match against the bot. The Editor wants a learn-to-play primer (1 Dec, shaped 12–13 Dec): a super-basic walkthrough for an absolute beginner, built as a special state of the real game so that it follows every rule change without being rebuilt. "This is foundational. I want to build it once and have it be built." So this brief builds the machinery properly and only three lessons on top of it. Later briefs add lessons as data, plus the few engine pieces they need (for example, a dummy that attacks, for the Brace lesson).
 
-The approved screens are **Approved UI v12** (17 artboards, `v12-01` to `v12-17`). Build what they show. Where this text and a drawing disagree, the drawing wins on layout and wording; numbers on the drawings are examples from rule set v3.12 and always come from the rule set at run time.
+The approved screens are **Approved UI v12** (18 artboards, `v12-01` to `v12-18`). Build what they show. Where this text and a drawing disagree, the drawing wins on layout and wording; numbers on the drawings are examples from rule set v3.12 and always come from the rule set at run time.
 
 The full primer, for orientation (only lessons 1–3 are in this build):
 - **Chapter 1, The rules** (a set path, 13 lessons, in this order): Move, Attack, Support, Stamina, Command, Brace, Block the way, Special attacks, Take the flag, Hold the flag, Deploy, Real dice, How a match ends. Then "Your first match": a real 5v5, Heavy only.
@@ -67,7 +67,7 @@ The full primer, for orientation (only lessons 1–3 are in this build):
 7. **Lessons stay out of the record.** No match record, no stats, no Matches list, no "match in progress" on Home, no links. Leaving a lesson discards it.
 
 ### C. Screens (phone 393 × 665 first; desktop as drawn)
-1. **Home** (v12-01): the Learn to play card is first, with chapter progress, e.g. "Chapter 1 · 1 of 3". The rest of Home is unchanged.
+1. **Home** (v12-01 with no match in progress, v12-18 with one): a Learn to play card with chapter progress, e.g. "Chapter 1 · 1 of 3", directly under New game, so under Continue match and New game when a match is in progress. Never first (the Editor, 13 Dec). Same look and weight as the other secondary cards (Unit data and rules, Opponent, Matches). The rest of Home is unchanged.
 2. **Learn to play** (v12-02, desktop v12-16) lists the chapters that have lessons. **Chapter 1** (v12-03) shows the lessons in order:
    - All rows are the same height, with room for two lines; the body text is pulled in from the right, as drawn.
    - Each row shows its title and subject line, plus a state: done, next (outlined) or locked. Chapter 1 is a set path, so only the next lesson and finished ones can be opened.
@@ -117,7 +117,7 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
 
 ## Must not change
 - Every existing preset plays and replays identically. `regress_engine.js` hashes match `main`. Without the flag, steady dice changes nothing.
-- Every approved play screen is pixel-identical at 393 × 665 and 1440 × 900, outside a lesson. Home gains only the Learn to play card (v12-01).
+- Every approved play screen is pixel-identical at 393 × 665 and 1440 × 900, outside a lesson. Home gains only the Learn to play card under New game (v12-01, v12-18).
 - New game, Matches, the match record, stats, links and the bot are untouched.
 
 ## Checks before opening the pull request
@@ -139,7 +139,7 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
 - **Screenshots at 393 × 665 and 1440 × 900**, matched against the v12 artboards with the same names: Home, Learn to play, Chapter 1 (fresh, and with lesson 1 done), lessons 1–3 open, the missed sheet and the done sheet.
 
 ## The Editor's hands-on check
-1. On your phone, open the game: Learn to play is first on Home.
+1. On your phone, open the game: Learn to play sits under New game (and under Continue match when a match is in progress).
 2. Do Move, Attack and Support in order. On Attack, tap End turn without attacking once: the missed sheet, then Try again.
 3. Close the game and reopen it: your progress is still there. Replay Move from its row.
 4. Then the same on desktop: the card is in the left panel.
