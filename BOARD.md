@@ -1,4 +1,4 @@
-STATUS · updated 12 Dec 2026, 11:40 pm ET
+STATUS · updated 12 Dec 2026, 11:41 pm ET
 
 NEEDS YOU · 6
   1. Hands-on check, then merge 043 Cavalry tuning · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/129
@@ -16,6 +16,7 @@ VERSION
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
   Queue: 2 jobs waiting, oldest 111 min · lab using 1 of 20
+  same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   nightly v4.01.01 · 5v5 45.0% · 7v7 20.0% on the turn limit · 12 Dec
