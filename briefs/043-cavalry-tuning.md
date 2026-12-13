@@ -150,7 +150,7 @@ On your phone, against the bot (the default after merge):
     | v3.11 13v13 | dc21fd7ecece7997 | f8d014b884a03d21 |
     | v3.12 9v9 | f0cdbe07971aba2b | fddff0fcfaa86be3 |
     | v3.12 13v13 | 2b6e2cb3ce54e601 | c3dc5092257b2135 |
-  - The lab release check (64 checks) passed on 17b981f. The release run for the new default runs on this push.
+  - Release run for the new default (Brain 12 mirrors, v3.12, 1,000 games per format, lab run 49058155421 on add119a): **all 68 release checks passed**. Turn-limit share: 5v5 24.7%, 7v7 14.6%, 9v9 9.5%, 13v13 5.4% (Brain 11's release run on this branch: 34.3%, 15.9%, 12.0%, 6.6%). Every mirror's A/B split is within 2 SE.
 - **Baseline table (rule changes only):** no rule changed. As item 7 asks, this is the brain change, with Brain 12 mirrors beside Brain 11 mirrors on the same 1,000 deals per format (`results/v4.01.00+043/2026-12-12_study_cavtune-stage-b`). A, B and tiebreak counts are games; "Share" is the first mover's share of decisive games.
 
   | Format | Brain | A / B finishes | A / B tiebreak | Draws | Holder KO | Pull KO | TKO | Turn limit | Games with a pull | Avg turn | Share |
