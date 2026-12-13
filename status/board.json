@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-13T13:15:40.349Z",
- "board": "STATUS · updated 13 Dec 2026, 8:15 am ET\n\nNEEDS YOU · 5\n  1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2\n  2. F048-1 · 13 Dec · Versions before the baseline get no tag. --history starts… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D1\n  3. F046-3 · 13 Dec · Undo is dimmed in lessons. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D3\n  4. F046-2 · 13 Dec · What the attack bar shows under steady dice. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D2\n  5. F046-1 · 13 Dec · Which side the player is. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12\n  Building: 046 → YY · would be v4.03.00 if merged next; 048 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (12 Dec, 6:58 pm ET)\n  Queue: 7 jobs waiting, oldest 29 min · lab using 6 of 20\n  same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  nightly v4.01.01 · 5v5 45.0% · 7v7 20.0% on the turn limit · 12 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n  ! F048-2 · ASK · 13 Dec · A release run that passes but whose results…\n  ! F048-1 · ASK · 13 Dec · Versions before the baseline get no tag…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed…\n    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\")…\n  ! F046-3 · ASK · 13 Dec · Undo is dimmed in lessons. The brief names…\n  ! F046-2 · ASK · 13 Dec · What the attack bar shows under steady dice…\n  ! F046-1 · ASK · 13 Dec · Which side the player is. Section B says the…\n    F045-1 · OPEN · 12 Dec · Five code comments in game files still point…\n    F012-2-1 · OPEN · 11 Dec · The engine lists a rider's own hex as a move…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    046 Primer · PR #147 · Draft · checks running · not reviewed\n    048 Lab prep · PR #145 · Draft · checks running · not reviewed\n  Ready to start\n    049 Turn limit\n  Waiting\n    none\n  Merged (last 3)\n    047 Night window · 13 Dec\n    043 Cavalry tuning · v4.02.00 · 13 Dec\n    045 App split · v4.01.02 · 12 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n  Closed (last 5)\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n(cut to fit: the rest is on the status page)\n",
+ "updated": "2026-12-13T13:16:21.345Z",
+ "board": "STATUS · updated 13 Dec 2026, 8:16 am ET\n\nNEEDS YOU · 5\n  1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2\n  2. F048-1 · 13 Dec · Versions before the baseline get no tag. --history starts… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D1\n  3. F046-3 · 13 Dec · Undo is dimmed in lessons. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D3\n  4. F046-2 · 13 Dec · What the attack bar shows under steady dice. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D2\n  5. F046-1 · 13 Dec · Which side the player is. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12\n  Building: 046 → YY · would be v4.03.00 if merged next; 048 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (12 Dec, 6:58 pm ET)\n  Queue: 7 jobs waiting, oldest 29 min · lab using 6 of 20\n  same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec\n  nightly v4.01.01 · 5v5 45.0% · 7v7 20.0% on the turn limit · 12 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n  ! F048-2 · ASK · 13 Dec · A release run that passes but whose results…\n  ! F048-1 · ASK · 13 Dec · Versions before the baseline get no tag…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed…\n    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\")…\n  ! F046-3 · ASK · 13 Dec · Undo is dimmed in lessons. The brief names…\n  ! F046-2 · ASK · 13 Dec · What the attack bar shows under steady dice…\n  ! F046-1 · ASK · 13 Dec · Which side the player is. Section B says the…\n    F045-1 · OPEN · 12 Dec · Five code comments in game files still point…\n    F012-2-1 · OPEN · 11 Dec · The engine lists a rider's own hex as a move…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    046 Primer · PR #147 · Draft · checks pass · not reviewed\n    048 Lab prep · PR #145 · Draft · checks pass · not reviewed\n  Ready to start\n    049 Turn limit\n  Waiting\n    none\n  Merged (last 3)\n    047 Night window · 13 Dec\n    043 Cavalry tuning · v4.02.00 · 13 Dec\n    045 App split · v4.01.02 · 12 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n  Closed (last 5)\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n(cut to fit: the rest is on the status page)\n",
  "sections": [
   {
    "title": "NEEDS YOU · 5",
@@ -176,12 +176,12 @@
      "mark": null
     },
     {
-     "text": "046 Primer · PR #147 · Draft · checks running · not reviewed",
+     "text": "046 Primer · PR #147 · Draft · checks pass · not reviewed",
      "indent": 2,
      "mark": null
     },
     {
-     "text": "048 Lab prep · PR #145 · Draft · checks running · not reviewed",
+     "text": "048 Lab prep · PR #145 · Draft · checks pass · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -318,7 +318,7 @@
   }
  },
  "schema": 2,
- "updatedText": "13 Dec 2026, 8:15 am ET",
+ "updatedText": "13 Dec 2026, 8:16 am ET",
  "main": {
   "game": "v4.02.00",
   "build": 40,
@@ -350,7 +350,7 @@
     "name": "Primer",
     "pr": 147,
     "draft": true,
-    "checks": "running",
+    "checks": "pass",
     "review": null,
     "sync": null,
     "release": null,
@@ -367,7 +367,7 @@
     "name": "Lab prep",
     "pr": 145,
     "draft": true,
-    "checks": "running",
+    "checks": "pass",
     "review": null,
     "sync": null,
     "release": null,
