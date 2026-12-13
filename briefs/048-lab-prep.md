@@ -75,4 +75,4 @@ The tag list, which tagging and which F044-4 approach was chosen and why, and an
 - **Settings review (brain builds only):** n/a
 - **Known gaps:** a release run whose delivery pull request never merges is still not shown (F048-2). A failed lab run on main counts as the oldest unfiled version's failed release even when the failure was in a study it also played. That is deliberate: the release wasn't filed either way. Between a failed lab run that did deliver and its delivery pull request merging (minutes), the row can show Broken briefly. Tagging runs only on main's publish, so the tags appear after this merges (the Editor's Tags page check).
 - **Flags closed / opened:** closed F044-4 (flags/044.md). Opened F048-1 (tag the baseline v3.20.00?) and F048-2 (stuck delivery pull request), both `ASK`, in flags/048.md.
-- **Pull request:** branch `claude/loving-gates-mnbjdc`, started from `brief/048-lab-prep` with main merged in (already up to date).
+- **Pull request:** #145, branch `claude/loving-gates-mnbjdc`, started from `brief/048-lab-prep` with main merged in (already up to date).
