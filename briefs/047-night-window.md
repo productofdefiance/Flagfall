@@ -53,13 +53,20 @@ The three new values, the files changed, the test cases changed, and whether the
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
+- **What's in:** the three values: `nightStartHourET` **19**, `nightEndHourET` **4** (`sims/lab/capacity.json`), night checks at `cron: "7 0 * * *"` (00:07 UTC: 7:07 pm ET winter, 8:07 pm summer). Files: `capacity.json`, `night-checks.yml` (cron and header comment), `flag-automerge.yml` (`pull_request_target`, every other line kept, the head-repo and Draft guard kept), `sims/lab/test_capacity.js`, `sims/status/test_flag_guard.js`, `README.md` (night-checks time), `CLAUDE.md` (one line in the lab section), plus `releases/047.json` (none) and `changelog/047.md`. `results/README.md` names no hours: unchanged.
+- **Test cases changed:** `test_capacity.js`: the 11:30 pm / 6:30 am night cases and the 7:30 am day case became 7:30 pm and 3:30 am (night) and 4:30 am (day), plus 6:59 pm (day). The daylight-saving cases moved to the new edges, winter and summer: 7:30 pm and 3:59 am are night, 4:30 am and 6:59 pm are day, and 00:07 UTC falls inside the window in both. On the old window these cases give 7 failures; on the new one 38 checks, 0 failures. `test_flag_guard.js`: expects `pull_request_target` and fails if a plain `pull_request` event comes back.
+- **Did the auto-merge workflow run on its new event in this pull request?** No, and it can't. On `pull_request`, GitHub reads this pull request's copy, which no longer listens for it; on `pull_request_target`, GitHub reads main's copy, which still listens only for `pull_request`. So in this one pull request the workflow doesn't start at all (and it isn't flags-only anyway). The first real test is the first flags-only pull request after the merge: it should show "flags merge themselves" with the event `pull_request_target` in the Actions tab.
+- **Anything beyond the brief, and why:** none.
+- **Checks run and results (paste regression hashes):** after `stamp-version.js --local`: every `sims/lab/test_*.js`, `sims/status/test_*.js` and `tools/test_*.js` passes (16 files, 0 failures), including `test_workflows.js` and `test_workflows_yaml.js`; `run-tests.js --check` passes (68 files). The brief's `node -e` check: 7:30 pm and 3:59 am ET are night, 4:30 am and 6:59 pm ET are day, in winter (14 Dec) and summer (1 Jul). Skipped: `regress_engine.js` and every game check, because no game file is touched (the replay hashes are main's by construction).
 - **Baseline table (rule changes only):** n/a
 - **Bot minimum (met / not met, with numbers):** n/a
 - **Primer (lessons added or changed, or none):** none
 - **Settings review (brain builds only):** n/a
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - The change back on 28 Dec doesn't happen by itself: it needs a brief (the same two files).
+  - From 7 pm to 4 am a lab run takes all 20 machines with no reserve, so a pull request's checks opened in that window can wait behind it. That was true of the old window too; it now covers the evening.
+  - The nightly chain always takes all 20 machines whatever the hour (it's started by the night checks, not the clock). If GitHub runs the 00:07 UTC schedule late (Brief 021 saw a 3:07 am run start at 12:17 pm), the queued runs still take every machine in the daytime. Unchanged by this build.
+  - The night checks' results pull request title uses the UTC date, so from now on it reads the next day's date (a 7:07 pm 13 Dec run is titled 14 Dec). The results themselves are filed under the ET date. Cosmetic; left alone under the freeze.
+  - `sims/status/test_board.js` keeps a sample run time of 08:07 UTC: it tests how a time is shown, not the schedule.
+- **Flags closed / opened:** none.
+- **Pull request:** branch `claude/happy-darwin-jozdio`; link below once opened.
