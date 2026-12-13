@@ -1,4 +1,4 @@
-STATUS · updated 13 Dec 2026, 5:26 am ET
+STATUS · updated 13 Dec 2026, 5:37 am ET
 
 NEEDS YOU · 6
   1. Hands-on check, then merge 043 Cavalry tuning · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/129
@@ -39,7 +39,7 @@ BUILDS
   Building
     043 Cavalry tuning · PR #129 · Ready · checks pass · reviewed: merge
   Ready to start
-    none
+    046 Primer
   Waiting
     none
   Merged (last 3)
@@ -59,5 +59,4 @@ CHATS
     FF Docs v4.01.01 - v4.01.02 · closed 13 Dec · trunk cut from 158,815 to 45,500 bytes after an archive and an independent…
     FF Lab v4.01.00 - v4.01.01 · closed 12 Dec · 044 reviewed (merged by the Editor); brief 045 app split pushed and building…
     FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…
-    FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00
 (cut to fit: the rest is on the status page)
