@@ -178,14 +178,15 @@
 
   // ---------- Untaught actions: dimmed and inert (display only) ----------
   const ACT_OF = { "arm-attack": "attack", "attack-confirm": "attack", "arm-reach": "reach", special: "special", "sp-big": "special", "sp-warm": "special",
-    "special-confirm": "special", brace: "brace", "pull-confirm": "pull", undo: "undo", swap: "swap", "move-confirm": "move" };
+    "special-confirm": "special", brace: "brace", "pull-confirm": "pull", swap: "swap", "move-confirm": "move" };
+  // Undo is never dimmed either (the Editor, F046-3): what a match allows, a lesson allows.
   function lessonDim(el) {
     const L = App.lesson;
     if (!L || !el) return;
     const t = PR.lessonById(L.id).teaches || [];
     for (const b of el.querySelectorAll("button[data-act]")) {
       let a = ACT_OF[b.dataset.act];
-      if (!a) continue;   // Cancel, End unit, End turn: never dimmed
+      if (!a) continue;   // Cancel, End unit, End turn, Undo: never dimmed
       if (b.dataset.act === "attack-confirm" && PR.isReach(App.st, { type: "attack", uid: b.dataset.uid, target: b.dataset.target })) a = "reach";
       if (t.includes(a)) continue;
       b.disabled = true; b.removeAttribute("aria-disabled"); delete b.dataset.why; delete b.dataset.pill; b.removeAttribute("title");

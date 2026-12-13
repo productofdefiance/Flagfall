@@ -78,7 +78,7 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
       const brace = dim.buttons.find((b) => b.act === "brace"), end = dim.buttons.find((b) => b.act === "end"), undo = dim.buttons.find((b) => b.act === "undo");
       ok(brace && brace.dim && brace.disabled, `${tag}: ${id}: Brace (untaught) is dimmed and disabled`);
       ok(end && !end.dim, `${tag}: ${id}: End turn is never dimmed`);
-      ok(undo && undo.dim, `${tag}: ${id}: Undo (untaught) is dimmed`);
+      ok(undo && !undo.dim, `${tag}: ${id}: Undo is never dimmed (F046-3)`);
       if (!dim.teaches.includes("attack")) { const att = dim.buttons.find((b) => b.act === "arm-attack"); ok(att && att.dim, `${tag}: ${id}: Attack (untaught) is dimmed`); }
       const before = await page.evaluate(() => window.GGApp.App.st.actions.length);
       await page.click('#actions [data-act="brace"]', { force: true }).catch(() => {});
@@ -103,6 +103,20 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
           await page.click('#actions [data-act="sheet-close"]').catch(() => {});
           await page.evaluate(() => { const A = window.GGApp.App; A.ui.sel = null; A.ui.sheet = null; A.ui.armed = null; window.GGApp.render(); });
         }
+      }
+      // Undo works in a lesson as in a match (F046-3): take a step, undo it, then the lesson plays on.
+      if (i === 0) {
+        const step = await page.evaluate(() => { const G = window.GGApp, P = window.GGPrimer, L = G.App.lesson; const st = G.App.st;
+          // a step that doesn't reach the goal (the solution's own move would end the lesson at once)
+          const a = P.moves(L.built, st).find((m) => { if (m.type !== "move") return false; const c = G.E.cloneLite(st); G.E.apply(c, m); return !P.goalMet(L.built, c); });
+          return { uid: a.uid, to: a.to, from: G.E.unitByUid(st, a.uid).hex }; });
+        const tap = async (hx) => { await page.evaluate((x) => document.querySelector(`#board .cell[data-hex="${x}"]`).scrollIntoView({ block: "center" }), hx); await page.click(`#board .cell[data-hex="${hx}"]`, { force: true }); await page.waitForTimeout(60); };
+        await tap(step.from); await tap(step.to); if (await page.evaluate(() => !!window.GGApp.App.ui.ghost)) await tap(step.to);
+        const moved = await page.evaluate((u) => window.GGApp.E.unitByUid(window.GGApp.App.st, u).hex, step.uid);
+        ok(moved === step.to, `${tag}: ${id}: a step taken (${step.from} → ${moved})`);
+        ok(await page.evaluate(() => { const b = document.querySelector('#actions [data-act="undo"]'); return !!b && !b.disabled && !b.classList.contains("lsn-dim"); }), `${tag}: ${id}: Undo is live after a step`);
+        await page.click('#actions [data-act="undo"]'); await page.waitForTimeout(100);
+        ok(await page.evaluate((s) => window.GGApp.App.st.actions.length === 0 && window.GGApp.E.unitByUid(window.GGApp.App.st, s.uid).hex === s.from && window.GGApp.App.lesson.state === "play", step), `${tag}: ${id}: Undo puts the unit back and the lesson goes on`);
       }
       await playSolution();
       await page.waitForTimeout(150);

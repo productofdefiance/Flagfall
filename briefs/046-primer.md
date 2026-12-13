@@ -173,7 +173,7 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
 - **Anything beyond the brief, and why:**
   - The player is **South**, not North as section B says: every lesson drawing has the player as South, and the brief says the drawing wins on layout (F046-1).
   - The steady attack bar keeps every segment with a gold box round the normal one, as v12-06 draws it, not "only the boxed result" (F046-2).
-  - Undo is dimmed in lessons (it isn't in the never-dimmed list; F046-3).
+  - Undo is never dimmed in lessons and works as in a match (the Editor's ruling on F046-3). The brief's never-dimmed list (Cancel, End unit, End turn) now includes Undo.
   - The game's "Dice 7" toast is skipped under steady dice (nothing was rolled), and the top bar shows nothing instead of "FULL TIME" when the dummy's knockout ends the lesson match.
   - On the phone the field scrolls so the lesson's hexes sit below the card, also when the attack sheet opens.
   - `test_primer.js` also runs on the legacy `match3` rule set, the only d6 one, so steady dice is tested with d6 and 2d6.
@@ -188,7 +188,7 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
     support bonus 0: ch1.support on v3.12 (support bonus 0): must-fail solvable
     ```
     (Card numbers: strength | Heavy hex cost | Stamina | support bonus | Heavy move cap | Command.)
-  - `test_primerboard.js` (browser, phone and desktop): 124/124 passed. Home order with and without a match in progress, the chapter rows (done / next / locked, a locked row does nothing), each lesson played to done by taps, a missed turn and Try again, untaught actions dimmed and inert, the steady box, Next / All lessons, progress after a reload, Replay, Exit, and no match record, Matches entry or saved live match written by a lesson (and a match in progress left untouched).
+  - `test_primerboard.js` (browser, phone and desktop): 130/130 passed (124, plus 6 for Undo after F046-3: a step taken, Undo live, Undo puts the unit back and the lesson goes on). Home order with and without a match in progress, the chapter rows (done / next / locked, a locked row does nothing), each lesson played to done by taps, a missed turn and Try again, untaught actions dimmed and inert, the steady box, Next / All lessons, progress after a reload, Replay, Exit, and no match record, Matches entry or saved live match written by a lesson (and a match in progress left untouched).
   - Steady dice (in `test_primer.js`): an attack and a pull land the normal result on d6 and 2d6 rule sets; a special on 2d6 lands the same with and without the flag when the roll is the normal one, and a different roll changes nothing under the flag.
   - Every check in `README.md`: `node tools/run-tests.js --level quick` ran all 69 test files (board, lab, status and tools, including `board_check.js 10`, `test_phone.js`, `test_ui.js`, `test_replay.js` and the two new tests): 68 passed first time. `test_version.js` failed only because the board had been stamped before `releases/046.json` was committed (it read v4.02.00, the count was v4.03.00); re-stamped, it passes 41/41. Run in this session.
   - `regress_engine.js <board> 2 all`, main (`02f5732`) against this build, every preset and brain: all 264 lines identical (every preset, the newest included, for every brain, plus the 9v9 and 13v13 lines). Run in this session; GitHub's release run checks it again.
@@ -472,5 +472,5 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
   - Learn to play shows only chapters that have lessons, so for now it holds chapter 1 alone (v12-02 draws all three); chapters 2 and 3 appear, from the data, once their lessons are built. The chapter 1 list shows the three built lessons plus the "Then: a real match" line.
   - The Learn to play card's line counts only built lessons.
   - Lessons use the 5v5 Blitz format for the match name in the left panel on desktop; nothing records it.
-- **Flags closed / opened:** none closed. Opened in `flags/046.md`: F046-1 (player side, ASK), F046-2 (steady bar, ASK), F046-3 (Undo dimmed, ASK), F046-4 (`commandFor` argument, OPEN), F046-5 (v12-10 shows lesson 5, OPEN).
+- **Flags closed / opened:** opened in `flags/046.md` and ruled by the Editor in this chat, so closed: F046-1 (South), F046-2 (full bar with the box), F046-3 (Undo allowed in lessons). Still open, no decision needed: F046-4 (`commandFor` argument), F046-5 (v12-10 shows lesson 5).
 - **Pull request:** https://github.com/productofdefiance/Flagfall/pull/147. Play this build: https://productofdefiance.github.io/Flagfall/pr/147/
