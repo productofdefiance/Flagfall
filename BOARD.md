@@ -1,4 +1,4 @@
-STATUS · updated 13 Dec 2026, 2:43 am ET
+STATUS · updated 13 Dec 2026, 5:26 am ET
 
 NEEDS YOU · 6
   1. Hands-on check, then merge 043 Cavalry tuning · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/129
@@ -53,11 +53,11 @@ CHATS
     FF Rules v3.25.00 - · brief for Arc Hit on an empty centre (Game Laws 6.17), the first build after Cavalry · opened 6 Dec stale?
     FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec
     FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec
-    FF Docs v4.01.01 - · Removing duplicates in the Dev Handover trunk: placement plan, then the trim · opened 12 Dec
     FF UI v4.01.01 - Primer · learn-to-play primer design (Round 2: layered lessons, direction A) · opened 12 Dec
+    FF Main v4.01.02 - · status; review 043 for merge; F045-1 and F012-2-1; rules pass suggestions; weigh the two v4 red team reports · opened 13 Dec
   Closed (last 5)
+    FF Docs v4.01.01 - v4.01.02 · closed 13 Dec · trunk cut from 158,815 to 45,500 bytes after an archive and an independent…
     FF Lab v4.01.00 - v4.01.01 · closed 12 Dec · 044 reviewed (merged by the Editor); brief 045 app split pushed and building…
     FF UI+Lab v4.00.01 - v4.01.00 · closed 12 Dec · status page approved (Approved UI v11); brief 044 pushed and building (#131)…
     FF Cavalry v3.25.00 - v4.01.00 · closed 12 Dec · Cavalry (012) merged as v4.00.00; 012-2 and 041 merged since; main v4.01.00
-    FF Bot v4.01.00 · closed 12 Dec · brief 043 (Cavalry tuning, Brain 12) written and pushed; building as PR #129…
 (cut to fit: the rest is on the status page)
