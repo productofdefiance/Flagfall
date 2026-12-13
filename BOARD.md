@@ -1,11 +1,12 @@
-STATUS · updated 13 Dec 2026, 11:21 am ET
+STATUS · updated 13 Dec 2026, 2:07 pm ET
 
-NEEDS YOU · 5
-  1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2
-  2. F048-1 · 13 Dec · Versions before the baseline get no tag. --history starts… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D1
-  3. F046-3 · 13 Dec · Undo is dimmed in lessons. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D3
-  4. F046-2 · 13 Dec · What the attack bar shows under steady dice. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D2
-  5. F046-1 · 13 Dec · Which side the player is. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D1
+NEEDS YOU · 6
+  1. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/147/
+  2. F048-2 · 13 Dec · A release run that passes but whose results delivery pull… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2
+  3. F048-1 · 13 Dec · Versions before the baseline get no tag. --history starts… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D1
+  4. F046-3 · 13 Dec · Undo is dimmed in lessons. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D3
+  5. F046-2 · 13 Dec · What the attack bar shows under steady dice. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D2
+  6. F046-1 · 13 Dec · Which side the player is. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -45,8 +46,8 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    046 Primer · PR #147 · Ready · checks running · not reviewed
-    048 Lab prep · PR #145 · Ready · checks fail · not reviewed
+    046 Primer · PR #147 · Ready · checks pass · not reviewed
+    048 Lab prep · PR #145 · Draft · checks fail · not reviewed
   Ready to start
     049 Turn limit
   Waiting
@@ -62,6 +63,4 @@ CHATS
     FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec
     FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec
     FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec
-  Closed (last 5)
-    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…
 (cut to fit: the rest is on the status page)
