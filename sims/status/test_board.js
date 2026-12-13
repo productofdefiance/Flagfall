@@ -55,7 +55,7 @@ const after = (head) => { const i = builds.indexOf(head); const out = []; for (l
 
 console.log(b.text);
 check("header is in US Eastern time", b.header === "STATUS · updated 20 Nov 2026, 3:40 am ET", b.header);
-check("sections in order", b.sections.map((s) => s.title.split(" ")[0]).join(",") === "VERSION,RESULTS,FLAGS,BUILDS,CHATS");
+check("sections in order: NEEDS YOU first (Brief 044)", b.sections.map((s) => s.title.split(" ")[0]).join(",") === "NEEDS,VERSION,RESULTS,FLAGS,BUILDS,CHATS", b.sections.map((s) => s.title).join(","));
 check("VERSION shows main", sec("VERSION")[0] === "On main: v3.09.01 · Build 13 · Rules v3.6 · Brain 5", sec("VERSION")[0]);
 // Brief 031: no number in a pull request; the board says what it would be if merged next, and what it waits on.
 check("VERSION Building: the size, what it would be if merged next, and waits on", sec("VERSION")[1] === "Building: 011 → YY · would be v3.10.00 if merged next; 019 → YY · would be v3.10.00 if merged next · waits on 016, 018", sec("VERSION")[1]);
@@ -108,7 +108,8 @@ const many = Object.assign({}, facts, {
 });
 const mb = B.buildBoard(many);
 check(`a full board still fits in 4 KB (${Buffer.byteLength(mb.text)} bytes)`, Buffer.byteLength(mb.text) < 4096);
-check("limits: at most 12 flags and 8 results, then a count", /\+18 older in FLAGS\.md/.test(mb.text) && /\+22 more in results\/INDEX\.md/.test(mb.text));
+const mbl = mb.sections.map((x) => x.lines.map((l) => l.text).join("\n")).join("\n");
+check("limits: at most 12 flags and 8 results, then a count", /\+18 older in FLAGS\.md/.test(mbl) && /\+22 more in results\/INDEX\.md/.test(mbl));
 
 // Parsers.
 const br = B.parseBrief("# Brief 020 — X\n\n| | |\n|---|---|\n| Game version | Next free **YY** at merge |\n| Waits on | 011, 019 |\n| Order | after |\n");
@@ -189,7 +190,7 @@ check("board.json keeps the board text and adds the structured facts", typeof j2
 
 // The page.
 const html = B.renderHtml(b23, j23);
-check("the page shows every section and the updated time", ["Builds", "Results", "Chats", "Flags", "Key"].every((t) => html.includes(`<h2>${t}</h2>`)) && html.includes("Updated 20 Nov 2026, 3:40 am ET"));
+check("the page shows every section and the updated time", ["<h2>Needs you · ", "<h2>Builds</h2>", "<h2>Results</h2>", '<h2 id="chats">Chats · ', "<h2>Open flags · ", '<h2 class="h18">Key</h2>'].every((t) => html.includes(t)) && html.includes("Updated 20 Nov 2026, 3:40 am ET"));
 check("the page shows each build's mark", ["Needs sync", "Broken", "On hold", "Building"].every((w) => html.includes(w)));
 check("the page escapes text from the repository", (() => {
   const evil = B.buildBoard(Object.assign({}, facts, { flags: [{ name: "F99", date: "20 Nov", status: "ASK", issue: "<img src=x onerror=alert(1)></script>", fromPr: false }] }));
@@ -204,19 +205,28 @@ check("board.json carries the whole issue and its next step for the flags shown"
 check("parseFlags reads the Resolved in / next step column", B.parseFlags("| F7 | 16 Nov | Code | an issue | ASK | the next step |\n")[0].next === "the next step");
 const hx = B.renderHtml(bx, B.boardJson(bx, {}));
 const P2 = require("./page.js");
-check("each flag row is a details/summary (keyboard and tap) with the preview, the whole issue and the next step",
-  /<details class="flag" data-flag="F51"><summary>[\s\S]*class="clamp">Start of the issue[\s\S]*<\/summary><div class="fbody"><div class="ftext">[^<]*END OF ISSUE<\/div><div class="fnext">[\s\S]*Recommended: do it/.test(hx));
-check("an open flag row stays open when the page is redrawn", /<details class="flag" data-flag="F51" open>/.test(P2.renderApp(B.boardJson(bx, {}), { openFlags: { F51: true } })));
+check("an open flag (OPEN or TEST) is one row linking to its row on GitHub; ASK and DECIDE go to Needs you instead", (() => {
+  const bo = B.buildBoard(Object.assign({}, facts, { flags: [{ name: "F52", date: "20 Nov", status: "OPEN", issue: "First sentence here. Second one.", fromPr: false, file: "flags/052.md", ref: "main" }] }));
+  const h = P2.renderApp(B.boardJson(bo, {}), {});
+  return /<a class="frow last" href="https:\/\/github\.com\/productofdefiance\/Flagfall\/blob\/main\/flags\/052\.md#:~:text=F52"[^>]*>[^]*?Heads up[^]*?<span class="fis">First sentence here\.<\/span>/.test(h) && !/data-need="ask"/.test(h);
+})());
 const hb = P2.renderApp(B.boardJson(b, {}), {});
-const grpAt = (t) => hb.indexOf(`<h3 class="grp">${t} `);
-check("Builds: a Ready to start group between Building and Waiting", grpAt("Building") < grpAt("Ready to start") && grpAt("Ready to start") < grpAt("Waiting") && grpAt("Waiting") < grpAt("Merged"));
-const waitPart = hb.slice(grpAt("Waiting"), grpAt("Merged")), readyPart = hb.slice(grpAt("Ready to start"), grpAt("Waiting"));
-check("ready briefs leave Waiting", readyPart.includes("017 Move preview") && !waitPart.includes("017 Move preview") && waitPart.includes("014 Fields") && !waitPart.includes("Ready to start</span>"));
+const grpAt = (t) => hb.indexOf(`<div class="grp"><div class="lab">${t} `);
+check("Builds: a Ready to start group between Building and Waiting", grpAt("Building") >= 0 && grpAt("Building") < grpAt("Ready to start") && grpAt("Ready to start") < grpAt("Waiting on another build") && grpAt("Waiting on another build") < grpAt("Merged"));
+const waitPart = hb.slice(grpAt("Waiting on another build"), grpAt("Merged")), readyPart = hb.slice(grpAt("Ready to start"), grpAt("Waiting on another build"));
+check("ready briefs leave Waiting", readyPart.includes("017 Move preview") && !waitPart.includes("017 Move preview") && waitPart.includes("014 Fields"));
+check("Builds (Brief 044): with nothing ready or waiting, one line", P2.renderApp(B.boardJson(B.buildBoard(Object.assign({}, facts, { briefs: [] })), {}), {}).includes("Ready to start: none · Waiting on another build: none"));
+check("Builds (Brief 044): no ZZ, YY or X on screen", !/\b(ZZ|YY)\b|· X\b/.test(P2.renderStatus(B.boardJson(b23, {}), {}).replace(/<[^>]+>/g, " ")));
 check("the set-up panel says the key expires after 90 days", /90 days/.test(P2.renderApp(B.boardJson(b, {}), { setupOpen: true })));
 // Brief 024: the Queue line.
 const bq = B.buildBoard(Object.assign({}, facts, { queue: { jobsWaiting: 12, oldestWaitMin: 43, labUsing: 9, checksWaiting: 10 } }));
 check("BOARD.md: the Queue line under RESULTS", bq.sections.find((s) => s.title.startsWith("RESULTS")).lines[1].text === "Queue: 12 jobs waiting, oldest 43 min · lab using 9 of 20");
-check("the page: the Queue row under the tiles, with the Running mark over 15 minutes", (() => { const h = require("./page.js").renderApp(B.boardJson(bq, {}), {}); const t = h.indexOf('class="tiles"'), q = h.indexOf('class="qrow"'), c = h.indexOf('class="cols"'); return t < q && q < c && /qrow"><span class="pill p-running">[\s\S]*Waiting<\/span><span>Queue: 12 jobs waiting/.test(h); })());
+check("the page (Brief 044): the queue in the status line's Lab item, no Heads up pill unless the queue marks heads", (() => {
+  const h = require("./page.js").renderApp(B.boardJson(bq, {}), {});
+  const lab = h.slice(h.indexOf('<div class="lab">Lab</div>'), h.indexOf('class="card needs"'));
+  const heads = require("./page.js").renderApp(B.boardJson(B.buildBoard(Object.assign({}, facts, { queue: { jobsWaiting: 30, oldestWaitMin: 70, labUsing: 20, checksWaiting: 10 } })), {}), {});
+  return /12 jobs waiting, oldest 43 min · lab using 9 of 20/.test(lab) && !/Heads up/.test(lab) && /<div class="lab">Lab<\/div><div class="sval"><div class="srow"><span class="pill p-heads">/.test(heads);
+})());
 const bc = B.buildBoard(Object.assign({}, facts, { queue: { jobsWaiting: 0, labUsing: 0 } }));
 check("Queue: clear", bc.text.includes("  Queue: clear\n"));
 check("a queue that can't be read says so", B.buildBoard(Object.assign({}, facts, { queue: null })).text.includes("Queue: unknown"));
@@ -227,15 +237,142 @@ const pageChecks = require("./test_page.js").run(check, B, b23, j23);
 // Brief 031: a merged build shows the number it got (counted, never typed in a title).
 const b31 = B.buildBoard(Object.assign({}, facts, { prs: [{ number: 70, title: "031 Lab · Version at merge (ZZ)", state: "merged", mergedAt: "2026-11-28T07:22:24Z", brief: "031", version: "v3.20.01" }] }));
 check("Merged shows the counted version", b31.sections.find((x) => x.title === "BUILDS").lines.some((l) => l.text === "031 Version at merge · v3.20.01 · 28 Nov"), b31.text);
-check("size none reads no version", B.buildBoard(Object.assign({}, facts, { prs: [{ number: 71, title: "032 Lab · Tooling (none)", state: "open", brief: "032", size: "none", checks: "pass" }] })).sections[0].lines[1].text === "Building: 032 → none · no version");
+check("size none reads no version", B.buildBoard(Object.assign({}, facts, { prs: [{ number: 71, title: "032 Lab · Tooling (none)", state: "open", brief: "032", size: "none", checks: "pass" }] })).sections.find((x) => x.title === "VERSION").lines[1].text === "Building: 032 → none · no version");
 
 // Brief 031 amendments: main broken (M6), a follow-up's title (A4), old-way briefs count as merged (B1).
 const bBroken = B.buildBoard(Object.assign({}, facts, { mainBroken: { since: "040" } }));
-check("main broken since <brief> shows under VERSION", bBroken.sections[0].lines.some((l) => l.text === "! main broken since 040"), bBroken.sections[0].lines.map((l) => l.text).join(" | "));
-check("and on the page's On main tile", B.renderHtml(bBroken, B.boardJson(bBroken, {})).includes("main broken since 040"));
+const verSec = (bb) => bb.sections.find((x) => x.title === "VERSION");
+check("main broken since <brief> shows under VERSION", verSec(bBroken).lines.some((l) => l.text === "! main broken since 040"), verSec(bBroken).lines.map((l) => l.text).join(" | "));
+check("and on the page's status line, with a Broken pill and the reason", /<div class="sbroke"><span class="pill p-broken">[^]*?The checks fail on main since 040\./.test(B.renderHtml(bBroken, B.boardJson(bBroken, {}))));
 check("a follow-up's title reads NNN-2", B.briefFromTitle("025-2 UI · Strength fix (ZZ)") === "025-2" && B.nameFromTitle("025-2 UI · Strength fix (ZZ)") === "Strength fix");
 const bOld = B.buildBoard(Object.assign({}, facts, { mergedBriefs: ["019"] }));
 check("a brief merged the old way (BASE.json) counts as merged for Waiting", !bOld.sections.find((x) => x.title === "BUILDS").lines.some((l) => /020 Victory values ← .*019/.test(l.text)), bOld.text);
+
+// ---------- Brief 044 ----------
+check("044: a flag dated the ISO way (2026-12-11) reads 11 Dec in BOARD.md's FLAGS, as in Needs you", (() => {
+  const bi = B.buildBoard(Object.assign({}, facts, { flags: [{ name: "F012-2-1", date: "2026-12-11", status: "ASK", issue: "iso dated", fromPr: false, file: "flags/012-2.md", ref: "main" }] }));
+  const fl = bi.sections.find((s) => s.title.startsWith("FLAGS")).lines.map((l) => l.text).join("\n");
+  return /F012-2-1 · ASK · 11 Dec · iso dated/.test(fl) && !/2026-12-11/.test(bi.text);
+})());
+// 1. The 012 / 012-2 / 012-3 label mix-up: for-each-ref lists 012-2 before 012.
+{
+  const P0 = "refs/statusboard/brief/";
+  const files = { "012-2-cavalry-follow-ups": ["briefs/012-cavalry.md", "briefs/012-2-cavalry-follow-ups.md"], "012-cavalry": ["briefs/012-cavalry.md"], "012-3-ride-trace": ["briefs/012-cavalry.md", "briefs/012-2-cavalry-follow-ups.md", "briefs/012-3-ride-trace.md"] };
+  const refs = ["012-2-cavalry-follow-ups", "012-3-ride-trace", "012-cavalry"].map((x) => P0 + x);
+  const ls = (ref) => files[ref.slice(P0.length)];
+  const show = (ref, f) => `# ${f}\n\n| | |\n|---|---|\n| Game version | ${/012-2/.test(f) ? "ZZ" : /012-3/.test(f) ? "none" : "X"} |\n| Waits on | ${/012-cav/.test(f) ? "none" : "012"} |\n`;
+  const bs = B.briefsFromRefs(refs, P0, ls, show);
+  const by = Object.fromEntries(bs.map((x) => [x.num, x]));
+  check("044: three branches, three briefs: 012, 012-2 and 012-3", bs.length === 3 && by["012"] && by["012-2"] && by["012-3"], JSON.stringify(bs));
+  check("044: each named from its own branch (012 Cavalry, 012-2 Cavalry follow ups, 012-3 Ride trace)", by["012"].slug === "012-cavalry" && B.nameFromSlug(by["012"].slug) === "Cavalry" &&
+    B.nameFromSlug(by["012-2"].slug) === "Cavalry follow ups" && B.nameFromSlug(by["012-3"].slug) === "Ride trace", bs.map((x) => `${x.num}=${B.nameFromSlug(x.slug)}`).join(", "));
+  check("044: each reads its own brief file (012 X, 012-2 ZZ, 012-3 none)", by["012"].size === "X" && by["012-2"].size === "ZZ" && by["012-3"].size === "none", bs.map((x) => `${x.num}=${x.size}`).join(", "));
+  check("044: brief numbers from names: 012-cavalry → 012, 012-2-cavalry → 012-2, briefs/012-2-x.md is not 012's", B.briefNumOf("012-cavalry") === "012" && B.briefNumOf("012-2-cavalry-follow-ups") === "012-2" &&
+    !B.briefFileOf("briefs/012-2-cavalry-follow-ups.md", "012") && B.briefFileOf("briefs/012-cavalry.md", "012") && B.briefNumOf("main") === null);
+  check("044: the brief a pull request added: briefs/012-2-….md is 012-2", B.addedBrief(["README.md", "briefs/012-2-cavalry-follow-ups.md"]) === "012-2" && B.addedBrief(["briefs/012-cavalry.md"]) === "012" && B.addedBrief(["briefs/TEMPLATE.md"]) === null);
+  const merged3 = B.buildBoard(Object.assign({}, facts, { briefs: bs, prs: [
+    { number: 120, title: "012 Rules · Cavalry (X)", state: "merged", mergedAt: "2026-12-10T07:00:00Z", brief: "012" },
+    { number: 121, title: "012-2 Rules · Cavalry follow-ups (ZZ)", state: "merged", mergedAt: "2026-12-11T07:00:00Z", brief: "012-2" },
+    { number: 122, title: "012-3 UI · Rides trace their route (ZZ)", state: "merged", mergedAt: "2026-12-11T09:00:00Z", brief: "012-3" }] }));
+  const ml = merged3.view.builds.merged.map((x) => `${x.brief} ${x.name}`);
+  check("044: Merged lists 012-3, 012-2 and 012 under their own names", ml.join(" | ") === "012-3 Ride trace | 012-2 Cavalry follow ups | 012 Cavalry", ml.join(" | "));
+}
+// 2. F038-2: main broken by the checks, by the release checks, or both; both passing is not broken.
+{
+  const idx = [{ id: "2026-12-11_release_release-v4-00-01", kind: "release", path: "v4.00.01/a" }, { id: "2026-12-12_release_release-v4-01-00", kind: "release", path: "v4.01.00/b" }, { id: "2026-12-12_nightly_health", kind: "nightly", path: "v4.01.00/n" }];
+  const csv = (bad) => `check,outcome\nregression hashes,success\ntest_rules.js,${bad ? "failure" : "success"}\n`;
+  const rel = (bad) => B.latestReleaseChecks(idx, (f) => (f === "results/v4.01.00/b/tables/checks.csv" ? csv(bad) : f === "results/v4.00.01/a/tables/checks.csv" ? csv(true) : null));
+  check("F038-2: the newest release run (by version) is the one read; a passing one is not broken", rel(false).version === "v4.01.00" && rel(false).passed === true && B.brokenState(null, null) === null);
+  check("F038-2: a release run without a checks file (before Brief 038) is never read as broken", B.latestReleaseChecks(idx, () => null) === null);
+  const onlyChecks = B.brokenState({ since: "040", run: "https://x/runs/1" }, null), onlyRel = B.brokenState(null, rel(true)), both = B.brokenState({ since: "040", run: "https://x/runs/1" }, rel(true));
+  check("F038-2: the checks failed → broken, the reason says the checks", onlyChecks.kind === "checks" && /checks fail on main since 040/.test(onlyChecks.reason) && onlyChecks.href === "https://x/runs/1");
+  check("F038-2: the release checks failed → broken, the reason names the version and the check", onlyRel.kind === "release" && /v4\.01\.00's release run failed its release checks: test_rules\.js/.test(onlyRel.reason) && /results\/v4\.01\.00\/b$/.test(onlyRel.href), JSON.stringify(onlyRel));
+  check("F038-2: both → broken, both reasons", both.kind === "both" && /checks fail/.test(both.reason) && /release checks/.test(both.reason));
+  const bRel = B.buildBoard(Object.assign({}, facts, { mainBroken: onlyRel }));
+  check("F038-2: drives BOARD.md, the status line's Broken pill and Needs you row 1", /! main broken since v4\.01\.00 \(release checks failed\)/.test(bRel.text) && bRel.view.main.brokenKind === "release" &&
+    bRel.view.needsYou.rows[0].kind === "broken" && bRel.view.needsYou.rows[0].title === "Main is broken" && /release checks/.test(require("./page.js").renderApp(B.boardJson(bRel, {}), {}).split('class="card needs"')[0]));
+}
+// 3. Needs you: order, count, the empty state.
+{
+  const nf = Object.assign({}, facts, {
+    now: "2026-12-12T12:00:00Z",
+    mainBroken: { since: "041", run: "https://github.com/x/actions/runs/9" },
+    prs: [
+      { number: 129, title: "043 Bot · Cavalry tuning (YY)", state: "open", draft: true, brief: "043", checks: "pass", review: null },
+      { number: 127, title: "042 UI · Hex size readout (ZZ)", state: "open", draft: false, brief: "042", checks: "pass", review: null },
+      { number: 126, title: "040 UI · Old thing (ZZ)", state: "open", draft: false, brief: "040", checks: "pass", review: "merge" }],
+    flags: [
+      { name: "F012-2-1", date: "2026-12-11", status: "ASK", issue: "The engine lists a rider's own hex as a move it then refuses. Hidden on screen.", fromPr: false, file: "flags/012-2.md", ref: "main" },
+      { name: "F043-1", date: "12 Dec", status: "DECIDE", issue: "The Breakaway probe's Stamina loss breaks the floor check: a 3-Stamina unit can reach 0.", fromPr: true, pr: 129, added: true, file: "flags/043.md", ref: "claude/x" },
+      { name: "F041-1", date: "11 Dec", status: "OPEN", issue: "At 5v5 more stalls.", fromPr: false, file: "flags/041.md", ref: "main" }],
+    chats: [
+      { file: "a.md", name: "FF Rules v3.25.00 -", subject: "x", opened: "2026-12-06 10:00 ET", status: "open", lastChange: "2026-12-06T15:00:00Z" },
+      { file: "b.md", name: "FF UI v3.17.00 -", subject: "y", opened: "2026-11-24 10:00 ET", status: "open", lastChange: "2026-11-24T15:00:00Z" },
+      { file: "c.md", name: "FF UI v4.00.01 - Status board", subject: "z", opened: "2026-12-11 10:00 ET", status: "open", lastChange: "2026-12-12T09:00:00Z" }]
+  });
+  const nb = B.buildBoard(nf), rows = nb.view.needsYou.rows;
+  check("Needs you: rows in order (broken, review, merge, flags newest first, stale chats) and counted", rows.map((r) => r.kind).join(",") === "broken,review,merge,ask,ask,stale" && nb.view.needsYou.count === 6, rows.map((r) => r.kind + ":" + r.title).join(" | "));
+  check("Needs you: a review row names the build, says the move and plays it", rows[1].title === "Review 042 Hex size readout" && rows[1].body === "Your move: play it, then type “review” in a design chat." && rows[1].action.text === "Play this build" && rows[1].action.href === "https://productofdefiance.github.io/Flagfall/pr/127/");
+  check("Needs you: review: merge → hands-on check, the action is the pull request", rows[2].title === "Hands-on check, then merge 040 Old thing" && /\/pull\/126$/.test(rows[2].action.href));
+  check("Needs you: flags newest first, the first sentence, a link to the row on GitHub", rows[3].title === "F043-1 · 12 Dec" && rows[4].title === "F012-2-1 · 11 Dec" && rows[4].body === "The engine lists a rider's own hex as a move it then refuses." &&
+    rows[3].action.text === "Read the flag" && rows[3].action.href === "https://github.com/productofdefiance/Flagfall/blob/claude/x/flags/043.md#:~:text=F043%2D1", rows.map((r) => r.title + " " + (r.action && r.action.href)).join(" | "));
+  check("Needs you: stale chats as one row, oldest first, with the move", rows[5].title === "2 chats look stale" && rows[5].body === "FF UI v3.17.00 (opened 24 Nov) and FF Rules v3.25.00 (opened 6 Dec). Your move: say “end” in each, or carry on there." && rows[5].action.href === "#chats", rows[5].body);
+  check("Needs you: OPEN flags stay out (they are Open flags)", !rows.some((r) => /F041-1/.test(r.title)) && nb.view.openFlags.map((f) => f.name).join() === "F041-1");
+  check("Needs you: the issue is cut at 160 characters", B.firstSentence("word ".repeat(80) + ".", 160).length <= 161);
+  const ph = require("./page.js").renderApp(B.boardJson(nb, {}), {});
+  check("the page: Needs you · 6, Open questions last and not counted, linked to the Roadmap", /<h2>Needs you · 6<\/h2>/.test(ph) && (ph.match(/data-need=/g) || []).length === 7 &&
+    /data-need="questions"[^]*?Roadmap, Open questions/.test(ph) && ph.indexOf('data-need="questions"') > ph.indexOf('data-need="stale"') && ph.includes("https://claude.ai/artifact/KhpffTCgS7PbfDPo5UMmct#159e39c5-a970"));
+  check("the page: a build in Needs you says so and loses its own Play link; one that isn't keeps it", (() => {
+    const rowOf = (n) => (ph.split(`data-pr="${n}">`)[1] || "").split('<div class="brow')[0].split('<div class="grp')[0];
+    return /in Needs you/.test(rowOf(127)) && !/Play this build/.test(rowOf(127)) && /Play this build/.test(rowOf(129)) && !/in Needs you/.test(rowOf(129));
+  })());
+  check("BOARD.md: NEEDS YOU first, the same rows in the same order", nb.sections[0].title === "NEEDS YOU · 6" && /^1\. Main is broken/.test(nb.sections[0].lines[0].text) && /^2\. Review 042/.test(nb.sections[0].lines[1].text) &&
+    /^6\. 2 chats look stale/.test(nb.sections[0].lines[5].text) && /Dev Handover/.test(nb.sections[0].lines[6].text), nb.sections[0].lines.map((l) => l.text).join(" | "));
+  const none0 = B.buildBoard({ now: NOW, main: { game: "v3.09.01" } });
+  check("Needs you, empty: · 0 and one line", none0.view.needsYou.count === 0 && /<h2>Needs you · 0<\/h2>[^]*Nothing needs you\./.test(require("./page.js").renderApp(B.boardJson(none0, {}), {})) && /NEEDS YOU · 0\n {2}Nothing needs you\./.test(none0.text));
+  // A crowded board: NEEDS YOU first and whole, the rest cut from the bottom, under 4,096 bytes.
+  const crowd = B.buildBoard(Object.assign({}, nf, {
+    flags: nf.flags.concat(Array.from({ length: 8 }, (_, i) => ({ name: `F2${i}`, date: "10 Dec", status: "ASK", issue: "Long ask text. " + "z ".repeat(150), fromPr: false, file: "FLAGS.md", ref: "main" })))
+      .concat(Array.from({ length: 30 }, (_, i) => ({ name: `F3${i}`, date: "1 Dec", status: "OPEN", issue: "q ".repeat(200), fromPr: false }))),
+    results: Array.from({ length: 30 }, (_, i) => ({ id: `2026-12-12_r${i}`, date: "2026-12-12", version: "v4.01.00", kind: "screen", answer: "y ".repeat(200) })),
+    briefs: Array.from({ length: 20 }, (_, i) => ({ num: String(500 + i), slug: `${500 + i}-a-long-brief-name-for-the-test`, waitsOn: ["499"], size: "YY" }))
+  }));
+  const cn = crowd.text.split("\n\n");
+  check(`a crowded BOARD.md stays under 4,096 bytes (${Buffer.byteLength(crowd.text)}), NEEDS YOU first with all its rows, cut from the bottom`,
+    Buffer.byteLength(crowd.text) <= 4096 && /^NEEDS YOU · 14\n/.test(cn[1]) && (cn[1].match(/^ {2}\d+\. /gm) || []).length === 14 && /cut to fit/.test(crowd.text) && !/^CHATS/m.test(crowd.text), cn[1].slice(0, 200));
+  check("an absurd board (30 asks) still fits: NEEDS YOU first with its full count, every row kept or folded into \"+N more\"", (() => {
+    const m = /^NEEDS YOU · (\d+)\n([^]*?)\n\n|^NEEDS YOU · (\d+)\n([^]*)$/m.exec(mb.text.split("\n\n").slice(1).join("\n\n") + "\n\n");
+    const n = Number(m[1]), body = m[2], kept = (body.match(/^ {2}\d+\. /gm) || []).length, more = Number((/\+(\d+) more on the status page/.exec(body) || [0, 0])[1]);
+    return Buffer.byteLength(mb.text) <= 4096 && n >= 30 && kept + more === n && mb.text.split("\n\n")[1].startsWith("NEEDS YOU");
+  })());
+}
+// 4. The status line and the Results card.
+{
+  const TRm = require("./trends.js");
+  const tr = TRm.gather(TRm.fileReader(require("path").join(__dirname, "..", "..")), require("../../tools/stamp-version.js").countAt(require("path").join(__dirname, "..", ".."), "HEAD", "HEAD").history);
+  const lid = tr.versions.find((p) => p.version === tr.latest).id;
+  const rb = B.buildBoard(Object.assign({}, facts, { now: "2026-12-30T12:00:00Z", trends: tr, main: { game: "v4.01.00", build: 37, rules: "v3.12", brain: "brain11" }, results: [
+    { id: lid, date: lid.slice(0, 10), version: tr.latest, kind: "release", answer: "x" },
+    { id: "2026-12-30_nightly_health", date: "2026-12-30", kind: "nightly", answer: "passed" },
+    { id: "2026-12-30_screen_s", date: "2026-12-30", kind: "screen", brief: "041", answer: "Arc Hit on an empty centre, 4,800 games: 5v5 ends on the turn limit more often. Filed as F041-1. More words." },
+    { id: "2026-12-30_same-v9.00.01", date: "2026-12-30", version: "v9.00.01", kind: "same", answer: "same games as v9.00.00 (same game key)" },
+    { id: "2026-12-30_release_release-v8-00-00", date: "2026-12-30", kind: "release", answer: "y" },
+    { id: "2026-12-30_study_q", date: "2026-12-30", kind: "study", question: "Does a much longer question than seventy characters get cut short on the Status tab nicely?", answer: "Yes. And more." }] }));
+  const ph = require("./page.js").renderApp(B.boardJson(rb, {}), {});
+  check("status line: the version big, then Build · rule set · Brain N (brain11 → Brain 11)", /<span class="big">v4\.01\.00<\/span> <span class="muted">· Build 37 · rule set v3\.12 · Brain 11<\/span>/.test(ph));
+  check("Results: the latest release run, shown with its date even when older than 24 hours, and a Trends link", rb.view.release && rb.view.release.version === tr.latest && rb.view.release.recent === false &&
+    /Release run v4\.01\.00<\/span> <span class="muted">· 12 Dec · 1,000 games per format/.test(ph) && /<a class="act" href="#trends">Trends/.test(ph));
+  check("Results: 3 indicator rows × 4 formats, each cell an icon, a value and its hidden verdict", rb.view.release.rows.map((r) => r.name).join() === "Stalls,Fairness,Bot speed" && rb.view.release.rows.every((r) => r.cells.length === 4) &&
+    /<th scope="row">Stalls<\/th><td class="num"><span class="vc"><svg[^>]*stroke="#8a6100"[^]*?31\.9%<span class="vh">, above the good zone<\/span>/.test(ph) && /0\.73 s<span class="vh">, under the ceiling/.test(ph));
+  const titles = rb.view.otherRuns.map((r) => r.title), run = (t) => rb.view.otherRuns.find((r) => r.title === t || r.title.startsWith(t)) || {};
+  check("Other runs: no nightly, no latest release; a screen, a same-games run, a study cut short, and earlier releases on one row (last)", titles.includes("041 test screen") && titles.includes("Same games as v9.00.00") &&
+    titles.some((x) => /^Does a much longer question/.test(x) && x.length <= 71) && titles[titles.length - 1] === "Earlier release runs" && titles.length === 4 && !titles.some((x) => /nightly|Release v4/i.test(x)), titles.join(" | "));
+  check("Other runs: one line each from the answer's first sentence; same games in plain words", run("041 test screen").line === "Arc Hit on an empty centre, 4,800 games: 5v5 ends on the turn limit more often." &&
+    run("Same games").line === "v9.00.01 changed no game, so the lab reused v9.00.00’s release games." && run("Earlier release runs").line === "v8.00.00, on Trends." && run("Does a much").line === "Yes.", rb.view.otherRuns.map((r) => r.line).join(" | "));
+  const plainKey = require("./page.js").renderApp(B.boardJson(B.buildBoard(Object.assign({}, facts, { prs: [] })), {}), {}).split('class="card key"')[1];
+  check("Key: Broken, Needs sync and Ready to merge only when the page shows them", !/Ready to merge|Needs sync|Broken/.test(plainKey) && /Review[^]*Running[^]*Needs an answer[^]*Heads up[^]*Stale\?[^]*Pass/.test(plainKey) && /Ready to merge/.test(require("./page.js").renderApp(B.boardJson(B.buildBoard(Object.assign({}, facts, { prs: [{ number: 5, title: "x", state: "open", brief: "050", checks: "pass", review: "merge" }] })), {}), {}).split('class="card key"')[1]));
+  check("Chats: open ones only, closed ones behind a 'Closed chats · N' button", /<details class="closed" data-keep="closedChats"><summary class="cbtn">Closed chats · 1/.test(require("./page.js").renderApp(B.boardJson(b, {}), {})));
+}
 
 pageChecks.catch((e) => check("page checks ran", false, e && e.stack)).then(() => {
   console.log(fails ? `\n${fails} check(s) failed.` : "\nAll status board checks passed.");

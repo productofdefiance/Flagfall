@@ -1,0 +1,5 @@
+{
+  "stalls":   { "name": "Stalls",    "what": "Share of games that end on the turn limit (single-round games, bot against bot).", "measure": "turn_limit",  "target": 0.10, "zone": [0, 0.15] },
+  "fairness": { "name": "Fairness",  "what": "The first mover's share of decisive games (KO or TKO).",                         "measure": "first_mover", "target": 0.50, "zone": [0.45, 0.55] },
+  "speed":    { "name": "Bot speed", "what": "The bot's slowest turn in the release run, in seconds on the lab machine.",      "measure": "ms_worst", "ceiling_ms": 10000, "median_measure": "ms_median", "median_ceiling_ms": 3000 }
+}

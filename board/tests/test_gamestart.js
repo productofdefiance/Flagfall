@@ -38,14 +38,17 @@ const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelect
     coin: document.querySelector('[data-seg="first"][data-val="coin"]').getAttribute("aria-pressed"), next: document.querySelector('[data-act="setup-next"]').textContent,
     nb: [...document.querySelectorAll("#view-setup .nb-tag")].length, cog: !!document.querySelector('[data-act="persona-open"]'), names: [...document.querySelectorAll("#view-setup .nm-inp")].length,
     seed: document.getElementById("setup-seed").textContent, newSeed: !!document.querySelector('[aria-label="New random seed"]'), help: [...document.querySelectorAll("#view-setup .blk .hint")].map((e) => e.textContent) }));
-  ok(ng.title === "New game" && ng.blocks === 5, `New game: title and five blocks (${ng.blocks})`);
+  ok(ng.title === "New game" && ng.blocks === 6, `New game: title and six blocks (${ng.blocks})`);
+  // Brief 042: FORMAT is the first block, 7v7 chosen, its hint the turn limit
+  const fb = await page.evaluate(() => { const b = document.querySelector("#view-setup .blk"); return { t: b.querySelector(".blk-t").textContent, on: b.querySelector('[aria-pressed="true"]').dataset.val, hint: b.querySelector(".hint").textContent, labels: [...b.querySelectorAll("[data-seg]")].map((x) => x.textContent) }; });
+  ok(fb.t === "FORMAT" && fb.on === "std7" && /^\d+ turns per player\.$/.test(fb.hint) && fb.labels.join("|") === "5v5|7v7|9v9|13v13", "New game: FORMAT first, 7v7, the turn limit hint " + JSON.stringify(fb));
   ok(ng.cav && ng.open === "true" && ng.coin === "true", "Cavalry only greyed at 7v7; Open and Coin by default");
   ok(ng.next === "Next: Lineup", "footer: Next: Lineup");
   ok(ng.nb === 2 && ng.cog && ng.names === 1, "bot side: Difficulty and Personality tagged Not built yet, the cog; only the human side has a name box");
   ok(/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ng.seed) && ng.newSeed, "the seed in its box, with a New seed button");
   ok(ng.help.includes("Tossed from the dice code.") && ng.help.includes("Any unit, both sides. Cavalry only needs 9v9 or 13v13."), "help lines for Coin and Open at 7v7");
   const line0 = await txt(page, ".gs-line");
-  ok(/^7v7 · Rules v[\d.]+ \(newest\) · South: Brain \d+ \(default\) · No overtime · 1 round · Dice: Two · New seed$/.test(line0), "the settings line: " + line0);
+  ok(/^Rules v[\d.]+ \(newest\) · South: Brain \d+ \(default\) · No overtime · 1 round · Dice: Two · New seed$/.test(line0), "the settings line: " + line0);
   ok(!(await page.evaluate(() => document.querySelector(".gs-key"))), "no bold and no key line before any game");
   await click(page, '[data-act="seed-new"]');
   ok((await txt(page, "#setup-seed")) !== ng.seed, "New seed replaces the seed");
@@ -82,17 +85,21 @@ const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelect
 
   // Game settings
   await click(page, '[data-act="go-settings"]');
-  const gs = await page.evaluate(() => ({ view: window.GGShots.App.view, groups: [...document.querySelectorAll("#view-settings .grp-t")].map((e) => e.textContent), f9: document.querySelector('#view-settings [data-seg="format"][data-val="s9"]').disabled,
+  const gs = await page.evaluate(() => ({ view: window.GGShots.App.view, groups: [...document.querySelectorAll("#view-settings .grp-t")].map((e) => e.textContent), f9: document.querySelector('#view-setup [data-seg="format"][data-val="s9"]').disabled,
+    noFormat: !document.querySelector('#view-settings [data-seg="format"]'), note: document.querySelector("#view-settings .note").textContent,
     rs: document.querySelector("#setup-rs").options[0].textContent, brain: document.querySelector("#brain-S") && document.querySelector("#brain-S").options[0].textContent, hs: document.querySelector('#view-settings [data-seg="view"]').disabled, nb: document.querySelectorAll("#view-settings .nb-tag").length }));
   ok(gs.view === "settings" && gs.groups.join(",") === "MATCH,BOT,PLAY,HOT SEAT,SEED", "Game settings: the five groups " + gs.groups);
   // Brief 012: the newest rule set (v3.11) has mounted cards, so 9v9 is open
+  ok(gs.noFormat && gs.note === "Kept for your next game. Format, sides, moves first and squad rules are on the New game screen.", "Game settings: no Format (Brief 042), the note names it");
   ok(!gs.f9 && /^Newest \(Rules v/.test(gs.rs) && /^Default \(/.test(gs.brain) && gs.hs && gs.nb === 3, "9v9 open on the newest rule set (v3.11), Newest and Default first, hot-seat view greyed vs a bot, three Not built yet tags");
-  await seg("format", "blitz5"); await seg("overtime", "golden"); await seg("dice", "1");
+  await page.evaluate(() => { window.GGShots.App.setup.format = "blitz5"; });   // as chosen on New game
+  await seg("overtime", "golden"); await seg("dice", "1");
   await click(page, '[data-act="settings-reset"]');
   ok(await page.evaluate(() => { const s = window.GGShots.App.setup; return s.format === "std7" && s.overtime === "none" && s.dice === 2 && s.rulesetId === "newest"; }), "Reset: every Game settings choice back to its default");
-  await seg("format", "blitz5");
   await click(page, '#view-settings .footer [data-to="setup"]');
-  ok((await txt(page, ".gs-line")).startsWith("5v5 ·"), "Done: back to New game, the line shows 5v5");
+  ok((await page.evaluate(() => document.querySelector('#view-setup [data-seg="format"][aria-pressed="true"]').dataset.val)) === "std7", "Done: back to New game, Reset's 7v7 chosen there");
+  await seg("format", "blitz5");
+  ok((await page.evaluate(() => window.GGShots.App.setup.format)) === "blitz5" && (await txt(page, ".gs-line")).startsWith("Rules "), "Format chosen on New game; the settings line no longer lists it");
 
   // ---- Lineup: Light only, against the bot ----
   await seg("squad", "light");

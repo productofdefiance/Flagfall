@@ -13,7 +13,11 @@ const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 
-const LIMITS = { results: 8, flags: 12, pageFlags: 8, issueChars: 300, merged: 3, closedChats: 5, staleDays: 3, maxBytes: 4096 };
+const LIMITS = { results: 8, flags: 12, pageFlags: 8, issueChars: 300, needChars: 160, merged: 3, closedChats: 5, staleDays: 3, maxBytes: 4096 };
+const REPO = "productofdefiance/Flagfall";
+const PLAY = "https://productofdefiance.github.io/Flagfall/";
+/** Brief 044: the Roadmap's Open questions (the Dev Handover lives outside the repository; the page can't count them). */
+const OPEN_QUESTIONS = "https://claude.ai/artifact/KhpffTCgS7PbfDPo5UMmct#159e39c5-a970";
 const PAGE = require("./page.js");
 const CAP = require("../lab/capacity.js");
 const SV = require("../../tools/stamp-version.js");   // Brief 031: the one counting script
@@ -65,6 +69,8 @@ function verGreater(a, b) {
 }
 /** "20 Nov" (no year) → a Date, taking the year that puts it no more than ~2 months in the future. */
 function flagDate(s, now) {
+  const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || "").trim());   // Brief 044: some flag files write 2026-12-11
+  if (iso) return new Date(Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])));
   const m = /(\d{1,2})\s+([A-Za-z]{3})/.exec(String(s || ""));
   if (!m) return new Date(0);
   const mon = MONTHS.findIndex((x) => x.toLowerCase() === m[2].toLowerCase());
@@ -89,11 +95,63 @@ function nameFromTitle(title) {
   const m = /\d{3}(?:-\d+)?\s+\w+\s+·\s+(.+)$/.exec(t) || /Brief\s+\d{3}[^:]*:\s*(.+)$/i.exec(t);
   return m ? m[1].replace(/\s*\((X|YY|ZZ|none)\)\s*$/i, "").trim() : t;
 }
-/** "victory-values" → "Victory values". */
+/** "victory-values" → "Victory values"; "012-2-cavalry-follow-ups" → "Cavalry follow ups" (Brief 044: a follow-up's
+    number is the brief's, not part of its name). */
 function nameFromSlug(slug) {
-  const s = String(slug || "").replace(/^\d{3}-/, "").replace(/-/g, " ").trim();
+  const s = String(slug || "").replace(/^\d{3}(?:-\d+)?-(?!\d)/, "").replace(/-/g, " ").trim();
   return s ? s[0].toUpperCase() + s.slice(1) : "";
 }
+/** Brief 044 (the 012 / 012-2 mix-up): the brief number a branch slug or file name starts with, a follow-up included:
+    "012-cavalry" → "012", "012-2-cavalry-follow-ups" → "012-2". null when it starts with none. */
+function briefNumOf(name) {
+  const m = /^(\d{3}(?:-\d+)?)-(?!\d)/.exec(String(name || ""));
+  return m ? m[1] : null;
+}
+/** A brief file belongs to brief `num` only when the number is followed by "-" and a non-digit: briefs/012-x.md is 012's,
+    briefs/012-2-x.md is not. */
+function briefFileOf(file, num) {
+  const b = path.basename(String(file || ""));
+  return b.endsWith(".md") && briefNumOf(b) === num;
+}
+/** The briefs on brief/NNN-* branches, in the order `for-each-ref` lists them. A follow-up branch (012-2-…) is its own
+    brief. Two branches for one brief: the first counts. ls(ref, dir) and show(ref, file) read the branch. */
+function briefsFromRefs(refs, prefix, ls, show) {
+  const out = [];
+  for (const ref of refs) {
+    const slug = ref.slice(prefix.length);
+    const num = briefNumOf(slug);
+    if (!num || out.find((b) => b.num === num)) continue;
+    const file = ls(ref, "briefs").find((f) => briefFileOf(f, num));
+    const parsed = parseBrief(file ? show(ref, file) : "");
+    out.push({ num, slug, waitsOn: file ? parsed.waitsOn : null, size: parsed.size });
+  }
+  return out;
+}
+/** The brief a pull request added, from its added files (briefs/NNN-….md or briefs/NNN-2-….md). */
+function addedBrief(files) {
+  for (const f of files || []) {
+    const m = /^briefs\/([^/]+\.md)$/.exec(f);
+    const num = m && briefNumOf(m[1]);
+    if (num) return num;
+  }
+  return null;
+}
+/** A text's first sentence, cut with an ellipsis at about n characters (Brief 044: Needs you and Open flags). */
+function firstSentence(s, n) {
+  const t = plain(s);
+  const m = /^(.+?[.!?])(?=\s+[A-Z“"(0-9]|$)/.exec(t);
+  return cut(m ? m[1] : t, n || LIMITS.needChars);
+}
+/** The link to a flag's row on GitHub: its file on its branch, scrolled to the name (a text fragment). */
+function flagHref(f) {
+  const ref = String(f.ref || "main").split("/").map(encodeURIComponent).join("/");
+  const name = encodeURIComponent(String(f.name || "").replace(/ \(PR #\d+\)$/, "")).replace(/-/g, "%2D");
+  return `https://github.com/${REPO}/blob/${ref}/${f.file || "FLAGS.md"}#:~:text=${name}`;
+}
+/** "brain11" → "Brain 11"; anything else as written (Brief 044: the status line). */
+function brainLabel(b) { const m = /^brain\s*(\d+)$/i.exec(String(b || "").trim()); return m ? `Brain ${m[1]}` : (b || null); }
+/** "a", "a and b", "a, b and c". */
+function andList(xs) { return xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`; }
 
 // ---------- parsing files ----------
 
@@ -211,6 +269,119 @@ function resultLine(r, chars) {
   return `${head} · ${mid} · ${isoDay(r.date)}`;
 }
 
+// ---------- Brief 044 (F038-2): main broken ----------
+
+/** main's newest release run (by its version, then its id) and its release checks, from its run folder's
+    tables/checks.csv. null when there is no release run or the run has no checks file (runs before Brief 038). */
+function latestReleaseChecks(indexRows, show) {
+  const rel = (indexRows || []).filter((r) => r.kind === "release" && r.path && TR.versionOfId(r.id))
+    .sort((a, b) => TR.verCmp(TR.versionOfId(a.id), TR.versionOfId(b.id)) || String(a.id).localeCompare(String(b.id)));
+  const r = rel[rel.length - 1];
+  if (!r) return null;
+  const text = show(`results/${r.path}/tables/checks.csv`);
+  if (text == null) return null;
+  const v = RF.checksVerdict(text);
+  return { version: TR.versionOfId(r.id), path: r.path, passed: v.passed, failed: v.failed, href: `https://github.com/${REPO}/tree/main/results/${r.path}` };
+}
+/** One "main is broken" state from its two causes: the checks workflow failed on main's head (checks: { since, run }),
+    and/or main's newest release run failed its release checks (release: latestReleaseChecks(...), not passed).
+    { since, kind: "checks"|"release"|"both", reason, href, linkText } or null. */
+function brokenState(checks, release) {
+  if (!checks && !release) return null;
+  const parts = [];
+  if (checks) parts.push(`The checks fail on main since ${checks.since}.`);
+  if (release) parts.push(`${release.version}'s release run failed its release checks${release.failed && release.failed.length ? `: ${release.failed.slice(0, 3).join(", ")}${release.failed.length > 3 ? ` and ${release.failed.length - 3} more` : ""}` : ""}.`);
+  return { since: checks ? checks.since : release.version, kind: checks && release ? "both" : checks ? "checks" : "release", reason: parts.join(" "),
+    href: checks ? checks.run || null : release.href || null, linkText: checks ? "See the failing checks" : "Open the release run" };
+}
+
+// ---------- Brief 044: Needs you ----------
+
+const NEED_REVIEW = "Your move: play it, then type “review” in a design chat.";
+const NEED_MERGE = "Your move: do the hands-on check, then merge.";
+/** The rows of Needs you, in the brief's order: main broken; builds waiting for review; builds labelled review: merge;
+    flags with status ASK or DECIDE, newest first; stale chats as one row. (The Open questions row is always added
+    after these by the page and BOARD.md, and is never counted.) */
+function needsYouRows(ctx) {
+  const rows = [];
+  const b = ctx.broken;
+  if (b) rows.push({ kind: "broken", pill: "Broken", title: "Main is broken", body: b.reason, action: b.href ? { text: b.linkText, href: b.href } : null });
+  for (const p of ctx.building.filter((x) => x.state === "review")) {
+    rows.push({ kind: "review", pill: "Review", title: `Review ${p.brief} ${p.name}`, body: NEED_REVIEW, action: { text: "Play this build", href: p.play }, pr: p.pr });
+  }
+  for (const p of ctx.building.filter((x) => x.state === "merge")) {
+    rows.push({ kind: "merge", pill: "Ready to merge", title: `Hands-on check, then merge ${p.brief} ${p.name}`, body: NEED_MERGE,
+      action: { text: "Open the pull request", href: `https://github.com/${REPO}/pull/${p.pr}` }, pr: p.pr });
+  }
+  for (const f of ctx.asks) {
+    rows.push({ kind: "ask", pill: "Needs an answer", title: `${f.name} · ${shortChatDate(f.date)}`, body: firstSentence(f.issue, LIMITS.needChars), action: { text: "Read the flag", href: flagHref(f) }, flag: f.name });
+  }
+  const stale = ctx.staleChats;
+  if (stale.length) {
+    rows.push({ kind: "stale", pill: "Stale?", title: `${stale.length} ${stale.length === 1 ? "chat looks" : "chats look"} stale`,
+      body: `${andList(stale.map((c) => `${String(c.name).replace(/\s+-\s*$/, "")}${c.opened ? ` (opened ${c.opened})` : ""}`))}. Your move: say “end” in ${stale.length === 1 ? "it" : "each"}, or carry on there.`,
+      action: { text: "See chats", href: "#chats" } });
+  }
+  return rows;
+}
+const NEED_LAST = { kind: "questions", pill: "Open questions", title: "Questions waiting in the Dev Handover", body: "This page can’t read the Dev Handover, so it can’t count them.",
+  action: { text: "Roadmap, Open questions", href: OPEN_QUESTIONS } };
+
+// ---------- Brief 044: Results ----------
+
+/** A result's title on the Status tab: a screen is "NNN test screen", a same-games run "Same games as vX", a study its
+    question cut short. */
+function runTitle(r) {
+  if (r.kind === "screen") return r.brief ? `${r.brief} test screen` : "Test screen";
+  if (r.kind === "same") { const m = /same games as (v\d+\.\d{2}\.\d{2})/.exec(r.answer || ""); return m ? `Same games as ${m[1]}` : "Same games"; }
+  if (r.kind === "study") return cut(r.question || r.tags || "Study", 70);
+  return [r.kind ? r.kind[0].toUpperCase() + r.kind.slice(1) : "Run", r.version].filter(Boolean).join(" ");
+}
+/** A result's one line: the first sentence of its answer (at most 160 characters); a same-games run in plain words. */
+function runLine(r) {
+  if (r.kind === "same") {
+    const m = /same games as (v\d+\.\d{2}\.\d{2})/.exec(r.answer || "");
+    if (m && r.version) return `${r.version} changed no game, so the lab reused ${m[1]}’s release games.`;
+  }
+  return firstSentence(r.answer, LIMITS.needChars);
+}
+/** The latest release run and its 3 × 4 indicator table, from the trends (the newest version with its own release run). */
+function releaseView(trends, now) {
+  if (!trends || !trends.latest) return null;
+  const p = trends.versions.find((q) => q.version === trends.latest);
+  if (!p || !p.ind) return null;
+  const day = (/^(\d{4}-\d{2}-\d{2})/.exec(String(p.id || "")) || [])[1] || p.date || null;
+  const games = trends.formats.map((f) => (p.formats[f] ? p.formats[f].games : null)).filter((g) => g != null);
+  const same = games.length && games.every((g) => g === games[0]);
+  const cell = (f, k) => {
+    const o = p.ind[f] && p.ind[f][k];
+    if (!o) return { f, text: "–", state: null, full: null };
+    const text = k === "speed" ? TR.secText(o.value) : o.value == null ? "–" : pct1(o.value);
+    return { f, text, state: o.verdict ? o.verdict.state : null, full: o.verdict ? o.verdict.full : null };
+  };
+  return {
+    version: p.version, id: p.id, url: p.url, date: day, dateText: isoDay(day), recent: !!(day && day >= new Date(new Date(now) - 864e5).toISOString().slice(0, 10)),
+    gamesText: same ? `${games[0].toLocaleString("en-US")} games per format` : games.length ? `${games.reduce((a, g) => a + g, 0).toLocaleString("en-US")} games` : null,
+    formats: trends.formats.slice(),
+    rows: TR.INDICATORS.map((k) => ({ key: k, name: (trends.targets || TR.TARGETS)[k].name, cells: trends.formats.map((f) => cell(f, k)) }))
+  };
+}
+/** The other runs of the last 24 hours: nightly runs and the latest release left out; older release runs on one row. */
+function otherRuns(recent, latestId) {
+  const out = [], early = [];
+  for (const r of recent) {
+    if (r.kind === "nightly" || r.id === latestId) continue;
+    if (r.kind === "release") { early.push(r); continue; }
+    out.push({ id: r.id, title: runTitle(r), dateText: isoDay(r.date), line: runLine(r) });
+  }
+  if (early.length) {
+    const vs = early.map((r) => TR.versionOfId(r.id) || r.version).filter(Boolean);
+    out.push({ id: "earlier-releases", title: "Earlier release runs", dateText: isoDay(early[0].date),
+      line: `${andList(vs)}, ${vs.length === 1 ? "on Trends" : vs.length === 2 ? "both on Trends" : "all on Trends"}.` });
+  }
+  return out;
+}
+
 // ---------- the board ----------
 
 /** Brief 036 (F027-1): the lab's key expiry line, from the repository variable LAB_TOKEN_EXPIRES (YYYY-MM-DD).
@@ -238,7 +409,7 @@ function labKeyLine(expires, now) {
  */
 function buildBoard(facts, opts) {
   opts = opts || {};
-  const L = Object.assign({ resultChars: 110, flagChars: 90 }, opts.lengths);
+  const L = Object.assign({ resultChars: 110, flagChars: 90, needChars: 120 }, opts.lengths);
   const now = new Date(facts.now);
   const sections = [];
   const line = (text, indent, mark) => ({ text, indent: indent || 1, mark: mark || null });
@@ -266,11 +437,13 @@ function buildBoard(facts, opts) {
     const z = sizeOf(p), next = nextOf(p);
     return [`${p.brief} → ${z || "?"}`, z === "none" ? "no version" : next ? `would be ${next} if merged next` : null, p.waits && p.waits.length ? `waits on ${p.waits.join(", ")}` : null].filter(Boolean).join(" · ");
   });
-  const broken = facts.mainBroken ? [line(`! main broken since ${facts.mainBroken.since}`, 1, "ask")] : [];
+  // Brief 044 (F038-2): a broken main carries its reason (checks, release checks or both); an older fact has only "since".
+  const mb = facts.mainBroken ? Object.assign({ kind: "checks", reason: `The checks fail on main since ${facts.mainBroken.since}.`, href: facts.mainBroken.run || null, linkText: "See the failing checks" }, facts.mainBroken) : null;
+  const broken = mb ? [line(`! main broken since ${mb.since}${mb.kind === "checks" ? "" : ` (${mb.kind === "both" ? "checks and release checks" : "release checks failed"})`}`, 1, "ask")] : [];
   const key = labKeyLine(facts.labKeyExpires, now);
   if (key) broken.push(line(`! ${key.text}`, 1, "ask"));
   sections.push({ title: "VERSION", lines: [
-    line(`On main: ${[m.game, m.build ? `Build ${m.build}` : null, m.rules ? `Rules ${m.rules}` : null, m.brain || null].filter(Boolean).join(" · ")}`),
+    line(`On main: ${[m.game, m.build ? `Build ${m.build}` : null, m.rules ? `Rules ${m.rules}` : null, brainLabel(m.brain)].filter(Boolean).join(" · ")}`),
     ...broken,
     line(`Building: ${building.length ? building.join("; ") : "none"}`)
   ] });
@@ -295,7 +468,7 @@ function buildBoard(facts, opts) {
 
   // TRENDS (Brief 037): per format, the last three versions' turn-limit share and first mover's share. Only when the
   // facts carry trends (the status build always does).
-  if (facts.trends) sections.push({ title: "TRENDS (release runs, last 3 versions)", lines: TR.boardLines(facts.trends).map((t) => line(t)) });
+  if (facts.trends) sections.push({ title: "TRENDS (latest release run: stalls, fairness, bot speed)", lines: TR.boardLines(facts.trends).map((t) => line(t)) });
 
   // FLAGS: a row seen in several places counts once; a pull request's copy wins.
   // An old-style number a pull request added that main has since given to another flag is a clash, not a copy: both
@@ -313,7 +486,7 @@ function buildBoard(facts, opts) {
     .sort((a, b) => (flagDate(b.date, now) - flagDate(a.date, now)) || nameKey(b.name).localeCompare(nameKey(a.name)));
   const fl = live.slice(0, LIMITS.flags).map((f) => {
     const bang = FLAG_BANG.includes(f.status);
-    return line(`${bang ? "! " : "  "}${f.name} · ${f.status} · ${f.date} · ${cut(f.issue, L.flagChars)}`, 1, bang ? "ask" : null);
+    return line(`${bang ? "! " : "  "}${f.name} · ${f.status} · ${shortChatDate(f.date)} · ${cut(f.issue, L.flagChars)}`, 1, bang ? "ask" : null);
   });
   if (!live.length) fl.push(line("none"));
   if (live.length > LIMITS.flags) fl.push(line(`+${live.length - LIMITS.flags} older in FLAGS.md`));
@@ -372,7 +545,8 @@ function buildBoard(facts, opts) {
   const view = {
     schema: 2,
     updatedText: etTime(now),
-    main: { game: m.game || null, build: m.build || null, rules: m.rules || null, brain: m.brain || null, broken: facts.mainBroken ? facts.mainBroken.since : null },
+    main: { game: m.game || null, build: m.build || null, rules: m.rules || null, brain: m.brain || null, brainName: brainLabel(m.brain), broken: mb ? mb.since : null,
+      brokenKind: mb ? mb.kind : null, brokenReason: mb ? mb.reason : null, brokenLink: mb ? mb.href : null },
     labKey: key ? { state: key.state, date: key.date, text: key.text } : null,   // Brief 036
     queue: queue ? { text: queue.text, mark: queue.mark, jobsWaiting: facts.queue ? facts.queue.jobsWaiting : null, oldestWaitMin: facts.queue ? facts.queue.oldestWaitMin : null, labUsing: facts.queue ? facts.queue.labUsing : null } : null,
     nightly: facts.nightly ? { state: facts.nightly.conclusion, time: facts.nightly.time, timeText: etTime(facts.nightly.time).replace(/^(\d+ \w+) \d{4},/, "$1,") } : null,
@@ -380,7 +554,7 @@ function buildBoard(facts, opts) {
       building: open.map((p) => {
         return { brief: p.brief, name: briefName(p.brief, p), pr: p.number, draft: !!p.draft, checks: p.checks || "none", review: p.review || null,
           sync: p.sync || null, release: p.release || null, state: buildState(p), version: null, next: nextOf(p), waitsOn: p.waits && p.waits.length ? p.waits : null, size: sizeOf(p),
-          play: `https://productofdefiance.github.io/Flagfall/pr/${p.number}/` };
+          play: `${PLAY}pr/${p.number}/`, inNeeds: ["review", "merge"].includes(buildState(p)) };
       }),
       waiting: nums.map((n) => {
         const b = briefs.get(n);
@@ -406,6 +580,19 @@ function buildBoard(facts, opts) {
     }
   };
   if (facts.trends) view.trends = facts.trends;   // Brief 037: the Trends tab draws from here
+  // Brief 044: Needs you, the latest release run's indicators, the other runs, and the open flags that need nothing.
+  const asksAll = live.filter((f) => FLAG_BANG.includes(f.status));
+  const staleChats = openChats.filter((c) => c.lastChange && now - new Date(c.lastChange) >= LIMITS.staleDays * 864e5)
+    .map((c) => ({ name: c.name || c.file, opened: c.opened ? shortChatDate(c.opened) : null, openedAt: c.opened || "" }))
+    .sort((a, b) => String(a.openedAt).localeCompare(String(b.openedAt)));
+  const needRows = needsYouRows({ broken: mb, building: view.builds.building, asks: asksAll, staleChats });
+  view.needsYou = { count: needRows.length, rows: needRows, last: NEED_LAST };
+  view.release = releaseView(facts.trends, now);
+  view.otherRuns = otherRuns(recent, view.release ? view.release.id : null);
+  const quiet = live.filter((f) => !FLAG_BANG.includes(f.status));
+  view.openFlags = quiet.slice(0, LIMITS.pageFlags).map((f) => ({ name: f.name, status: f.status, date: shortChatDate(f.date), issue: firstSentence(f.issue, LIMITS.needChars), href: flagHref(f) }));
+  view.openFlagsCount = quiet.length;
+  view.openFlagsMore = Math.max(0, quiet.length - LIMITS.pageFlags);
   // A brief whose Waits on row is missing shows "Waits on not stated" (waitsOn null, ready false).
   const asks = live.filter((f) => FLAG_BANG.includes(f.status));
   const shownFlags = live.slice(0, LIMITS.pageFlags);
@@ -417,12 +604,41 @@ function buildBoard(facts, opts) {
     flagsMoreOpen: (live.length - asks.length) - shownFlags.filter((f) => !FLAG_BANG.includes(f.status)).length
   };
 
+  // Brief 044: NEEDS YOU first, the same rows in the same order as the page.
+  const needLines = (links, chars, keep) => {
+    const rows = needRows.slice(0, keep == null ? needRows.length : keep);
+    const out = rows.map((r, i) => line(`${i + 1}. ${r.title} · ${cut(r.body, chars)}${links && r.action && /^https?:/.test(r.action.href) ? ` · ${r.action.href}` : ""}`, 1, "ask"));
+    if (rows.length < needRows.length) out.push(line(`+${needRows.length - rows.length} more on the status page`, 1, "ask"));
+    if (!needRows.length) out.push(line("Nothing needs you."));
+    out.push(line("Also: questions waiting in the Dev Handover (Roadmap, Open questions)"));
+    return out;
+  };
+  sections.unshift({ title: `NEEDS YOU · ${needRows.length}`, lines: needLines(true, L.needChars) });
+
   const header = `STATUS · updated ${etTime(now)}`;
-  const body = sections.map((s) => [s.title, ...s.lines.map((l) => "  ".repeat(l.indent) + l.text)].join("\n")).join("\n\n");
-  const text = `${header}\n\n${body}\n`;
+  const render = (secs) => secs.map((s) => [s.title, ...s.lines.map((l) => "  ".repeat(l.indent) + l.text)].join("\n")).join("\n\n");
+  let body = render(sections);
+  let text = `${header}\n\n${body}\n`;
   // Keep BOARD.md small: shorten the cut lines if the board grows past the limit.
   if (Buffer.byteLength(text) > LIMITS.maxBytes && L.resultChars > 50) {
-    return buildBoard(facts, { lengths: { resultChars: L.resultChars - 20, flagChars: L.flagChars - 15 } });
+    return buildBoard(facts, { lengths: { resultChars: L.resultChars - 20, flagChars: L.flagChars - 15, needChars: Math.max(60, L.needChars - 20) } });
+  }
+  // Still too big: cut from the bottom, a line at a time, never from NEEDS YOU.
+  if (Buffer.byteLength(text) > LIMITS.maxBytes) {
+    const secs = sections.map((x) => ({ title: x.title, lines: x.lines.slice() }));
+    const tail = "(cut to fit: the rest is on the status page)";
+    const size = () => Buffer.byteLength(`${header}\n\n${render(secs)}\n${tail}\n`);
+    while (size() > LIMITS.maxBytes && secs.length > 1) {
+      const last = secs[secs.length - 1];
+      if (last.lines.length) last.lines.pop(); else secs.pop();
+    }
+    // NEEDS YOU alone still too big (a very crowded board): its rows lose their links, then shorten, then the last rows
+    // fold into "+N more". Every row it keeps stays in order; the count in its title stays the full count.
+    if (size() > LIMITS.maxBytes) secs[0].lines = needLines(false, L.needChars);
+    if (size() > LIMITS.maxBytes) secs[0].lines = needLines(false, 60);
+    for (let keep = needRows.length - 1; size() > LIMITS.maxBytes && keep >= 0; keep--) secs[0].lines = needLines(false, 60, keep);
+    body = render(secs);
+    text = `${header}\n\n${body}\n${tail}\n`;
   }
   return { text, header, body, sections, updated: now.toISOString(), view };
 }
@@ -446,7 +662,7 @@ function renderHtml(board, json) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flagfall status</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 ${PAGE.CSS}
 </style>
@@ -528,31 +744,21 @@ function gather(opts) {
 
   // Briefs on brief/NNN-* branches.
   const briefRefs = git("for-each-ref", "--format=%(refname)", `${NS}/brief/`).split("\n").filter(Boolean);
-  const briefs = [];
-  for (const ref of briefRefs) {
-    const slug = ref.slice(`${NS}/brief/`.length);
-    const m = /^(\d{3})-/.exec(slug);
-    if (!m) continue;
-    const file = ls(ref, "briefs").find((f) => path.basename(f).startsWith(`${m[1]}-`) && f.endsWith(".md"));
-    const parsed = parseBrief(file ? show(ref, file) : "");
-    const prev = briefs.find((b) => b.num === m[1]);
-    if (prev) continue;  // two branches for one brief: keep the first
-    briefs.push({ num: m[1], slug, waitsOn: file ? parsed.waitsOn : null, size: parsed.size });
-  }
+  // Brief 044: a follow-up branch (brief/012-2-…) is brief 012-2, never a second branch for 012.
+  const briefs = briefsFromRefs(briefRefs, `${NS}/brief/`, ls, show);
 
   // Closed pull requests: which brief each one built (title first; otherwise the brief file it added, cached).
   let old = null;
   if (hasStatus) { try { old = JSON.parse(show(`${NS}/status`, "board.json") || "null"); } catch (e) { old = null; } }
   const cache = Object.assign({}, (old && old.cache) || {});
   cache.prBrief = Object.assign({}, cache.prBrief || {});
-  const addedBrief = (files) => { const f = files.find((x) => /^briefs\/\d{3}-.*\.md$/.test(x)); return f ? /briefs\/(\d{3})-/.exec(f)[1] : null; };
 
   const prs = [];
   for (const p of allPrs) {
     if (p.state !== "open" && !p.merged_at) continue;
     if (/^lab\//.test(p.head.ref)) continue;
     let brief = briefFromTitle(p.title);
-    const rec = { number: p.number, title: p.title, state: p.state === "open" ? "open" : "merged", draft: !!p.draft, mergedAt: p.merged_at, brief: null };
+    const rec = { number: p.number, title: p.title, state: p.state === "open" ? "open" : "merged", draft: !!p.draft, mergedAt: p.merged_at, brief: null, headRef: p.head.ref };
     if (p.state === "open") {
       const head = `${NS}/pr/${p.number}`;
       let base = null;
@@ -563,7 +769,7 @@ function gather(opts) {
         // An old-way pull request (opened before Brief 031) may still carry a number in version.js.
         const hv = show(head, "board/version.js") || "";
         rec.game = (/game:\s*"([^"]+)"/.exec(hv) || [])[1] || null;
-        const bf = ls(head, "briefs").find((f) => path.basename(f).startsWith(`${brief}-`));
+        const bf = ls(head, "briefs").find((f) => briefFileOf(f, brief));
         // waits-on (Brief 031): the same verdict as the required check, worked out below for every open pull request.
         rec.size = (briefs.find((b) => b.num === brief) || {}).size || (bf ? parseBrief(show(head, bf)).size : null);
         // Checks: the required `checks` job on the head commit.
@@ -607,8 +813,8 @@ function gather(opts) {
   // Flags: main, plus every row an open pull request added or changed (rows it only carries from an older main are
   // left out, so a pull request that is behind main can't bring back a row main has since closed).
   const flagFiles = (ref) => ["FLAGS.md", ...ls(ref, "flags").filter((f) => /\.md$/.test(f) && !/README\.md$/i.test(f))];
-  const rowsAt = (ref) => flagFiles(ref).flatMap((f) => parseFlags(show(ref, f) || ""));
-  const flags = rowsAt(MAIN).map((r) => Object.assign(r, { fromPr: false }));
+  const rowsAt = (ref) => flagFiles(ref).flatMap((f) => parseFlags(show(ref, f) || "").map((r) => Object.assign(r, { file: f })));
+  const flags = rowsAt(MAIN).map((r) => Object.assign(r, { fromPr: false, ref: "main" }));
   const results = [];
   // Each run's two shares come from its own tables/outcomes.csv, read at the same place as its index row.
   const csvRows = (ref) => parseCsv(show(ref, "results/index.csv") || "").map((r) =>
@@ -621,7 +827,7 @@ function gather(opts) {
     const base = rec && rec.base;
     const baseRows = base ? rowsAt(base) : [];
     const baseRaw = new Set(baseRows.map((r) => r.raw)), baseNames = new Set(baseRows.map((r) => r.name));
-    for (const r of rowsAt(head)) if (!baseRaw.has(r.raw)) flags.push(Object.assign(r, { fromPr: true, pr: p.number, added: !baseNames.has(r.name) }));
+    for (const r of rowsAt(head)) if (!baseRaw.has(r.raw)) flags.push(Object.assign(r, { fromPr: true, pr: p.number, added: !baseNames.has(r.name), ref: p.head.ref }));
   }
 
   // GitHub's queue right now (Brief 024). null when it can't be read: the board says "Queue: unknown".
@@ -657,9 +863,10 @@ function gather(opts) {
     for (const rec of prs) { const v = verdicts.get(rec.number); if (v && v.state === "failure") { rec.waits = v.waits && v.waits.length ? v.waits : null; rec.waitsWhy = v.description; } }
   } catch (e) { /* left blank, never guessed */ }
 
-  // main broken (amendment 11, M6): the newest finished checks run on main failed. "since" is the brief whose merge
-  // started the run of failures (its releases file), else the commit.
-  let mainBroken = null;
+  // main broken (amendment 11, M6; Brief 044, F038-2): either the newest finished checks run on main failed ("since" is
+  // the brief whose merge started the run of failures, else the commit), or main's newest release run failed its release
+  // checks (its run folder's tables/checks.csv: the verdict that turns the lab run red).
+  let checksBroken = null;
   try {
     const runs = (api("actions/workflows/checks.yml/runs?branch=main&event=push&per_page=30").workflow_runs || []).filter((r) => r.status === "completed");
     if (runs.length && runs[0].conclusion === "failure") {
@@ -670,9 +877,12 @@ function gather(opts) {
         const added = git("diff-tree", "--no-commit-id", "--name-only", "--diff-filter=A", "-r", "-m", "--first-parent", first.head_sha, "--", "releases/").split("\n").map(SV.briefOfFile).filter(Boolean);
         if (added.length) since = added[0];
       } catch (e) { /* the commit, then */ }
-      mainBroken = { since, run: first.html_url };
+      checksBroken = { since, run: runs[0].html_url };
     }
-  } catch (e) { mainBroken = null; }
+  } catch (e) { checksBroken = null; }
+  let releaseBroken = null;
+  try { releaseBroken = latestReleaseChecks(parseCsv(show(MAIN, "results/index.csv") || ""), (f) => show(MAIN, f)); } catch (e) { releaseBroken = null; }
+  const mainBroken = brokenState(checksBroken, releaseBroken && !releaseBroken.passed ? releaseBroken : null);
 
   for (const p of prs) delete p.base;
   // Brief 037: the Trends tab, from every release run on main (never from a pull request's results).
@@ -712,5 +922,5 @@ function main() {
   process.stdout.write(`changed=${process.env.STATUS_FORCE === "true" || changed(old, json)}\n`);
 }
 
-module.exports = { labKeyLine, buildBoard, renderHtml, boardJson, pageData, changed, syncState, buildState, resultShares, resultLine, parseFlags, parseBrief, parseCsv, parseChat, briefFromTitle, nameFromTitle, cut, etTime, LIMITS };
+module.exports = { briefNumOf, briefFileOf, briefsFromRefs, addedBrief, nameFromSlug, firstSentence, flagHref, brainLabel, latestReleaseChecks, brokenState, needsYouRows, runTitle, runLine, releaseView, otherRuns, labKeyLine, buildBoard, renderHtml, boardJson, pageData, changed, syncState, buildState, resultShares, resultLine, parseFlags, parseBrief, parseCsv, parseChat, briefFromTitle, nameFromTitle, cut, etTime, LIMITS };
 if (require.main === module) main();
