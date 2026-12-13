@@ -202,4 +202,4 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
   - The Learn to play card's line counts only built lessons.
   - Lessons use the 5v5 Blitz format for the match name in the left panel on desktop; nothing records it.
 - **Flags closed / opened:** none closed. Opened in `flags/046.md`: F046-1 (player side, ASK), F046-2 (steady bar, ASK), F046-3 (Undo dimmed, ASK), F046-4 (`commandFor` argument, OPEN), F046-5 (v12-10 shows lesson 5, OPEN).
-- **Pull request:** PRLINK
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/147 (Draft). Play this build: https://productofdefiance.github.io/Flagfall/pr/147/
