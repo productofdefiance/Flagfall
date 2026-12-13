@@ -6,7 +6,7 @@
 | Chat name | FF Build 049 Turn Limit |
 | Lane | Rules (with Bot) |
 | Rule set | v3.13 (new) |
-| Date | 13 Dec 2026, about 8:00 am EST (chat FF Rules v4.02.00); amended about 9:20 am EST: the holder's two settings from Game 4 (item 2b) |
+| Date | 13 Dec 2026, about 8:00 am EST (chat FF Rules v4.02.00); amended about 8:15 am EST: the holder's two settings from Game 4 (item 2b) |
 | Goal | Build 2.7's order (level on the flag at the turn limit is a draw), teach the default brain what each ending is worth and to keep its holder on a threatened flag, fix F012-2-1 and F045-1, and add a random-play test |
 | Branch | Any branch your session may push to, started from `brief/049-turn-limit` |
 | Flags | Closes F012-2-1 (`flags/012-2.md`) and F045-1 (`flags/045.md`). Opens rows in `flags/049.md` |
