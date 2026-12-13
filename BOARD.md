@@ -1,4 +1,4 @@
-STATUS · updated 13 Dec 2026, 7:44 am ET
+STATUS · updated 13 Dec 2026, 7:57 am ET
 
 NEEDS YOU · 5
   1. F048-2 · 13 Dec · A release run that passes but whose results delivery pull… · https://github.com/productofdefiance/Flagfall/blob/claude/loving-gates-mnbjdc/flags/048.md#:~:text=F048%2D2
@@ -14,7 +14,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: 21 jobs waiting, oldest 17 min · lab using 7 of 20
+  Queue: 23 jobs waiting, oldest 11 min · lab using 8 of 20
   same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
@@ -44,7 +44,7 @@ BUILDS
     047 Night window · PR #144 · Draft · checks running · not reviewed
     048 Lab prep · PR #145 · Draft · checks running · not reviewed
   Ready to start
-    none
+    049 Turn limit
   Waiting
     none
   Merged (last 3)
@@ -60,5 +60,4 @@ CHATS
     FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec
   Closed (last 5)
     FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…
-    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…
 (cut to fit: the rest is on the status page)
