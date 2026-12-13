@@ -6,7 +6,7 @@
 | Chat name | FF Build 050 Banked Evade |
 | Lane | Rules (with Bot and UI) |
 | Rule set | v3.14 (new; candidate until the Editor locks it) |
-| Date | 13 Dec 2026, about 5:30 pm EST (chat FF Banked Evade v4.02.00) |
+| Date | 13 Dec 2026, about 5:15 pm EST (chat FF Banked Evade v4.02.00) |
 | Goal | Let a Light unit keep its Evade until the end of its side's turn, teach the bot to hold it when that pays, and measure what it does to Light squads before the Editor decides |
 | Branch | Any branch your session may push to, started from `brief/050-banked-evade` |
 | Flags | Opens rows in `flags/050.md` |
