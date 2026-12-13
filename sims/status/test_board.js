@@ -292,6 +292,56 @@ check("044: a flag dated the ISO way (2026-12-11) reads 11 Dec in BOARD.md's FLA
   check("F038-2: drives BOARD.md, the status line's Broken pill and Needs you row 1", /! main broken since v4\.01\.00 \(release checks failed\)/.test(bRel.text) && bRel.view.main.brokenKind === "release" &&
     bRel.view.needsYou.rows[0].kind === "broken" && bRel.view.needsYou.rows[0].title === "Main is broken" && /release checks/.test(require("./page.js").renderApp(B.boardJson(bRel, {}), {}).split('class="card needs"')[0]));
 }
+// 2b. Brief 048 (F044-4): a release run on main that failed or was cancelled before filing its results shows as Broken,
+// read from the lab workflow's runs (no folder in results/); a later pass clears it.
+{
+  const hist = [
+    { game: "v4.01.00", brief: "041", bump: "YY", sha: "s41" }, { game: "v4.01.00", brief: "044", bump: "none", sha: "s44" },
+    { game: "v4.01.01", brief: "042", bump: "ZZ", sha: "s42" }, { game: "v4.02.00", brief: "043", bump: "YY", sha: "s43" }];
+  const idx = [{ id: "2026-12-12_release_release-v4-01-00", version: "v4.01.00", kind: "release", path: "v4.01.00/b" },
+    { id: "2026-12-13_same-v4.01.01", version: "v4.01.01", kind: "same", path: "v4.01.00/b" }];
+  const labRun = (id, conclusion, at, extra) => Object.assign({ id, status: "completed", conclusion, event: "push", head_sha: "s43", created_at: at, html_url: `https://github.com/x/actions/runs/${id}` }, extra || {});
+  const all = () => true;
+  const passed = { version: "v4.01.00", passed: true, failed: [], href: "https://x/tree/main/results/v4.01.00/b" };
+
+  // Release passed: the newest lab run on main succeeded → not broken.
+  const okRuns = [labRun(7, "success", "2026-12-13T10:00:00Z"), labRun(6, "failure", "2026-12-13T09:00:00Z")];
+  check("F044-4: release passed (the newest lab run on main succeeded) → not broken", B.releaseRunFailed(okRuns, hist, idx, all) === null && B.brokenState(null, B.releaseBroken(passed, null)) === null);
+
+  // Release failed before filing: v4.02.00 has no folder and main's newest lab run failed.
+  const failRuns = [labRun(8, "failure", "2026-12-13T11:00:00Z"), labRun(7, "success", "2026-12-13T10:00:00Z"), labRun(9, "failure", "2026-12-13T12:00:00Z", { event: "pull_request" })];
+  const f = B.releaseRunFailed(failRuns, hist, idx, all);
+  check("F044-4: failed before filing → the unfiled version and a link to the failed run (pull request runs never count)", f && f.version === "v4.02.00" && f.prefiled && !f.cancelled && f.href === "https://github.com/x/actions/runs/8", JSON.stringify(f));
+  const bf = B.brokenState(null, B.releaseBroken(passed, f));
+  check("F044-4: …shown with 044's Broken row: kind release, the reason and the run link", bf && bf.kind === "release" && bf.since === "v4.02.00" &&
+    /v4\.02\.00's release run failed before filing its results\./.test(bf.reason) && bf.href === "https://github.com/x/actions/runs/8" && bf.linkText === "Open the failed run", JSON.stringify(bf));
+  const bb = B.buildBoard(Object.assign({}, facts, { mainBroken: bf }));
+  check("F044-4: …drives BOARD.md, the Broken pill and Needs you row 1", /! main broken since v4\.02\.00 \(release run failed\)/.test(bb.text) && bb.view.main.brokenKind === "release" &&
+    bb.view.needsYou.rows[0].kind === "broken" && /before filing/.test(bb.view.needsYou.rows[0].body) && bb.view.needsYou.rows[0].action.href === "https://github.com/x/actions/runs/8", bb.text.split("\n").filter((l) => /broken/.test(l)).join(" | "));
+  const both = B.brokenState({ since: "043", run: "https://x/runs/1" }, f);
+  check("F044-4: with failing checks too → both, both reasons, the checks link first", both.kind === "both" && /checks fail/.test(both.reason) && /before filing/.test(both.reason) &&
+    /checks and release run\)/.test(B.buildBoard(Object.assign({}, facts, { mainBroken: both })).text));
+
+  // Release cancelled before filing.
+  const c = B.releaseRunFailed([labRun(10, "cancelled", "2026-12-13T13:00:00Z"), labRun(11, "skipped", "2026-12-13T14:00:00Z", { event: "workflow_run" })], hist, idx, all);
+  const bc = B.brokenState(null, B.releaseBroken(passed, c));
+  check("F044-4: cancelled before filing → broken, \"was cancelled\" (a skipped run, never started, is not read)", c && c.cancelled && /v4\.02\.00's release run was cancelled before filing its results\./.test(bc.reason) &&
+    /\(release run cancelled\)/.test(B.buildBoard(Object.assign({}, facts, { mainBroken: bc })).text), JSON.stringify(bc));
+
+  // A later pass clears it: a newer lab run succeeds, or the version's run reaches results/ and passed.
+  const later = [labRun(12, "success", "2026-12-13T15:00:00Z"), ...failRuns];
+  check("F044-4: a later lab run that passes clears it", B.releaseRunFailed(later, hist, idx, all) === null);
+  const filedNow = idx.concat([{ id: "2026-12-13_release_release-v4-02-00", version: "v4.02.00", kind: "release", path: "v4.02.00/c" }]);
+  check("F044-4: the version's folder reaching results/ clears it (its own checks then decide, as in 044)", B.releaseRunFailed(failRuns, hist, filedNow, all) === null);
+  check("F044-4: a filed pass for the same or a newer version clears it", B.releaseBroken({ version: "v4.02.00", passed: true }, f) === null && B.releaseBroken({ version: "v4.03.00", passed: true }, f) === null);
+  check("F044-4: an older filed failure stays out of the way of a newer failed run; a newer filed failure wins", B.releaseBroken({ version: "v4.01.00", passed: false, failed: ["x"] }, f) === f &&
+    B.releaseBroken({ version: "v4.03.00", passed: false, failed: ["x"] }, f).version === "v4.03.00");
+
+  // Not a release run: a failed lab run when every version is filed, or one that started before the unfiled version merged.
+  const allFiled = filedNow;
+  check("F044-4: a failed lab run with every version filed (a study, not a release) is not a release failure", B.releaseRunFailed(failRuns, hist, allFiled, all) === null);
+  check("F044-4: a failed run that started before the unfiled version merged is not that version's release run", B.releaseRunFailed(failRuns, hist, idx, (a) => a !== "s43") === null);
+}
 // 3. Needs you: order, count, the empty state.
 {
   const nf = Object.assign({}, facts, {
