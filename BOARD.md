@@ -1,4 +1,4 @@
-STATUS · updated 13 Dec 2026, 6:41 am ET
+STATUS · updated 13 Dec 2026, 6:42 am ET
 
 NEEDS YOU · 3
   1. F043-3 · 12 Dec · Missing setting: Breakaway warm-ups still lapse, and cav.warmRide is a cliff, not a dial. · https://github.com/productofdefiance/Flagfall/blob/main/flags/043.md#:~:text=F043%2D3
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: clear · lab using 2 of 20
+  Queue: 9 jobs waiting, oldest 1 min · lab using 13 of 20
   same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
@@ -37,6 +37,7 @@ BUILDS
     none
   Ready to start
     046 Primer
+    047 Night window
   Waiting
     none
   Merged (last 3)
