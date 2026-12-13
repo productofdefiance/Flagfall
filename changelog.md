@@ -43,6 +43,12 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 40 — Brief 048 · Version tags and failed release runs (2026-12-14)
+
+Every published version of the game now has a tag on GitHub (vX.YY.ZZ), so any version can be fetched again exactly as it was: the repository's Tags page lists them, oldest v3.20.00 (where version counting started). Each new version is tagged when main is published; tags never move.
+
+The status board's "Main is broken" row now also shows a release run on main that failed or was cancelled before it could file its results, with a link to the failed run. It clears when a later run passes.
+
 ## No game version · Build 40 — Brief 047 · Night window (2026-12-13)
 
 The lab's full-machine night now runs from 7 pm to 4 am ET (was 11 pm to 7 am), and main's night checks start at 7:07 pm ET in winter (8:07 pm in summer time), so the queued lab runs start when the window opens. No game file changed: every match plays and replays exactly as before.
