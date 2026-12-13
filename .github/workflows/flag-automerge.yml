@@ -10,7 +10,9 @@
 name: flags merge themselves
 
 on:
-  pull_request:
+  # Brief 047: pull_request_target, so a pull request that edits this file can't run its own edited copy: GitHub runs
+  # main's. Safe because the job checks out only main (sims/status) and never the pull request's code.
+  pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
 
