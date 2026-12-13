@@ -1,4 +1,4 @@
-STATUS · updated 13 Dec 2026, 6:00 am ET
+STATUS · updated 13 Dec 2026, 6:04 am ET
 
 NEEDS YOU · 5
   1. F045-1 · 12 Dec · Five code comments in game files still point readers to app.js: board/watch.js… · https://github.com/productofdefiance/Flagfall/blob/main/flags/045.md#:~:text=F045%2D1
@@ -14,7 +14,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: 21 jobs waiting, oldest 0 min · lab using 13 of 20
+  Queue: 19 jobs waiting, oldest 5 min · lab using 15 of 20
   same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
   release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
