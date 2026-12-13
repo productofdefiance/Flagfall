@@ -1,0 +1,4 @@
+matchup,games,side_turns,pos_median,pos_p95,pos_worst,ms_median,ms_p95,ms_worst
+arcpair0-7,400,13387,298,2093,4823,17.8,285.3,1017
+arcpair0-9,400,12667,459,2834,8395,34.1,523.2,1724
+arcpair0-13,400,13629,919,4978,10473,100.9,1479.9,5261

@@ -28,6 +28,9 @@ for (const base of sets) {
 const mounted = (rs) => Object.values(rs.cards || {}).some((c) => c.mounted === true);
 for (const base of sets) if (mounted(base) && DEFAULT_BRAINS.brain11) for (const size of [9, 13])
   if (base.lineups && base.lineups[size]) runs.push({ base, label: `${base.id} ${size}v${size} brain11`, pick: () => "brain11", sizes: [size], games: 3 });
+// Brief 043: the same lines for Brain 12 (new lines; the Brain 11 lines above don't move).
+for (const base of sets) if (mounted(base) && DEFAULT_BRAINS.brain12) for (const size of [9, 13])
+  if (base.lineups && base.lineups[size]) runs.push({ base, label: `${base.id} ${size}v${size} brain12`, pick: () => "brain12", sizes: [size], games: 3 });
 for (const { base, label, pick, sizes, games: own } of runs) {
   const h = crypto.createHash("sha256"); let ends = {};
   for (let g = 0; g < (own || games); g++) {

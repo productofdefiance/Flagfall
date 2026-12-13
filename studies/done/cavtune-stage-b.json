@@ -1,0 +1,182 @@
+{
+ "id": "cavtune-stage-b",
+ "kind": "study",
+ "brief": "043",
+ "seed_name": "cavtune-b",
+ "question": "Brief 043 Stage B (items 5 to 8), v3.12, default lineups: Brain 12 (Brain 11 with arcPair 0 and trampleBrace 0) against Brain 11 head to head in all four formats, 2,000 games each (1,000 per side); the bar at 9v9 and 13v13 on the bar's deals (seed_as bar-9 and bar-13 under seed_name cavtune-b), Brain 12 against Brain 12 untaught beside Brain 11 against Brain 11 untaught, 2,000 games each; the baseline table, Brain 12 mirrors beside Brain 11 mirrors on the same deals, 1,000 games per format (holder KO, pull KO, TKO, tiebreak win, draw, turn limit, pulls, average turn, first mover's share); bot turn time (sideturn); warm-ups per special, fort deaths and ride-overs. Rule for the default: Brain 12 loses to Brain 11 beyond 2 SE in no format and improves the 13v13 bar, the 9v9 bar, 5v5 turn-limit share or fort deaths.",
+ "tags": [
+  "brain12",
+  "brain11",
+  "cavalry",
+  "bar",
+  "baseline",
+  "v3.12",
+  "brief043",
+  "stage-b",
+  "brain-change"
+ ],
+ "measures": [
+  "warmups",
+  "cavalry",
+  "rideovers",
+  "fort_deaths"
+ ],
+ "matchups": [
+  {
+   "name": "h2h-5",
+   "a": "brain12",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "blitz5",
+   "mix": "default",
+   "games": 2000
+  },
+  {
+   "name": "h2h-7",
+   "a": "brain12",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "std7",
+   "mix": "default",
+   "games": 2000
+  },
+  {
+   "name": "h2h-9",
+   "a": "brain12",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 2000
+  },
+  {
+   "name": "h2h-13",
+   "a": "brain12",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 2000
+  },
+  {
+   "name": "bar-9-brain12",
+   "a": "brain12",
+   "b": "brain12:taught=0",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 2000,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "bar-9-brain11",
+   "a": "brain11",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 2000,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "bar-13-brain12",
+   "a": "brain12",
+   "b": "brain12:taught=0",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 2000,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "bar-13-brain11",
+   "a": "brain11",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 2000,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "mirror-5-brain12",
+   "a": "brain12",
+   "b": "brain12",
+   "rules": "v3.12",
+   "format": "blitz5",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "mirror-5"
+  },
+  {
+   "name": "mirror-5-brain11",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "blitz5",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "mirror-5"
+  },
+  {
+   "name": "mirror-7-brain12",
+   "a": "brain12",
+   "b": "brain12",
+   "rules": "v3.12",
+   "format": "std7",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "mirror-7"
+  },
+  {
+   "name": "mirror-7-brain11",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "std7",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "mirror-7"
+  },
+  {
+   "name": "mirror-9-brain12",
+   "a": "brain12",
+   "b": "brain12",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "mirror-9"
+  },
+  {
+   "name": "mirror-9-brain11",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "mirror-9"
+  },
+  {
+   "name": "mirror-13-brain12",
+   "a": "brain12",
+   "b": "brain12",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "mirror-13"
+  },
+  {
+   "name": "mirror-13-brain11",
+   "a": "brain11",
+   "b": "brain11",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "mirror-13"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "cavtune-bar-screen",
+ "seed_name": "cavalry-bar",
+ "kind": "screen",
+ "brief": "043",
+ "question": "Brief 043 Stage A 1 and 2 (F012-3, F012-7), the bar: cav.trampleBrace 0, 0.25 (Brain 11: 0.5) and cav.warmRide 0.5, 0.75, 1 (Brain 11: 0), each alone, against the untaught side (brain11:taught=0) on the bar's own deals (cavalry-bar, the first 400 of bar-9 and bar-13), v3.12, default lineups, 400 games (200 per side), with Brain 11 itself on the same deals. Pass as 012's bar: more than 2 standard errors above 50% of decisive games. Rider warm-ups lapsed per game (warmups, cavalry). A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brain11",
+  "cavalry",
+  "bar",
+  "v3.12",
+  "f012-3",
+  "f012-7",
+  "brief043",
+  "stage-a"
+ ],
+ "measures": [
+  "warmups",
+  "cavalry",
+  "rideovers",
+  "fort_deaths"
+ ],
+ "matchups": [
+  {
+   "name": "bar-9",
+   "a": "brain11",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "tb0-bar-9",
+   "a": "brain11:trampleBrace=0",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "tb025-bar-9",
+   "a": "brain11:trampleBrace=0.25",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "wr05-bar-9",
+   "a": "brain11:warmRide=0.5",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "wr075-bar-9",
+   "a": "brain11:warmRide=0.75",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "wr1-bar-9",
+   "a": "brain11:warmRide=1",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "bar-13",
+   "a": "brain11",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "tb0-bar-13",
+   "a": "brain11:trampleBrace=0",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "tb025-bar-13",
+   "a": "brain11:trampleBrace=0.25",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "wr05-bar-13",
+   "a": "brain11:warmRide=0.5",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "wr075-bar-13",
+   "a": "brain11:warmRide=0.75",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "wr1-bar-13",
+   "a": "brain11:warmRide=1",
+   "b": "brain11:taught=0",
+   "rules": "v3.12",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-13"
+  }
+ ]
+}

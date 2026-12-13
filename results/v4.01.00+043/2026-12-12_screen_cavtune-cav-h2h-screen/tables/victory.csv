@@ -1,0 +1,11 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+tb0-h2h-9,400,ended_earlier:364 level:5 S:18 N:13,0,0,5,0,65,90,5,15,25,25,0,0,90,65,ended_earlier:364 level:5 N:18 S:13,0,155,clock_win:31,433,295,267,97,364,2762,4625
+tb025-h2h-9,400,ended_earlier:365 level:8 N:13 S:14,0,0,0,0,65,70,5,19,40,40,0,0,70,65,ended_earlier:365 level:8 S:13 N:14,0,135,clock_win:27,436,294,271,94,365,2762,4625
+wr05-h2h-9,400,ended_earlier:366 level:8 S:12 N:14,0,0,0,0,70,60,0,25,40,40,0,0,60,70,ended_earlier:366 level:8 N:12 S:14,0,130,clock_win:26,412,320,241,125,366,2762,4632
+wr075-h2h-9,400,S:19 level:5 ended_earlier:359 N:17,0,0,0,0,85,95,0,0,25,25,0,0,95,85,N:19 level:5 ended_earlier:359 S:17,0,180,clock_win:36,419,299,254,105,359,2762,4614
+wr1-h2h-9,400,ended_earlier:359 level:5 N:16 S:20,0,0,0,0,80,100,4,0,25,25,0,0,100,80,ended_earlier:359 level:5 S:16 N:20,0,180,clock_win:36,409,309,241,118,359,2762,4615.5
+tb0-h2h-13,400,ended_earlier:378 S:9 N:6 level:7,0,1,1,10,35,40,0,0,35,35,0,0,40,35,ended_earlier:378 N:9 S:6 level:7,0,75,clock_win:14 lost:1,371,385,180,198,378,3703,6068.5
+tb025-h2h-13,400,ended_earlier:377 level:9 S:9 N:5,0,1,1,0,30,40,0,3,45,45,0,0,40,30,ended_earlier:377 level:9 N:9 S:5,0,70,clock_win:13 lost:1,381,373,193,184,377,3703,6068.5
+wr05-h2h-13,400,ended_earlier:377 level:8 N:6 S:9,0,1,1,0,35,40,4,3,40,40,0,0,40,35,ended_earlier:377 level:8 S:6 N:9,0,75,clock_win:14 lost:1,388,366,202,175,377,3703,6068.5
+wr075-h2h-13,400,ended_earlier:383 level:10 N:2 S:5,0,0,0,0,10,25,7,3,50,50,0,0,25,10,ended_earlier:383 level:10 S:2 N:5,0,35,clock_win:7,440,326,262,121,383,3703,6011
+wr1-h2h-13,400,ended_earlier:371 N:8 S:10 level:11,0,0,0,0,40,50,4,7,55,55,1,0,50,40,ended_earlier:371 S:8 N:10 level:11,0,90,clock_win:18,439,303,270,101,371,3703,6013
