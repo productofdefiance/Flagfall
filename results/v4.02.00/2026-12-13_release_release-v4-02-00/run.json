@@ -1,0 +1,82 @@
+{
+ "id": "2026-12-13_release_release-v4-02-00",
+ "kind": "release",
+ "version": "v4.02.00",
+ "build": 40,
+ "commit": "49c4fbdadf61e91731b86003ab032fa720b5ce97",
+ "brief": null,
+ "question": "v4.02.00's final exam: how do games end with the default brain (Brain 12 (Cavalry tuning)) against itself, newest rule set v3.12, 1,000 games per format?",
+ "tags": [
+  "release",
+  "brain12",
+  "v3.12"
+ ],
+ "trigger": "day",
+ "started": "2026-12-13T10:59:30.000Z",
+ "finished": "2026-12-13T13:16:06.609Z",
+ "games": 4000,
+ "seed_from": "tests/rng.js lab:release-v4-02-00:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "5v5",
+    "a": "brain12",
+    "b": "brain12",
+    "rules": "v3.12",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "7v7",
+    "a": "brain12",
+    "b": "brain12",
+    "rules": "v3.12",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "9v9",
+    "a": "brain12",
+    "b": "brain12",
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000
+   },
+   {
+    "name": "13v13",
+    "a": "brain12",
+    "b": "brain12",
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 1000
+   }
+  ],
+  "measures": [
+   "play",
+   "evade",
+   "light",
+   "clock",
+   "cavalry"
+  ]
+ },
+ "failed": null,
+ "extra": {
+  "extra": {
+   "previous_version": null,
+   "game_key": "dd400d903f05b26a",
+   "why": "v4.02.00 has no release run yet"
+  },
+  "previous_version": null,
+  "game_key": "dd400d903f05b26a",
+  "why": "v4.02.00 has no release run yet"
+ },
+ "answer": "5v5: mirror, 26.2% ended on the turn limit, A/B 501–483; 7v7: mirror, 16.0% ended on the turn limit, A/B 508–480; 9v9: mirror, 9.3% ended on the turn limit, A/B 498–498; 13v13: mirror, 6.9% ended on the turn limit, A/B 488–504."
+}
