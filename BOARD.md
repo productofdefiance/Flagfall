@@ -1,17 +1,16 @@
-STATUS · updated 13 Dec 2026, 2:28 pm ET
+STATUS · updated 13 Dec 2026, 5:03 pm ET
 
-NEEDS YOU · 2
+NEEDS YOU · 1
   1. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/147/
-  2. Review 048 Lab prep · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/145/
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12
-  Building: 046 → YY · would be v4.03.00 if merged next; 048 → none · no version
+  Building: 046 → YY · would be v4.03.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: clear
+  Queue: clear · lab using 1 of 20
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec
   study v4.01.00+043 · 5v5 27.3% · 7v7 15.7% on the turn limit · 12 Dec
   screen v4.01.00+043 · 4 matchups, 1,600 games · 12 Dec
@@ -39,15 +38,14 @@ FLAGS (open, newest first)
 BUILDS
   Building
     046 Primer · PR #147 · Ready · checks pass · not reviewed
-    048 Lab prep · PR #145 · Ready · checks pass · not reviewed
   Ready to start
     049 Turn limit
   Waiting
     none
   Merged (last 3)
+    048 Lab prep · 13 Dec
     047 Night window · 13 Dec
     043 Cavalry tuning · v4.02.00 · 13 Dec
-    045 App split · v4.01.02 · 12 Dec
 
 CHATS
   Open
