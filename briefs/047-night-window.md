@@ -69,4 +69,4 @@ The three new values, the files changed, the test cases changed, and whether the
   - The night checks' results pull request title uses the UTC date, so from now on it reads the next day's date (a 7:07 pm 13 Dec run is titled 14 Dec). The results themselves are filed under the ET date. Cosmetic; left alone under the freeze.
   - `sims/status/test_board.js` keeps a sample run time of 08:07 UTC: it tests how a time is shown, not the schedule.
 - **Flags closed / opened:** none.
-- **Pull request:** branch `claude/happy-darwin-jozdio`; link below once opened.
+- **Pull request:** #144 (https://github.com/productofdefiance/Flagfall/pull/144), branch `claude/happy-darwin-jozdio`.
