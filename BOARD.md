@@ -14,11 +14,16 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: 7 jobs waiting, oldest 29 min · lab using 6 of 20
-  same v4.01.02 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
-  same v4.01.01 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
-  release v4.01.00 · 5v5 31.9% · 7v7 16.8% on the turn limit · 12 Dec
-  nightly v4.01.01 · 5v5 45.0% · 7v7 20.0% on the turn limit · 12 Dec
+  Queue: 15 jobs waiting, oldest 30 min · lab using 5 of 20
+  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec
+  study v4.01.00+043 · 5v5 27.3% · 7v7 15.7% on the turn limit · 12 Dec
+  screen v4.01.00+043 · 4 matchups, 1,600 games · 12 Dec
+  screen v4.01.00+043 · 5v5 31.3% · 7v7 17.8% on the turn limit · 12 Dec
+  screen v4.01.00+043 · 10 matchups, 4,000 games · 12 Dec
+  screen v4.01.00+043 · 12 matchups, 4,800 games · 12 Dec
+  screen v4.01.00+043 · 7v7 16.5% on the turn limit · 12 Dec
+  screen v4.01.00+043 · 5v5 28.3% on the turn limit · 12 Dec
+  +4 more in results/INDEX.md
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under
@@ -41,7 +46,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     046 Primer · PR #147 · Draft · checks pass · not reviewed
-    048 Lab prep · PR #145 · Draft · checks pass · not reviewed
+    048 Lab prep · PR #145 · Ready · checks running · not reviewed
   Ready to start
     049 Turn limit
   Waiting
@@ -58,6 +63,4 @@ CHATS
     FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec
     FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec
   Closed (last 5)
-    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…
-    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…
 (cut to fit: the rest is on the status page)
