@@ -18,9 +18,10 @@ const busy = { checksWaiting: 6, othersRunning: 0, labRuns: 0, recentPushes: 0 }
 const d = (o) => C.decide(Object.assign({ event: "pull_request", now: DAY, biggestMatchup: 200, busy: quiet }, o));
 
 ok(d({ event: "workflow_run" }).share === 20 && d({ event: "workflow_run" }).mode === "night", "night: the nightly chain takes all of N, even at 1 pm");
-ok(d({ now: "2026-11-21T04:30:00Z" }).share === 20, "night: a run starting at 11:30 pm ET takes all of N");
-ok(d({ now: "2026-11-20T11:30:00Z", busy }).share === 20, "night: a run starting at 6:30 am ET takes all of N, busy or not");
-ok(d({ now: "2026-11-20T12:30:00Z", busy }).share === 10, "7:30 am ET is day");
+ok(d({ now: "2026-11-21T00:30:00Z" }).share === 20, "night: a run starting at 7:30 pm ET takes all of N");
+ok(d({ now: "2026-11-20T08:30:00Z", busy }).share === 20, "night: a run starting at 3:30 am ET takes all of N, busy or not");
+ok(d({ now: "2026-11-20T09:30:00Z", busy }).share === 10, "4:30 am ET is day");
+ok(d({ now: "2026-11-20T23:59:00Z", busy }).share === 10, "6:59 pm ET is day");
 ok(d({}).share === 15 && d({}).mode === "quiet", "day, quiet: N minus the reserve of 5 for checks");
 ok(d({ busy }).share === 10 && d({ busy }).mode === "busy", "day, busy: half of N");
 ok(d({ busy: { checksWaiting: 0, othersRunning: 0, labRuns: 1, recentPushes: 0 } }).share === 10, "another lab run counts as busy");
@@ -39,9 +40,14 @@ ok(rel.playParallel + rel.releaseParallel === 20 && rel.releaseParallel === 5, "
 ok(d({ biggestMatchup: 200 }).waves === 1 && d({ event: "workflow_run", biggestMatchup: 1000 }).waves === 1 && d({ rush: true, biggestMatchup: 1000 }).waves === 1, "small runs, night runs and rush play in one go");
 ok(d({ biggestMatchup: 1000 }).waves === 2, "a big daytime run plays in waves even when quiet (the next wave may give way)");
 // Night window in US Eastern across the daylight-saving change (it ended 1 Nov 2026).
-ok(C.etHour("2026-10-31T03:30:00Z") === 23 && C.isNight("2026-10-31T03:30:00Z", C.SETTINGS), "summer time: 03:30 UTC is 11:30 pm ET (night)");
-ok(C.etHour("2026-11-03T03:30:00Z") === 22 && !C.isNight("2026-11-03T03:30:00Z", C.SETTINGS), "winter time: 03:30 UTC is 10:30 pm ET (day)");
-ok(C.isNight("2026-11-03T04:30:00Z", C.SETTINGS) && !C.isNight("2026-11-03T12:30:00Z", C.SETTINGS) && C.isNight("2026-11-03T11:59:00Z", C.SETTINGS), "winter time: 11:30 pm and 6:59 am ET are night, 7:30 am is day");
+// Brief 047: the window is 7 pm to 4 am ET.
+ok(C.etHour("2026-10-31T08:30:00Z") === 4 && !C.isNight("2026-10-31T08:30:00Z", C.SETTINGS), "summer time: 08:30 UTC is 4:30 am ET (day)");
+ok(C.etHour("2026-11-03T08:30:00Z") === 3 && C.isNight("2026-11-03T08:30:00Z", C.SETTINGS), "winter time: 08:30 UTC is 3:30 am ET (night)");
+ok(C.etHour("2026-10-30T23:30:00Z") === 19 && C.isNight("2026-10-30T23:30:00Z", C.SETTINGS), "summer time: 23:30 UTC is 7:30 pm ET (night)");
+ok(C.etHour("2026-11-03T23:30:00Z") === 18 && !C.isNight("2026-11-03T23:30:00Z", C.SETTINGS), "winter time: 23:30 UTC is 6:30 pm ET (day)");
+ok(C.isNight("2026-11-04T00:30:00Z", C.SETTINGS) && C.isNight("2026-11-04T08:59:00Z", C.SETTINGS) && !C.isNight("2026-11-04T09:30:00Z", C.SETTINGS) && !C.isNight("2026-11-03T23:59:00Z", C.SETTINGS), "winter time: 7:30 pm and 3:59 am ET are night, 4:30 am and 6:59 pm are day");
+ok(C.isNight("2026-07-01T23:30:00Z", C.SETTINGS) && C.isNight("2026-07-01T07:59:00Z", C.SETTINGS) && !C.isNight("2026-07-01T08:30:00Z", C.SETTINGS) && !C.isNight("2026-07-01T22:59:00Z", C.SETTINGS), "summer time: 7:30 pm and 3:59 am ET are night, 4:30 am and 6:59 pm are day");
+ok(C.isNight("2026-11-04T00:07:00Z", C.SETTINGS) && C.isNight("2026-07-02T00:07:00Z", C.SETTINGS), "the night checks' start (00:07 UTC) falls inside the window, winter and summer");
 // Waves.
 const [a1, a2] = C.waveParts(20, 2);
 ok(a1.length === 10 && a2.length === 10 && a1.concat(a2).join() === Array.from({ length: 20 }, (_, i) => i).join(), "20 parts in two waves of 10, every part once");

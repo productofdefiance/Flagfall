@@ -27,9 +27,10 @@ check("a flag-only pull request that later gains another file has its auto-merge
 
 // The workflow itself: auto-merge only (never a direct merge), the lab's method and key, the guard, no Draft.
 const wf = fs.readFileSync(path.join(__dirname, "..", "..", ".github", "workflows", "flag-automerge.yml"), "utf8");
-check("the workflow runs on opened, synchronize, reopened and ready_for_review into main", /pull_request:\s*\n\s*types: \[opened, synchronize, reopened, ready_for_review\]\s*\n\s*branches: \[main\]/.test(wf));
+check("the workflow runs on opened, synchronize, reopened and ready_for_review into main, as main's copy (pull_request_target, Brief 047)", /\non:[\s\S]*?\n  pull_request_target:\s*\n\s*types: \[opened, synchronize, reopened, ready_for_review\]\s*\n\s*branches: \[main\]/.test(wf));
 check("the workflow turns on auto-merge with the lab's method (squash) and never merges directly", /gh pr merge "\$PR" --repo "\$GITHUB_REPOSITORY" --auto --squash/.test(wf) && !/gh pr merge(?![^\n]*--(auto|disable-auto))/.test(wf) && !/--admin/.test(wf));
 check("the workflow uses the lab's key where it has one", /GH_TOKEN: \$\{\{ secrets\.LAB_TOKEN \|\| github\.token \}\}/.test(wf));
+check("the workflow never runs the pull request's own copy of itself (no plain pull_request event, Brief 047)", !/^  pull_request:/m.test(wf));
 check("the workflow skips a Draft and a fork before anything runs", /github\.event\.pull_request\.draft == false/.test(wf) && /head\.repo\.full_name == github\.repository/.test(wf));
 check("the workflow runs main's guard, never the pull request's own copy", /ref: main/.test(wf) && /node sims\/status\/flag_guard\.js/.test(wf));
 
