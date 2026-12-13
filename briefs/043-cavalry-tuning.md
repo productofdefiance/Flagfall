@@ -127,11 +127,171 @@ On your phone, against the bot (the default after merge):
 *Filled in by Claude Code.*
 
 - **What's in:**
-- **Anything beyond the brief, and why:**
+  - Four new brain settings on Brain 11, each at a value that plays exactly as before: `cav.warmRide` 0, `model.arcPair` 0.5, `model.fortBrace` 0, `model.fortGuard` 0.
+  - **Brain 12 (Cavalry tuning)**: Brain 11 with `model.arcPair` 0 and `cav.trampleBrace` 0, one value per setting for every format. It is now **the default opponent** (`DEFAULT_OPPONENT = "brain12"`), because the rule for the default holds (below). `releases/043.json`: YY, brain `brain12`.
+  - Lab measures: `warmups` (warm-ups per special), `fort_deaths`, `rideovers` (count, braced, removed; no Stamina column after the amendment).
+  - The Pursuit probe runs through a lab order (`set { "game.pursuitDamagePct": 0 }`), with no engine change, and is tested.
+  - The Breakaway probe was dropped per the amendment.
+  - Branch: `claude/optimistic-dijkstra-no6ziq`, started from `brief/043-cavalry-tuning`.
+- **Anything beyond the brief, and why:** one extra screen (`cavtune-arcpair-sizes-screen`, Brain 11 with arcPair 0 against Brain 11 at 7v7, 9v9 and 13v13). Stage A screened arcPair only at 5v5, and the brief asks for one value for every format.
 - **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
+  - Local, Brain 12 build: `test_brain12` 82/0, the quick brains and rules tests (51) pass, `test_watch` 51/0, `test_groundwork` 287/0, `board_check` 11 games with 0 different, `self_test` 35/0, `waits-on` OK.
+  - After making Brain 12 the default: `test_brain8`, `test_brain10`, `test_brain11`, `test_brain12` and `test_botline` (results in the PR's checks).
+  - `regress_engine.js 2 all` against the board from before the change: all 244 existing lines are identical, and 20 new Brain 12 lines were added. The default change moves no hash, since `regress_engine` names its brains.
+  - `brainhash.js`: Brains 1 to 11 unchanged.
+  - Browser tests (`test_botworker` and the like) were not run in the session; they run on GitHub's checks.
+  - Sample hashes:
+
+    | Line | Brain 11 | Brain 12 |
+    |---|---|---|
+    | v3.11 (5/7) | 292defb61f6a4c35 | 292defb61f6a4c35 (equal) |
+    | v3.12 (5/7) | d017b7f1349b373c | 038311a04af0d608 |
+    | v3.11 9v9 | 85ad3d7e7ec1c2ae | 5901725c37fb9839 |
+    | v3.11 13v13 | dc21fd7ecece7997 | f8d014b884a03d21 |
+    | v3.12 9v9 | f0cdbe07971aba2b | fddff0fcfaa86be3 |
+    | v3.12 13v13 | 2b6e2cb3ce54e601 | c3dc5092257b2135 |
+  - The lab release check (64 checks) passed on 17b981f. The release run for the new default runs on this push.
+- **Baseline table (rule changes only):** no rule changed. As item 7 asks, this is the brain change, with Brain 12 mirrors beside Brain 11 mirrors on the same 1,000 deals per format (`results/v4.01.00+043/2026-12-12_study_cavtune-stage-b`). A, B and tiebreak counts are games; "Share" is the first mover's share of decisive games.
+
+  | Format | Brain | A / B finishes | A / B tiebreak | Draws | Holder KO | Pull KO | TKO | Turn limit | Games with a pull | Avg turn | Share |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | 5v5 | **12** | 362 / 365 | 128 / 126 | 19 | 71.7% | 0.1% | 0.9% | **27.3%** | 0.2% | 14.66 | 37.7% |
+  | 5v5 | 11 | 332 / 344 | 152 / 147 | 25 | 66.3% | 0.1% | 1.2% | 32.4% | 0.2% | 15.59 | 42.3% |
+  | 7v7 | **12** | 436 / 407 | 72 / 75 | 10 | 81.7% | 0.1% | 2.5% | 15.7% | 0.1% | 16.80 | 49.4% |
+  | 7v7 | 11 | 432 / 417 | 72 / 72 | 7 | 82.7% | 0.3% | 1.9% | 15.1% | 0.3% | 16.60 | 47.7% |
+  | 9v9 | **12** | 444 / 463 | 38 / 50 | 5 | 87.2% | 0.0% | 3.5% | 9.3% | 0.0% | 16.28 | 47.7% |
+  | 9v9 | 11 | 439 / 462 | 43 / 45 | 11 | 86.5% | 0.2% | 3.4% | 9.9% | 0.2% | 16.61 | 45.8% |
+  | 13v13 | **12** | 465 / 471 | 29 / 27 | 8 | 91.7% | 0.5% | 1.4% | 6.4% | 0.6% | 17.49 | 28.7% |
+  | 13v13 | 11 | 455 / 481 | 31 / 28 | 5 | 91.3% | 0.5% | 1.8% | 6.4% | 0.8% | 17.32 | 30.2% |
+
+  Only one gap is beyond the noise: at 5v5 the turn-limit share falls 5.1 points (about 2.5 SE) and holder KOs rise 5.4 points. Every other line moves under 2 points. The 5v5 first mover's share (37.7% against 42.3%) moves 4.6 points, at the edge of the noise on about 700 decisive games. It is likely, not isolated.
+
+- **Bot minimum (met / not met, with numbers):** met; this build is the bot.
+
+  **Stage A** (screens, 400 games = 200 per side, v3.12, default lineups, same deals across values):
+
+  **1. `cav.trampleBrace`**
+
+  | Value | 9v9 bar | 9v9 head to head vs Brain 11 | 13v13 bar | 13v13 head to head |
+  |---|---|---|---|---|
+  | 0.5 (Brain 11) | 51.6%: 182–171, tb 27–20 | — | 51.1%: 192–184, tb 9–12, d 3 | — |
+  | 0.25 | 51.3% | 55.9% | 50.1% | 51.2% |
+  | **0** | **55.5% (+2.1 SE)**: 196–157, tb 27–18, d 2 | **55.8% (+2.2)**: 203–161, tb 23–10, d 3 | 49.5% | 50.0% |
+
+  Chosen 0: it was the only value to pass the 9v9 bar and win 9v9 head to head. 13v13 was flat for every value, so there is no format split and no ASK. **Stage B did not confirm the 9v9 gain:** the bar is 52.0% and head to head 49.5%, both noise. The screen's +5 was likely luck of 400 games. What 0 measurably does is brace less: braces by all units, both sides, per 9v9 mirror game fell from 5.9 to 4.4. The setting touches only Heavy Cavalry, so this is likely the HC bracing for Trample. Tramples fell from 38 to 16 per 1,000 games, and no result moved.
+
+  **2. `cav.warmRide`** (9v9 bar; Breakaway warmed / fired / lapsed per game, side A)
+
+  | Value | 9v9 bar | 9v9 h2h | 13v13 bar | Breakaway, 9v9 bar |
+  |---|---|---|---|---|
+  | 0 (Brain 11) | 51.6% | — | 51.1% | 0.88 / 0.52 / 0.29 (33%) |
+  | 0.5 | 50.3% | 50.8% | 51.2% | 0.88 / 0.52 / 0.30 |
+  | 0.75 | 48.9% | 49.6% | 52.8% | 0.20 / 0.13 / 0.02 |
+  | 1 | **43.1% (−2.6 SE)** | 48.2% | 49.1% | 0.24 / 0.12 / 0.02 |
+
+  Chosen 0 (off). At 0.5 nothing changes. 0.75 and 1 cut lapses only by firing three quarters fewer Breakaways, which the brief rules out, and 1 loses the 9v9 bar. See F043-3.
+
+  **3. `model.arcPair`** (5v5, F041-1's 400 deals; v3.11 on the same deals: 31.0% turn limit)
+
+  | Value | Turn limit | Mirror finishes / tiebreak / draws | Arc Hit warmed / fired / lapsed per game | h2h vs Brain 11 |
+  |---|---|---|---|---|
+  | 0.5 (Brain 11) | 36.8% | 253 / 140 / 7 | 0.27 / 0.12 / 0.14 | — |
+  | 0.25 | 31.3% | 275 / 119 / 6 | 0.23 / 0.12 / 0.11 | 47.6% (−0.8 SE) |
+  | **0** | **28.3%** | 287 / 107 / 6 | 0.24 / 0.14 / 0.10 | 48.3% (−0.6 SE) |
+
+  Chosen 0: the turn-limit share falls 8.5 points, below v3.11, and Stage B confirms 5.1 points of that at 1,000 games. The extra screen of arcPair 0 alone against Brain 11 (400 games each) gave 7v7 45.4% (−2.2 SE on decisive games), 9v9 55.5% and 13v13 46.4%. Brain 12 against Brain 11 at 2,000 games, which includes arcPair 0, gave 7v7 49.6% (−0.7 SE) and 13v13 49.5% (−0.5 SE). So the 7v7 dip did not hold, and one value fits every format.
+
+  **4. Fort defence** (5v5 and 7v7 head to head vs Brain 11): no value changes a result. The 5v5 games are identical, and at 7v7 one game differs. At `fortBrace` 2 the holder braces, but it dies on the flag just as often (0.35 per game), only braced. Chosen 0 and 0. With nothing to pick there was no best pair and no 9v9/13v13 check, so a word on the foot keeper does not apply. See F043-2.
+
+  **Stage B** (overnight; head to head and the bar at 2,000 games = 1,000 per side; mirrors 1,000; v3.12, default lineups). Each row gives A's share of all games, the decisive share's SE from even, then finishes A–B, tiebreak wins A–B and draws.
+  - **Brain 12 against Brain 11:**
+    - 5v5: 52.0% (+0.7 SE): 721–694, tb 305–250, d 30.
+    - 7v7: 49.6% (−0.7): 854–885, tb 124–110, d 27.
+    - 9v9: 49.5% (0.0): 896–897, tb 88–109, d 10.
+    - 13v13: 49.5% (−0.5): 920–943, tb 64–59, d 14.
+    - **No format loses beyond 2 SE.**
+  - **The bar** (the brain against itself untaught):
+    - 9v9: Brain 12 52.0% (+1.9 SE): 934–855, tb 101–99, d 11. Brain 11 50.9% (+0.9): 923–884, tb 90–94, d 9.
+    - 13v13: Brain 12 50.9% (+1.1): 953–906, tb 56–69, d 16. Brain 11 49.5% (−0.2): 926–934, tb 57–71, d 12.
+    - Both gaps are about 1 to 1.5 points: noise. **Neither brain passes the bar at 2 SE, at either size.**
+  - **Rule for the default: holds.**
+    - Brain 12 loses beyond 2 SE in no format.
+    - It improves 5v5 turn-limit share: 32.4% → 27.3% in mirrors on the same deals, 5.1 points (about 2.5 SE), repeating Stage A's 8.5 points.
+    - The bars and fort deaths do not improve (below).
+    - The result is not mixed: nothing is worse beyond the noise in any format. So Brain 12 is the default.
+    - The only proven gain is fewer 5v5 stalemates. trampleBrace 0 earned nothing measurable at 1,000 games and costs nothing either.
+  - **Fort deaths** (holder removed on its own flag; both sides per 1,000 mirror games; braced / open):
+
+    | Format | Brain 12 | Brain 11 |
+    |---|---|---|
+    | 5v5 | 717 (4 / 713) | 663 (2 / 661) |
+    | 7v7 | 817 (7 / 810) | 827 (6 / 821) |
+    | 9v9 | 872 (13 / 859) | 865 (13 / 852) |
+    | 13v13 | 917 (11 / 906) | 913 (9 / 904) |
+
+    Nearly every holder KO is a fort death, and the holder has no friend within 2 hexes in 88% of them at 5v5 and 99% at 7v7, 9v9 and 13v13. Fort deaths rise at 5v5 only because fewer games reach the turn limit; there is no change per decisive game.
+  - **Warm-ups per special** (per side per game, mirrors; warmed / fired / lapsed, lapsed share):
+
+    | Format | Special | Brain 12 | Brain 11 |
+    |---|---|---|---|
+    | 5v5 | Arc Hit | 0.18 / 0.10 / 0.07 (41%) | 0.21 / 0.10 / 0.11 (51%) |
+    | 5v5 | Pick Off | 0.64 / 0.37 / 0.03 (5%) | 0.64 / 0.37 / 0.03 (5%) |
+    | 5v5 | Arrow Storm | 0.60 / 0.55 / 0.05 (8%) | 0.60 / 0.55 / 0.05 (8%) |
+    | 7v7 | Arc Hit | 0.22 / 0.10 / 0.07 (32%) | 0.26 / 0.12 / 0.10 (38%) |
+    | 7v7 | Pick Off | 0.69 / 0.40 / 0.09 (13%) | 0.69 / 0.39 / 0.09 (14%) |
+    | 7v7 | Bullseye | 0.97 / 0.68 / 0.10 (10%) | 0.97 / 0.67 / 0.10 (10%) |
+    | 7v7 | Arrow Storm | 0.86 / 0.67 / 0.16 (19%) | 0.85 / 0.67 / 0.16 (19%) |
+    | 7v7 | Javelin | 1.02 / 0.74 / 0.10 (10%) | 1.02 / 0.74 / 0.10 (10%) |
+    | 9v9 | Bullseye | 1.03 / 0.71 / 0.15 (15%) | 1.00 / 0.72 / 0.13 (13%) |
+    | 9v9 | Arrow Storm | 0.85 / 0.58 / 0.14 (16%) | 0.82 / 0.56 / 0.14 (17%) |
+    | 9v9 | Javelin | 0.94 / 0.64 / 0.17 (18%) | 0.96 / 0.61 / 0.20 (20%) |
+    | 9v9 | Charge | 1.24 / 0.56 / 0.64 (52%) | 1.26 / 0.59 / 0.64 (50%) |
+    | 9v9 | Breakaway | 0.83 / 0.51 / 0.27 (33%) | 0.87 / 0.51 / 0.31 (35%) |
+    | 13v13 | Arc Hit | 0.28 / 0.15 / 0.07 (27%) | 0.32 / 0.16 / 0.10 (31%) |
+    | 13v13 | Pick Off | 1.31 / 0.77 / 0.23 (18%) | 1.30 / 0.76 / 0.23 (18%) |
+    | 13v13 | Bullseye | 1.06 / 0.82 / 0.13 (12%) | 1.07 / 0.81 / 0.13 (12%) |
+    | 13v13 | Arrow Storm | 0.76 / 0.60 / 0.12 (16%) | 0.74 / 0.58 / 0.11 (15%) |
+    | 13v13 | Javelin | 0.93 / 0.80 / 0.07 (8%) | 0.92 / 0.80 / 0.06 (7%) |
+    | 13v13 | Charge | 1.24 / 0.68 / 0.51 (41%) | 1.23 / 0.67 / 0.51 (42%) |
+    | 13v13 | Breakaway | 0.79 / 0.34 / 0.39 (49%) | 0.79 / 0.34 / 0.40 (50%) |
+
+    Skewer is warmed under 0.02 per game. Arc Hit at 9v9 is under 0.01 (the lineup barely has it).
+  - **Ride-overs** (per side per 1,000 mirror games, count / braced / removed): 9v9 Brain 12 650 / 1 / 9, Brain 11 645 / 1 / 11; 13v13 513 / 22 / 89, Brain 11 527 / 18 / 90.
+  - **Bot turn time** (positions per side-turn, mirrors, median / worst; the work cap stays 10,000):
+
+    | Format | Brain 12 | Brain 11 |
+    |---|---|---|
+    | 5v5 | 211 / 2,921 | 193 / 2,921 |
+    | 7v7 | 311 / 5,293 | 325 / 5,293 |
+    | 9v9 | 421 / 8,341 | 403 / 7,376 |
+    | 13v13 | 880 / 11,090 | 880 / 11,090 |
+
+    The slowest side-turn in all 24,000 Stage B games took 5.6 s (a Brain 11 bar game at 13v13); Brain 12's slowest was 5.5 s. **None is over 30 s.** The medians move both ways by under 10%. Brain 12 adds no search (warmRide, the setting that would, is off), so these are different games, not more work per turn. The 13v13 worst passes 10,000 because the cap stops new plans and doesn't cut the plan that crosses it (Brief 033's design), the same for both brains.
+  - **The Pursuit probe (item 9): stopped at the screen.** **Pursuit almost never fires**, so the lab can't judge the idea yet.
+    - In the probe screen (Brain 12 mirrors, 400 games each at 9v9 and 13v13, today's rule against `pursuitDamagePct` 0 on the same seeds): **1 Pursuit in 1,600 games** (nodamage-13: 1 Pursuit, 0 damage, 0 units removed, 1 Stamina taken; the other three: none).
+    - Stage B with both sides taught: 10 games with a Pursuit in 2,000 head-to-head 13v13 games (10 Pursuits, 15 damage, 0 removed, 10 Stamina), 2 in 2,000 at 9v9, and 1 to 4 in each 1,000-game mirror. That is about 1 game in 200, far under 1 in 10.
+    - The exception is the 9v9 bar: 215 of 2,000 games (Brain 12; Brain 11 213) have a Pursuit, about 1 in 9. Every one was made by the **untaught** side's Light Cavalry. The 13v13 bar has 2 to 4.
+    - The variant's results equal today's: 9v9 52.6% both, 10.5% / 10.3% turn limit; 13v13 identical. Braces are unchanged (9v9: 1.87 and 2.27 per game per side under both rules; the lab's braces count covers all units, not only Light Cavalry).
+    - Likely, not isolated: the taught bot rarely leaves its own Light Cavalry braced for Pursuit beside an enemy that then steps away. The untaught side's riders do, and the taught side still walks away from them. To judge Pursuit, the bot first has to set it up. A probe run in the bar games is not a fix: those Pursuits come from the side that plays badly on purpose.
 - **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
+  - **No effect found** (kept, not deleted; retire only with the Editor's yes):
+    - `model.fortBrace` 0.5 and 1, and `model.fortGuard` 0.5 and 1: games identical to 0 at 5v5, one game in 400 different at 7v7.
+    - `fortBrace` 2 changes who dies braced (0.003 → 0.225 per game), not how many (0.33 → 0.33).
+    - `cav.warmRide` 0.5: within one game of 0 on every reading.
+    - `cav.trampleBrace` 0 against 0.5, at 1,000 games: no result moves beyond the noise (the bars +1.1 and +1.4 points, head to head −0.5 to +2.0 points). It only lowers HC braces. It is kept at 0 in Brain 12 because Stage A chose it, and Stage B shows no cost.
+  - **Missing settings** (harder to prove than the list above, with the evidence in each flag):
+    - **F043-2:** fort defence acts too late. The holder is already lost when the trigger fires, which suggests an earlier guard, such as "a friend within 2 hexes of the holder while an enemy can reach the flag in two turns". 95% of fort deaths have no friend within 2 hexes.
+    - **F043-3:** Breakaway warm-ups lapse 33% at 9v9 and 49% at 13v13, and Charge 41 to 52%, in Stage B mirrors. `warmRide` is a cliff, not a dial. Likely cause, not isolated: the Breakaway ride value it compares against.
+    - **Pursuit is never set up.** The taught bot gets a Pursuit in about 1 game in 200 (the untaught side gets one in 1 in 9 at 9v9). No setting makes it try. This is a missing setting, but I have not opened a flag: it overlaps the Pursuit probe, which the Editor decides.
+  - **"Warm only when a fire is there", for every special: worth a later brief, but not as a copy of `warmRide`.**
+    - The measure shows where lapses are: Charge (41 to 52%), Breakaway (33 to 49%) and Arc Hit (27 to 41%) lapse heavily. Foot specials lapse 5 to 20%, little to gain.
+    - Stage A showed a single cut-off on the guess fires a third as often. A later brief should compare the warm-up's worth against the best fire next turn (F043-3), and screen Charge and Arc Hit first.
 - **Known gaps:**
+  - Brain 12's one proven gain is fewer 5v5 stalemates. Stage A's 9v9 bar gain was a screen fluke, so the Cavalry formats play as Brain 11 within noise.
+  - Neither brain passes the bar at 9v9 or 13v13 at 1,000 games per side (Brain 12 +1.9 SE at 9v9, just short).
+  - The Pursuit idea is untested for want of Pursuits.
+  - Browser tests run only on GitHub.
 - **Flags closed / opened:**
-- **Pull request:**
+  - Closed: F043-1 (probe replaced by the Pursuit probe, the Editor, 12 Dec) and F041-1 (Brain 12 has arcPair 0; 5v5 turn limit 32.4% → 27.3%).
+  - Opened: F043-2 and F043-3 (ASK).
+- **Pull request:** #129.

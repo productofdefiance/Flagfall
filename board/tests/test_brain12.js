@@ -228,5 +228,8 @@ const fort = (b, g) => { const x = clone(B11); x.model.fortBrace = b; x.model.fo
   ok(W.actionsHash(W.playOut(spec).st.actions) === W.actionsHash(W.playOut(back2).st.actions), "a Brain 12 watch link replays the same game");
 }
 
+// Brief 043, rule for the default (Stage B held: no format lost beyond 2 SE, 5v5 turn-limit share 32.4% -> 27.3%)
+ok(require("../brain.js").DEFAULT_OPPONENT === "brain12", "Brain 12 is the default opponent (Brief 043)");
+
 console.log(fails ? `${fails} of ${n} checks FAILED` : `All ${n} Brief 043 checks passed.`);
 process.exit(fails ? 1 : 0);
