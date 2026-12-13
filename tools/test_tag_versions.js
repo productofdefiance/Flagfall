@@ -16,6 +16,8 @@ const ok = (c, m, extra) => { console.log(`${c ? "PASS" : "FAIL"}  ${m}`); if (!
 const top = fs.mkdtempSync(path.join(os.tmpdir(), "fftags-"));
 const bare = path.join(top, "origin.git"), tmp = path.join(top, "work");
 const env = Object.assign({}, process.env, { GIT_AUTHOR_NAME: "test", GIT_AUTHOR_EMAIL: "t@example.com", GIT_COMMITTER_NAME: "test", GIT_COMMITTER_EMAIL: "t@example.com" });
+// The tagger identity for tag-versions.js itself (a test machine may have no git identity; play-links sets the bot's).
+Object.assign(process.env, { GIT_COMMITTER_NAME: "test", GIT_COMMITTER_EMAIL: "t@example.com" });
 const run = (cwd, a) => cp.execFileSync("git", a, { cwd, encoding: "utf8", env, stdio: ["ignore", "pipe", "pipe"] }).trim();
 const g = (...a) => run(tmp, a);
 const write = (f, t) => { fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true }); fs.writeFileSync(path.join(tmp, f), t); };
