@@ -1,5 +1,7 @@
 # Full checks (Brief 003): the slow runs that are too long for every pull request.
-# - every night at 08:07 UTC (3:07 AM New York in winter, 4:07 AM in summer: GitHub schedules in UTC only);
+# - every evening at 00:07 UTC (7:07 PM New York in winter, 8:07 PM in summer: GitHub schedules in UTC only), so the
+#   queued lab runs start at the start of the lab's night window (Brief 047: 7 pm to 4 am ET, sims/lab/capacity.json).
+#   The window and this time are the Editor's schedule: change both together;
 # - on demand: Actions tab → "night-checks" → "Run workflow";
 # - on a pull request that carries the label `full checks`.
 # A failing night or on-demand run opens (or adds to) a GitHub issue titled "Night checks failed".
@@ -10,7 +12,7 @@ name: night-checks
 
 on:
   schedule:
-    - cron: "7 8 * * *"
+    - cron: "7 0 * * *"
   workflow_dispatch:
   pull_request:
     types: [labeled, opened, synchronize, reopened]
