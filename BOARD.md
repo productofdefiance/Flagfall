@@ -1,4 +1,4 @@
-STATUS · updated 13 Dec 2026, 2:26 am ET
+STATUS · updated 13 Dec 2026, 2:43 am ET
 
 NEEDS YOU · 6
   1. Hands-on check, then merge 043 Cavalry tuning · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/129
@@ -37,7 +37,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    043 Cavalry tuning · PR #129 · Draft · checks running · reviewed: merge
+    043 Cavalry tuning · PR #129 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
