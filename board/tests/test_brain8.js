@@ -42,7 +42,8 @@ for (const k of ["safe", "respect"]) ok(B8.approach[k] === 0, `behaviour ${k} sh
 const B8A = variant({ safe: 1, respect: 1 });   // the positions for A1 and A2 switch them on
 
 // ---- The default opponent (the Editor, 21 Nov, F022-5): a new match's computer side plays Brain 8 as shipped ----
-{ const app = require("fs").readFileSync(require("path").join(__dirname, "..", "app.js"), "utf8");
+{ const fs = require("fs"), path = require("path");
+  const app = (() => { const d = path.join(__dirname, "..", "app"); return fs.readdirSync(d).filter((f) => f.endsWith(".js")).sort().map((f) => fs.readFileSync(path.join(d, f), "utf8")).join("\n"); })();   // the screen code, board/app/ (Brief 045)
   // Brief 031 (H4): the default opponent lives in brain.js; the app and the lab's release run both read it from there.
   const BRm = require("../brain.js");
   // Brief 033: the default became Brain 10, which is Brain 8 with a work cap and nothing else changed

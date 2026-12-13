@@ -8,7 +8,8 @@ let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
 
 // 1. The lineups a bot side gets are exactly what the board gave before Brief 008 moved them into watch.js
-//    (fixtures recorded from the previous app.js: every rule set, both formats, every mix, three brains).
+//    (fixtures recorded from the board's screen code as it was then, app.js before Brief 045: every rule set, both
+//    formats, every mix, three brains).
 const before = require("./lineups_before_008.json");
 let diff = 0;
 for (const key in before) {

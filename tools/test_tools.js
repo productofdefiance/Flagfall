@@ -17,14 +17,14 @@ const BRIEF = (size, waits) => `# Brief 040 — x\n\n| | |\n|---|---|\n| Game ve
 const rel = (o) => JSON.stringify(Object.assign({ brief: "040", bump: "YY", rules: null, brain: null, ui: null }, o));
 const facts = (o) => Object.assign({
   push: false, headRef: "claude/x", title: "040 UI · Thing (YY)",
-  changes: [{ status: "M", file: "board/app.js" }, { status: "A", file: "releases/040.json" }, { status: "A", file: "changelog/040.md" }],
+  changes: [{ status: "M", file: "board/app/main.js" }, { status: "A", file: "releases/040.json" }, { status: "A", file: "changelog/040.md" }],
   briefText: () => BRIEF("YY"), releaseText: () => rel({}), versionSrc: NULLV, baseMissing: false, baseProblem: null,
   mergedOnMain: (n) => ["025", "029"].includes(n), changelogAdded: (n) => n === "040"
 }, o);
 const judge = (o) => CR.judge(facts(o));
 const plus = (...c) => facts({}).changes.concat(c);
 ok(judge({}).ok, "a board change with releases/040.json (YY, matching the brief and title) and changelog/040.md passes", judge({}).lines.join(" | "));
-ok(!judge({ changes: [{ status: "M", file: "board/app.js" }] }).ok, "board/ changed without a releases file: fails");
+ok(!judge({ changes: [{ status: "M", file: "board/app/main.js" }] }).ok, "board/ changed without a releases file: fails");
 ok(!judge({ releaseText: () => rel({ bump: "none" }), briefText: () => BRIEF("none") }).ok, "board/ changed with bump none: fails (a board change is at least ZZ)");
 ok(!judge({ changes: plus({ status: "A", file: "releases/041.json" }) }).ok, "two releases files: fails");
 ok(!judge({ changes: plus({ status: "M", file: "releases/031.json" }) }).ok && !judge({ changes: plus({ status: "D", file: "releases/031.json" }) }).ok, "an edited or deleted releases file: fails (append-only)");
@@ -54,7 +54,7 @@ ok(judge({ push: true, changes: [{ status: "A", file: "releases/040.json" }] }).
 {
   const rv = judge({ title: "031-2 Lab · Revert (ZZ)", changes: [{ status: "M", file: "tools/x.js" }, { status: "D", file: "releases/031.json" }, { status: "D", file: "changelog/031.md" }] });
   ok(!rv.ok && rv.lines.includes("FAIL: A revert keeps releases/031.json and adds its own (releases/031-2.json, bump ZZ or larger)."), "L2: a pretend revert pull request (GitHub's Revert button deletes releases/031.json) fails with the one-line answer", rv.lines.join(" | "));
-  const good = judge({ title: "031-2 Lab · Revert version at merge (ZZ)", changes: [{ status: "M", file: "board/app.js" }, { status: "A", file: "releases/031-2.json" }, { status: "A", file: "changelog/031-2.md" }],
+  const good = judge({ title: "031-2 Lab · Revert version at merge (ZZ)", changes: [{ status: "M", file: "board/app/main.js" }, { status: "A", file: "releases/031-2.json" }, { status: "A", file: "changelog/031-2.md" }],
     releaseText: () => rel({ brief: "031-2", bump: "ZZ" }), briefText: () => null, mergedOnMain: (n) => n === "031", changelogAdded: (n) => n === "031-2" });
   ok(good.ok, "L2: a pretend revert that keeps releases/031.json and adds releases/031-2.json passes", good.lines.join(" | "));
   ok(CR.revertLine("031-2") === "A revert keeps releases/031-2.json and adds its own (releases/031-3.json, bump ZZ or larger).", "L2: reverting a follow-up points to the next follow-up number");
@@ -119,7 +119,7 @@ const write = (f, t) => { fs.mkdirSync(path.dirname(path.join(tmp, f)), { recurs
 g("init", "-q", "-b", "main"); g("config", "user.email", "t@example.com"); g("config", "user.name", "test"); g("config", "commit.gpgsign", "false");
 write("README.md", "x\n"); g("add", "-A"); g("commit", "-qm", "before the baseline");
 const pre = g("rev-parse", "HEAD");
-for (const f of RF.KEYED.concat(["board/app.js", "board/version.js"])) write(f, `// ${f}\n`);
+for (const f of RF.KEYED.concat(["board/app/main.js", "board/version.js"])) write(f, `// ${f}\n`);
 fs.mkdirSync(path.join(tmp, "tools"), { recursive: true });
 fs.copyFileSync(path.join(__dirname, "stamp-version.js"), path.join(tmp, "tools", "stamp-version.js"));
 write("board/version.js", NULLV + "\n");
@@ -134,7 +134,7 @@ ok(d.release && /game key changed/.test(d.why), `B2: a game-file push then a tes
 ok(!RF.decidePr(tmp, "main", "HEAD", (k) => k === d.key).release, "B2: skipped only when a finished run with the same game key exists");
 write("board/engine.js", "// changed again\n"); g("add", "-A"); g("commit", "-qm", "engine again");
 ok(RF.decidePr(tmp, "main", "HEAD", (k) => k === d.key).release, "B2: a later game change has a new key, so the old run no longer counts");
-g("checkout", "-qb", "b061", main0); write("board/app.js", "// screen\n"); g("add", "-A"); g("commit", "-qm", "screen");
+g("checkout", "-qb", "b061", main0); write("board/app/main.js", "// screen\n"); g("add", "-A"); g("commit", "-qm", "screen");
 ok(!RF.decidePr(tmp, "main", "HEAD", () => false).release, "a screen-only pull request needs no release run");
 g("checkout", "-qb", "b034", main0); write("board/botworker.js", "// the bot's worker\n"); g("add", "-A"); g("commit", "-qm", "worker");
 { const w = RF.decidePr(tmp, "main", "HEAD", () => false);
@@ -147,7 +147,7 @@ ok(RF.decidePr(tmp, "main", "HEAD", () => false).release, "B2: a change to the l
 // main's backlog: three merges in a row (game, screen, game) all get a run or a same-games line, none dropped.
 g("checkout", "-q", "main");
 const brief = (num, bump, file) => { g("checkout", "-qB", `m${num}`, "main"); write(`releases/${num}.json`, JSON.stringify({ brief: num, bump, rules: null, brain: null, ui: null })); write(file, `// ${num}\n`); g("add", "-A"); g("commit", "-qm", num); g("checkout", "-q", "main"); g("merge", "-q", "--no-ff", "-m", `Merge ${num}`, `m${num}`); };
-brief("070", "YY", "board/engine.js"); brief("071", "ZZ", "board/app.js"); brief("072", "ZZ", "board/data.js");
+brief("070", "YY", "board/engine.js"); brief("071", "ZZ", "board/app/main.js"); brief("072", "ZZ", "board/data.js");
 // Review F1: a release run sitting in an open results pull request (lab/*) counts as filed.
 {
   const none = path.join(tmp, "no-results-yet");

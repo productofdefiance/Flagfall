@@ -165,7 +165,7 @@ const stat = (side, key) => side.stats.find((s) => s.key === key);
     check(`${rs.id} ${code} type`, UI.cardTypeLine(rs.cards[code])); check(`${rs.id} ${code} lineup`, UI.lineupStats(rs.cards[code]));
   }
   // The screen files: every line with the word must be marked as code (identifiers, data field names, comments).
-  for (const f of ["app.js", "ui.js", "index.html"]) {
+  for (const f of [...fs.readdirSync(path.join(__dirname, "..", "app")).filter((f) => f.endsWith(".js")).sort().map((f) => "app/" + f), "ui.js", "index.html"]) {   // board/app/: the screen code (Brief 045)
     const lines = fs.readFileSync(path.join(__dirname, "..", f), "utf8").split("\n");
     lines.forEach((ln, i) => {
       if (!UI.BANNED.test(ln) || /being-ok/.test(ln)) return;
@@ -215,7 +215,7 @@ const stat = (side, key) => side.stats.find((s) => s.key === key);
 
 // Brief 017: no screen text uses Plex Mono; numbers are IBM Plex Sans with tabular figures.
 { const fs = require("fs"), path = require("path"), read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
-  const files = ["index.html", "app.js", "skin.js", "ui.js"], mono = files.filter((f) => /Plex\+?\s?Mono|--mono\b/.test(read(f)));
+  const files = ["index.html", ...fs.readdirSync(path.join(__dirname, "..", "app")).filter((f) => f.endsWith(".js")).sort().map((f) => "app/" + f), "skin.js", "ui.js"], mono = files.filter((f) => /Plex\+?\s?Mono|--mono\b/.test(read(f)));
   ok(!mono.length, `no screen text uses Plex Mono (found in ${mono.join(", ") || "none"})`);
   ok(/font-variant-numeric:\s*tabular-nums/.test(read("index.html")) && /num: "'IBM Plex Sans'/.test(read("skin.js")), "numbers: IBM Plex Sans, tabular figures");
   const skin = read("skin.js");

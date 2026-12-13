@@ -21,7 +21,7 @@ const rel = (id, bump) => JSON.stringify({ brief: id, bump, rules: null, brain: 
 g("init", "-q", "-b", "main"); g("config", "user.email", "t@example.com"); g("config", "user.name", "test"); g("config", "commit.gpgsign", "false");
 
 // Baseline: main as it was before the change-over.
-write("board/version.js", NULLV); write("board/engine.js", "// engine\n"); write("board/app.js", "// app\n"); write("README.md", "x\n");
+write("board/version.js", NULLV); write("board/engine.js", "// engine\n"); write("board/app/main.js", "// app\n"); write("README.md", "x\n");
 g("add", "-A"); g("commit", "-qm", "baseline");
 const base = g("rev-parse", "HEAD");
 const shas = {};
@@ -40,12 +40,12 @@ function build(id, bump, files, how) {
 const count = () => SV.countAt(tmp, "HEAD");
 const step = (label, game, buildNo) => { const c = count(); ok(c.game === game && c.build === buildNo, `${label}: ${c.game} · Build ${c.build} (expected ${game} · Build ${buildNo})`); return c; };
 
-build("031", "ZZ", ["board/app.js"]);                                      step("031, the change-over (merge commit, ZZ)", "v3.20.01", 26);
-build("050", "YY", ["board/app.js"]);                                        step("050 merged as a merge commit (YY)", "v3.21.00", 27);
+build("031", "ZZ", ["board/app/main.js"]);                                      step("031, the change-over (merge commit, ZZ)", "v3.20.01", 26);
+build("050", "YY", ["board/app/main.js"]);                                        step("050 merged as a merge commit (YY)", "v3.21.00", 27);
 build("051", "ZZ", ["board/engine.js"], "squash");                           step("051 squash-merged (ZZ)", "v3.21.01", 28);
 write("briefs/060-x.md", "# Brief 060\n"); write("CLAUDE.md", "docs\n"); g("add", "-A"); g("commit", "-qm", "Docs · tidy");
                                                                              step("a docs-only commit: nothing moves", "v3.21.01", 28);
-build("050-2", "ZZ", ["board/app.js"]);                                      step("050-2, a follow-up to 050 (ZZ)", "v3.21.02", 29);
+build("050-2", "ZZ", ["board/app/main.js"]);                                      step("050-2, a follow-up to 050 (ZZ)", "v3.21.02", 29);
 build("052", "X", ["board/engine.js"]);                                      step("052, a big new system (X)", "v4.00.00", 30);
 
 // GitHub's Revert button on 052: deletes releases/052.json and undoes the board change. The check refuses this pull
@@ -59,9 +59,9 @@ ok(fs.existsSync(path.join(tmp, "releases", "052.json")), "reverting the revert 
 step("the revert of the revert: still v4.00.00, never v5.00.00", "v4.00.00", 32);
 
 // The right way: 053 merges, then its revert keeps releases/053.json and adds releases/053-2.json.
-build("053", "ZZ", ["board/app.js"]);                                        step("053 merged (ZZ)", "v4.00.01", 33);
+build("053", "ZZ", ["board/app/main.js"]);                                        step("053 merged (ZZ)", "v4.00.01", 33);
 g("checkout", "-qB", "r053", "main");
-write("board/app.js", "// 052\n"); write("releases/053-2.json", rel("053-2", "ZZ")); write("changelog/053-2.md", "## Brief 053-2 · Revert\n");
+write("board/app/main.js", "// 052\n"); write("releases/053-2.json", rel("053-2", "ZZ")); write("changelog/053-2.md", "## Brief 053-2 · Revert\n");
 g("add", "-A"); g("commit", "-qm", "Revert 053"); g("checkout", "-q", "main"); g("merge", "-q", "--no-ff", "-m", "Merge 053-2", "r053");
 const c = step("053's revert done the right way (releases/053-2.json, ZZ)", "v4.00.02", 34);
 

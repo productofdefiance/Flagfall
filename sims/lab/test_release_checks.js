@@ -99,7 +99,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ffrc-git-"));
 const g = (...a) => cp.execFileSync("git", a, { cwd: tmp, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const write = (f, t) => { fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true }); fs.writeFileSync(path.join(tmp, f), t); };
 g("init", "-q", "-b", "main"); g("config", "user.email", "t@example.com"); g("config", "user.name", "test"); g("config", "commit.gpgsign", "false");
-for (const f of RF.KEYED.concat(["board/app.js"])) write(f, `// ${f}\n`);
+for (const f of RF.KEYED.concat(["board/app/main.js"])) write(f, `// ${f}\n`);
 write("board/version.js", "const VERSION = { game: null, build: null, date: null, preview: null };\n");
 fs.mkdirSync(path.join(tmp, "tools"), { recursive: true });
 fs.copyFileSync(path.join(__dirname, "..", "..", "tools", "stamp-version.js"), path.join(tmp, "tools", "stamp-version.js"));
@@ -140,7 +140,7 @@ console.log(`      the three why lines:\n      1. ${p1.why}\n      2. ${p2.why}\
 g("checkout", "-q", "main");
 g("checkout", "-qb", "m070"); write("releases/070.json", JSON.stringify({ brief: "070", bump: "YY", rules: null, brain: null, ui: null })); write("board/engine.js", "// 070\n"); g("add", "-A"); g("commit", "-qm", "070");
 g("checkout", "-q", "main"); g("merge", "-q", "--no-ff", "-m", "Merge 070", "m070");
-g("checkout", "-qb", "m071"); write("releases/071.json", JSON.stringify({ brief: "071", bump: "ZZ", rules: null, brain: null, ui: null })); write("board/app.js", "// 071 screen\n"); g("add", "-A"); g("commit", "-qm", "071");
+g("checkout", "-qb", "m071"); write("releases/071.json", JSON.stringify({ brief: "071", bump: "ZZ", rules: null, brain: null, ui: null })); write("board/app/main.js", "// 071 screen\n"); g("add", "-A"); g("commit", "-qm", "071");
 g("checkout", "-q", "main"); g("merge", "-q", "--no-ff", "-m", "Merge 071", "m071");
 const fileIn = (results, version, k, outcome, n) => {
   const dir = path.join(results, version, `2026-11-2${n || 8}_release_${version.replace(/\./g, "-")}`); fs.mkdirSync(path.join(dir, "tables"), { recursive: true });
@@ -189,6 +189,20 @@ const labPr = (name, outcome) => {
   const w2 = labPr("lab/passed", "success");
   const b2 = RF.backlog(tmp, fresh("r6"), "main", w2);
   ok(w2.runs[0].passed && !b2.play && b2.same.length === 1, "main: one carrying a passed run counts as filed, as before");
+}
+// ---------- Brief 045: the screen code is the folder board/app/ ----------
+{
+  const c = RF.classify(["board/app/core.js", "board/app/taps.js", "board/app/a-later-screen.js", "board/app.js", "board/index.html"]);
+  ok(c.screen.length === 5 && !c.game.length && !c.other.length, "045: every file under board/app/ (a later one too) is a screen file, never a game file or other", JSON.stringify(c));
+  ok(!RF.KEYED.some((f) => f.startsWith("board/app/")), "045: no file under board/app/ is in the game key");
+  // The split itself: board/app.js deleted, board/app/*.js added, index.html edited: screen-only, no release run.
+  g("checkout", "-q", "main"); g("checkout", "-qb", "b045");
+  write("board/app.js", "// the old screen code\n"); write("board/index.html", "<script src=\"app.js\"></script>\n"); g("add", "-A"); g("commit", "-qm", "before the split");
+  const before = g("rev-parse", "HEAD");
+  g("rm", "-q", "board/app.js"); write("board/app/core.js", "// core\n"); write("board/app/main.js", "// main\n");
+  write("board/index.html", "<script src=\"app/core.js\"></script><script src=\"app/main.js\"></script>\n"); g("add", "-A"); g("commit", "-qm", "split");
+  const d45 = RF.decidePr(tmp, before, "HEAD", () => false);
+  ok(!d45.release && /screen files only/.test(d45.why), `045: the split (app.js deleted, board/app/ added) is screen-only: no release run (${d45.why})`);
 }
 fs.rmSync(tmp, { recursive: true, force: true }); fs.rmSync(scratch, { recursive: true, force: true });
 console.log(fails ? `\n${fails} check(s) FAILED` : "\nAll release-checks checks passed.");

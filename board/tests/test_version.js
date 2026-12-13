@@ -27,7 +27,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ffver-"));
 const g = (...a) => cp.execFileSync("git", a, { cwd: tmp, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const write = (f, t) => { fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true }); fs.writeFileSync(path.join(tmp, f), t); };
 g("init", "-q", "-b", "main"); g("config", "user.email", "t@example.com"); g("config", "user.name", "test"); g("config", "commit.gpgsign", "false");
-write("board/version.js", repoCopy); write("board/app.js", "// app\n"); write("board/engine.js", "// engine\n"); write("README.md", "x\n");
+write("board/version.js", repoCopy); write("board/app/main.js", "// app\n"); write("board/engine.js", "// engine\n"); write("README.md", "x\n");
 g("add", "-A"); g("commit", "-qm", "main before the change-over");
 const base = g("rev-parse", "HEAD");
 write("releases/BASE.json", JSON.stringify({ game: "v3.20.00", build: 25, date: "2026-11-27", commit: base, merged: ["029"] }));
@@ -51,12 +51,12 @@ const brief = (num, bump, files, how) => {
 };
 // Two builds from the same main, merged in either order.
 const fork = g("rev-parse", "HEAD");
-const mergeA = brief("040", "YY", ["board/app.js"]), mergeB = brief("041", "ZZ", ["board/engine.js"], "squash");
+const mergeA = brief("040", "YY", ["board/app/main.js"]), mergeB = brief("041", "ZZ", ["board/engine.js"], "squash");
 mergeA(); c = at(); ok(c.game === "v3.21.00" && c.build === 27, `A (YY) merged first: ${c.game} · Build ${c.build}`);
 mergeB(); c = at(); ok(c.game === "v3.21.01" && c.build === 28, `then B (ZZ, a squash merge) with no conflict: ${c.game} · Build ${c.build}`);
 const orderAB = c.history.map((h) => `${h.brief}=${h.game}`).join(" ");
 g("checkout", "-q", "-B", "main", fork);
-const mergeB2 = brief("041", "ZZ", ["board/engine.js"], "squash"), mergeA2 = brief("040", "YY", ["board/app.js"]);
+const mergeB2 = brief("041", "ZZ", ["board/engine.js"], "squash"), mergeA2 = brief("040", "YY", ["board/app/main.js"]);
 mergeB2(); c = at(); ok(c.game === "v3.20.02" && c.build === 27, `out of order, B (ZZ) first: ${c.game} · Build ${c.build}`);
 mergeA2(); c = at(); ok(c.game === "v3.21.00" && c.build === 28, `then A (YY): ${c.game} · Build ${c.build}`);
 ok(orderAB !== c.history.map((h) => `${h.brief}=${h.game}`).join(" "), `each build is numbered in merge order (A then B: ${orderAB}; B then A: ${c.history.map((h) => `${h.brief}=${h.game}`).join(" ")})`);
@@ -66,7 +66,7 @@ brief("042", "none", ["tools/x.js"])(); c = at(); ok(c.game === "v3.21.00" && c.
 brief("043", "ZZ", ["board/engine.js"])(); brief("044", "X", ["board/engine.js"])(); c = at();
 ok(c.game === "v4.00.00" && c.build === 30, `X resets YY and ZZ: v3.21.01 then ${c.game} · Build ${c.build}`);
 // Two merges in a row, then a results-only commit (no board change, no releases file): nothing moves
-brief("045", "ZZ", ["board/app.js"])(); brief("046", "YY", ["board/app.js"])();
+brief("045", "ZZ", ["board/app/main.js"])(); brief("046", "YY", ["board/app/main.js"])();
 write("results/x.csv", "a\n"); g("add", "-A"); g("commit", "-qm", "Lab results"); c = at();
 ok(c.game === "v4.01.00" && c.build === 32, `two merges in a row, then a results commit: ${c.game} · Build ${c.build}`);
 ok(c.history.find((h) => h.brief === "045").game === "v4.00.01" && c.history.find((h) => h.brief === "045").build === 31, "each merged build keeps the number it got (045 = v4.00.01 · Build 31)");
@@ -98,8 +98,8 @@ ok(V.note({ game: "v3.05.00", build: 6 }, W) === NOW + " (started on v3.05.00)",
 ok(V.note({ game: "v3.20.01+031" }, W) === NOW + " (started on v3.20.01+031)", "a match saved on a preview shows its label");
 ok(V.startedOn({}) === null && V.note({}, W) === NOW, "a match with neither shows nothing extra");
 
-// app.js records the game version with each match and in each summary
-const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+// The board (board/app/, Brief 045) records the game version with each match and in each summary
+const app = (() => { const d = path.join(__dirname, "..", "app"); return fs.readdirSync(d).filter((f) => f.endsWith(".js")).sort().map((f) => fs.readFileSync(path.join(d, f), "utf8")).join("\n"); })();
 ok(/started: new Date\(\)\.toISOString\(\), game: V\.game/.test(app), "a new match records the game version it started on");
 ok(/game: match\.game \|\| null, build: match\.build/.test(app), "a finished match's summary keeps it next to build");
 ok(/game: m\.game \|\| null, build: m\.build/.test(app), "the copied match record keeps it next to build");
