@@ -1,4 +1,4 @@
-STATUS · updated 14 Dec 2026, 6:21 pm ET
+STATUS · updated 14 Dec 2026, 6:34 pm ET
 
 NEEDS YOU · 3
   1. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: 5 jobs waiting, oldest 65 min · lab using 7 of 20
+  Queue: 3 jobs waiting, oldest 77 min · lab using 3 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
