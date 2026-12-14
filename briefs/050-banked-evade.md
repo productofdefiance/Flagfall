@@ -18,11 +18,22 @@ Game Laws 6.5 (Evade) says a Light unit "may keep moving" after an adjacent atta
 
 The risk: today a Light attacker chooses between stepping away and staying to give Support. Banked, a group of Lights can all attack with full Support and then all step away. That is a strength change for Light squads of unknown size, so this build measures it before anything is locked. The bot is written around "an Evade is now or never" (`board/bot.js`: the evader is forced first, in the beam at depth 0 and in the single-action picker), so a bot that never holds an Evade would measure nothing.
 
-Rulings this brief builds (the Editor's suggestions plus one, approved with the 6.5 wording before this brief starts; the lock itself comes after item 5):
+Rulings this brief builds (all four agreed by the Editor, 14 Dec 2026; the lock itself comes after item 5):
 1. If the attacked unit is removed before the Evade is finished, the Evade is lost (as after a kill, 3.6).
 2. A unit waiting on its Evade still gives Support (the engine's default: every friend next to the target counts). Brake, if the lab shows it too strong: no Support while waiting.
 3. A waiting unit may only Evade or end its turn (no attack, pull, brace, warm-up, special or swap, as a partner either). The Evade ends when its side's turn ends.
-4. The Evade may be taken in one move or several, as a plain move can. Every step must take it further from the attacked unit, measured from where that unit stands when the step is taken (a Trample swap by another attack can move it). The zone exception (it may leave a zone entered that turn) applies to its first Evade step only, as today.
+4. The Evade may be split into as many moves as movement, Stamina and Command allow, as a plain move can, and the unit gives Support from any hex it stands on, part-way through included. Every step must take it further from the attacked unit, measured from where that unit stands when the step is taken (a Trample swap by another attack can move it). The zone exception (it may leave a zone entered that turn) applies to its first Evade step only, as today.
+
+### Game Laws 6.5 as the Editor approved it (14 Dec 2026, about 7:50 am EST)
+Written into the Game Laws only when he locks it after item 5; until then the Laws keep today's 6.5. The Rules sheet and screen text follow it.
+
+> **Article 6.5 — Evade (Light class ability).** After attacking from an adjacent hex, and only then, a Light unit may keep moving, every step taking it further from the unit it attacked. It may leave a zone it entered that turn, but stops on entering a new one. Every Light unit has Evade, Light Cavalry included. It may use its remaining movement, Stamina and Command (decided 18 Nov).
+>
+> **When.** The Evade lasts until the end of its side's turn. Other units may act first, and the unit may split its Evade into as many moves as its movement, Stamina and Command allow, as with any move. Until it has finished, the unit may only Evade or end its turn: no attack, pull, brace, warm-up, special or swap. Wherever it stands, before or part-way through its Evade, it gives Support like any other unit.
+>
+> **Direction.** Each step is measured from where the attacked unit stands when the step is taken. If that unit has been moved (for example, a friend's attack set off its Trample, 6.11), the steps go away from its new hex. If the attacker's own attack sets off a Trample, the swap uses none of its movement, and its Evade steps away from the Heavy Cavalry's new hex.
+>
+> **Ends.** The Evade ends when the turn ends. It is lost, including any part not yet taken, if the attacked unit is removed. There is no Evade after a kill: the attacker's turn ends, whether it takes the hex or, as a Ranged unit, stays put (Article 3.6). Evade does not ignore tackle: stepping away from a Tackle unit pays the tackle cost and its hex of the cap, like any move (Editor ruling, 18 Nov). Only an adjacent attack gives Evade; a Reach or ranged attack from further away does not, and neither does a pull.
 
 ## Scope
 In: rule set v3.14 with two switches; Brain 14; the screen changes in item 3; the lab screen in item 5; lab counts.
