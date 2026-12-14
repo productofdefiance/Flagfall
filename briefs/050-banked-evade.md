@@ -68,13 +68,14 @@ All on v3.14, the same seeds for each pair of lines; "old" is v3.14 with `switch
 **Stage A (screen, 200 games a line):** (a) old, new, brake, and new with `holdEvade` 2 on the Light side; (b) old, new, brake; (c) old, new. All four formats. Plus Brain 14 against its parent head to head on v3.14, default lineups, all four formats.
 **Stage B (confirm, 1,000 games a line, overnight):** (a) and (b) old and new in every format, and any other Stage A line whose result moved by more than 1 SE.
 
-Readings per line: the Light side's share of decisive games (a, b), first mover's share (c), turn-limit share, Light units lost per game, and the lab counts (added to `sims/lab/measures.js`, never renamed): Evades taken; Evades held past another unit's action; held Evades lost to a kill (ruling 1); held Evades lost at turn end; Support points added by waiting units.
+Readings per line: the Light side's share of decisive games (a, b), first mover's share (c), turn-limit share, Light units lost per game, and the lab counts (added to `sims/lab/measures.js`, never renamed): Evades taken; Evades held past another unit's action; held Evades lost to a kill (ruling 1); held Evades lost at turn end; Support points added by waiting units; Support points added by a unit standing part-way through a split Evade (ruling 4: it supports, then steps on), counted apart so the Editor can see whether that use matters.
 
 **Then stop and raise an `ASK`** with the table: the pull request stays Draft. Proposed reading, for the Editor to confirm when he decides (not a bar Code applies):
 1. Strength: in (a) and (b), the Light side's share of decisive games rises by no more than 5 points over old, in every format. If it rises more, the brake line decides: under 5 points with the brake means lock with the brake (`evadeWaitSupport` false in the preset).
 2. Side effects: in (c), the turn-limit share rises by no more than 2 points and the first mover's share doesn't move beyond 2 SE.
-3. The bot uses it: Brain 14 holds at least one Evade a game in (a), and the holdEvade 2 line shows the ceiling.
-4. Speed: slowest bot turn under 10 s in every format.
+3. Split Evades: if the Light side's gain is past the line in 1 and Support from part-way through an Evade is a large part of it, the fix to weigh first is "once its first step is taken, the Evade runs to the end" (a fallback if ruling 4 is kept, not the plan).
+4. The bot uses it: Brain 14 holds at least one Evade a game in (a), and the holdEvade 2 line shows the ceiling.
+5. Speed: slowest bot turn under 10 s in every format.
 
 On the Editor's answer: **lock** → v3.14 becomes the newest preset, Brain 14 the default if it wins head to head (at least 50% of decisive games less 2 SE, every format) and holds the speed line; then the release run. **Lock with the brake** → the same, with `evadeWaitSupport` false. **No** → close the pull request unmerged; the branch stays for the record.
 
