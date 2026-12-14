@@ -1,19 +1,18 @@
-STATUS · updated 14 Dec 2026, 8:18 am ET
+STATUS · updated 14 Dec 2026, 9:07 am ET
 
-NEEDS YOU · 4
+NEEDS YOU · 3
   1. Review 044-3 Results unstick · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/149/
-  2. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/147/
-  3. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D7
-  4. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as… · https://github.com/productofdefiance/Flagfall/blob/claude/epic-franklin-5g2fn6/flags/044-3.md#:~:text=F044%2D3%2D1
+  2. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/main/flags/046.md#:~:text=F046%2D7
+  3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh check run by itself… · https://github.com/productofdefiance/Flagfall/blob/claude/epic-franklin-5g2fn6/flags/044-3.md#:~:text=F044%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12
-  Building: 044-3 → none · no version; 046 → YY · would be v4.03.00 if merged next; 049 → YY · would be v4.03.00 if merged next
+  On main: v4.03.00 · Build 41 · Rules v3.12 · Brain 12
+  Building: 044-3 → none · no version; 049 → YY · would be v4.04.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: 8 jobs waiting, oldest 31 min · lab using 5 of 20
+  Queue: 3 jobs waiting, oldest 80 min · lab using 3 of 20
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -23,26 +22,25 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under
 
 FLAGS (open, newest first)
-  ! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
-  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of…
-    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The…
-    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, "command") call doesn't…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
+  ! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The lesson text no longer names…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
+  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148)…
+    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…
+    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, "command") call doesn't exist. The engine's Command…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
 
 BUILDS
   Building
     044-3 Results unstick · PR #149 · Ready · checks pass · not reviewed
-    046 Primer · PR #147 · Ready · checks pass · not reviewed
     049 Turn limit · PR #150 · Draft · no checks yet · not reviewed
   Ready to start
     047-2 Night start backup
   Waiting
     050 Banked evade ← 049
   Merged (last 3)
+    046 Primer · v4.03.00 · 14 Dec
     048 Lab prep · 13 Dec
     047 Night window · 13 Dec
-    043 Cavalry tuning · v4.02.00 · 13 Dec
 
 CHATS
   Open
