@@ -229,7 +229,8 @@ const fort = (b, g) => { const x = clone(B11); x.model.fortBrace = b; x.model.fo
 }
 
 // Brief 043, rule for the default (Stage B held: no format lost beyond 2 SE, 5v5 turn-limit share 32.4% -> 27.3%)
-ok(require("../brain.js").DEFAULT_OPPONENT === "brain12", "Brain 12 is the default opponent (Brief 043)");
+// Brief 049 (F049-1): Brain 13 took over as the default
+ok(["brain12", "brain13"].includes(require("../brain.js").DEFAULT_OPPONENT), "Brain 12 was the default opponent (Brief 043) until Brain 13 (Brief 049)");
 
 console.log(fails ? `${fails} of ${n} checks FAILED` : `All ${n} Brief 043 checks passed.`);
 process.exit(fails ? 1 : 0);
