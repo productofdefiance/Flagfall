@@ -121,6 +121,12 @@ for (const [file, min] of [["lab.yml", 2], ["play-links.yml", 1], ["night-checks
   ok(stamps >= min && /filter: blob:none/.test(t), `${file}: stamps the version after a blobless checkout (${stamps} stamp steps)`);
 }
 ok(/Still main's newest commit\?[\s\S]{0,400}skip=true/.test(wf("play-links.yml")), "play-links: an overtaken publish of main skips itself");
+// Brief 048: version tags, written by main's publish only, after the publish, never forced; a clash turns the step red.
+{
+  const t = wf("play-links.yml"), at = t.indexOf("- name: Version tags (Brief 048)"), step = t.slice(at, t.indexOf("- name:", at + 10));
+  ok(at > t.indexOf("- name: Publish") && /if: github\.event_name == 'push' && steps\.tip\.outputs\.skip != 'true'/.test(step) && /node tools\/tag-versions\.js/.test(step) && /set -o pipefail/.test(step) && !/--force|-f\b|--delete/.test(step),
+    "play-links: main's publish tags new versions after publishing (push only, not when overtaken), never forces or deletes, and a clash fails the step");
+}
 ok(/git reset -q -- results\/INDEX\.md results\/index\.csv/.test(fs.readFileSync(path.join(__dirname, "deliver.sh"), "utf8")), "deliver: a build's branch never gets the results index");
 
 // checks.yml: the generated list, docs-only skips, the version check, the alarm.

@@ -1,0 +1,11 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+base-9,200,ended_earlier:173 S:11 level:5 N:11,0,0,0,0,55,55,5,5,25,25,0,0,55,55,ended_earlier:173 N:11 level:5 S:11,0,110,clock_win:22,163,183,74,99,173,1384.5,2318.5
+tf025-9,200,ended_earlier:175 level:2 N:12 S:11,0,0,8,0,60,55,0,5,10,10,0,0,55,60,ended_earlier:175 level:2 S:12 N:11,0,115,clock_win:23,172,178,84,91,175,1386.5,2298.5
+tf050-9,200,ended_earlier:178 level:2 N:10 S:10,0,0,0,0,50,50,2,0,10,10,0,0,50,50,ended_earlier:178 level:2 S:10 N:10,0,100,clock_win:20,238,118,164,14,178,1311.5,2346
+tf075-9,200,ended_earlier:181 S:11 N:7 level:1,0,0,0,5,35,55,0,0,5,5,0,0,55,35,ended_earlier:181 N:11 S:7 level:1,0,90,clock_win:18,211,151,127,54,181,235,2388.5
+respect-9,200,ended_earlier:190 level:1 N:5 S:4,0,0,0,1,25,20,0,0,5,5,0,10,20,25,ended_earlier:190 level:1 S:5 N:4,1,45,clock_win:9,205,175,114,76,190,1384.5,2318.5
+base-13,200,ended_earlier:188 N:3 level:7 S:2,0,0,10,0,15,10,5,0,35,35,4,0,10,15,ended_earlier:188 S:3 level:7 N:2,0,25,clock_win:5,123,253,13,175,188,1855,3042
+tf025-13,200,ended_earlier:193 level:4 N:1 S:2,0,0,0,0,5,10,0,5,20,20,0,0,10,5,ended_earlier:193 level:4 S:1 N:2,0,15,clock_win:3,352,34,295,-102,193,1831,3062
+tf050-13,200,ended_earlier:185 S:5 N:3 level:7,0,0,0,0,15,25,13,0,35,35,0,0,25,15,ended_earlier:185 N:5 S:3 level:7,0,40,clock_win:8,165,205,67,118,185,1950.5,3107
+tf075-13,200,ended_earlier:191 S:2 level:4 N:3,0,0,0,0,15,10,0,0,20,20,0,0,10,15,ended_earlier:191 N:2 level:4 S:3,0,25,clock_win:5,212,170,122,69,191,788,3194
+respect-13,200,ended_earlier:199 S:1,0,0,0,0,0,5,0,0,0,0,0,0,5,0,ended_earlier:199 N:1,0,5,clock_win:1,246,152,158,41,199,1855,3042

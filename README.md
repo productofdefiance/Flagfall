@@ -103,6 +103,7 @@ node sims/lab/test_deliver.js
 node sims/lab/test_workflows.js
 node sims/status/test_board.js
 node tools/test_tools.js
+node tools/test_tag_versions.js
 node sims/lab/board_check.js 10
 ```
 
