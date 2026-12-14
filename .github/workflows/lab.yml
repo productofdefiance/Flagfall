@@ -62,7 +62,8 @@ jobs:
     # After night checks: only the scheduled (or hand-started) run on main, not a labelled pull request's.
     # Brief 027: never on a results-only pull request (head branch lab/**): its moved job orders touch studies/queue/,
     # but there is nothing to play. Every other job needs this one, so the whole run is skipped.
-    if: (github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_branch == 'main')) && (github.event_name != 'pull_request' || !startsWith(github.event.pull_request.head.ref, 'lab/'))
+    # Brief 047-2: never after a cancelled night (a backup start that stood down because tonight's checks already ran).
+    if: (github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion != 'cancelled')) && (github.event_name != 'pull_request' || !startsWith(github.event.pull_request.head.ref, 'lab/'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
