@@ -70,6 +70,9 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
       ok(new RegExp(`Lesson ${i + 1} of ${ids.length}`).test(cardText) && !/[{}]/.test(cardText), `${tag}: ${id}: card "${cardText.replace(/\s+/g, " ").trim().slice(0, 60)}…"`);
       const desk = w >= 900;
       ok(desk ? await page.evaluate(() => document.getElementById("lsncard").parentNode.id === "logside") : await page.evaluate(() => document.getElementById("lsncard").parentNode.id === "fieldwrap"), `${tag}: ${id}: the card is ${desk ? "in the left panel" : "at the top of the field"}`);
+      // Nothing is written on the field: no "Dummy" over units, no "Go here" on the goal hex (the Editor, 14 Dec).
+      ok(await page.evaluate(() => { const l = document.querySelector("#lsnlayer"); return !l || !l.querySelector("text"); }), `${tag}: ${id}: no labels on the field`);
+      ok(!/\bDummy\b|Heavy Melee/.test(await page.textContent("#lsncard")), `${tag}: ${id}: the card names no dummy and no class`);
       // Untaught actions: dimmed and inert.
       const dim = await page.evaluate(() => {
         const L = window.GGApp.App.lesson, t = window.GGPrimer.lessonById(L.id).teaches;
@@ -118,9 +121,22 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
         await page.click('#actions [data-act="undo"]'); await page.waitForTimeout(100);
         ok(await page.evaluate((s) => window.GGApp.App.st.actions.length === 0 && window.GGApp.E.unitByUid(window.GGApp.App.st, s.uid).hex === s.from && window.GGApp.App.lesson.state === "play", step), `${tag}: ${id}: Undo puts the unit back and the lesson goes on`);
       }
+      // A lesson the first attack decides: attack alone first, and the missed sheet says what was left; then Try again.
+      const decides = await page.evaluate(() => window.GGPrimer.lessonById(window.GGApp.App.lesson.id).goal.decide === "firstAttack");
+      if (decides) {
+        const lone = await page.evaluate(() => { const G = window.GGApp, L = G.App.lesson, r = L.built.roles; return { from: G.E.unitByUid(G.App.st, r.you).hex, target: G.E.unitByUid(G.App.st, r.dummy).hex }; });
+        await page.click(`#board .cell[data-hex="${lone.from}"]`, { force: true }); await page.waitForTimeout(60);
+        await page.click('#actions [data-act="arm-attack"]'); await page.waitForTimeout(60);
+        if (!(await page.$('#actions [data-act="attack-confirm"]'))) { await page.click(`#board .cell[data-hex="${lone.target}"]`, { force: true }); await page.waitForTimeout(60); }
+        await page.click('#actions [data-act="attack-confirm"]'); await page.waitForTimeout(200);
+        const txt = await page.textContent("#lsnsheet").catch(() => "");
+        ok(await page.isVisible("#lsnsheet") && /One short/.test(txt) && /left it on 1 HP/.test(txt), `${tag}: ${id}: a lone first attack: missed at once, "${txt.replace(/\s+/g, " ").trim().slice(0, 90)}"`);
+        await page.click('#lsnsheet [data-act="lsn-retry"]'); await page.waitForTimeout(150);
+        ok(await page.evaluate(() => window.GGApp.App.st.actions.length === 0 && window.GGApp.App.lesson.state === "play"), `${tag}: ${id}: Try again starts over`);
+      }
       await playSolution();
       await page.waitForTimeout(150);
-      ok(await page.isVisible("#lsnsheet") && /· done/i.test(await page.textContent("#lsnsheet")), `${tag}: ${id}: the goal met: the lesson-done sheet, without End turn`);
+      ok(await page.isVisible("#lsnsheet") && /Lesson complete/i.test(await page.textContent("#lsnsheet")), `${tag}: ${id}: the goal met: the lesson-done sheet ("Lesson complete"), without End turn`);
       const last = i === ids.length - 1;
       const nextBtn = await page.$('#lsnsheet [data-act="lsn-next"]');
       ok(last ? !nextBtn : !!nextBtn, `${tag}: ${id}: ${last ? "after the last lesson, no Next (All lessons instead)" : "Next: the next lesson"}`);

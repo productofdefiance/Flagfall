@@ -56,15 +56,24 @@
     });
     return { text, missing };
   }
-  /** Every piece of a lesson's text, filled. `missing` lists any token left unfilled. */
-  function lessonText(lesson, rs, st) {
-    const missing = [], f = (s) => { const r = fill(s, rs, st); missing.push(...r.missing); return r.text; };
+  /** Every piece of a lesson's text, filled. `missing` lists any token left unfilled. extra: values for the runtime
+      tokens ({hpLeft}, from hpLeftIn); the check passes them from the lesson's start, so it still sees every token. */
+  function lessonText(lesson, rs, st, extra) {
+    const missing = [], f = (s) => { const r = fill(s, rs, st, extra); missing.push(...r.missing); return r.text; };
+    const m = lesson.missed || {}, aa = m.afterAttack;
     const out = {
       name: f(lesson.name), subject: f(lesson.subject), goal: f(lesson.text.goal), why: f(lesson.text.why),
-      done: { title: f(lesson.done.title), line: f(lesson.done.line) }, missed: { title: f(lesson.missed.title), line: f(lesson.missed.line) }
+      done: { title: f((lesson.done && lesson.done.title) || PRIMER.doneTitle), line: f(lesson.done.line) },
+      missed: { title: f(m.title), line: f(m.line) },
+      afterAttack: aa ? { title: f(aa.title || m.title), line: f(aa.line) } : null
     };
     out.missing = missing;
     return out;
+  }
+  /** Runtime text values for a built lesson in match `st`: { hpLeft: the goal unit's HP, as the board shows it }. */
+  function runtimeText(built, st) {
+    const u = E.unitByUid(st, built.roles[built.lesson.goal.unit]);
+    return { hpLeft: u ? E.fmt(Math.max(0, u.hp)) : undefined };
   }
 
   // ---------- Building a lesson ----------
@@ -123,7 +132,7 @@
     for (const u of all) {
       if (!u.hp) continue;
       if (!u.hp.normalHitFrom) throw new Error(`${u.role}: unknown HP rule`);
-      const hp = opt.hp && opt.hp[u.role] !== undefined ? opt.hp[u.role] : normalHit(lesson, rs, u.hp.normalHitFrom, u.role);
+      const hp = opt.hp && opt.hp[u.role] !== undefined ? opt.hp[u.role] : normalHit(lesson, rs, u.hp.normalHitFrom, u.role, u.hp.placing);
       E.unitByUid(st, roles[u.role]).hp = hp;
     }
     st.actions = [];   // the set-up is not an action: a lesson's record starts empty
@@ -131,9 +140,16 @@
     return { st, lesson, roles, marks, side };
   }
   /** The normal hit of `fromRole` on `toRole` in the lesson's full set-up: the attack sheet's numbers (breakdown, then the
-      normal die). */
-  function normalHit(lesson, rs, fromRole, toRole) {
+      normal die). placing: { role: mark } moves those units to those marks first (where the lesson expects the attack
+      to come from, e.g. a friend that must walk in to support). */
+  function normalHit(lesson, rs, fromRole, toRole, placing) {
     const b = build(lesson, rs, { hp: { [toRole]: 1 } });   // HP doesn't change the breakdown; 1 avoids recursion
+    for (const role in placing || {}) {
+      const x = E.unitByUid(b.st, b.roles[role]), h = b.marks[placing[role]];
+      if (!x || !h) throw new Error(`normal hit: cannot place ${role} on ${placing[role]}`);
+      if (b.st.units.some((y) => y !== x && y.hp > 0 && y.hex === h)) throw new Error(`normal hit: ${placing[role]} is taken`);
+      x.hex = h;
+    }
     const u = E.unitByUid(b.st, b.roles[fromRole]), t = E.unitByUid(b.st, b.roles[toRole]);
     if (!u || !t) throw new Error(`normal hit: no ${!u ? fromRole : toRole}`);
     const bd = E.breakdown(b.st, u, t, u.hex);
@@ -148,6 +164,15 @@
     if (g.type === "reach") return u.hp > 0 && u.hex === built.marks[g.mark];
     if (g.type === "removed") return u.hp <= 0;
     throw new Error(`unknown goal type ${g.type}`);
+  }
+
+  const ATTACKS = new Set(["attack", "special", "pull"]);
+  /** After the player's `action` in match `st`: "done" (goal met), "missed" (a decide-by-first-attack lesson's attack
+      fell short) or null (play on). The board and the search both ask this, so they can't disagree. */
+  function decided(built, st, action) {
+    if (goalMet(built, st)) return "done";
+    if (built.lesson.goal.decide === "firstAttack" && action && ATTACKS.has(action.type)) return "missed";
+    return null;
   }
 
   // ---------- What a lesson lets the player do ----------
@@ -206,7 +231,9 @@
           seen.add(k);
           if (seen.size > cap) return { status: "tooBig", path: null, positions: seen.size };
           const path = n.path.concat([a]);
-          if (goalMet(built, s)) return { status: "solvable", path, positions: seen.size };
+          const d = decided(built, s, a);
+          if (d === "done") return { status: "solvable", path, positions: seen.size };
+          if (d === "missed") continue;   // the first attack decided, short: a dead end
           if (s.phase === "play" && s.toMove === built.side) next.push({ st: s, path });
         }
       }
@@ -223,7 +250,7 @@
     const name = `${lesson.id} on ${rs.id || rs.name}`, out = [];
     let built;
     try { built = build(lesson, rs); } catch (e) { return [`${name}: cannot build (${e.message})`]; }
-    const tx = lessonText(lesson, rs, built.st);
+    const tx = lessonText(lesson, rs, built.st, runtimeText(built, built.st));
     if (tx.missing.length) out.push(`${name}: unfilled ${tx.missing.map((m) => "{" + m + "}").join(", ")}`);
     if (lesson.goal.type === "reach" && !built.marks[lesson.goal.mark]) out.push(`${name}: goal names no mark "${lesson.goal.mark}"`);
     if (goalMet(built, built.st)) { out.push(`${name}: trivial`); return out; }
@@ -284,7 +311,7 @@
   /** The finale row (Then: a real match) shows only once the lesson it follows exists. */
   const finaleOf = (ch) => (ch.finale && lessonById(ch.finale.after) ? ch.finale : null);
 
-  const api = { PRIMER, placeHex, stepOf, fill, tokenValue, lessonText, newestRules, build, normalHit, goalMet, allowed, isReach, moves,
+  const api = { PRIMER, placeHex, stepOf, fill, tokenValue, lessonText, newestRules, build, normalHit, goalMet, decided, runtimeText, allowed, isReach, moves,
     search, check, checkAll, lessonsOf, chapters, lessonById, placeOf, doneSet, progress, rowState, homeChapter, nextLesson,
     groupsOf, introOf, finaleOf, numberWord };
   if (node) module.exports = api; else root.GGPrimer = api;

@@ -56,14 +56,25 @@ for (const rs of SHIPPED) {
     ok(st.actions.length === 0, `${l.id}: the record starts empty`);
     ok(b.st.units.every((u) => !E.fieldOf(st).onFlag(u.hex)), `${l.id}: nobody on a flag`);
   }
-  // Lesson 3: dummy HP = one supported normal hit, more than one unsupported hit.
+  // Lesson 3: dummy HP = one supported normal hit (with the friend walked in beside it), more than one unsupported hit.
   const l3 = PRIMER.lessons.find((l) => l.mustFail);
   if (l3) {
     const b = P.build(l3, newest), v = P.build(l3, newest, { without: l3.mustFail.without });
+    const rule = l3.setup.units.find((u) => u.role === "dummy").hp;
     const hitV = (bb) => { const u = E.unitByUid(bb.st, bb.roles.you), t = E.unitByUid(bb.st, bb.roles.dummy), x = E.breakdown(bb.st, u, t, u.hex); return E.applyDie(bb.st, x.value, E.normalDie(bb.st), x.dodge); };
-    const sup = hitV(b), unsup = hitV(v), hp = E.unitByUid(b.st, b.roles.dummy).hp;
+    const unsup = hitV(b), sup = P.normalHit(l3, newest, "you", "dummy", rule.placing), hp = E.unitByUid(b.st, b.roles.dummy).hp;
     console.log(`  ${l3.id}: unsupported hit ${E.fmt(unsup)}, supported hit ${E.fmt(sup)}, dummy HP ${E.fmt(hp)} (the must-fail variant keeps HP ${E.fmt(E.unitByUid(v.st, v.roles.dummy).hp)})`);
     ok(hp === sup && sup > unsup, `${l3.id}: dummy HP is one supported hit, more than one unsupported hit`);
+    const fr = E.unitByUid(b.st, b.roles.friend), dm = E.unitByUid(b.st, b.roles.dummy);
+    ok(E.fieldOf(b.st).dist(fr.hex, dm.hex) > 1, `${l3.id}: the friend starts away from the target (it must move in: lessons stack)`);
+    const sol = P.search(b);
+    ok(sol.status === "solvable" && sol.path.some((a) => a.type === "move" && a.uid === b.roles.friend), `${l3.id}: the solution walks the friend in (${(sol.path || []).map((a) => a.type).join(", ")})`);
+    // The first attack decides: attacking alone first is missed at once, with the HP it left in the line.
+    const s1 = E.cloneLite(b.st), lone = { type: "attack", uid: b.roles.you, target: b.roles.dummy };
+    E.apply(s1, lone);
+    ok(P.decided(b, s1, lone) === "missed", `${l3.id}: a lone first attack decides the lesson: missed`);
+    const tx = P.lessonText(l3, newest, b.st, P.runtimeText(b, s1));
+    ok(tx.afterAttack && tx.afterAttack.line.includes(`${E.fmt(hp - unsup)} HP`), `${l3.id}: the missed line says what was left: "${tx.afterAttack && tx.afterAttack.line}"`);
     ok(E.unitByUid(v.st, v.roles.dummy).hp === hp, `${l3.id}: the must-fail variant keeps the full lesson's dummy HP`);
   }
 }

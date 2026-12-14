@@ -159,17 +159,23 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
 *Filled in by Claude Code.*
 
 - **What's in:** everything in sections A to E. Lessons are data in `board/primer/lessons.js`; the runner, goal checks, number tokens and the search are in `board/primer/primer.js`; the screens are in `board/app/primer.js` with small hooks in `core.js`, `matches.js`, `botturn.js`, `taps.js`, `bars.js`, `field.js`, `sheets.js` and `newgame.js`. The one engine change is the steady-dice flag (`opts.steadyDice` in `newMatch`, read in `apply`). Branch: `claude/admiring-dijkstra-xljneg`, started from `brief/046-primer` with `main` merged in.
-  - **Set-ups on v3.12** (from `test_primer.js`; the player is South, the dummy North):
-    - ch1.move: your Heavy Melee D9 (HP 20); goal hex D7 (two steps, 2 of 3 Stamina); a dummy far off at D4 (HP 20); Command 10.
-    - ch1.attack: you D9, dummy D8 with HP 7 = your normal hit (strength 10 − its armour 3).
-    - ch1.support: you D9, friend C8, dummy D8 with HP 8. Unsupported hit 7, supported hit 8 (+1 for the friend). Without the friend the lesson can't be done (the must-fail check).
-  - **Lines written for lessons 1 and 3** (lesson 2's are as drawn in v12-11 and the brief):
-    - Lesson 1 done: "Moved" / "Your Heavy Melee stepped onto the marked hex. Each step costs Stamina, and every unit gets more next turn."
-    - Lesson 1 missed: "Not there yet" / "The turn ended before your Heavy Melee reached the marked hex."
-    - Lesson 3 done: "Teamed up" / "Your friend beside the dummy added to the hit, and one hit was enough."
-    - Lesson 3 missed: "Still standing" / "The turn ended with the dummy still on the field. Attack it while your friend is beside it."
-    - (Lesson 2 missed, written too: "Still standing" / "The turn ended with the dummy still on the field. Tap Attack to hit it.")
-  - **Screenshots next to their v12 artboards:** `briefs/img/046/` (393-… phone at 393 × 665, 1440-… desktop at 1440 × 900; desktop artboards are drawn at 1280 × 800 and scaled to match). Lesson 1 has no artboard, so its image shows the build alone.
+  - **Set-ups on v3.12** (from `test_primer.js`; the player is South, the opponent's unit North), after the Editor's play-test (14 Dec):
+    - ch1.move: your unit D9 (HP 20); the highlighted hex D7 (two steps, 2 of 3 Stamina); the opponent's unit far off at D4 (HP 20); Command 10.
+    - ch1.attack: you D9, the opponent's unit D7, two hexes off, with HP 7 = your normal hit from D8 (strength 10 − its armour 3). You step beside it, then attack (lessons stack).
+    - ch1.support: you D9, your other unit B10 (three hexes from the target), the opponent's unit D8 with HP 8. Unsupported hit 7, supported hit 8 (+1 with the other unit walked in to C8). The first attack decides: a lone hit leaves it on 1 HP and the lesson is missed at once. Without the other unit the lesson can't be done (the must-fail check).
+  - **Lines on v3.12** (no class names, no "dummy", "Lesson complete" on every done sheet):
+    - Lesson 1 card: "Move your unit to the highlighted hex." / "Tap your unit, then tap the highlighted hex twice. Or drag your unit there."
+    - Lesson 1 done: "Lesson complete" / "Your unit stepped onto the highlighted hex. Each step costs Stamina, and every unit gets more next turn."
+    - Lesson 1 missed: "Not there yet" / "The turn ended before your unit reached the highlighted hex."
+    - Lesson 2 card: "Attack the opponent’s unit." / "Move beside it and tap Attack. The boxed number on the bar is the damage you’ll deal; a unit at 0 HP is removed."
+    - Lesson 2 done: "Lesson complete" / "Your unit attacked the opponent’s unit and took it to 0 HP. A unit at 0 HP is removed."
+    - Lesson 2 missed: "Still standing" / "The turn ended with the opponent’s unit still on the field. Move beside it and tap Attack."
+    - Lesson 3 card: "Remove the opponent’s unit with one attack." / "One unit alone can’t do it. Move your other unit beside it first: each friend beside the target adds to the attack."
+    - Lesson 3 done: "Lesson complete" / "Your other unit beside the target added to the attack, and one attack was enough."
+    - Lesson 3 missed, lone attack: "One short" / "Your attack left it on 1 HP. Move your other unit beside it first, then attack." (the HP is read from the match)
+    - Lesson 3 missed, turn ended: "Still standing" / "The turn ended with the opponent’s unit still on the field. Move your other unit beside it, then attack."
+  - **The Editor's play-test (14 Dec), built into this pull request:** no labels on the field (the v12 drawings' "Dummy" and "Go here" pills are gone); no class names in chapter 1's text; "Lesson complete" as every done title, with the lesson's name in the sheet's small heading; plain move instructions (tap, or drag); "removed" for a unit at 0 HP (the match log's word; "KO" is a match result); no steady-dice jargon (the box is explained instead); lessons stack (lesson 2 needs a step before the attack; lesson 3's other unit walks in); lesson 3's first attack decides, and its missed line says how much HP was left. These are written as rules for every chapter at the top of `lessons.js` and in F046-6, so chapters 2 and 3 follow them.
+  - **Screenshots next to their v12 artboards:** `briefs/img/046/` (393-… phone at 393 × 665, 1440-… desktop at 1440 × 900; desktop artboards are drawn at 1280 × 800 and scaled to match). Lesson 1 has no artboard, so its image shows the build alone. `393-lesson3-one-short` / `1440-lesson3-one-short` show lesson 3's lone-attack sheet next to v12-10.
 - **Anything beyond the brief, and why:**
   - The player is **South**, not North as section B says: every lesson drawing has the player as South, and the brief says the drawing wins on layout (F046-1).
   - The steady attack bar keeps every segment with a gold box round the normal one, as v12-06 draws it, not "only the boxed result" (F046-2).
@@ -178,7 +184,7 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
   - On the phone the field scrolls so the lesson's hexes sit below the card, also when the attack sheet opens.
   - `test_primer.js` also runs on the legacy `match3` rule set, the only d6 one, so steady dice is tested with d6 and 2d6.
 - **Checks run and results (paste regression hashes):**
-  - `test_primer.js`: 149/149 passed. Every lesson ok on all 16 shipped rule sets (match3, v1 to v3.12); no old preset needed skipping.
+  - `test_primer.js`: 153/153 passed (after the play-test changes; it also checks that lesson 3's other unit starts away and the solution walks it in, that a lone first attack is missed at once, and that the missed line names the HP left). Every lesson ok on all 16 shipped rule sets (match3, v1 to v3.12); no old preset needed skipping.
   - Acceptance test (copies of v3.12, no edit to `lessons.js`):
     ```
     Heavy Melee strength +2: every lesson builds, is solvable, not trivial; must-fail still fails; card numbers 10|1|3|1|3|10 → 12|1|3|1|3|10; ch1.attack dummy HP 7 → 9, ch1.support dummy HP 8 → 10
@@ -188,7 +194,7 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
     support bonus 0: ch1.support on v3.12 (support bonus 0): must-fail solvable
     ```
     (Card numbers: strength | Heavy hex cost | Stamina | support bonus | Heavy move cap | Command.)
-  - `test_primerboard.js` (browser, phone and desktop): 130/130 passed (124, plus 6 for Undo after F046-3: a step taken, Undo live, Undo puts the unit back and the lesson goes on). Home order with and without a match in progress, the chapter rows (done / next / locked, a locked row does nothing), each lesson played to done by taps, a missed turn and Try again, untaught actions dimmed and inert, the steady box, Next / All lessons, progress after a reload, Replay, Exit, and no match record, Matches entry or saved live match written by a lesson (and a match in progress left untouched).
+  - `test_primerboard.js` (browser, phone and desktop): 142/142 passed (124; 6 for Undo after F046-3; 12 after the play-test: no labels on the field, no class or "dummy" on the card, "Lesson complete", and lesson 3's lone attack showing "One short … left it on 1 HP" then Try again). Home order with and without a match in progress, the chapter rows (done / next / locked, a locked row does nothing), each lesson played to done by taps, a missed turn and Try again, untaught actions dimmed and inert, the steady box, Next / All lessons, progress after a reload, Replay, Exit, and no match record, Matches entry or saved live match written by a lesson (and a match in progress left untouched).
   - Steady dice (in `test_primer.js`): an attack and a pull land the normal result on d6 and 2d6 rule sets; a special on 2d6 lands the same with and without the flag when the roll is the normal one, and a different roll changes nothing under the flag.
   - Every check in `README.md`: `node tools/run-tests.js --level quick` ran all 69 test files (board, lab, status and tools, including `board_check.js 10`, `test_phone.js`, `test_ui.js`, `test_replay.js` and the two new tests): 68 passed first time. `test_version.js` failed only because the board had been stamped before `releases/046.json` was committed (it read v4.02.00, the count was v4.03.00); re-stamped, it passes 41/41. Run in this session.
   - `regress_engine.js <board> 2 all`, main (`02f5732`) against this build, every preset and brain: all 264 lines identical (every preset, the newest included, for every brain, plus the 9v9 and 13v13 lines). Run in this session; GitHub's release run checks it again.
@@ -469,8 +475,9 @@ This build is the primer itself: it adds chapter 1 lessons 1 (Move), 2 (Attack) 
 - **Settings review (brain builds only):** n/a.
 - **Primer (lessons added or changed, or none):** added chapter 1 lessons 1 Move, 2 Attack, 3 Support.
 - **Known gaps:**
+  - The game's own unit bar and attack sheet still name the class ("Heavy Melee") in chapter 1 lessons, although the lesson text doesn't (F046-7).
   - Learn to play shows only chapters that have lessons, so for now it holds chapter 1 alone (v12-02 draws all three); chapters 2 and 3 appear, from the data, once their lessons are built. The chapter 1 list shows the three built lessons plus the "Then: a real match" line.
   - The Learn to play card's line counts only built lessons.
   - Lessons use the 5v5 Blitz format for the match name in the left panel on desktop; nothing records it.
-- **Flags closed / opened:** opened in `flags/046.md` and ruled by the Editor in this chat, so closed: F046-1 (South), F046-2 (full bar with the box), F046-3 (Undo allowed in lessons). Still open, no decision needed: F046-4 (`commandFor` argument), F046-5 (v12-10 shows lesson 5).
+- **Flags closed / opened:** opened in `flags/046.md` and ruled by the Editor in this chat, so closed: F046-1 (South), F046-2 (full bar with the box), F046-3 (Undo allowed in lessons). Open: F046-4 (`commandFor` argument, no decision needed), F046-5 (v12-10 shows lesson 5, no decision needed), F046-6 (how lessons read: rules for every chapter, for the design chat), F046-7 (ASK: class names on the game's own sheets during chapter 1).
 - **Pull request:** https://github.com/productofdefiance/Flagfall/pull/147. Play this build: https://productofdefiance.github.io/Flagfall/pr/147/
