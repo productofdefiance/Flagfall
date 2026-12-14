@@ -1,4 +1,4 @@
-STATUS · updated 14 Dec 2026, 7:47 am ET
+STATUS · updated 14 Dec 2026, 7:51 am ET
 
 NEEDS YOU · 2
   1. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D7
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20
+  Queue: 13 jobs waiting, oldest 4 min · lab using 5 of 20
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -32,7 +32,7 @@ BUILDS
   Building
     044-3 Results unstick · PR #149 · Draft · checks running · not reviewed
     046 Primer · PR #147 · Draft · checks running · not reviewed
-    049 Turn limit · PR #150 · Draft · checks running · not reviewed
+    049 Turn limit · PR #150 · Draft · no checks yet · not reviewed
   Ready to start
     047-2 Night start backup
   Waiting
