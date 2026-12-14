@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14T14:08:02.152Z",
- "board": "STATUS · updated 14 Dec 2026, 9:08 am ET\n\nNEEDS YOU · 3\n  1. Review 044-3 Results unstick · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/149/\n  2. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/main/flags/046.md#:~:text=F046%2D7\n  3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh check run by itself… · https://github.com/productofdefiance/Flagfall/blob/claude/epic-franklin-5g2fn6/flags/044-3.md#:~:text=F044%2D3%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.03.00 · Build 41 · Rules v3.12 · Brain 12\n  Building: 044-3 → none · no version; 049 → YY · would be v4.04.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (12 Dec, 6:58 pm ET)\n  Queue: 18 jobs waiting, oldest 80 min · lab using 7 of 20\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n  ! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The lesson text no longer names…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148)…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…\n    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\") call doesn't exist. The engine's Command…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    044-3 Results unstick · PR #149 · Ready · checks pass · not reviewed\n    049 Turn limit · PR #150 · Draft · no checks yet · not reviewed\n  Ready to start\n    047-2 Night start backup\n  Waiting\n    050 Banked evade ← 049\n  Merged (last 3)\n    046 Primer · v4.03.00 · 14 Dec\n    048 Lab prep · 13 Dec\n    047 Night window · 13 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n    FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec\n    FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec\n  Closed (last 5)\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n    FF UI v3.17.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 026…\n    FF Docs v4.01.01 - v4.01.02 · closed 13 Dec · trunk cut from 158,815 to 45,500 bytes after an archive and an independent…\n    FF Lab v4.01.00 - v4.01.01 · closed 12 Dec · 044 reviewed (merged by the Editor); brief 045 app split pushed and building…\n",
+ "updated": "2026-12-14T15:04:17.653Z",
+ "board": "STATUS · updated 14 Dec 2026, 10:04 am ET\n\nNEEDS YOU · 3\n  1. Review 044-3 Results unstick · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/149/\n  2. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/main/flags/046.md#:~:text=F046%2D7\n  3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh… · https://github.com/productofdefiance/Flagfall/blob/claude/epic-franklin-5g2fn6/flags/044-3.md#:~:text=F044%2D3%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.03.00 · Build 41 · Rules v3.12 · Brain 12\n  Building: 044-3 → none · no version; 049 → YY · would be v4.04.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (14 Dec, 8:49 am ET)\n  Queue: 7 jobs waiting, oldest 57 min · lab using 9 of 20\n  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec\n  screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec\n  screen v4.02.00+pr143 · 30 matchups, 6,000 games · 13 Dec\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n  ! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The lesson text no…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…\n  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of main's own…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing…\n    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\") call doesn't exist. The…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…\n\nBUILDS\n  Building\n    044-3 Results unstick · PR #149 · Ready · checks pass · not reviewed\n    049 Turn limit · PR #150 · Draft · no checks yet · not reviewed\n  Ready to start\n    047-2 Night start backup\n  Waiting\n    050 Banked evade ← 049\n  Merged (last 3)\n    046 Primer · v4.03.00 · 14 Dec\n    048 Lab prep · 13 Dec\n    047 Night window · 13 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n    FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec\n    FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec\n  Closed (last 5)\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n    FF UI v3.17.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 026…\n    FF Docs v4.01.01 - v4.01.02 · closed 13 Dec · trunk cut from 158,815 to 45,500 bytes after an archive and an independent…\n    FF Lab v4.01.00 - v4.01.01 · closed 12 Dec · 044 reviewed (merged by the Editor); brief 045 app split pushed and building…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 3",
@@ -16,7 +16,7 @@
      "mark": "ask"
     },
     {
-     "text": "3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh check run by itself… · https://github.com/productofdefiance/Flagfall/blob/claude/epic-franklin-5g2fn6/flags/044-3.md#:~:text=F044%2D3%2D1",
+     "text": "3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh… · https://github.com/productofdefiance/Flagfall/blob/claude/epic-franklin-5g2fn6/flags/044-3.md#:~:text=F044%2D3%2D1",
      "indent": 1,
      "mark": "ask"
     },
@@ -46,12 +46,27 @@
    "title": "RESULTS (last 24 hours)",
    "lines": [
     {
-     "text": "Nightly checks: pass (12 Dec, 6:58 pm ET)",
+     "text": "Nightly checks: pass (14 Dec, 8:49 am ET)",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "Queue: 18 jobs waiting, oldest 80 min · lab using 7 of 20",
+     "text": "Queue: 7 jobs waiting, oldest 57 min · lab using 9 of 20",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "screen v4.02.00+pr143 · 30 matchups, 6,000 games · 13 Dec",
      "indent": 1,
      "mark": null
     },
@@ -91,32 +106,32 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The lesson text no longer names…",
+     "text": "! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The lesson text no…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…",
+     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148)…",
+     "text": "! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of main's own…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "  F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…",
+     "text": "  F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\") call doesn't exist. The engine's Command…",
+     "text": "  F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\") call doesn't exist. The…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…",
      "indent": 1,
      "mark": null
     }
@@ -284,7 +299,7 @@
   }
  },
  "schema": 2,
- "updatedText": "14 Dec 2026, 9:08 am ET",
+ "updatedText": "14 Dec 2026, 10:04 am ET",
  "main": {
   "game": "v4.03.00",
   "build": 41,
@@ -298,16 +313,16 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 18 jobs waiting, oldest 80 min · lab using 7 of 20",
+  "text": "Queue: 7 jobs waiting, oldest 57 min · lab using 9 of 20",
   "mark": "heads",
-  "jobsWaiting": 18,
-  "oldestWaitMin": 80,
-  "labUsing": 7
+  "jobsWaiting": 7,
+  "oldestWaitMin": 57,
+  "labUsing": 9
  },
  "nightly": {
   "state": "pass",
-  "time": "2026-12-12T23:58:00Z",
-  "timeText": "12 Dec, 6:58 pm ET"
+  "time": "2026-12-14T13:49:09Z",
+  "timeText": "14 Dec, 8:49 am ET"
  },
  "builds": {
   "building": [
@@ -390,6 +405,36 @@
   "mergedLimit": 3
  },
  "results": [
+  {
+   "id": "2026-12-14_nightly_health",
+   "kind": "nightly",
+   "version": "v4.02.00",
+   "date": "2026-12-14",
+   "dateText": "14 Dec",
+   "share5": 0.3,
+   "share7": 0.15,
+   "line": "4 matchups, 80 games"
+  },
+  {
+   "id": "2026-12-13_screen_formats-opening-screen",
+   "kind": "screen",
+   "version": "v4.02.00+pr143",
+   "date": "2026-12-13",
+   "dateText": "13 Dec",
+   "share5": null,
+   "share7": null,
+   "line": "10 matchups, 2,000 games"
+  },
+  {
+   "id": "2026-12-13_screen_formats-lineup-screen",
+   "kind": "screen",
+   "version": "v4.02.00+pr143",
+   "date": "2026-12-13",
+   "dateText": "13 Dec",
+   "share5": null,
+   "share7": null,
+   "line": "30 matchups, 6,000 games"
+  },
   {
    "id": "2026-12-13_release_release-v4-02-00",
    "kind": "release",
@@ -13202,6 +13247,18 @@
   ]
  },
  "otherRuns": [
+  {
+   "id": "2026-12-13_screen_formats-opening-screen",
+   "title": "none test screen",
+   "dateText": "13 Dec",
+   "line": "10 matchups, 2000 games (per-matchup numbers in tables/outcomes.csv)."
+  },
+  {
+   "id": "2026-12-13_screen_formats-lineup-screen",
+   "title": "none test screen",
+   "dateText": "13 Dec",
+   "line": "30 matchups, 6000 games (per-matchup numbers in tables/outcomes.csv)."
+  },
   {
    "id": "earlier-releases",
    "title": "Earlier release runs",
