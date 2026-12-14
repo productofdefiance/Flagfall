@@ -1,0 +1,11 @@
+matchup,games,late_behind_turns,late_behind_press,late_ahead_turns,late_ahead_press,lead_at_3,lead_at_3_end,trail_attackers_at_3
+base-9,200,75,0,75,0,ended_earlier:173 N:12 S:13 level:2,won_tiebreak:25,8
+tf025-9,200,72,0,72,0,ended_earlier:175 level:1 S:12 N:12,won_tiebreak:24,11
+tf050-9,200,63,0,63,0,ended_earlier:178 N:11 S:10 level:1,won_tiebreak:21,9
+tf075-9,200,57,0,57,0,ended_earlier:181 N:12 S:7,won_tiebreak:19,5
+respect-9,200,30,0,30,0,ended_earlier:190 S:6 N:4,won_tiebreak:10,9
+base-13,200,33,0,33,0,ended_earlier:188 S:6 level:1 N:5,won_tiebreak:11,7
+tf025-13,200,18,0,18,0,ended_earlier:193 N:5 level:1 S:1,won_tiebreak:6,2
+tf050-13,200,36,0,36,0,ended_earlier:185 N:6 S:6 level:3,won_tiebreak:12,9
+tf075-13,200,27,0,27,0,ended_earlier:191 N:5 S:4,won_tiebreak:9,3
+respect-13,200,3,0,3,0,ended_earlier:199 N:1,won_tiebreak:1,4

@@ -1,0 +1,31 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+foot-v-foot-9,200,7,S:5 N:2,12,56,16,S:7 N:9
+foot-v-rider1-9,200,5,S:2 N:3,11,34,13,N:6 S:7
+foot-v-default-9,200,9,S:4 N:5,21,52,7,N:3 S:4
+foot-v-cav-9,200,1,S:1,3,3,2,N:2
+foot-v-random-9,200,7,S:4 N:3,15,45,27,N:10 S:17
+rider1-v-rider1-9,200,9,S:6 N:3,19,49,22,S:9 N:13
+rider1-v-default-9,200,26,S:9 N:17,61,144,18,N:12 S:6
+rider1-v-cav-9,200,13,S:6 N:7,34,54,2,N:2
+rider1-v-random-9,200,10,S:8 N:2,23,68,24,N:15 S:9
+default-v-default-9,200,17,S:7 N:10,37,128,14,S:7 N:7
+default-v-cav-9,200,16,N:12 S:4,42,94,1,S:1
+default-v-random-9,200,20,N:12 S:8,53,143,23,N:13 S:10
+cav-v-cav-9,200,9,S:4 N:5,22,65,22,S:8 N:14
+cav-v-random-9,200,8,N:5 S:3,20,43,6,S:2 N:4
+random-v-random-9,200,15,S:10 N:5,33,106,26,S:16 N:10
+foot-v-foot-13,200,14,N:4 S:10,33,116,15,N:7 S:8
+foot-v-rider1-13,200,11,S:6 N:5,29,68,10,S:8 N:2
+foot-v-default-13,200,8,N:5 S:3,19,55,11,S:8 N:3
+foot-v-cav-13,200,13,S:6 N:7,44,44,0,
+foot-v-random-13,200,14,S:10 N:4,40,59,11,N:6 S:5
+rider1-v-rider1-13,200,17,S:7 N:10,45,96,16,S:8 N:8
+rider1-v-default-13,200,22,S:9 N:13,59,126,10,S:7 N:3
+rider1-v-cav-13,200,23,S:11 N:12,90,78,3,S:2 N:1
+rider1-v-random-13,200,25,S:10 N:15,79,147,19,S:7 N:12
+default-v-default-13,200,15,N:10 S:5,39,108,12,S:8 N:4
+default-v-cav-13,200,34,S:15 N:19,134,125,5,N:3 S:2
+default-v-random-13,200,20,S:10 N:10,54,114,13,N:4 S:9
+cav-v-cav-13,200,16,S:12 N:4,52,87,1,N:1
+cav-v-random-13,200,9,S:5 N:4,35,38,4,N:3 S:1
+random-v-random-13,200,18,N:12 S:6,54,114,25,S:12 N:13

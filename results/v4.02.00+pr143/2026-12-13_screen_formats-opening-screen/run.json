@@ -1,0 +1,141 @@
+{
+ "id": "2026-12-13_screen_formats-opening-screen",
+ "kind": "screen",
+ "version": "v4.02.00+pr143",
+ "build": null,
+ "commit": "57fc17201ee44502d49767674c7f8b9dd2617c60",
+ "brief": "none",
+ "question": "13v13 and 9v9 opening screen (the Editor, 13 Dec: no 13v13 rule change until the bot is taught; openings later tried by coaches). Brain 12 mirrors, default lineups, v3.12, 200 games per arm on one deal set per format: as shipped; the first mover's opening tempo (approach.tempoFirst) at -0.25, -0.5 and -0.75; respect for a warmed special (approach.respect) on. The first mover's share of decisive games (13v13 31.7% and 9v9 46.7% in Brain 12's release run; zone 45 to 55%), units lost by each side, turn-limit share. No default changes from this. A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "formats",
+  "brain12",
+  "v3.12",
+  "opening",
+  "first-mover",
+  "s9",
+  "s13"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-13T11:41:13.000Z",
+ "finished": "2026-12-13T13:07:51.457Z",
+ "games": 2000,
+ "seed_from": "tests/rng.js lab:formats-opening-screen:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "open-9",
+    "name": "base-9",
+    "a": "brain12",
+    "b": "brain12"
+   },
+   {
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "open-9",
+    "name": "tf025-9",
+    "a": "brain12:tempoFirst=-0.25",
+    "b": "brain12:tempoFirst=-0.25"
+   },
+   {
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "open-9",
+    "name": "tf050-9",
+    "a": "brain12:tempoFirst=-0.5",
+    "b": "brain12:tempoFirst=-0.5"
+   },
+   {
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "open-9",
+    "name": "tf075-9",
+    "a": "brain12:tempoFirst=-0.75",
+    "b": "brain12:tempoFirst=-0.75"
+   },
+   {
+    "rules": "v3.12",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "open-9",
+    "name": "respect-9",
+    "a": "brain12:respect=1",
+    "b": "brain12:respect=1"
+   },
+   {
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "open-13",
+    "name": "base-13",
+    "a": "brain12",
+    "b": "brain12"
+   },
+   {
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "open-13",
+    "name": "tf025-13",
+    "a": "brain12:tempoFirst=-0.25",
+    "b": "brain12:tempoFirst=-0.25"
+   },
+   {
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "open-13",
+    "name": "tf050-13",
+    "a": "brain12:tempoFirst=-0.5",
+    "b": "brain12:tempoFirst=-0.5"
+   },
+   {
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "open-13",
+    "name": "tf075-13",
+    "a": "brain12:tempoFirst=-0.75",
+    "b": "brain12:tempoFirst=-0.75"
+   },
+   {
+    "rules": "v3.12",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "open-13",
+    "name": "respect-13",
+    "a": "brain12:respect=1",
+    "b": "brain12:respect=1"
+   }
+  ],
+  "measures": [
+   "firstloss",
+   "clock",
+   "stall",
+   "warmups",
+   "specials"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "10 matchups, 2000 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 7.3% of games."
+}
