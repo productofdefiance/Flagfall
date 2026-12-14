@@ -1,12 +1,11 @@
-STATUS · updated 14 Dec 2026, 5:01 pm ET
+STATUS · updated 14 Dec 2026, 5:05 pm ET
 
-NEEDS YOU · 6
-  1. Review 049 Turn limit · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/150/
-  2. F049-2 · 14 Dec · The holder's risk reading counts attackers that can't reach… · https://github.com/productofdefiance/Flagfall/blob/claude/charming-albattani-tl50cq/flags/049.md#:~:text=F049%2D2
-  3. F049-1 · 14 Dec · Brain 13 misses one of the four default-brain checks, so it… · https://github.com/productofdefiance/Flagfall/blob/claude/charming-albattani-tl50cq/flags/049.md#:~:text=F049%2D1
-  4. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
-  5. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1
-  6. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
+NEEDS YOU · 5
+  1. F049-2 · 14 Dec · The holder's risk reading counts attackers that can't reach… · https://github.com/productofdefiance/Flagfall/blob/claude/charming-albattani-tl50cq/flags/049.md#:~:text=F049%2D2
+  2. F049-1 · 14 Dec · Brain 13 misses one of the four default-brain checks, so it… · https://github.com/productofdefiance/Flagfall/blob/claude/charming-albattani-tl50cq/flags/049.md#:~:text=F049%2D1
+  3. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
+  4. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1
+  5. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -40,7 +39,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    049 Turn limit · PR #150 · Ready · checks pass · not reviewed
+    049 Turn limit · PR #150 · Draft · checks pass · not reviewed
   Ready to start
     none
   Waiting
@@ -60,4 +59,5 @@ CHATS
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
   Closed (last 5)
     FF UI v4.01.01 - v4.03.00 · closed
+    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…
 (cut to fit: the rest is on the status page)
