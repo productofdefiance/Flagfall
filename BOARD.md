@@ -1,4 +1,4 @@
-STATUS · updated 14 Dec 2026, 9:07 am ET
+STATUS · updated 14 Dec 2026, 9:08 am ET
 
 NEEDS YOU · 3
   1. Review 044-3 Results unstick · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/149/
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: 3 jobs waiting, oldest 80 min · lab using 3 of 20
+  Queue: 18 jobs waiting, oldest 80 min · lab using 7 of 20
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
