@@ -1,6 +1,6 @@
 /* Flagfall Arena — board app (Brief 046, Approved UI v12): the learn-to-play primer's screens. Home's Learn to play card,
    the Learn to play screen, a chapter's lessons, and a lesson in play: the lesson card, the dimmed untaught actions, the
-   "Go here" and "Dummy" marks, and the lesson-done and missed-goal sheets. Every lesson is data (primer/lessons.js) and is
+   the highlighted goal hex, and the lesson-done and missed-goal sheets. Every lesson is data (primer/lessons.js) and is
    built, checked and solved by primer/primer.js; nothing here knows any one lesson. A lesson is a real match on the
    newest rule set, but it never becomes the live match, is never saved, and leaves no record: leaving it discards it.
    Progress is kept on this device only (Store.local("primer"): the ids of finished lessons). */
@@ -120,7 +120,7 @@
     if (L.state !== "play") return { ok: false, error: "The lesson is over." };
     if (!PR.allowed(PR.lessonById(L.id), action, App.st)) return { ok: false, error: "Not in this lesson." };
     if (action.type === "end") {
-      L.state = PR.goalMet(L.built, App.st) ? "done" : "missed";
+      L.state = PR.goalMet(L.built, App.st) ? "done" : "missed"; L.why = "turn";
       if (L.state === "done") markDone(L.id);
       Object.assign(App.ui, { confirmEnd: false, sheet: null, armed: null, ghost: null, sel: null });
       GGApp.render();
@@ -128,12 +128,19 @@
     }
     return null;
   }
-  /** Called by the board's act() after a lesson's action played: done as soon as the goal is met, mid-turn. */
+  /** Called by the board's act() after a lesson's action played: done as soon as the goal is met, mid-turn; missed at
+      once when the lesson's first attack decides it and fell short. */
   function lessonAfter() {
     const L = App.lesson;
     if (!L || L.state !== "play") return;
-    if (PR.goalMet(L.built, App.st)) { L.state = "done"; markDone(L.id); App.ui.sheet = null; App.ui.sel = null; }
+    const acts = App.match.actions, d = PR.decided(L.built, App.st, acts[acts.length - 1]);
+    if (!d) return;
+    L.state = d; L.why = d === "missed" ? "attack" : null;
+    if (d === "done") markDone(L.id);
+    Object.assign(App.ui, { sheet: null, sel: null, armed: null, ghost: null });
   }
+  /** The lesson's text now, with its runtime values ({hpLeft}) read from the match. */
+  const textNow = (lesson, L) => PR.lessonText(lesson, App.st.rs, L.built.st, PR.runtimeText(L.built, App.st));
 
   // ---------- The lesson card (v12-06 to v12-08; desktop v12-17: in the left panel) ----------
   function cardEl() {
@@ -144,7 +151,7 @@
   function renderLessonCard() {
     const L = App.lesson, c = cardEl();
     if (!L || App.view !== "play" || !App.st) { c.hidden = true; return; }
-    const lesson = PR.lessonById(L.id), tx = PR.lessonText(lesson, App.st.rs, L.built.st), pl = PR.placeOf(lesson);
+    const lesson = PR.lessonById(L.id), tx = textNow(lesson, L), pl = PR.placeOf(lesson);
     const side = $("logside"), inPanel = GGApp.wide() && side && !side.hidden;
     const want = inPanel ? side : $("fieldwrap");
     if (c.parentNode !== want) want.appendChild(c);
@@ -154,22 +161,20 @@
     c.hidden = L.state !== "play";
   }
 
-  // ---------- Marks on the field: Dummy over each enemy, Go here on a reach goal ----------
+  // ---------- Marks on the field: the highlighted hex of a reach goal, and nothing written (the Editor, 14 Dec) ----------
   function lessonMarks(svg) {
     const L = App.lesson;
     if (!L || !App.st || !svg) return;
-    const st = App.st, R = SK.board.hexRadius, tok = R * (SK.board.tokenScale || 0.6);
-    const pill = (x, y, text, w) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="${-w / 2}" y="-9" width="${w}" height="18" rx="9" fill="#e4e6e3" stroke="#fff" stroke-width="1.3"/><text x="0" y="3.6" text-anchor="middle" font-family="var(--body)" font-size="10" font-weight="700" fill="#1f2421">${text}</text></g>`;
+    const st = App.st, R = SK.board.hexRadius;
     let out = "";
     const g = PR.lessonById(L.id).goal;
     if (g.type === "reach" && L.state === "play") {
       const h = L.built.marks[g.mark], u = E.unitByUid(st, L.built.roles[g.unit]);
       if (h && !(u && u.hex === h)) {
         const [x, y] = GGApp.pos(h), pts = [0, 1, 2, 3, 4, 5].map((i) => { const a = Math.PI / 3 * i; return `${(x + (R - 3) * Math.cos(a)).toFixed(1)},${(y + (R - 3) * Math.sin(a)).toFixed(1)}`; }).join(" ");
-        out += `<polygon class="lsn-goal" points="${pts}" fill="rgba(217,165,20,.16)" stroke="#d9a514" stroke-width="3" stroke-linejoin="round"/>` + pill(x, y, "Go here", 50);
+        out += `<polygon class="lsn-goal" points="${pts}" fill="rgba(217,165,20,.16)" stroke="#d9a514" stroke-width="3" stroke-linejoin="round"/>`;
       }
     }
-    for (const u of E.alive(st)) if (u.team !== L.built.side) { const [x, y] = GGApp.pos(u.hex); out += pill(x, y - tok - 11, "Dummy", 43); }
     let layer = svg.querySelector("#lsnlayer");
     if (!layer) { layer = document.createElementNS("http://www.w3.org/2000/svg", "g"); layer.id = "lsnlayer"; layer.setAttribute("pointer-events", "none"); }
     svg.appendChild(layer);   // on top of the field and its tokens
@@ -201,15 +206,16 @@
     const open = !!(L && App.view === "play" && (L.state === "done" || L.state === "missed"));
     sh.hidden = scrim.hidden = !open;
     if (!open) { sh.innerHTML = ""; return; }
-    const lesson = PR.lessonById(L.id), tx = PR.lessonText(lesson, App.st.rs, L.built.st), pl = PR.placeOf(lesson);
+    const lesson = PR.lessonById(L.id), tx = textNow(lesson, L), pl = PR.placeOf(lesson);
     if (L.state === "done") {
       const next = PR.nextLesson(lesson);
-      sh.innerHTML = `<div class="ls-h"><span></span></div><div class="ls-k">Lesson ${pl.n} of ${pl.of} · done</div><h2 class="ls-t">${esc(tx.done.title)}</h2><p class="ls-l">${esc(tx.done.line)}</p>
+      sh.innerHTML = `<div class="ls-h"><span></span></div><div class="ls-k">Lesson ${pl.n} of ${pl.of} · ${esc(tx.name)}</div><h2 class="ls-t">${esc(tx.done.title)}</h2><p class="ls-l">${esc(tx.done.line)}</p>
         <div class="ls-b"><button type="button" class="btn" data-act="lsn-all">All lessons</button>${next ? `<button type="button" class="btn primary" data-act="lsn-next" data-id="${esc(next.id)}">Next: ${esc(next.name)}</button>` : `<button type="button" class="btn primary" data-act="lsn-all">All lessons</button>`}</div>
         <button type="button" class="ls-rp" data-act="lsn-retry">${ic("replay", 14, "currentColor", "", 2)}<span>Replay</span></button>`;
       if (!next) sh.querySelector(".ls-b .btn").remove();   // after the last built lesson, Next becomes All lessons
     } else {
-      sh.innerHTML = `<div class="ls-h"><span></span></div><div class="ls-k">Lesson ${pl.n} of ${pl.of} · not quite</div><h2 class="ls-t">${esc(tx.missed.title)}</h2><p class="ls-l">${esc(tx.missed.line)}</p>
+      const m = L.why === "attack" && tx.afterAttack ? tx.afterAttack : tx.missed;   // what the player did decides the line
+      sh.innerHTML = `<div class="ls-h"><span></span></div><div class="ls-k">Lesson ${pl.n} of ${pl.of} · not quite</div><h2 class="ls-t">${esc(m.title)}</h2><p class="ls-l">${esc(m.line)}</p>
         <div class="ls-b"><button type="button" class="btn" data-act="lsn-all">All lessons</button><button type="button" class="btn primary" data-act="lsn-retry">Try again</button></div>`;
     }
   }
