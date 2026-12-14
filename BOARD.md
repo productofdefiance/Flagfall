@@ -1,7 +1,7 @@
-STATUS · updated 14 Dec 2026, 12:12 pm ET
+STATUS · updated 14 Dec 2026, 12:32 pm ET
 
 NEEDS YOU · 6
-  1. Main is broken · v4.02.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49316697651
+  1. Main is broken · v4.03.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49316697651
   2. Review 047-2 Night start backup · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/152/
   3. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D2
   4. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D1
@@ -11,22 +11,22 @@ NEEDS YOU · 6
 
 VERSION
   On main: v4.03.00 · Build 41 · Rules v3.12 · Brain 12
-  ! main broken since v4.02.00 (release run cancelled; results waiting to merge in #148)
+  ! main broken since v4.03.00 (release run cancelled)
   Building: 047-2 → none · no version; 049 → YY · would be v4.04.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: 10 jobs waiting, oldest 17 min · lab using 6 of 20
+  Queue: 9 jobs waiting, oldest 37 min · lab using 6 of 20
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
   screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec
   screen v4.02.00+pr143 · 30 matchups, 6,000 games · 13 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
-  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under
-  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under
-  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under
-  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under
+  5v5 v4.02.00: stalls 26.2% Above · fairness 40.9% Below · bot speed 0.64 s Under
+  7v7 v4.02.00: stalls 16.0% Above · fairness 48.6% In zone · bot speed 1.4 s Under
+  9v9 v4.02.00: stalls 9.3% In zone · fairness 47.2% In zone · bot speed 2.0 s Under
+  13v13 v4.02.00: stalls 6.9% In zone · fairness 31.5% Below · bot speed 5.7 s Under
 
 FLAGS (open, newest first)
   ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime…
