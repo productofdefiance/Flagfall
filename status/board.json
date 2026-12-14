@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-14T16:54:32.295Z",
- "board": "STATUS · updated 14 Dec 2026, 11:54 am ET\n\nNEEDS YOU · 5\n  1. Main is broken · v4.02.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49316697651\n  2. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D2\n  3. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D1\n  4. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/main/flags/046.md#:~:text=F046%2D7\n  5. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.03.00 · Build 41 · Rules v3.12 · Brain 12\n  ! main broken since v4.02.00 (release run cancelled; results waiting to merge in #148)\n  Building: 047-2 → none · no version; 049 → YY · would be v4.04.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (14 Dec, 8:49 am ET)\n  Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20\n  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec\n  screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec\n  screen v4.02.00+pr143 · 30 matchups, 6,000 games · 13 Dec\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime…\n  ! F047-2-1 · ASK · 14 Dec · GitHub mostly delays the night's scheduled…\n  ! F046-7 · ASK · 14 Dec · Class names on the game's own screens in…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed…\n    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\")…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    047-2 Night start backup · PR #152 · Draft · checks running · not reviewed\n    049 Turn limit · PR #150 · Draft · checks running · release checks failed · not reviewed\n  Ready to start\n    none\n  Waiting\n    050 Banked evade ← 049\n  Merged (last 3)\n    044-3 Results unstick · 14 Dec\n    046 Primer · v4.03.00 · 14 Dec\n    048 Lab prep · 13 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n    FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec\n    FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec\n  Closed (last 5)\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n(cut to fit: the rest is on the status page)\n",
+ "updated": "2026-12-14T17:12:30.962Z",
+ "board": "STATUS · updated 14 Dec 2026, 12:12 pm ET\n\nNEEDS YOU · 6\n  1. Main is broken · v4.02.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49316697651\n  2. Review 047-2 Night start backup · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/152/\n  3. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D2\n  4. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D1\n  5. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/main/flags/046.md#:~:text=F046%2D7\n  6. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.03.00 · Build 41 · Rules v3.12 · Brain 12\n  ! main broken since v4.02.00 (release run cancelled; results waiting to merge in #148)\n  Building: 047-2 → none · no version; 049 → YY · would be v4.04.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (14 Dec, 8:49 am ET)\n  Queue: 10 jobs waiting, oldest 17 min · lab using 6 of 20\n  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec\n  screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec\n  screen v4.02.00+pr143 · 30 matchups, 6,000 games · 13 Dec\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime…\n  ! F047-2-1 · ASK · 14 Dec · GitHub mostly delays the night's scheduled…\n  ! F046-7 · ASK · 14 Dec · Class names on the game's own screens in…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed…\n    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\")…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    047-2 Night start backup · PR #152 · Ready · checks pass · not reviewed\n    049 Turn limit · PR #150 · Draft · checks fail · release checks failed · not reviewed\n  Ready to start\n    none\n  Waiting\n    050 Banked evade ← 049\n  Merged (last 3)\n    044-3 Results unstick · 14 Dec\n    046 Primer · v4.03.00 · 14 Dec\n    048 Lab prep · 13 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n    FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec\n    FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec\n  Closed (last 5)\n(cut to fit: the rest is on the status page)\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 5",
+   "title": "NEEDS YOU · 6",
    "lines": [
     {
      "text": "1. Main is broken · v4.02.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49316697651",
@@ -11,22 +11,27 @@
      "mark": "ask"
     },
     {
-     "text": "2. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D2",
+     "text": "2. Review 047-2 Night start backup · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/152/",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "3. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D1",
+     "text": "3. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D2",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "4. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/main/flags/046.md#:~:text=F046%2D7",
+     "text": "4. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D1",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "5. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1",
+     "text": "5. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/main/flags/046.md#:~:text=F046%2D7",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "6. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1",
      "indent": 1,
      "mark": "ask"
     },
@@ -66,7 +71,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20",
+     "text": "Queue: 10 jobs waiting, oldest 17 min · lab using 6 of 20",
      "indent": 1,
      "mark": null
     },
@@ -171,12 +176,12 @@
      "mark": null
     },
     {
-     "text": "047-2 Night start backup · PR #152 · Draft · checks running · not reviewed",
+     "text": "047-2 Night start backup · PR #152 · Ready · checks pass · not reviewed",
      "indent": 2,
      "mark": null
     },
     {
-     "text": "049 Turn limit · PR #150 · Draft · checks running · release checks failed · not reviewed",
+     "text": "049 Turn limit · PR #150 · Draft · checks fail · release checks failed · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -324,7 +329,7 @@
   }
  },
  "schema": 2,
- "updatedText": "14 Dec 2026, 11:54 am ET",
+ "updatedText": "14 Dec 2026, 12:12 pm ET",
  "main": {
   "game": "v4.03.00",
   "build": 41,
@@ -333,16 +338,16 @@
   "brainName": "Brain 12",
   "broken": "v4.02.00",
   "brokenKind": "release",
-  "brokenReason": "v4.02.00's release run was cancelled before filing its results. v4.02.00's results are waiting to merge in #148 (open 27 h): their checks failed.",
+  "brokenReason": "v4.02.00's release run was cancelled before filing its results. v4.02.00's results are waiting to merge in #148 (open 27 h): their checks passed, but it hasn't merged.",
   "brokenLink": "https://github.com/productofdefiance/Flagfall/actions/runs/49316697651"
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20",
-  "mark": null,
-  "jobsWaiting": 2,
-  "oldestWaitMin": 0,
-  "labUsing": 1
+  "text": "Queue: 10 jobs waiting, oldest 17 min · lab using 6 of 20",
+  "mark": "running",
+  "jobsWaiting": 10,
+  "oldestWaitMin": 17,
+  "labUsing": 6
  },
  "nightly": {
   "state": "pass",
@@ -355,25 +360,25 @@
     "brief": "047-2",
     "name": "Night start backup",
     "pr": 152,
-    "draft": true,
-    "checks": "running",
+    "draft": false,
+    "checks": "pass",
     "review": null,
     "sync": null,
     "release": null,
-    "state": "running",
+    "state": "review",
     "version": null,
     "next": null,
     "waitsOn": null,
     "size": "none",
     "play": "https://productofdefiance.github.io/Flagfall/pr/152/",
-    "inNeeds": false
+    "inNeeds": true
    },
    {
     "brief": "049",
     "name": "Turn limit",
     "pr": 150,
     "draft": true,
-    "checks": "running",
+    "checks": "fail",
     "review": null,
     "sync": null,
     "release": "fail",
@@ -13126,17 +13131,28 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 5,
+  "count": 6,
   "rows": [
    {
     "kind": "broken",
     "pill": "Broken",
     "title": "Main is broken",
-    "body": "v4.02.00's release run was cancelled before filing its results. v4.02.00's results are waiting to merge in #148 (open 27 h): their checks failed.",
+    "body": "v4.02.00's release run was cancelled before filing its results. v4.02.00's results are waiting to merge in #148 (open 27 h): their checks passed, but it hasn't merged.",
     "action": {
      "text": "Open the failed run",
      "href": "https://github.com/productofdefiance/Flagfall/actions/runs/49316697651"
     }
+   },
+   {
+    "kind": "review",
+    "pill": "Review",
+    "title": "Review 047-2 Night start backup",
+    "body": "Your move: play it, then type “review” in a design chat.",
+    "action": {
+     "text": "Play this build",
+     "href": "https://productofdefiance.github.io/Flagfall/pr/152/"
+    },
+    "pr": 152
    },
    {
     "kind": "ask",
