@@ -1,4 +1,4 @@
-STATUS · updated 14 Dec 2026, 6:22 am ET
+STATUS · updated 14 Dec 2026, 7:33 am ET
 
 NEEDS YOU · 1
   1. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/147/
@@ -31,6 +31,7 @@ BUILDS
   Building
     046 Primer · PR #147 · Ready · checks pass · not reviewed
   Ready to start
+    044-3 Results unstick
     049 Turn limit
   Waiting
     050 Banked evade ← 049
@@ -46,6 +47,7 @@ CHATS
     FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec
     FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec
     FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec
+    FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec
   Closed (last 5)
     FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…
     FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…
