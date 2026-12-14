@@ -1,12 +1,13 @@
-STATUS · updated 14 Dec 2026, 7:37 am ET
+STATUS · updated 14 Dec 2026, 7:45 am ET
 
-NEEDS YOU · 1
+NEEDS YOU · 2
   1. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D7
+  2. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh check run by itself… · https://github.com/productofdefiance/Flagfall/blob/claude/epic-franklin-5g2fn6/flags/044-3.md#:~:text=F044%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12
-  Building: 046 → YY · would be v4.03.00 if merged next
+  Building: 044-3 → none · no version; 046 → YY · would be v4.03.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
@@ -22,7 +23,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
 FLAGS (open, newest first)
   ! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The lesson text no longer names…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
-    F048-2 · OPEN · 13 Dec · A release run that passes but whose results delivery pull request (lab/) never merges…
+  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148)…
     F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…
     F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, "command") call doesn't exist. The engine's Command…
     F045-1 · OPEN · 12 Dec · Five code comments in game files still point readers to app.js: board/watch.js lines 15…
@@ -31,9 +32,9 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    046 Primer · PR #147 · Draft · checks running · not reviewed
+    044-3 Results unstick · PR #149 · Draft · checks running · not reviewed
+    046 Primer · PR #147 · Draft · checks fail · not reviewed
   Ready to start
-    044-3 Results unstick
     047-2 Night start backup
     049 Turn limit
   Waiting
