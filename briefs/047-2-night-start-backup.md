@@ -54,4 +54,4 @@ The backup times chosen and why; whether the 15 Dec night started on its first l
   - A backup that isn't needed takes about a minute of one machine and shows as a cancelled run in the Actions tab.
   - While tonight's run is going, the board keeps showing the last finished result, as before; "Running" shows only when no finished run is in the list.
 - **Flags closed / opened:** opened F047-2-1 and F047-2-2 (ASK) in `flags/047-2.md`; none closed.
-- **Pull request:** see below.
+- **Pull request:** #152 (https://github.com/productofdefiance/Flagfall/pull/152), branch `claude/happy-darwin-jozdio`.
