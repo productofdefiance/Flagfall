@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: clear
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -34,6 +34,7 @@ BUILDS
     046 Primer · PR #147 · Draft · checks running · not reviewed
   Ready to start
     044-3 Results unstick
+    047-2 Night start backup
     049 Turn limit
   Waiting
     050 Banked evade ← 049
