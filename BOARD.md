@@ -1,22 +1,20 @@
-STATUS · updated 14 Dec 2026, 1:36 pm ET
+STATUS · updated 14 Dec 2026, 1:53 pm ET
 
-NEEDS YOU · 6
-  1. Main is broken · v4.03.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49316697651
-  2. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/153/
-  3. Review 047-2 Night start backup · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/152/
-  4. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D2
-  5. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D1
-  6. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
+NEEDS YOU · 5
+  1. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/153/
+  2. Review 047-2 Night start backup · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/152/
+  3. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D2
+  4. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D1
+  5. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.03.00 · Build 41 · Rules v3.12 · Brain 12
-  ! main broken since v4.03.00 (release run cancelled)
   Building: 046 → YY · would be v4.04.00 if merged next; 047-2 → none · no version; 049 → YY · would be v4.04.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: 3 jobs waiting, oldest 101 min · lab using 3 of 20
+  Queue: 12 jobs waiting, oldest 118 min · lab using 7 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
   screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec
@@ -24,10 +22,10 @@ RESULTS (last 24 hours)
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
-  5v5 v4.02.00: stalls 26.2% Above · fairness 40.9% Below · bot speed 0.64 s Under
-  7v7 v4.02.00: stalls 16.0% Above · fairness 48.6% In zone · bot speed 1.4 s Under
-  9v9 v4.02.00: stalls 9.3% In zone · fairness 47.2% In zone · bot speed 2.0 s Under
-  13v13 v4.02.00: stalls 6.9% In zone · fairness 31.5% Below · bot speed 5.7 s Under
+  5v5 v4.03.00: stalls 26.0% Above · fairness 42.5% Below · bot speed 0.71 s Under
+  7v7 v4.03.00: stalls 15.1% Above · fairness 49.0% In zone · bot speed 1.3 s Under
+  9v9 v4.03.00: stalls 9.8% In zone · fairness 47.1% In zone · bot speed 1.9 s Under
+  13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under
 
 FLAGS (open, newest first)
   ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime…
@@ -60,4 +58,6 @@ CHATS
     FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
   Closed (last 5)
+    FF UI v4.01.01 - v4.03.00 · closed
+    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…
 (cut to fit: the rest is on the status page)
