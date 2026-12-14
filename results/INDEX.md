@@ -3,6 +3,7 @@
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
 - 2026-12-14 · nightly · v4.02.00 · [2026-12-14_nightly_health](v4.02.00/2026-12-14_nightly_health/SUMMARY.md): passed: all 12 night checks
+- 2026-12-13 · release · v4.02.00 · [2026-12-13_release_release-v4-02-00](v4.02.00/2026-12-13_release_release-v4-02-00/SUMMARY.md): 5v5: mirror, 26.2% ended on the turn limit, A/B 501–483; 7v7: mirror, 16.0% ended on the turn limit, A/B 508–480; 9v9: mirror, 9.3% ended on the turn limit, A/B 498–498; 13v13: mirror, 6.9% ended on the turn limit, A/B 488–504.
 - 2026-12-13 · screen · v4.02.00+pr143 · brief none · [2026-12-13_screen_formats-opening-screen](v4.02.00+pr143/2026-12-13_screen_formats-opening-screen/SUMMARY.md): 10 matchups, 2000 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 7.3% of games.
 - 2026-12-13 · screen · v4.02.00+pr143 · brief none · [2026-12-13_screen_formats-lineup-screen](v4.02.00+pr143/2026-12-13_screen_formats-lineup-screen/SUMMARY.md): 30 matchups, 6000 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 7.6% of games.
 - 2026-12-12 · same · v4.01.02 · [2026-12-12_same-v4.01.02](v4.01.00/2026-12-12_release_release-v4-01-00/SUMMARY.md): same games as v4.01.00 (same game key)
