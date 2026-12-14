@@ -44,6 +44,18 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 41 — Brief 047-2 · Night backup (2026-12-15)
+
+The night checks get two more chances to start each night, and the status board says plainly when they didn't. No game file changed: every match plays and replays exactly as before.
+
+**What the Editor will notice**
+- If the night checks haven't started by 03:00 UTC (10 pm ET in winter), the status board says "Nightly checks: didn't start tonight", with a Heads up pill, instead of showing last night's pass.
+- In the Actions tab, a backup start that wasn't needed shows as a cancelled night-checks run. That's expected: it saw tonight's checks had already run and stood down. The lab doesn't start after it.
+
+**Under the hood**
+- `night-checks.yml` starts at 00:07 UTC, with backups at 00:37 and 01:37 UTC. A new `once` job (`sims/lab/night_once.js`) lets only the first scheduled start of the night run; a hand start always runs.
+- The lab ignores a cancelled night-checks run (`lab.yml`).
+
 ## No game version · Build 41 — Brief 044-3 · Results fix (2026-12-14)
 
 Release results can merge again. Two status page checks expected the text of one particular release run (v4.01.00), so as soon as the lab filed a newer one, every release results pull request failed its checks and never merged (v4.02.00's, #148, sat for a day). The checks now read results pinned to the run they were written for, and a new check files a fake newer run to make sure no status check depends on what's filed next.
