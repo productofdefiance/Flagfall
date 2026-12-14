@@ -1,4 +1,4 @@
-STATUS · updated 14 Dec 2026, 12:39 pm ET
+STATUS · updated 14 Dec 2026, 1:36 pm ET
 
 NEEDS YOU · 6
   1. Main is broken · v4.03.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49316697651
@@ -16,7 +16,8 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: 7 jobs waiting, oldest 45 min · lab using 6 of 20
+  Queue: 3 jobs waiting, oldest 101 min · lab using 3 of 20
+  release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
   screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec
   screen v4.02.00+pr143 · 30 matchups, 6,000 games · 13 Dec
@@ -59,5 +60,4 @@ CHATS
     FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
   Closed (last 5)
-    FF UI v4.01.01 - v4.03.00 · closed
 (cut to fit: the rest is on the status page)
