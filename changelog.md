@@ -44,6 +44,14 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 41 — Brief 044-3 · Results fix (2026-12-14)
+
+Release results can merge again. Two status page checks expected the text of one particular release run (v4.01.00), so as soon as the lab filed a newer one, every release results pull request failed its checks and never merged (v4.02.00's, #148, sat for a day). The checks now read results pinned to the run they were written for, and a new check files a fake newer run to make sure no status check depends on what's filed next.
+
+**What the Editor will notice**
+- A results delivery that has waited more than 6 hours shows main as **Broken** on the status page, at the top of Needs you and in `BOARD.md`, for example: "v4.02.00's results are waiting to merge in #148 (open 23 h): their checks failed." It goes away once the pull request merges or closes (F048-2).
+- Trends moves on to v4.02.00 once #148 merges.
+
 ## v4.03.00 · Build 41 — Brief 046 · Primer (2026-12-14)
 
 Learn to play: the first three lessons of the primer. Each lesson is a real match on the newest rule set, one turn long, with one goal.
