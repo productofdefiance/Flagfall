@@ -399,7 +399,8 @@ check("044: a flag dated the ISO way (2026-12-11) reads 11 Dec in BOARD.md's FLA
 // 4. The status line and the Results card.
 {
   const TRm = require("./trends.js");
-  const tr = TRm.gather(TRm.fileReader(require("path").join(__dirname, "..", "..")), require("../../tools/stamp-version.js").countAt(require("path").join(__dirname, "..", ".."), "HEAD", "HEAD").history);
+  // Brief 044-3: results/ pinned at v4.01.00 (pinned.js), so a newer release run filed later can't change the text checked here.
+  const tr = TRm.gather(require("./pinned.js").statusReader(require("path").join(__dirname, "..", "..")), require("../../tools/stamp-version.js").countAt(require("path").join(__dirname, "..", ".."), "HEAD", "HEAD").history);
   const lid = tr.versions.find((p) => p.version === tr.latest).id;
   const rb = B.buildBoard(Object.assign({}, facts, { now: "2026-12-30T12:00:00Z", trends: tr, main: { game: "v4.01.00", build: 37, rules: "v3.12", brain: "brain11" }, results: [
     { id: lid, date: lid.slice(0, 10), version: tr.latest, kind: "release", answer: "x" },
@@ -422,6 +423,37 @@ check("044: a flag dated the ISO way (2026-12-11) reads 11 Dec in BOARD.md's FLA
   const plainKey = require("./page.js").renderApp(B.boardJson(B.buildBoard(Object.assign({}, facts, { prs: [] })), {}), {}).split('class="card key"')[1];
   check("Key: Broken, Needs sync and Ready to merge only when the page shows them", !/Ready to merge|Needs sync|Broken/.test(plainKey) && /Review[^]*Running[^]*Needs an answer[^]*Heads up[^]*Stale\?[^]*Pass/.test(plainKey) && /Ready to merge/.test(require("./page.js").renderApp(B.boardJson(B.buildBoard(Object.assign({}, facts, { prs: [{ number: 5, title: "x", state: "open", brief: "050", checks: "pass", review: "merge" }] })), {}), {}).split('class="card key"')[1]));
   check("Chats: open ones only, closed ones behind a 'Closed chats · N' button", /<details class="closed" data-keep="closedChats"><summary class="cbtn">Closed chats · 1/.test(require("./page.js").renderApp(B.boardJson(b, {}), {})));
+}
+
+// ---------- Brief 044-3 (F048-2): a results delivery that never merges shows main as Broken ----------
+{
+  const now = "2026-12-14T12:00:00Z";
+  const dl = (h, o) => Object.assign({ number: 148, state: "open", headRef: "lab/20261213-131615-49101182685", createdAt: new Date(Date.parse(now) - h * 3600e3).toISOString(), versions: ["v4.02.00"], checks: "fail" }, o);
+  check("044-3: a delivery open 5 h is not Broken", B.stuckDelivery([dl(5)], now) === null && B.brokenState(null, null, B.stuckDelivery([dl(5)], now)) === null);
+  const s7 = B.stuckDelivery([dl(7)], now), b7 = B.brokenState(null, null, s7);
+  check("044-3: a delivery open 7 h is Broken, the reason naming the pull request and its version", b7 && b7.kind === "stuck" && b7.since === "v4.02.00" &&
+    b7.reason === "v4.02.00's results are waiting to merge in #148 (open 7 h): their checks failed." && b7.href === "https://github.com/productofdefiance/Flagfall/pull/148" && b7.linkText === "Open the pull request", JSON.stringify(b7));
+  check("044-3: merged or closed, the reason goes", B.stuckDelivery([dl(23, { state: "merged" })], now) === null && B.stuckDelivery([dl(23, { state: "closed" })], now) === null);
+  check("044-3: only lab/** deliveries count (a build's pull request open for days doesn't)", B.stuckDelivery([dl(50, { headRef: "claude/x" })], now) === null);
+  check("044-3: the checks in words (failed, still running, passed but not merged); no version → the lab's results", B.stuckText(B.stuckDelivery([dl(9, { checks: "running" })], now)) === "v4.02.00's results are waiting to merge in #148 (open 9 h): their checks are still running." &&
+    B.stuckText(B.stuckDelivery([dl(9, { checks: "pass", versions: [] })], now)) === "The lab's results are waiting to merge in #148 (open 9 h): their checks passed, but it hasn't merged.");
+  check("044-3: two stuck: the oldest is named, the other counted", (() => { const st = B.stuckDelivery([dl(8, { number: 150 }), dl(30)], now); return st.number === 148 && st.hours === 30 && / 1 more delivery is waiting too\.$/.test(B.stuckText(st)); })());
+  check("044-3: release versions from a delivery's files (release folders only)", B.deliveryVersions(["results/INDEX.md", "results/v4.02.00/2026-12-13_release_release-v4-02-00/run.json", "results/v4.02.00/2026-12-13_screen_x/run.json", "results/v4.01.01/2026-12-12_release_release-v4-01-01/SUMMARY.md"]).join() === "v4.01.01,v4.02.00");
+  // The other causes keep their wording and order; a stuck delivery comes after a failed release run.
+  const ck = { since: "043", run: "https://example.test/run" }, rel = { version: "v4.01.00", passed: false, failed: ["avg turn"], href: "h" };
+  check("044-3: without a stuck delivery, brokenState reads exactly as before (checks, release, both)", [[ck, null], [null, rel], [ck, rel]].every(([a, b]) => {
+    const x = B.brokenState(a, b, null), y = B.brokenState(a, b); return JSON.stringify(x) === JSON.stringify(y) && x.stuckNote === null; }));
+  const all = B.brokenState(ck, rel, s7);
+  check("044-3: all three causes: checks, then the release run, then the stuck delivery", all.kind === "both" && all.reason === "The checks fail on main since 043. v4.01.00's release run failed its release checks: avg turn. v4.02.00's results are waiting to merge in #148 (open 7 h): their checks failed." && all.href === ck.run, all.reason);
+  // Shown everywhere a broken main is: BOARD.md's VERSION line, the status line, Needs you row 1.
+  const sb = B.buildBoard(Object.assign({}, facts, { now, mainBroken: b7 }));
+  const vl = sb.sections.find((x) => x.title.startsWith("VERSION")).lines.map((l) => l.text);
+  check("044-3: BOARD.md: '! main broken since v4.02.00 (results waiting to merge in #148)'", vl.includes("! main broken since v4.02.00 (results waiting to merge in #148)"), vl.join(" | "));
+  const vl2 = B.buildBoard(Object.assign({}, facts, { now, mainBroken: B.brokenState(null, rel, s7) })).sections.find((x) => x.title.startsWith("VERSION")).lines.map((l) => l.text);
+  check("044-3: BOARD.md beside a failed release run: its note first, then the delivery", vl2.includes("! main broken since v4.01.00 (release checks failed; results waiting to merge in #148)"), vl2.join(" | "));
+  const sh = require("./page.js").renderApp(B.boardJson(sb, {}), {});
+  check("044-3: the page: Broken on the status line with the reason, and Needs you row 1 with the pull request's link", /class="sbroke">[^]*v4\.02\.00's results are waiting to merge in #148 \(open 7 h\): their checks failed\./.test(sh.replace(/&#39;|&apos;/g, "'")) &&
+    sb.view.needsYou.rows[0].kind === "broken" && sb.view.needsYou.rows[0].action.href === "https://github.com/productofdefiance/Flagfall/pull/148");
 }
 
 pageChecks.catch((e) => check("page checks ran", false, e && e.stack)).then(() => {

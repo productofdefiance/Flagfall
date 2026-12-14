@@ -18,7 +18,7 @@ const check = (name, ok, extra) => { console.log(`${ok ? "PASS" : "FAIL"}  ${nam
 
 let history = [];
 try { history = require("../../tools/stamp-version.js").countAt(TOP, "HEAD", "HEAD").history; } catch (e) { history = []; }
-const trends = TR.gather(TR.fileReader(TOP), history);
+const trends = TR.gather(require("./pinned.js").statusReader(TOP), history);   // Brief 044-3: pinned at v4.01.00
 const facts = {
   now: "2026-12-12T12:05:00Z",
   main: { game: "v4.01.00", build: 37, rules: "v3.12", brain: "brain11" },

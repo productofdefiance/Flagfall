@@ -403,6 +403,7 @@
     svg.innerHTML = `<defs><clipPath id="fieldclip">${clip}</clipPath>
       <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#c62828" stroke-width="1.5" stroke-opacity="0.55"/></pattern></defs>` + out + aim + `<g id="fxlayer" pointer-events="none"></g>`;
     GGApp.fxPaint();   // Brief 039: the beats playing, over the field just drawn
+    if (App.lesson) GGApp.lessonMarks(svg);   // Brief 046: Dummy and Go here
   }
   function dupLabel(st, u) {
     if (u.fk) return false;
@@ -449,8 +450,9 @@
     GGApp.fieldRoom();
     const k = svg.clientHeight / boardH(), ys = [h, ...previewHexes()].map((x) => pos(x)[1] * k);
     const lo = Math.min(...ys), hi = Math.max(...ys), m = R * k + 8;   // a hex and a little air
-    const vis = sc.clientHeight - (!sh.hidden && sh.parentNode === $("fieldwrap") ? sh.getBoundingClientRect().height : 0);
-    let top = hi - lo + 2 * m <= vis ? (lo + hi) / 2 - vis / 2 : lo - m;
+    const over = App.lesson ? GGApp.lessonCardOver() : 0;   // Brief 046: the part of the field the lesson card covers
+    const vis = sc.clientHeight - (!sh.hidden && sh.parentNode === $("fieldwrap") ? sh.getBoundingClientRect().height : 0) - over;
+    let top = hi - lo + 2 * m <= vis ? (lo + hi) / 2 - vis / 2 - over : lo - m - over;
     top = Math.max(0, Math.min(top, sc.scrollHeight - sc.clientHeight));
     sc.scrollTo({ top, behavior: "smooth" });
   }
