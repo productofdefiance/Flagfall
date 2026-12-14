@@ -168,7 +168,7 @@
       return rec ? JSON.parse(JSON.stringify(rec)) : rec;
     },
     saveLive(match) {
-      if (match.watch) return Promise.resolve();   // a watched sim game (Brief 008) never replaces your own live match
+      if (match.watch || match.lesson) return Promise.resolve();   // a watched sim game (Brief 008) or a lesson (Brief 046) never replaces your own live match
       if (match === App.match && App.st && App.st.phase === "over") return Promise.resolve();   // Brief 029: a finished match is never the live one
       match.updated = new Date().toISOString();
       this.local("live", match);
@@ -186,13 +186,14 @@
         pull: { N: st.pole.S, S: st.pole.N }, lost: { N: E.beingsLost(st, "N"), S: E.beingsLost(st, "S") } };
     },
     saveFinished(match, st) {
-      if (match.watch) return Promise.resolve();
+      if (match.watch || match.lesson) return Promise.resolve();   // Brief 046: lessons leave no record
       const s = this.summary(match, st, st.result.how, st.result.winner);
       const loc = this.local("matches") || {}; loc[match.id] = s; this.local("matches", loc);
       this.local("record." + match.id, match);   // the full match, for Copy on the Matches screen (Build 3 on)
       return this.write("matches/" + match.id, Object.assign({}, s, { match })).catch(() => {});
     },
     saveAbandoned(match, st) {
+      if (match.lesson) return Promise.resolve();   // Brief 046: lessons leave no record
       const s = this.summary(match, st, "abandoned", null);
       const loc = this.local("matches") || {}; loc[match.id] = s; this.local("matches", loc);
       this.local("record." + match.id, match);
@@ -260,8 +261,10 @@
   const statLine = (c) => `HP ${c.hp} · Str ${c.str} · Armor ${c.armor} · Range ${c.range} · Move ${c.cap}`;
 
   // ---------- Navigation ----------
-  const VIEWS = ["home", "setup", "settings", "lineup", "play", "units", "rules", "opponent", "match", "prefs"];
+  const VIEWS = ["home", "setup", "settings", "lineup", "play", "units", "rules", "opponent", "match", "prefs", "learn", "chapter"];
   function show(v) {
+    if (v !== "play" && App.lesson) GGApp.leaveLesson();   // Brief 046: leaving a lesson discards it
+    if (v === "play" && !App.st) v = "home";   // nothing to play (a lesson left from a data screen)
     if (GGApp.Think.pending && !GGApp.ticketLive(GGApp.Think.pending)) GGApp.stopWorker();   // Brief 034: leaving a match stops the bot's thinking
     if (App.view === "setup" && v !== "setup") { const sc = $("view-setup").querySelector(".scroll"); App.setupScroll = sc ? sc.scrollTop : 0; }   // Brief 030: kept when you come back
     if (v !== "setup" && App.personaSide) { App.personaSide = null; GGApp.renderPersona(); }
@@ -280,6 +283,8 @@
     else if (v === "opponent") GGApp.renderOpponent();
     else if (v === "match") GGApp.renderMatchView();
     else if (v === "prefs") GGApp.renderPrefs();
+    else if (v === "learn") GGApp.renderLearn();
+    else if (v === "chapter") GGApp.renderChapter();
     else if (v === "play") GGApp.render();
     if (v !== "play") { const sc = $("view-" + v).querySelector(".scroll"); if (sc) sc.scrollTop = v === "setup" ? App.setupScroll || 0 : 0; }
   }
