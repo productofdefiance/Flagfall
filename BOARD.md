@@ -1,4 +1,4 @@
-STATUS · updated 14 Dec 2026, 4:28 pm ET
+STATUS · updated 14 Dec 2026, 4:44 pm ET
 
 NEEDS YOU · 3
   1. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: clear · lab using 2 of 20
+  Queue: 1 job waiting, oldest 0 min · lab using 1 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
   screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec
@@ -35,7 +35,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    049 Turn limit · PR #150 · Draft · checks fail · release checks failed · not reviewed
+    049 Turn limit · PR #150 · Draft · checks running · not reviewed
   Ready to start
     none
   Waiting
