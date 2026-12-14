@@ -1,20 +1,19 @@
-STATUS · updated 14 Dec 2026, 1:53 pm ET
+STATUS · updated 14 Dec 2026, 4:28 pm ET
 
-NEEDS YOU · 5
+NEEDS YOU · 4
   1. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/153/
-  2. Review 047-2 Night start backup · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/152/
-  3. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D2
-  4. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/claude/happy-darwin-jozdio/flags/047-2.md#:~:text=F047%2D2%2D1
-  5. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
+  2. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
+  3. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1
+  4. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.03.00 · Build 41 · Rules v3.12 · Brain 12
-  Building: 046 → YY · would be v4.04.00 if merged next; 047-2 → none · no version; 049 → YY · would be v4.04.00 if merged next
+  Building: 046 → YY · would be v4.04.00 if merged next; 049 → YY · would be v4.04.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: 12 jobs waiting, oldest 119 min · lab using 7 of 20
+  Queue: clear · lab using 2 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
   screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec
@@ -38,16 +37,15 @@ FLAGS (open, newest first)
 BUILDS
   Building
     046 Primer · PR #153 · Ready · checks pass · not reviewed
-    047-2 Night start backup · PR #152 · Ready · checks pass · not reviewed
     049 Turn limit · PR #150 · Draft · checks fail · release checks failed · not reviewed
   Ready to start
     none
   Waiting
     050 Banked evade ← 049
   Merged (last 3)
+    047-2 Night start backup · 14 Dec
     044-3 Results unstick · 14 Dec
     046 Primer · v4.03.00 · 14 Dec
-    048 Lab prep · 13 Dec
 
 CHATS
   Open
@@ -60,4 +58,6 @@ CHATS
   Closed (last 5)
     FF UI v4.01.01 - v4.03.00 · closed
     FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…
-(cut to fit: the rest is on the status page)
+    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…
+    FF UI v3.17.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 026…
+    FF Docs v4.01.01 - v4.01.02 · closed 13 Dec · trunk cut from 158,815 to 45,500 bytes after an archive and an independent…
