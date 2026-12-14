@@ -47,7 +47,7 @@
     const outcome = `<div class="ob" role="img" aria-label="Outcomes: ${segs.map((sg) => `${UI.pct1(sg.p)} −${fmt(sg.shown)}${sg.kills ? (pv.pooled ? " brings the flag down" : " kills") : ""}`).join(", ")}">
       ${row("ob-p", (sg) => cell(sg, "", "", UI.pct1(sg.p)))}
       ${row("ob-bar", (sg, i) => cell(sg, (i === 0 ? "first " : "") + (i === segs.length - 1 ? "last" : ""), `background:${sg.kills ? "var(--attack)" : `rgba(31,36,33,${sg.opacity.toFixed(3)})`}`, ""))}
-      ${row("ob-d", (sg) => cell(sg, sg.kills ? "kill" : "", "", `−${fmt(sg.shown)}`))}${killPills(st, u, t, segs, n)}</div>`;
+      ${row("ob-d", (sg) => cell(sg, sg.kills ? "kill" : "", "", `−${fmt(sg.shown)}`))}${killPills(st, u, t, segs, n)}${steadyBox(segs, n)}</div>`;
     const keyOpen = !!ui.keyOpen;
     const key = keyOpen ? `<div class="key" id="attackkey"><div class="key-h">IN THIS ATTACK</div>${pv.rows.map((r) => `<div class="key-row">${ic(r.icon, 18, r.red || r.icon === "parry" ? "var(--attack)" : "var(--ink)")}<div>
         <div class="key-1${r.red ? " hurt" : ""}">${esc(r.name)}</div><div class="key-2">${esc(r.means)}</div><div class="key-3">${esc(r.why)}</div></div></div>`).join("") || `<div class="key-3">Nothing changes the numbers in this attack.</div>`}</div>` : "";
@@ -116,13 +116,26 @@
       <div class="face">${hpSide5(left, false)}${mid}${hpSide5(right, true)}
         <div class="mods left">${stats(left).map((x) => statHtml5(x, false)).join("")}</div><span></span><div class="mods right">${stats(right).map((x) => statHtml5(x, true)).join("")}</div></div>`;
   }
+  /** Brief 046: under steady dice (lessons), a gold box round the outcome every roll lands: the normal result. Nothing
+      without the flag. */
+  function steadyBox(segs, n) {
+    const st = App.st;
+    if (!st || !st.steadyDice) return "";
+    const k = E.dieCases(st).findIndex((c) => c[0] === E.normalDie(st));
+    let at = 0;
+    for (const sg of segs) {
+      if (k >= at && k < at + sg.slots) return `<div class="ob-steady" aria-hidden="true" style="left:calc(${((100 * at) / n).toFixed(3)}% - 10px);width:calc(${((100 * sg.slots) / n).toFixed(3)}% + 20px)"></div>`;
+      at += sg.slots;
+    }
+    return "";
+  }
   function outcomes5(segs, n, aria) {
     const cell = (sg, cls, style, html) => `<div class="${cls}" style="grid-column:span ${sg.slots};${style}">${html}</div>`;
     const row = (rowCls, fn) => `<div class="ob-row ${rowCls}" style="grid-template-columns:repeat(${n}, minmax(0, 1fr))">${segs.map(fn).join("")}</div>`;
     return `<div class="ob" role="img" aria-label="${esc(aria)}">
       ${row("ob-p", (sg) => cell(sg, "", "", UI.pct1(sg.p)))}
       ${row("ob-bar", (sg, i) => cell(sg, (i === 0 ? "first " : "") + (i === segs.length - 1 ? "last" : ""), `background:${sg.kills ? "var(--attack)" : `rgba(31,36,33,${sg.opacity.toFixed(3)})`}`, ""))}
-      ${row("ob-d", (sg) => cell(sg, sg.kills ? "kill" : "", "", `−${fmt(sg.shown)}`))}</div>`;
+      ${row("ob-d", (sg) => cell(sg, sg.kills ? "kill" : "", "", `−${fmt(sg.shown)}`))}${steadyBox(segs, n)}</div>`;
   }
   /** §6.5: the results under the outcomes they apply to: a bracket over a range, or a line up to a single outcome. */
   function results5(segs, n, pills) {
