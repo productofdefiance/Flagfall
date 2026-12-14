@@ -1,0 +1,11 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+base-9,200,21,N:10 S:11,49,137,20,S:7 N:13
+tf025-9,200,20,N:9 S:11,53,119,23,S:11 N:12
+tf050-9,200,20,S:13 N:7,42,133,18,N:12 S:6
+tf075-9,200,13,S:9 N:4,32,75,16,N:8 S:8
+respect-9,200,38,N:23 S:15,65,252,8,S:5 N:3
+base-13,200,11,N:9 S:2,28,82,9,S:6 N:3
+tf025-13,200,12,N:9 S:3,37,61,4,N:3 S:1
+tf050-13,200,17,S:9 N:8,43,104,10,N:5 S:5
+tf075-13,200,6,S:4 N:2,17,28,9,N:6 S:3
+respect-13,200,26,S:13 N:13,46,152,1,S:1

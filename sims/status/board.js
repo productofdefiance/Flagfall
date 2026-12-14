@@ -283,6 +283,43 @@ function latestReleaseChecks(indexRows, show) {
   const v = RF.checksVerdict(text);
   return { version: TR.versionOfId(r.id), path: r.path, passed: v.passed, failed: v.failed, href: `https://github.com/${REPO}/tree/main/results/${r.path}` };
 }
+// ---------- Brief 048 (F044-4): a release run on main that failed before filing ----------
+
+/** The lab run conclusions that mean a run finished (a skipped run never started: the gate's "not for main"). */
+const LAB_DONE = ["success", "failure", "cancelled", "timed_out", "startup_failure"];
+/** A release run on main that failed or was cancelled before filing its results, read from the lab workflow's own runs
+    (GitHub's API), not from results/: such a run leaves no folder. Every lab run on main plays the oldest version that
+    has neither a release run nor a same-games line in results/ (release_files.js backlog), so when main's newest finished
+    lab run failed and such a version existed when it started, that version's release run failed before filing.
+    labRuns: actions/workflows/lab.yml/runs (newest first or any order); history: stamp-version.js count history;
+    indexRows: results/index.csv rows; contains(versionSha, runSha): the version's commit is in the run's commit.
+    { version, prefiled: true, cancelled, passed: false, failed: [], href, run } or null. A later lab run that passes
+    (or the version's folder reaching results/) clears it. */
+function releaseRunFailed(labRuns, history, indexRows, contains) {
+  const done = (labRuns || []).filter((r) => r && r.status === "completed" && r.event !== "pull_request" && LAB_DONE.includes(r.conclusion))
+    .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+  const run = done[0];
+  if (!run || run.conclusion === "success") return null;
+  const filedV = new Set((indexRows || []).filter((r) => (r.kind === "release" && r.path) || r.kind === "same").map((r) => r.version || TR.versionOfId(r.id)).filter(Boolean));
+  const seen = new Set();
+  for (const h of history || []) {
+    if (!h.brief || h.bump === "none" || seen.has(h.game)) continue;
+    seen.add(h.game);
+    if (filedV.has(h.game)) continue;
+    if (contains && !contains(h.sha, run.head_sha)) return null;   // merged after the run started: not what it played
+    return { version: h.game, prefiled: true, cancelled: run.conclusion === "cancelled", passed: false, failed: [], href: run.html_url || null, run: run.html_url || null };
+  }
+  return null;
+}
+/** The release cause of a broken main: main's newest filed release run (latestReleaseChecks) and a release run that
+    failed before filing (releaseRunFailed). A filed pass for the same or a newer version clears the failed run; of two
+    failures, the newer version's is shown. null when neither is broken. */
+function releaseBroken(filed, failedRun) {
+  const bad = filed && !filed.passed ? filed : null;
+  if (!failedRun) return bad;
+  if (filed && TR.verCmp(filed.version, failedRun.version) >= 0) return bad;
+  return failedRun;
+}
 /** One "main is broken" state from its two causes: the checks workflow failed on main's head (checks: { since, run }),
     and/or main's newest release run failed its release checks (release: latestReleaseChecks(...), not passed).
     { since, kind: "checks"|"release"|"both", reason, href, linkText } or null. */
@@ -290,9 +327,11 @@ function brokenState(checks, release) {
   if (!checks && !release) return null;
   const parts = [];
   if (checks) parts.push(`The checks fail on main since ${checks.since}.`);
-  if (release) parts.push(`${release.version}'s release run failed its release checks${release.failed && release.failed.length ? `: ${release.failed.slice(0, 3).join(", ")}${release.failed.length > 3 ? ` and ${release.failed.length - 3} more` : ""}` : ""}.`);
+  if (release && release.prefiled) parts.push(`${release.version}'s release run ${release.cancelled ? "was cancelled" : "failed"} before filing its results.`);   // Brief 048 (F044-4)
+  else if (release) parts.push(`${release.version}'s release run failed its release checks${release.failed && release.failed.length ? `: ${release.failed.slice(0, 3).join(", ")}${release.failed.length > 3 ? ` and ${release.failed.length - 3} more` : ""}` : ""}.`);
   return { since: checks ? checks.since : release.version, kind: checks && release ? "both" : checks ? "checks" : "release", reason: parts.join(" "),
-    href: checks ? checks.run || null : release.href || null, linkText: checks ? "See the failing checks" : "Open the release run" };
+    href: checks ? checks.run || null : release.href || null, linkText: checks ? "See the failing checks" : release.prefiled ? "Open the failed run" : "Open the release run",
+    releaseNote: release ? (release.prefiled ? `release run ${release.cancelled ? "cancelled" : "failed"}` : "release checks failed") : null };
 }
 
 // ---------- Brief 044: Needs you ----------
@@ -439,7 +478,7 @@ function buildBoard(facts, opts) {
   });
   // Brief 044 (F038-2): a broken main carries its reason (checks, release checks or both); an older fact has only "since".
   const mb = facts.mainBroken ? Object.assign({ kind: "checks", reason: `The checks fail on main since ${facts.mainBroken.since}.`, href: facts.mainBroken.run || null, linkText: "See the failing checks" }, facts.mainBroken) : null;
-  const broken = mb ? [line(`! main broken since ${mb.since}${mb.kind === "checks" ? "" : ` (${mb.kind === "both" ? "checks and release checks" : "release checks failed"})`}`, 1, "ask")] : [];
+  const broken = mb ? [line(`! main broken since ${mb.since}${mb.kind === "checks" ? "" : ` (${mb.kind === "both" ? (/^release run/.test(mb.releaseNote || "") ? "checks and release run" : "checks and release checks") : mb.releaseNote || "release checks failed"})`}`, 1, "ask")] : [];
   const key = labKeyLine(facts.labKeyExpires, now);
   if (key) broken.push(line(`! ${key.text}`, 1, "ask"));
   sections.push({ title: "VERSION", lines: [
@@ -880,9 +919,16 @@ function gather(opts) {
       checksBroken = { since, run: runs[0].html_url };
     }
   } catch (e) { checksBroken = null; }
-  let releaseBroken = null;
-  try { releaseBroken = latestReleaseChecks(parseCsv(show(MAIN, "results/index.csv") || ""), (f) => show(MAIN, f)); } catch (e) { releaseBroken = null; }
-  const mainBroken = brokenState(checksBroken, releaseBroken && !releaseBroken.passed ? releaseBroken : null);
+  let filedRelease = null, indexRows = [];
+  try { indexRows = parseCsv(show(MAIN, "results/index.csv") || ""); filedRelease = latestReleaseChecks(indexRows, (f) => show(MAIN, f)); } catch (e) { filedRelease = null; }
+  // Brief 048 (F044-4): a release run on main that failed or was cancelled before filing its results (no folder).
+  let failedRun = null;
+  try {
+    const labRuns = (api("actions/workflows/lab.yml/runs?branch=main&per_page=30").workflow_runs || []);
+    const contains = (a, b) => { try { git("merge-base", "--is-ancestor", a, b); return true; } catch (e) { try { git("cat-file", "-e", `${b}^{commit}`); return false; } catch (e2) { return true; } } };
+    failedRun = releaseRunFailed(labRuns, (counted && counted.history) || [], indexRows, contains);
+  } catch (e) { failedRun = null; }
+  const mainBroken = brokenState(checksBroken, releaseBroken(filedRelease, failedRun));
 
   for (const p of prs) delete p.base;
   // Brief 037: the Trends tab, from every release run on main (never from a pull request's results).
@@ -922,5 +968,5 @@ function main() {
   process.stdout.write(`changed=${process.env.STATUS_FORCE === "true" || changed(old, json)}\n`);
 }
 
-module.exports = { briefNumOf, briefFileOf, briefsFromRefs, addedBrief, nameFromSlug, firstSentence, flagHref, brainLabel, latestReleaseChecks, brokenState, needsYouRows, runTitle, runLine, releaseView, otherRuns, labKeyLine, buildBoard, renderHtml, boardJson, pageData, changed, syncState, buildState, resultShares, resultLine, parseFlags, parseBrief, parseCsv, parseChat, briefFromTitle, nameFromTitle, cut, etTime, LIMITS };
+module.exports = { briefNumOf, briefFileOf, briefsFromRefs, addedBrief, nameFromSlug, firstSentence, flagHref, brainLabel, latestReleaseChecks, releaseRunFailed, releaseBroken, brokenState, needsYouRows, runTitle, runLine, releaseView, otherRuns, labKeyLine, buildBoard, renderHtml, boardJson, pageData, changed, syncState, buildState, resultShares, resultLine, parseFlags, parseBrief, parseCsv, parseChat, briefFromTitle, nameFromTitle, cut, etTime, LIMITS };
 if (require.main === module) main();

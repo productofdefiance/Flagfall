@@ -1,0 +1,31 @@
+matchup,games,late_behind_turns,late_behind_press,late_ahead_turns,late_ahead_press,lead_at_3,lead_at_3_end,trail_attackers_at_3
+foot-v-foot-9,200,48,0,48,0,ended_earlier:180 S:12 level:4 N:4,won_tiebreak:16,12
+foot-v-rider1-9,200,48,0,48,0,ended_earlier:183 S:11 N:5 level:1,won_tiebreak:16,17
+foot-v-default-9,200,21,0,21,0,ended_earlier:193 N:4 S:3,won_tiebreak:7,7
+foot-v-cav-9,200,6,0,6,0,ended_earlier:198 N:2,won_tiebreak:2,0
+foot-v-random-9,200,93,0,93,0,ended_earlier:166 N:12 S:19 level:3,won_tiebreak:31,22
+rider1-v-rider1-9,200,66,0,66,0,ended_earlier:173 S:9 N:13 level:5,won_tiebreak:22,12
+rider1-v-default-9,200,54,0,54,0,ended_earlier:178 N:9 S:9 level:4,won_tiebreak:18,10
+rider1-v-cav-9,200,9,0,9,0,ended_earlier:196 N:3 level:1,won_tiebreak:3,3
+rider1-v-random-9,200,84,0,84,0,ended_earlier:170 N:19 S:9 level:2,won_tiebreak:28,19
+default-v-default-9,200,51,0,51,0,ended_earlier:181 S:10 N:7 level:2,won_tiebreak:17,6
+default-v-cav-9,200,9,0,9,0,ended_earlier:197 S:3,won_tiebreak:3,1
+default-v-random-9,200,66,0,66,0,ended_earlier:173 N:10 S:12 level:5,won_tiebreak:22,15
+cav-v-cav-9,200,72,0,72,0,ended_earlier:174 level:2 S:12 N:12,won_tiebreak:24,10
+cav-v-random-9,200,18,0,18,0,ended_earlier:194 N:3 S:3,won_tiebreak:6,3
+random-v-random-9,200,84,0,84,0,ended_earlier:172 S:12 N:16,won_tiebreak:28,22
+foot-v-foot-13,200,54,0,54,0,ended_earlier:181 N:8 S:10 level:1,won_tiebreak:18,16
+foot-v-rider1-13,200,36,0,36,0,ended_earlier:185 N:5 S:7 level:3,won_tiebreak:12,12
+foot-v-default-13,200,36,0,36,0,ended_earlier:188 N:6 S:6,won_tiebreak:12,13
+foot-v-cav-13,200,0,0,0,0,ended_earlier:200,,
+foot-v-random-13,200,33,0,33,0,ended_earlier:188 N:7 level:1 S:4,won_tiebreak:11,9
+rider1-v-rider1-13,200,51,0,51,0,ended_earlier:179 N:9 S:8 level:4,won_tiebreak:17,18
+rider1-v-default-13,200,33,0,33,0,ended_earlier:186 level:3 S:9 N:2,won_tiebreak:11,9
+rider1-v-cav-13,200,9,0,9,0,ended_earlier:197 S:1 N:2,won_tiebreak:3,3
+rider1-v-random-13,200,54,0,54,0,ended_earlier:180 level:2 N:12 S:6,won_tiebreak:18,24
+default-v-default-13,200,36,0,36,0,ended_earlier:186 level:2 S:6 N:6,won_tiebreak:12,9
+default-v-cav-13,200,18,0,18,0,ended_earlier:194 N:3 S:3,won_tiebreak:6,5
+default-v-random-13,200,48,0,48,0,ended_earlier:182 N:5 S:11 level:2,won_tiebreak:16,8
+cav-v-cav-13,200,3,0,3,0,ended_earlier:199 N:1,won_tiebreak:1,0
+cav-v-random-13,200,15,0,15,0,ended_earlier:195 S:3 N:2,won_tiebreak:5,7
+random-v-random-13,200,72,0,72,0,N:17 ended_earlier:175 level:1 S:7,won_tiebreak:24,28
