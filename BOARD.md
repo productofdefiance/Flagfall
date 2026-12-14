@@ -1,9 +1,9 @@
-STATUS · updated 14 Dec 2026, 5:16 pm ET
+STATUS · updated 14 Dec 2026, 5:36 pm ET
 
 NEEDS YOU · 3
   1. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
-  2. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines will… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1
-  3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
+  2. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1
+  3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: clear · lab using 1 of 20
+  Queue: 7 jobs waiting, oldest 19 min · lab using 6 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
   screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec
@@ -26,12 +26,12 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under
 
 FLAGS (open, newest first)
-  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. The…
-  ! F047-2-1 · ASK · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…
-  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of main's own…
-    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…
+  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all…
+  ! F047-2-1 · ASK · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
+  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of…
+    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
 
 BUILDS
   Building
@@ -53,6 +53,7 @@ CHATS
     FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec
     FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
+    FF Units v4.03.00 - · Unique-unit research, stage 0 (eras, prompts, vetting, Bronze Age pilot) · opened 14 Dec
   Closed (last 5)
     FF UI v4.01.01 - v4.03.00 · closed
     FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…
