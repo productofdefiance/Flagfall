@@ -1,4 +1,4 @@
-STATUS · updated 14 Dec 2026, 11:53 am ET
+STATUS · updated 14 Dec 2026, 11:54 am ET
 
 NEEDS YOU · 5
   1. Main is broken · v4.02.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49316697651
@@ -15,7 +15,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: clear · lab using 1 of 20
+  Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
   screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec
   screen v4.02.00+pr143 · 30 matchups, 6,000 games · 13 Dec
@@ -40,7 +40,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     047-2 Night start backup · PR #152 · Draft · checks running · not reviewed
-    049 Turn limit · PR #150 · Draft · checks fail · release checks failed · not reviewed
+    049 Turn limit · PR #150 · Draft · checks running · release checks failed · not reviewed
   Ready to start
     none
   Waiting
