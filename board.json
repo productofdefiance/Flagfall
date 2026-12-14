@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-14T12:34:21.039Z",
- "board": "STATUS · updated 14 Dec 2026, 7:34 am ET\n\nNEEDS YOU · 1\n  1. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/147/\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12\n  Building: 046 → YY · would be v4.03.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (12 Dec, 6:58 pm ET)\n  Queue: clear\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n    F048-2 · OPEN · 13 Dec · A release run that passes but whose results delivery pull request (lab/) never merges…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…\n    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\") call doesn't exist. The engine's Command…\n    F045-1 · OPEN · 12 Dec · Five code comments in game files still point readers to app.js: board/watch.js lines 15…\n    F012-2-1 · OPEN · 11 Dec · The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider)…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    046 Primer · PR #147 · Ready · checks pass · not reviewed\n  Ready to start\n    044-3 Results unstick\n    049 Turn limit\n  Waiting\n    050 Banked evade ← 049\n  Merged (last 3)\n    048 Lab prep · 13 Dec\n    047 Night window · 13 Dec\n    043 Cavalry tuning · v4.02.00 · 13 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n    FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec\n    FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec\n  Closed (last 5)\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n    FF UI v3.17.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 026…\n    FF Docs v4.01.01 - v4.01.02 · closed 13 Dec · trunk cut from 158,815 to 45,500 bytes after an archive and an independent…\n    FF Lab v4.01.00 - v4.01.01 · closed 12 Dec · 044 reviewed (merged by the Editor); brief 045 app split pushed and building…\n",
+ "updated": "2026-12-14T12:37:02.520Z",
+ "board": "STATUS · updated 14 Dec 2026, 7:37 am ET\n\nNEEDS YOU · 1\n  1. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D7\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.02.00 · Build 40 · Rules v3.12 · Brain 12\n  Building: 046 → YY · would be v4.03.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (12 Dec, 6:58 pm ET)\n  Queue: clear · lab using 1 of 20\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.01.00: stalls 31.9% Above · fairness 43.3% Below · bot speed 0.73 s Under\n  7v7 v4.01.00: stalls 16.8% Above · fairness 48.6% In zone · bot speed 1.5 s Under\n  9v9 v4.01.00: stalls 9.2% In zone · fairness 47.8% In zone · bot speed 2.1 s Under\n  13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under\n\nFLAGS (open, newest first)\n  ! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The lesson text no longer names…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F048-2 · OPEN · 13 Dec · A release run that passes but whose results delivery pull request (lab/) never merges…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…\n    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, \"command\") call doesn't exist. The engine's Command…\n    F045-1 · OPEN · 12 Dec · Five code comments in game files still point readers to app.js: board/watch.js lines 15…\n    F012-2-1 · OPEN · 11 Dec · The engine lists a rider's own hex as a move it then refuses. E.options (reachMapRider)…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    046 Primer · PR #147 · Draft · checks running · not reviewed\n  Ready to start\n    044-3 Results unstick\n    049 Turn limit\n  Waiting\n    050 Banked evade ← 049\n  Merged (last 3)\n    048 Lab prep · 13 Dec\n    047 Night window · 13 Dec\n    043 Cavalry tuning · v4.02.00 · 13 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF UI v4.01.01 - Primer · learn-to-play primer design (approved as Approved UI v12; brief 046 written) · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n    FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec\n    FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec\n  Closed (last 5)\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n    FF UI v3.17.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 026…\n    FF Docs v4.01.01 - v4.01.02 · closed 13 Dec · trunk cut from 158,815 to 45,500 bytes after an archive and an independent…\n    FF Lab v4.01.00 - v4.01.01 · closed 12 Dec · 044 reviewed (merged by the Editor); brief 045 app split pushed and building…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 1",
    "lines": [
     {
-     "text": "1. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/147/",
+     "text": "1. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D7",
      "indent": 1,
      "mark": "ask"
     },
@@ -41,7 +41,7 @@
      "mark": null
     },
     {
-     "text": "Queue: clear",
+     "text": "Queue: clear · lab using 1 of 20",
      "indent": 1,
      "mark": null
     },
@@ -80,6 +80,16 @@
   {
    "title": "FLAGS (open, newest first)",
    "lines": [
+    {
+     "text": "! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The lesson text no longer names…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…",
+     "indent": 1,
+     "mark": null
+    },
     {
      "text": "  F048-2 · OPEN · 13 Dec · A release run that passes but whose results delivery pull request (lab/) never merges…",
      "indent": 1,
@@ -121,7 +131,7 @@
      "mark": null
     },
     {
-     "text": "046 Primer · PR #147 · Ready · checks pass · not reviewed",
+     "text": "046 Primer · PR #147 · Draft · checks running · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -274,7 +284,7 @@
   }
  },
  "schema": 2,
- "updatedText": "14 Dec 2026, 7:34 am ET",
+ "updatedText": "14 Dec 2026, 7:37 am ET",
  "main": {
   "game": "v4.02.00",
   "build": 40,
@@ -288,11 +298,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear",
+  "text": "Queue: clear · lab using 1 of 20",
   "mark": null,
   "jobsWaiting": 0,
   "oldestWaitMin": 0,
-  "labUsing": 0
+  "labUsing": 1
  },
  "nightly": {
   "state": "pass",
@@ -305,18 +315,18 @@
     "brief": "046",
     "name": "Primer",
     "pr": 147,
-    "draft": false,
-    "checks": "pass",
+    "draft": true,
+    "checks": "running",
     "review": null,
     "sync": null,
     "release": "pass",
-    "state": "review",
+    "state": "running",
     "version": null,
     "next": "v4.03.00",
     "waitsOn": null,
     "size": "YY",
     "play": "https://productofdefiance.github.io/Flagfall/pr/147/",
-    "inNeeds": true
+    "inNeeds": false
    }
   ],
   "waiting": [
@@ -383,6 +393,22 @@
  ],
  "resultsMore": 0,
  "flags": [
+  {
+   "name": "F046-7",
+   "status": "ASK",
+   "date": "14 Dec",
+   "issue": "Class names on the game's own screens in chapter 1. The lesson text no longer names classes (F046-6), but the unit bar and the attack sheet are the game's own screens and still say \"Heavy Melee\", so a player reads \"your unit\" on the card and \"Heavy Melee\" just below. Hiding them in lessons would…",
+   "issueFull": "Class names on the game's own screens in chapter 1. The lesson text no longer names classes (F046-6), but the unit bar and the attack sheet are the game's own screens and still say \"Heavy Melee\", so a player reads \"your unit\" on the card and \"Heavy Melee\" just below. Hiding them in lessons would make chapter 1's screens differ from a real match's. Recommendation: leave the game's screens as they are: the names are how players start to learn classes, and chapter 2's \"Read a unit\" explains them. The other option is \"Your unit\" / \"Opponent's unit\" on those two screens during chapter 1 only.",
+   "next": ""
+  },
+  {
+   "name": "F046-6",
+   "status": "OPEN",
+   "date": "14 Dec",
+   "issue": "How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3, applied to all lessons to come (chapters 2 and 3 included): (1) nothing written on the field, no \"Dummy\" or \"Go here\" (this overrides the v12 drawings); (2) no class names until a lesson has taught classes: \"your…",
+   "issueFull": "How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3, applied to all lessons to come (chapters 2 and 3 included): (1) nothing written on the field, no \"Dummy\" or \"Go here\" (this overrides the v12 drawings); (2) no class names until a lesson has taught classes: \"your unit\", \"your other unit\", \"the opponent's unit\"; (3) the card's title is the goal in plain words, its line says how, the simplest way first (at most one more), with at most one rule and no jargon not yet met; (4) every done sheet is titled \"Lesson complete\", its line says what the player did and the rule shown; (5) a missed line says what happened and what to do, reacting to what the player did when it can; (6) lessons stack: each set-up makes the player use earlier lessons (move to attack, move to support); (7) the game's own words: a unit at 0 HP is \"removed\" (the match log's word), never \"knocked out\" (KO is a match result). Written at the top of board/primer/lessons.js. Next step: the design chat carries these into the chapter 2 and 3 briefs and the Game Laws' primer section.",
+   "next": "Built for lessons 1 to 3 in this pull request."
+  },
   {
    "name": "F048-2",
    "status": "OPEN",
@@ -13030,15 +13056,15 @@
   "count": 1,
   "rows": [
    {
-    "kind": "review",
-    "pill": "Review",
-    "title": "Review 046 Primer",
-    "body": "Your move: play it, then type “review” in a design chat.",
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F046-7 · 14 Dec",
+    "body": "Class names on the game's own screens in chapter 1.",
     "action": {
-     "text": "Play this build",
-     "href": "https://productofdefiance.github.io/Flagfall/pr/147/"
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D7"
     },
-    "pr": 147
+    "flag": "F046-7"
    }
   ],
   "last": {
@@ -13169,6 +13195,13 @@
  ],
  "openFlags": [
   {
+   "name": "F046-6",
+   "status": "OPEN",
+   "date": "14 Dec",
+   "issue": "How lessons read: rules for every chapter.",
+   "href": "https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D6"
+  },
+  {
    "name": "F048-2",
    "status": "OPEN",
    "date": "13 Dec",
@@ -13211,12 +13244,12 @@
    "href": "https://github.com/productofdefiance/Flagfall/blob/main/FLAGS.md#:~:text=F40"
   }
  ],
- "openFlagsCount": 6,
+ "openFlagsCount": 7,
  "openFlagsMore": 0,
  "tiles": {
   "building": 1,
-  "flagsAsk": 0,
-  "flagsNewest": null,
+  "flagsAsk": 1,
+  "flagsNewest": "F046-7",
   "flagsMoreAsk": 0,
   "flagsMoreOpen": 0
  }

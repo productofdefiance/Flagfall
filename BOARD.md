@@ -1,7 +1,7 @@
-STATUS · updated 14 Dec 2026, 7:34 am ET
+STATUS · updated 14 Dec 2026, 7:37 am ET
 
 NEEDS YOU · 1
-  1. Review 046 Primer · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/147/
+  1. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/claude/admiring-dijkstra-xljneg/flags/046.md#:~:text=F046%2D7
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (12 Dec, 6:58 pm ET)
-  Queue: clear
+  Queue: clear · lab using 1 of 20
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -20,6 +20,8 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under
 
 FLAGS (open, newest first)
+  ! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The lesson text no longer names…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
     F048-2 · OPEN · 13 Dec · A release run that passes but whose results delivery pull request (lab/) never merges…
     F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…
     F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, "command") call doesn't exist. The engine's Command…
@@ -29,7 +31,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    046 Primer · PR #147 · Ready · checks pass · not reviewed
+    046 Primer · PR #147 · Draft · checks running · not reviewed
   Ready to start
     044-3 Results unstick
     049 Turn limit
