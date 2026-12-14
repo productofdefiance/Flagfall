@@ -1,9 +1,9 @@
 STATUS · updated 14 Dec 2026, 6:21 pm ET
 
 NEEDS YOU · 3
-  1. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
-  2. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1
-  3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
+  1. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
+  2. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1
+  3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,8 +12,9 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: 5 jobs waiting, oldest 64 min · lab using 7 of 20
+  Queue: 5 jobs waiting, oldest 65 min · lab using 7 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
+  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
   screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec
   screen v4.02.00+pr143 · 30 matchups, 6,000 games · 13 Dec
@@ -26,12 +27,12 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under
 
 FLAGS (open, newest first)
-  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all…
-  ! F047-2-1 · ASK · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
-  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of…
-    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
+  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime…
+  ! F047-2-1 · ASK · 14 Dec · GitHub mostly delays the night's scheduled…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…
+  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed…
+    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…
 
 BUILDS
   Building
