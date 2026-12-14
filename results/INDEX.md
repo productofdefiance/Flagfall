@@ -2,6 +2,7 @@
 
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
+- 2026-12-14 · release · v4.02.00 · [2026-12-14_release_release-v4-02-00](v4.02.00/2026-12-14_release_release-v4-02-00/SUMMARY.md): 5v5: mirror, 26.2% ended on the turn limit, A/B 501–483; 7v7: mirror, 16.0% ended on the turn limit, A/B 508–480; 9v9: mirror, 9.3% ended on the turn limit, A/B 498–498; 13v13: mirror, 6.9% ended on the turn limit, A/B 488–504.
 - 2026-12-14 · release · v4.03.00 · [2026-12-14_release_release-v4-03-00](v4.03.00/2026-12-14_release_release-v4-03-00/SUMMARY.md): 5v5: mirror, 25.7% ended on the turn limit, A/B 482–506; 7v7: mirror, 14.1% ended on the turn limit, A/B 462–525; 9v9: mirror, 10.2% ended on the turn limit, A/B 469–525; 13v13: mirror, 7.0% ended on the turn limit, A/B 492–504.
 - 2026-12-14 · nightly · v4.02.00 · [2026-12-14_nightly_health](v4.02.00/2026-12-14_nightly_health/SUMMARY.md): passed: all 12 night checks
 - 2026-12-13 · release · v4.02.00 · [2026-12-13_release_release-v4-02-00](v4.02.00/2026-12-13_release_release-v4-02-00/SUMMARY.md): 5v5: mirror, 26.2% ended on the turn limit, A/B 501–483; 7v7: mirror, 16.0% ended on the turn limit, A/B 508–480; 9v9: mirror, 9.3% ended on the turn limit, A/B 498–498; 13v13: mirror, 6.9% ended on the turn limit, A/B 488–504.
