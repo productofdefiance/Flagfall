@@ -1,9 +1,9 @@
-STATUS · updated 14 Dec 2026, 10:16 am ET
+STATUS · updated 14 Dec 2026, 11:14 am ET
 
 NEEDS YOU · 3
   1. Review 044-3 Results unstick · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/149/
   2. F046-7 · 14 Dec · Class names on the game's own screens in chapter 1. · https://github.com/productofdefiance/Flagfall/blob/main/flags/046.md#:~:text=F046%2D7
-  3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh… · https://github.com/productofdefiance/Flagfall/blob/claude/epic-franklin-5g2fn6/flags/044-3.md#:~:text=F044%2D3%2D1
+  3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as… · https://github.com/productofdefiance/Flagfall/blob/claude/epic-franklin-5g2fn6/flags/044-3.md#:~:text=F044%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: 5 jobs waiting, oldest 69 min · lab using 7 of 20
+  Queue: 4 jobs waiting, oldest 128 min · lab using 1 of 20
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
   screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec
   screen v4.02.00+pr143 · 30 matchups, 6,000 games · 13 Dec
@@ -25,17 +25,17 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.01.00: stalls 6.5% In zone · fairness 29.5% Below · bot speed 5.3 s Under
 
 FLAGS (open, newest first)
-  ! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The lesson text no…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…
-  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of main's own…
-    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing…
-    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, "command") call doesn't exist. The…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…
+  ! F046-7 · ASK · 14 Dec · Class names on the game's own screens in chapter 1. The…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
+  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of…
+    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The…
+    F046-4 · OPEN · 13 Dec · The brief's commandFor(st, team, "command") call doesn't…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
 
 BUILDS
   Building
     044-3 Results unstick · PR #149 · Ready · checks pass · not reviewed
-    049 Turn limit · PR #150 · Draft · no checks yet · not reviewed
+    049 Turn limit · PR #150 · Draft · checks running · release checks failed · not reviewed
   Ready to start
     047-2 Night start backup
   Waiting
