@@ -20,6 +20,7 @@ const PLAY = "https://productofdefiance.github.io/Flagfall/";
 const OPEN_QUESTIONS = "https://claude.ai/artifact/KhpffTCgS7PbfDPo5UMmct#159e39c5-a970";
 const PAGE = require("./page.js");
 const CAP = require("../lab/capacity.js");
+const NO = require("../lab/night_once.js");   // Brief 047-2: did tonight's night checks start?
 const SV = require("../../tools/stamp-version.js");   // Brief 031: the one counting script
 const WO = require("../../tools/waits-on.js");
 const RF = require("../lab/release_files.js");   // Brief 031-2: a pull request's latest release checks
@@ -441,6 +442,20 @@ function releaseView(trends, now) {
     rows: TR.INDICATORS.map((k) => ({ key: k, name: (trends.targets || TR.TARGETS)[k].name, cells: trends.formats.map((f) => cell(f, k)) }))
   };
 }
+/**
+ * Brief 047-2: the Nightly checks facts from night-checks.yml's runs on main. A cancelled run is left out (a backup
+ * start that stood down, or a run someone stopped). From 03:00 UTC with no run since the window opened, the state is
+ * "missed" (time: when the window opened) instead of the last, older result.
+ */
+function nightlyFacts(runs, now) {
+  const own = (runs || []).filter((r) => r.event !== "pull_request" && r.conclusion !== "cancelled");
+  if (NO.missed(own, now)) return { conclusion: "missed", time: NO.nightStart(now).toISOString() };
+  const r = own.find((x) => x.status === "completed") || own[0];
+  if (!r) return null;
+  return { conclusion: r.status !== "completed" ? "running" : r.conclusion === "success" ? "pass" : r.conclusion === "failure" ? "fail" : r.conclusion, time: r.run_started_at || r.created_at };
+}
+/** "Didn't start tonight (window opened 14 Dec, 7:00 pm ET)". */
+function missedText(time) { return `didn't start tonight (window opened ${etTime(time).replace(/^(\d+ \w+) \d{4},/, "$1,")})`; }
 /** The other runs of the last 24 hours: nightly runs and the latest release left out; older release runs on one row. */
 function otherRuns(recent, latestId) {
   const out = [], early = [];
@@ -529,7 +544,8 @@ function buildBoard(facts, opts) {
 
   // RESULTS
   const rl = [];
-  if (facts.nightly) rl.push(line(`Nightly checks: ${facts.nightly.conclusion} (${etTime(facts.nightly.time).replace(/^(\d+ \w+) \d{4},/, "$1,")})`));
+  if (facts.nightly && facts.nightly.conclusion === "missed") rl.push(line(`Nightly checks: ${missedText(facts.nightly.time)}`));
+  else if (facts.nightly) rl.push(line(`Nightly checks: ${facts.nightly.conclusion} (${etTime(facts.nightly.time).replace(/^(\d+ \w+) \d{4},/, "$1,")})`));
   else rl.push(line("Nightly checks: no run found"));
   // Brief 024: how deep GitHub's queue is, and how many machines the lab holds.
   const queue = facts.queue !== undefined ? CAP.queueLine(facts.queue) : null;
@@ -628,7 +644,7 @@ function buildBoard(facts, opts) {
       brokenKind: mb ? mb.kind : null, brokenReason: mb ? mb.reason : null, brokenLink: mb ? mb.href : null },
     labKey: key ? { state: key.state, date: key.date, text: key.text } : null,   // Brief 036
     queue: queue ? { text: queue.text, mark: queue.mark, jobsWaiting: facts.queue ? facts.queue.jobsWaiting : null, oldestWaitMin: facts.queue ? facts.queue.oldestWaitMin : null, labUsing: facts.queue ? facts.queue.labUsing : null } : null,
-    nightly: facts.nightly ? { state: facts.nightly.conclusion, time: facts.nightly.time, timeText: etTime(facts.nightly.time).replace(/^(\d+ \w+) \d{4},/, "$1,") } : null,
+    nightly: facts.nightly ? { state: facts.nightly.conclusion, time: facts.nightly.time, timeText: facts.nightly.conclusion === "missed" ? missedText(facts.nightly.time).replace(/^d/, "D") : etTime(facts.nightly.time).replace(/^(\d+ \w+) \d{4},/, "$1,") } : null,
     builds: {
       building: open.map((p) => {
         return { brief: p.brief, name: briefName(p.brief, p), pr: p.number, draft: !!p.draft, checks: p.checks || "none", review: p.review || null,
@@ -914,13 +930,9 @@ function gather(opts) {
   let queue = null;
   try { queue = CAP.gatherQueue((p) => api(p), { selfRun: process.env.GITHUB_RUN_ID }); } catch (e) { queue = null; }
 
-  // The last night-checks run on main.
+  // The last night-checks run on main (Brief 047-2: or that tonight's didn't start).
   let nightly = null;
-  try {
-    const runs = (api("actions/workflows/night-checks.yml/runs?branch=main&per_page=20").workflow_runs || []).filter((r) => r.event !== "pull_request");
-    const r = runs.find((x) => x.status === "completed") || runs[0];
-    if (r) nightly = { conclusion: r.status !== "completed" ? "running" : r.conclusion === "success" ? "pass" : r.conclusion === "failure" ? "fail" : r.conclusion, time: r.run_started_at || r.created_at };
-  } catch (e) { nightly = null; }
+  try { nightly = nightlyFacts(api("actions/workflows/night-checks.yml/runs?branch=main&per_page=50").workflow_runs || [], opts.now || new Date()); } catch (e) { nightly = null; }
 
   // The chat log, on the status branch.
   const chats = [];
@@ -1020,5 +1032,5 @@ function main() {
   process.stdout.write(`changed=${process.env.STATUS_FORCE === "true" || changed(old, json)}\n`);
 }
 
-module.exports = { briefNumOf, briefFileOf, briefsFromRefs, addedBrief, nameFromSlug, firstSentence, flagHref, brainLabel, latestReleaseChecks, releaseRunFailed, releaseBroken, brokenState, STUCK_HOURS, deliveryVersions, stuckDelivery, stuckText, needsYouRows, runTitle, runLine, releaseView, otherRuns, labKeyLine, buildBoard, renderHtml, boardJson, pageData, changed, syncState, buildState, resultShares, resultLine, parseFlags, parseBrief, parseCsv, parseChat, briefFromTitle, nameFromTitle, cut, etTime, LIMITS };
+module.exports = { nightlyFacts, missedText, briefNumOf, briefFileOf, briefsFromRefs, addedBrief, nameFromSlug, firstSentence, flagHref, brainLabel, latestReleaseChecks, releaseRunFailed, releaseBroken, brokenState, STUCK_HOURS, deliveryVersions, stuckDelivery, stuckText, needsYouRows, runTitle, runLine, releaseView, otherRuns, labKeyLine, buildBoard, renderHtml, boardJson, pageData, changed, syncState, buildState, resultShares, resultLine, parseFlags, parseBrief, parseCsv, parseChat, briefFromTitle, nameFromTitle, cut, etTime, LIMITS };
 if (require.main === module) main();
