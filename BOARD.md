@@ -1,4 +1,4 @@
-STATUS · updated 14 Dec 2026, 12:32 pm ET
+STATUS · updated 14 Dec 2026, 12:33 pm ET
 
 NEEDS YOU · 6
   1. Main is broken · v4.03.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49316697651
@@ -16,7 +16,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: 9 jobs waiting, oldest 37 min · lab using 6 of 20
+  Queue: 9 jobs waiting, oldest 38 min · lab using 6 of 20
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
   screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec
   screen v4.02.00+pr143 · 30 matchups, 6,000 games · 13 Dec
