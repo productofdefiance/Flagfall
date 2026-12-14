@@ -175,6 +175,7 @@
   }
   function act(action) {
     const st = App.st, ui = App.ui;
+    if (App.lesson) { const g = GGApp.lessonGate(action); if (g) return g; }   // Brief 046: untaught actions do nothing; End turn ends the attempt
     const before = st.actions.length, nEv = st.events ? st.events.length : 0, actor = st.toMove, turn0 = st.turn, skip0 = skipping();
     if (!isBot(actor) && Anim.plays.length) finishAll(true);   // §4.11: your own actions never overlap
     const r = E.act(st, action, roll);
@@ -182,12 +183,15 @@
     startPlay(st, action, st.events ? st.events.slice(nEv).find((e) => e.action) : null, actor, turn0, skip0);
     App.match.actions = E.clone(st.actions);
     ui.confirmEnd = false; ui.ghost = null; ui.armed = null; ui.sheet = null; ui.spRow = false;
-    if (r.die) toast(UI.diceToast(st, r.die));   // Brief 039 §6: the damage is on the field now; the pill keeps only the dice
+    if (r.die && !st.steadyDice) toast(UI.diceToast(st, r.die));   // Brief 046: steady dice (lessons) roll nothing to report   // Brief 039 §6: the damage is on the field now; the pill keeps only the dice
     const u = action.uid && E.unitByUid(st, action.uid);
     if (!u || u.hp <= 0 || u.done || action.type === "end") ui.sel = null;
     if (action.type === "end" && st.phase === "play" && !isBot(st.toMove)) ui.botReason = "";
-    if (st.result) Store.clearLive(); else Store.saveLive(App.match);
-    if (st.result && before < st.actions.length) { ui.sheet = { kind: "over" }; Store.saveFinished(App.match, st).then(loadMatches); }
+    if (App.match.lesson) GGApp.lessonAfter();   // Brief 046: a lesson is never saved, never the live match, and has no end-of-match sheet
+    else {
+      if (st.result) Store.clearLive(); else Store.saveLive(App.match);
+      if (st.result && before < st.actions.length) { ui.sheet = { kind: "over" }; Store.saveFinished(App.match, st).then(loadMatches); }
+    }
     GGApp.render();
     return r;
   }

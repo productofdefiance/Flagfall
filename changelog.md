@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.03.00 | v3.12 | brain12 | v12 | 41 |
 | v4.02.00 | v3.12 | brain12 | v10 | 40 |
 | v4.01.02 | v3.12 | brain11 | v10 | 39 |
 | v4.01.01 | v3.12 | brain11 | v10 | 38 |
@@ -42,6 +43,22 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.03.00 · Build 41 — Brief 046 · Primer (2026-12-14)
+
+Learn to play: the first three lessons of the primer. Each lesson is a real match on the newest rule set, one turn long, with one goal.
+
+**What the Editor will notice**
+- Home has a **Learn to play** card under New game (under Continue match and New game when a match is in progress). It opens the three chapters; chapter 1, The rules, holds lessons 1 Move, 2 Attack and 3 Support. Chapters 2 and 3 appear once they have lessons.
+- In a lesson, a card at the top of the field (desktop: in the left panel) says what to do in plain words: no class names, nothing written on the field, just the highlighted hex. Each lesson uses what the earlier ones taught (step in to attack, walk a second unit in to support). Actions the lesson doesn't teach are dimmed and do nothing; Cancel, End unit, End turn and Undo always work.
+- Lessons use **steady dice**: every attack lands its normal result, boxed in gold on the attack bar.
+- Reach the goal and the sheet says "Lesson complete" and offers the next lesson. Miss it and the sheet says what happened (in Support, a lone attack shows how much HP it left) and offers Try again.
+- Progress stays on the device. Lessons write no match record and never appear in Matches or stats.
+
+**Under the hood**
+- Lessons are data (`board/primer/lessons.js`): unit places, goals and card text, with every number on a card read from the rule set. Change a unit's strength or the support bonus and the lessons follow with no edit.
+- `board/tests/test_primer.js` proves on every shipped rule set that each lesson can be done in one turn, isn't already done, and (lesson 3) can't be done without the friend.
+- The only engine change is the steady-dice match flag; without it nothing changes, and every rule set replays as before.
 
 ## No game version · Build 40 — Brief 048 · Version tags and failed release runs (2026-12-14)
 

@@ -1798,6 +1798,7 @@
         if (rs.switches && rs.switches.specials && c.special) st.units[st.units.length - 1].sp = "unused";   // v3.7
       }
     }
+    if (opts.steadyDice) st.steadyDice = true;   // Brief 046: lessons only; a match without it has no such key and plays as before
     if (opts.size) st.size = opts.size;   // Brief 035: the format chosen; a match without it sizes itself from North's lineup
     if (rs.switches && rs.switches.fields) st.field = fieldFor(rs, matchSize(st)).id;   // v3.8: the format's own field
     Object.defineProperty(st, "events", { value: [], writable: true, enumerable: false, configurable: true });   // Brief 018 §10.8
@@ -1845,6 +1846,9 @@
   /** Apply one action, throwing on an illegal one (the state may then be half-changed). */
   function apply(st, action, roll) {
     roll = roll || (() => rollWith(st, Math.random));
+    // Brief 046 (the primer): steady dice. Every roll is the normal result (normalDie), whatever source was passed, so
+    // attacks and pulls land their normal result. Only a match started with opts.steadyDice has st.steadyDice.
+    if (st.steadyDice) roll = () => normalDie(st);
     if (!action || typeof action !== "object" || typeof action.type !== "string") fail("An action must have a type.");
     if (action.type === "deploy") {
       if (action.team !== "N" && action.team !== "S") fail("Deployment needs a side, N or S.");
