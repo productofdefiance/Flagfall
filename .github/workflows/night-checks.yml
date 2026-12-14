@@ -1,7 +1,10 @@
 # Full checks (Brief 003): the slow runs that are too long for every pull request.
 # - every evening at 00:07 UTC (7:07 PM New York in winter, 8:07 PM in summer: GitHub schedules in UTC only), so the
 #   queued lab runs start at the start of the lab's night window (Brief 047: 7 pm to 4 am ET, sims/lab/capacity.json).
-#   The window and this time are the Editor's schedule: change both together;
+#   The window and this time are the Editor's schedule: change both together.
+#   Brief 047-2: GitHub starts scheduled runs late (often by hours) and can drop one, so two backup lines follow at
+#   00:37 and 01:37 UTC (off the busy top of the hour, inside the window). The `once` job lets only the first scheduled
+#   start of the night run (sims/lab/night_once.js); a later one cancels itself, and the lab ignores a cancelled night;
 # - on demand: Actions tab → "night-checks" → "Run workflow";
 # - on a pull request that carries the label `full checks`.
 # A failing night or on-demand run opens (or adds to) a GitHub issue titled "Night checks failed".
@@ -13,6 +16,8 @@ name: night-checks
 on:
   schedule:
     - cron: "7 0 * * *"
+    - cron: "37 0 * * *"   # backup (Brief 047-2)
+    - cron: "37 1 * * *"   # backup (Brief 047-2)
   workflow_dispatch:
   pull_request:
     types: [labeled, opened, synchronize, reopened]
@@ -24,10 +29,40 @@ permissions:
   actions: write         # start the checks on the results pull request
 
 jobs:
+  # Brief 047-2: once a night. Only scheduled starts ask; a hand start and a pull request never do.
+  once:
+    name: once a night
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      go: ${{ steps.once.outputs.go }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: sims/lab
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Has tonight's night checks already run?
+        id: once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node sims/lab/night_once.js --event "$GITHUB_EVENT_NAME" --run "$GITHUB_RUN_ID"
+      - name: Stand down (this night's checks already ran)
+        if: steps.once.outputs.go == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
+          for i in $(seq 1 60); do sleep 5; done
+
   full:
     name: full checks
+    needs: once
     # Brief 027: never on a results-only pull request (head branch lab/**), even with the label.
-    if: github.event_name != 'pull_request' || (contains(github.event.pull_request.labels.*.name, 'full checks') && !startsWith(github.event.pull_request.head.ref, 'lab/'))
+    # Brief 047-2: runs when `once` was skipped (not a scheduled start), said go, or failed (better twice than never).
+    if: ${{ !cancelled() && needs.once.outputs.go != 'false' && (github.event_name != 'pull_request' || (contains(github.event.pull_request.labels.*.name, 'full checks') && !startsWith(github.event.pull_request.head.ref, 'lab/'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

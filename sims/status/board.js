@@ -20,6 +20,7 @@ const PLAY = "https://productofdefiance.github.io/Flagfall/";
 const OPEN_QUESTIONS = "https://claude.ai/artifact/KhpffTCgS7PbfDPo5UMmct#159e39c5-a970";
 const PAGE = require("./page.js");
 const CAP = require("../lab/capacity.js");
+const NO = require("../lab/night_once.js");   // Brief 047-2: did tonight's night checks start?
 const SV = require("../../tools/stamp-version.js");   // Brief 031: the one counting script
 const WO = require("../../tools/waits-on.js");
 const RF = require("../lab/release_files.js");   // Brief 031-2: a pull request's latest release checks
@@ -320,18 +321,54 @@ function releaseBroken(filed, failedRun) {
   if (filed && TR.verCmp(filed.version, failedRun.version) >= 0) return bad;
   return failedRun;
 }
+// ---------- Brief 044-3 (F048-2): a results delivery that never merges ----------
+
+/** Hours a lab delivery pull request (lab/**) may stay open before main shows Broken. */
+const STUCK_HOURS = 6;
+/** Release versions a delivery carries, from the files it changes: results/<version>/<date>_release_… folders. */
+function deliveryVersions(files) {
+  const vs = new Set();
+  for (const f of files || []) { const m = /^results\/(v\d+\.\d+\.\d+)\/[^/]*_release_[^/]*\//.exec(f); if (m) vs.add(m[1]); }
+  return [...vs].sort(TR.verCmp);
+}
+/** The lab's results delivery pull requests that are still open more than STUCK_HOURS after they opened: the oldest one,
+    or null. deliveries: [{ number, state ("open"|"closed"|"merged"), headRef, createdAt, versions: [...], checks:
+    "pass"|"fail"|"running"|"none"|"unknown" }]. A merged or closed one never counts; a pull request from any other
+    branch never counts. { number, versions, hours, checks, href }. */
+function stuckDelivery(deliveries, now) {
+  const t = new Date(now).getTime();
+  const stuck = (deliveries || []).filter((d) => d && d.state === "open" && /^lab\//.test(String(d.headRef || "")) && d.createdAt &&
+    (t - new Date(d.createdAt).getTime()) > STUCK_HOURS * 3600e3)
+    .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
+  const d = stuck[0];
+  if (!d) return null;
+  return { number: d.number, versions: d.versions || [], hours: Math.floor((t - new Date(d.createdAt).getTime()) / 3600e3), checks: d.checks || null,
+    href: `https://github.com/${REPO}/pull/${d.number}`, more: stuck.length - 1 };
+}
+const STUCK_CHECKS = { fail: ": their checks failed", running: ": their checks are still running", pass: ": their checks passed, but it hasn't merged", none: ": no checks ran on it" };
+/** The sentence for a stuck delivery, e.g. "v4.02.00's results are waiting to merge in #148 (open 23 h): their checks failed." */
+function stuckText(st) {
+  const what = st.versions.length ? `${andList(st.versions)}'s results are` : "The lab's results are";
+  return `${what} waiting to merge in #${st.number} (open ${st.hours} h)${STUCK_CHECKS[st.checks] || ""}.${st.more ? ` ${st.more} more ${st.more === 1 ? "delivery is" : "deliveries are"} waiting too.` : ""}`;
+}
 /** One "main is broken" state from its two causes: the checks workflow failed on main's head (checks: { since, run }),
     and/or main's newest release run failed its release checks (release: latestReleaseChecks(...), not passed).
     { since, kind: "checks"|"release"|"both", reason, href, linkText } or null. */
-function brokenState(checks, release) {
-  if (!checks && !release) return null;
+function brokenState(checks, release, stuck) {
+  if (!checks && !release && !stuck) return null;
+  if (!checks && !release) {   // Brief 044-3 (F048-2): only a stuck delivery
+    return { since: stuck.versions[0] || `#${stuck.number}`, kind: "stuck", reason: stuckText(stuck), href: stuck.href, linkText: "Open the pull request",
+      releaseNote: `results waiting to merge in #${stuck.number}`, stuckNote: `results waiting to merge in #${stuck.number}` };
+  }
   const parts = [];
   if (checks) parts.push(`The checks fail on main since ${checks.since}.`);
   if (release && release.prefiled) parts.push(`${release.version}'s release run ${release.cancelled ? "was cancelled" : "failed"} before filing its results.`);   // Brief 048 (F044-4)
   else if (release) parts.push(`${release.version}'s release run failed its release checks${release.failed && release.failed.length ? `: ${release.failed.slice(0, 3).join(", ")}${release.failed.length > 3 ? ` and ${release.failed.length - 3} more` : ""}` : ""}.`);
+  if (stuck) parts.push(stuckText(stuck));   // Brief 044-3: one more reason, below a failed release run
   return { since: checks ? checks.since : release.version, kind: checks && release ? "both" : checks ? "checks" : "release", reason: parts.join(" "),
     href: checks ? checks.run || null : release.href || null, linkText: checks ? "See the failing checks" : release.prefiled ? "Open the failed run" : "Open the release run",
-    releaseNote: release ? (release.prefiled ? `release run ${release.cancelled ? "cancelled" : "failed"}` : "release checks failed") : null };
+    releaseNote: release ? (release.prefiled ? `release run ${release.cancelled ? "cancelled" : "failed"}` : "release checks failed") : null,
+    stuckNote: stuck ? `results waiting to merge in #${stuck.number}` : null };
 }
 
 // ---------- Brief 044: Needs you ----------
@@ -405,6 +442,20 @@ function releaseView(trends, now) {
     rows: TR.INDICATORS.map((k) => ({ key: k, name: (trends.targets || TR.TARGETS)[k].name, cells: trends.formats.map((f) => cell(f, k)) }))
   };
 }
+/**
+ * Brief 047-2: the Nightly checks facts from night-checks.yml's runs on main. A cancelled run is left out (a backup
+ * start that stood down, or a run someone stopped). From 03:00 UTC with no run since the window opened, the state is
+ * "missed" (time: when the window opened) instead of the last, older result.
+ */
+function nightlyFacts(runs, now) {
+  const own = (runs || []).filter((r) => r.event !== "pull_request" && r.conclusion !== "cancelled");
+  if (NO.missed(own, now)) return { conclusion: "missed", time: NO.nightStart(now).toISOString() };
+  const r = own.find((x) => x.status === "completed") || own[0];
+  if (!r) return null;
+  return { conclusion: r.status !== "completed" ? "running" : r.conclusion === "success" ? "pass" : r.conclusion === "failure" ? "fail" : r.conclusion, time: r.run_started_at || r.created_at };
+}
+/** "Didn't start tonight (window opened 14 Dec, 7:00 pm ET)". */
+function missedText(time) { return `didn't start tonight (window opened ${etTime(time).replace(/^(\d+ \w+) \d{4},/, "$1,")})`; }
 /** The other runs of the last 24 hours: nightly runs and the latest release left out; older release runs on one row. */
 function otherRuns(recent, latestId) {
   const out = [], early = [];
@@ -478,7 +529,11 @@ function buildBoard(facts, opts) {
   });
   // Brief 044 (F038-2): a broken main carries its reason (checks, release checks or both); an older fact has only "since".
   const mb = facts.mainBroken ? Object.assign({ kind: "checks", reason: `The checks fail on main since ${facts.mainBroken.since}.`, href: facts.mainBroken.run || null, linkText: "See the failing checks" }, facts.mainBroken) : null;
-  const broken = mb ? [line(`! main broken since ${mb.since}${mb.kind === "checks" ? "" : ` (${mb.kind === "both" ? (/^release run/.test(mb.releaseNote || "") ? "checks and release run" : "checks and release checks") : mb.releaseNote || "release checks failed"})`}`, 1, "ask")] : [];
+  // Brief 044-3: a stuck delivery alone reads "(results waiting to merge in #N)"; beside another cause it is added after it.
+  const note = !mb ? [] : mb.kind === "stuck" ? [] : mb.kind === "checks" ? [] : [mb.kind === "both" ? (/^release run/.test(mb.releaseNote || "") ? "checks and release run" : "checks and release checks") : mb.releaseNote || "release checks failed"];
+  if (mb && mb.stuckNote) note.push(mb.stuckNote);
+  const notes = note.length ? ` (${note.join("; ")})` : "";
+  const broken = mb ? [line(`! main broken since ${mb.since}${notes}`, 1, "ask")] : [];
   const key = labKeyLine(facts.labKeyExpires, now);
   if (key) broken.push(line(`! ${key.text}`, 1, "ask"));
   sections.push({ title: "VERSION", lines: [
@@ -489,7 +544,8 @@ function buildBoard(facts, opts) {
 
   // RESULTS
   const rl = [];
-  if (facts.nightly) rl.push(line(`Nightly checks: ${facts.nightly.conclusion} (${etTime(facts.nightly.time).replace(/^(\d+ \w+) \d{4},/, "$1,")})`));
+  if (facts.nightly && facts.nightly.conclusion === "missed") rl.push(line(`Nightly checks: ${missedText(facts.nightly.time)}`));
+  else if (facts.nightly) rl.push(line(`Nightly checks: ${facts.nightly.conclusion} (${etTime(facts.nightly.time).replace(/^(\d+ \w+) \d{4},/, "$1,")})`));
   else rl.push(line("Nightly checks: no run found"));
   // Brief 024: how deep GitHub's queue is, and how many machines the lab holds.
   const queue = facts.queue !== undefined ? CAP.queueLine(facts.queue) : null;
@@ -588,7 +644,7 @@ function buildBoard(facts, opts) {
       brokenKind: mb ? mb.kind : null, brokenReason: mb ? mb.reason : null, brokenLink: mb ? mb.href : null },
     labKey: key ? { state: key.state, date: key.date, text: key.text } : null,   // Brief 036
     queue: queue ? { text: queue.text, mark: queue.mark, jobsWaiting: facts.queue ? facts.queue.jobsWaiting : null, oldestWaitMin: facts.queue ? facts.queue.oldestWaitMin : null, labUsing: facts.queue ? facts.queue.labUsing : null } : null,
-    nightly: facts.nightly ? { state: facts.nightly.conclusion, time: facts.nightly.time, timeText: etTime(facts.nightly.time).replace(/^(\d+ \w+) \d{4},/, "$1,") } : null,
+    nightly: facts.nightly ? { state: facts.nightly.conclusion, time: facts.nightly.time, timeText: facts.nightly.conclusion === "missed" ? missedText(facts.nightly.time).replace(/^d/, "D") : etTime(facts.nightly.time).replace(/^(\d+ \w+) \d{4},/, "$1,") } : null,
     builds: {
       building: open.map((p) => {
         return { brief: p.brief, name: briefName(p.brief, p), pr: p.number, draft: !!p.draft, checks: p.checks || "none", review: p.review || null,
@@ -740,6 +796,12 @@ function gather(opts) {
   const ls = (ref, dir) => { try { return git("ls-tree", "--name-only", ref, `${dir}/`).split("\n").filter(Boolean); } catch (e) { return []; } };
   const api = (p, paginate) => JSON.parse(sh("gh", ["api", ...(paginate ? ["--paginate", "--slurp"] : []), `repos/${repo}/${p}`]));
   const NS = "refs/statusboard";
+  /** The required `checks` job on a commit: pass, fail, running or none. */
+  const checksOf = (sha) => {
+    const runs = api(`commits/${sha}/check-runs?per_page=100`).check_runs || [];
+    const c = runs.filter((r) => r.name === "checks").sort((a, b) => String(b.started_at).localeCompare(String(a.started_at)))[0];
+    return !c ? (runs.some((r) => r.status !== "completed") ? "running" : "none") : c.status !== "completed" ? "running" : c.conclusion === "success" ? "pass" : "fail";
+  };
 
   // Pull requests (open ones, and every closed one for Merged).
   const allPrs = api("pulls?state=all&per_page=100", true).flat();
@@ -812,12 +874,7 @@ function gather(opts) {
         // waits-on (Brief 031): the same verdict as the required check, worked out below for every open pull request.
         rec.size = (briefs.find((b) => b.num === brief) || {}).size || (bf ? parseBrief(show(head, bf)).size : null);
         // Checks: the required `checks` job on the head commit.
-        try {
-          const runs = api(`commits/${p.head.sha}/check-runs?per_page=100`).check_runs || [];
-          const c = runs.filter((r) => r.name === "checks").sort((a, b) => String(b.started_at).localeCompare(String(a.started_at)))[0];
-          rec.checks = !c ? (runs.some((r) => r.status !== "completed") ? "running" : "none")
-            : c.status !== "completed" ? "running" : c.conclusion === "success" ? "pass" : "fail";
-        } catch (e) { rec.checks = "unknown"; }
+        try { rec.checks = checksOf(p.head.sha); } catch (e) { rec.checks = "unknown"; }
         // Brief 031-2: the latest release run the lab posted on it (its machine-readable checks line).
         try { rec.release = RF.latestRelease(api(`issues/${p.number}/comments?per_page=100`, true).flat().filter((c) => c.user && c.user.login === RF.LAB_BOT).map((c) => c.body || "")); } catch (e) { rec.release = null; }
         const labels = (p.labels || []).map((l) => l.name);
@@ -873,13 +930,9 @@ function gather(opts) {
   let queue = null;
   try { queue = CAP.gatherQueue((p) => api(p), { selfRun: process.env.GITHUB_RUN_ID }); } catch (e) { queue = null; }
 
-  // The last night-checks run on main.
+  // The last night-checks run on main (Brief 047-2: or that tonight's didn't start).
   let nightly = null;
-  try {
-    const runs = (api("actions/workflows/night-checks.yml/runs?branch=main&per_page=20").workflow_runs || []).filter((r) => r.event !== "pull_request");
-    const r = runs.find((x) => x.status === "completed") || runs[0];
-    if (r) nightly = { conclusion: r.status !== "completed" ? "running" : r.conclusion === "success" ? "pass" : r.conclusion === "failure" ? "fail" : r.conclusion, time: r.run_started_at || r.created_at };
-  } catch (e) { nightly = null; }
+  try { nightly = nightlyFacts(api("actions/workflows/night-checks.yml/runs?branch=main&per_page=50").workflow_runs || [], opts.now || new Date()); } catch (e) { nightly = null; }
 
   // The chat log, on the status branch.
   const chats = [];
@@ -928,7 +981,18 @@ function gather(opts) {
     const contains = (a, b) => { try { git("merge-base", "--is-ancestor", a, b); return true; } catch (e) { try { git("cat-file", "-e", `${b}^{commit}`); return false; } catch (e2) { return true; } } };
     failedRun = releaseRunFailed(labRuns, (counted && counted.history) || [], indexRows, contains);
   } catch (e) { failedRun = null; }
-  const mainBroken = brokenState(checksBroken, releaseBroken(filedRelease, failedRun));
+  // Brief 044-3 (F048-2): a results delivery (lab/**) still open more than STUCK_HOURS after it opened.
+  let stuck = null;
+  try {
+    const deliveries = openPrs.filter((p) => /^lab\//.test(p.head.ref)).map((p) => {
+      let files = [], checks = "unknown";
+      try { files = git("diff", "--name-only", `${MAIN}...${NS}/pr/${p.number}`, "--", "results/").split("\n").filter(Boolean); } catch (e) { files = []; }
+      try { checks = checksOf(p.head.sha); } catch (e) { checks = "unknown"; }
+      return { number: p.number, state: "open", headRef: p.head.ref, createdAt: p.created_at, versions: deliveryVersions(files), checks };
+    });
+    stuck = stuckDelivery(deliveries, opts.now || new Date());
+  } catch (e) { stuck = null; }
+  const mainBroken = brokenState(checksBroken, releaseBroken(filedRelease, failedRun), stuck);
 
   for (const p of prs) delete p.base;
   // Brief 037: the Trends tab, from every release run on main (never from a pull request's results).
@@ -968,5 +1032,5 @@ function main() {
   process.stdout.write(`changed=${process.env.STATUS_FORCE === "true" || changed(old, json)}\n`);
 }
 
-module.exports = { briefNumOf, briefFileOf, briefsFromRefs, addedBrief, nameFromSlug, firstSentence, flagHref, brainLabel, latestReleaseChecks, releaseRunFailed, releaseBroken, brokenState, needsYouRows, runTitle, runLine, releaseView, otherRuns, labKeyLine, buildBoard, renderHtml, boardJson, pageData, changed, syncState, buildState, resultShares, resultLine, parseFlags, parseBrief, parseCsv, parseChat, briefFromTitle, nameFromTitle, cut, etTime, LIMITS };
+module.exports = { nightlyFacts, missedText, briefNumOf, briefFileOf, briefsFromRefs, addedBrief, nameFromSlug, firstSentence, flagHref, brainLabel, latestReleaseChecks, releaseRunFailed, releaseBroken, brokenState, STUCK_HOURS, deliveryVersions, stuckDelivery, stuckText, needsYouRows, runTitle, runLine, releaseView, otherRuns, labKeyLine, buildBoard, renderHtml, boardJson, pageData, changed, syncState, buildState, resultShares, resultLine, parseFlags, parseBrief, parseCsv, parseChat, briefFromTitle, nameFromTitle, cut, etTime, LIMITS };
 if (require.main === module) main();

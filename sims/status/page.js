@@ -129,7 +129,7 @@
     var onMain = '<div class="sitem"><div class="lab">On main</div><div class="sval"><span class="big">' + esc(m.game || "?") + "</span>" + (rest ? ' <span class="muted">· ' + esc(rest) + "</span>" : "") +
       (m.broken ? '<div class="sbroke">' + pill("broken", "Broken", "Broken: main is broken") + ' <span>' + esc(m.brokenReason || "Main is broken since " + m.broken + ".") + "</span></div>" : "") + "</div></div>";
     var np = n.state === "pass" ? pill("pass", "Pass", "Pass: every nightly check passed") : n.state === "fail" ? pill("broken", "Broken", "Broken: the nightly checks failed")
-      : n.state === "running" ? pill("running", "Running") : "";
+      : n.state === "running" ? pill("running", "Running") : n.state === "missed" ? pill("heads", "Heads up", "Heads up: the night checks didn't start tonight") : "";
     var night = '<div class="sitem"><div class="lab">Nightly checks</div><div class="sval"><span class="srow">' + np + '<span class="muted">' + esc(n.timeText || (n.state ? n.state : "No run found")) + "</span></span></div></div>";
     var lab = '<div class="sitem"><div class="lab">Lab</div><div class="sval">' + (q && q.mark === "heads" ? '<div class="srow">' + pill("heads", "Heads up", "Heads up: GitHub's queue is deep") + "</div>" : "") +
       "<div>" + esc(q ? String(q.text || "").replace(/^Queue:\s*(?=\d)/, "").replace(/^Queue:\s*/, "Queue ") : "Queue unknown") + "</div></div></div>";

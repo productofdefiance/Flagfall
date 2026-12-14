@@ -2,7 +2,7 @@
 // @test job=rules quick=yes release=yes night=no
 /* Brief 027: the workflow conditions it changed, tried on sample events with no network.
  * Each `if:` is read from the workflow file and evaluated by a small stand-in for GitHub's expression language
- * (enough for ==, !=, &&, ||, !, startsWith, contains and labels.*.name), so the test checks the real text.
+ * (enough for ==, !=, &&, ||, !, startsWith, contains, cancelled() and labels.*.name), so the test checks the real text.
  * Run: node sims/lab/test_workflows.js */
 "use strict";
 const fs = require("fs");
@@ -40,7 +40,8 @@ function evaluate(expr, ctx) {
   const contains = (a, b) => (Array.isArray(a) ? a.includes(b) : String(a).toLowerCase().includes(String(b).toLowerCase()));
   const js = expr.replace(/'[^']*'|[A-Za-z_][\w-]*(?:\.(?:\*|[\w-]+))+/g, (t) => (t[0] === "'" ? JSON.stringify(t.slice(1, -1)) : `get(${JSON.stringify(t)})`))
     .replace(/==/g, "===").replace(/!===/g, "!==");
-  return Boolean(new Function("get", "startsWith", "contains", `return (${js});`)(get, startsWith, contains));
+  const cancelled = () => !!ctx.cancelled;   // Brief 047-2
+  return Boolean(new Function("get", "startsWith", "contains", "cancelled", `return (${js});`)(get, startsWith, contains, cancelled));
 }
 
 const pr = (head, labels = []) => ({ github: { event_name: "pull_request", repository: "o/r", event: { pull_request: { head: { ref: head, repo: { full_name: "o/r" } }, labels: labels.map((name) => ({ name })) } } } });
@@ -65,6 +66,13 @@ ok(!evaluate(night, pr("lab/x", ["full checks"])), "night-checks: skipped on a r
 ok(evaluate(night, pr("claude/x", ["full checks"])), "night-checks: still runs on a build pull request with the label");
 ok(!evaluate(night, build), "night-checks: still skipped on a build pull request without the label");
 ok(evaluate(night, ev("schedule")) && evaluate(night, ev("workflow_dispatch")), "night-checks: still runs at night and by hand");
+// Brief 047-2: once a night. The full checks follow the `once` job's answer; only scheduled starts ask.
+const once = jobIf(wf("night-checks.yml"), "once");
+ok(evaluate(once, ev("schedule")) && !evaluate(once, ev("workflow_dispatch")) && !evaluate(once, pr("claude/x", ["full checks"])), "night-checks: only a scheduled start asks whether tonight's already ran");
+ok(evaluate(night, Object.assign(ev("schedule"), { needs: { once: { outputs: { go: "true" } } } })), "night-checks: the first scheduled start tonight runs the full checks");
+ok(!evaluate(night, Object.assign(ev("schedule"), { needs: { once: { outputs: { go: "false" } } } })), "night-checks: a later scheduled start that night doesn't");
+ok(evaluate(night, Object.assign(ev("workflow_dispatch"), { needs: { once: { outputs: {} } } })), "night-checks: a hand start runs (the question is skipped)");
+ok(!evaluate(night, Object.assign(ev("schedule"), { cancelled: true, needs: { once: { outputs: { go: "false" } } } })), "night-checks: nothing runs once the start has cancelled itself");
 
 // 3. lab: no run on a results pull request; build pull requests, the nightly chain, hand starts and pushes unchanged.
 // Brief 036: the condition moved to the `gate` job; the plan (and every job after it) needs the gate's go.
@@ -74,6 +82,8 @@ ok(!evaluate(lab, results), "lab: skipped on a results pull request");
 ok(evaluate(lab, build), "lab: still plans on a build pull request");
 ok(evaluate(lab, nightRun), "lab: still runs after main's night checks");
 ok(!evaluate(lab, ev("workflow_run", { workflow_run: { event: "pull_request", head_branch: "claude/x" } })), "lab: still ignores a pull request's night checks");
+ok(!evaluate(lab, ev("workflow_run", { workflow_run: { event: "schedule", head_branch: "main", conclusion: "cancelled" } })) && evaluate(lab, ev("workflow_run", { workflow_run: { event: "schedule", head_branch: "main", conclusion: "success" } })) &&
+   evaluate(lab, ev("workflow_run", { workflow_run: { event: "schedule", head_branch: "main", conclusion: "failure" } })), "lab (Brief 047-2): a cancelled night starts nothing; a passed or failed one plays as before");
 ok(evaluate(lab, ev("workflow_dispatch")) && evaluate(lab, ev("push")), "lab: still runs by hand and on a push to main");
 
 // 3. checks and the status board still run on a results pull request.

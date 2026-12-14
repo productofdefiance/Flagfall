@@ -1,0 +1,5 @@
+matchup,games,late_behind_turns,late_behind_press,late_ahead_turns,late_ahead_press,lead_at_3,lead_at_3_end,trail_attackers_at_3
+5v5,1000,735,0,735,0,S:133 ended_earlier:738 N:117 level:12,won_tiebreak:245 won_decisive:5,91
+7v7,1000,384,0,384,0,ended_earlier:859 level:13 S:69 N:59,won_tiebreak:128,79
+9v9,1000,288,0,288,0,ended_earlier:898 S:40 N:56 level:6,won_tiebreak:96,30
+13v13,1000,198,0,198,0,ended_earlier:930 N:34 S:32 level:4,won_tiebreak:66,45
