@@ -28,7 +28,7 @@
         return `<span style="background:${bg}${i >= max ? ";border:1px dashed rgba(248,249,245,.18)" : ""}"></span>`;
       }).join("")}</div>`;
     } else if (st.phase === "deploy") centre = `<div class="tb-phase">DEPLOY</div>`;
-    else centre = `<div class="tb-phase">FULL TIME</div>`;
+    else centre = App.lesson ? `<div class="tb-phase"></div>` : `<div class="tb-phase">FULL TIME</div>`;   // Brief 046: a lesson's knockout is no match result
     const end = (t) => {
       const num = `<span class="num" style="opacity:${op(t)}">${fl[t]}</span>`, f = ic("flag", 18, LIGHT[t], t === "S" ? ' style="transform:scaleX(-1)"' : "");
       return `<div class="tb-end" role="img" aria-label="${sideName(t)} flag HP ${fl[t]}">${t === "N" ? f + num : num + f}</div>`;
@@ -282,7 +282,9 @@
     App.ui.pill = msg; GGApp.renderHint();
     clearTimeout(reasonPill._t); reasonPill._t = setTimeout(() => { App.ui.pill = null; GGApp.renderHint(); }, 3000);
   }
-  function renderActions() {
+  /** The action panel; in a lesson, untaught actions are then dimmed and inert (Brief 046, display only). */
+  function renderActions() { drawActions(); if (App.lesson) GGApp.lessonDim($("actions")); }
+  function drawActions() {
     const st = App.st, ui = App.ui, el = $("actions");
     // A greyed-out button stays tappable when it has a reason: the tap shows why (Brief 005). Reasons come from the engine.
     const b = (act, icon, label, opt) => `<button type="button" class="act${opt.cls ? " " + opt.cls : ""}" data-act="${act}" ${opt.dis ? (opt.why ? `aria-disabled="true" data-why="${esc(opt.why)}" title="${esc(opt.why)}"${opt.pill ? ' data-pill="1"' : ""}` : "disabled") : ""} ${opt.pressed !== undefined ? `aria-pressed="${opt.pressed}"` : ""}${opt.aria ? ` aria-label="${esc(opt.aria)}"` : ""}${opt.flex ? ` style="flex:${opt.flex} 1 0"` : ""}>${opt.dot ? `<i class="dot ${opt.dot}"></i>` : ""}${ic(icon, 22)}<span>${label}</span></button>`;
