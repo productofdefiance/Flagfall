@@ -60,6 +60,7 @@ node tests/test_v34.js
 node tests/test_v35.js
 node tests/test_v36.js
 node tests/test_v37.js
+node tests/test_v313.js
 node tests/test_fields.js
 node tests/test_route.js
 node tests/test_v310.js
@@ -74,6 +75,7 @@ node tests/test_brain9.js
 node tests/test_brain10.js
 node tests/test_brain11.js
 node tests/test_brain12.js
+node tests/test_brain13.js
 node tests/test_version.js
 node tests/test_watch.js
 node tests/test_ui.js
@@ -87,6 +89,7 @@ node tests/test_rematch.js
 node tests/test_events.js
 node tests/test_groundwork.js
 node tests/test_invariants.js
+node tests/test_random_play.js
 node tests/test_rng.js
 node tests/test_replay.js ../data/match3_log.txt
 node tests/regress_engine.js <copy of the previous board folder> 3
@@ -130,6 +133,12 @@ For a build that must not change play at all, `node tests/regress_engine.js <boa
 `test_brain11.js` checks Brain 11 (Brief 040): the fort flag (`model.fortFlag`). The brief's four positions (the holder attacks from its flag where Brain 10 steps off and loses it; it still steps out when no enemy can reach the flag; B4 joins as Brain 10; `fortFlag` 0 plays game for game as Brain 10), the fort cost's three cases, and legal play. The lab's `holder_sorties` measure counts every holder sortie on every run.
 
 `test_brain12.js` checks Brief 043's Cavalry tuning round: the four settings added to Brain 11 at values that play as before (`cav.warmRide`, `model.arcPair`, `model.fortBrace`, `model.fortGuard`), each one's test position (a rider with and without a ride next turn, the hex-centre pair at 0 and 0.5, the fort position from seed 9XUU-W3YG-CHDB turn 12), and the sim-only Pursuit probe (`game.pursuitDamagePct` 0 through a lab order's `set`: Pursuit still fires and costs 1 Stamina, with no damage; no engine change), and Brain 12 (Brain 11 with `arcPair` 0 and `trampleBrace` 0, nothing else; with Brain 11's two values written out it plays Brain 11's games). The lab's `warmups`, `fort_deaths` and `rideovers` measures count warm-ups per special, holders finished on their flag and units ridden over.
+
+`test_v313.js` checks rule set v3.13 (Brief 049, Game Laws 2.7 and 2.8): at the turn limit more flag damage wins and level on the flag is a draw (fewer units lost no longer counts), the double knockout the same, the "Draw at the turn limit" wording, and F012-2-1: no unit is offered a move onto its own hex (every rule set), while two moves out and back, an Evade back to where the unit began its turn and a Breakaway through its own start hex stay legal.
+
+`test_brain13.js` checks Brain 13 (Brief 049): Brain 12 plus Brain 9's victory values, an empty per-format block and two holder settings (`model.fortPull`, `model.loneHold`); with the victory values and both settings off it plays Brain 12 game for game; Game 4's position (13v13, turn 13: Brain 12 walks its lone holder off its flag, Brain 13 doesn't); the settings staying silent where they shouldn't fire; the fort flag and the victory term together near the limit. The lab's `open_flag` measure counts side-turns ending with a side's flag empty while an enemy could pull it next turn, and how often it then fell.
+
+`test_random_play.js` plays games of random legal actions on the newest preset in all four formats (Brief 049): deployed as the board does, then each step a random kind and a random action of that kind from `E.options`, dice from `tests/rng.js`. It fails on a crash, an impossible state, a listed action the engine refuses (unless its kind is on the test's allow-list, each with an `ASK` row) or a game with no result. `node tests/test_random_play.js 25` plays 25 games a format.
 
 `test_route.js` checks routes (Brief 017, Game Laws 2.11, rule set v3.9): each set-up in the brief and its mirror, that older rule sets still jump, that the move hexes offered don't change, the board's preview functions, and that `route()` names exactly where a move ends and what it meets on 1,000 random legal moves.
 

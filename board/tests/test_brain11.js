@@ -43,7 +43,7 @@ ok(B11 && B11.id === "brain11" && B11.name === "Brain 11 (fort flag)", "Brain 11
 ok(B11.plan5.workCap === B10.plan5.workCap && B11.plan5.workCap > 0, "Brain 11 keeps Brain 10's work cap");
 ok(B11.model.fortFlag > 0, `Brain 11 ships with a fort flag (${B11.model.fortFlag})`);
 // Brief 043: Brain 12 is a copy of Brain 11, fort flag included (test_brain12.js checks it differs only in two settings)
-for (const id of Object.keys(DEFAULT_BRAINS)) if (id !== "brain11" && id !== "brain12") ok(!(DEFAULT_BRAINS[id].model && DEFAULT_BRAINS[id].model.fortFlag), `${id} has no fort flag (frozen)`);
+for (const id of Object.keys(DEFAULT_BRAINS)) if (!/^brain1[123]$/.test(id)) ok(!(DEFAULT_BRAINS[id].model && DEFAULT_BRAINS[id].model.fortFlag), `${id} has no fort flag (frozen)`);
 // Brief 043: Brain 12 (a copy of Brain 11 with two settings changed) took over as the default; it keeps the fort flag
 ok(["brain11", "brain12"].includes(BR.DEFAULT_OPPONENT) && DEFAULT_BRAINS[BR.DEFAULT_OPPONENT].model.fortFlag === B11.model.fortFlag, `the default opponent is Brain 11 or Brain 12, with Brain 11's fort flag (found ${BR.DEFAULT_OPPONENT})`);
 ok(BRAIN_LABELS["model.fortFlag"] && BRAIN_LABELS["model.fortFlag"][0] === "Fort flag" && /0 = Brain 10's old cost/.test(BRAIN_LABELS["model.fortFlag"][1]), "the fort flag has the brief's label");

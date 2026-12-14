@@ -220,7 +220,74 @@
   function fortCost(st, team, W) {
     const t = flagThreat(st, team);
     if (!t) return 0;
-    return t >= E.flagLeft(st, team) ? W.fortFlag : W.pull * t;
+    const left = E.flagLeft(st, team);
+    if (t >= left) return W.fortFlag;
+    if (W.fortPull && bestPull13(st, team) >= left - 1e-9) return W.fortFlag;   // Brain 13 (Brief 049, Game 4): one pull with Support could finish it
+    return W.pull * t;
+  }
+  /** Brain 13 (Brief 049, model.fortPull): the enemy's best single pull on our empty flag next turn. Each enemy that can
+      pull next turn and step onto our goal zone (as flagThreat reads it) pulls with its pull Strength plus the Support its
+      friends can bring: every other enemy that can walk onto one of our goal-zone hexes next turn (the engine's pull
+      Support counts friendly units in the goal zone, 4.6), one supportBonus each, no more than the goal hexes our own
+      units leave free, less the puller's own. Read on the top die. 0 when our flag is held, already down, or no enemy can
+      pull next turn. */
+  function bestPull13(st, team) {
+    if (!flagHolderRules(st) || E.holderOf(st, team) || E.flagLeft(st, team) <= 0) return 0;
+    const foe = E.foeOf(team), G = E.fieldOf(st), goal = [...G.GOAL[team]], g = st.rs.game;
+    const free = goal.filter((h) => !E.alive(st).some((u) => u.team === team && u.hex === h)).length;
+    const walks = (e) => { const c = E.card(st, e), n = Math.max(0, Math.min(E.capOf(st, e), Math.floor(E.nextStamina(st, e) / c.hexCost + 1e-9))); return goal.some((h) => G.dist(e.hex, h) <= n); };
+    const foes = E.alive(st).filter((e) => e.team === foe);
+    const top = E.dieCases(st).reduce((a, c) => (c[0] > a ? c[0] : a), -Infinity);
+    let best = 0;
+    for (const e of foes) {
+      if (!canPullNext(st, e) || !canPullStep(st, e, goal)) continue;
+      let v = pullStr(st, E.card(st, e));
+      if (st.rs.switches.pullSupport) v += (g.supportBonus || 0) * Math.max(0, Math.min(free - 1, foes.filter((f) => f.uid !== e.uid && walks(f)).length));
+      best = Math.max(best, E.applyDie(st, v, top));
+    }
+    return best;
+  }
+  /** Brain 13 (Brief 049, model.loneHold): the race check for a lone holder. Race7's reading of our side (every unit of
+      ours, here the holder alone, against the enemy holder's pool; against an empty enemy flag, its pulls), against the
+      soonest the enemy side can bring our flag down: every enemy unit that can pull walks to our goal zone and pulls once
+      a turn from the turn it arrives, each with the Support of the others already there (one supportBonus each). Our turn
+      k comes before the enemy's turn k. */
+  function race13(st, team, B) {
+    const foe = E.foeOf(team), G = E.fieldOf(st), g = st.rs.game, now = st.toMove === team;
+    const them = E.holderOf(st, foe) || keeperOf(st, foe, B);
+    const ours = E.alive(st).filter((u) => u.team === team);
+    let us = Infinity;
+    if (them) {
+      const pool = E.effHp(st, them), list = ours.map((u) => ({ k: turnsTo7(st, u, G.GOAL[foe], now && !u.done), d: expectedHit(st, u, them) }));
+      for (let k = 1; k <= 40; k++) { let dmg = 0; for (const o of list) if (o.k <= k) dmg += o.d * (k - o.k + 1); if (dmg >= pool - 1e-9) { us = k; break; } }
+    } else {
+      const fl = E.flagLeft(st, foe);
+      if (fl <= 0) us = 0;
+      else for (const u of ours) {
+        const pv = avgDamage(st, E.pullValue(st, u).value), a = turnsTo7(st, u, G.GOAL[foe], now && !u.done);
+        if (pv > 0 && isFinite(a)) us = Math.min(us, a + Math.ceil(fl / pv - 1e-9) - 1);
+      }
+    }
+    const left = E.flagLeft(st, team);
+    const pullers = E.alive(st).filter((e) => e.team === foe && pullStr(st, E.card(st, e)) > 0)
+      .map((e) => ({ k: turnsTo7(st, e, G.GOAL[team], false), str: pullStr(st, E.card(st, e)) })).filter((o) => isFinite(o.k));
+    let theirs = Infinity, dmg = 0;
+    if (left <= 0) theirs = 0;
+    else for (let k = 1; k <= 40 && pullers.length; k++) {
+      const here = pullers.filter((o) => o.k <= k).slice(0, G.GOAL[team].size);
+      const sup = st.rs.switches.pullSupport ? (g.supportBonus || 0) * Math.max(0, here.length - 1) : 0;
+      for (const o of here) dmg += avgDamage(st, o.str + sup);
+      if (dmg >= left - 1e-9) { theirs = k; break; }
+    }
+    return { ok: us <= theirs, us, them: theirs };
+  }
+  /** Brain 13's lone-holder reading at the plan's start (model.loneHold): our side has one unit left, our keeper. Null
+      otherwise, so nothing is added. */
+  function lone13Context(st, B) {
+    const team = st.toMove, k = keeperOf(st, team, B), ours = E.alive(st).filter((u) => u.team === team);
+    if (!flagHolderRules(st) || !k || ours.length !== 1 || ours[0].uid !== k.uid) return null;
+    const race = race13(st, team, B);
+    return { team, keeper: k.uid, race, ok: race.ok };
   }
 
   /** Siege (kit batch C): how close our units are to finishing the enemy flag next turn. Counts every unit of ours
@@ -661,6 +728,7 @@
     v -= (c8 && c8.open && c8.risk !== undefined ? c8.risk : W.risk) * r;
     v += (c8 && c8.open ? c8.pressure : W.pressure) * risk5(st, foe, B);
     if (!join) v -= W.fortFlag > 0 ? fortCost(st, team, W) : W.flagDanger * Math.min(1, flagRisk(st, team, Object.assign({}, B, { weights: Object.assign({}, B.weights, { flagRisk: 1 }) })));
+    if (!join && B._c13 && B._c13.team === team && !B._c13.ok && flagThreat(st, team) > 0) v -= W.fortFlag;   // Brain 13 (loneHold): the lone holder stays on a threatened flag
     if (W.fortBrace || W.fortGuard) v += fortDefence(st, team, W);   // Brief 043 (F040-3): both 0 on Brain 11
     if (W.clock) { const near = clockNear(st, W); if (near > 0) v += W.clock * near * tiebreakOutlook(st, team); }   // Brain 6 (Brief 007): the clock
     if (c7) v += lead7Value(st, team, B, c7, r);   // Brain 7 (Brief 019)
@@ -1248,6 +1316,7 @@
     if (B.lead) { const c7 = lead7Context(st, B); if (c7) B = Object.assign({}, B, { _c7: c7 }); }   // Brain 7: read the lead once per plan
     if (B.approach) { const c8 = approach8Context(st, B); if (c8) B = Object.assign({}, B, { _c8: c8 }); }   // Brain 8: read the board once per plan
     if (B.victory || B.spend) { const c9 = victory9Context(st, B); if (c9) B = Object.assign({}, B, { _c9: c9 }); }   // Brain 9: read the board once per plan
+    if (B.model && B.model.loneHold) { const c13 = lone13Context(st, B); if (c13) B = Object.assign({}, B, { _c13: c13 }); }   // Brain 13 (Brief 049): a lone holder's race, once per plan
     const team = st.toMove, P = B.plan5 || {};
     let K = P.beam || 3, M = P.perUnit || 5;
     let K0 = K, M0 = M;
@@ -1486,7 +1555,7 @@
     return beings === size ? Object.assign({}, want) : null;
   }
 
-  const api = { specMult, arcPairs, warmEdge, rideNext5, fortDefence, arcPairOn, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
+  const api = { specMult, arcPairs, warmEdge, rideNext5, fortDefence, arcPairOn, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, bestPull13, race13, lone13Context, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
     risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, cav5 };
   if (typeof module !== "undefined") module.exports = api; else root.GGBot = api;
 })(this);
