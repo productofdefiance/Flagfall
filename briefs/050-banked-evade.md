@@ -52,15 +52,13 @@ v3.14 is not the newest preset (New game's default stays v3.13) until the Editor
 - `evadeTarget()`: a removed target returns null and clears `evadeFrom` (ruling 1), so the unit's options become those of a unit that has attacked: End unit only.
 - Every Evade step is measured from the target's current hex (ruling 4). Today `reachMap` and `planRoute` already read `ev.hex` live: keep that, and test a target moved by Trample between the attack and the step.
 - `evadeMoved` and the zone modes keep today's meaning across split Evade moves.
-- `evadePreview` and `evadeHexes` unchanged in meaning. The attack preview gains `loses`: the uids of friends whose Evade would be lost if this attack removes its target (their `evadeFrom` is this target), with the kill chance already computed.
+- `evadePreview` and `evadeHexes` unchanged in meaning.
 - Set spear, tackle and Pursuit apply to a later Evade step exactly as to an immediate one (3.13, 3.9, 6.6, 6.12).
 
 ### 3. Screen (v3.14 only; older rule sets keep today's behaviour)
 - Picking another unit no longer ends a pending Evade (`taps.js`, both `endEvade` calls, behind `bankEvade`). The waiting unit keeps its Evade chip in the unit bar; picking it again shows its Evade hexes as today.
-- End turn while any unit still has an Evade asks once: "**N** units can still Evade. End turn?" (End turn / Back). One unit: "**LM** can still Evade. End turn?".
-- Attack and special sheets: when `loses` is not empty, one line: "If **HM** falls, **LM** loses its Evade." (names joined with "and").
-- Rules sheet (`app/datasheets.js`, the Evade row): v3.14 adds "It may wait until the end of the turn; it still gives Support while it waits, and loses the Evade if its target is removed."
-- Unit names, never codes, in every line.
+- Nothing else new on screen (the Editor, 14 Dec: the Evade behaves like a move, so players catch on without extra lines). No End turn question, no line in the attack sheet.
+- Rules sheet (`app/datasheets.js`, the Evade row), v3.14 only: "After an adjacent attack that leaves the target standing, a unit with Evade may keep moving, each step further from the target, with its remaining movement, Stamina and Command. It still gives Support; no attack, brace, pull or swap after."
 
 ### 4. Brain 14
 A copy of the default brain after 049 (Brain 13, or Brain 12 if 13 did not become the default; say which) plus one setting, `model.holdEvade` (`LABELS` line, carried in watch links and lab orders):
@@ -81,7 +79,7 @@ All on v3.14, the same seeds for each pair of lines; "old" is v3.14 with `switch
 
 Readings per line: the Light side's share of decisive games (a, b), first mover's share (c), turn-limit share, Light units lost per game, and the lab counts (added to `sims/lab/measures.js`, never renamed): Evades taken; Evades held past another unit's action; held Evades lost to a kill (ruling 1); held Evades lost at turn end; Support points added by waiting units; Support points added by a unit standing part-way through a split Evade (ruling 4: it supports, then steps on), counted apart so the Editor can see whether that use matters.
 
-**Then stop and raise an `ASK`** with the table: the pull request stays Draft. Proposed reading, for the Editor to confirm when he decides (not a bar Code applies):
+**Then stop and raise an `ASK`** with the table: the pull request stays Draft. Code reports the numbers and the design chat reads them for the Editor (he leans on that reading, 14 Dec). The reading guide (not a bar Code applies):
 1. Strength: in (a) and (b), the Light side's share of decisive games rises by no more than 5 points over old, in every format. If it rises more, the brake line decides: under 5 points with the brake means lock with the brake (`evadeWaitSupport` false in the preset).
 2. Side effects: in (c), the turn-limit share rises by no more than 2 points and the first mover's share doesn't move beyond 2 SE.
 3. Split Evades: if the Light side's gain is past the line in 1 and Support from part-way through an Evade is a large part of it, the fix to weigh first is "once its first step is taken, the Evade runs to the end" (a fallback if ruling 4 is kept, not the plan).
@@ -104,13 +102,13 @@ Every preset up to v3.13 plays and replays identically (`regress_engine.js` hash
 
 ## Checks before opening the pull request
 - Every check in `README.md`; `regress_engine.js` against main's board, hashes pasted.
-- Tests: rulings 1 to 4 (including a target moved by Trample, a target removed by a friend's attack and by a special, a split Evade across two moves with another unit acting between, End turn clearing waiting Evades); v3.14 with `bankEvade` off equals v3.13 game for game; the brake switch; Brain 14 with `holdEvade` 0 equals its parent, and on v3.13 at any value; the random-play test (049) on v3.14; the screen lines in item 3.
+- Tests: rulings 1 to 4 (including a target moved by Trample, a target removed by a friend's attack and by a special, a split Evade across two moves with another unit acting between, End turn clearing waiting Evades); v3.14 with `bankEvade` off equals v3.13 game for game; the brake switch; Brain 14 with `holdEvade` 0 equals its parent, and on v3.13 at any value; the random-play test (049) on v3.14; the Rules sheet line and the pick behaviour in item 3.
 
 ## The Editor's hands-on check
 On the pull request's play link, rule set v3.14, a Light-heavy squad against Brain 14:
 1. Attack with a Light unit, then attack the same target with a second unit: the preview counts the first unit's Support. Then step both away.
-2. Pick another unit while one has its Evade: nothing is lost. Tap End turn while one still has it: the game asks first.
-3. Line up a kill on a target a friend is Evading from: the sheet says the friend loses its Evade.
+2. Pick another unit while one has its Evade: nothing is lost; pick it again and its Evade hexes show.
+3. Kill a target a friend is Evading from: the friend's Evade is gone.
 
 ## Report back
 Item 5's tables (Stage A and B) with the lineups used; the ASK; Brain 14's head to head and turn times against its parent; which parent brain Brain 14 copied; the settings review; the primer check.
