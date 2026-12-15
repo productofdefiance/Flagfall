@@ -9,6 +9,7 @@
 # A push to `status` (a chat writing its log file) can't start it: GitHub reads a push's workflows from the pushed
 # branch, and `status` holds no workflows. The hourly run picks chat files up; a chat can also start a run itself
 # (chats/README.md on the status branch says how).
+# Brief 047-3: inside the lab's night window it also starts tonight's night checks by hand if none have run yet.
 name: status board
 
 on:
@@ -25,7 +26,7 @@ permissions:
   issues: write          # create the two review labels
   pull-requests: read
   checks: read
-  actions: read
+  actions: write         # Brief 047-3: start tonight's night checks (night-checks.yml) by hand; was read
 
 jobs:
   build:
@@ -74,6 +75,23 @@ jobs:
           node sims/status/board.js status-out > result.txt
           cat result.txt >> "$GITHUB_OUTPUT"
           { echo '```'; cat status-out/BOARD.md; echo '```'; cat result.txt; } >> "$GITHUB_STEP_SUMMARY"
+      # Brief 047-3 (F047-2-1): GitHub starts scheduled runs hours late, so inside the lab's night window (7 pm to 4 am ET)
+      # the board starts tonight's night checks by hand when none have run tonight (sims/lab/night_start.js; same
+      # "tonight" as night-checks' once-a-night check, which then makes the later scheduled starts stand down). At most
+      # one a night: this workflow runs one at a time, and the next run sees this start. Off switch: boardStartsNight
+      # in sims/lab/capacity.json. Never stops the board: a failed start leaves the scheduled lines to it.
+      - name: Start tonight's night checks (if the night window is open and none have run)
+        id: night
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node sims/lab/night_start.js
+      - name: Night start
+        if: steps.night.outputs.start == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run night-checks.yml --ref main --repo "$GITHUB_REPOSITORY"
       - name: Commit to the status branch (only if the board changed)
         env:
           CHANGED: ${{ steps.board.outputs.changed }}
