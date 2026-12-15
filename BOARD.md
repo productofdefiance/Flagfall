@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 6:48 am ET
+STATUS · updated 15 Dec 2026, 6:49 am ET
 
 NEEDS YOU · 1
   1. Main is broken · v4.04.00's release run was cancelled before filing its results. · https://github.com/productofdefiance/Flagfall/actions/runs/49525931083
@@ -43,11 +43,10 @@ BUILDS
 CHATS
   Open
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
-    FF UI v4.04.00 - · scoreboard circles in two rows; a stray tap never ends an Evade (options to draw) · opened 15 Dec
     FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec
   Closed (last 5)
+    FF UI v4.04.00 - Scoreboard Circles · closed
     FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…
     FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…
     FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…
     FF Rules v4.02.00 - v4.04.00 · closed 15 Dec · brief 049 written and amended (merged 15 Dec as v4.04.00); format lab night 1…
-    FF Lab v4.01.00 - v4.01.01 · closed 15 Dec · 044 reviewed (merged); 045 app split briefed, built and reviewed (merged 13…
