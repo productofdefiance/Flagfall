@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 6:49 am ET
+STATUS · updated 15 Dec 2026, 6:52 am ET
 
 NEEDS YOU · 1
   1. Main is broken · v4.04.00's release run was cancelled before filing its results. · https://github.com/productofdefiance/Flagfall/actions/runs/49525931083
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 10 jobs waiting, oldest 22 min · lab using 6 of 20
+  Queue: 10 jobs waiting, oldest 26 min · lab using 6 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -32,7 +32,7 @@ BUILDS
   Building
     050 Banked evade · PR #157 · Draft · checks pass · not reviewed
   Ready to start
-    052 Scoreboard circles
+    052 Primer 2
   Waiting
     051 Riding ← 050
   Merged (last 3)
