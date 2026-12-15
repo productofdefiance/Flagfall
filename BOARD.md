@@ -1,20 +1,19 @@
-STATUS · updated 14 Dec 2026, 9:38 pm ET
+STATUS · updated 15 Dec 2026, 4:14 am ET
 
-NEEDS YOU · 5
-  1. Review 049 Turn limit · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/150/
-  2. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain… · https://github.com/productofdefiance/Flagfall/blob/claude/charming-albattani-tl50cq/flags/049.md#:~:text=F049%2D3
-  3. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
-  4. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1
-  5. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
+NEEDS YOU · 4
+  1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/main/flags/049.md#:~:text=F049%2D3
+  2. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
+  3. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1
+  4. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.03.00 · Build 41 · Rules v3.12 · Brain 12
-  Building: 049 → YY · would be v4.04.00 if merged next
+  On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13
+  Building: none
 
 RESULTS (last 24 hours)
-  Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: clear
+  Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
+  Queue: clear · lab using 1 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -26,25 +25,25 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under
 
 FLAGS (open, newest first)
-  ! F049-3 · ASK · 15 Dec · At 5v5 the side that moves first wins less…
-  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime…
-  ! F047-2-1 · ASK · 14 Dec · GitHub mostly delays the night's scheduled…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…
-  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed…
-    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…
+  ! F049-3 · ASK · 15 Dec · At 5v5 the side that moves first wins less often with Brain…
+  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all…
+  ! F047-2-1 · ASK · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
+  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of…
+    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
 
 BUILDS
   Building
-    049 Turn limit · PR #150 · Ready · checks pass · not reviewed
-  Ready to start
     none
+  Ready to start
+    050 Banked evade
   Waiting
-    050 Banked evade ← 049
+    none
   Merged (last 3)
+    049 Turn limit · v4.04.00 · 15 Dec
     046 Primer · v4.03.00 · 14 Dec
     047-2 Night start backup · 14 Dec
-    044-3 Results unstick · 14 Dec
 
 CHATS
   Open
