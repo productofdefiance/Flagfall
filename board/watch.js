@@ -12,7 +12,7 @@
   const BR = node ? require("./brain.js") : root.GGBrain;
   const SQ = node ? require("./squad.js") : root.GGSquad;   // Brief 030: squad rules and the squad checks
 
-  /** The board's formats (app.js uses this list). */
+  /** The board's formats (used by app/core.js and app/newgame.js). */
   const FORMATS = [
     { id: "blitz5", label: "5v5 Blitz", size: 5 },
     { id: "std7", label: "7v7", size: 7 },
@@ -107,7 +107,7 @@
     return SQ.legalise(rs, size, pick, rule);
   }
 
-  /** The board's random stream for a match: draw n is always the same number for the same seed (app.js rand()). */
+  /** The board's random stream for a match: draw n is always the same number for the same seed (app/matches.js rand()). */
   function matchRand(m) {
     return function rand() {
       if (!m || !m.opts.seed) return Math.random();
@@ -192,7 +192,7 @@
     return toLineup(rs, s.squad !== "open" ? squadCounts(rs, size, s.squad, s.seed, t, brain) : mixCounts(rs, size, t === "N" ? s.mixN : s.mixS, s.seed, t, brain));
   }
   /** A format the board can play with this rule set: 5v5 and 7v7 always; 9v9 and 13v13 when the rule set has mounted
-      units (Brief 012 §0.4; the same test app.js uses, Squad.hasMounted). */
+      units (Brief 012 §0.4; the same test app/newgame.js uses, Squad.hasMounted). */
   const playable = (rs, format) => FORMATS.some((f) => f.id === format && (!f.soon || (rs && SQ.hasMounted(rs))));
   /** Why this board can't play a spec exactly, in plain words; null if it can. `version` is this board's game version. */
   function problem(spec, version) {
@@ -230,7 +230,7 @@
     }
     return out.length ? out.join(" ") : null;
   }
-  /** The match record the board makes for a Computer vs Computer match (app.js startMatch), before deployment: the same
+  /** The match record the board makes for a Computer vs Computer match (app/matches.js startMatch), before deployment: the same
       lineups, brains (the board's built-in copies, never a saved edit), seed and coin toss. */
   function setupMatch(spec, extra) {
     const s = normalise(spec), rs = rulesFor(s), fm = formatOf(s.format);
@@ -246,7 +246,7 @@
     m.opts.first = s.first === "coin" ? (matchRand(m)() < 0.5 ? "N" : "S") : s.first;
     return m;
   }
-  /** Deploy every bot side, first mover first, as the board does (app.js beginDeploy). */
+  /** Deploy every bot side, first mover first, as the board does (app/matches.js beginDeploy). */
   function deployBots(m, st, rand) {
     for (const t of [st.first, E.foeOf(st.first)]) {
       if (st.deployed[t]) continue;

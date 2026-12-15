@@ -1,0 +1,259 @@
+{
+ "id": "2026-12-14_screen_brain13-stage-a",
+ "kind": "screen",
+ "version": "v4.02.00+049",
+ "build": null,
+ "commit": "c7ab50b8e678ae5f4e45eaa130db93ab2723b76d",
+ "brief": "049",
+ "question": "Brief 049 Stage A (screen, 200 games a line, v3.13, release-run squads, same deals per format): Brain 13 against Brain 12 head to head in all four formats; Brain 12 mirror against Brain 13 mirror at 5v5 and 7v7 (turn-limit share, lone holder against two or more units at the limit), and a Brain 13 mirror with loneHold 0 (turn-limit share with loneHold on and off); each holder setting's own line, Brain 13 against Brain 13 with fortPull 0 and with loneHold 0, all four formats; settings review at 5v5 (endWeight 10 and 40, finished -2, guardBlocks 0, each against Brain 13). A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brain13",
+  "brain12",
+  "v3.13",
+  "brief049",
+  "stage-a"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-14T12:47:28.000Z",
+ "finished": "2026-12-14T16:14:02.253Z",
+ "games": 4400,
+ "seed_from": "tests/rng.js lab:brain13:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "h2h-5",
+    "a": "brain13",
+    "b": "brain12",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "h2h-7",
+    "a": "brain13",
+    "b": "brain12",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h-7"
+   },
+   {
+    "name": "h2h-9",
+    "a": "brain13",
+    "b": "brain12",
+    "rules": "v3.13",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "h2h-13",
+    "a": "brain13",
+    "b": "brain12",
+    "rules": "v3.13",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "m12-5",
+    "a": "brain12",
+    "b": "brain12",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror-5"
+   },
+   {
+    "name": "m13-5",
+    "a": "brain13",
+    "b": "brain13",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror-5"
+   },
+   {
+    "name": "m13-lone0-5",
+    "a": "brain13:loneHold=0",
+    "b": "brain13:loneHold=0",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror-5"
+   },
+   {
+    "name": "m12-7",
+    "a": "brain12",
+    "b": "brain12",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror-7"
+   },
+   {
+    "name": "m13-7",
+    "a": "brain13",
+    "b": "brain13",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror-7"
+   },
+   {
+    "name": "m13-lone0-7",
+    "a": "brain13:loneHold=0",
+    "b": "brain13:loneHold=0",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "mirror-7"
+   },
+   {
+    "name": "fortpull0-5",
+    "a": "brain13",
+    "b": "brain13:fortPull=0",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "fortpull0-7",
+    "a": "brain13",
+    "b": "brain13:fortPull=0",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h-7"
+   },
+   {
+    "name": "fortpull0-9",
+    "a": "brain13",
+    "b": "brain13:fortPull=0",
+    "rules": "v3.13",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "fortpull0-13",
+    "a": "brain13",
+    "b": "brain13:fortPull=0",
+    "rules": "v3.13",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "lonehold0-5",
+    "a": "brain13",
+    "b": "brain13:loneHold=0",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "lonehold0-7",
+    "a": "brain13",
+    "b": "brain13:loneHold=0",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h-7"
+   },
+   {
+    "name": "lonehold0-9",
+    "a": "brain13",
+    "b": "brain13:loneHold=0",
+    "rules": "v3.13",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "lonehold0-13",
+    "a": "brain13",
+    "b": "brain13:loneHold=0",
+    "rules": "v3.13",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "set-ew10-5",
+    "a": "brain13:endWeight=10",
+    "b": "brain13",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "set-ew40-5",
+    "a": "brain13:endWeight=40",
+    "b": "brain13",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "set-fin2-5",
+    "a": "brain13:finished=-2",
+    "b": "brain13",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "set-gb0-5",
+    "a": "brain13:guardBlocks=0",
+    "b": "brain13",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "h2h-5"
+   }
+  ],
+  "measures": [
+   "play",
+   "victory",
+   "open_flag",
+   "holder_sorties",
+   "fort_deaths"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "22 matchups, 4400 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 45.5% (fortpull0-7) to 52.8% (h2h-5). Mirrors ended on the turn limit in 14.0% of games."
+}

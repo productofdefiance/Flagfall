@@ -252,9 +252,10 @@ const labels = () => [...document.querySelectorAll("#actions .act")].filter((b) 
   const why = await page.evaluate(() => { const b = document.querySelector('#actions [data-act="arm-attack"]'); return b && b.dataset.why; });
   ok(why && /Heavy Cavalry was stopped by Heavy Anti-Cavalry's set spear/.test(why), `F4: with the spearman out of reach, Attack says why, in full names ("${why}")`);
   // F6: a rider starting in an enemy zone (Heavy Cavalry on E13 beside Heavy Anti-Cavalry) never lists its own hex.
+  // Brief 049 (F012-2-1): the engine no longer lists it either, so neither E.options nor the screen offers it.
   await go({ ...C9, place: { ...C9.place, "N-HC": "E13" } }, () => { const G = window.GGShots; G.App.ui.sel = "N-HC"; G.render(); });
   const own = await page.evaluate(() => { const G = window.GGShots, st = G.App.st; return { engine: !!G.E.options(st, "N-HC").moves.E13, screen: !!G.selOptions().moves.E13, shaded: !!document.querySelector('#board g.cell:not(.unit)[data-hex="E13"] polygon[stroke="none"]'), other: !!document.querySelector('#board g.cell:not(.unit)[data-hex="E12"] polygon[stroke="none"]') }; });
-  ok(own.engine && !own.screen && !own.shaded && own.other, `F6: its own hex is not offered or shaded (${JSON.stringify(own)})`);
+  ok(!own.engine && !own.screen && !own.shaded && own.other, `F6: its own hex is not offered or shaded (${JSON.stringify(own)})`);
   await go({ ...C9, place: { ...C9.place, "N-HC": "E13" } }, () => { const G = window.GGShots, st = G.App.st, hc = G.E.unitByUid(st, "N-HC"); hc.stam = 0.1; G.App.ui.sel = "N-HC"; G.render(); });
   const none = await page.evaluate(() => { const G = window.GGShots, st = G.App.st; return { engine: Object.keys(G.E.options(st, "N-HC").moves), note: document.querySelector("#unitbar .ub-note, #unitbar .rline") && document.querySelector("#unitbar .ub-note, #unitbar .rline").textContent }; });
   ok(none.engine.length === 0 || none.note === "No movement available this turn", `F6: "No movement available this turn" when true (${JSON.stringify(none)})`);

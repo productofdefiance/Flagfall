@@ -10,7 +10,8 @@
 
   /** Engine text as the player reads it: units are counted in unit cap (UC), never the engine's old word (its own
       words stay unchanged so saved matches replay identically). */
-  const say = (t) => String(t).replace(/fewer beings lost/g, "less unit cap lost").replace(/beings lost/g, "unit cap lost");   // being-ok
+  const say = (t) => String(t).replace(/^turn limit, draw$/, "Draw at the turn limit")   // Brief 049: a level game's reason, as the log words it
+    .replace(/fewer beings lost/g, "less unit cap lost").replace(/beings lost/g, "unit cap lost");   // being-ok
   /** The word the board must never show (Brief 009, item 8). */
   const BANNED = /beings?/i;   // being-ok
 
