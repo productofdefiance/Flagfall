@@ -131,13 +131,103 @@ This build is the primer: chapter 1 lessons 4 to 10.
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
+- **What's in:** everything in sections A to G. Lessons 4 to 10 are data in `board/primer/lessons.js`; the opponent's scripted turn, the new goals, marks and HP forms, two-turn lessons and the search are in `board/primer/primer.js`; the screens are in `board/app/primer.js`, with a small hook in `botturn.js`. `board/abilities.js` holds every brace and special ability's name and line; `ui.js` (the unit card) and the lessons read it. No engine change. Branch: `claude/wizardly-dirac-2h3ubq`, started from `brief/053-primer-2` (which already had `main` at `6792a4a`). `waits-on`: none.
+  - **Set-ups on v3.13** (from `test_primer.js`; player South, opponent North, HM = Heavy Melee, HA = Heavy Anti-Cavalry; Command 10 in every lesson):
+    - 4 Stamina: you HM D9; foe HM D6, HP 7 (one normal hit). Plan: move to D7, attack: 3 of 3 Stamina.
+    - 5 Command: foe HM D8, HP **40** (the design chat estimated 34); you D10, D11, B8, F8. Plan: move C7, E7, C8, D9, then four attacks, all 10 Command. With 9 Command the most is 30.
+    - 6 Brace: you **HA** D10, HP 7 (one normal hit from the foe on D9); foe HM D8; hold mark D9. Braced on D9 it is hit and keeps 2 HP; no Parry fires (tested).
+    - 7 Block the way: you HM A14; foe HM D12; your flag's hexes C14, C15, D14, D16, E14, E15. 4 of 18 ways to end the turn (stay, or one move) keep it out: C13, C12 and D13 stop it beside you; D14 wins by a detour (F053-3).
+    - 8 Special attacks: you HM D11; foes D9, C9, E9, HP 7 each (Arc Hit from D10 centred on D9). Turn 1 warm-up, turn 2 fire.
+    - 9 Take the flag: you HM D6; foe HM A5. Move beside the flag, pull: the flag falls (the lesson-done sheet replaces the match end).
+    - 10 Hold the flag: you HM E12; foe HM C14. Step onto D15 and end: it attacks instead of pulling, the flag stands with the hit shared.
+  - **Lines:** exactly as §F (curly apostrophes), numbers and the special's name read from the rule set and `abilities.js`.
+  - **The opponent's turn on screen:** End turn → the turn passes to North; the opponent's units act through `E.act` one by one with the match's turn tag, beats and animation pace (Skip works); the lesson card stays up; the unit bar reads "The opponent's turn" (no "scheming", no thinking time). Then the sheet.
+  - **Screenshots:** `briefs/img/053/` at 393 × 665 (start, done, and for lessons 5, 6, 7 and 10 missed; the opponent's turn in 6, 7 and 10; lesson 8 aiming and its second turn), plus two at 1440 × 900. **The v14 and v12 artboards are not in this repository** and weren't given to Code, so the images stand alone: please compare them with v14-01 to v14-13 yourself.
 - **Anything beyond the brief, and why:**
+  - **`needs` on a lesson** (F053-1): lessons 5, 8, 9 and 10 rely on switches older rule sets lack; the check lists them as "not applicable" there instead of failing. Every lesson applies to the newest preset (tested).
+  - **The acceptance test expects three failures** (F053-2): Stamina +1 and Heavy hex cost halved leave a spare point, so lessons 4 and 5's must-fail ("one less is impossible") becomes solvable. The test fails on any other result.
+  - **Framing priority** (F053-4): when everything doesn't fit between card and unit bar, the view keeps your units first, then the opponent's and the goal's flag, then highlighted hexes. Only lesson 1's far opponent (D4) falls outside on a phone.
+  - **The search** finds lesson 5's most damage with a bounded search (about 0.1 s at load) instead of trying every plan (over half a million positions), and tries the moves toward the targets first so lesson 5's must-fail on odd rule copies finishes.
+  - The missed sheet after the opponent's turn says why from the match: "Removed" when your unit fell, the lesson's other missed line otherwise.
 - **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Primer (lessons added or changed, or none):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
+  - `test_primer.js`: **455/455 passed**.
+    ```
+Every lesson on every rule set the game ships (10 lessons: ch1.move, ch1.attack, ch1.support, ch1.stamina, ch1.command, ch1.brace, ch1.block, ch1.special, ch1.flag, ch1.hold)
+  match3: all lessons ok; not applicable: ch1.command (needs supportPerUnit), ch1.special (needs specials), ch1.flag (needs fields), ch1.hold (needs fields, flagHolder)
+  v1: all lessons ok; not applicable: ch1.special (needs specials), ch1.flag (needs fields), ch1.hold (needs fields, flagHolder)
+  v2: all lessons ok; not applicable: ch1.special (needs specials), ch1.flag (needs fields), ch1.hold (needs fields, flagHolder)
+  v3: all lessons ok; not applicable: ch1.special (needs specials), ch1.flag (needs fields), ch1.hold (needs fields)
+  v3.1: all lessons ok; not applicable: ch1.special (needs specials), ch1.flag (needs fields), ch1.hold (needs fields)
+  v3.2: all lessons ok; not applicable: ch1.special (needs specials), ch1.flag (needs fields), ch1.hold (needs fields)
+  v3.3: all lessons ok; not applicable: ch1.special (needs specials), ch1.flag (needs fields), ch1.hold (needs fields)
+  v3.4: all lessons ok; not applicable: ch1.special (needs specials), ch1.flag (needs fields), ch1.hold (needs fields)
+  v3.5: all lessons ok; not applicable: ch1.special (needs specials), ch1.flag (needs fields), ch1.hold (needs fields)
+  v3.6: all lessons ok; not applicable: ch1.special (needs specials), ch1.flag (needs fields), ch1.hold (needs fields)
+  v3.7: all lessons ok; not applicable: ch1.flag (needs fields), ch1.hold (needs fields)
+  v3.8: all lessons ok
+  v3.9: all lessons ok
+  v3.10: all lessons ok
+  v3.11: all lessons ok
+  v3.12: all lessons ok
+  v3.13: all lessons ok
+    ```
+  - **Acceptance test** (copies of v3.13, no edit to `lessons.js`; card numbers: strength | Heavy hex cost | Stamina | support bonus | Heavy move cap | Command | brace reduction):
+    ```
+Acceptance test on copies of v3.13 (no edit to lessons.js):
+  Heavy Melee strength +2: every lesson builds, is solvable, not trivial; must-fail still fails; card numbers 10|1|3|1|3|10|2 → 12|1|3|1|3|10|2; HP ch1.attack dummy 7 → 9, ch1.support dummy 8 → 10, ch1.stamina foe 7 → 9, ch1.command foe 40 → 48, ch1.brace you 7 → 9, ch1.special middle 7 → 9, ch1.special left 7 → 9, ch1.special right 7 → 9
+  Heavy hex cost halved: ch1.stamina on v3.13 (Heavy hex cost halved): must-fail solvable; ch1.command on v3.13 (Heavy hex cost halved): must-fail solvable; card numbers 10|1|3|1|3|10|2 → 10|0.5|3|1|3|10|2; HP ch1.attack dummy 7 → 7, ch1.support dummy 8 → 8, ch1.stamina foe 7 → 7, ch1.command foe 40 → 40, ch1.brace you 7 → 7, ch1.special middle 7 → 7, ch1.special left 7 → 7, ch1.special right 7 → 7
+  Stamina +1: ch1.stamina on v3.13 (Stamina +1): must-fail solvable; card numbers 10|1|3|1|3|10|2 → 10|1|4|1|3|10|2; HP ch1.attack dummy 7 → 7, ch1.support dummy 8 → 8, ch1.stamina foe 7 → 7, ch1.command foe 40 → 40, ch1.brace you 7 → 7, ch1.special middle 7 → 7, ch1.special left 7 → 7, ch1.special right 7 → 7
+  support bonus doubled: every lesson builds, is solvable, not trivial; must-fail still fails; card numbers 10|1|3|1|3|10|2 → 10|1|3|2|3|10|2; HP ch1.attack dummy 7 → 7, ch1.support dummy 8 → 9, ch1.stamina foe 7 → 7, ch1.command foe 40 → 52, ch1.brace you 7 → 7, ch1.special middle 7 → 7, ch1.special left 7 → 7, ch1.special right 7 → 7
+  support bonus 0: ch1.support on v3.13 (support bonus 0): must-fail solvable
+  brace reduction 0: ch1.brace on v3.13 (brace reduction 0): impossible
+    ```
+    The three must-fail lines under "Heavy hex cost halved" and "Stamina +1" are the expected ones (F053-2); brace reduction 0 fails naming `ch1.brace`, as §G.3 asks.
+  - `test_primerboard.js` (browser, 393 × 665 and 1440 × 900): **386/386 passed** in this session before the last change to the title check (it now measures the text, not the box); GitHub's `tests (board)` job passed on the pushed build. Lessons 1 to 10 played to done by taps (brace, warm-up, fire, pull and End turn included); the opponent's turn on screen (card up, no "scheming", no turn line); lesson 8 across both turns; lessons 5, 6, 7 and 10 missed once each and retried; every title line one line at 360 px ("Lesson 13 of 13 · <name>", widest 198 of 280 px).
+  - Ability text: the unit card's text for every unit on every preset is identical before and after the move to `abilities.js` (972 lines compared in this session; `test_primer.js` section 10 checks card = file on every card).
+  - Every check in `README.md`: GitHub's `tests (rules)`, `tests (board)`, `tests (brains)`, `tests (invariants)` and `tests (slow)` all passed on `5d5c7a0`. In this session 18 test files (the nine brain tests included) passed before I stopped the duplicate local run once GitHub's had passed.
+  - **Replay hashes:** no game-key file changed (`engine.js`, `bot.js`, `brain.js`, `data.js`, `fields.js`, `watch.js`, `rng.js`, the lab's `play.js`, `order.js`, `plan.js`). My local `regress_engine.js <main board> 2 all` ran out of session time at line 258 of 264 on main's side, before this build's side started. GitHub's `version check and replay hashes` job (`regress_engine.js <board> 3`, every preset and the big formats) printed **all 28 lines identical** for `main` (`6792a4a`) and this build (`5d5c7a0`). `abilities.js` and `primer/` count as "other" board files, so it isn't a screen-only build and ran the 3-game form, not `all`. With the game key unchanged and the hashes equal, no release run should be due.
+
+    <details><summary>The 28 hashes (this build; main prints the same)</summary>
+
+    ```
+    match3       37397ef2bd3ed86b {"turn limit, more pull damage":1,"TKO":2,"KO":1,"turn limit, draw":1,"turn limit, fewer beings lost":1}
+    v1           7b25bca651c0cb31 {"turn limit, more pull damage":1,"TKO":2,"turn limit, fewer beings lost":1,"turn limit, draw":1,"KO":1}
+    v2           ddbe5fc437ff4e9d {"turn limit, more pull damage":2,"KO":2,"TKO":1,"turn limit, draw":1}
+    v3           26371927b53d4413 {"turn limit, fewer beings lost":1,"KO":2,"turn limit, draw":3}
+    v3.1         c71e4cd12fc984b0 {"turn limit, draw":3,"turn limit, fewer beings lost":2,"turn limit, more pull damage":1}
+    v3.2         f62a061d2c147d83 {"turn limit, fewer beings lost":3,"turn limit, draw":2,"turn limit, more pull damage":1}
+    v3.3         e6151bf463d6c9f8 {"turn limit, fewer beings lost":1,"KO":1,"turn limit, draw":3,"turn limit, more pull damage":1}
+    v3.4         ee6ce003ac760250 {"turn limit, fewer beings lost":2,"turn limit, more pull damage":1,"turn limit, draw":2,"KO":1}
+    v3.5         fca989aecfaf21c9 {"turn limit, fewer beings lost":1,"turn limit, more pull damage":1,"turn limit, draw":3,"KO":1}
+    v3.6         a6bf327b54f7d5a1 {"turn limit, fewer beings lost":1,"turn limit, more pull damage":1,"KO":2,"turn limit, draw":2}
+    v3.7         dd3c27d9dc9aafbb {"turn limit, fewer beings lost":3,"turn limit, more pull damage":1,"turn limit, draw":2}
+    v3.8         022a298c49a02540 {"turn limit, fewer beings lost":1,"turn limit, more pull damage":1,"KO":4}
+    v3.9         b3c2d4464b363ba0 {"turn limit, more pull damage":2,"turn limit, fewer beings lost":1,"KO":3}
+    v3.10        0ceb5d4324aabdfe {"turn limit, fewer beings lost":2,"KO":3,"turn limit, more pull damage":1}
+    v3.11        e15d49b1439a108e {"turn limit, fewer beings lost":3,"turn limit, more pull damage":1,"KO":2}
+    v3.12        0c2793601138bf16 {"KO":3,"turn limit, more pull damage":2,"turn limit, fewer beings lost":1}
+    v3.11 9v9 brain11    85ad3d7e7ec1c2ae {"KO":3}
+    v3.11 13v13 brain11  dc21fd7ecece7997 {"KO":2,"turn limit, more pull damage":1}
+    v3.12 9v9 brain11    f0cdbe07971aba2b {"KO":3}
+    v3.12 13v13 brain11  2b6e2cb3ce54e601 {"KO":3}
+    v3.11 9v9 brain12    5901725c37fb9839 {"KO":2,"turn limit, more pull damage":1}
+    v3.11 13v13 brain12  f8d014b884a03d21 {"KO":3}
+    v3.12 9v9 brain12    fddff0fcfaa86be3 {"KO":3}
+    v3.12 13v13 brain12  c3dc5092257b2135 {"turn limit, more pull damage":1,"turn limit, draw":1,"KO":1}
+    v3.11 9v9 brain13    5901725c37fb9839 {"KO":2,"turn limit, more pull damage":1}
+    v3.11 13v13 brain13  f8d014b884a03d21 {"KO":3}
+    v3.12 9v9 brain13    fddff0fcfaa86be3 {"KO":3}
+    v3.12 13v13 brain13  c54cf9489b1571bc {"KO":2,"turn limit, more pull damage":1}
+    ```
+
+    </details>
+- **Baseline table (rule changes only):** n/a, no rule change.
+- **Bot minimum (met / not met, with numbers):** n/a (the brief's own n/a): the lesson opponent is a script, the bot is unchanged.
+- **Primer (lessons added or changed, or none):** added chapter 1 lessons 4 to 10 (`ch1.stamina`, `ch1.command`, `ch1.brace`, `ch1.block`, `ch1.special`, `ch1.flag`, `ch1.hold`). Lessons 1 to 3 unchanged (same set-ups, same checks).
+- **Settings review (brain builds only):** n/a.
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - Lesson 7's done line doesn't fit its D14 win (F053-3).
+  - Lesson 1's opponent stays above the card on a phone (F053-4).
+  - After an opponent turn the field's turn tag reads "North plays" behind the sheet (the turn still belongs to North); 046's sheets show "South plays" the same way, as v12-10 draws it.
+- **Flags closed / opened:** closed F046-5 (lesson 5 has its own "Out of Command" missed line). Opened F053-1 to F053-4 (`flags/053.md`), all `ASK`.
+- **Pull request:** #162.
