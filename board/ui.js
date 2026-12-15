@@ -6,6 +6,7 @@
 (function (root) {
   "use strict";
   const E = typeof module !== "undefined" ? require("./engine.js") : root.GGEngine;
+  const AB = typeof module !== "undefined" ? require("./abilities.js") : root.GGAbilities;   // Brief 053: brace and special text
   const fmt = E.fmt;
 
   /** Engine text as the player reads it: units are counted in unit cap (UC), never the engine's old word (its own
@@ -171,22 +172,9 @@
   }
 
   // ---------- Specials (Brief 011) ----------
-  const times = (m) => (m === 2 ? "Twice" : m === 1 ? "A normal hit:" : `${fmt(m)} times`);
-  /** What a special does, worded from the rule set's numbers (Brief 011, 5e). */
-  function specialAbout(rs, kind) {
-    const n = (rs.specials && rs.specials[kind]) || {};
-    // Brief 041 (v3.12): aimed at any hex next to it (not a flag hex), as long as an enemy is in the arc
-    if (kind === "arcHit" && rs.switches && rs.switches.arcEmptyCentre) return `${n.mult === 1 ? "A normal hit" : `${times(n.mult)} a normal hit`} on every enemy in a 3-hex arc around any hex next to it (an enemy, an empty hex or one of yours, never a flag hex). Your units in the arc are never hit.`;
-    if (kind === "arcHit") return n.mult === 1 ? "A normal hit on every enemy in a 3-hex arc around its target." : `${times(n.mult)} a normal hit on every enemy in a 3-hex arc around its target.`;
-    if (kind === "pickOff") return `${times(n.mult)} a normal hit, ${fmt((n.lessPerFriend || 0) * 100)}% less for each friend next to the target (never below ${n.floor === 1 ? "a normal hit" : `${fmt(n.floor)} times a normal hit`}).`;
-    if (kind === "bullseye") return `${fmt(n.mult)} times a normal shot, ignoring Armor.`;
-    if (kind === "arrowStorm") return `${n.mult === 2 ? "Twice" : fmt(n.mult) + " times"} a normal shot. Dodge doesn't count.`;
-    if (kind === "skewer") return n.first === 1 && n.behind === 1 ? "A full hit on the enemy next to it and on the enemy behind that one." : `${fmt(n.first)} times a hit on the enemy next to it and ${fmt(n.behind)} times a hit on the enemy behind that one.`;
-    if (kind === "charge") return `Rides up to ${fmt(rs.game.chargeMaxHexes || 3)} hexes in a straight line, then strikes an enemy next to it: +${fmt(rs.game.chargePerHex || 0)} for each hex ridden, +${fmt(rs.game.chargeHeadOn || 0)} more head-on.`;
-    if (kind === "breakaway") return `Rides over up to ${fmt((rs.game.breakawayMaxTargets || 3) - 1)} enemies, hitting each once, then strikes a last one. A normal hit each.`;
-    if (kind === "javelin") return `Strikes ${fmt(n.minRange || 2)} or ${fmt(n.maxRange || 3)} hexes away in a straight line, ${n.mult === 2 ? "twice" : fmt(n.mult) + " times"} a normal hit. Over friends, never over enemies.`;
-    return "";
-  }
+  /** What a special does, worded from the rule set's numbers (Brief 011, 5e). The words live in abilities.js (Brief 053),
+      which the primer's lessons read too. */
+  const specialAbout = (rs, kind) => { const a = AB.special(rs, kind); return a ? a.text : ""; };
   /** The line under the Special list on every card. */
   const specialNote = (rs) => `Warm up one turn (${fmt(rs.game.warmupCost)} Stamina, no attack or brace), fire the next. No dice.`;
   /** The special's multiplier as the key shows it: "×2". */
@@ -331,7 +319,7 @@
     if (sw.cavalry && type === "Anti-Cavalry") trait.push({ name: "Against Cavalry", text: `A Cavalry unit's Armor counts ${g.cavArmorFactorVsAntiCav === 0.5 ? "half" : "×" + fmt(g.cavArmorFactorVsAntiCav)} against its attacks.` });   // Brief 012 (3.4)
     if (c.trait === "reach") trait.push({ name: "Reach", text: `Attacks 2 hexes away, for ${fmt(g.reachPenalty)} less. Can't reach past an enemy.` });
     // Class
-    const markText = sw.zoneHardStop ? "Enemies that step next to it stop." : "Enemies that step next to it stop, then may shift one hex.";
+    const markText = AB.markText(rs);
     if (c.armor > 0) klass.push({ name: `Armor ${fmt(c.armor)}`, text: `Takes ${fmt(c.armor)} off every hit.` });
     if (c.zone) klass.push({ name: "Mark", text: markText });
     if (c.slips) klass.push({ name: "Slips through zones", text: "Enemy Marks never stop it." });   // Brief 012 (6.9)
@@ -339,19 +327,15 @@
     if (c.dodge) klass.push({ name: "Dodge", text: sw.dodgeRoom ? "Dodges part of a hit, more with open ground around it." : `Takes 1 off for every ${fmt(g.dodgeDivisor)} Strength of a hit.` });
     if (c.evade && sw.evade) klass.push({ name: "Evade", text: "After attacking a unit next to it, may move away with the movement it has left." });
     // Unit
-    if (c.brace === "parry") unit.push({ name: "Parry", text: `When braced, hits back at ${sw.parryFirstOnly ? "the first melee attacker each turn" : "a melee attacker that hits it"}: ${+rs.parryPct > 0 ? `${fmt(rs.parryPct)}% of the attacker's Strength` : `${fmt(rs.parryDamage)} damage`}.` });
-    if (c.brace === "dodgeDouble") unit.push({ name: "Weave", text: "When braced, its Dodge doubles." });
-    if (c.brace === "zone") unit.push({ name: "Cover Fire", text: `When braced, projects Mark: ${markText.charAt(0).toLowerCase() + markText.slice(1)}` });
+    // Brief 053: a brace ability's name and line come from abilities.js; each keeps its old place in the list
+    const braceItem = c.brace ? AB.brace(rs, c.brace) : null, braceFirst = ["parry", "dodgeDouble", "zone"].includes(c.brace);
+    if (braceItem && braceFirst) unit.push(braceItem);
     if (c.trait === "ignoreArmor") unit.push({ name: "Pierce", text: `Its ${c.range > 1 ? "shots" : "attacks"} ignore Armor.` });
     if (c.reload) unit.push({ name: "Reload", text: "Can't attack on the turn after it attacks.", cost: true });
-    if (c.brace === "fullStamina") unit.push({ name: "Second Wind", text: "Its brace costs no Stamina next turn." });
-    if (c.brace === "spike") unit.push({ name: "Set Spear", text: `When braced, deals ${fmt(rs.spikeDamage)} to an enemy that steps next to it.` });
-    if (c.brace === "noSupport") unit.push({ name: "Fend", text: "When braced, attackers get no Support against it." });
-    // Brief 012 (6.11, 6.12): the Cavalry braces
-    if (c.brace === "trample") unit.push({ name: "Trample", text: `When braced, the first enemy to hit it in melee each turn takes ${fmt(g.trampleDamagePct || 0)}% of its Strength, then they swap hexes.` });
-    if (c.brace === "pursuit") unit.push({ name: "Pursuit", text: `When braced, an enemy stepping away from it takes ${fmt(g.pursuitDamagePct || 0)}% of its Strength and is Pursued: ${fmt(g.pursuitStamina || 0)} Stamina down next turn.` });
+    if (braceItem && !braceFirst) unit.push(braceItem);   // Second Wind, Set Spear, Fend, and the Cavalry braces (Brief 012)
     // Special (Brief 011): once a match, on rule sets with specials
-    const special = sw.specials && c.special ? [{ name: E.specialName(c.special), text: specialAbout(rs, c.special), special: c.special }] : [];
+    const sp = sw.specials && c.special ? AB.special(rs, c.special) : null;
+    const special = sp ? [{ name: sp.name, text: sp.text, special: c.special }] : [];
     return [
       { head: "Trait", sub: type, items: trait },
       { head: "Class", sub: cls, items: klass },
