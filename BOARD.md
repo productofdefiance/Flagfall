@@ -1,8 +1,7 @@
-STATUS · updated 15 Dec 2026, 4:46 am ET
+STATUS · updated 15 Dec 2026, 4:49 am ET
 
-NEEDS YOU · 2
+NEEDS YOU · 1
   1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/main/flags/049.md#:~:text=F049%2D3
-  2. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -11,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 15 jobs waiting, oldest 31 min · lab using 9 of 20
+  Queue: 8 jobs waiting, oldest 35 min · lab using 5 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -24,7 +23,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
 
 FLAGS (open, newest first)
   ! F049-3 · ASK · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. Release…
-  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. The lab treats any…
+    F047-2-2 · OPEN · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. The lab treats any…
     F047-2-1 · OPEN · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
     F044-3-1 · OPEN · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148)…

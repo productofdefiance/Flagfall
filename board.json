@@ -1,17 +1,12 @@
 {
- "updated": "2026-12-15T09:46:21.942Z",
- "board": "STATUS · updated 15 Dec 2026, 4:46 am ET\n\nNEEDS YOU · 2\n  1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/main/flags/049.md#:~:text=F049%2D3\n  2. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13\n  Building: 050 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)\n  Queue: 15 jobs waiting, oldest 31 min · lab using 9 of 20\n  release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec\n  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.03.00: stalls 26.0% Above · fairness 42.5% Below · bot speed 0.71 s Under\n  7v7 v4.03.00: stalls 15.1% Above · fairness 49.0% In zone · bot speed 1.3 s Under\n  9v9 v4.03.00: stalls 9.8% In zone · fairness 47.1% In zone · bot speed 1.9 s Under\n  13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under\n\nFLAGS (open, newest first)\n  ! F049-3 · ASK · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. Release…\n  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. The lab treats any…\n    F047-2-1 · OPEN · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F044-3-1 · OPEN · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148)…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    050 Banked evade · PR #157 · Draft · checks running · not reviewed\n  Ready to start\n    047-3 Night tooling\n  Waiting\n    none\n  Merged (last 3)\n    049 Turn limit · v4.04.00 · 15 Dec\n    046 Primer · v4.03.00 · 14 Dec\n    047-2 Night start backup · 14 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n    FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF Main v4.03.00 - · PR #150 (brief 049) explained and reviewed; F049-3 tested; full look and hit list; brief 047-3 · opened 15 Dec\n  Closed (last 5)\n    FF Main v4.02.00 - v4.03.00 · closed 15 Dec · briefs 044-3 and 047-2 written and merged; F047-2-1, F044-3-1 ruled yes (047-3…\n    FF Units v4.03.00 · closed 14 Dec · reclassified as a brainstorm; research stage 0, Late Bronze Age pilot to the…\n    FF UI v4.01.01 - v4.03.00 · closed\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n",
+ "updated": "2026-12-15T09:49:33.000Z",
+ "board": "STATUS · updated 15 Dec 2026, 4:49 am ET\n\nNEEDS YOU · 1\n  1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/main/flags/049.md#:~:text=F049%2D3\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13\n  Building: 050 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)\n  Queue: 8 jobs waiting, oldest 35 min · lab using 5 of 20\n  release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec\n  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.03.00: stalls 26.0% Above · fairness 42.5% Below · bot speed 0.71 s Under\n  7v7 v4.03.00: stalls 15.1% Above · fairness 49.0% In zone · bot speed 1.3 s Under\n  9v9 v4.03.00: stalls 9.8% In zone · fairness 47.1% In zone · bot speed 1.9 s Under\n  13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under\n\nFLAGS (open, newest first)\n  ! F049-3 · ASK · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. Release…\n    F047-2-2 · OPEN · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. The lab treats any…\n    F047-2-1 · OPEN · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F044-3-1 · OPEN · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148)…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    050 Banked evade · PR #157 · Draft · checks running · not reviewed\n  Ready to start\n    047-3 Night tooling\n  Waiting\n    none\n  Merged (last 3)\n    049 Turn limit · v4.04.00 · 15 Dec\n    046 Primer · v4.03.00 · 14 Dec\n    047-2 Night start backup · 14 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n    FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF Main v4.03.00 - · PR #150 (brief 049) explained and reviewed; F049-3 tested; full look and hit list; brief 047-3 · opened 15 Dec\n  Closed (last 5)\n    FF Main v4.02.00 - v4.03.00 · closed 15 Dec · briefs 044-3 and 047-2 written and merged; F047-2-1, F044-3-1 ruled yes (047-3…\n    FF Units v4.03.00 · closed 14 Dec · reclassified as a brainstorm; research stage 0, Late Bronze Age pilot to the…\n    FF UI v4.01.01 - v4.03.00 · closed\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 2",
+   "title": "NEEDS YOU · 1",
    "lines": [
     {
      "text": "1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/main/flags/049.md#:~:text=F049%2D3",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "2. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2",
      "indent": 1,
      "mark": "ask"
     },
@@ -46,7 +41,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 15 jobs waiting, oldest 31 min · lab using 9 of 20",
+     "text": "Queue: 8 jobs waiting, oldest 35 min · lab using 5 of 20",
      "indent": 1,
      "mark": null
     },
@@ -101,9 +96,9 @@
      "mark": "ask"
     },
     {
-     "text": "! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. The lab treats any…",
+     "text": "  F047-2-2 · OPEN · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. The lab treats any…",
      "indent": 1,
-     "mark": "ask"
+     "mark": null
     },
     {
      "text": "  F047-2-1 · OPEN · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines…",
@@ -289,7 +284,7 @@
   }
  },
  "schema": 2,
- "updatedText": "15 Dec 2026, 4:46 am ET",
+ "updatedText": "15 Dec 2026, 4:49 am ET",
  "main": {
   "game": "v4.04.00",
   "build": 42,
@@ -303,11 +298,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 15 jobs waiting, oldest 31 min · lab using 9 of 20",
+  "text": "Queue: 8 jobs waiting, oldest 35 min · lab using 5 of 20",
   "mark": "running",
-  "jobsWaiting": 15,
-  "oldestWaitMin": 31,
-  "labUsing": 9
+  "jobsWaiting": 8,
+  "oldestWaitMin": 35,
+  "labUsing": 5
  },
  "nightly": {
   "state": "missed",
@@ -412,11 +407,11 @@
   },
   {
    "name": "F047-2-2",
-   "status": "ASK",
+   "status": "OPEN",
    "date": "14 Dec",
    "issue": "A night start that arrives in the daytime still takes all 20 machines. The lab treats any run that follows the night checks as night, whatever the hour (capacity.js, the nightly chain). On 14 Dec the night checks started at 8:49 am ET and the queued lab runs behind them took every machine in the…",
    "issueFull": "A night start that arrives in the daytime still takes all 20 machines. The lab treats any run that follows the night checks as night, whatever the hour (capacity.js, the nightly chain). On 14 Dec the night checks started at 8:49 am ET and the queued lab runs behind them took every machine in the Editor's day. With starts this late (F047-2-1), that will be common. This build doesn't change capacity (the brief forbids it).",
-   "next": "Recommend: the nightly chain gets all 20 machines only inside the window (7 pm to 4 am ET). Outside it, it takes the daytime share like any other run. That's a one-line change in capacity.js plus its tests, for the next lab brief."
+   "next": "The Editor, 15 Dec: yes (the nightly chain takes all 20 machines only inside the window, 7 pm to 4 am ET; outside it, the daytime share). Goes into lab brief 047-3 (brief/047-3-night-tooling). Original recommendation: Recommend: the nightly chain gets all 20 machines only inside the window (7 pm to 4 am ET). Outside it, it takes the daytime share like any other run. That's a one-line change in capacity.js plus its tests, for the next lab brief."
   },
   {
    "name": "F047-2-1",
@@ -14851,7 +14846,7 @@
   "latestStretchRuns": 2
  },
  "needsYou": {
-  "count": 2,
+  "count": 1,
   "rows": [
    {
     "kind": "ask",
@@ -14863,17 +14858,6 @@
      "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/049.md#:~:text=F049%2D3"
     },
     "flag": "F049-3"
-   },
-   {
-    "kind": "ask",
-    "pill": "Needs an answer",
-    "title": "F047-2-2 · 14 Dec",
-    "body": "A night start that arrives in the daytime still takes all 20 machines.",
-    "action": {
-     "text": "Read the flag",
-     "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2"
-    },
-    "flag": "F047-2-2"
    }
   ],
   "last": {
@@ -15004,6 +14988,13 @@
  ],
  "openFlags": [
   {
+   "name": "F047-2-2",
+   "status": "OPEN",
+   "date": "14 Dec",
+   "issue": "A night start that arrives in the daytime still takes all 20 machines.",
+   "href": "https://github.com/productofdefiance/Flagfall/blob/docs/flags-047-2-044-3/flags/047-2.md#:~:text=F047%2D2%2D2"
+  },
+  {
    "name": "F047-2-1",
    "status": "OPEN",
    "date": "14 Dec",
@@ -15039,11 +15030,11 @@
    "href": "https://github.com/productofdefiance/Flagfall/blob/main/FLAGS.md#:~:text=F40"
   }
  ],
- "openFlagsCount": 5,
+ "openFlagsCount": 6,
  "openFlagsMore": 0,
  "tiles": {
   "building": 1,
-  "flagsAsk": 2,
+  "flagsAsk": 1,
   "flagsNewest": "F049-3",
   "flagsMoreAsk": 0,
   "flagsMoreOpen": 0
