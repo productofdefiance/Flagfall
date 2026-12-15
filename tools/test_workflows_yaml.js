@@ -38,10 +38,24 @@ check("a file without jobs fails", problem("name: t\non: push\n") !== null);
 const dir = path.resolve(process.argv[2] || path.join(__dirname, "..", ".github", "workflows"));
 const files = fs.readdirSync(dir).filter((f) => /\.ya?ml$/.test(f)).sort();
 check(`workflow files found in ${path.relative(process.cwd(), dir) || "."}`, files.length > 0);
+/** A workflow's triggers, whatever form `on:` takes (a word, a list or a mapping). */
+function triggers(text) {
+  let on;
+  try { on = (yaml.load(text, { json: false }) || {}).on; } catch (e) { return []; }
+  if (typeof on === "string") return [on];
+  if (Array.isArray(on)) return on.map(String);
+  return on && typeof on === "object" ? Object.keys(on) : [];
+}
+const TARGET_WHY = "GitHub blocks pull_request_target by default on public repositories since 2 Dec 2026, so the run " +
+  "fails at startup (Brief 047-4, found 15 Dec). Use pull_request, and keep its guard on main's copy (ref: main).";
+check("a workflow on pull_request_target is caught (the check's own guard)", triggers("on:\n  pull_request_target:\njobs: {}\n").includes("pull_request_target") && triggers("on: [push, pull_request_target]\njobs: {}\n").includes("pull_request_target"));
+
 for (const f of files) {
-  const p = problem(fs.readFileSync(path.join(dir, f), "utf8"));
+  const text = fs.readFileSync(path.join(dir, f), "utf8");
+  const p = problem(text);
   check(`${f} parses`, p === null, p && `${f}: ${p}`);
+  check(`${f} doesn't use pull_request_target (Brief 047-4)`, !triggers(text).includes("pull_request_target"), `${f}: ${TARGET_WHY}`);
 }
 
-console.log(fails ? `\n${fails} check(s) failed` : "\nAll workflow files parse");
+console.log(fails ? `\n${fails} check(s) failed` : "\nAll workflow files parse, none on pull_request_target");
 process.exit(fails ? 1 : 0);

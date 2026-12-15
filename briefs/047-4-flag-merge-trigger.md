@@ -41,12 +41,14 @@ The run of this pull request's own `flags merge themselves` workflow: it now run
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results:**
-- **This pull request's own run of the workflow:**
+- **What's in:** `.github/workflows/flag-automerge.yml` back on `pull_request` (same types, `branches: [main]`), with the comment the brief asked for. Nothing else in the file changed. `sims/status/test_flag_guard.js` now expects `pull_request`. `tools/test_workflows_yaml.js` fails any workflow whose parsed `on:` includes `pull_request_target` (a word, list or mapping), with the reason in the message; it reads triggers, not text, so the comment's mention of the name doesn't trip it.
+- **Anything beyond the brief, and why:** the brief named only line 30 of `test_flag_guard.js`, but line 34 also had to change: it asserted the opposite ("no plain pull_request event, Brief 047") and would have failed. It now checks the workflow has no `pull_request_target`.
+- **Checks run and results:** `test_flag_guard.js` all pass; `test_workflows_yaml.js` all pass (8 files, none on `pull_request_target`), and its new check fails on main's copy of `flag-automerge.yml` with the reason; `test_tools.js` passes; `check-release.js` against main passes. No game file changed, so no replay hashes, engine checks or simulations were run (tooling only, per Process).
+- **This pull request's own run of the workflow:** RUN_PENDING
+- **What the 047 trade-off costs now:** a pull request that edits `flag-automerge.yml` runs its own edited copy, with `contents: write`, `pull-requests: write` and the `LAB_TOKEN` secret available to it. Anyone who can push a branch to this repository can do that: today the Editor and the Claude sessions working for them. Forks can't: GitHub gives a fork's `pull_request` run no secrets and a read-only token, and the job's `if:` skips forks anyway. What still stands in the way of a bad merge: an edited copy can turn on auto-merge for anything, but GitHub still merges only when the required checks (`checks`, `waits-on`) pass, and those run from their own workflow files. The real exposure is the key, not the merge: an edited copy could read `LAB_TOKEN`, which can push. That was already true for every other `pull_request` workflow here that uses secrets, so this restores the pre-047 position rather than opening a new hole.
+- **Other restricted triggers in `.github/workflows/`:** none. Grep finds no other `pull_request_target`. `lab.yml` uses `workflow_run`, which GitHub hasn't restricted: its night runs on 10 to 13 Dec succeeded and 14 Dec's was cancelled, none `startup_failure`.
 - **Bot minimum:** n/a
 - **Primer:** none
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+- **Known gaps:** the brief's premise (GitHub's 2 Dec default) is taken from the brief and the run annotation; I confirmed only the effect: every run since 13 Dec 13:16 UTC ended `startup_failure`.
+- **Flags closed / opened:** none.
+- **Pull request:** PR_PENDING (branch `claude/trusting-fermi-f6htcu`)
