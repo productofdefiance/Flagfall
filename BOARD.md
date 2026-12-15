@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 6:03 am ET
+STATUS · updated 15 Dec 2026, 6:07 am ET
 
 NEEDS YOU · 2
   1. Review 047-3 Night tooling · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/160/
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 10 jobs waiting, oldest 109 min · lab using 6 of 20
+  Queue: 10 jobs waiting, oldest 112 min · lab using 6 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -45,11 +45,10 @@ BUILDS
 CHATS
   Open
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
-    FF Main v4.03.00 - · PR #150 (brief 049) explained and reviewed; F049-3 tested; full look and hit list; brief 047-3 · opened 15 Dec
     FF UI v4.04.00 - · scoreboard circles in two rows; a stray tap never ends an Evade (options to draw) · opened 15 Dec
   Closed (last 5)
+    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…
     FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…
     FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…
     FF Rules v4.02.00 - v4.04.00 · closed 15 Dec · brief 049 written and amended (merged 15 Dec as v4.04.00); format lab night 1…
     FF Lab v4.01.00 - v4.01.01 · closed 15 Dec · 044 reviewed (merged); 045 app split briefed, built and reviewed (merged 13…
-    FF UI+Lab v4.00.01 - v4.01.00 · closed 15 Dec · status page approved (Approved UI v11); brief 044 built and merged (#131); 15…
