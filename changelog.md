@@ -45,6 +45,20 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 42 — Brief 047-3 · Night tooling (2026-12-15)
+
+The night now starts on time on any evening with some activity, a night that starts late no longer takes every machine in the Editor's day, and a results delivery stuck on an old failure of main fixes itself. No game file changed: every match plays and replays exactly as before.
+
+**What the Editor will notice**
+- In the Actions tab, a night-checks run "started by hand" soon after 7 pm ET on evenings with a push or pull request change: the status board started it because GitHub's own schedule was late. The scheduled starts that follow show as cancelled (they stood down). Off switch: `boardStartsNight` in `sims/lab/capacity.json`.
+- A night that GitHub starts late (after 4 am ET) no longer takes all 20 machines: the lab runs behind it take the daytime share, like any daytime run.
+- A results pull request whose checks failed only because of main's own tests gets main merged in and its checks restarted by "results refresh" within the hour, instead of waiting for someone to close and reopen it.
+
+**Under the hood**
+- New `sims/lab/night_start.js` and a step in `status-board.yml` (its `actions` permission goes from read to write); "tonight" is `night_once.js`'s.
+- `capacity.js`: the nightly chain takes the night share only inside the window.
+- `refresh.sh`: a `lab/*` delivery behind main with no conflict and a failed latest `checks` run is merged with main, pushed, its checks restarted and auto-merge turned on again.
+
 ## v4.04.00 · Build 42 — Brief 049 · Turn-limit order (2026-12-15)
 
 **What the Editor will notice**
