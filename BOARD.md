@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 6:15 am ET
+STATUS · updated 15 Dec 2026, 6:16 am ET
 
 NEEDS YOU · 2
   1. Main is broken · v4.04.00's release run was cancelled before filing its results. · https://github.com/productofdefiance/Flagfall/actions/runs/49525931083
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 7 jobs waiting, oldest 121 min · lab using 6 of 20
+  Queue: 10 jobs waiting, oldest 122 min · lab using 6 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -45,6 +45,7 @@ CHATS
   Open
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
     FF UI v4.04.00 - · scoreboard circles in two rows; a stray tap never ends an Evade (options to draw) · opened 15 Dec
+    FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec
   Closed (last 5)
     FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…
     FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…
