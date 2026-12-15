@@ -1,4 +1,4 @@
-STATUS · updated 14 Dec 2026, 9:13 pm ET
+STATUS · updated 14 Dec 2026, 9:14 pm ET
 
 NEEDS YOU · 4
   1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/claude/charming-albattani-tl50cq/flags/049.md#:~:text=F049%2D3
@@ -13,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: 1 job waiting, oldest 0 min
+  Queue: clear
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
