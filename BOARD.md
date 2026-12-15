@@ -1,16 +1,18 @@
-STATUS · updated 15 Dec 2026, 6:08 am ET
+STATUS · updated 15 Dec 2026, 6:15 am ET
 
-NEEDS YOU · 1
-  1. F047-3-1 · 15 Dec · Not yet proven: does the lab follow a night started by the board? · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-3.md#:~:text=F047%2D3%2D1
+NEEDS YOU · 2
+  1. Main is broken · v4.04.00's release run was cancelled before filing its results. · https://github.com/productofdefiance/Flagfall/actions/runs/49525931083
+  2. F047-3-1 · 15 Dec · Not yet proven: does the lab follow a night started by the board? · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-3.md#:~:text=F047%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13
-  Building: 047-4 → none · no version; 050 → YY · would be v4.05.00 if merged next
+  ! main broken since v4.04.00 (release run cancelled)
+  Building: 050 → YY · would be v4.05.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 9 jobs waiting, oldest 114 min · lab using 5 of 20
+  Queue: 7 jobs waiting, oldest 121 min · lab using 6 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -29,16 +31,15 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    047-4 Flag merge trigger · PR #158 · Ready · checks running · not reviewed
-    050 Banked evade · PR #157 · Draft · checks running · not reviewed
+    050 Banked evade · PR #157 · Draft · checks fail · not reviewed
   Ready to start
     none
   Waiting
     none
   Merged (last 3)
+    047-4 Flag merge trigger · 15 Dec
     047-3 Night tooling · 15 Dec
     049 Turn limit · v4.04.00 · 15 Dec
-    046 Primer · v4.03.00 · 14 Dec
 
 CHATS
   Open
