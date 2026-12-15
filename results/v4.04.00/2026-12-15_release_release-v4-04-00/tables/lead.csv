@@ -1,0 +1,5 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+5v5,1000,58,N:32 S:26,108,516,91,S:42 N:49
+7v7,1000,35,N:22 S:13,65,344,71,N:41 S:30
+9v9,1000,72,S:34 N:38,160,577,77,S:43 N:34
+13v13,1000,111,N:54 S:57,275,706,29,S:19 N:10
