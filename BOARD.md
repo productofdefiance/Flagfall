@@ -1,9 +1,10 @@
-STATUS · updated 15 Dec 2026, 1:08 pm ET
+STATUS · updated 15 Dec 2026, 1:50 pm ET
 
-NEEDS YOU · 3
-  1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/claude/amazing-brown-1ghtd2/flags/052.md#:~:text=F052%2D2
-  2. F050-2 · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D2
-  3. F050-1 · 15 Dec · Lock v3.14 (banked Evade)? · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D1
+NEEDS YOU · 4
+  1. Review 052 Primer 2 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/163/
+  2. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/claude/amazing-brown-1ghtd2/flags/052.md#:~:text=F052%2D2
+  3. F050-2 · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D2
+  4. F050-1 · 15 Dec · Lock v3.14 (banked Evade)? · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: clear
   screen v4.04.00+pr159 · 5v5 29.0% · 7v7 7.0% on the turn limit · 15 Dec
   release v4.04.00 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec
   study v4.03.00+049 · 5v5 25.4% · 7v7 15.9% on the turn limit · 14 Dec
@@ -28,17 +29,17 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under
 
 FLAGS (open, newest first)
-  ! F052-2 · ASK · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. For a…
-  ! F050-2 · ASK · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. (a) Light…
+  ! F052-2 · ASK · 15 Dec · Screen-only builds run an hour of replay games that cannot…
+  ! F050-2 · ASK · 15 Dec · Missing brain setting: Brain 14 holds Evades it should…
   ! F050-1 · ASK · 15 Dec · Lock v3.14 (banked Evade)? Stage A (200 games a line…
-    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…
+    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
 
 BUILDS
   Building
-    050 Banked evade · PR #157 · Draft · checks running · not reviewed
-    052 Primer 2 · PR #163 · Draft · checks running · not reviewed
+    050 Banked evade · PR #157 · Draft · checks fail · not reviewed
+    052 Primer 2 · PR #163 · Ready · checks pass · not reviewed
     053 Primer 2 · PR #162 · Ready · checks pass · reviewed: hold
   Ready to start
     none
