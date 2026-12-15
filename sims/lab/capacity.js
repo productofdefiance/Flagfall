@@ -40,11 +40,15 @@ function decide(o, S) {
     b.labRuns ? `${b.labRuns} other lab ${b.labRuns === 1 ? "run" : "runs"}` : null,
     b.recentPushes ? `${b.recentPushes} pull ${b.recentPushes === 1 ? "request" : "requests"} pushed in ${S.recentPushMinutes} min` : null
   ].filter(Boolean).join(", ");
+  // Brief 047-3 (F047-2-2): the nightly chain takes all of N only inside the window. GitHub often starts the night hours
+  // late; a chain that arrives in the daytime takes the daytime share like any run. The share is chosen once, at the
+  // start, so a run that started inside the window keeps it.
+  const day = nightChain ? "Day (the nightly chain, started late)" : "Day";
   if (rush) { share = N; mode = "rush"; why = "Rush"; }
-  else if (nightChain || isNight(o.now, S)) { share = N; mode = "night"; why = nightChain ? "Night (the nightly chain)" : "Night"; }
-  else if (!isBusy) { share = N - S.reserveForChecks; mode = "quiet"; why = "Day, quiet"; }
-  else if (big) { share = Math.floor(N * S.bigBusyShare); mode = "busy-big"; why = `Day, busy, big run (${busyWhy})`; }
-  else { share = Math.floor(N * S.busyShare); mode = "busy"; why = `Day, busy (${busyWhy})`; }
+  else if (isNight(o.now, S)) { share = N; mode = "night"; why = nightChain ? "Night (the nightly chain)" : "Night"; }
+  else if (!isBusy) { share = N - S.reserveForChecks; mode = "quiet"; why = `${day}, quiet`; }
+  else if (big) { share = Math.floor(N * S.bigBusyShare); mode = "busy-big"; why = `${day}, busy, big run (${busyWhy})`; }
+  else { share = Math.floor(N * S.busyShare); mode = "busy"; why = `${day}, busy (${busyWhy})`; }
   share = Math.max(S.minimum, Math.min(N, share));
   // Big daytime runs play in waves, so the next wave's share is chosen afresh. Night, rush and small runs: one go.
   const waves = big && (mode === "quiet" || mode === "busy-big" || mode === "busy") ? 2 : 1;

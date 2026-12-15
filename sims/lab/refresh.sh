@@ -3,6 +3,8 @@
 # For every open pull request from a lab/* branch: merge main into it. If the only conflicts are results/INDEX.md and
 # results/index.csv, rebuild both from the run folders (sims/lab/index.js --rebuild), commit, push, restart its checks and
 # keep auto-merge on. Any other conflict, or a change outside results/ and studies/: leave it and warn.
+# Brief 047-3 (F044-3-1): one behind main with no conflict is left alone, unless its latest `checks` run failed: then
+# main is merged in, pushed, its checks restarted and auto-merge turned on again, as for a conflict.
 # Brief 027 (F024-2): with the Editor's key the push itself restarts the pull request's checks, so they are only
 # started from here when the workflow's own token is in use (lab_key.sh).
 # Needs GH_TOKEN and a full clone (fetch-depth 0).
@@ -18,10 +20,26 @@ while read -r num branch; do
   git fetch -q origin "$branch"
   git checkout -q -B "$branch" "origin/$branch"
   if git merge-base --is-ancestor origin/main HEAD; then echo "up to date with main"; continue; fi
-  if git merge -q --no-edit origin/main >/dev/null 2>&1; then
-    # merged without a conflict: GitHub can merge it too, so leave it as it is (no push, no rerun of the checks)
-    git merge --abort 2>/dev/null || git reset -q --hard "origin/$branch"
-    echo "behind main but no conflict: left as it is"; continue
+  if git merge -q --no-edit -m "Merge main into lab results (Brief 047-3: its checks had failed)" origin/main >/dev/null 2>&1; then
+    # Merged without a conflict: GitHub can merge it too, so normally leave it as it is (no push, no rerun of the checks).
+    # Brief 047-3 (F044-3-1): unless its latest `checks` run failed. A failure on main's own tests (as #148) gets no new
+    # run after main is fixed, so bring main in and restart them. Once merged, the branch is up to date with main, so
+    # this happens once per move of main: a delivery that really fails can't loop.
+    checks=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/checks.yml/runs?head_sha=$(git rev-parse "origin/$branch")&per_page=1" \
+      --jq '.workflow_runs[0].conclusion // ""' 2>/dev/null || echo unknown)
+    if [ "$checks" != failure ] && [ "$checks" != timed_out ]; then
+      git reset -q --hard "origin/$branch"
+      echo "behind main but no conflict (checks: ${checks:-running or none}): left as it is"; continue
+    fi
+    outside=$(git diff --name-only origin/main HEAD | grep -v -E '^(results|studies)/' || true)
+    if [ -n "$outside" ]; then
+      echo "::warning::#$num would differ from main outside results/ and studies/; left for a person: $outside"
+      git reset -q --hard "origin/$branch"; continue
+    fi
+    git push -q origin "HEAD:$branch"
+    start_checks_unless_key "$branch"
+    gh pr merge "$num" --auto --squash --delete-branch || echo "::warning::Could not turn on auto-merge for #$num."
+    echo "refreshed #$num (behind main, its checks had failed: main merged in, checks restarted)"; continue
   fi
   conflicts=$(git diff --name-only --diff-filter=U)
   others=$(echo "$conflicts" | grep -v -E '^results/(INDEX\.md|index\.csv)$' || true)
