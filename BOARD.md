@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 4:44 am ET
+STATUS · updated 15 Dec 2026, 4:46 am ET
 
 NEEDS YOU · 2
   1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/main/flags/049.md#:~:text=F049%2D3
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 5 jobs waiting, oldest 30 min · lab using 5 of 20
+  Queue: 15 jobs waiting, oldest 31 min · lab using 9 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -35,7 +35,7 @@ BUILDS
   Building
     050 Banked evade · PR #157 · Draft · checks running · not reviewed
   Ready to start
-    none
+    047-3 Night tooling
   Waiting
     none
   Merged (last 3)
