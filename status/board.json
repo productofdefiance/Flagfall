@@ -1,17 +1,12 @@
 {
- "updated": "2026-12-15T11:07:55.074Z",
- "board": "STATUS · updated 15 Dec 2026, 6:07 am ET\n\nNEEDS YOU · 2\n  1. Review 047-3 Night tooling · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/160/\n  2. F047-3-1 · 15 Dec · Not yet proven: does the lab follow a night started by the board? · https://github.com/productofdefiance/Flagfall/blob/claude/busy-babbage-lhrzxz/flags/047-3.md#:~:text=F047%2D3%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13\n  Building: 047-3 → none · no version; 047-4 → none · no version; 050 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)\n  Queue: 11 jobs waiting, oldest 113 min · lab using 6 of 20\n  release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec\n  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.03.00: stalls 26.0% Above · fairness 42.5% Below · bot speed 0.71 s Under\n  7v7 v4.03.00: stalls 15.1% Above · fairness 49.0% In zone · bot speed 1.3 s Under\n  9v9 v4.03.00: stalls 9.8% In zone · fairness 47.1% In zone · bot speed 1.9 s Under\n  13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under\n\nFLAGS (open, newest first)\n  ! F047-3-1 · ASK · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    047-3 Night tooling · PR #160 · Ready · checks pass · not reviewed\n    047-4 Flag merge trigger · PR #158 · Ready · checks running · not reviewed\n    050 Banked evade · PR #157 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    049 Turn limit · v4.04.00 · 15 Dec\n    046 Primer · v4.03.00 · 14 Dec\n    047-2 Night start backup · 14 Dec\n\nCHATS\n  Open\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF UI v4.04.00 - · scoreboard circles in two rows; a stray tap never ends an Evade (options to draw) · opened 15 Dec\n  Closed (last 5)\n    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…\n    FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…\n    FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…\n    FF Rules v4.02.00 - v4.04.00 · closed 15 Dec · brief 049 written and amended (merged 15 Dec as v4.04.00); format lab night 1…\n    FF Lab v4.01.00 - v4.01.01 · closed 15 Dec · 044 reviewed (merged); 045 app split briefed, built and reviewed (merged 13…\n",
+ "updated": "2026-12-15T11:08:49.641Z",
+ "board": "STATUS · updated 15 Dec 2026, 6:08 am ET\n\nNEEDS YOU · 1\n  1. F047-3-1 · 15 Dec · Not yet proven: does the lab follow a night started by the board? · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-3.md#:~:text=F047%2D3%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13\n  Building: 047-4 → none · no version; 050 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)\n  Queue: 9 jobs waiting, oldest 114 min · lab using 5 of 20\n  release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec\n  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.03.00: stalls 26.0% Above · fairness 42.5% Below · bot speed 0.71 s Under\n  7v7 v4.03.00: stalls 15.1% Above · fairness 49.0% In zone · bot speed 1.3 s Under\n  9v9 v4.03.00: stalls 9.8% In zone · fairness 47.1% In zone · bot speed 1.9 s Under\n  13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under\n\nFLAGS (open, newest first)\n  ! F047-3-1 · ASK · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    047-4 Flag merge trigger · PR #158 · Ready · checks running · not reviewed\n    050 Banked evade · PR #157 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    047-3 Night tooling · 15 Dec\n    049 Turn limit · v4.04.00 · 15 Dec\n    046 Primer · v4.03.00 · 14 Dec\n\nCHATS\n  Open\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF UI v4.04.00 - · scoreboard circles in two rows; a stray tap never ends an Evade (options to draw) · opened 15 Dec\n  Closed (last 5)\n    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…\n    FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…\n    FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…\n    FF Rules v4.02.00 - v4.04.00 · closed 15 Dec · brief 049 written and amended (merged 15 Dec as v4.04.00); format lab night 1…\n    FF Lab v4.01.00 - v4.01.01 · closed 15 Dec · 044 reviewed (merged); 045 app split briefed, built and reviewed (merged 13…\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 2",
+   "title": "NEEDS YOU · 1",
    "lines": [
     {
-     "text": "1. Review 047-3 Night tooling · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/160/",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "2. F047-3-1 · 15 Dec · Not yet proven: does the lab follow a night started by the board? · https://github.com/productofdefiance/Flagfall/blob/claude/busy-babbage-lhrzxz/flags/047-3.md#:~:text=F047%2D3%2D1",
+     "text": "1. F047-3-1 · 15 Dec · Not yet proven: does the lab follow a night started by the board? · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-3.md#:~:text=F047%2D3%2D1",
      "indent": 1,
      "mark": "ask"
     },
@@ -31,7 +26,7 @@
      "mark": null
     },
     {
-     "text": "Building: 047-3 → none · no version; 047-4 → none · no version; 050 → YY · would be v4.05.00 if merged next",
+     "text": "Building: 047-4 → none · no version; 050 → YY · would be v4.05.00 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -46,7 +41,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 11 jobs waiting, oldest 113 min · lab using 6 of 20",
+     "text": "Queue: 9 jobs waiting, oldest 114 min · lab using 5 of 20",
      "indent": 1,
      "mark": null
     },
@@ -126,11 +121,6 @@
      "mark": null
     },
     {
-     "text": "047-3 Night tooling · PR #160 · Ready · checks pass · not reviewed",
-     "indent": 2,
-     "mark": null
-    },
-    {
      "text": "047-4 Flag merge trigger · PR #158 · Ready · checks running · not reviewed",
      "indent": 2,
      "mark": null
@@ -166,17 +156,17 @@
      "mark": null
     },
     {
+     "text": "047-3 Night tooling · 15 Dec",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "049 Turn limit · v4.04.00 · 15 Dec",
      "indent": 2,
      "mark": null
     },
     {
      "text": "046 Primer · v4.03.00 · 14 Dec",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "047-2 Night start backup · 14 Dec",
      "indent": 2,
      "mark": null
     }
@@ -265,7 +255,7 @@
   }
  },
  "schema": 2,
- "updatedText": "15 Dec 2026, 6:07 am ET",
+ "updatedText": "15 Dec 2026, 6:08 am ET",
  "main": {
   "game": "v4.04.00",
   "build": 42,
@@ -279,11 +269,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 11 jobs waiting, oldest 113 min · lab using 6 of 20",
+  "text": "Queue: 9 jobs waiting, oldest 114 min · lab using 5 of 20",
   "mark": "heads",
-  "jobsWaiting": 11,
-  "oldestWaitMin": 113,
-  "labUsing": 6
+  "jobsWaiting": 9,
+  "oldestWaitMin": 114,
+  "labUsing": 5
  },
  "nightly": {
   "state": "missed",
@@ -292,23 +282,6 @@
  },
  "builds": {
   "building": [
-   {
-    "brief": "047-3",
-    "name": "Night tooling",
-    "pr": 160,
-    "draft": false,
-    "checks": "pass",
-    "review": null,
-    "sync": null,
-    "release": null,
-    "state": "review",
-    "version": null,
-    "next": null,
-    "waitsOn": null,
-    "size": "none",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/160/",
-    "inNeeds": true
-   },
    {
     "brief": "047-4",
     "name": "Flag merge trigger",
@@ -347,6 +320,13 @@
   "waiting": [],
   "merged": [
    {
+    "brief": "047-3",
+    "name": "Night tooling",
+    "pr": 160,
+    "version": null,
+    "date": "15 Dec"
+   },
+   {
     "brief": "049",
     "name": "Turn limit",
     "pr": 150,
@@ -358,13 +338,6 @@
     "name": "Primer",
     "pr": 153,
     "version": "v4.03.00",
-    "date": "14 Dec"
-   },
-   {
-    "brief": "047-2",
-    "name": "Night start backup",
-    "pr": 152,
-    "version": null,
     "date": "14 Dec"
    }
   ],
@@ -14805,19 +14778,8 @@
   "latestStretchRuns": 2
  },
  "needsYou": {
-  "count": 2,
+  "count": 1,
   "rows": [
-   {
-    "kind": "review",
-    "pill": "Review",
-    "title": "Review 047-3 Night tooling",
-    "body": "Your move: play it, then type “review” in a design chat.",
-    "action": {
-     "text": "Play this build",
-     "href": "https://productofdefiance.github.io/Flagfall/pr/160/"
-    },
-    "pr": 160
-   },
    {
     "kind": "ask",
     "pill": "Needs an answer",
@@ -14825,7 +14787,7 @@
     "body": "Not yet proven: does the lab follow a night started by the board?",
     "action": {
      "text": "Read the flag",
-     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/busy-babbage-lhrzxz/flags/047-3.md#:~:text=F047%2D3%2D1"
+     "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/047-3.md#:~:text=F047%2D3%2D1"
     },
     "flag": "F047-3-1"
    }
@@ -14982,7 +14944,7 @@
  "openFlagsCount": 3,
  "openFlagsMore": 0,
  "tiles": {
-  "building": 3,
+  "building": 2,
   "flagsAsk": 1,
   "flagsNewest": "F047-3-1",
   "flagsMoreAsk": 0,
