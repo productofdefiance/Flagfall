@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 4:25 am ET
+STATUS · updated 15 Dec 2026, 4:42 am ET
 
 NEEDS YOU · 2
   1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/main/flags/049.md#:~:text=F049%2D3
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 9 jobs waiting, oldest 11 min · lab using 5 of 20
+  Queue: 6 jobs waiting, oldest 28 min · lab using 5 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -50,6 +50,7 @@ CHATS
     FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec
     FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
+    FF Main v4.03.00 - · PR #150 (brief 049) explained and reviewed; F049-3 tested; full look and hit list; brief 047-3 · opened 15 Dec
   Closed (last 5)
     FF Main v4.02.00 - v4.03.00 · closed 15 Dec · briefs 044-3 and 047-2 written and merged; F047-2-1, F044-3-1 ruled yes (047-3…
     FF Units v4.03.00 · closed 14 Dec · reclassified as a brainstorm; research stage 0, Late Bronze Age pilot to the…
