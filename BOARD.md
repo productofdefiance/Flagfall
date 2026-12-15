@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 5:43 am ET
+STATUS · updated 15 Dec 2026, 5:51 am ET
 
 NEEDS YOU · 1
   1. F047-3-1 · 15 Dec · Not yet proven: does the lab follow a night started by the board? · https://github.com/productofdefiance/Flagfall/blob/claude/busy-babbage-lhrzxz/flags/047-3.md#:~:text=F047%2D3%2D1
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 19 jobs waiting, oldest 89 min · lab using 8 of 20
+  Queue: 10 jobs waiting, oldest 97 min · lab using 6 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
