@@ -1,0 +1,1340 @@
+{
+ "id": "2026-12-15_screen_banked-evade-stage-a",
+ "kind": "screen",
+ "version": "v4.04.00+050",
+ "build": null,
+ "commit": "a2aa0f2076f837ba2b2e63f6d8c22d06317a867c",
+ "brief": "050",
+ "question": "Brief 050 Stage A (screen, 200 games a line, v3.14, the same deals for every line of a matchup group and format, Brain 14 both sides unless named): (a) all Light against all Heavy (9v9 and 13v13 with Light and Heavy Cavalry): old (bankEvade off = v3.13), new, brake (evadeWaitSupport off), new with holdEvade 2 on the Light side, new with holdEvade 0 on the Light side (settings review); (b) about two thirds Light against the format's default lineup: old, new, brake; (c) the default mirror: old, new; Brain 14 against Brain 13 head to head on v3.14, default lineups. Brain A is the Light (or Light-leaning) side. A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brief050",
+  "v3.14",
+  "brain14",
+  "banked-evade",
+  "stage-a"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-15T11:26:27.000Z",
+ "finished": "2026-12-15T17:06:48.800Z",
+ "games": 8800,
+ "seed_from": "tests/rng.js lab:banked-evade:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "a-old-5",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-5",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "a-new-5",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-5"
+   },
+   {
+    "name": "a-brake-5",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-5",
+    "set": {
+     "switches.evadeWaitSupport": false
+    }
+   },
+   {
+    "name": "a-hold2-5",
+    "a": "brain14:holdEvade=2",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-5"
+   },
+   {
+    "name": "a-hold0-5",
+    "a": "brain14:holdEvade=0",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-5"
+   },
+   {
+    "name": "b-old-5",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LR",
+     "HM",
+     "HA"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HA",
+     "LM",
+     "LR"
+    ],
+    "games": 200,
+    "seed_as": "b-5",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "b-new-5",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LR",
+     "HM",
+     "HA"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HA",
+     "LM",
+     "LR"
+    ],
+    "games": 200,
+    "seed_as": "b-5"
+   },
+   {
+    "name": "b-brake-5",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LR",
+     "HM",
+     "HA"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HA",
+     "LM",
+     "LR"
+    ],
+    "games": 200,
+    "seed_as": "b-5",
+    "set": {
+     "switches.evadeWaitSupport": false
+    }
+   },
+   {
+    "name": "c-old-5",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "lineup_a": [
+     "HM",
+     "HM",
+     "HA",
+     "LM",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HA",
+     "LM",
+     "LR"
+    ],
+    "games": 200,
+    "seed_as": "c-5",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "c-new-5",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "lineup_a": [
+     "HM",
+     "HM",
+     "HA",
+     "LM",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HA",
+     "LM",
+     "LR"
+    ],
+    "games": 200,
+    "seed_as": "c-5"
+   },
+   {
+    "name": "h2h-5",
+    "a": "brain14",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "lineup_a": [
+     "HM",
+     "HM",
+     "HA",
+     "LM",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HA",
+     "LM",
+     "LR"
+    ],
+    "games": 200,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "a-old-7",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "std7",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-7",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "a-new-7",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "std7",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-7"
+   },
+   {
+    "name": "a-brake-7",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "std7",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-7",
+    "set": {
+     "switches.evadeWaitSupport": false
+    }
+   },
+   {
+    "name": "a-hold2-7",
+    "a": "brain14:holdEvade=2",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "std7",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-7"
+   },
+   {
+    "name": "a-hold0-7",
+    "a": "brain14:holdEvade=0",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "std7",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-7"
+   },
+   {
+    "name": "b-old-7",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "std7",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LR",
+     "HM",
+     "HA"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "LM",
+     "HR",
+     "LR",
+     "HA",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "b-7",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "b-new-7",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "std7",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LR",
+     "HM",
+     "HA"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "LM",
+     "HR",
+     "LR",
+     "HA",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "b-7"
+   },
+   {
+    "name": "b-brake-7",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "std7",
+    "lineup_a": [
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LR",
+     "HM",
+     "HA"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "LM",
+     "HR",
+     "LR",
+     "HA",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "b-7",
+    "set": {
+     "switches.evadeWaitSupport": false
+    }
+   },
+   {
+    "name": "c-old-7",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "std7",
+    "lineup_a": [
+     "HM",
+     "HM",
+     "LM",
+     "HR",
+     "LR",
+     "HA",
+     "LA"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "LM",
+     "HR",
+     "LR",
+     "HA",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "c-7",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "c-new-7",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "std7",
+    "lineup_a": [
+     "HM",
+     "HM",
+     "LM",
+     "HR",
+     "LR",
+     "HA",
+     "LA"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "LM",
+     "HR",
+     "LR",
+     "HA",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "c-7"
+   },
+   {
+    "name": "h2h-7",
+    "a": "brain14",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "std7",
+    "lineup_a": [
+     "HM",
+     "HM",
+     "LM",
+     "HR",
+     "LR",
+     "HA",
+     "LA"
+    ],
+    "lineup_b": [
+     "HM",
+     "HM",
+     "LM",
+     "HR",
+     "LR",
+     "HA",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "h2h-7"
+   },
+   {
+    "name": "a-old-9",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s9",
+    "lineup_a": [
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-9",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "a-new-9",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s9",
+    "lineup_a": [
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-9"
+   },
+   {
+    "name": "a-brake-9",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s9",
+    "lineup_a": [
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-9",
+    "set": {
+     "switches.evadeWaitSupport": false
+    }
+   },
+   {
+    "name": "a-hold2-9",
+    "a": "brain14:holdEvade=2",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s9",
+    "lineup_a": [
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-9"
+   },
+   {
+    "name": "a-hold0-9",
+    "a": "brain14:holdEvade=0",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s9",
+    "lineup_a": [
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-9"
+   },
+   {
+    "name": "b-old-9",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s9",
+    "lineup_a": [
+     "LC",
+     "LM",
+     "LM",
+     "LA",
+     "LR",
+     "HC",
+     "HM"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HA",
+     "HR",
+     "LR",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "b-9",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "b-new-9",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s9",
+    "lineup_a": [
+     "LC",
+     "LM",
+     "LM",
+     "LA",
+     "LR",
+     "HC",
+     "HM"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HA",
+     "HR",
+     "LR",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "b-9"
+   },
+   {
+    "name": "b-brake-9",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s9",
+    "lineup_a": [
+     "LC",
+     "LM",
+     "LM",
+     "LA",
+     "LR",
+     "HC",
+     "HM"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HA",
+     "HR",
+     "LR",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "b-9",
+    "set": {
+     "switches.evadeWaitSupport": false
+    }
+   },
+   {
+    "name": "c-old-9",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s9",
+    "lineup_a": [
+     "HC",
+     "LC",
+     "HM",
+     "HA",
+     "HR",
+     "LR",
+     "LA"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HA",
+     "HR",
+     "LR",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "c-9",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "c-new-9",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s9",
+    "lineup_a": [
+     "HC",
+     "LC",
+     "HM",
+     "HA",
+     "HR",
+     "LR",
+     "LA"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HA",
+     "HR",
+     "LR",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "c-9"
+   },
+   {
+    "name": "h2h-9",
+    "a": "brain14",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s9",
+    "lineup_a": [
+     "HC",
+     "LC",
+     "HM",
+     "HA",
+     "HR",
+     "LR",
+     "LA"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HA",
+     "HR",
+     "LR",
+     "LA"
+    ],
+    "games": 200,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "a-old-13",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "LC",
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LA",
+     "LR",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "HC",
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HA",
+     "HR",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-13",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "a-new-13",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "LC",
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LA",
+     "LR",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "HC",
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HA",
+     "HR",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-13"
+   },
+   {
+    "name": "a-brake-13",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "LC",
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LA",
+     "LR",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "HC",
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HA",
+     "HR",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-13",
+    "set": {
+     "switches.evadeWaitSupport": false
+    }
+   },
+   {
+    "name": "a-hold2-13",
+    "a": "brain14:holdEvade=2",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "LC",
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LA",
+     "LR",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "HC",
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HA",
+     "HR",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-13"
+   },
+   {
+    "name": "a-hold0-13",
+    "a": "brain14:holdEvade=0",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "LC",
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LA",
+     "LR",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "HC",
+     "HM",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HA",
+     "HR",
+     "HR",
+     "HR"
+    ],
+    "games": 200,
+    "seed_as": "a-13"
+   },
+   {
+    "name": "b-old-13",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR",
+     "HC",
+     "HM",
+     "HA"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "LR",
+     "LA",
+     "LM",
+     "LM"
+    ],
+    "games": 200,
+    "seed_as": "b-13",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "b-new-13",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR",
+     "HC",
+     "HM",
+     "HA"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "LR",
+     "LA",
+     "LM",
+     "LM"
+    ],
+    "games": 200,
+    "seed_as": "b-13"
+   },
+   {
+    "name": "b-brake-13",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LR",
+     "LR",
+     "HC",
+     "HM",
+     "HA"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "LR",
+     "LA",
+     "LM",
+     "LM"
+    ],
+    "games": 200,
+    "seed_as": "b-13",
+    "set": {
+     "switches.evadeWaitSupport": false
+    }
+   },
+   {
+    "name": "c-old-13",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "HC",
+     "LC",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "LR",
+     "LA",
+     "LM",
+     "LM"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "LR",
+     "LA",
+     "LM",
+     "LM"
+    ],
+    "games": 200,
+    "seed_as": "c-13",
+    "switches_off": [
+     "bankEvade"
+    ]
+   },
+   {
+    "name": "c-new-13",
+    "a": "brain14",
+    "b": "brain14",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "HC",
+     "LC",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "LR",
+     "LA",
+     "LM",
+     "LM"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "LR",
+     "LA",
+     "LM",
+     "LM"
+    ],
+    "games": 200,
+    "seed_as": "c-13"
+   },
+   {
+    "name": "h2h-13",
+    "a": "brain14",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "HC",
+     "LC",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "LR",
+     "LA",
+     "LM",
+     "LM"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "LR",
+     "LA",
+     "LM",
+     "LM"
+    ],
+    "games": 200,
+    "seed_as": "h2h-13"
+   }
+  ],
+  "measures": [
+   "banked",
+   "light",
+   "evade",
+   "play"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "44 matchups, 8800 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 11.8% (a-hold2-13) to 58.8% (h2h-7). Mirrors ended on the turn limit in 12.2% of games."
+}
