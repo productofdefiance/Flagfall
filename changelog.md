@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.04.01 | v3.13 | brain13 | v13 | 43 |
 | v4.04.00 | v3.13 | brain13 | v12 | 42 |
 | v4.03.00 | v3.12 | brain12 | v12 | 41 |
 | v4.02.00 | v3.12 | brain12 | v10 | 40 |
@@ -44,6 +45,27 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.04.01 · Build 43 — Brief 052 · Scoreboard circles (2026-12-16)
+
+**What the Editor will notice**
+- On a phone, a side with 9 or more units shows its circles in two rows (13 is 7 over 6, 9 is 5 over 4), full size instead of squashed into slivers. On an odd count the lower row sits half a step in, each circle in the gap between two above. With 8 or fewer, one row as before.
+- Each side's first row sits on the Command squares' line whatever the count, so 7 against 13 lines up. With two rows the scoreboard is 7 px taller (84 to 91 px); the field gives up those 7 px.
+- Circles go hollow from the right on both sides: the lower row first, then the upper.
+- If a side's row does not fit its room (a narrow phone, or 8 in one row at 13v13), the gaps shrink first (to 1 px), then the circles (to 4 px).
+- North's circles now start on the bar's edge: before, they sat 7 px in, borrowing a style from the bot's "scheming" dots (phone and desktop). Desktop keeps one row of circles.
+
+## No game version · Build 42 — Brief 047-4 · Flag merge (2026-12-15)
+
+Pull requests that change only flags merge themselves again, as they did until 13 Dec. No game file changed: every match plays and replays exactly as before.
+
+**What the Editor will notice**
+- A flags-only pull request that isn't a Draft turns on its own auto-merge again and merges once its checks pass. No more merging those by hand.
+- The "flags merge themselves" runs in the Actions tab start again instead of failing at startup.
+
+**Under the hood**
+- `flag-automerge.yml` is back on the `pull_request` trigger. GitHub has blocked `pull_request_target` by default on public repositories since 2 Dec 2026, so every run since brief 047 failed at startup.
+- A new check fails any workflow that uses `pull_request_target`, and says why.
 
 ## No game version · Build 42 — Brief 047-3 · Night tooling (2026-12-15)
 
