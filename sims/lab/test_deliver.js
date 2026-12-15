@@ -24,7 +24,10 @@ echo "$*" >> "$GH_LOG"
 case "$1 $2" in
   "api user") [ "$STUB_KEY" = 1 ] && exit 0 || { echo "Resource not accessible by integration" >&2; exit 1; } ;;
   "pr create") echo "https://example.invalid/pull/1" ;;
+  "pr list") [ -n "$STUB_PRS" ] && echo "$STUB_PRS" ;;
 esac
+# Brief 047-3: the latest checks run on a head (refresh.sh asks with --jq, so the stand-in answers the conclusion).
+case "$*" in *actions/workflows/checks.yml/runs*) echo "$STUB_CHECKS" ;; esac
 exit 0
 `, { mode: 0o755 });
 
@@ -74,6 +77,67 @@ for (const mode of ["main", "branch"]) {
 const refresh = fs.readFileSync(path.join(LAB, "refresh.sh"), "utf8");
 ok(/lab_key\.sh/.test(refresh) && /start_checks_unless_key "\$branch"/.test(refresh), "refresh: restarts the checks through the same key switch");
 ok(!/gh workflow run/.test(refresh) && !/gh workflow run/.test(fs.readFileSync(path.join(LAB, "deliver.sh"), "utf8")), "deliver and refresh: no direct 'gh workflow run' left");
+
+// Brief 047-3 (F044-3-1): refresh.sh against a local remote. A lab/* delivery behind main with no conflict is left
+// alone, unless its latest checks run failed: then main is merged in and pushed, the checks restarted (only with the
+// workflow token) and auto-merge turned on again. A change outside results/ and studies/ is never pushed.
+function refreshCase(name, o) {
+  const dir = fs.mkdtempSync(path.join(tmp, `refresh-${name}-`));
+  const remote = path.join(dir, "remote.git"), seed = path.join(dir, "seed"), work = path.join(dir, "work");
+  const g = (cwd, ...a) => sh(["git", "-c", "user.name=t", "-c", "user.email=t@t", ...a], cwd);
+  sh(["git", "init", "-q", "--bare", remote], dir);
+  sh(["git", "init", "-q", "-b", "main", seed], dir);
+  fs.mkdirSync(path.join(seed, "results")); fs.mkdirSync(path.join(seed, "board"));
+  fs.writeFileSync(path.join(seed, "results", "INDEX.md"), "index\n");
+  fs.writeFileSync(path.join(seed, "board", "game.js"), "v1\n");
+  g(seed, "add", "-A"); g(seed, "commit", "-q", "-m", "start");
+  g(seed, "remote", "add", "origin", remote); g(seed, "push", "-q", "origin", "main");
+  // the delivery: one run folder (and, for the guard case, a change outside results/ and studies/)
+  g(seed, "checkout", "-q", "-b", "lab/1");
+  fs.mkdirSync(path.join(seed, "results", "run1")); fs.writeFileSync(path.join(seed, "results", "run1", "r.txt"), "a result\n");
+  if (o.outside) fs.writeFileSync(path.join(seed, "board", "extra.js"), "not a result\n");
+  g(seed, "add", "-A"); g(seed, "commit", "-q", "-m", "Lab results"); g(seed, "push", "-q", "origin", "lab/1");
+  // main moves on (a fix to main's own tests), unless the delivery is up to date
+  g(seed, "checkout", "-q", "main");
+  if (!o.upToDate) { fs.writeFileSync(path.join(seed, "board", "game.js"), "v2 (the fix)\n"); g(seed, "commit", "-qam", "fix main's tests"); g(seed, "push", "-q", "origin", "main"); }
+  else { g(seed, "merge", "-q", "--ff-only", "lab/1"); g(seed, "push", "-q", "origin", "main"); }
+  sh(["git", "clone", "-q", remote, work], dir);
+  const before = sh(["git", "--git-dir", remote, "rev-parse", "lab/1"], dir).trim();
+  const log = path.join(dir, "gh.log"); fs.writeFileSync(log, "");
+  const env = { PATH: `${bin}:${process.env.PATH}`, GH_LOG: log, STUB_KEY: o.key ? "1" : "0", STUB_PRS: "7 lab/1", STUB_CHECKS: o.checks, GITHUB_REPOSITORY: "o/r" };
+  const out = sh(["bash", path.join(LAB, "refresh.sh")], work, env);
+  const after = sh(["git", "--git-dir", remote, "rev-parse", "lab/1"], dir).trim();
+  const hasMain = (() => { try { sh(["git", "--git-dir", remote, "merge-base", "--is-ancestor", "main", "lab/1"], dir); return true; } catch (e) { return false; } })();
+  return { out, calls: fs.readFileSync(log, "utf8").split("\n").filter(Boolean), moved: after !== before, hasMain };
+}
+const restarted = (r) => r.calls.some((c) => c === "workflow run checks.yml --ref lab/1");
+const automerge = (r) => r.calls.some((c) => /^pr merge 7 --auto/.test(c));
+{
+  const r = refreshCase("failed-token", { checks: "failure", key: false });
+  ok(r.moved && r.hasMain, "refresh: behind main, no conflict, failed checks: main merged in and pushed");
+  ok(restarted(r) && automerge(r), "refresh: ... checks restarted (workflow token) and auto-merge on again");
+  ok(r.calls.some((c) => /actions\/workflows\/checks\.yml\/runs\?head_sha=[0-9a-f]{40}&per_page=1/.test(c)), "refresh: it reads the latest checks run on the delivery's head");
+}
+{
+  const r = refreshCase("failed-key", { checks: "failure", key: true });
+  ok(r.moved && r.hasMain && !restarted(r) && automerge(r), "refresh: ... with the lab's key, the push restarts the checks (no second run), auto-merge on");
+}
+{
+  const r = refreshCase("timedout", { checks: "timed_out", key: false });
+  ok(r.moved && restarted(r), "refresh: a timed-out checks run counts as failed");
+}
+for (const c of ["success", "", "unknown"]) {
+  const r = refreshCase(`pass-${c || "running"}`, { checks: c, key: false });
+  ok(!r.moved && !restarted(r) && !automerge(r) && /left as it is/.test(r.out), `refresh: behind main with ${c === "success" ? "passing" : c === "" ? "running (no conclusion yet)" : "unreadable"} checks: untouched`);
+}
+{
+  const r = refreshCase("outside", { checks: "failure", key: false, outside: true });
+  ok(!r.moved && !restarted(r) && !automerge(r) && /::warning::#7 would differ from main outside results\/ and studies\/; left for a person: board\/extra\.js/.test(r.out), "refresh: a change outside results/ and studies/: untouched, with a warning");
+}
+{
+  const r = refreshCase("uptodate", { checks: "failure", key: false, upToDate: true });
+  ok(!r.moved && !restarted(r) && !automerge(r) && /up to date with main/.test(r.out) && !r.calls.some((c) => /checks\.yml\/runs/.test(c)), "refresh: up to date with failed checks: untouched (no loop)");
+}
 
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(fails ? `\n${fails} check(s) FAILED` : "\nAll delivery checks passed.");

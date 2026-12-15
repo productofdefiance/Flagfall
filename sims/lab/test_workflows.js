@@ -97,6 +97,23 @@ const on = sbText.slice(sbText.indexOf("\non:"), sbText.indexOf("\npermissions:"
 ok(!/workflow_run/.test(on), "status board: no longer starts when checks / night-checks / lab finish");
 ok(/schedule:\n\s+- cron: "41 \* \* \* \*"/.test(on) && /pull_request:/.test(on) && /push:/.test(on) && /workflow_dispatch:/.test(on), "status board: hourly, pull request, push and by-hand starts stay");
 
+// Brief 047-3 (F047-2-1): the board starts tonight's night checks. actions goes from read to write; nothing else grows.
+{
+  const perms = sbText.slice(sbText.indexOf("\npermissions:") + 1, sbText.indexOf("\njobs:")).split("\n").slice(1)
+    .map((l) => l.replace(/#.*/, "").trim()).filter(Boolean).sort();
+  ok(JSON.stringify(perms) === JSON.stringify(["actions: write", "checks: read", "contents: write", "issues: write", "pull-requests: read"]),
+    "status board (Brief 047-3): actions: write, and no other permission grew", perms.join(", "));
+  const at = sbText.indexOf("- name: Start tonight's night checks"), at2 = sbText.indexOf("- name: Night start\n");
+  const decideStep = sbText.slice(at, at2), startStep = sbText.slice(at2, sbText.indexOf("- name:", at2 + 10));
+  ok(at > sbText.indexOf("- name: Build the board") && at < sbText.indexOf("- name: Commit to the status branch") && /id: night\n/.test(decideStep) && /run: node sims\/lab\/night_start\.js\n/.test(decideStep),
+    "status board (Brief 047-3): after the board is built, a step asks night_start.js");
+  const runs = startStep.match(/run: (.*)/g) || [];
+  ok(/if: steps\.night\.outputs\.start == 'true'\n/.test(startStep) && runs.length === 1 && runs[0] === 'run: gh workflow run night-checks.yml --ref main --repo "$GITHUB_REPOSITORY"',
+    "status board (Brief 047-3): only when it says start, the step's command is exactly the dispatch of night-checks.yml on main", runs.join(" | "));
+  ok((sbText.match(/gh workflow run/g) || []).length === 1, "status board (Brief 047-3): it starts no other workflow");
+  ok(/continue-on-error: true/.test(decideStep) && /continue-on-error: true/.test(startStep), "status board (Brief 047-3): a failed night start never stops the board");
+}
+
 // Release checks (Brief 031, amendment 9): one machine per test group from the generated list, plus the hashes.
 const labText = wf("lab.yml");
 const mat = labText.slice(labText.indexOf("  release-checks:"), labText.indexOf("    steps:", labText.indexOf("  release-checks:")));

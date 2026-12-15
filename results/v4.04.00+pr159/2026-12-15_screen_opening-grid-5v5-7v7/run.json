@@ -1,0 +1,361 @@
+{
+ "id": "2026-12-15_screen_opening-grid-5v5-7v7",
+ "kind": "screen",
+ "version": "v4.04.00+pr159",
+ "build": null,
+ "commit": "b3989905f3c03cb54bf13ab1ea4c472a2da28ff5",
+ "brief": "none",
+ "question": "Opening grid at 5v5 and 7v7 (the Editor, 15 Dec: after brief 049, the first mover's 5v5 share is about 35%, F049-3, below the 45 to 55% zone). Brain 13 mirrors on v3.13, balanced squads, 200 games per cell on one deal set per format: the opening tempo when moving first (tempoFirst) against the opening tempo when moving second (tempoSecond), each at -0.5, 0, 0.5 and 1. The shipped cell is tempoFirst 0 with tempoSecond 1. Each cell is a head-to-head of a first-mover opening against a second-mover answer. Reads: the first mover's share of decisive games, turn-limit share (a sit-back opening against a sit-back answer is counted against stalls), units lost by each side. No default changes from this. A screen: gaps under about 4 points are noise (F23); only cells that beat the shipped cell by more than that on the same deals, without more turn-limit games, go to a 1,000-game confirm on a later night.",
+ "tags": [
+  "opening",
+  "grid",
+  "brain13",
+  "v3.13",
+  "first-mover",
+  "f049-3",
+  "5v5",
+  "7v7"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-15T10:12:34.000Z",
+ "finished": "2026-12-15T10:50:33.214Z",
+ "games": 6400,
+ "seed_from": "tests/rng.js lab:opening-grid-5v5-7v7:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "tfm50-tsm50-5v5",
+    "a": "brain13:tempoFirst=-0.5,tempoSecond=-0.5",
+    "b": "brain13:tempoFirst=-0.5,tempoSecond=-0.5",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfm50-ts0-5v5",
+    "a": "brain13:tempoFirst=-0.5,tempoSecond=0",
+    "b": "brain13:tempoFirst=-0.5,tempoSecond=0",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfm50-tsp50-5v5",
+    "a": "brain13:tempoFirst=-0.5,tempoSecond=0.5",
+    "b": "brain13:tempoFirst=-0.5,tempoSecond=0.5",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfm50-tsp100-5v5",
+    "a": "brain13:tempoFirst=-0.5,tempoSecond=1",
+    "b": "brain13:tempoFirst=-0.5,tempoSecond=1",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tf0-tsm50-5v5",
+    "a": "brain13:tempoFirst=0,tempoSecond=-0.5",
+    "b": "brain13:tempoFirst=0,tempoSecond=-0.5",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tf0-ts0-5v5",
+    "a": "brain13:tempoFirst=0,tempoSecond=0",
+    "b": "brain13:tempoFirst=0,tempoSecond=0",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tf0-tsp50-5v5",
+    "a": "brain13:tempoFirst=0,tempoSecond=0.5",
+    "b": "brain13:tempoFirst=0,tempoSecond=0.5",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tf0-tsp100-5v5",
+    "a": "brain13:tempoFirst=0,tempoSecond=1",
+    "b": "brain13:tempoFirst=0,tempoSecond=1",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfp50-tsm50-5v5",
+    "a": "brain13:tempoFirst=0.5,tempoSecond=-0.5",
+    "b": "brain13:tempoFirst=0.5,tempoSecond=-0.5",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfp50-ts0-5v5",
+    "a": "brain13:tempoFirst=0.5,tempoSecond=0",
+    "b": "brain13:tempoFirst=0.5,tempoSecond=0",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfp50-tsp50-5v5",
+    "a": "brain13:tempoFirst=0.5,tempoSecond=0.5",
+    "b": "brain13:tempoFirst=0.5,tempoSecond=0.5",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfp50-tsp100-5v5",
+    "a": "brain13:tempoFirst=0.5,tempoSecond=1",
+    "b": "brain13:tempoFirst=0.5,tempoSecond=1",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfp100-tsm50-5v5",
+    "a": "brain13:tempoFirst=1,tempoSecond=-0.5",
+    "b": "brain13:tempoFirst=1,tempoSecond=-0.5",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfp100-ts0-5v5",
+    "a": "brain13:tempoFirst=1,tempoSecond=0",
+    "b": "brain13:tempoFirst=1,tempoSecond=0",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfp100-tsp50-5v5",
+    "a": "brain13:tempoFirst=1,tempoSecond=0.5",
+    "b": "brain13:tempoFirst=1,tempoSecond=0.5",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfp100-tsp100-5v5",
+    "a": "brain13:tempoFirst=1,tempoSecond=1",
+    "b": "brain13:tempoFirst=1,tempoSecond=1",
+    "rules": "v3.13",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-5v5"
+   },
+   {
+    "name": "tfm50-tsm50-7v7",
+    "a": "brain13:tempoFirst=-0.5,tempoSecond=-0.5",
+    "b": "brain13:tempoFirst=-0.5,tempoSecond=-0.5",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tfm50-ts0-7v7",
+    "a": "brain13:tempoFirst=-0.5,tempoSecond=0",
+    "b": "brain13:tempoFirst=-0.5,tempoSecond=0",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tfm50-tsp50-7v7",
+    "a": "brain13:tempoFirst=-0.5,tempoSecond=0.5",
+    "b": "brain13:tempoFirst=-0.5,tempoSecond=0.5",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tfm50-tsp100-7v7",
+    "a": "brain13:tempoFirst=-0.5,tempoSecond=1",
+    "b": "brain13:tempoFirst=-0.5,tempoSecond=1",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tf0-tsm50-7v7",
+    "a": "brain13:tempoFirst=0,tempoSecond=-0.5",
+    "b": "brain13:tempoFirst=0,tempoSecond=-0.5",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tf0-ts0-7v7",
+    "a": "brain13:tempoFirst=0,tempoSecond=0",
+    "b": "brain13:tempoFirst=0,tempoSecond=0",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tf0-tsp50-7v7",
+    "a": "brain13:tempoFirst=0,tempoSecond=0.5",
+    "b": "brain13:tempoFirst=0,tempoSecond=0.5",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tf0-tsp100-7v7",
+    "a": "brain13:tempoFirst=0,tempoSecond=1",
+    "b": "brain13:tempoFirst=0,tempoSecond=1",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tfp50-tsm50-7v7",
+    "a": "brain13:tempoFirst=0.5,tempoSecond=-0.5",
+    "b": "brain13:tempoFirst=0.5,tempoSecond=-0.5",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tfp50-ts0-7v7",
+    "a": "brain13:tempoFirst=0.5,tempoSecond=0",
+    "b": "brain13:tempoFirst=0.5,tempoSecond=0",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tfp50-tsp50-7v7",
+    "a": "brain13:tempoFirst=0.5,tempoSecond=0.5",
+    "b": "brain13:tempoFirst=0.5,tempoSecond=0.5",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tfp50-tsp100-7v7",
+    "a": "brain13:tempoFirst=0.5,tempoSecond=1",
+    "b": "brain13:tempoFirst=0.5,tempoSecond=1",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tfp100-tsm50-7v7",
+    "a": "brain13:tempoFirst=1,tempoSecond=-0.5",
+    "b": "brain13:tempoFirst=1,tempoSecond=-0.5",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tfp100-ts0-7v7",
+    "a": "brain13:tempoFirst=1,tempoSecond=0",
+    "b": "brain13:tempoFirst=1,tempoSecond=0",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tfp100-tsp50-7v7",
+    "a": "brain13:tempoFirst=1,tempoSecond=0.5",
+    "b": "brain13:tempoFirst=1,tempoSecond=0.5",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   },
+   {
+    "name": "tfp100-tsp100-7v7",
+    "a": "brain13:tempoFirst=1,tempoSecond=1",
+    "b": "brain13:tempoFirst=1,tempoSecond=1",
+    "rules": "v3.13",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 200,
+    "seed_as": "grid-7v7"
+   }
+  ],
+  "measures": [
+   "firstloss",
+   "clock",
+   "stall",
+   "specials"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "32 matchups, 6400 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 12.3% of games."
+}

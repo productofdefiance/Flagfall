@@ -7,6 +7,7 @@
   "minimum": 2,
   "nightStartHourET": 19,
   "nightEndHourET": 4,
+  "boardStartsNight": true,
   "bigGamesPerMatchup": 1000,
   "waveParts": 10,
   "releaseShare": 0.25,

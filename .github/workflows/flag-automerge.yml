@@ -10,9 +10,13 @@
 name: flags merge themselves
 
 on:
-  # Brief 047: pull_request_target, so a pull request that edits this file can't run its own edited copy: GitHub runs
-  # main's. Safe because the job checks out only main (sims/status) and never the pull request's code.
-  pull_request_target:
+  # Brief 047-4 (found 15 Dec): plain pull_request, not pull_request_target. Since 2 Dec 2026 GitHub blocks
+  # pull_request_target by default on public repositories, so every run failed at startup. A pull request that edits
+  # this file now runs its own copy; what limits that: the job runs only for a non-Draft pull request from this
+  # repository (never a fork), its guard script is always main's (actions/checkout with ref: main), auto-merge turns
+  # on only for a flags-only change (sims/status/flag_guard.js), and GitHub still merges only when the required
+  # checks (checks, waits-on) pass.
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
 
