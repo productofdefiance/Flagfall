@@ -1,8 +1,9 @@
-STATUS · updated 15 Dec 2026, 12:16 pm ET
+STATUS · updated 15 Dec 2026, 1:00 pm ET
 
-NEEDS YOU · 2
-  1. F050-2 · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D2
-  2. F050-1 · 15 Dec · Lock v3.14 (banked Evade)? · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D1
+NEEDS YOU · 3
+  1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/claude/amazing-brown-1ghtd2/flags/052.md#:~:text=F052%2D2
+  2. F050-2 · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D2
+  3. F050-1 · 15 Dec · Lock v3.14 (banked Evade)? · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -27,6 +28,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under
 
 FLAGS (open, newest first)
+  ! F052-2 · ASK · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. For a screen-only build…
   ! F050-2 · ASK · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. (a) Light against Heavy…
   ! F050-1 · ASK · 15 Dec · Lock v3.14 (banked Evade)? Stage A (200 games a line, results/v4.04.00+050/2026-12-15_scre…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
@@ -35,7 +37,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    050 Banked evade · PR #157 · Draft · checks running · not reviewed
+    050 Banked evade · PR #157 · Draft · checks fail · not reviewed
     052 Primer 2 · PR #163 · Draft · checks running · not reviewed
     053 Primer 2 · PR #162 · Ready · checks pass · reviewed: hold
   Ready to start
