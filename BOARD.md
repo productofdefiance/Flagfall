@@ -1,7 +1,8 @@
-STATUS · updated 15 Dec 2026, 6:01 am ET
+STATUS · updated 15 Dec 2026, 6:03 am ET
 
-NEEDS YOU · 1
-  1. F047-3-1 · 15 Dec · Not yet proven: does the lab follow a night started by the board? · https://github.com/productofdefiance/Flagfall/blob/claude/busy-babbage-lhrzxz/flags/047-3.md#:~:text=F047%2D3%2D1
+NEEDS YOU · 2
+  1. Review 047-3 Night tooling · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/160/
+  2. F047-3-1 · 15 Dec · Not yet proven: does the lab follow a night started by the board? · https://github.com/productofdefiance/Flagfall/blob/claude/busy-babbage-lhrzxz/flags/047-3.md#:~:text=F047%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 10 jobs waiting, oldest 107 min · lab using 6 of 20
+  Queue: 10 jobs waiting, oldest 109 min · lab using 6 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -29,7 +30,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    047-3 Night tooling · PR #160 · Draft · checks running · not reviewed
+    047-3 Night tooling · PR #160 · Ready · checks pass · not reviewed
     047-4 Flag merge trigger · PR #158 · Ready · checks running · not reviewed
     050 Banked evade · PR #157 · Draft · checks running · not reviewed
   Ready to start
