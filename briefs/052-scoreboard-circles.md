@@ -14,7 +14,7 @@
 | Order | Can start now. Touches `board/app/bars.js` (`renderTopbar`) and `board/index.html` (scoreboard styles); builds on `main` as of v4.04.00 |
 
 ## Context
-Reported by the Editor from his own 13v13 games (Ideas Log, UI, "Annoyance: the scoreboard's unit circles are cramped"). Designed on the UI Brainstorm 2 canvas, page **Scoreboard circles**, Rounds 1 and 2, and approved by the Editor on 15 Dec 2026 (6:35 am EST) as the four frames **v13-01 to v13-04** on the Approved UI canvas, page **v13**. Pictures of the top of those frames (393 × 140) are in `briefs/img/052/`; **where a picture and this brief differ, the brief wins.** Code never needs to open a canvas.
+Reported by the Editor from his own 13v13 games (Ideas Log, UI, "Annoyance: the scoreboard's unit circles are cramped"). Designed on the UI Brainstorm 2 canvas, page **Scoreboard circles**, Rounds 1 and 2, and approved by the Editor on 15 Dec 2026 as the four frames **v13-01 to v13-04** on the Approved UI canvas, page **v13**. Pictures of the top of those frames (393 × 140) are in `briefs/img/052/`; **where a picture and this brief differ, the brief wins.** Code never needs to open a canvas.
 
 What is wrong today, checked on the real board at 393 × 665 (13v13, Foot units, 13 a side): the scoreboard is 84 px tall; the centre row is 16 Command squares, 205 px wide, which leaves about 68 px beside it for each side's circles; thirteen 6 px circles with 3 px gaps need 114 px, so the browser shrinks them to slivers about 3 px wide. Two other things found on the way:
 - **A style-name clash.** The scoreboard circles use the class `dots`; the bot's "scheming" dots in the unit bar (`index.html`, near line 641) use the same class and add `margin-left: 7px` to the scoreboard too. North's circles start 7 px in from the 16 px margin and lose 7 px of width.
@@ -37,7 +37,7 @@ What is wrong today, checked on the real board at 393 × 665 (13v13, Foot units,
 
 ### 3. Size
 - Circles are **6 px with a 3 px gap**, filled or hollow exactly as today (`background: LIGHT[t]` filled; `border: 1px solid LIGHT[t]; opacity: .6` hollow, `border-radius: 50%`, `box-sizing: border-box`, `flex: none`). Nothing may shrink a circle by accident: set `flex: none` and a fixed width and height.
-- The room per side is the width of its grid column (`.tb-row`'s `minmax(0, 1fr)` columns). If the longest row does not fit, take the gap down first (never below 1 px), then the circle size (never below 4 px). Worked numbers: 13v13 with 13 a side: top row of 7 at 6 px and 3 px = 60 px, room about 68 px, fits as drawn. A single row of 8 at 13v13 needs 69 px at 6 and 3: it uses a 2 px gap (62 px). On a 360 px-wide phone, 13v13: top row 7 in about 51 px gives a 4 px gap-1 layout; say in the Report what it comes to.
+- The room per side is the width of its grid column (`.tb-row`'s `minmax(0, 1fr)` columns). If the longest row does not fit, take the gap down first (never below 1 px), then the circle size (never below 4 px). Worked numbers: 13v13 with 13 a side: top row of 7 at 6 px and 3 px = 60 px, room about 68 px, fits as drawn. A single row of 8 at 13v13 needs 69 px at 6 and 3: it uses a 2 px gap (62 px). The 360 px phone was not measured in the design chat: measure it and say in the Report what the rule gives there.
 - The bigger sizes the Editor looked at (7 px; 8 px with a 2 px gap) are not chosen. 6 px stays.
 
 ### 4. Hollow order (the Editor, 15 Dec)
