@@ -188,6 +188,6 @@ The bar's numbers (Stage A and B) with tiebreak wins, KOs and draws counted apar
   - Check 2 of the bar can't be settled at 1,000 games (F049-1).
   - The holder lines at 9v9 and 13v13 and the settings-review lines stayed at Stage A's 200 games. They changed 6 or fewer results in 200, so 1,000 games would mostly re-measure the deals.
   - "flags merge themselves" fails to start on every branch since Brief 047. It was there before this build and is not caused by it.
-  - Brain 13 became the default after Stage B, in this pull request (F049-1). The release run re-ran with Brain 13 as the default (numbers in the lab's comment on the pull request).
-- **Flags closed / opened:** closed F012-2-1 (`flags/012-2.md`) and F045-1 (`flags/045.md`). Opened and closed in `flags/049.md`: F049-1 (make Brain 13 the default: yes, FIXED here) and F049-2 (`risk5` on a holder: no change, CLOSED), both ruled by the Editor on 14 Dec.
+  - Brain 13 became the default after Stage B, in this pull request (F049-1). The release run re-ran with Brain 13 as the default and passed all 75 checks. Turn-limit share: 11.0% (5v5), 10.7% (7v7), 8.2% (9v9), 4.5% (13v13), against main's Brain 12 run at 25.7, 14.1, 10.2 and 7.0. The first mover's share of decisive games at 5v5 fell from 44.1% to 34.7% (F049-3).
+- **Flags closed / opened:** closed F012-2-1 (`flags/012-2.md`) and F045-1 (`flags/045.md`). Opened and closed in `flags/049.md`: F049-1 (make Brain 13 the default: yes, FIXED here) and F049-2 (`risk5` on a holder: no change, CLOSED), both ruled by the Editor on 14 Dec. Open: F049-3 (first mover's share at 5v5 after the release run, ASK).
 - **Pull request:** #150, branch `claude/charming-albattani-tl50cq` (started from `brief/049-turn-limit`).
