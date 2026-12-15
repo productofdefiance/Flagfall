@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-15T09:15:30.982Z",
- "board": "STATUS · updated 15 Dec 2026, 4:15 am ET\n\nNEEDS YOU · 4\n  1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/main/flags/049.md#:~:text=F049%2D3\n  2. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2\n  3. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1\n  4. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13\n  Building: none\n\nRESULTS (last 24 hours)\n  Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)\n  Queue: 11 jobs waiting, oldest 1 min · lab using 5 of 20\n  release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec\n  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.03.00: stalls 26.0% Above · fairness 42.5% Below · bot speed 0.71 s Under\n  7v7 v4.03.00: stalls 15.1% Above · fairness 49.0% In zone · bot speed 1.3 s Under\n  9v9 v4.03.00: stalls 9.8% In zone · fairness 47.1% In zone · bot speed 1.9 s Under\n  13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under\n\nFLAGS (open, newest first)\n  ! F049-3 · ASK · 15 Dec · At 5v5 the side that moves first wins less often with Brain…\n  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all…\n  ! F047-2-1 · ASK · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…\n  ! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…\n\nBUILDS\n  Building\n    none\n  Ready to start\n    050 Banked evade\n  Waiting\n    none\n  Merged (last 3)\n    049 Turn limit · v4.04.00 · 15 Dec\n    046 Primer · v4.03.00 · 14 Dec\n    047-2 Night start backup · 14 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n    FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec\n    FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n  Closed (last 5)\n    FF Units v4.03.00 · closed 14 Dec · reclassified as a brainstorm; research stage 0, Late Bronze Age pilot to the…\n    FF UI v4.01.01 - v4.03.00 · closed\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n    FF UI v3.17.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 026…\n",
+ "updated": "2026-12-15T09:24:41.454Z",
+ "board": "STATUS · updated 15 Dec 2026, 4:24 am ET\n\nNEEDS YOU · 2\n  1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/main/flags/049.md#:~:text=F049%2D3\n  2. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13\n  Building: none\n\nRESULTS (last 24 hours)\n  Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)\n  Queue: 10 jobs waiting, oldest 10 min · lab using 5 of 20\n  release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec\n  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.03.00: stalls 26.0% Above · fairness 42.5% Below · bot speed 0.71 s Under\n  7v7 v4.03.00: stalls 15.1% Above · fairness 49.0% In zone · bot speed 1.3 s Under\n  9v9 v4.03.00: stalls 9.8% In zone · fairness 47.1% In zone · bot speed 1.9 s Under\n  13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under\n\nFLAGS (open, newest first)\n  ! F049-3 · ASK · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. Release…\n  ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. The lab treats any…\n    F047-2-1 · OPEN · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F044-3-1 · OPEN · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148)…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    none\n  Ready to start\n    050 Banked evade\n  Waiting\n    none\n  Merged (last 3)\n    049 Turn limit · v4.04.00 · 15 Dec\n    046 Primer · v4.03.00 · 14 Dec\n    047-2 Night start backup · 14 Dec\n\nCHATS\n  Open\n    FF Bot v4.01.00 - · brief 043 follow-up: F043-1, the probe corrected from Breakaway to Pursuit · opened 12 Dec\n    FF Games v4.01.00 - · single-game analysis from match records · opened 12 Dec\n    FF Rules v4.02.00 - · Game Laws 2.7 rules brief (victory values on Brain 12, F012-2-1, F045-1, random-play test); then night 1 format screens · opened 13 Dec\n    FF Banked Evade v4.02.00 - · Banked Evade as a candidate rule: 6.5 wording, brief 050, build order · opened 13 Dec\n    FF Main v4.02.00 - · build order for the day; results PR #148 stuck, brief 044-3 written · opened 14 Dec\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n  Closed (last 5)\n    FF Units v4.03.00 · closed 14 Dec · reclassified as a brainstorm; research stage 0, Late Bronze Age pilot to the…\n    FF UI v4.01.01 - v4.03.00 · closed\n    FF Main v4.01.02 - v4.02.00 · closed 13 Dec · v4 red team reports weighed and agreed (tooling freeze open); 6.17 amended…\n    FF Rules v3.25.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 041…\n    FF UI v3.17.00 - · closed 13 Dec · closed by chat FF Main v4.01.02 at the Editor's request (stale); brief 026…\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 4",
+   "title": "NEEDS YOU · 2",
    "lines": [
     {
      "text": "1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/main/flags/049.md#:~:text=F049%2D3",
@@ -12,16 +12,6 @@
     },
     {
      "text": "2. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "3. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "4. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1",
      "indent": 1,
      "mark": "ask"
     },
@@ -56,7 +46,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 11 jobs waiting, oldest 1 min · lab using 5 of 20",
+     "text": "Queue: 10 jobs waiting, oldest 10 min · lab using 5 of 20",
      "indent": 1,
      "mark": null
     },
@@ -106,37 +96,37 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "! F049-3 · ASK · 15 Dec · At 5v5 the side that moves first wins less often with Brain…",
+     "text": "! F049-3 · ASK · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. Release…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all…",
+     "text": "! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. The lab treats any…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F047-2-1 · ASK · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely…",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…",
+     "text": "  F047-2-1 · OPEN · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "! F044-3-1 · ASK · 14 Dec · A results pull request whose checks failed only because of…",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "  F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The…",
+     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…",
+     "text": "  F044-3-1 · OPEN · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148)…",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "  F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…",
      "indent": 1,
      "mark": null
     }
@@ -299,7 +289,7 @@
   }
  },
  "schema": 2,
- "updatedText": "15 Dec 2026, 4:15 am ET",
+ "updatedText": "15 Dec 2026, 4:24 am ET",
  "main": {
   "game": "v4.04.00",
   "build": 42,
@@ -313,10 +303,10 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 11 jobs waiting, oldest 1 min · lab using 5 of 20",
+  "text": "Queue: 10 jobs waiting, oldest 10 min · lab using 5 of 20",
   "mark": null,
-  "jobsWaiting": 11,
-  "oldestWaitMin": 1,
+  "jobsWaiting": 10,
+  "oldestWaitMin": 10,
   "labUsing": 5
  },
  "nightly": {
@@ -412,11 +402,11 @@
   },
   {
    "name": "F047-2-1",
-   "status": "ASK",
+   "status": "OPEN",
    "date": "14 Dec",
    "issue": "GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines will probably not fix the night. The 14 Dec 00:07 UTC start wasn't dropped. It ran at 13:49 UTC (8:49 am ET), 13.7 hours late, about an hour after the brief's check at 12:36. Under the old 08:07 UTC line…",
    "issueFull": "GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines will probably not fix the night. The 14 Dec 00:07 UTC start wasn't dropped. It ran at 13:49 UTC (8:49 am ET), 13.7 hours late, about an hour after the brief's check at 12:36. Under the old 08:07 UTC line, every scheduled night run from 18 Nov to 12 Dec started 2 to 16 hours late (between 05:41 and 23:58 UTC). The hourly status board ran on schedule about every 8 to 10 hours. Every schedule in this repository is late by hours, so the backups at 00:37 and 01:37 will most likely be late too. Likely, not isolated: GitHub doesn't publish its scheduler's behaviour. This build still helps: once a night, the backups and the board's warning are right whatever starts the night. It just can't make the night start on time.",
-   "next": "Recommend: in a later lab brief, have the status board start tonight's night checks by hand (workflow_dispatch, which starts at once) whenever it runs inside the window and no night checks have run yet. It already runs on every push and pull request change, so it costs nothing and needs no set-up. It only helps on evenings with some activity. Then count missed nights for a week before anything bigger (a free outside timer needs a key stored outside GitHub)."
+   "next": "The Editor, 15 Dec: yes (the status board starts the night checks itself inside the window when none has run). For the next lab brief, 047-3. Before: Recommend: in a later lab brief, have the status board start tonight's night checks by hand (workflow_dispatch, which starts at once) whenever it runs inside the window and no night checks have run yet. It already runs on every push and pull request change, so it costs nothing and needs no set-up. It only helps on evenings with some activity. Then count missed nights for a week before anything bigger (a free outside timer needs a key stored outside GitHub)."
   },
   {
    "name": "F046-6",
@@ -428,11 +418,11 @@
   },
   {
    "name": "F044-3-1",
-   "status": "ASK",
+   "status": "OPEN",
    "date": "14 Dec",
    "issue": "A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh check run by itself after main is fixed: the \"results refresh\" workflow (sims/lab/refresh.sh) leaves a delivery that is behind main but has no conflict alone, re-running the old run re-tests the old…",
    "issueFull": "A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh check run by itself after main is fixed: the \"results refresh\" workflow (sims/lab/refresh.sh) leaves a delivery that is behind main but has no conflict alone, re-running the old run re-tests the old merge, and the page has no \"Update branch\" button. So it needs a person: close and reopen it. Recommendation: a later lab build lets \"results refresh\" also merge main into a delivery that is behind main and whose checks failed, so a fix on main reaches stuck deliveries without a click (out of this brief's scope: how results are delivered or merged).",
-   "next": "The Editor"
+   "next": "The Editor, 15 Dec: yes. For the next lab brief, 047-3. Before: The Editor"
   },
   {
    "name": "F046-5",
@@ -14843,7 +14833,7 @@
   "latestStretchRuns": 2
  },
  "needsYou": {
-  "count": 4,
+  "count": 2,
   "rows": [
    {
     "kind": "ask",
@@ -14866,28 +14856,6 @@
      "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2"
     },
     "flag": "F047-2-2"
-   },
-   {
-    "kind": "ask",
-    "pill": "Needs an answer",
-    "title": "F047-2-1 · 14 Dec",
-    "body": "GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines will probably not fix the night.",
-    "action": {
-     "text": "Read the flag",
-     "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1"
-    },
-    "flag": "F047-2-1"
-   },
-   {
-    "kind": "ask",
-    "pill": "Needs an answer",
-    "title": "F044-3-1 · 14 Dec",
-    "body": "A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh check run by itself after main is fixed: the \"results…",
-    "action": {
-     "text": "Read the flag",
-     "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1"
-    },
-    "flag": "F044-3-1"
    }
   ],
   "last": {
@@ -15018,11 +14986,25 @@
  ],
  "openFlags": [
   {
+   "name": "F047-2-1",
+   "status": "OPEN",
+   "date": "14 Dec",
+   "issue": "GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines will probably not fix the night.",
+   "href": "https://github.com/productofdefiance/Flagfall/blob/docs/flags-047-2-044-3/flags/047-2.md#:~:text=F047%2D2%2D1"
+  },
+  {
    "name": "F046-6",
    "status": "OPEN",
    "date": "14 Dec",
    "issue": "How lessons read: rules for every chapter.",
    "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/046.md#:~:text=F046%2D6"
+  },
+  {
+   "name": "F044-3-1",
+   "status": "OPEN",
+   "date": "14 Dec",
+   "issue": "A results pull request whose checks failed only because of main's own tests (as #148) gets no fresh check run by itself after main is fixed: the \"results…",
+   "href": "https://github.com/productofdefiance/Flagfall/blob/docs/flags-047-2-044-3/flags/044-3.md#:~:text=F044%2D3%2D1"
   },
   {
    "name": "F046-5",
@@ -15039,11 +15021,11 @@
    "href": "https://github.com/productofdefiance/Flagfall/blob/main/FLAGS.md#:~:text=F40"
   }
  ],
- "openFlagsCount": 3,
+ "openFlagsCount": 5,
  "openFlagsMore": 0,
  "tiles": {
   "building": 0,
-  "flagsAsk": 4,
+  "flagsAsk": 2,
   "flagsNewest": "F049-3",
   "flagsMoreAsk": 0,
   "flagsMoreOpen": 0
