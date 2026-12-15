@@ -111,7 +111,7 @@ On the pull request's play link, rule set v3.14, a Light-heavy squad against Bra
 3. Kill a target a friend is Evading from: the friend's Evade is gone.
 
 ## Report
-*Filled in by Claude Code. Status: built and checked; **Stage A is playing on the lab**; Stage B and the Editor's decision come after it. The pull request stays Draft.*
+*Filled in by Claude Code. Status: built and checked; **Stage A done** (below); **Stage B queued for tonight**; then the Editor's decision (`F050-1`). The pull request stays Draft.*
 
 - **What's in:**
   - **Rule set v3.14** (`data.js`): v3.13 plus `bankEvade` and `evadeWaitSupport` (both on). It sits **before** v3.13 in `PRESETS`, so v3.13 stays the newest preset and the new-game default (item 1); on lock, a one-line reorder makes v3.14 the newest. On the board it is picked by name.
@@ -132,10 +132,46 @@ On the pull request's play link, rule set v3.14, a Light-heavy squad against Bra
   - `regress_engine.js`, 3 games a set, main's board against this one (a session run, with v3.13 hashed instead of skipped, since v3.14 is not last): **every line identical**, 35 lines. Rule sets: `match3 37397ef2bd3ed86b`, `v1 7b25bca651c0cb31`, `v2 ddbe5fc437ff4e9d`, `v3 26371927b53d4413`, `v3.1 c71e4cd12fc984b0`, `v3.2 f62a061d2c147d83`, `v3.3 e6151bf463d6c9f8`, `v3.4 ee6ce003ac760250`, `v3.5 fca989aecfaf21c9`, `v3.6 a6bf327b54f7d5a1`, `v3.7 dd3c27d9dc9aafbb`, `v3.10 0ceb5d4324aabdfe`, `v3.11 e15d49b1439a108e`, `v3.12 0c2793601138bf16`, `v3.13 d6e351a7748d27b2`; 9v9 and 13v13 lines for Brains 11, 12 and 13 on v3.11 to v3.13 identical too (e.g. `v3.13 9v9 brain13 abff2592cced08b4`, `v3.13 13v13 brain13 840da267a4004391`).
   - `sims/brainhash.js`, Brains 5 to 13 on every preset: **all 144 lines on presets up to v3.13 identical** to main's; v3.14 lines are new (e.g. `brain13 v3.14 aa9a38086f2b5fe9`).
   - v3.14's own regress lines: PENDING.
-- **Baseline table (rule changes only):** PENDING (Stage A).
-- **Bot minimum (met / not met, with numbers):** PENDING (Stage A). A local look (4 games, 5v5, all Light against all Heavy, both sides Brain 14): 28 Evades, 13 held past another unit's action, 8 of those followed by a friend's attack using their Support, 6 lost to a kill, **0 lapsed at End turn**.
+- **Baseline table (rule changes only):** **Stage A**, 200 games a line, all on v3.14, Brain 14 both sides (on "old" it plays as Brain 13), the same deals for every line of a group and format (`results/v4.04.00+050/2026-12-15_screen_banked-evade-stage-a/`, played on GitHub). Share = the Light (or Light-leaning) side's KO/TKO wins over all KO/TKO wins, ± 1 SE; tiebreak wins and draws are in the run's `SUMMARY.md` and counting tiebreak wins as wins changes no reading by more than 2 points. A screen: gaps under about 4 points are noise.
+
+  (a) all Light against all Heavy (A = Light):
+
+  | Format | old | new | brake | holdEvade 2 | holdEvade 0 |
+  |---|---|---|---|---|---|
+  | 5v5 | 56.7 ± 4.0 | 65.4 ± 3.8 (+8.7) | 58.6 ± 4.1 (+1.9) | 54.5 ± 4.0 | 57.2 ± 3.9 |
+  | 7v7 | 43.0 ± 4.1 | 39.0 ± 3.7 (−4.0) | 25.7 ± 3.3 (−17.3) | 26.4 ± 3.5 | 42.1 ± 4.0 |
+  | 9v9 | 48.6 ± 3.8 | 50.0 ± 3.7 (+1.4) | 35.8 ± 3.7 (−12.8) | 21.3 ± 3.0 | 47.6 ± 3.9 |
+  | 13v13 | 27.5 ± 3.2 | 14.7 ± 2.6 (−12.8) | 15.1 ± 2.6 (−12.4) | 11.7 ± 2.3 | 32.5 ± 3.4 |
+
+  (b) about two thirds Light against the default lineup (A = Light-leaning):
+
+  | Format | old | new | brake |
+  |---|---|---|---|
+  | 5v5 | 45.7 ± 3.9 | 39.0 ± 3.8 (−6.7) | 50.0 ± 4.0 (+4.3) |
+  | 7v7 | 40.3 ± 3.6 | 43.8 ± 3.7 (+3.5) | 40.4 ± 3.7 (+0.1) |
+  | 9v9 | 45.4 ± 3.7 | 59.4 ± 3.7 (+14.0) | 48.6 ± 3.8 (+3.2) |
+  | 13v13 | 54.3 ± 3.6 | 44.7 ± 3.6 (−9.6) | 53.0 ± 3.7 (−1.3) |
+
+  (c) default mirror, old → new: first mover's share of decisive games 37.6 → 35.9 (5v5), 51.1 → 44.3 (7v7), 50.3 → 51.7 (9v9), 29.4 → 29.3 (13v13), each about ± 3.6; **ended on the turn limit** 11.0 → 9.5, 10.0 → 8.5, **7.5 → 11.0, 3.0 → 8.0**.
+
+  Light units lost a game, old → new: (a) 3.62 → 3.34, 5.86 → 5.92, 6.54 → 6.33, 9.84 → 10.31; (b) 2.78 → 2.73, 4.51 → 4.46, 4.46 → 4.42, 7.19 → 7.42. Holder KO, pull KO, TKO, pulls and the rest of the baseline columns are in the run's `SUMMARY.md`; none moves beyond noise except the turn-limit shares above.
+
+  Lab counts, (a) new, Light side, per game (5v5 / 7v7 / 9v9 / 13v13): Evades taken at once 3.2 / 3.9 / 5.6 / 7.0 (old 4.5 / 6.5 / 9.0 / 11.6); **held past another unit's action 5.9 / 6.7 / 10.6 / 10.3**; held, then a friend's attack counted its Support 3.7 / 3.7 / 5.4 / 4.3; **held, lost to a kill (ruling 1) 1.9 / 2.3 / 3.9 / 3.8**; **lapsed at End turn 0 / 0 / 0 / 0**; Support points from waiting units 5.0 / 4.8 / 7.5 / 5.9; Support points from a unit part-way through a split Evade 0.00 / 0.03 / 0.06 / 0.09.
+
+  Lineups (fixed card lists; the same for every line): Light 5v5 `LM LM LA LA LR`, 7v7 `LM LM LM LA LA LR LR`, 9v9 `LC LM LM LM LA LA LR LR`, 13v13 `LC LC LM LM LM LA LA LA LR LR LR`; Heavy `HM HM HA HA HR`, `HM HM HM HA HA HR HR`, `HC HM HM HM HA HA HR HR`, `HC HC HM HM HM HA HA HA HR HR HR`; Light-leaning `LM LM LR HM HA`, `LM LM LM LA LR HM HA`, `LC LM LM LA LR HC HM`, `LC LM LM LM LA LA LR LR HC HM HA`; default `HM HM HA LM LR`, `HM HM LM HR LR HA LA`, `HC LC HM HA HR LR LA`, `HC LC HM HM HA HA HR LR LA LM LM`.
+
+  Against the reading guide: 1 strength **past the line** at (a) 5v5 and (b) 9v9, under it with the brake; 2 side effects **past the line** (turn limit +3.5 at 9v9, +5.0 at 13v13); 3 split Evades negligible; 4 the bot holds 6 to 11 a game, none lapsed; 5 speed met. In (a) at 7v7 to 13v13 the falls are likely Brain 14's holding, not the rule (`F050-2`; likely, not isolated): holdEvade 0 on the same deals is level with old.
+
+  **Stage B** (`studies/queue/banked-evade-stage-b.json`, 34 lines, 1,000 games a line, fresh deals): (a) and (b) old and new every format; the lines that moved by more than 1 SE: (a) brake and holdEvade 2 at 7v7, 9v9, 13v13, (a) holdEvade 0 at 13v13, (b) brake at 5v5, (c) old and new at 7v7, 9v9, 13v13; and the head to head every format (the default decision needs every format). It is pushed at the start of the lab's night window. Results: PENDING.
+- **Bot minimum (met / not met, with numbers):** **met by the brief's measures**: in (a), Brain 14 holds 5.9 to 10.6 Evades a game, 3.7 to 5.4 of them then give Support to a friend's attack, 1.9 to 3.9 are lost to a kill, and **0 lapse at End turn** (the misuse line is 1 in 20). But see `F050-2`: in all-Light 13v13 its holding likely loses more than it gains.
+  - **Brain 14 against Brain 13**, v3.14, default lineups, Brain 14's share of decisive games (KO/TKO; tiebreak wins apart): 5v5 48.4 ± 3.7, 7v7 58.6 ± 3.7, 9v9 56.2 ± 3.7, 13v13 54.0 ± 3.6. The default bar (50% less 2 SE, every format) is met at 7v7 only; at 200 games it can't be met unless the gap is large, so Stage B plays these at 1,000.
+  - **Turn times**, slowest side-turn, "old" (Brain 14 playing as Brain 13) → new, (a): 5v5 0.63 → 0.66 s, 7v7 1.40 → 1.79 s, 9v9 2.79 → 3.43 s, 13v13 6.92 → 7.50 s; slowest anywhere 8.3 s (13v13, brake). Median side-turn 11 ms to 0.11 s everywhere, no format slower by more than its noise. Parent copied: **Brain 13** (the default after 049).
 - **Primer (lessons added or changed, or none):** none. Lessons 1 to 3 never mention Evade and play on the newest preset (v3.13), so no line is made wrong.
-- **Settings review (brain builds only):** PENDING (Stage A: `holdEvade` 0, 1, 2).
-- **Known gaps:** Support from units waiting on their Evade is counted on normal attacks only, not specials. The workflow "flags merge themselves" fails to start on this and other branches; not from this build.
-- **Flags closed / opened:** PENDING.
+- **Settings review (brain builds only):** Brain 14's one new setting, `model.holdEvade`, on the Light side of (a), against 1 (ships):
+  - **0** (as today): 5v5 57.2 vs 65.4 (holding helps, +8.2, about 1.5 SE); 7v7 42.1 vs 39.0 and 9v9 47.6 vs 50.0 (noise); **13v13 32.5 vs 14.7 (holding hurts, −17.8, about 4 SE)**.
+  - **2** (lab only): worse than 1 everywhere: 5v5 −10.9, 7v7 −12.6, 9v9 −28.7, 13v13 −3.0. Holding every Evade is bad play, so 2 is **not** the upper bound the brief expected; Stage B keeps it at 7v7 to 13v13 for the record.
+  - **Useless settings:** none found: the one setting moves results beyond noise both ways. The other settings are Brain 13's, unchanged, and were reviewed in 049.
+  - **Missing settings:** `F050-2` (hold only when a friend's attack this turn will count the Support; never under the brake). Harder to prove than the first list: the evidence is one matchup and the cause is likely, not isolated.
+- **Known gaps:** the Stage A numbers are a screen (200 games): the strength and turn-limit readings need Stage B before anything is decided. Support from units waiting on their Evade is counted on normal attacks only, not specials. The workflow "flags merge themselves" fails to start on this and other branches; not from this build.
+- **Flags closed / opened:** opened `F050-1` (the lock decision) and `F050-2` (Brain 14's holding), both `ASK`. None closed.
 - **Pull request:** #157, branch `claude/intelligent-albattani-wocvqc`.
