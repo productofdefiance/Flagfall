@@ -1762,11 +1762,14 @@
     startTurn(st, next);
   }
 
-  /** The turn-limit order: more damage to the enemy flag, then fewer beings lost, then a draw. */
+  /** The turn-limit order: more damage to the enemy flag, then fewer beings lost, then a draw. v3.13 (limitFlagOnly, Game
+      Laws 2.7, Brief 049): more damage to the enemy flag, then a draw (units lost never break a tie). The double knockout
+      (2.8) calls this too, so it follows. */
   function tiebreak(st) {
     const dmgBy = { N: st.pole.S, S: st.pole.N };
     const lost = { N: beingsLost(st, "N"), S: beingsLost(st, "S") };
     if (dmgBy.N !== dmgBy.S) return { winner: dmgBy.N > dmgBy.S ? "N" : "S", reason: "more pull damage" };
+    if (sw(st, "limitFlagOnly")) return { winner: null, reason: "draw" };
     if (lost.N !== lost.S) return { winner: lost.N < lost.S ? "N" : "S", reason: "fewer beings lost" };
     return { winner: null, reason: "draw" };
   }
@@ -1798,6 +1801,7 @@
         if (rs.switches && rs.switches.specials && c.special) st.units[st.units.length - 1].sp = "unused";   // v3.7
       }
     }
+    if (opts.steadyDice) st.steadyDice = true;   // Brief 046: lessons only; a match without it has no such key and plays as before
     if (opts.size) st.size = opts.size;   // Brief 035: the format chosen; a match without it sizes itself from North's lineup
     if (rs.switches && rs.switches.fields) st.field = fieldFor(rs, matchSize(st)).id;   // v3.8: the format's own field
     Object.defineProperty(st, "events", { value: [], writable: true, enumerable: false, configurable: true });   // Brief 018 §10.8
@@ -1845,6 +1849,9 @@
   /** Apply one action, throwing on an illegal one (the state may then be half-changed). */
   function apply(st, action, roll) {
     roll = roll || (() => rollWith(st, Math.random));
+    // Brief 046 (the primer): steady dice. Every roll is the normal result (normalDie), whatever source was passed, so
+    // attacks and pulls land their normal result. Only a match started with opts.steadyDice has st.steadyDice.
+    if (st.steadyDice) roll = () => normalDie(st);
     if (!action || typeof action !== "object" || typeof action.type !== "string") fail("An action must have a type.");
     if (action.type === "deploy") {
       if (action.team !== "N" && action.team !== "S") fail("Deployment needs a side, N or S.");
@@ -1959,12 +1966,17 @@
   }
 
   /** What a unit can do right now, for the board to highlight. */
+  /** F012-2-1 (Brief 049; Game Laws 1.16, an empty action): a plain move never ends on the hex the unit stands on. The
+      search can walk out and back in (a rider starting in an enemy zone or beside a live spear), so its own hex is taken
+      off the list here, for every rule set: a listing fix, not a rule. Two separate moves out and back, an Evade back to
+      the hex the unit began its turn on and a Breakaway path through its own start hex stay legal (they never use it). */
+  function ownHexOff(moves, u) { if (moves[u.hex]) delete moves[u.hex]; return moves; }
   function options(st, uid) {
     const u = unitByUid(st, uid);
     const empty = { moves: {}, attacks: [], pull: null, brace: false, swaps: [] };
     if (!u || u.hp <= 0 || st.phase !== "play" || u.team !== st.toMove || u.done) return empty;
     const ev = evadeTarget(st, u);
-    if (ev) return Object.assign(empty, { moves: reachMap(st, u), evading: ev.uid });   // v3.3: only steps away, or End unit
+    if (ev) return Object.assign(empty, { moves: ownHexOff(reachMap(st, u), u), evading: ev.uid });   // v3.3: only steps away, or End unit
     const g = st.rs.game;
     const can = (cost) => u.stam + EPS >= cost && st.cmd + EPS >= cost;
     const attacks = [];
@@ -1986,7 +1998,7 @@
       if (f.team !== u.team || f === u || fieldOf(st).dist(f.hex, u.hex) !== 1 || evadeTarget(st, f)) continue;
       try { const c = swapCosts(st, u, f); if (u.stam + EPS >= c[0] && f.stam + EPS >= c[1] && st.cmd + EPS >= c[0] + c[1]) swaps.push(f.uid); } catch (e) { /* not allowed */ }
     }
-    const out = { moves: reachMap(st, u), attacks, pull, brace: can(g.braceCost) && !warm, swaps };
+    const out = { moves: ownHexOff(reachMap(st, u), u), attacks, pull, brace: can(g.braceCost) && !warm, swaps };
     // v3.7 (Brief 011): the special, as attack and pull are: its state, whether it can be warmed up or fired, and the
     // exact preview for every legal target. Only for units that have one.
     const kind = specialOf(st, u);

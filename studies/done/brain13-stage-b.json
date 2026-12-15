@@ -1,0 +1,155 @@
+{
+ "id": "brain13-stage-b",
+ "seed_name": "brain13",
+ "kind": "study",
+ "brief": "049",
+ "question": "Brief 049 Stage B (study, 1,000 games a line, v3.13, release-run squads, games 200 to 1,199 of the Stage A deals, so no game repeats Stage A): the default-brain bar. Brain 13 against Brain 12 head to head in all four formats (Brain 13 at 50% or better, less 2 standard errors); Brain 12 mirror against Brain 13 mirror at 5v5 and 7v7 (the 5v5 turn-limit share falls by 8 points or more; a lone holder against two or more units at the limit falls by half or more); each holder setting at 5v5 and 7v7, Brain 13 against Brain 13 with fortPull 0 and with loneHold 0 (a setting losing beyond 2 standard errors ships off). Holder lines at 9v9 and 13v13 and the settings-review lines are left at Stage A: they changed 4 or fewer games of 200 (14 for endWeight 10).",
+ "tags": [
+  "brain13",
+  "brain12",
+  "v3.13",
+  "brief049",
+  "stage-b"
+ ],
+ "measures": [
+  "play",
+  "victory",
+  "open_flag",
+  "holder_sorties",
+  "fort_deaths"
+ ],
+ "matchups": [
+  {
+   "name": "h2h-5",
+   "a": "brain13",
+   "b": "brain12",
+   "rules": "v3.13",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 1000,
+   "seed_as": "h2h-5",
+   "seed_from": 200
+  },
+  {
+   "name": "h2h-7",
+   "a": "brain13",
+   "b": "brain12",
+   "rules": "v3.13",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 1000,
+   "seed_as": "h2h-7",
+   "seed_from": 200
+  },
+  {
+   "name": "h2h-9",
+   "a": "brain13",
+   "b": "brain12",
+   "rules": "v3.13",
+   "format": "s9",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "h2h-9",
+   "seed_from": 200
+  },
+  {
+   "name": "h2h-13",
+   "a": "brain13",
+   "b": "brain12",
+   "rules": "v3.13",
+   "format": "s13",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "h2h-13",
+   "seed_from": 200
+  },
+  {
+   "name": "m12-5",
+   "a": "brain12",
+   "b": "brain12",
+   "rules": "v3.13",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 1000,
+   "seed_as": "mirror-5",
+   "seed_from": 200
+  },
+  {
+   "name": "m13-5",
+   "a": "brain13",
+   "b": "brain13",
+   "rules": "v3.13",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 1000,
+   "seed_as": "mirror-5",
+   "seed_from": 200
+  },
+  {
+   "name": "m12-7",
+   "a": "brain12",
+   "b": "brain12",
+   "rules": "v3.13",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 1000,
+   "seed_as": "mirror-7",
+   "seed_from": 200
+  },
+  {
+   "name": "m13-7",
+   "a": "brain13",
+   "b": "brain13",
+   "rules": "v3.13",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 1000,
+   "seed_as": "mirror-7",
+   "seed_from": 200
+  },
+  {
+   "name": "fortpull0-5",
+   "a": "brain13",
+   "b": "brain13:fortPull=0",
+   "rules": "v3.13",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 1000,
+   "seed_as": "h2h-5",
+   "seed_from": 200
+  },
+  {
+   "name": "fortpull0-7",
+   "a": "brain13",
+   "b": "brain13:fortPull=0",
+   "rules": "v3.13",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 1000,
+   "seed_as": "h2h-7",
+   "seed_from": 200
+  },
+  {
+   "name": "lonehold0-5",
+   "a": "brain13",
+   "b": "brain13:loneHold=0",
+   "rules": "v3.13",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 1000,
+   "seed_as": "h2h-5",
+   "seed_from": 200
+  },
+  {
+   "name": "lonehold0-7",
+   "a": "brain13",
+   "b": "brain13:loneHold=0",
+   "rules": "v3.13",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 1000,
+   "seed_as": "h2h-7",
+   "seed_from": 200
+  }
+ ]
+}

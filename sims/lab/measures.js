@@ -1054,5 +1054,40 @@ MEASURES.rideovers = {
   }
 };
 
-const ALWAYS = ["outcome", "timing", "stall", "lead", "alone", "victory", "sideturn", "holder_sorties"];   // sideturn: Brief 033; holder_sorties: Brief 040
+// Brief 049 (Game 4): side-turns that end with a side's flag empty (its holder off it, the flag not yet down) while an
+// enemy could pull it next turn (Bot.flagThreat: an enemy that can pull next turn and step onto the goal zone, the
+// canPullStep reading), per brain (of_a_ = brain A's side, of_b_ = brain B's), and how many of those were followed by
+// the flag falling on the enemy's turn. _lone: the same when that side had one unit left.
+const OF_COLS = [];
+for (const w of ["a", "b"]) for (const k of ["turns", "fell", "lone", "lone_fell"]) OF_COLS.push(`of_${w}_${k}`);
+MEASURES.open_flag = {
+  about: "Open flag (Brief 049): side-turns that end with the side's flag empty (holder off it, flag not down) while an enemy could pull it next turn (the canPullStep reading), per brain (of_a_ = brain A's side, of_b_ = brain B's): of_*_turns, and of_*_fell those followed by the flag falling on the enemy's turn; of_*_lone and of_*_lone_fell the same when the side had one unit left.",
+  columns: OF_COLS,
+  make(ctx) {
+    const { E, Bot } = ctx, o = Object.fromEntries(OF_COLS.map((k) => [k, 0]));
+    if (!Bot || !Bot.flagThreat) return { end: () => ({}) };
+    const who = (t) => (t === ctx.aTeam ? "a" : "b"), open = {};   // team -> { lone } while the enemy's turn runs
+    return {
+      before(st, c) {
+        if (!c || !c.action || c.action.type !== "end" || st.phase !== "play") return;
+        const t = st.toMove, foe = E.foeOf(t);
+        delete open[foe];   // the side ending now was the enemy of an open flag: that turn is over, the flag stood
+        if (Bot.flagThreat(st, t) > 0) {
+          const lone = E.alive(st).filter((u) => u.team === t).length === 1;
+          o[`of_${who(t)}_turns`]++; if (lone) o[`of_${who(t)}_lone`]++;
+          open[t] = { lone };
+        }
+      },
+      after(st) {
+        for (const t of Object.keys(open)) if (E.flagLeft(st, t) <= 0) {
+          o[`of_${who(t)}_fell`]++; if (open[t].lone) o[`of_${who(t)}_lone_fell`]++;
+          delete open[t];
+        }
+      },
+      end() { return o; }
+    };
+  }
+};
+
+const ALWAYS = ["outcome", "timing", "stall", "lead", "alone", "victory", "sideturn", "holder_sorties", "open_flag"];   // sideturn: Brief 033; holder_sorties: Brief 040; open_flag: Brief 049
 module.exports = { MEASURES, ALWAYS };

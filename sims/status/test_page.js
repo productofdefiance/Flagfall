@@ -105,7 +105,7 @@ async function run(check, B, board, json) {
   const TOP = path.join(__dirname, "..", "..");
   let history = [];
   try { history = require("../../tools/stamp-version.js").countAt(TOP, "HEAD", "HEAD").history; } catch (e) { history = []; }
-  const trends = TR.gather(TR.fileReader(TOP), history);
+  const trends = TR.gather(require("./pinned.js").statusReader(TOP), history);   // Brief 044-3: pinned at v4.01.00
   const data = Object.assign({}, json, { trends });
   for (const hash of ["", "#trends"]) {
     const app = { innerHTML: "" }, errors = [];

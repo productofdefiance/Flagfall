@@ -19,6 +19,7 @@
   const roll = () => E.rollWith(App.st, rand);
   function rebuild() {
     const m = App.match;
+    if (m.lesson) { App.st = GGApp.rebuildLesson(m); Anim.plays = []; Anim.last = null; return; }   // Brief 046: a lesson starts from its own set-up
     const st = E.newMatch(m.rs, m.opts);
     for (const a of m.actions) {
       const r = E.act(st, a, () => a.die);

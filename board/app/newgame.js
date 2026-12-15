@@ -36,6 +36,7 @@
       <div><h1 class="title">Flagfall<br>Arena</h1><p class="note" style="margin-top:8px">${esc(homeLine())}</p></div>
       ${cont ? item("continue", "play", "Continue match", cont, true) : ""}
       ${item("new", "plus", "New game", "Format, sides, lineups", !cont)}
+      ${GGApp.learnItem ? GGApp.learnItem(item) : ""}
       ${item("go-units", "table", "Unit data and rules", "Every number the rules use, editable")}
       ${item("go-opponent", "bot", "Opponent", "How the bot weighs its moves")}
       ${item("go-match", "list", "Matches", "Current match record, past results")}

@@ -72,6 +72,7 @@
     if (!ui.sel) ui.spRow = false;   // Brief 026: the special row belongs to the tapped unit
     renderTopbar(); renderBoard(); renderUnitbar(); updateTurnLine(); renderActions(); renderSheet(); renderSide(); renderCover(); renderHint(); renderMenu();
     renderLog();   // the log panel first: it changes the field's width
+    if (App.lesson) GGApp.renderLesson();   // Brief 046: the lesson card and sheets
     if (ui.deployView) deployFit();
     applyZoom(); renderTag();
     $("namesbtn").setAttribute("aria-pressed", ui.names ? "true" : "false");
@@ -214,6 +215,7 @@
     if (a !== "end" && ui.confirmEnd) { ui.confirmEnd = false; if (App.view === "play") renderActions(); }
     // Brief 034 §1.5: the screen stays live while the bot thinks, but nobody acts for the bot's side or ends its turn.
     if (App.view === "play" && st && st.phase === "play" && isBot(st.toMove) && BOT_TURN_LOCKED.has(a)) return;
+    if (GGApp.onPrimerAction(a, el)) return;   // Brief 046: the primer's buttons
     switch (a) {
       case "go": {
         const to = el.dataset.to;

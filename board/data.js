@@ -242,7 +242,14 @@
   V312.id = "v3.12"; V312.name = "v3.12 (2026-12-06)";
   V312.note = "v3.11 with Arc Hit aimable at an empty hex or a friend's hex next to the Heavy Melee, as long as an enemy is in the arc (the friend is never hit).";
   V312.switches.arcEmptyCentre = true;
-  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312];
+  /* Rule set v3.13 (Brief 049, Game Laws 2.7 and 2.8, locked 19 Nov): v3.12 plus one switch, `limitFlagOnly`: at the turn
+     limit (and in a double knockout) more damage to the enemy flag wins and level on the flag is a draw. Units lost no
+     longer break a tie. */
+  const V313 = JSON.parse(JSON.stringify(V312));
+  V313.id = "v3.13"; V313.name = "v3.13 (2026-12-13)";
+  V313.note = "v3.12 with the turn-limit order of Game Laws 2.7: more damage to the enemy flag wins; level on the flag is a draw (units lost no longer break a tie). A double knockout uses the same order.";
+  V313.switches.limitFlagOnly = true;
+  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312, V313];
 
   const TRAITS = { tackle: "Tackle", reach: "Reach", ignoreArmor: "Ignores Armor", vault: "Vault", none: "None" };
   const BRACES = { parry: "Parry", dodgeDouble: "Dodge doubles", spike: "Set spear", zone: "Projects Zone of Control", fullStamina: "Full Stamina next turn", noSupport: "No Support against it", trample: "Trample", pursuit: "Pursuit", none: "None" };

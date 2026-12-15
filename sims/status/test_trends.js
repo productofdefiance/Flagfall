@@ -22,20 +22,7 @@ try { history = require("../../tools/stamp-version.js").countAt(TOP, "HEAD", "HE
 // Brief 037-3: the checks on the real back-fill read only the versions they were written for (up to FROZEN), so a new
 // release run on main can never fail them. Later runs are left out of index.csv and same.csv as the reader sees them.
 const FROZEN = "v3.22.00";
-const csvCell = (v) => (/[",\n\r]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-function frozenReader(reader, upTo) {
-  const keep = (r) => {
-    const v = r.kind === "release" ? TR.versionOfId(r.id) : r.kind === "same" ? r.version : null;
-    return !v || TR.verCmp(v, upTo) <= 0;
-  };
-  const filter = (text) => {
-    if (text == null) return text;
-    const head = String(text).split("\n")[0].replace(/\r$/, "").split(",");
-    const rows = TR.parseCsv(text).filter((r) => keep(Object.assign({ kind: r.kind || "same" }, r)));
-    return head.join(",") + "\n" + rows.map((r) => head.map((h) => csvCell(r[h] == null ? "" : r[h])).join(",")).join("\n") + (rows.length ? "\n" : "");
-  };
-  return Object.assign({}, reader, { text: (p) => (p === "results/index.csv" || p === "results/same.csv" ? filter(reader.text(p)) : reader.text(p)) });
-}
+const { frozenReader } = require("./pinned.js");   // Brief 044-3: one copy, shared with the status board and page checks
 const t = TR.gather(frozenReader(TR.fileReader(TOP), FROZEN), history);
 const vs = t.versions;
 const real = vs.filter((p) => !p.same);
@@ -271,7 +258,7 @@ check("no trends yet: the tab says so", /No release runs/.test(P.renderApp({}, {
   check("Stalls are judged on the pooled stretch (14.0% and 17.0% → 15.5%: Above), the value shown is the version's own", o.value === 0.17 && o.pooled === 0.155 && o.runs === 2 && o.verdict.word === "Above",
     JSON.stringify(o));
   check("the first version of the stretch is judged on itself (14.0%: In zone)", two.versions[0].ind["5v5"].stalls.verdict.word === "In zone"); }
-{ const all = TR.gather(TR.fileReader(TOP), history);
+{ const all = TR.gather(require("./pinned.js").statusReader(TOP), history);   // Brief 044-3: pinned at v4.01.00
   const v4 = all.versions.find((p) => p.version === "v4.01.00");
   const want = { "5v5": [0.697, 0.411, 0.001], "7v7": [0.681, 0.332, 0.001], "9v9": [0.568, 0.276, 0.002], "13v13": [0.612, 0.366, 0.001] };
   const bad = v4 ? Object.keys(want).filter((f) => {

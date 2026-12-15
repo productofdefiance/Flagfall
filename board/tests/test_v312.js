@@ -7,7 +7,7 @@
 const E = require("../engine.js"), W = require("../watch.js"), Bot = require("../bot.js");
 const { PRESETS } = require("../data.js");
 const { DEFAULT_BRAINS } = require("../brain.js");
-const V312 = PRESETS[PRESETS.length - 1], V311 = PRESETS.find((p) => p.id === "v3.11"), V310 = PRESETS.find((p) => p.id === "v3.10");
+const V312 = PRESETS.find((p) => p.id === "v3.12"), V311 = PRESETS.find((p) => p.id === "v3.11"), V310 = PRESETS.find((p) => p.id === "v3.10");
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
 const copy = (x) => JSON.parse(JSON.stringify(x));
@@ -54,8 +54,9 @@ const stateKey = (st) => JSON.stringify({ units: st.units, pole: st.pole, cmd: s
   ok(JSON.stringify(G.arcOf("E10", "E11")) === JSON.stringify(["E11", "D10", "F10"]) && !G.arcOf("E10", "D10").includes("F10") && !G.arcOf("E10", "F10").includes("D10"), "D10 and F10 share only the arc centred on E11"); }
 
 // ---------------------------------------------------------------- 1. The preset
-ok(V312.id === "v3.12" && PRESETS[PRESETS.length - 1] === V312, "v3.12 is the newest preset (the new-game default)");
-ok(V312.switches.arcEmptyCentre === true && PRESETS.filter((p) => p !== V312).every((p) => !p.switches.arcEmptyCentre), "only v3.12 has arcEmptyCentre");
+// Brief 049: v3.13 follows v3.12 (and keeps its switch), so v3.12 is read by name.
+ok(V312.id === "v3.12" && PRESETS.indexOf(V312) === PRESETS.findIndex((p) => p.switches.arcEmptyCentre), "v3.12 is the first preset with arcEmptyCentre");
+ok(V312.switches.arcEmptyCentre === true && PRESETS.slice(0, PRESETS.indexOf(V312)).every((p) => !p.switches.arcEmptyCentre), "no preset before v3.12 has arcEmptyCentre");
 { const a = copy(V311), b = copy(V312);
   for (const k of ["id", "name", "note"]) { delete a[k]; delete b[k]; }
   delete b.switches.arcEmptyCentre;
@@ -129,7 +130,7 @@ function arcSetup(place, opt) {
   A(s3, { type: "special", uid: "N-HM", centre: "E9" });
   ok(stateKey(s3) === k3, "a refused hex centre changes nothing"); }
 { // The same refusals on v3.11 and older, for every centre action.
-  for (const rs of PRESETS.filter((p) => p !== V312 && p.switches.specials)) {
+  for (const rs of PRESETS.filter((p) => !p.switches.arcEmptyCentre && p.switches.specials)) {   // Brief 049: v3.13 keeps the switch
     const st = arcSetup({ "S-LM": "D10", "S-HR": "F10" }, { rs });
     const r = A(st, { type: "special", uid: "N-HM", centre: "E11" });
     ok(!r.ok && /aims only at an enemy/.test(r.error), `${rs.id} refuses a centre action: ${r.error}`);
