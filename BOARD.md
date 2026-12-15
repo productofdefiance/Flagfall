@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 12:02 pm ET
+STATUS · updated 15 Dec 2026, 12:07 pm ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -32,7 +32,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    050 Banked evade · PR #157 · Draft · checks pass · not reviewed
+    050 Banked evade · PR #157 · Draft · checks running · not reviewed
     052 Primer 2 · PR #163 · Draft · checks running · not reviewed
     053 Primer 2 · PR #162 · Ready · checks pass · reviewed: hold
   Ready to start
