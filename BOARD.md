@@ -1,9 +1,10 @@
-STATUS · updated 14 Dec 2026, 6:49 pm ET
+STATUS · updated 14 Dec 2026, 9:13 pm ET
 
-NEEDS YOU · 3
-  1. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
-  2. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1
-  3. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
+NEEDS YOU · 4
+  1. F049-3 · 15 Dec · At 5v5 the side that moves first wins less often with Brain 13 as the default. · https://github.com/productofdefiance/Flagfall/blob/claude/charming-albattani-tl50cq/flags/049.md#:~:text=F049%2D3
+  2. F047-2-2 · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D2
+  3. F047-2-1 · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the… · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-2.md#:~:text=F047%2D2%2D1
+  4. F044-3-1 · 14 Dec · A results pull request whose checks failed only because of main's own tests (as… · https://github.com/productofdefiance/Flagfall/blob/main/flags/044-3.md#:~:text=F044%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,13 +13,10 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: 2 jobs waiting, oldest 92 min · lab using 1 of 20
+  Queue: 1 job waiting, oldest 0 min
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
-  screen v4.02.00+pr143 · 10 matchups, 2,000 games · 13 Dec
-  screen v4.02.00+pr143 · 30 matchups, 6,000 games · 13 Dec
-  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 13 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.03.00: stalls 26.0% Above · fairness 42.5% Below · bot speed 0.71 s Under
@@ -27,6 +25,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under
 
 FLAGS (open, newest first)
+  ! F049-3 · ASK · 15 Dec · At 5v5 the side that moves first wins less often with Brain…
   ! F047-2-2 · ASK · 14 Dec · A night start that arrives in the daytime still takes all…
   ! F047-2-1 · ASK · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
@@ -36,7 +35,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    049 Turn limit · PR #150 · Draft · checks pass · not reviewed
+    049 Turn limit · PR #150 · Draft · checks running · not reviewed
   Ready to start
     none
   Waiting
