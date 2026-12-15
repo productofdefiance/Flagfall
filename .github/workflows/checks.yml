@@ -85,7 +85,9 @@ jobs:
     needs: changes
     if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # F052-1 (the Editor, 15 Dec): 75, not 45. A screen-only build hashes every preset with every brain on two boards,
+    # about 22 minutes a board since Brief 049.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
         with:
