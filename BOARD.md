@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 10 jobs waiting, oldest 27 min · lab using 6 of 20
+  Queue: 10 jobs waiting, oldest 28 min · lab using 6 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -33,9 +33,10 @@ BUILDS
     050 Banked evade · PR #157 · Draft · checks pass · not reviewed
   Ready to start
     052 Primer 2
+    053 Primer 2
   Waiting
     051 Riding ← 050
-    053 Primer 3 ← 052
+    054 Primer 3 ← 053
   Merged (last 3)
     047-4 Flag merge trigger · 15 Dec
     047-3 Night tooling · 15 Dec
