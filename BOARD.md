@@ -1,8 +1,7 @@
-STATUS · updated 15 Dec 2026, 6:25 am ET
+STATUS · updated 15 Dec 2026, 6:28 am ET
 
-NEEDS YOU · 2
+NEEDS YOU · 1
   1. Main is broken · v4.04.00's release run was cancelled before filing its results. · https://github.com/productofdefiance/Flagfall/actions/runs/49525931083
-  2. F047-3-1 · 15 Dec · Not yet proven: does the lab follow a night started by the board? · https://github.com/productofdefiance/Flagfall/blob/main/flags/047-3.md#:~:text=F047%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 1 job waiting, oldest 0 min · lab using 2 of 20
+  Queue: 11 jobs waiting, oldest 2 min · lab using 6 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -24,7 +23,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under
 
 FLAGS (open, newest first)
-  ! F047-3-1 · ASK · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
+    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
     F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…
     F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
