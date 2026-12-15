@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 10:57 am ET
+STATUS · updated 15 Dec 2026, 12:02 pm ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: clear · lab using 5 of 20
+  Queue: clear · lab using 1 of 20
   screen v4.04.00+pr159 · 5v5 29.0% · 7v7 7.0% on the turn limit · 15 Dec
   release v4.04.00 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec
   study v4.03.00+049 · 5v5 25.4% · 7v7 15.9% on the turn limit · 14 Dec
