@@ -110,21 +110,32 @@ On the pull request's play link, rule set v3.14, a Light-heavy squad against Bra
 2. Pick another unit while one has its Evade: nothing is lost; pick it again and its Evade hexes show.
 3. Kill a target a friend is Evading from: the friend's Evade is gone.
 
-## Report back
-Item 5's tables (Stage A and B) with the lineups used; the ASK; Brain 14's head to head and turn times against its parent; which parent brain Brain 14 copied; the settings review; the primer check.
-
----
-
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code. Status: built and checked; **Stage A is playing on the lab**; Stage B and the Editor's decision come after it. The pull request stays Draft.*
 
 - **What's in:**
+  - **Rule set v3.14** (`data.js`): v3.13 plus `bankEvade` and `evadeWaitSupport` (both on). It sits **before** v3.13 in `PRESETS`, so v3.13 stays the newest preset and the new-game default (item 1); on lock, a one-line reorder makes v3.14 the newest. On the board it is picked by name.
+  - **Engine** (`engine.js`): with `bankEvade` on, another unit's action no longer ends a pending Evade; End turn and End unit do. After every action, a waiting unit whose target has been removed loses its Evade (ruling 1) and its turn ends, as after a kill (3.6); the log says "X's Evade is lost: Y was removed". `evadeTarget()` returns null for a removed target. Steps are measured from the target's hex when each step is taken (as before: `reachMap` and `planRoute` read it live). `evadeMoved` and the zone modes keep their meaning across split moves. The brake (`evadeWaitSupport` off) takes a waiting unit out of Support in `breakdown()` and, for the same reason, out of Pull Support (see below).
+  - **Screen** (`app/taps.js`, `app/datasheets.js`): on v3.14, picking or dragging another unit keeps a waiting Evade (both `endEvade` calls); the unit keeps its Evade chip and shows its Evade hexes when picked again. The Rules sheet's Evade row reads as item 3 says (and says "No Support while it waits" if the brake is on); the two new switches have rows.
+  - **Brain 14** (`brain.js`, `bot.js`): a copy of **Brain 13** (the default after 049) plus `model.holdEvade` (settings line added; carried in watch links and lab orders as `brain14:holdEvade=N`). 1 (ships): the waiting unit is no longer forced first in the beam, so the plan may order other units' attacks before its step; the plan is made again after a special as after a roll; before End turn it takes the best held Evade step that scores above staying and ends the unit otherwise (so no held Evade lapses by oversight). Ruling 1 is weighed by the beam itself: a step replayed after a friend's killing attack is refused, so that branch carries no step. 2 (lab only): every Evade waits until no other unit can act. On rule sets without `bankEvade`, `holdEvade` can't fire.
+  - **Lab** (`sims/lab/measures.js`): new measure `banked` (held, held then used for Support, lost to a kill, lapsed at End turn, ended with no step, declined, split, cut by the old rule, Support points from waiting units and from units part-way through a split Evade, Light units lost per side). Nothing renamed.
+  - **Tests:** `test_v314.js` (61 checks: rulings 1 to 4, the brake, Trample by a friend's attack and by its own, a target removed by a friend's attack and by a special, a split Evade with another unit acting between, End turn and End unit clearing it, tackle and set spear on a later step, the zone exception, 1.16, older rule sets, v3.14 with `bankEvade` off = v3.13 game for game at 5v5, 7v7, 9v9); `test_brain14.js` (27 checks); `test_bankevade_ui.js` (11 browser checks: the pick behaviour on v3.14 and v3.13, the Rules sheet); `test_random_play.js` now also plays v3.14 (0 problems).
 - **Anything beyond the brief, and why:**
+  - **Fixed a crash on main:** the Rules sheet's switch table drew nothing. Brief 049 left a comma out after the Routes row, so JavaScript read the next row as an index and the table's loop threw. One character; `test_bankevade_ui.js` checks every switch row draws.
+  - **Ruling 1, "End unit only":** I end the unit's turn (`done`) when its target is removed, rather than leaving a live unit with only an End unit button. The player sees the same thing (nothing more to do with it), and it matches 3.6's "the attacker's turn ends". Say if the design chat meant otherwise.
+  - **The brake also applies to Pull Support.** The brief names `breakdown()` only; a waiting unit in the enemy goal zone would otherwise still add Pull Support under "no Support while waiting". The brake is off in the preset, so this only matters if the Editor locks with the brake.
+  - **The single-action picker** (`chooseAction`'s evader block) is unchanged: Brain 14, like every brain from Brain 5 on, always plans with the beam (`chooseAction5`); that picker is only used by the older non-plan brains, which have no `holdEvade`.
+  - **Settings-review line** in the screen: new with `holdEvade` 0 on the Light side (matchup (a), all formats).
+  - **Five older tests** assumed v3.13 is the last preset with its switches or that Brain 13 is the last brain; they now allow v3.14 and Brain 14 (`test_v313`, `test_fields`, `test_squad`, `test_brain11`, `test_brain12`, `test_brain13`). No check was loosened beyond that.
 - **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Primer (lessons added or changed, or none):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - Quick level, all 77 tests (`tools/run-tests.js --level quick`, a session run): 72 passed first time; the 5 that failed were the old-test assumptions above and a stale local stamp, each fixed and passing on re-run.
+  - `regress_engine.js`, 3 games a set, main's board against this one (a session run, with v3.13 hashed instead of skipped, since v3.14 is not last): **every line identical**, 35 lines. Rule sets: `match3 37397ef2bd3ed86b`, `v1 7b25bca651c0cb31`, `v2 ddbe5fc437ff4e9d`, `v3 26371927b53d4413`, `v3.1 c71e4cd12fc984b0`, `v3.2 f62a061d2c147d83`, `v3.3 e6151bf463d6c9f8`, `v3.4 ee6ce003ac760250`, `v3.5 fca989aecfaf21c9`, `v3.6 a6bf327b54f7d5a1`, `v3.7 dd3c27d9dc9aafbb`, `v3.10 0ceb5d4324aabdfe`, `v3.11 e15d49b1439a108e`, `v3.12 0c2793601138bf16`, `v3.13 d6e351a7748d27b2`; 9v9 and 13v13 lines for Brains 11, 12 and 13 on v3.11 to v3.13 identical too (e.g. `v3.13 9v9 brain13 abff2592cced08b4`, `v3.13 13v13 brain13 840da267a4004391`).
+  - `sims/brainhash.js`, Brains 5 to 13 on every preset: **all 144 lines on presets up to v3.13 identical** to main's; v3.14 lines are new (e.g. `brain13 v3.14 aa9a38086f2b5fe9`).
+  - v3.14's own regress lines: PENDING.
+- **Baseline table (rule changes only):** PENDING (Stage A).
+- **Bot minimum (met / not met, with numbers):** PENDING (Stage A). A local look (4 games, 5v5, all Light against all Heavy, both sides Brain 14): 28 Evades, 13 held past another unit's action, 8 of those followed by a friend's attack using their Support, 6 lost to a kill, **0 lapsed at End turn**.
+- **Primer (lessons added or changed, or none):** none. Lessons 1 to 3 never mention Evade and play on the newest preset (v3.13), so no line is made wrong.
+- **Settings review (brain builds only):** PENDING (Stage A: `holdEvade` 0, 1, 2).
+- **Known gaps:** Support from units waiting on their Evade is counted on normal attacks only, not specials. The workflow "flags merge themselves" fails to start on this and other branches; not from this build.
+- **Flags closed / opened:** PENDING.
+- **Pull request:** #157, branch `claude/intelligent-albattani-wocvqc`.
