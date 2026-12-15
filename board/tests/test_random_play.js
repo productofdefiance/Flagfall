@@ -1,5 +1,7 @@
 // @test job=invariants quick=2 release=20 night=100
 // Random-play test (Brief 049, item 5): games with random legal actions on the newest preset, in all four formats.
+// Brief 050: and on the candidate rule set v3.14 (banked Evade) while it is not the newest preset; the newest's games and
+// seeds are unchanged.
 // Deploys as the board does (watch.js setupMatch and deployBots), then each step plays one action picked at random (a kind,
 // then an action of that kind) from what E.options lists (moves, attacks, pulls, braces, swaps, specials: warm-ups, targets, Charge rides, Arc Hit
 // centres), plus End unit and End turn, with dice and choices from tests/rng.js. It fails on a crash, a listed action
@@ -11,7 +13,8 @@
 const E = require("../engine.js"), W = require("../watch.js");
 const { PRESETS } = require("../data.js");
 const rng = require("./rng.js");
-const RS = PRESETS[PRESETS.length - 1];
+const NEWEST = PRESETS[PRESETS.length - 1];
+const SETS = [NEWEST].concat(PRESETS.filter((p) => p.id === "v3.14" && p !== NEWEST));   // Brief 050: the candidate too
 const games = +(process.argv[2] || 2), EPS = 1e-9, t0 = Date.now();
 // Listed-then-refused kinds this test knows about and does not fail on: name -> { flag, test(action, error) }. Each one
 // has an ASK row in the flags of the brief that found it, so the night checks stay green and the hole stays visible.
@@ -66,9 +69,9 @@ function invariants(st, g) {
   for (const t of ["N", "S"]) if (st.pole[t] < -EPS || st.pole[t] > st.rs.game.poleHP + EPS) bad(`${g}: flag ${t} out of range ${st.pole[t]}`);
 }
 
-for (const fm of W.FORMATS) {
+for (const RS of SETS) for (const fm of W.FORMATS) {
   for (let g = 0; g < games; g++) {
-    const rnd = rng(`random-play:${RS.id}:${fm.id}`, g), name = `${fm.id} game ${g}`;
+    const rnd = rng(`random-play:${RS.id}:${fm.id}`, g), name = `${RS.id} ${fm.id} game ${g}`;
     const seed = W.seedFrom(rnd);
     try {
       const m = W.setupMatch({ rules: RS.id, format: fm.id, seed, n: "brain12", s: "brain12" }), rand = W.matchRand(m);
@@ -100,7 +103,7 @@ for (const fm of W.FORMATS) {
   }
 }
 const secs = ((Date.now() - t0) / 1000).toFixed(1);
-console.log(`random play on ${RS.id}: ${games} game(s) per format, ${W.FORMATS.length} formats, ${actions} actions (${listed} listed actions besides End unit and End turn), ${secs} s`);
+console.log(`random play on ${SETS.map((r) => r.id).join(" and ")}: ${games} game(s) per format, ${W.FORMATS.length} formats, ${actions} actions (${listed} listed actions besides End unit and End turn), ${secs} s`);
 console.log("endings:", JSON.stringify(ends));
 console.log("played:", JSON.stringify(played));
 if (Object.keys(allowed).length) console.log("allowed (known, flagged):", JSON.stringify(allowed));
