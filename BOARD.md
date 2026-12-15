@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 9:25 am ET
+STATUS · updated 15 Dec 2026, 9:26 am ET
 
 NEEDS YOU · 1
   1. F052-1 · 15 Dec · The screen-only replay check no longer fits its 45-minute limit. · https://github.com/productofdefiance/Flagfall/blob/claude/amazing-brown-1ghtd2/flags/052.md#:~:text=F052%2D1
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: clear · lab using 2 of 20
+  Queue: 1 job waiting, oldest 0 min · lab using 2 of 20
   screen v4.04.00+pr159 · 5v5 29.0% · 7v7 7.0% on the turn limit · 15 Dec
   release v4.04.00 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec
   study v4.03.00+049 · 5v5 25.4% · 7v7 15.9% on the turn limit · 14 Dec
