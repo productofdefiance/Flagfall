@@ -1,7 +1,7 @@
-STATUS · updated 15 Dec 2026, 9:26 am ET
+STATUS · updated 15 Dec 2026, 10:57 am ET
 
-NEEDS YOU · 1
-  1. F052-1 · 15 Dec · The screen-only replay check no longer fits its 45-minute limit. · https://github.com/productofdefiance/Flagfall/blob/claude/amazing-brown-1ghtd2/flags/052.md#:~:text=F052%2D1
+NEEDS YOU · 0
+  Nothing needs you.
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 1 job waiting, oldest 0 min · lab using 2 of 20
+  Queue: clear · lab using 5 of 20
   screen v4.04.00+pr159 · 5v5 29.0% · 7v7 7.0% on the turn limit · 15 Dec
   release v4.04.00 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec
   study v4.03.00+049 · 5v5 25.4% · 7v7 15.9% on the turn limit · 14 Dec
@@ -26,7 +26,6 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under
 
 FLAGS (open, newest first)
-  ! F052-1 · ASK · 15 Dec · The screen-only replay check no longer fits its 45-minute limit. For a screen-only build…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
     F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
