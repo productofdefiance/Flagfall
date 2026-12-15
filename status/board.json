@@ -1,12 +1,32 @@
 {
- "updated": "2026-12-15T11:55:36.255Z",
- "board": "STATUS · updated 15 Dec 2026, 6:55 am ET\n\nNEEDS YOU · 1\n  1. Main is broken · v4.04.00's release run was cancelled before filing its results. · https://github.com/productofdefiance/Flagfall/actions/runs/49525931083\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13\n  ! main broken since v4.04.00 (release run cancelled)\n  Building: 050 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)\n  Queue: 10 jobs waiting, oldest 29 min · lab using 6 of 20\n  release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec\n  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.03.00: stalls 26.0% Above · fairness 42.5% Below · bot speed 0.71 s Under\n  7v7 v4.03.00: stalls 15.1% Above · fairness 49.0% In zone · bot speed 1.3 s Under\n  9v9 v4.03.00: stalls 9.8% In zone · fairness 47.1% In zone · bot speed 1.9 s Under\n  13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under\n\nFLAGS (open, newest first)\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    050 Banked evade · PR #157 · Draft · checks pass · not reviewed\n  Ready to start\n    053 Primer 2\n  Waiting\n    051 Riding ← 050\n    052 Primer 2 ← not stated\n    054 Primer 3 ← 053\n  Merged (last 3)\n    047-4 Flag merge trigger · 15 Dec\n    047-3 Night tooling · 15 Dec\n    049 Turn limit · v4.04.00 · 15 Dec\n\nCHATS\n  Open\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec\n  Closed (last 5)\n    FF UI v4.04.00 - Scoreboard Circles · closed\n    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…\n    FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…\n    FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…\n    FF Rules v4.02.00 - v4.04.00 · closed 15 Dec · brief 049 written and amended (merged 15 Dec as v4.04.00); format lab night 1…\n",
+ "updated": "2026-12-15T12:52:17.954Z",
+ "board": "STATUS · updated 15 Dec 2026, 7:52 am ET\n\nNEEDS YOU · 5\n  1. Main is broken · v4.04.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49525931083\n  2. F053-4 · 15 Dec · Lesson 1's opponent unit can't be framed together with… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D4\n  3. F053-3 · 15 Dec · Lesson 7 (Block the way) has one win its done line doesn't… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D3\n  4. F053-2 · 15 Dec · The acceptance test (§G.3) can't pass for lessons 4 and 5… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D2\n  5. F053-1 · 15 Dec · Four of the new lessons can't work on older rule sets, so… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13\n  ! main broken since v4.04.00 (release run cancelled)\n  Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)\n  Queue: 5 jobs waiting, oldest 85 min · lab using 7 of 20\n  release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec\n  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec\n  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.03.00: stalls 26.0% Above · fairness 42.5% Below · bot speed 0.71 s Under\n  7v7 v4.03.00: stalls 15.1% Above · fairness 49.0% In zone · bot speed 1.3 s Under\n  9v9 v4.03.00: stalls 9.8% In zone · fairness 47.1% In zone · bot speed 1.9 s Under\n  13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under\n\nFLAGS (open, newest first)\n  ! F053-4 · ASK · 15 Dec · Lesson 1's opponent unit can't be framed…\n  ! F053-3 · ASK · 15 Dec · Lesson 7 (Block the way) has one win its…\n  ! F053-2 · ASK · 15 Dec · The acceptance test (§G.3) can't pass for…\n  ! F053-1 · ASK · 15 Dec · Four of the new lessons can't work on older…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    050 Banked evade · PR #157 · Draft · checks pass · not reviewed\n    053 Primer 2 · PR #162 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    051 Riding ← 050\n    052 Primer 2 ← not stated\n    054 Primer 3 ← 053\n  Merged (last 3)\n    047-4 Flag merge trigger · 15 Dec\n    047-3 Night tooling · 15 Dec\n    049 Turn limit · v4.04.00 · 15 Dec\n\nCHATS\n  Open\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec\n  Closed (last 5)\n    FF UI v4.04.00 - Scoreboard Circles · closed\n    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…\n    FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…\n    FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…\n    FF Rules v4.02.00 - v4.04.00 · closed 15 Dec · brief 049 written and amended (merged 15 Dec as v4.04.00); format lab night 1…\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 1",
+   "title": "NEEDS YOU · 5",
    "lines": [
     {
-     "text": "1. Main is broken · v4.04.00's release run was cancelled before filing its results. · https://github.com/productofdefiance/Flagfall/actions/runs/49525931083",
+     "text": "1. Main is broken · v4.04.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49525931083",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "2. F053-4 · 15 Dec · Lesson 1's opponent unit can't be framed together with… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D4",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "3. F053-3 · 15 Dec · Lesson 7 (Block the way) has one win its done line doesn't… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D3",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "4. F053-2 · 15 Dec · The acceptance test (§G.3) can't pass for lessons 4 and 5… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D2",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "5. F053-1 · 15 Dec · Four of the new lessons can't work on older rule sets, so… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D1",
      "indent": 1,
      "mark": "ask"
     },
@@ -31,7 +51,7 @@
      "mark": "ask"
     },
     {
-     "text": "Building: 050 → YY · would be v4.05.00 if merged next",
+     "text": "Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -46,7 +66,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 10 jobs waiting, oldest 29 min · lab using 6 of 20",
+     "text": "Queue: 5 jobs waiting, oldest 85 min · lab using 7 of 20",
      "indent": 1,
      "mark": null
     },
@@ -96,22 +116,37 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "  F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…",
+     "text": "! F053-4 · ASK · 15 Dec · Lesson 1's opponent unit can't be framed…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F053-3 · ASK · 15 Dec · Lesson 7 (Block the way) has one win its…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F053-2 · ASK · 15 Dec · The acceptance test (§G.3) can't pass for…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F053-1 · ASK · 15 Dec · Four of the new lessons can't work on older…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "  F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…",
+     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…",
      "indent": 1,
      "mark": null
     }
@@ -131,12 +166,17 @@
      "mark": null
     },
     {
+     "text": "053 Primer 2 · PR #162 · Draft · checks running · not reviewed",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "Ready to start",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "053 Primer 2",
+     "text": "none",
      "indent": 2,
      "mark": null
     },
@@ -267,7 +307,7 @@
   }
  },
  "schema": 2,
- "updatedText": "15 Dec 2026, 6:55 am ET",
+ "updatedText": "15 Dec 2026, 7:52 am ET",
  "main": {
   "game": "v4.04.00",
   "build": 42,
@@ -281,11 +321,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 10 jobs waiting, oldest 29 min · lab using 6 of 20",
-  "mark": "running",
-  "jobsWaiting": 10,
-  "oldestWaitMin": 29,
-  "labUsing": 6
+  "text": "Queue: 5 jobs waiting, oldest 85 min · lab using 7 of 20",
+  "mark": "heads",
+  "jobsWaiting": 5,
+  "oldestWaitMin": 85,
+  "labUsing": 7
  },
  "nightly": {
   "state": "missed",
@@ -309,6 +349,23 @@
     "waitsOn": null,
     "size": "YY",
     "play": "https://productofdefiance.github.io/Flagfall/pr/157/",
+    "inNeeds": false
+   },
+   {
+    "brief": "053",
+    "name": "Primer 2",
+    "pr": 162,
+    "draft": true,
+    "checks": "running",
+    "review": null,
+    "sync": null,
+    "release": null,
+    "state": "running",
+    "version": null,
+    "next": "v4.05.00",
+    "waitsOn": null,
+    "size": "YY",
+    "play": "https://productofdefiance.github.io/Flagfall/pr/162/",
     "inNeeds": false
    }
   ],
@@ -336,13 +393,6 @@
      "053"
     ],
     "ready": false,
-    "stated": true
-   },
-   {
-    "brief": "053",
-    "name": "Primer 2",
-    "waitsOn": null,
-    "ready": true,
     "stated": true
    }
   ],
@@ -406,6 +456,38 @@
  "resultsMore": 0,
  "flags": [
   {
+   "name": "F053-4",
+   "status": "ASK",
+   "date": "15 Dec",
+   "issue": "Lesson 1's opponent unit can't be framed together with yours on a phone. §E.2 asks every unit, highlighted hex and named flag to be in view when a lesson opens. Lesson 1's opponent stands five hexes ahead of your unit; at 393 × 665 the space between the card and the unit bar holds about four rows…",
+   "issueFull": "Lesson 1's opponent unit can't be framed together with yours on a phone. §E.2 asks every unit, highlighted hex and named flag to be in view when a lesson opens. Lesson 1's opponent stands five hexes ahead of your unit; at 393 × 665 the space between the card and the unit bar holds about four rows. Built: when everything can't fit, the view keeps your units first, then the opponent's units and the goal's flag, then the highlighted hexes; lesson 1 opens as it did before (your unit and the highlighted hex), its opponent above the card. Lessons 2 to 10 open with everything in view. Recommendation: keep it; lesson 1's opponent only stands there. Moving it closer would change lesson 1, which this brief says must play as today.",
+   "next": "Built as recommended."
+  },
+  {
+   "name": "F053-3",
+   "status": "ASK",
+   "date": "15 Dec",
+   "issue": "Lesson 7 (Block the way) has one win its done line doesn't describe. Of the 18 ways to end the turn (stay, or one move), 4 keep the opponent out. Three stop it next to your unit, as the done line says. The fourth is standing on D14, next to your own flag: the opponent's path around your unit takes…",
+   "issueFull": "Lesson 7 (Block the way) has one win its done line doesn't describe. Of the 18 ways to end the turn (stay, or one move), 4 keep the opponent out. Three stop it next to your unit, as the done line says. The fourth is standing on D14, next to your own flag: the opponent's path around your unit takes all its Stamina and it ends on B14, never next to your unit, but the done sheet still says \"stepped next to yours and had to stop\". A new player guarding the flag directly would read a line that didn't happen. (The design chat found 5 of 32 ways, all stopping beside your unit; the check counts single moves only.) Recommendation: the design chat either rewords the done line to fit both (\"The opponent's unit couldn't get past yours…\") or moves the start so that D14 no longer wins; test_primer.js lists the detour win and fails if another appears.",
+   "next": "Open for the design chat."
+  },
+  {
+   "name": "F053-2",
+   "status": "ASK",
+   "date": "15 Dec",
+   "issue": "The acceptance test (§G.3) can't pass for lessons 4 and 5 with no edit to lessons.js. Both are set up so the plan spends exactly all of one number, and their must-fail (\"Stamina −1\" / \"Command −1\": impossible) proves it. The \"Stamina +1\" copy gives lesson 4 a point to spare, so its must-fail…",
+   "issueFull": "The acceptance test (§G.3) can't pass for lessons 4 and 5 with no edit to lessons.js. Both are set up so the plan spends exactly all of one number, and their must-fail (\"Stamina −1\" / \"Command −1\": impossible) proves it. The \"Stamina +1\" copy gives lesson 4 a point to spare, so its must-fail becomes solvable; \"Heavy hex cost halved\" does the same to lessons 4 and 5. The check is right to fail: on those rules the done lines (\"spent all its Stamina\", \"on your side's last Command\") would be untrue. Strength +2 and support doubled pass; brace reduction 0 fails naming ch1.brace, as asked. Built: the acceptance test expects exactly those three failures and fails on any other. Recommendation: accept this: a rule change that breaks a lesson's point should stop the build until the lesson is re-tuned. The other way is a new set-up form that places lesson 4's foe from the Stamina number (and lesson 5's units from Command), which is more design than this brief asked for.",
+   "next": "Built as recommended."
+  },
+  {
+   "name": "F053-1",
+   "status": "ASK",
+   "date": "15 Dec",
+   "issue": "Four of the new lessons can't work on older rule sets, so the check can't pass \"on every shipped preset\" as §G and the checks list ask. Lesson 5 (Command) needs Support per unit (from v3: before it, two attacks remove the foe, not four); lesson 8 (Special attacks) needs specials (v3.7); lessons 9…",
+   "issueFull": "Four of the new lessons can't work on older rule sets, so the check can't pass \"on every shipped preset\" as §G and the checks list ask. Lesson 5 (Command) needs Support per unit (from v3: before it, two attacks remove the foe, not four); lesson 8 (Special attacks) needs specials (v3.7); lessons 9 and 10 need the 5v5 field (v3.8; before it lessons run on the old, longer field, where their places miss the flag) and lesson 10 the flag holder (v3). Lessons only ever run on the newest preset. Built: each such lesson lists the switches its idea relies on (needs in lessons.js); test_primer.js reports it as \"not applicable\" on a rule set without them, and fails if any lesson doesn't apply to the newest preset. Every lesson still runs on every rule set that has its switches. Recommendation: keep needs. The other way, dropping the old presets from the check, would also stop checking lessons 1 to 7 on them.",
+   "next": "Built as recommended."
+  },
+  {
    "name": "F047-3-1",
    "status": "TEST",
    "date": "15 Dec",
@@ -420,14 +502,6 @@
    "issue": "How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3, applied to all lessons to come (chapters 2 and 3 included): (1) nothing written on the field, no \"Dummy\" or \"Go here\" (this overrides the v12 drawings); (2) no class names until a lesson has taught classes: \"your…",
    "issueFull": "How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3, applied to all lessons to come (chapters 2 and 3 included): (1) nothing written on the field, no \"Dummy\" or \"Go here\" (this overrides the v12 drawings); (2) no class names until a lesson has taught classes: \"your unit\", \"your other unit\", \"the opponent's unit\"; (3) the card's title is the goal in plain words, its line says how, the simplest way first (at most one more), with at most one rule and no jargon not yet met; (4) every done sheet is titled \"Lesson complete\", its line says what the player did and the rule shown; (5) a missed line says what happened and what to do, reacting to what the player did when it can; (6) lessons stack: each set-up makes the player use earlier lessons (move to attack, move to support); (7) the game's own words: a unit at 0 HP is \"removed\" (the match log's word), never \"knocked out\" (KO is a match result). Written at the top of board/primer/lessons.js. (8) The Editor, 14 Dec (chat FF UI v4.01.01 - Primer), confirming (1) to (7) and naming their point: the card's goal and instructions bring in one new concept at a time, so a new player is never overwhelmed. Next step: the design chat carries these into the chapter 2 and 3 briefs and the Game Laws' primer section.",
    "next": "Built for lessons 1 to 3 in this pull request."
-  },
-  {
-   "name": "F046-5",
-   "status": "OPEN",
-   "date": "13 Dec",
-   "issue": "v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5 (Command), \"Out of Command\", which isn't built yet. The build uses the drawing's layout with the missed lines written for lessons 1 to 3 (listed in the Report). No decision needed; the lesson 5 brief should…",
-   "issueFull": "v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5 (Command), \"Out of Command\", which isn't built yet. The build uses the drawing's layout with the missed lines written for lessons 1 to 3 (listed in the Report). No decision needed; the lesson 5 brief should write its own missed line.",
-   "next": "Layout as v12-10."
   },
   {
    "name": "F40",
@@ -14806,7 +14880,7 @@
   "latestStretchRuns": 2
  },
  "needsYou": {
-  "count": 1,
+  "count": 5,
   "rows": [
    {
     "kind": "broken",
@@ -14817,6 +14891,50 @@
      "text": "Open the failed run",
      "href": "https://github.com/productofdefiance/Flagfall/actions/runs/49525931083"
     }
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F053-4 · 15 Dec",
+    "body": "Lesson 1's opponent unit can't be framed together with yours on a phone. §E.2 asks every unit, highlighted hex and named flag to be in view when a lesson opens.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D4"
+    },
+    "flag": "F053-4"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F053-3 · 15 Dec",
+    "body": "Lesson 7 (Block the way) has one win its done line doesn't describe.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D3"
+    },
+    "flag": "F053-3"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F053-2 · 15 Dec",
+    "body": "The acceptance test (§G.3) can't pass for lessons 4 and 5 with no edit to lessons.js.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D2"
+    },
+    "flag": "F053-2"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F053-1 · 15 Dec",
+    "body": "Four of the new lessons can't work on older rule sets, so the check can't pass \"on every shipped preset\" as §G and the checks list ask.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D1"
+    },
+    "flag": "F053-1"
    }
   ],
   "last": {
@@ -14961,13 +15079,6 @@
    "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/046.md#:~:text=F046%2D6"
   },
   {
-   "name": "F046-5",
-   "status": "OPEN",
-   "date": "13 Dec",
-   "issue": "v12-10 draws a different lesson's missed sheet.",
-   "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/046.md#:~:text=F046%2D5"
-  },
-  {
    "name": "F40",
    "status": "TEST",
    "date": "20 Nov",
@@ -14975,12 +15086,12 @@
    "href": "https://github.com/productofdefiance/Flagfall/blob/main/FLAGS.md#:~:text=F40"
   }
  ],
- "openFlagsCount": 4,
+ "openFlagsCount": 3,
  "openFlagsMore": 0,
  "tiles": {
-  "building": 1,
-  "flagsAsk": 0,
-  "flagsNewest": null,
+  "building": 2,
+  "flagsAsk": 4,
+  "flagsNewest": "F053-4",
   "flagsMoreAsk": 0,
   "flagsMoreOpen": 0
  }
