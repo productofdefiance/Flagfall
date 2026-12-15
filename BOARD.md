@@ -1,16 +1,16 @@
-STATUS · updated 15 Dec 2026, 5:11 am ET
+STATUS · updated 15 Dec 2026, 5:31 am ET
 
-NEEDS YOU · 0
-  Nothing needs you.
+NEEDS YOU · 1
+  1. F047-3-1 · 15 Dec · Not yet proven: does the lab follow a night started by the board? · https://github.com/productofdefiance/Flagfall/blob/claude/busy-babbage-lhrzxz/flags/047-3.md#:~:text=F047%2D3%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13
-  Building: 047-4 → none · no version; 050 → YY · would be v4.05.00 if merged next
+  Building: 047-3 → none · no version; 047-4 → none · no version; 050 → YY · would be v4.05.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 28 jobs waiting, oldest 57 min · lab using 11 of 20
+  Queue: 27 jobs waiting, oldest 77 min · lab using 18 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -22,19 +22,18 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under
 
 FLAGS (open, newest first)
-    F047-2-2 · OPEN · 14 Dec · A night start that arrives in the daytime still takes all 20 machines. The lab treats any…
-    F047-2-1 · OPEN · 14 Dec · GitHub mostly delays the night's scheduled start; it rarely drops it, so the backup lines…
+  ! F047-3-1 · ASK · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
-    F044-3-1 · OPEN · 14 Dec · A results pull request whose checks failed only because of main's own tests (as #148)…
     F046-5 · OPEN · 13 Dec · v12-10 draws a different lesson's missed sheet. The missed-sheet drawing shows lesson 5…
     F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
 
 BUILDS
   Building
+    047-3 Night tooling · PR #160 · Draft · checks running · not reviewed
     047-4 Flag merge trigger · PR #158 · Draft · checks running · not reviewed
     050 Banked evade · PR #157 · Draft · checks running · not reviewed
   Ready to start
-    047-3 Night tooling
+    none
   Waiting
     none
   Merged (last 3)
