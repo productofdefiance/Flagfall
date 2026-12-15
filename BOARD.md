@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 3:21 pm ET
+STATUS · updated 15 Dec 2026, 3:53 pm ET
 
 NEEDS YOU · 3
   1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
@@ -54,6 +54,7 @@ CHATS
   Open
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
     FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec
+    FF Games v4.04.01 - · game analysis: the all-foot squad against a Cavalry-only bot · opened 15 Dec
   Closed (last 5)
     FF UI v4.04.00 - Scoreboard Circles · closed
     FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…
