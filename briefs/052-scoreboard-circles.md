@@ -74,10 +74,19 @@ Beyond the standard items: the measured scoreboard heights (one row, two rows) a
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
-- **Anything beyond the brief, and why:**
+- **Branch:** `claude/amazing-brown-1ghtd2`, started from `brief/052-scoreboard-circles` with `main` (v4.04.00) merged in.
+- **What's in:** sections 1 to 5 as written. Phone (under 900 px): one row up to 8 units, two rows from 9 (upper `ceil(n/2)`, lower `floor(n/2)`), each side on its own; odd counts put the lower row half a pitch in from the outer edge (mirrored on South); the first row's centre is the Command squares' centre and the second row hangs 3 px below, so the bar grows only when a side has two rows. 6 px circles, 3 px gap, `flex: none`, fixed size; if the longest row doesn't fit its column the gap drops first (to 1 px), then the circle (to 4 px), in whole pixels, re-measured on every scoreboard draw and on a window resize. Hollow from the right on both sides, lower row first. The scoreboard circles now use `sb-dots` (`sb-row`, `sb-N`, `sb-S`); the old `.dots`/`.dots span` scoreboard rule is gone, the bot's scheming dots are untouched. Desktop: one row of 6 px circles, 3 px gap, the 7 px shift gone.
+- **Measured (headless Chromium):**
+  - 393 × 665: 84 px with one row each; 90.5 px with two rows (9v9 and 13v13), so 91 ± 1. Each side's column at 13v13 (16 Command squares): **68.0 px**; the 13-a-side top row of 7 is 60 px at 6 px / 3 px, as drawn. 8 in one row beside 13v13's squares: 6 px circles, 2 px gap (62 px), as the brief worked out.
+  - 360 × 640: 84 px one row, 90.5 px two rows. Each side gets **51.5 px** at 13v13. What the rule gives there: 13 (7 over 6) at 6 px with a 1 px gap (48 px); 9 (5 over 4) at 6 px / 3 px (33 px); a single row of 7 beside 16 squares at 6 px / 1 px (48 px); a single row of 8 beside 16 squares is the only case that shrinks circles: **5 px with a 1 px gap** (47 px). Nothing drops to the 4 px floor at 360.
+- **Anything beyond the brief, and why:** `test_phone.js` checked that the 13v13 scoreboard stays 84 px; its 13v13 lineup has 11 units, so by this brief it is now two rows. The check now expects 91 ± 1 px with two rows (84 px with one) and that the scoreboard and field together stay 486 px (field 395.5 px). README's test list names the new test.
 - **Checks run and results (paste regression hashes):**
+  - New `board/tests/test_scoreboard.js`: **144/144 pass** on the branch. On `main`'s board (`node tests/test_scoreboard.js <main board>`): **56 of 124 checks fail** (no two rows, North's circles at 23 px instead of 16, `.dots` inside `#topbar`, one-row hollow order, no 2 px gap for 8 in a row), so it fails on main and passes here.
+  - The `board` job at the quick level, run in this session (`node tools/run-tests.js --level quick --job board`): 13 of 13 pass after the `test_phone.js` update (botworker, fxboard, gamestart, hexsize, hotseat, phone 100/100, primer, primerboard, rematch, scoreboard, spflow, status page, board_check 10). `run-tests.js --check`: all 78 test files declare how they run.
+  - Skipped here, and why: the rules, slow, brains and invariants jobs. No game file changed (`engine.js`, `bot.js`, `brain.js`, `data.js`, `fields.js`, `watch.js`, `rng.js` and the lab's scripts are untouched; only `board/app/bars.js`, `board/app/main.js` and `board/index.html`), so per CLAUDE.md they are left to GitHub's checks. No release run is due (game key unchanged).
+  - Replay hashes: HASHES_HERE
+- **Screenshot comparison** (`sims/screens/compare.js <main board> <branch board>`): 52 shots, 32 differ, every one a play-screen state (5 to 18, phone and desktop), 310 to 312 pixels each, and in every one all differing pixels sit in North's circle strip (phone x 16–82, y 65–70; desktop x 280–346, y 129–134): North's 7 circles moved 7 px left. South's circles and every other screen are pixel-identical. Those states are 7v7, so there are no two-row shots in this comparison; two rows are covered by `test_scoreboard.js`. Desktop shows the same 7 px move, as section 5 intends. The script logged one page error, `.for is not iterable`, in state 16 on **both** boards (main too): not from this build.
 - **Baseline table (rule changes only):** n/a
 - **Bot minimum (met / not met, with numbers):** n/a
-- **Primer (lessons added or changed, or none):**
+- **Primer (lessons added or changed, or none):** none.
 - **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** n/a

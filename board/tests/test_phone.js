@@ -2,7 +2,7 @@
 // Phone fit checks (Brief 025, Approved UI v5): the play screen at 393 × 665 in a headless browser.
 // - under 900 px the play screen has no title bar and no "Pull up for the key" tab;
 // - the unit bar is the same height (63 px) with nothing tapped, a unit tapped, a move previewed, an enemy tapped and a
-//   unit warming up (Brief 026: one tap); the top bar is 84 px and the action panel 116 px;
+//   unit warming up (Brief 026: one tap); the top bar is 84 px (91 with two rows of circles, Brief 052) and the action panel 116 px;
 // - with an attack, special or flag-pull sheet open, the unit bar is hidden;
 // - no action button's label wraps or spills out of its button, for any unit and state;
 // - every special's name in the newest preset fits its idle Special button on one line.
@@ -165,7 +165,9 @@ const labels = () => [...document.querySelectorAll("#actions .act")].filter((b) 
     const m = await go(arg);
     const px = await page.evaluate(() => { const svg = document.getElementById("board"); return svg.getBoundingClientRect().width / svg.viewBox.baseVal.width * 60; });
     ok(Math.abs(px - hexPx7) < 1, `${lab}: hexes open at 7v7's size (${px.toFixed(1)} px, 7v7 ${hexPx7.toFixed(1)} px)`);
-    ok(m.unitbar === 63 && m.field === 402 && m.top === 84 && m.panel === 116, `${lab}: the play screen's parts keep their heights (${JSON.stringify(m)})`);
+    // Brief 052: a side with 9 units or more has two rows of circles, and the scoreboard grows to 91 ± 1 px from the field
+    const two = arg.N.length >= 9 || arg.S.length >= 9, topOk = two ? Math.abs(m.top - 91) <= 1 : m.top === 84;
+    ok(m.unitbar === 63 && topOk && m.top + m.field === 486 && m.panel === 116, `${lab}: the play screen's parts keep their heights, scoreboard ${two ? "91 ± 1" : "84"} px (${JSON.stringify(m)})`);
     const hp = await page.evaluate(() => document.querySelectorAll("#board text.hp").length);
     ok(hp > 0, `${lab}: HP numbers show at the opening zoom (${hp})`);
   }
