@@ -1,21 +1,17 @@
-STATUS · updated 15 Dec 2026, 8:10 am ET
+STATUS · updated 15 Dec 2026, 8:14 am ET
 
-NEEDS YOU · 5
-  1. Main is broken · v4.04.00's release run was cancelled before filing its… · https://github.com/productofdefiance/Flagfall/actions/runs/49525931083
-  2. F053-4 · 15 Dec · Lesson 1's opponent unit can't be framed together with… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D4
-  3. F053-3 · 15 Dec · Lesson 7 (Block the way) has one win its done line doesn't… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D3
-  4. F053-2 · 15 Dec · The acceptance test (§G.3) can't pass for lessons 4 and 5… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D2
-  5. F053-1 · 15 Dec · Four of the new lessons can't work on older rule sets, so… · https://github.com/productofdefiance/Flagfall/blob/claude/wizardly-dirac-2h3ubq/flags/053.md#:~:text=F053%2D1
+NEEDS YOU · 1
+  1. Main is broken · v4.04.00's release run was cancelled before filing its results. · https://github.com/productofdefiance/Flagfall/actions/runs/49525931083
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.04.00 · Build 42 · Rules v3.13 · Brain 13
   ! main broken since v4.04.00 (release run cancelled)
-  Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next
+  Building: 050 → YY · would be v4.05.00 if merged next; 052 → ZZ · would be v4.04.01 if merged next; 053 → YY · would be v4.05.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 14 Dec, 7:00 pm ET)
-  Queue: 3 jobs waiting, oldest 104 min · lab using 6 of 20
+  Queue: 6 jobs waiting, oldest 108 min · lab using 6 of 20
   release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
   release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
@@ -27,23 +23,19 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under
 
 FLAGS (open, newest first)
-  ! F053-4 · ASK · 15 Dec · Lesson 1's opponent unit can't be framed…
-  ! F053-3 · ASK · 15 Dec · Lesson 7 (Block the way) has one win its…
-  ! F053-2 · ASK · 15 Dec · The acceptance test (§G.3) can't pass for…
-  ! F053-1 · ASK · 15 Dec · Four of the new lessons can't work on older…
-    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…
+    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
 
 BUILDS
   Building
     050 Banked evade · PR #157 · Draft · checks pass · not reviewed
-    053 Primer 2 · PR #162 · Draft · checks running · not reviewed
+    052 Primer 2 · PR #163 · Draft · checks running · not reviewed
+    053 Primer 2 · PR #162 · Draft · checks running · reviewed: hold
   Ready to start
     none
   Waiting
     051 Riding ← 050
-    052 Primer 2 ← not stated
     054 Primer 3 ← 053
   Merged (last 3)
     047-4 Flag merge trigger · 15 Dec
