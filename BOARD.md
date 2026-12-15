@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 9:08 am ET
+STATUS · updated 15 Dec 2026, 9:25 am ET
 
 NEEDS YOU · 1
   1. F052-1 · 15 Dec · The screen-only replay check no longer fits its 45-minute limit. · https://github.com/productofdefiance/Flagfall/blob/claude/amazing-brown-1ghtd2/flags/052.md#:~:text=F052%2D1
@@ -20,10 +20,10 @@ RESULTS (last 24 hours)
   nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
-  5v5 v4.03.00: stalls 26.0% Above · fairness 42.5% Below · bot speed 0.71 s Under
-  7v7 v4.03.00: stalls 15.1% Above · fairness 49.0% In zone · bot speed 1.3 s Under
-  9v9 v4.03.00: stalls 9.8% In zone · fairness 47.1% In zone · bot speed 1.9 s Under
-  13v13 v4.03.00: stalls 7.0% In zone · fairness 31.9% Below · bot speed 5.5 s Under
+  5v5 v4.04.00: stalls 11.0% In zone · fairness 35.4% Below · bot speed 0.70 s Under
+  7v7 v4.04.00: stalls 9.0% In zone · fairness 51.2% In zone · bot speed 1.3 s Under
+  9v9 v4.04.00: stalls 9.1% In zone · fairness 48.1% In zone · bot speed 2.1 s Under
+  13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under
 
 FLAGS (open, newest first)
   ! F052-1 · ASK · 15 Dec · The screen-only replay check no longer fits its 45-minute limit. For a screen-only build…
