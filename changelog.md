@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.04.00 | v3.13 | brain13 | v12 | 42 |
 | v4.03.00 | v3.12 | brain12 | v12 | 41 |
 | v4.02.00 | v3.12 | brain12 | v10 | 40 |
 | v4.01.02 | v3.12 | brain11 | v10 | 39 |
@@ -43,6 +44,15 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.04.00 · Build 42 — Brief 049 · Turn-limit order (2026-12-15)
+
+**What the Editor will notice**
+- New rule set **v3.13** (the new-game default): at the turn limit, more damage to the enemy flag wins and **level on the flag is a draw**. Units lost no longer break a tie, and a double knockout follows the same order. A level game reads "Draw at the turn limit" in the log and on the result screen. Older rule sets play exactly as before.
+- A new opponent, **Brain 13 (plays to finish)**, on the Opponent tab: Brain 12 that values how a game ends (finish 3, win on the clock 1, draw 0, lose −1), so near the limit it presses a lead that is only on units. Its holder stays on a threatened flag: it reads the enemy's best single pull with Support (**Fort pull**), and a holder that is its side's last unit leaves only when its own attack wins the race (**Lone holder stays**). Game 4's walk-off (13v13, turn 13) no longer happens with Brain 13. **Brain 13 is the new default opponent** (the Editor, F049-1): it cleared three of the four checks, and the one it missed (lone holders at the 5v5 limit, 13 to 9 in 1,000 games) is too rare to measure.
+- The board no longer offers a rider a move onto the hex it already stands on (F012-2-1), on every rule set.
+- The Rules sheet names the turn-limit order as each rule set plays it, with v3.13's new switch listed.
+- The lab counts side-turns that end with a side's flag empty while an enemy could pull it next turn, and how often the flag then falls (`open_flag`). A new random-play check plays games of random legal actions on the newest rule set in all four formats.
 
 ## No game version · Build 41 — Brief 047-2 · Night backup (2026-12-15)
 

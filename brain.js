@@ -255,6 +255,23 @@
   BRAIN_12.model.arcPair = 0;
   BRAIN_12.cav.trampleBrace = 0;
 
+  /* Brain 13 (Brief 049, 2026-12-13): Brain 12 plus Brain 9's victory values exactly as shipped (Game Laws 2.7: a draw at
+     the limit is worth 0, so a side ahead on units but level on the flag must press), an empty per-format block, and two
+     holder settings from Game 4 (seed SWBG-YNVY-7PUT, turn 13), each 1 on, 0 off:
+     fortPull: when our flag would be empty and an enemy can pull next turn, its best single pull (pull Strength plus the
+       Support its friends can bring into our goal zone, on the top die) is read against what is left; if it reaches,
+       the fort cost is fortFlag (Brain 11 summed average pulls only: 8 against 10 left in Game 4).
+     loneHold: when the holder is its side's last unit and an enemy could pull our flag next turn, it leaves the flag only
+       when the race check (every enemy unit's pulls, not only a lone holder's) says its attack brings the enemy flag down
+       first. Not Brain 9's spend group (it cost wins in brief 020). With playToFinish, fortPull and loneHold all 0 it
+       plays Brain 12. */
+  const BRAIN_13 = JSON.parse(JSON.stringify(BRAIN_12));
+  BRAIN_13.id = "brain13"; BRAIN_13.name = "Brain 13 (plays to finish)";
+  BRAIN_13.note = "Brain 12 that values how a game ends (finish 3, win on the clock 1, draw 0, lose -1): near the turn limit it presses a lead that is only on units, since level on the flag is a draw. Its holder stays on a threatened flag: it reads the enemy's best single pull with Support, and a lone holder leaves only when its own attack wins the race.";
+  BRAIN_13.victory = JSON.parse(JSON.stringify(BRAIN_9.victory));
+  BRAIN_13.perFormat = { 5: {}, 7: {}, 9: {}, 13: {} };   // per-format values (F022-10): none yet; the 13v13 opening value goes here
+  Object.assign(BRAIN_13.model, { fortPull: 1, loneHold: 1 });
+
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],
     keeperBase: ["Flagkeeper bonus", "Extra value of the Flagkeeper, on either side."],
@@ -288,6 +305,8 @@
     "model.arcPair": ["Arc Hit pair", "Weight of two enemies one hex-centred Arc Hit could catch together, when it values a warmed Arc Hit (its own and the enemy's). 0.5 = the same as a friend next to the target."],
     "model.fortBrace": ["Fort brace", "While our holder is on its flag and the enemy could finish it next turn: value of bracing it, times the HP the brace would save over the enemy's hits. 0 = off."],
     "model.fortGuard": ["Fort guard", "While our holder is on its flag and the enemy could finish it next turn: value of each friend within 2 hexes of it (up to 2), times the value per flag point. 0 = off."],
+    "model.fortPull": ["Fort pull (1 on, 0 off)", "When our flag would be empty, it reads the enemy's best single pull next turn: pull Strength plus the Support its friends can bring into our goal zone, on the top die. If that could bring the flag down, leaving costs the Fort flag price. 0: only the sum of average pulls counts (Brain 12)."],
+    "model.loneHold": ["Lone holder stays (1 on, 0 off)", "When the holder is its side's last unit and an enemy could pull our flag next turn, it leaves the flag only when the race check says its attack brings the enemy flag down before any enemy unit can bring ours down. 0: no such check (Brain 12)."],
     "model.fortFlag": ["Fort flag", "Fort flag: the price of leaving our flag where the enemy could pull it down next turn. 0 = Brain 10's old cost."],
     "model.flagDanger": ["Empty flag danger", "Cost of leaving our flag empty where enemy units could pull it down next turn."],
     "model.clock": ["Clock weight", "Value of being ahead on the tiebreak (more flag damage, then fewer units lost), and the cost of being behind, on the last turn. Earlier it counts for less, and nothing before the clock starts."],
@@ -354,7 +373,7 @@
 
   // The brain a new match gives the computer side, and the one the release run plays against itself (Brief 031,
   // amendment 6, H4: moved here from app.js, so a screen change can't change the release exam).
-  const DEFAULT_OPPONENT = "brain12";   // Brief 043 (was brain11, Brief 040)
-  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12 }, BRAIN_LABELS: LABELS };
+  const DEFAULT_OPPONENT = "brain13";   // Brief 049, F049-1 (was brain12, Brief 043; brain11, Brief 040)
+  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12, brain13: BRAIN_13 }, BRAIN_LABELS: LABELS };
   if (typeof module !== "undefined") module.exports = api; else root.GGBrain = api;
 })(this);

@@ -62,6 +62,7 @@
     ["turnLimitByFormat", "Turn limit per format", "v3.4: 5v5 and 7v7 each have their own turn limit (Turn limit, 5v5 / 7v7); other formats use Turn limit."],
     ["fields", "One field per format", "v3.8: 5v5 and 7v7 each play on their own field (5v5: 103 hexes, flags D3 and D15, deploy radius 5v5; 7v7: 147 hexes). Off: every format plays on the old 139-hex field."],
     ["routeRule211", "Routes (2.11)", "v3.9: a move walks the cheapest route to the hex you pick (then one that arrives, then fewer dangers, then toward the centre column, then toward your own flag). It stops where it enters a Mark on the way, and set spear can hit it on the way. Off: the move jumps to the hex."]
+    ["limitFlagOnly", "Turn limit: flag damage only (2.7)", "v3.13: at the turn limit, and in a double knockout, more pull damage wins; level on the flag is a draw. Unit cap lost no longer breaks a tie."],
   ];
   const CARD_FIELDS = [
     ["icon", "Icon", "icon"],
@@ -108,6 +109,14 @@
     h += `<p class="note">Traits and brace benefits are picked from a list because each one is a rule in the engine. A new kind of trait or benefit needs a code change; any number here does not.</p></div></div>`;
     el.innerHTML = h;
   }
+  /** Brief 049: the rows that state the turn-limit order say it as this rule set plays it (v3.13, limitFlagOnly: flag
+      damage only; older rule sets keep their text). */
+  function orderText(rs, k, desc) {
+    if (!(rs.switches && rs.switches.limitFlagOnly)) return desc;
+    if (k === "turnLimit") return "Turns per player. Then more pull damage wins; level on the flag is a draw.";
+    if (k === "doubleKoToTiebreak") return "v3.2: if one action finishes both sides, the turn-limit order decides: more pull damage, then a draw (v3.13: unit cap lost no longer counts).";
+    return desc;
+  }
   function renderRules() {
     const rs = App.edit, el = $("view-rules");
     if (!rs) { el.innerHTML = ""; return; }
@@ -115,10 +124,10 @@
     h += `<div class="formrow"><label>Set name<input type="text" data-top="name" value="${esc(rs.name)}" style="width:240px"></label><label>Note<input type="text" data-top="note" value="${esc(rs.note || "")}" style="width:min(520px,80vw)"></label></div>`;
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Number</th><th>Value</th><th>What it does</th></tr></thead><tbody>`;
     // Brief 013: v3.4 on stores "Brace tiredness"; older rule sets keep "Stamina after bracing". Show only the one a set has.
-    for (const [k, label, desc] of GAME_FIELDS.filter(([k]) => !(k === "staminaAfterBrace" || k === "braceTiredness") || rs.game[k] !== undefined)) h += `<tr><td>${label}</td><td><input type="number" min="0" step="1" data-game="${k}" value="${rs.game[k] === undefined ? "" : rs.game[k]}"></td><td class="desc">${desc}</td></tr>`;
+    for (const [k, label, desc] of GAME_FIELDS.filter(([k]) => !(k === "staminaAfterBrace" || k === "braceTiredness") || rs.game[k] !== undefined)) h += `<tr><td>${label}</td><td><input type="number" min="0" step="1" data-game="${k}" value="${rs.game[k] === undefined ? "" : rs.game[k]}"></td><td class="desc">${orderText(rs, k, desc)}</td></tr>`;
     h += `</tbody></table></div>`;
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Switch</th><th>On</th><th>What it does</th></tr></thead><tbody>`;
-    for (const [k, label, desc] of SWITCHES) h += `<tr><td>${label}</td><td><input type="checkbox" data-switch="${k}" ${rs.switches[k] ? "checked" : ""} aria-label="${label}"></td><td class="desc">${desc}</td></tr>`;
+    for (const [k, label, desc] of SWITCHES) h += `<tr><td>${label}</td><td><input type="checkbox" data-switch="${k}" ${rs.switches[k] ? "checked" : ""} aria-label="${label}"></td><td class="desc">${orderText(rs, k, desc)}</td></tr>`;
     h += `</tbody></table></div><p class="note">Lineups are picked on the New game screens, not here.</p></div></div>`;
     el.innerHTML = h;
   }
