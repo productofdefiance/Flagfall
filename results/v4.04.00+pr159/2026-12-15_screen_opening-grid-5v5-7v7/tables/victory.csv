@@ -1,0 +1,33 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+tfm50-tsm50-5v5,200,level:61 ended_earlier:132 S:7,1,0,0,0,19,43,645,645,272,273,4,0,43,19,level:61 ended_earlier:132 N:7,8,33,finished:1 clock_win:6,196,88,137,5,142,214,596
+tfm50-ts0-5v5,200,level:68 ended_earlier:123 N:4 S:5,1,3,2,3,51,84,304,161,240,236,4,6,75,50,level:68 ended_earlier:123 S:4 N:5,15,38,lost:3 clock_win:5 finished:1,138,164,59,92,151,214,1053
+tfm50-tsp50-5v5,200,level:68 ended_earlier:114 S:8 N:10,5,9,9,0,113,103,0,10,191,197,0,2,95,98,level:68 ended_earlier:114 N:8 S:10,41,72,clock_win:4 lost:9 finished:5,96,224,3,157,160,214,1338.5
+tfm50-tsp100-5v5,200,level:62 ended_earlier:126 N:6 S:6,3,5,6,2,66,111,2,0,178,173,0,2,104,62,level:62 ended_earlier:126 S:6 N:6,29,54,lost:5 clock_win:4 finished:3,143,191,53,114,167,214,1631
+tf0-tsm50-5v5,200,ended_earlier:148 S:11 N:12 level:29,4,5,0,7,71,75,11,5,106,106,0,0,73,68,ended_earlier:148 N:11 S:12 level:29,26,110,clock_win:14 lost:5 finished:4,297,37,245,-78,167,849,1345.5
+tf0-ts0-5v5,200,ended_earlier:143 level:39 S:10 N:8,6,6,2,1,65,89,10,0,107,107,0,1,86,61,ended_earlier:143 level:39 N:10 S:8,37,82,clock_win:6 lost:6 finished:6,234,126,157,23,180,849,1759.5
+tf0-tsp50-5v5,200,ended_earlier:155 N:8 level:30 S:7,3,2,7,0,64,65,10,5,85,82,2,0,62,62,ended_earlier:155 S:8 level:30 N:7,23,72,clock_win:10 finished:3 lost:2,159,199,65,114,179,849,1967.5
+tf0-tsp100-5v5,200,ended_earlier:146 level:32 S:11 N:11,6,5,7,1,74,83,5,0,95,95,2,1,80,71,ended_earlier:146 level:32 N:11 S:11,44,104,clock_win:11 lost:5 finished:6,161,189,70,105,175,849,1971.5
+tfp50-tsm50-5v5,200,level:46 ended_earlier:138 N:7 S:9,5,7,0,2,94,70,10,0,128,133,1,0,64,89,level:46 ended_earlier:138 S:7 N:9,34,70,lost:7 clock_win:4 finished:5,174,174,87,87,174,1092.5,1268
+tfp50-ts0-5v5,200,ended_earlier:161 level:31 S:4 N:4,0,5,0,3,49,57,1,3,81,79,0,1,53,47,ended_earlier:161 level:31 N:4 S:4,11,37,clock_win:3 lost:4 draw:1,161,207,62,122,184,1092.5,1654
+tfp50-tsp50-5v5,200,ended_earlier:163 level:27 N:5 S:5,3,3,1,9,53,40,0,5,79,77,1,3,38,50,ended_earlier:163 level:27 S:5 N:5,18,41,clock_win:4 finished:3 lost:3,193,171,105,77,182,1092.5,1951.5
+tfp50-tsp100-5v5,200,ended_earlier:150 level:36 N:7 S:7,4,4,2,9,77,45,0,10,110,115,2,2,43,73,ended_earlier:150 level:36 S:7 N:7,25,60,clock_win:6 finished:4 lost:4,123,223,25,148,173,1092.5,1965.5
+tfp100-tsm50-5v5,200,level:53 ended_earlier:129 S:7 N:11,6,6,0,0,92,74,25,15,170,173,0,0,70,90,level:53 ended_earlier:129 N:7 S:11,37,82,lost:6 clock_win:6 finished:6,166,168,83,84,167,1143.5,1749.5
+tfp100-ts0-5v5,200,ended_earlier:158 level:34 S:3 N:5,2,2,0,1,34,59,1,3,112,109,0,1,56,34,ended_earlier:158 level:34 N:3 S:5,11,37,clock_win:4 lost:1 finished:2 draw:1,184,172,95,83,178,1143.5,1844.5
+tfp100-tsp50-5v5,200,ended_earlier:135 level:49 N:8 S:8,4,4,3,13,75,59,40,10,180,174,1,3,52,72,ended_earlier:135 level:49 S:8 N:8,22,68,clock_win:8 lost:4 finished:4,148,164,68,88,156,1143.5,1951.5
+tfp100-tsp100-5v5,200,ended_earlier:130 level:52 N:9 S:9,4,5,4,13,89,55,40,15,193,192,2,2,48,85,ended_earlier:130 level:52 S:9 N:9,25,78,clock_win:9 lost:5 finished:4,86,216,-5,156,151,1143.5,1955.5
+tfm50-tsm50-7v7,200,ended_earlier:171 N:9 S:10 level:10,4,8,0,0,47,51,0,0,33,31,3,0,46,45,ended_earlier:171 S:9 N:10 level:10,33,81,clock_win:7 lost:8 finished:4,163,209,64,122,186,1022,1558.5
+tfm50-ts0-7v7,200,ended_earlier:165 S:6 level:16 N:13,4,6,0,0,69,49,5,1,50,50,3,2,44,66,ended_earlier:165 N:6 level:16 S:13,32,87,lost:6 finished:4 clock_win:9,146,212,49,130,179,1022,1890
+tfm50-tsp50-7v7,200,ended_earlier:172 S:5 N:6 level:17,1,1,0,0,43,35,5,6,57,60,0,3,35,41,ended_earlier:172 N:5 S:6 level:17,12,54,lost:1 finished:1 clock_win:9,108,248,2,176,178,1022,1937.5
+tfm50-tsp100-7v7,200,level:11 ended_earlier:176 S:6 N:7,0,3,0,0,42,37,0,2,38,39,0,8,35,39,level:11 ended_earlier:176 N:6 S:7,17,63,clock_win:10 lost:3,182,182,91,91,182,1022,1919.5
+tf0-tsm50-7v7,200,ended_earlier:177 level:16 N:5 S:2,0,2,3,0,49,12,6,0,44,48,0,0,12,47,ended_earlier:177 level:16 S:5 N:2,4,33,clock_win:5 lost:2,144,232,40,148,188,1175.5,1488
+tf0-ts0-7v7,200,ended_earlier:173 level:15 S:9 N:3,3,2,1,0,34,52,5,1,45,43,0,0,50,33,ended_earlier:173 level:15 N:9 S:3,14,56,lost:2 clock_win:7 finished:3,205,167,116,70,186,1175.5,1827
+tf0-tsp50-7v7,200,S:14 ended_earlier:168 N:6 level:12,2,6,1,0,45,71,0,0,41,38,3,0,65,42,N:14 ended_earlier:168 S:6 level:12,22,93,lost:6 clock_win:12 finished:2,199,159,113,66,179,1175.5,1915.5
+tf0-tsp100-7v7,200,S:11 level:16 ended_earlier:167 N:6,2,5,0,7,54,67,0,0,35,38,0,0,63,50,N:11 level:16 ended_earlier:167 S:6,26,81,lost:5 finished:2 clock_win:10,149,217,48,135,183,1175.5,1896
+tfp50-tsm50-7v7,200,ended_earlier:171 level:16 S:7 N:6,2,3,1,0,50,32,0,5,55,56,0,7,31,48,ended_earlier:171 level:16 N:7 S:6,15,60,clock_win:8 finished:2 lost:3,221,141,141,40,181,1153.5,1779
+tfp50-ts0-7v7,200,ended_earlier:176 level:15 S:5 N:4,2,0,1,1,40,30,0,4,41,45,0,5,29,40,ended_earlier:176 level:15 N:5 S:4,7,43,clock_win:7 finished:2,184,190,90,97,187,1153.5,1929.5
+tfp50-tsp50-7v7,200,ended_earlier:180 level:9 N:5 S:6,0,4,1,1,31,31,6,0,33,35,0,0,30,28,ended_earlier:180 level:9 S:5 N:6,8,52,lost:3 clock_win:7 draw:1,150,222,48,138,186,1153.5,1948.5
+tfp50-tsp100-7v7,200,ended_earlier:174 level:14 S:10 N:2,1,3,0,0,28,54,5,0,39,42,3,0,54,25,ended_earlier:174 level:14 N:10 S:2,15,57,clock_win:8 lost:3 finished:1,168,202,70,115,185,1153.5,1929.5
+tfp100-tsm50-7v7,200,level:15 ended_earlier:172 S:5 N:8,3,1,0,0,42,36,15,0,57,57,3,5,34,40,level:15 ended_earlier:172 N:5 S:8,16,60,clock_win:9 finished:3 lost:1,186,176,96,85,181,1176.5,1834
+tfp100-ts0-7v7,200,ended_earlier:165 S:7 N:9 level:19,4,2,0,0,47,51,10,0,71,72,3,5,48,43,ended_earlier:165 N:7 S:9 level:19,20,75,clock_win:10 finished:4 lost:2,186,170,98,80,178,1176.5,1900.5
+tfp100-tsp50-7v7,200,ended_earlier:176 level:14 N:5 S:5,1,2,0,0,21,35,10,5,57,57,0,0,35,20,ended_earlier:176 level:14 S:5 N:5,6,44,finished:1 clock_win:7 lost:2,194,170,105,77,182,1176.5,1903.5
+tfp100-tsp100-7v7,200,ended_earlier:181 S:5 level:9 N:5,2,3,0,2,28,31,5,5,31,31,1,3,30,26,ended_earlier:181 N:5 level:9 S:5,18,46,clock_win:5 lost:3 finished:2,204,172,114,74,188,1176.5,1917
