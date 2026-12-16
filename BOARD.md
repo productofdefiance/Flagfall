@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 3:53 pm ET
+STATUS · updated 15 Dec 2026, 7:06 pm ET
 
 NEEDS YOU · 3
   1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
@@ -12,15 +12,10 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: clear
+  Queue: clear · lab using 1 of 20
   screen v4.04.00+pr159 · 5v5 29.0% · 7v7 7.0% on the turn limit · 15 Dec
   same v4.04.01 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec
   release v4.04.00 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec
-  study v4.03.00+049 · 5v5 25.4% · 7v7 15.9% on the turn limit · 14 Dec
-  screen v4.02.00+049 · 5v5 25.0% · 7v7 18.0% on the turn limit · 14 Dec
-  release v4.03.00 · 5v5 25.7% · 7v7 14.1% on the turn limit · 14 Dec
-  release v4.02.00 · 5v5 26.2% · 7v7 16.0% on the turn limit · 14 Dec
-  nightly v4.02.00 · 5v5 30.0% · 7v7 15.0% on the turn limit · 14 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.04.00: stalls 11.0% In zone · fairness 35.4% Below · bot speed 0.70 s Under
@@ -38,7 +33,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    050 Banked evade · PR #157 · Draft · checks fail · not reviewed
+    050 Banked evade · PR #157 · Draft · checks running · not reviewed
     053 Primer 2 · PR #162 · Ready · checks pass · reviewed: hold
   Ready to start
     none
