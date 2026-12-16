@@ -1,0 +1,5 @@
+matchup,games,lost_alone_n,lost_alone_s,lost_together_n,lost_together_s,holder_strikes_solo_n,holder_strikes_solo_s,holder_strikes_group_n,holder_strikes_group_s
+5v5,1000,1884,1682,1931,1994,794,805,763,889
+7v7,1000,2467,2432,3148,3091,846,815,799,896
+9v9,1000,2709,3000,2672,2592,1491,1276,791,677
+13v13,1000,3496,3584,5246,5362,961,883,832,799
