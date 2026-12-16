@@ -106,7 +106,15 @@ h3 { margin: 0 0 8px; font: 700 17px/1.1 var(--display); text-transform: upperca
 .tb-end { display: flex; align-items: center; gap: 6px; font: 600 22px/1 var(--num); }
 .rope { position: relative; height: 10px; border-radius: 5px; }
 .rope .knot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--card); border: 2px solid var(--ink); }
-.dots { display: flex; gap: 3px; } .dots span { width: 6px; height: 6px; border-radius: 50%; }
+/* Brief 052 (Approved UI v13): the scoreboard's unit circles, their own class (the bot's "scheming" dots keep .dots).
+   The first row's centre sits on the 11 px Command squares' centre; a second row hangs 3 px below and the bar grows. */
+.tb-count { align-items: start; }
+.sb-dots { display: flex; flex-direction: column; gap: 3px; min-width: 0; margin-top: calc((11px - var(--d, 6px)) / 2); }
+.sb-N { align-items: flex-start; } .sb-S { align-items: flex-end; }
+.sb-row { display: flex; gap: var(--g, 3px); }
+.sb-row span { flex: none; width: var(--d, 6px); height: var(--d, 6px); border-radius: 50%; box-sizing: border-box; }
+.sb-N.odd .sb-row + .sb-row { margin-left: calc((var(--d, 6px) + var(--g, 3px)) / 2); }
+.sb-S.odd .sb-row + .sb-row { margin-right: calc((var(--d, 6px) + var(--g, 3px)) / 2); }
 .squares { display: flex; gap: 4px; align-items: center; justify-content: center; flex-wrap: wrap; max-width: 220px; }
 .squares span { width: 11px; height: 11px; border-radius: 2px; }
 .squares.many { gap: 3px; } .squares.many span { width: 10px; }   /* Brief 012: 13v13's 16 Command squares stay on one line */
