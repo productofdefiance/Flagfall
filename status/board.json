@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T05:24:26.100Z",
- "board": "STATUS · updated 16 Dec 2026, 12:24 am ET\n\nNEEDS YOU · 3\n  1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2\n  2. F050-2 · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D2\n  3. F050-1 · 15 Dec · Lock v3.14 (banked Evade)? · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.01 · Build 43 · Rules v3.13 · Brain 13\n  Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: didn't start tonight (window opened 15 Dec, 7:00 pm ET)\n  Queue: clear\n  screen v4.04.00+pr159 · 5v5 29.0% · 7v7 7.0% on the turn limit · 15 Dec\n  same v4.04.01 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec\n  release v4.04.00 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.04.00: stalls 11.0% In zone · fairness 35.4% Below · bot speed 0.70 s Under\n  7v7 v4.04.00: stalls 9.0% In zone · fairness 51.2% In zone · bot speed 1.3 s Under\n  9v9 v4.04.00: stalls 9.1% In zone · fairness 48.1% In zone · bot speed 2.1 s Under\n  13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under\n\nFLAGS (open, newest first)\n  ! F052-2 · ASK · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. For a screen-only build…\n  ! F050-2 · ASK · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. (a) Light against Heavy…\n  ! F050-1 · ASK · 15 Dec · Lock v3.14 (banked Evade)? Stage A (200 games a line, results/v4.04.00+050/2026-12-15_scre…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    050 Banked evade · PR #157 · Draft · checks running · not reviewed\n    053 Primer 2 · PR #162 · Ready · checks pass · reviewed: hold\n  Ready to start\n    none\n  Waiting\n    051 Riding ← 050\n    054 Primer 3 ← 053\n  Merged (last 3)\n    052 Primer 2 · v4.04.01 · 15 Dec\n    047-4 Flag merge trigger · 15 Dec\n    047-3 Night tooling · 15 Dec\n\nCHATS\n  Open\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec\n    FF Games v4.04.01 - · game analysis: the all-foot squad against a Cavalry-only bot · opened 15 Dec\n  Closed (last 5)\n    FF UI v4.04.00 - Scoreboard Circles · closed\n    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…\n    FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…\n    FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…\n    FF Rules v4.02.00 - v4.04.00 · closed 15 Dec · brief 049 written and amended (merged 15 Dec as v4.04.00); format lab night 1…\n",
+ "updated": "2026-12-16T06:32:24.936Z",
+ "board": "STATUS · updated 16 Dec 2026, 1:32 am ET\n\nNEEDS YOU · 3\n  1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2\n  2. F050-2 · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D2\n  3. F050-1 · 15 Dec · Lock v3.14 (banked Evade)? · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.01 · Build 43 · Rules v3.13 · Brain 13\n  Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (14 Dec, 8:49 am ET)\n  Queue: clear\n  screen v4.04.00+pr159 · 5v5 29.0% · 7v7 7.0% on the turn limit · 15 Dec\n  same v4.04.01 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec\n  release v4.04.00 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.04.00: stalls 11.0% In zone · fairness 35.4% Below · bot speed 0.70 s Under\n  7v7 v4.04.00: stalls 9.0% In zone · fairness 51.2% In zone · bot speed 1.3 s Under\n  9v9 v4.04.00: stalls 9.1% In zone · fairness 48.1% In zone · bot speed 2.1 s Under\n  13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under\n\nFLAGS (open, newest first)\n  ! F052-2 · ASK · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. For a screen-only build…\n  ! F050-2 · ASK · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n  ! F050-1 · ASK · 15 Dec · Lock v3.14 (banked Evade)? Stage B (1,000 games a line, fresh deals; table in the brief's…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    050 Banked evade · PR #157 · Draft · checks running · not reviewed\n    053 Primer 2 · PR #162 · Ready · checks pass · reviewed: hold\n  Ready to start\n    none\n  Waiting\n    051 Riding ← 050\n    054 Primer 3 ← 053\n  Merged (last 3)\n    052 Primer 2 · v4.04.01 · 15 Dec\n    047-4 Flag merge trigger · 15 Dec\n    047-3 Night tooling · 15 Dec\n\nCHATS\n  Open\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec\n    FF Games v4.04.01 - · game analysis: the all-foot squad against a Cavalry-only bot · opened 15 Dec\n  Closed (last 5)\n    FF UI v4.04.00 - Scoreboard Circles · closed\n    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…\n    FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…\n    FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…\n    FF Rules v4.02.00 - v4.04.00 · closed 15 Dec · brief 049 written and amended (merged 15 Dec as v4.04.00); format lab night 1…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 3",
@@ -46,7 +46,7 @@
    "title": "RESULTS (last 24 hours)",
    "lines": [
     {
-     "text": "Nightly checks: didn't start tonight (window opened 15 Dec, 7:00 pm ET)",
+     "text": "Nightly checks: pass (14 Dec, 8:49 am ET)",
      "indent": 1,
      "mark": null
     },
@@ -106,12 +106,12 @@
      "mark": "ask"
     },
     {
-     "text": "! F050-2 · ASK · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. (a) Light against Heavy…",
+     "text": "! F050-2 · ASK · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F050-1 · ASK · 15 Dec · Lock v3.14 (banked Evade)? Stage A (200 games a line, results/v4.04.00+050/2026-12-15_scre…",
+     "text": "! F050-1 · ASK · 15 Dec · Lock v3.14 (banked Evade)? Stage B (1,000 games a line, fresh deals; table in the brief's…",
      "indent": 1,
      "mark": "ask"
     },
@@ -287,7 +287,7 @@
   }
  },
  "schema": 2,
- "updatedText": "16 Dec 2026, 12:24 am ET",
+ "updatedText": "16 Dec 2026, 1:32 am ET",
  "main": {
   "game": "v4.04.01",
   "build": 43,
@@ -308,9 +308,9 @@
   "labUsing": 0
  },
  "nightly": {
-  "state": "missed",
-  "time": "2026-12-16T00:00:00.000Z",
-  "timeText": "Didn't start tonight (window opened 15 Dec, 7:00 pm ET)"
+  "state": "pass",
+  "time": "2026-12-14T13:49:09Z",
+  "timeText": "14 Dec, 8:49 am ET"
  },
  "builds": {
   "building": [
@@ -440,17 +440,17 @@
    "name": "F050-2",
    "status": "ASK",
    "date": "2026-12-15",
-   "issue": "Missing brain setting: Brain 14 holds Evades it should take. (a) Light against Heavy, Light side's share of decisive games, holdEvade 0 vs 1: 13v13 32.5 vs 14.7 (−17.8, about 4 SE); 5v5 57.2 vs 65.4 (+8.2 for holding); 7v7 and 9v9 within noise. Under 1 it takes far fewer Evades (13v13: 7.0 a game…",
-   "issueFull": "Missing brain setting: Brain 14 holds Evades it should take. (a) Light against Heavy, Light side's share of decisive games, holdEvade 0 vs 1: 13v13 32.5 vs 14.7 (−17.8, about 4 SE); 5v5 57.2 vs 65.4 (+8.2 for holding); 7v7 and 9v9 within noise. Under 1 it takes far fewer Evades (13v13: 7.0 a game vs 11.4) and loses 3.8 a game to a friend's kill (ruling 1). Under the brake, where waiting gives no Support, it still holds 6 to 10 a game and loses 1.4 to 3.1 to kills. Yet in the default mirror Brain 14 beats Brain 13 at 7v7 (58.6 ± 3.7) and is level elsewhere. Likely cause, not isolated: with many evaders (all-Light 13v13), not forcing them first gives the beam far more orders to try than the work cap lets it search, so it settles on holding without a planned attack to support. Harder to prove than a useless setting. Suggested setting: hold an Evade only when the plan has a friend's attack this turn that will count its Support (and never when the brake is on); else step first, as today.",
-   "next": "Recommendation: add that setting as holdEvade 3 in a follow-up (050-2, ZZ) and re-screen (a) before the lock, so the strength reading measures the rule, not Brain 14's holding. Brain 14 stays not the default until then."
+   "issue": "Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a) 13v13, Light side's share, holdEvade 1 vs 0 on the same deals 17.2 vs 26.4 (−9.2, about 5 SE), while Brain 14 beats Brain 13 head to head at 7v7 (55.2) and 13v13 (57.1). Stage A: (a) Light against Heavy, Light…",
+   "issueFull": "Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a) 13v13, Light side's share, holdEvade 1 vs 0 on the same deals 17.2 vs 26.4 (−9.2, about 5 SE), while Brain 14 beats Brain 13 head to head at 7v7 (55.2) and 13v13 (57.1). Stage A: (a) Light against Heavy, Light side's share of decisive games, holdEvade 0 vs 1: 13v13 32.5 vs 14.7 (−17.8, about 4 SE); 5v5 57.2 vs 65.4 (+8.2 for holding); 7v7 and 9v9 within noise. Under 1 it takes far fewer Evades (13v13: 7.0 a game vs 11.4) and loses 3.8 a game to a friend's kill (ruling 1). Under the brake, where waiting gives no Support, it still holds 6 to 10 a game and loses 1.4 to 3.1 to kills. Yet in the default mirror Brain 14 beats Brain 13 at 7v7 (58.6 ± 3.7) and is level elsewhere. Likely cause, not isolated: with many evaders (all-Light 13v13), not forcing them first gives the beam far more orders to try than the work cap lets it search, so it settles on holding without a planned attack to support. Harder to prove than a useless setting. Suggested setting: hold an Evade only when the plan has a friend's attack this turn that will count its Support (and never when the brake is on); else step first, as today.",
+   "next": "Recommendation: add that setting as holdEvade 3 in a follow-up (050-2, ZZ). It no longer needs to come before the lock: the lock reading passes without it, and Brain 14 is not the default either way."
   },
   {
    "name": "F050-1",
    "status": "ASK",
    "date": "2026-12-15",
-   "issue": "Lock v3.14 (banked Evade)? Stage A (200 games a line, results/v4.04.00+050/2026-12-15_screen_banked-evade-stage-a/; table in the brief's Report) against the reading guide: 1 strength: past the line in two places. Light's share of decisive games (KO/TKO; tiebreak wins apart) rises +8.7 at (a) 5v5…",
-   "issueFull": "Lock v3.14 (banked Evade)? Stage A (200 games a line, results/v4.04.00+050/2026-12-15_screen_banked-evade-stage-a/; table in the brief's Report) against the reading guide: 1 strength: past the line in two places. Light's share of decisive games (KO/TKO; tiebreak wins apart) rises +8.7 at (a) 5v5 (56.7 → 65.4) and +14.0 at (b) 9v9 (45.4 → 59.4); the brake brings both under 5 (+1.9, +3.2). Elsewhere it falls: (a) 13v13 −12.8 (27.5 → 14.7), (b) 13v13 −9.6, (b) 5v5 −6.7. 2 side effects: past the line at 9v9 and 13v13. The mirror's turn-limit share rises +3.5 (9v9) and +5.0 (13v13, 3.0 → 8.0); first mover's share moves at most 1.3 SE. 3 split Evades: Support from a unit part-way through a split Evade is at most 0.09 points a game: not a factor. 4 the bot uses it: 5.9 to 10.6 held Evades a game in (a), 0 lapsed at End turn; but holdEvade 2 is *weaker* than 1 everywhere (to −28.7 at 9v9), so it shows no ceiling. 5 speed: slowest bot turn 8.3 s (13v13, brake), under 10 s. Caveat (F050-2): in (a) at 7v7 to 13v13, Brain 14's way of holding likely costs the Light side more than the rule gives it (likely, not isolated), so (a)'s falls there may be the bot, not the rule. Stage B (1,000 games a line) is queued for tonight.",
-   "next": "Recommendation: decide after Stage B. On Stage A alone: no lock yet. The brake fixes the two strength lines but not the turn-limit rise, and Brain 14 holds just as often under the brake (6 to 10 a game, 0 Support), so the brake lines also carry F050-2's bot cost. Answer: lock / lock with the brake / no."
+   "issue": "Lock v3.14 (banked Evade)? Stage B (1,000 games a line, fresh deals; table in the brief's Report) against the reading guide: 1 strength met: no Light or Light-leaning line rises more than 5 points (largest +4.7, (b) 7v7); Stage A's +8.7 and +14.0 were screen noise. 2 side effects met: turn-limit…",
+   "issueFull": "Lock v3.14 (banked Evade)? Stage B (1,000 games a line, fresh deals; table in the brief's Report) against the reading guide: 1 strength met: no Light or Light-leaning line rises more than 5 points (largest +4.7, (b) 7v7); Stage A's +8.7 and +14.0 were screen noise. 2 side effects met: turn-limit share in the mirror moves at most +0.4, first mover's share at most 1.7 SE. 3 Support from split Evades at most 0.06 a game. 4 Brain 14 holds 6 to 11 a game, none lapsed. 5 slowest turn 7.6 s. The brake only makes Light worse (to −18.8). One line falls: all Light against all Heavy at 13v13, −13.9; the rule only adds choices, so this is likely Brain 14's holding (F050-2), not isolated.",
+   "next": "Recommendation: lock, without the brake. v3.14 becomes the newest preset; Brain 14 does not become the default (it misses the bar at 5v5, 49.3 ± 1.7, and 9v9, 52.3 ± 1.7), so the computer opponent stays Brain 13. Then the release run. Answer: lock / lock with the brake / no."
   },
   {
    "name": "F047-3-1",
