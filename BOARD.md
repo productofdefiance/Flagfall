@@ -1,4 +1,4 @@
-STATUS · updated 15 Dec 2026, 7:06 pm ET
+STATUS · updated 16 Dec 2026, 12:24 am ET
 
 NEEDS YOU · 3
   1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
@@ -11,8 +11,8 @@ VERSION
   Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next
 
 RESULTS (last 24 hours)
-  Nightly checks: pass (14 Dec, 8:49 am ET)
-  Queue: clear · lab using 1 of 20
+  Nightly checks: didn't start tonight (window opened 15 Dec, 7:00 pm ET)
+  Queue: clear
   screen v4.04.00+pr159 · 5v5 29.0% · 7v7 7.0% on the turn limit · 15 Dec
   same v4.04.01 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec
   release v4.04.00 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec
