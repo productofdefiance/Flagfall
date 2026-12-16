@@ -1,4 +1,4 @@
-STATUS · updated 16 Dec 2026, 1:51 am ET
+STATUS · updated 16 Dec 2026, 2:05 am ET
 
 NEEDS YOU · 3
   1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
@@ -34,7 +34,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    050 Banked evade · PR #157 · Draft · checks running · not reviewed
+    050 Banked evade · PR #157 · Draft · checks pass · not reviewed
     053 Primer 2 · PR #162 · Ready · checks pass · reviewed: hold
   Ready to start
     none
