@@ -692,8 +692,8 @@ table.data td.desc { white-space: normal; color: var(--muted); font-size: 13px; 
 #lsncard.in-panel { top: 140px; left: 12px; right: 12px; }
 #lsncard[hidden] { display: none; }
 .lc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.lc-k { font: 700 12px/17px var(--display); letter-spacing: 1.4px; text-transform: uppercase; color: #5b625d; }
-.lc-x { border: 0; background: none; padding: 0 0 0 8px; font: 600 12.5px/18px var(--body); color: #5b625d; }
+.lc-k { font: 700 12px/17px var(--display); letter-spacing: 1.4px; text-transform: uppercase; color: #5b625d; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-x { border: 0; background: none; padding: 0 0 0 8px; font: 600 12.5px/18px var(--body); color: #5b625d; flex: none; }
 .lc-g { font: 600 15px/20px var(--body); margin-top: 5px; }
 .lc-w { font: 400 12.5px/17px var(--body); color: #5b625d; margin-top: 3px; }
 .ob { position: relative; }
@@ -769,6 +769,7 @@ table.data td.desc { white-space: normal; color: var(--muted); font-size: 13px; 
 <script src="data.js"></script>
 <script src="fields.js"></script>
 <script src="engine.js"></script>
+<script src="abilities.js"></script>
 <script src="primer/lessons.js"></script>
 <script src="primer/primer.js"></script>
 <script src="brain.js"></script>

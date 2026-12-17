@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.06.00 | v3.14 | brain13 | v14 | 45 |
 | v4.05.00 | v3.14 | brain13 | v13 | 44 |
 | v4.04.01 | v3.13 | brain13 | v13 | 43 |
 | v4.04.00 | v3.13 | brain13 | v12 | 42 |
@@ -46,6 +47,22 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.06.00 · Build 45 — Brief 053 · Primer 2 (2026-12-17)
+
+Learn to play, chapter 1 complete: seven new lessons, lessons 4 to 10 (Stamina, Command, Brace, Block the way, Special attacks, Take the flag, Hold the flag).
+
+**What the Editor will notice**
+- Chapter 1, The rules, now holds ten lessons. Each new one teaches one idea using what the earlier ones taught: walking a unit until its Stamina runs out, spending the whole side's Command, bracing a unit to survive an attack, standing in the opponent's path, aiming a special attack at three units at once, pulling the enemy flag down, and standing a unit on your own flag to keep it up.
+- In Brace, Block the way and Hold the flag the **opponent takes its turn** when you end yours: its unit walks and attacks with the same turn line and animations as a match, the lesson card stays up, and the sheet appears when the opponent's turn ends. The opponent plays a fixed script, not the computer opponent.
+- Special attacks is a two-turn lesson: the special needs a turn to warm up, so the lesson runs until the end of your second turn.
+- Lessons now open framed on everything that matters: your units, the opponent's units, the highlighted hexes and the goal's flag, between the lesson card and the unit bar.
+- A long lesson title on a narrow phone now ends in "…" instead of wrapping.
+
+**Under the hood**
+- The bracing and special-attack text on unit cards now comes from one shared file (`board/abilities.js`) that the lessons read too; the wording on the cards is unchanged.
+- `board/tests/test_primer.js` now plays the opponent's turn and both turns of a two-turn lesson when it proves each lesson can be done, and proves each lesson's key idea is needed (for example, Brace can't be done without bracing, Command can't be done with one less Command).
+- No rule changes: every rule set replays as before.
 
 ## v4.05.00 · Build 44 — Brief 050 · Banked Evade (2026-12-17)
 

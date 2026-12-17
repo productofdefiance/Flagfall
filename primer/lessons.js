@@ -10,22 +10,49 @@
    - setup.units: who is on the field, by class (card code) and by place. A place is a list of steps from the anchor
      (the field's centre): ahead, behind, aheadLeft, aheadRight, behindLeft, behindRight. "Ahead" is toward the enemy
      end. side "player" is your side, "enemy" the dummy's. role names the unit for goals and HP.
-     hp: omit for full HP, or { normalHitFrom: "<role>" } for exactly one normal hit from that unit (the same numbers
-     the attack sheet shows: the breakdown, then the normal die), so that attack removes it. placing: { role: mark }
-     reads that hit with those units moved to those marks first (where the lesson expects them to attack from).
-   - setup.marks: named hexes (places, as above). Only a reach goal's mark is drawn on the field (the highlighted hex);
-     other marks are for HP rules and are never shown.
-   - goal: { type: "reach", unit, mark } (that unit stands on that hex) or { type: "removed", unit } (that unit is at
-     0 HP and removed). A goal is never a number. decide: "firstAttack" ends the lesson at the player's first attack:
-     the goal met then, done; not, missed with missed.afterAttack.
+     hp: omit for full HP, or one of
+       { normalHitFrom: "<role>", placing } exactly one normal hit from that unit (the same numbers the attack sheet
+         shows: the breakdown, then the normal die), so that attack removes it. placing: { role: mark } reads that hit
+         with those units moved to those marks first (where the lesson expects the attack to come from, or the hex the
+         hit unit must hold);
+       { mostThisTurn: true } the most damage the player's side can deal it this turn, found by the check's own search:
+         only the best plan removes it (Brief 053);
+       { specialFrom: "<role>", centre: "<role>", placing } what that unit's special does to it, fired at the centre
+         unit after `placing`, read as the special sheet reads it (Brief 053).
+   - setup.marks: named hexes. A place (as above) is one hex; { nextToFlag: "player" | "enemy" } is every hex next to
+     that flag. The goal's mark is highlighted on the field for reach, hold and keepOut goals; other marks (for HP rules
+     and where the opponent walks) are never shown.
+   - needs (optional): the rule-set switches the lesson's idea relies on (e.g. "specials"). A lesson runs only on the
+     newest preset; the check skips it, and says so, on an older rule set without them (F053-1).
+   - goal: never a number. Decided at once, mid-turn:
+       { type: "reach", unit, mark }      that unit stands on the mark's hex;
+       { type: "removed", unit }          that unit is at 0 HP and removed; { units: [...] } every unit listed;
+       { type: "flagDown", side: "enemy" } the opponent's flag has fallen (the lesson-done sheet replaces the match's end).
+     Decided when the opponent's turn ends (Brief 053):
+       { type: "hold", unit, mark }       that unit is on the field and on the mark;
+       { type: "keepOut", unit, mark }    that opponent unit stands on none of the mark's hexes;
+       { type: "flagStands", side: "player" } the player's flag still stands.
+     decide: "firstAttack" ends the lesson at the player's first attack: the goal met then, done; not, missed with
+     missed.afterAttack.
+   - opponent (optional, Brief 053): what the opponent's units do when the player ends the turn. Absent: End turn ends the
+     attempt. "act": each opponent unit, in set-up order, pulls the player's flag if it can; else attacks the player's
+     unit with the lowest HP it can hit from where it stands (ties: set-up order); else stays. { walkTo: "<mark>" }:
+     each moves to the hex it can reach this turn nearest any hex of that mark, never away, and does nothing else.
+     "hold": its units stand (only for lessons of more than one turn). Every opponent action goes through the engine.
+     The card must say what the opponent will do whenever it acts.
+   - turns (optional, default 1): the player's turns. End turn before the last passes to the player's next turn (Stamina
+     and Command come back as in a match); End turn on the last ends the attempt.
    - text.goal / text.why: the lesson card. Any number or name is a {token}, filled from the rule set the lesson runs on:
-     {unit:HM} a class name, {stamina}, {command}, {heavyHexCost}, {heavyMoveCap}, {supportBonus}, {game:<key>},
-     {card:<code>.<key>}. A token nothing fills fails the check.
+     {unit:HM} a class name, {special:HM} that class's special (board/abilities.js), {stamina}, {command},
+     {heavyHexCost}, {heavyMoveCap}, {supportBonus}, {game:<key>}, {card:<code>.<key>}. A token nothing fills fails the
+     check.
    - done: the lesson-done sheet's line (its title is always PRIMER.doneTitle, "Lesson complete").
-   - missed: the missed sheet's title and line when the turn ends without the goal; afterAttack: { title, line } when a
-     decide-by-first-attack lesson's attack falls short. {hpLeft} is the goal unit's HP at that moment.
-   - mustFail (optional): a variant in which the goal must be impossible. without: roles left out of the set-up (their
-     HP rules still read from the full set-up).
+   - missed: the missed sheet's title and line when the attempt ends without the goal; afterAttack: { title, line } when
+     a decide-by-first-attack lesson's attack falls short; removed: { title, line } when a hold goal's unit was removed.
+     {hpLeft} is the goal unit's HP at that moment.
+   - mustFail (optional): a variant in which the goal must be impossible: without (roles left out of the set-up),
+     withoutTeach (actions left out of teaches), command or stamina (that rule-set number changed, e.g. -1, for this
+     lesson only). A variant keeps the full lesson's HP.
 
    How a lesson reads (the Editor, 14 Dec: rules for every chapter, not just chapter 1)
    - Nothing is written on the field: no labels over units ("Dummy") or hexes ("Go here"). The highlight is enough.
@@ -102,6 +129,125 @@
         missed: { title: "Still standing", line: "The turn ended with the opponent’s unit still on the field. Move your other unit beside it, then attack.",
           afterAttack: { title: "One short", line: "Your attack left it on {hpLeft} HP. Move your other unit beside it first, then attack." } },
         mustFail: { without: ["friend"] }
+      },
+      {
+        id: "ch1.stamina", chapter: "ch1", group: "rules", name: "Stamina", subject: "Each unit’s energy for the turn.",
+        teaches: ["move", "attack"],
+        setup: {
+          units: [
+            { role: "you", side: "player", card: "HM", at: [] },
+            { role: "foe", side: "enemy", card: "HM", at: ["ahead", "ahead", "ahead"], hp: { normalHitFrom: "you", placing: { you: "beside" } } }
+          ],
+          marks: { beside: ["ahead", "ahead"] }
+        },
+        goal: { type: "removed", unit: "foe" },
+        text: { goal: "Remove the opponent’s unit this turn.", why: "Your unit has {stamina} Stamina: each step costs {heavyHexCost} and an attack {game:attackCost}. Walk straight there." },
+        done: { line: "Your unit spent all its Stamina on its steps and the attack. Every unit gets its Stamina back next turn." },
+        missed: { title: "Out of Stamina", line: "Your unit had no Stamina left to attack. Walk straight to the opponent’s unit, then attack." },
+        mustFail: { stamina: -1 }
+      },
+      {
+        id: "ch1.command", chapter: "ch1", group: "rules", name: "Command", subject: "Your side’s orders for the turn.",
+        teaches: ["move", "attack"], needs: ["supportPerUnit"],
+        setup: {
+          units: [
+            { role: "foe", side: "enemy", card: "HM", at: ["ahead"], hp: { mostThisTurn: true } },
+            { role: "you", side: "player", card: "HM", at: ["behind"] },
+            { role: "second", side: "player", card: "HM", at: ["behind", "behind"] },
+            { role: "third", side: "player", card: "HM", at: ["aheadLeft", "aheadLeft"] },
+            { role: "fourth", side: "player", card: "HM", at: ["aheadRight", "aheadRight"] }
+          ]
+        },
+        goal: { type: "removed", unit: "foe" },
+        text: { goal: "Remove the opponent’s unit this turn.", why: "It takes an attack from all four of your units, and every step and attack spends your side’s {command} Command." },
+        done: { line: "All four attacks landed on your side’s last Command. Every unit shares it, and it comes back in full each turn." },
+        missed: { title: "Out of Command", line: "Your side’s Command ran out with the opponent’s unit still standing. Every step spends Command, even ones you didn’t need." },
+        mustFail: { command: -1 }
+      },
+      {
+        id: "ch1.brace", chapter: "ch1", group: "rules", name: "Brace", subject: "Defending against attacks.",
+        teaches: ["move", "attack", "brace"],
+        setup: {
+          units: [
+            { role: "you", side: "player", card: "HA", at: ["behind"], hp: { normalHitFrom: "foe", placing: { you: "hold" } } },
+            { role: "foe", side: "enemy", card: "HM", at: ["ahead"] }
+          ],
+          marks: { hold: [] }
+        },
+        opponent: "act",
+        goal: { type: "hold", unit: "you", mark: "hold" },
+        text: { goal: "Keep your unit on the highlighted hex through the opponent’s turn.", why: "The opponent’s unit will attack it. Move there, then tap Brace: every hit on a braced unit loses {game:braceReduction}." },
+        done: { line: "Your unit braced, took {game:braceReduction} less from the hit and held the hex. Bracing ends that unit’s turn." },
+        missed: { title: "Not on the hex", line: "Your unit wasn’t on the highlighted hex when the opponent’s turn ended. Move there, then brace.",
+          removed: { title: "Removed", line: "The opponent’s hit took your unit’s last HP. Move onto the hex, then tap Brace before you end the turn." } },
+        mustFail: { withoutTeach: ["brace"] }
+      },
+      {
+        id: "ch1.block", chapter: "ch1", group: "rules", name: "Block the way", subject: "Stopping enemies who step close.",
+        teaches: ["move", "attack"],
+        setup: {
+          units: [
+            { role: "you", side: "player", card: "HM", at: ["behind", "behind", "behind", "behind", "behindLeft", "behindLeft", "behindLeft"] },
+            { role: "foe", side: "enemy", card: "HM", at: ["behind", "behind", "behind"] }
+          ],
+          marks: { flagSide: { nextToFlag: "player" } }
+        },
+        opponent: { walkTo: "flagSide" },
+        goal: { type: "keepOut", unit: "foe", mark: "flagSide" },
+        text: { goal: "Stop the opponent’s unit before it reaches your flag.", why: "On its turn it walks toward the highlighted hexes. An enemy that steps next to your unit must stop there." },
+        done: { line: "Your unit blocked the way, and the opponent’s unit couldn’t reach your flag. An enemy has to stop when it steps next to your unit." },
+        missed: { title: "It got through", line: "The opponent’s unit reached a hex next to your flag. Stand where its path passes next to your unit." },
+        mustFail: { without: ["you"] }
+      },
+      {
+        id: "ch1.special", chapter: "ch1", group: "rules", name: "Special attacks", subject: "Big moves that take a turn to warm up.",
+        teaches: ["move", "attack", "special"], needs: ["specials"],
+        turns: 2,
+        setup: {
+          units: [
+            { role: "you", side: "player", card: "HM", at: ["behind", "behind"] },
+            { role: "middle", side: "enemy", card: "HM", at: [], hp: { specialFrom: "you", centre: "middle", placing: { you: "from" } } },
+            { role: "left", side: "enemy", card: "HM", at: ["behindLeft"], hp: { specialFrom: "you", centre: "middle", placing: { you: "from" } } },
+            { role: "right", side: "enemy", card: "HM", at: ["behindRight"], hp: { specialFrom: "you", centre: "middle", placing: { you: "from" } } }
+          ],
+          marks: { from: ["behind"] }
+        },
+        opponent: "hold",
+        goal: { type: "removed", units: ["middle", "left", "right"] },
+        text: { goal: "Remove all three of the opponent’s units with one attack.", why: "Move next to them and tap {special:HM} to warm it up. Next turn it hits all three at once." },
+        done: { line: "Your unit warmed up {special:HM}, then hit all three at once. A special always takes a turn to warm up." },
+        missed: { title: "Not this time", line: "Warm up {special:HM} on your first turn, then fire it on the next." },
+        mustFail: { withoutTeach: ["special"] }
+      },
+      {
+        id: "ch1.flag", chapter: "ch1", group: "rules", name: "Take the flag", subject: "How you win.",
+        teaches: ["move", "attack", "pull"], needs: ["fields"],
+        setup: {
+          units: [
+            { role: "you", side: "player", card: "HM", at: ["ahead", "ahead", "ahead"] },
+            { role: "foe", side: "enemy", card: "HM", at: ["ahead", "ahead", "aheadLeft", "aheadLeft", "aheadLeft"] }
+          ]
+        },
+        goal: { type: "flagDown", side: "enemy" },
+        text: { goal: "Bring down the opponent’s flag.", why: "Stand next to it and tap Pull. A pull hits the flag like an attack; at 0 HP the flag falls and its side loses." },
+        done: { line: "Your unit pulled the opponent’s flag down. Bringing down the other side’s flag wins the match." },
+        missed: { title: "Still standing", line: "The turn ended with the opponent’s flag still up. Walk next to it, then tap Pull." }
+      },
+      {
+        id: "ch1.hold", chapter: "ch1", group: "rules", name: "Hold the flag", subject: "Keeping your flag standing.",
+        teaches: ["move", "attack", "brace"], needs: ["fields", "flagHolder"],
+        setup: {
+          units: [
+            { role: "you", side: "player", card: "HM", at: ["behind", "behind", "behind", "behindRight"] },
+            { role: "foe", side: "enemy", card: "HM", at: ["behind", "behind", "behind", "behind", "behind", "behindLeft"] }
+          ]
+        },
+        opponent: "act",
+        goal: { type: "flagStands", side: "player" },
+        text: { goal: "Keep your flag standing through the opponent’s turn.", why: "The opponent’s unit will pull it. Step onto your flag: a flag with your unit on it can’t be pulled." },
+        done: { line: "With your unit on the flag, the opponent’s unit couldn’t pull and attacked instead. Your unit and the flag share every hit." },
+        missed: { title: "Flag down", line: "The opponent’s unit pulled your flag down. Step onto your flag before you end your turn." },
+        mustFail: { withoutTeach: ["move"] }
       }
     ]
   };
