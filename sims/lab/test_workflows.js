@@ -162,7 +162,18 @@ for (const job of ["tests", "compare"]) ok(jobIf(chk, job) === "needs.changes.ou
 ok(/job: \[rules, slow, brains, invariants, board\]/.test(chk) && /run-tests\.js --level quick --job \$\{\{ matrix\.job \}\}/.test(chk) && !/test_v32\.js/.test(chk) && !/\bR: "/.test(chk), "checks: tests come from the generated list; no step or R: entry per test");
 ok(/needs: \[changes, tests, compare\]/.test(chk) && /Docs only: nothing to check\./.test(chk), "checks: the required job still runs and passes on a docs-only pull request");
 ok(/tools\/check-release\.js/.test(chk) && !fs.existsSync(path.join(ROOT, ".github", "check-build-number.sh")), "checks: the version check replaced check-build-number.sh");
-ok(/continue-on-error: \$\{\{ needs\.changes\.outputs\.screen_only != 'true' \}\}/.test(chk), "checks: replay hashes must match for a screen-only build");
+// Brief 057 (F052-2): a screen-only build takes the fast checks (game key unchanged, game files load only game files) and
+// no replay run; a build that changes a game file still replays 3 games, report only, as before.
+{
+  const cmp = chk.slice(chk.indexOf("\n  compare:"), chk.indexOf("\n  checks:"));
+  const step = (name) => { const at = cmp.indexOf(`- name: ${name}`); return at < 0 ? "" : cmp.slice(at, cmp.indexOf("- name:", at + 10)); };
+  const fast = step("Screen-only fast checks"), rep = step("Replay regression hashes");
+  ok(/if: needs\.changes\.outputs\.screen_only == 'true'/.test(fast) && /release_files\.js --keyed-same --base/.test(fast) && /test_game_files\.js --board board/.test(fast) && /shell: bash/.test(fast) && !/continue-on-error/.test(fast),
+    "checks: a screen-only build must pass the fast checks (keyed files identical, game files load only game files)");
+  ok(/if: needs\.changes\.outputs\.screen_only != 'true'/.test(rep) && /continue-on-error: true/.test(rep) && /regress_engine\.js base-commit\/board 3 \|/.test(rep) && /regress_engine\.js board 3 \|/.test(rep),
+    "checks: a build that changes a game file replays 3 games, report only; a screen-only build skips the replay");
+  ok(!/regress_engine\.js[^\n]* all/.test(cmp) && /timeout-minutes: 75/.test(cmp), "checks: compare never replays every brain (the release run does) and keeps its 75-minute limit");
+}
 ok(/alarm:[\s\S]*Main broken/.test(chk) && /issues: write/.test(chk), "checks: a failing run on main opens the Main broken issue (and closes it when main passes)");
 
 // waits-on: one script, every open pull request, on pull request events, every push to main and hourly.
