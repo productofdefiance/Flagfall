@@ -1,16 +1,16 @@
-STATUS · updated 17 Dec 2026, 10:18 am ET
+STATUS · updated 17 Dec 2026, 10:21 am ET
 
 NEEDS YOU · 1
-  1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
+  1. F056-1 · 17 Dec · The brief's "screen comparison: 0 pixels differ" can't hold on the phone's play screens, because the turn-start slide… · https://github.com/productofdefiance/Flagfall/blob/claude/magical-cori-5b7qda/flags/056.md#:~:text=F056%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.06.00 · Build 45 · Rules v3.14 · Brain 13
-  Building: 051 → YY · would be v4.07.00 if merged next; 056 → ZZ · would be v4.06.01 if merged next
+  Building: 051 → YY · would be v4.07.00 if merged next; 056 → ZZ · would be v4.06.01 if merged next; 057 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 21 jobs waiting, oldest 42 min · lab using 11 of 20
+  Queue: 30 jobs waiting, oldest 45 min · lab using 11 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
@@ -21,7 +21,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under
 
 FLAGS (open, newest first)
-  ! F052-2 · ASK · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. For a screen-only build…
+  ! F056-1 · ASK · 17 Dec · The brief's "screen comparison: 0 pixels differ" can't hold on the phone's play screens…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
@@ -31,9 +31,9 @@ BUILDS
   Building
     051 Riding · PR #169 · Draft · checks running · not reviewed
     056 Screen position · PR #168 · Draft · checks running · not reviewed
+    057 Screen only checks · PR #171 · Draft · checks running · not reviewed
   Ready to start
     054 Primer 3
-    057 Screen only checks
     058 Tests that age
   Waiting
     055 Cavalry lab ← 051
