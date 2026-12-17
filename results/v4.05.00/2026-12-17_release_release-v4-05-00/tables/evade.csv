@@ -1,0 +1,5 @@
+matchup,games,evade_chances,evade_taken,evade_safer_chances,evade_safer_taken,evade_no_step,no_step_cap,no_step_command,no_step_stamina,no_step_zone,no_step_tackle,no_step_blocked,no_step_other
+5v5,1000,1108,847,612,464,534,407,2,5,0,120,0,0
+7v7,1000,2221,1729,1407,1266,829,665,7,11,0,146,0,0
+9v9,1000,3896,3281,2965,2662,591,496,7,7,0,77,4,0
+13v13,1000,4798,3936,3346,2976,1927,1641,4,19,0,261,2,0
