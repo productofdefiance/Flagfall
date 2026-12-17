@@ -19,7 +19,15 @@
     const op = (t) => (!active || active === t ? 1 : 0.55);
     const count = (t) => st.units.filter((u) => u.team === t).length;
     const alive = (t) => (st.phase === "deploy" ? count(t) : E.alive(st).filter((u) => u.team === t).length);
-    const dots = (t) => `<div class="dots" role="img" aria-label="${sideName(t)}: ${alive(t)} of ${count(t)} units on the field" style="justify-content:${t === "N" ? "flex-start" : "flex-end"}">${Array.from({ length: count(t) }, (_, i) => `<span style="${i < alive(t) ? `background:${LIGHT[t]}` : `border:1px solid ${LIGHT[t]};opacity:.6`}"></span>`).join("")}</div>`;
+    // Brief 052 (Approved UI v13): on a phone, 9 units or more sit in two rows (upper ceil(n/2), lower floor(n/2)); each
+    // side's block hugs its outer edge and its first row sits on the Command squares' line. Circles go hollow from the
+    // right on both sides: the lower row first, then the upper (one row: the row's right end first, as before).
+    const dots = (t) => {
+      const n = count(t), a = alive(t), up = sbRows(n)[0];
+      const c = (i) => `<span style="${i < a ? `background:${LIGHT[t]}` : `border:1px solid ${LIGHT[t]};opacity:.6`}"></span>`;
+      const row = (from, to) => `<div class="sb-row">${Array.from({ length: to - from }, (_, k) => c(from + k)).join("")}</div>`;
+      return `<div class="sb-dots sb-${t}${up < n && n % 2 ? " odd" : ""}" role="img" aria-label="${sideName(t)}: ${a} of ${n} units on the field">${row(0, up)}${up < n ? row(up, n) : ""}</div>`;
+    };
     let centre;
     if (st.phase === "play") {
       const max = E.commandFor(st, st.toMove), n = Math.max(E.commandFor(st, st.toMove, "full"), max), left = st.cmd;   // Brief 035: the one Command reader
@@ -45,11 +53,28 @@
         <div style="display:flex;align-items:center;gap:10px">${end("N")}
           <div style="flex:1"><div class="rope" role="img" aria-label="Flag HP balance: North ${fl.N}, South ${fl.S}" style="background:linear-gradient(to right, var(--north) 0%, var(--north) ${pct.toFixed(1)}%, var(--south) ${pct.toFixed(1)}%, var(--south) 100%)"><div class="knot" style="left:${pct.toFixed(1)}%"></div></div></div>
           ${end("S")}</div>
-        <div class="tb-row">${dots("N")}${centre}${dots("S")}</div>
+        <div class="tb-row tb-count">${dots("N")}${centre}${dots("S")}</div>
         ${active ? `<div class="underline" role="img" aria-label="${sideName(active)} to move" style="${active === "N" ? "left" : "right"}:0;background:${LIGHT[active]}"></div>` : ""}
       </div>`;
+    fitDots();
     const mb = $("menubtn");   // Brief 025 §2: on a phone the same Options button sits on the field, top left
     if (mb) { if (!mb.innerHTML) mb.innerHTML = ic("menu", 20); mb.setAttribute("aria-expanded", App.ui.menu ? "true" : "false"); }
+  }
+  /** Brief 052: the scoreboard's circle rows for `n` units. Two rows from 9 up on a phone (under 900 px); one row on desktop. */
+  function sbRows(n) {
+    const phone = !(window.matchMedia && window.matchMedia("(min-width: 900px)").matches);
+    return phone && n >= 9 ? [Math.ceil(n / 2), Math.floor(n / 2)] : [n];
+  }
+  /** Brief 052 §3: 6 px circles with a 3 px gap; if a side's longest row does not fit its column, the gap comes down first
+   *  (to 1 px), then the circles (to 4 px). Called on every scoreboard draw and when the window changes size. */
+  function fitDots() {
+    for (const el of document.querySelectorAll("#topbar .sb-dots")) {
+      const room = el.getBoundingClientRect().width, k = Math.max(...[...el.children].map((r) => r.children.length), 1);
+      let d = 6, g = 3;
+      while (g > 1 && d * k + g * (k - 1) > room + 0.01) g--;
+      while (d > 4 && d * k + g * (k - 1) > room + 0.01) d--;
+      el.style.setProperty("--d", d + "px"); el.style.setProperty("--g", g + "px");
+    }
   }
   /** The Options button the player can see: on the field (phone) or in the title bar (desktop). */
   const optionsButton = () => [$("menubtn"), $("optionsbtn")].find((b) => b && b.offsetWidth) || $("optionsbtn");
@@ -389,6 +414,6 @@
   /** A special's preview on `target` (the key behaves as the attack preview's). */
   function specialSheet(target) { const sh = attackSheet(target); sh.kind = "special"; return sh; }
 
-  Object.assign(GGApp, { renderTopbar, shortBrain, renderMenu, openMenu, closeMenu, stamSquares, hpLine,
+  Object.assign(GGApp, { renderTopbar, fitDots, shortBrain, renderMenu, openMenu, closeMenu, stamSquares, hpLine,
     renderUnitbar, PICK, SP_WORDS, named, spWords, reasonPill, renderActions, specialSheet });
 })();
