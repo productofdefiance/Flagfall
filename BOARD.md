@@ -1,4 +1,4 @@
-STATUS · updated 16 Dec 2026, 9:32 pm ET
+STATUS · updated 16 Dec 2026, 9:50 pm ET
 
 NEEDS YOU · 1
   1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (16 Dec, 12:24 am ET)
-  Queue: clear · lab using 2 of 20
+  Queue: clear · lab using 1 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -46,6 +46,7 @@ CHATS
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
     FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec
     FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec
+    FF Main v4.04.01 - · full look and hit list; the Lineup screen jump fix · opened 16 Dec
   Closed (last 5)
     FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…
     FF UI v4.04.00 - Scoreboard Circles · closed
