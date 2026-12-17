@@ -55,7 +55,7 @@ for (const k of ["model.fortPull", "model.loneHold"]) {
   const link = W.fromQuery(W.toQuery({ rules: V313.id, format: "blitz5", n: `brain13:${key}=0`, s: "brain13", seed: "AAAA-BBBB-CCCC" }));
   ok(link.n === `brain13:${key}=0`, `... and it survives a round trip through the link (${link.n})`);
 }
-for (const id of Object.keys(DEFAULT_BRAINS)) if (id !== "brain13" && id !== "brain14") {   // Brief 050: Brain 14 is a copy of Brain 13
+for (const id of Object.keys(DEFAULT_BRAINS)) if (id !== "brain13" && id !== "brain14" && id !== "brain15") {   // Brief 050: Brain 14 is a copy of Brain 13; Brief 051: Brain 15 too
   const b = DEFAULT_BRAINS[id];
   ok(!(b.model && ("fortPull" in b.model || "loneHold" in b.model)), `${id} has neither holder setting (frozen)`);
 }

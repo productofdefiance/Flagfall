@@ -1156,5 +1156,51 @@ MEASURES.open_flag = {
   }
 };
 
+// Brief 051 (Riding): the Bot behaviour queue's three rider habits, per side (a_ = brain A's, b_ = brain B's).
+const RD_SIDE = ["riders", "dead_t3", "break_run", "break_run3", "hc_brace_run", "hc_brace_run3"], RD_COLS = [];
+for (const w of ["a", "b"]) for (const k of RD_SIDE) RD_COLS.push(`rd_${w}_${k}`);
+MEASURES.riding = {
+  about: "Brief 051 (Riding), the Bot behaviour queue's items 2, 7 and 11, per side (a_ = brain A's, b_ = brain B's): riders at the start (riders); riders removed before their side's 4th turn starts, so by the end of the enemy turn after its 3rd (dead_t3, item 2: the lone ride on turn 2); the longest run of Breakaway warm-ups by one Light Cavalry with no Breakaway fired between them (break_run, item 7; a lapse doesn't end the run, a firing does) and how many runs reached 3 (break_run3); the longest run of a Heavy Cavalry's own turns ending braced (hc_brace_run, item 11) and how many reached 3 (hc_brace_run3).",
+  columns: RD_COLS,
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(RD_COLS.map((k) => [k, 0]));
+    const who = (t) => (t === ctx.aTeam ? "a" : "b"), inc = (t, k) => { o[`rd_${who(t)}_${k}`]++; }, top = (t, k, v) => { const c = `rd_${who(t)}_${k}`; if (v > o[c]) o[c] = v; };
+    const mounted = (st, u) => !!E.card(st, u).mounted;
+    const turns = { N: 0, S: 0 }, counted = { N: false, S: false }, brk = new Map(), hcb = new Map();
+    let started = false, pend = null;
+    const count3 = (st, t) => { if (counted[t]) return; counted[t] = true; for (const u of st.units) if (u.team === t && mounted(st, u) && u.hp <= 0) inc(t, "dead_t3"); };
+    return {
+      before(st, c) {
+        pend = null;
+        if (!(st.rs.switches && st.rs.switches.cavalry) || st.phase !== "play") return;
+        if (!started) { started = true; for (const u of st.units) if (mounted(st, u)) inc(u.team, "riders"); }
+        const a = c.action, t = st.toMove;
+        if (turns[t] === 3 && !counted[t]) count3(st, t);   // its 4th turn starts
+        if (a.type === "end") {
+          for (const x of E.alive(st)) if (x.team === t && E.card(st, x).special === "charge") {
+            const n = x.braced ? (hcb.get(x.uid) || 0) + 1 : 0; hcb.set(x.uid, n);
+            if (n) { top(t, "hc_brace_run", n); if (n === 3) inc(t, "hc_brace_run3"); }
+          }
+          pend = { end: t };
+          return;
+        }
+        const u = a.uid && E.unitByUid(st, a.uid);
+        if (u && E.specialOf(st, u) === "breakaway" && (a.type === "warmup" || a.type === "special")) pend = { uid: u.uid, team: u.team, type: a.type };
+      },
+      after(st, c, r) {
+        if (!r || !r.ok || c.refusedEnd || !pend) { pend = null; return; }
+        if (pend.end) turns[pend.end]++;
+        else if (pend.type === "warmup") { const n = (brk.get(pend.uid) || 0) + 1; brk.set(pend.uid, n); top(pend.team, "break_run", n); if (n === 3) inc(pend.team, "break_run3"); }
+        else brk.set(pend.uid, 0);
+        pend = null;
+      },
+      end(st) {
+        if (started) for (const t of ["N", "S"]) if (turns[t] >= 3 || st.result) count3(st, t);
+        return o;
+      }
+    };
+  }
+};
+
 const ALWAYS = ["outcome", "timing", "stall", "lead", "alone", "victory", "sideturn", "holder_sorties", "open_flag"];   // sideturn: Brief 033; holder_sorties: Brief 040; open_flag: Brief 049
 module.exports = { MEASURES, ALWAYS };

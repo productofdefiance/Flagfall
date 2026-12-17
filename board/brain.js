@@ -283,6 +283,18 @@
   BRAIN_14.note = "Brain 13 that, where the rules let an Evade wait (v3.14), lets its Light units attack, give Support to the attacks that follow, and step away before the turn ends.";
   BRAIN_14.model.holdEvade = 1;
 
+  /* Brain 15 (Brief 051, Riding): Brain 13 (the default on main when the build started; Brain 14 shipped but is not the
+     default) plus three Cavalry settings, each read only when its side has a mounted unit, so 5v5 and 7v7 play Brain 13
+     game for game. At the values below (the base values) it plays exactly as Brain 13; Stage A screens each one.
+     warmFromRide (F043-3): a rider's warm-up is worth (1 - w) x its guess + w x its best ride next turn (from its own hex
+     and its rideHexes best move hexes). pursuitSetup: a braced Light Cavalry with Pursuit ready is worth this x (Pursuit's
+     damage + the Pursued Stamina loss) for each enemy next to it that could step away. riderCaution: a rider out alone (no
+     friend next to it, no kill this turn) counts the hits it could take next turn this many times. */
+  const BRAIN_15 = JSON.parse(JSON.stringify(BRAIN_13));
+  BRAIN_15.id = "brain15"; BRAIN_15.name = "Brain 15 (Riding)";
+  BRAIN_15.note = "Brain 13 that rides better: it warms Charge and Breakaway for the ride it can really make next turn, braces its Light Cavalry where an enemy must choose between taking the Pursuit and staying, and keeps a lone rider out of reach.";
+  Object.assign(BRAIN_15.cav, { warmFromRide: 0, pursuitSetup: 0, riderCaution: 1 });
+
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],
     keeperBase: ["Flagkeeper bonus", "Extra value of the Flagkeeper, on either side."],
@@ -379,6 +391,9 @@
     "cav.trampleBrace": ["Trample worth", "Share of Trample's damage a braced Heavy Cavalry is worth while enemy melee can reach it."],
     "cav.pursuitBrace": ["Pursuit worth", "Share of Pursuit's damage a braced Light Cavalry is worth for each enemy next to it."],
     "cav.warmRide": ["Warm only for a ride", "A rider warms Charge or Breakaway only when its best ride next turn, from where it stands, is worth at least this times its guess. 0 = no check."],
+    "cav.warmFromRide": ["Warm-up from the ride", "How much a rider's warm-up is worth from the best ride it could make next turn (from where it stands and its best few move hexes) rather than from the guess above: 0 = the guess alone, 1 = the ride alone (no ride next turn, no worth)."],
+    "cav.pursuitSetup": ["Pursuit set-up", "A braced Light Cavalry with its Pursuit ready is worth this times Pursuit's damage and the Stamina it takes, for each enemy next to it that could step away from it (that enemy must choose: take the Pursuit or stay). 0 = off."],
+    "cav.riderCaution": ["Lone rider caution", "The hits a rider could take next turn count this many times when it ends its turn with no friend next to it and no kill this turn. 1 = as any unit."],
     "cav.lastFoot": ["Last foot unit", "Its last foot unit counts as that unit plus the flag it alone can hold (the enemy's too)."],
     "plan5.workCap": ["Work cap", "The most positions it may weigh up in one turn, counting every plan of that turn. When a turn would need more, it searches narrower (fewer choices per unit, then fewer plans) and stops planning again once the cap is spent; every unit still acts. 0 means no cap. It counts work, not seconds, so every device plays the same move."]
   };
@@ -386,6 +401,6 @@
   // The brain a new match gives the computer side, and the one the release run plays against itself (Brief 031,
   // amendment 6, H4: moved here from app.js, so a screen change can't change the release exam).
   const DEFAULT_OPPONENT = "brain13";   // Brief 049, F049-1 (was brain12, Brief 043; brain11, Brief 040)
-  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12, brain13: BRAIN_13, brain14: BRAIN_14 }, BRAIN_LABELS: LABELS };
+  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12, brain13: BRAIN_13, brain14: BRAIN_14, brain15: BRAIN_15 }, BRAIN_LABELS: LABELS };
   if (typeof module !== "undefined") module.exports = api; else root.GGBrain = api;
 })(this);
