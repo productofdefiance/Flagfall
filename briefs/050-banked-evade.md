@@ -111,7 +111,7 @@ On the pull request's play link, rule set v3.14, a Light-heavy squad against Bra
 3. Kill a target a friend is Evading from: the friend's Evade is gone.
 
 ## Report
-*Filled in by Claude Code. Status: **locked** (the Editor, 17 Dec: lock without the brake, `F050-1`). v3.14 is the newest preset; Brain 13 stays the default opponent. Stage A and Stage B below; the release run on the lab.*
+*Filled in by Claude Code. Status: **locked** (the Editor, 17 Dec: lock without the brake, `F050-1`). v3.14 is the newest preset; Brain 13 stays the default opponent. Stage A, Stage B and the release run below.*
 
 - **What's in:**
   - **Rule set v3.14** (`data.js`): v3.13 plus `bankEvade` and `evadeWaitSupport` (both on). Built as a candidate before v3.13 in `PRESETS`; on the Editor's lock (17 Dec) it moved to the end, so it is the newest preset and the new-game default, and lessons (primer) run on it.
@@ -128,6 +128,7 @@ On the pull request's play link, rule set v3.14, a Light-heavy squad against Bra
   - **Settings-review line** in the screen: new with `holdEvade` 0 on the Light side (matchup (a), all formats).
   - **Five older tests** assumed v3.13 is the last preset with its switches or that Brain 13 is the last brain; they now allow v3.14 and Brain 14 (`test_v313`, `test_fields`, `test_squad`, `test_brain11`, `test_brain12`, `test_brain13`). No check was loosened beyond that.
 - **Checks run and results (paste regression hashes):**
+  - **Release run** (the lab on GitHub, after the lock: Brain 13 against itself on v3.14, 1,000 games a format, all 80 checks passed; posted on the pull request, filed under `results/` after the merge). A wins / B wins (KO/TKO), A / B tiebreak, draws, ended on the turn limit, first mover's share of decisive: 5v5 452 / 445, 38 / 32, 33, 10.3%, 36.3%; 7v7 457 / 457, 34 / 30, 22, 8.6%, 49.2%; 9v9 446 / 456, 44 / 48, 6, 9.8%, 48.3%; 13v13 467 / 481, 9 / 36, 7, 5.2%, 32.6%. Holder KO 84.7 / 88.8 / 87.3 / 92.5%, pull KO 0.0 / 0.0 / 0.1 / 0.5%, TKO 5.0 / 2.6 / 2.8 / 1.8%, games with a pull 0.0 / 0.3 / 0.1 / 0.5%.
   - After the lock (v3.14 moved to the end of `PRESETS`): quick level, all 80 tests pass (a session run), the primer's lessons on v3.14 included. `test_v314` now checks v3.14 is the newest preset with the brake off; `test_v313`, `test_squad` and `test_random_play` follow the new order.
   - Quick level, all 77 tests (`tools/run-tests.js --level quick`, a session run): 72 passed first time; the 5 that failed were the old-test assumptions above and a stale local stamp, each fixed and passing on re-run.
   - `regress_engine.js`, 3 games a set, main's board against this one (a session run, with v3.13 hashed instead of skipped, since v3.14 is not last): **every line identical**, 35 lines. Rule sets: `match3 37397ef2bd3ed86b`, `v1 7b25bca651c0cb31`, `v2 ddbe5fc437ff4e9d`, `v3 26371927b53d4413`, `v3.1 c71e4cd12fc984b0`, `v3.2 f62a061d2c147d83`, `v3.3 e6151bf463d6c9f8`, `v3.4 ee6ce003ac760250`, `v3.5 fca989aecfaf21c9`, `v3.6 a6bf327b54f7d5a1`, `v3.7 dd3c27d9dc9aafbb`, `v3.10 0ceb5d4324aabdfe`, `v3.11 e15d49b1439a108e`, `v3.12 0c2793601138bf16`, `v3.13 d6e351a7748d27b2`; 9v9 and 13v13 lines for Brains 11, 12 and 13 on v3.11 to v3.13 identical too (e.g. `v3.13 9v9 brain13 abff2592cced08b4`, `v3.13 13v13 brain13 840da267a4004391`).
