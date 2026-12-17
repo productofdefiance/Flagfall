@@ -1,16 +1,16 @@
-STATUS · updated 17 Dec 2026, 5:03 pm ET
+STATUS · updated 17 Dec 2026, 5:23 pm ET
 
-NEEDS YOU · 0
-  Nothing needs you.
+NEEDS YOU · 1
+  1. F054-1 · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.06.01 · Build 46 · Rules v3.14 · Brain 13
-  Building: 051 → YY · would be v4.07.00 if merged next
+  Building: 051 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 6 jobs waiting, oldest 64 min · lab using 5 of 20
+  Queue: 9 jobs waiting, oldest 84 min · lab using 5 of 20
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
@@ -24,6 +24,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under
 
 FLAGS (open, newest first)
+  ! F054-1 · ASK · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. After the last lesson the done…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
@@ -32,8 +33,8 @@ FLAGS (open, newest first)
 BUILDS
   Building
     051 Riding · PR #169 · Draft · checks pass · not reviewed
+    054 Primer 3 · PR #176 · Draft · checks running · not reviewed
   Ready to start
-    054 Primer 3
     058 Tests that age
   Waiting
     055 Cavalry lab ← 051
