@@ -188,6 +188,7 @@
     saveFinished(match, st) {
       if (match.watch || match.lesson) return Promise.resolve();   // Brief 046: lessons leave no record
       const s = this.summary(match, st, st.result.how, st.result.winner);
+      if (GGApp.primerMatchEnded) GGApp.primerMatchEnded(match.id);   // Brief 054: Your first match's row is done when its match ends
       const loc = this.local("matches") || {}; loc[match.id] = s; this.local("matches", loc);
       this.local("record." + match.id, match);   // the full match, for Copy on the Matches screen (Build 3 on)
       return this.write("matches/" + match.id, Object.assign({}, s, { match })).catch(() => {});

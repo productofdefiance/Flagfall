@@ -87,25 +87,40 @@ This build is the primer: chapter 1 lessons 11 to 13 and Your first match.
 2. In lesson 13, end the turn at once: a draw and the missed sheet. Then win it.
 3. Start Your first match from the chapter 1 list and play it through. Afterwards, its row shows done, and the match is in Matches.
 
-## Report back
-- The result and the play link.
-- Lesson 13's set-up as built on v3.13, and the squad Pick lineup chose for the first match.
-- The `test_primer.js` and acceptance-test output.
-- Screenshots next to their v14 and v12 artboards.
-- Anything beyond the brief, and why.
-
----
-
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
+- **What's in:** everything in §A to §D. Lessons 11 to 13 and the chapter's finale (Your first match: row, sheet and match settings) are data in `board/primer/lessons.js`; the runner pieces (start at deployment, real dice, the last turn, `at: "ownFlag"`, goals `deployed`, `attacked` and `win`, tokens `{deployRings}`, `{dice}`, `{dealt}`) are in `board/primer/primer.js`; the screens are in `board/app/primer.js`, with small hooks in `taps.js` (Ready in a lesson; New game's "abandon the match in progress?" step shared with Your first match), `matches.js` (`startMatch` can skip remembering the set-up) and `core.js` (a finished match tells the primer). No engine change. Branch: `claude/practical-cannon-ad1ppz`, started from `brief/054-primer-3` with `main` merged in. `waits-on`: 053 merged and in this branch.
+  - **Lesson 11 (Deploy)** on v3.14: both squads are the computer's Pick lineup under Heavy only: **2 Heavy Melee, 2 Heavy Anti-Cavalry, 1 Heavy Ranged**. The opponent deploys at once with the computer's own deployment (hidden, as in a match); your five wait in the tray. Fill rest is dimmed; Take back and Ready are live. Ready with all five placed: done. Card reads "within 2 hexes" (`deployRadius5`).
+  - **Lesson 12 (Real dice):** you HM D9, foe HM D7, full HP (20). The board rolls real dice (the attack bar has no box; the dice pill shows); the check plays it steady. Any attack is done; the done line says what it dealt (3.5 to 10.5 across five test rolls).
+  - **Lesson 13 (How a match ends)** as built on v3.14: turn **25 of 25**; you HM **D5**; foe HM on its flag **D3** (holding it); both flags at 10; opponent holds. End turn at once: **draw** at the turn limit, missed ("A draw"). Move to D4, attack the holder: **2.33** on the flag, End turn, **South wins at the turn limit (more flag damage)**. No pull while the flag is held. Without Attack taught: impossible (mustFail).
+  - **Your first match:** once lesson 13 is done, the last row becomes "Your first match" (outlined, Start); Start opens the sheet (v14-15 wording); Back closes it; Start match goes through `startMatch`: 5v5 (`blitz5`), squad rule Heavy only, you South and human and first, North the computer with the default opponent (Brain 13 today) and its default settings, a new seed, the newest rules. Your squad is the Pick lineup above. It opens at deployment, is the live match, and is saved, filed and counted like any match; its record has nothing primer-specific (tested). The primer keeps the match's id on this device (`primerFirst`); when that match is filed as finished (any result, surrender included, also after leaving and Continue), the row is done and shows Replay, which opens the same sheet.
+  - **Screenshots:** `briefs/img/054/` at 393 × 665 and 1440 × 900: lesson 11 start, placing, done; lesson 12 start, the attack bar, done, missed; lesson 13 start, missed (draw), done; chapter 1 before lesson 11, with Your first match next, and done; the sheet; the first match's deployment. **The v14 and v12 artboards are not in this repository**, so please compare them with v14-14, v14-15 and the v12 lesson layouts yourself.
 - **Anything beyond the brief, and why:**
+  - **Start match with a match in progress** asks "Abandon the match in progress?" first and files it as unfinished, exactly as New game does (the same code now serves both). Without it, the first match would silently replace a live match.
+  - **Your own New game choices are untouched:** the first match's set-up is used, not saved as your last game, so New game still opens on your own settings. (Brief: "New game … work exactly as today".)
+  - **Only a match that ends ticks the row.** Abandoning the first match (via New game) files it as unfinished but leaves the row at Start, so the player can still play a real one.
+  - **Learn to play's chapter card** says "Next: Your first match" once the 13 lessons are done (it said "All done" before, which would be untrue).
+  - **A leftover dice pill** from lesson 12 is cleared when the next lesson starts.
+  - `test_primer.js` section 3 now allows a deployment lesson (starts at deployment) and a unit placed on its own flag; section 8's HP list skips a lesson with no units. These are the test's own helpers; `lessons.js` was not edited for the acceptance test.
 - **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Primer (lessons added or changed, or none):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
+  - `test_primer.js`: **593/593 passed**. Every lesson on every shipped rule set: all ok; lesson 13 not applicable before v3.8 (needs `fields`) and before v3 (`flagHolder`); lessons 11 and 12 apply everywhere.
+    ```
+  v3.8 … v3.14: all lessons ok
+  ch1.deploy: your squad HM, HM, HR, HA, HA (Pick lineup, Heavy only); deploy within 2 hexes
+  ch1.dice: with real dice the one attack dealt 3.5, 6.5, 7, 7.5, 10.5 across five rolls
+  ch1.ends: your unit D5, the holder on D3; the plan move D4, attack, end puts 2.33 on the flag: turn limit, more pull damage
+    ```
+  - **Acceptance test** (copies of v3.14, no edit to `lessons.js`), lessons 1 to 13: Strength +2 and support doubled: every lesson builds, is solvable, not trivial, must-fail still fails; Heavy hex cost halved and Stamina +1: only the known F053-2 failures (lessons 4 and 5); support bonus 0 fails naming `ch1.support`; brace reduction 0 fails naming only `ch1.brace`. Unchanged from 053.
+  - `test_primerboard.js` (browser, 393 × 665 and 1440 × 900): **531/531 passed**: lessons 11 to 13 played to done by taps (lesson 11 placed unit by unit with one Take back); lesson 12 missed once (End turn without attacking: "No attack"), then attacked with real dice (no box on the bar, the done line names the damage); lesson 13 missed once (End turn at once: "A draw"), then won; Your first match next; Start, Back, Start, Start match (after abandoning a planted match in progress) opens deployment with a Heavy-only squad; the match in Matches; reload and Continue; surrender ends it; the row is done; Replay opens the sheet.
+  - `node tools/run-tests.js --level quick`: RUNTESTS_RESULT
+  - **Replay hashes:** no game file changed (`engine.js`, `bot.js`, `brain.js`, `data.js`, `fields.js`, `watch.js`, `tests/rng.js`, the lab's `play.js`, `order.js`, `plan.js` are byte-identical to `main`), and `sims/lab/test_game_files.js` passes, so every preset plays and replays identically. REGRESS_RESULT
+- **Baseline table (rule changes only):** n/a, no rule change.
+- **Bot minimum (met / not met, with numbers):** n/a (the brief: the first match uses today's default opponent unchanged; lessons use no bot).
+- **Primer (lessons added or changed, or none):** added lessons 11 (`ch1.deploy`), 12 (`ch1.dice`), 13 (`ch1.ends`) and the finale `ch1.first` (Your first match). Lessons 1 to 10 unchanged (their checks and browser plays pass as before).
+- **Settings review (brain builds only):** n/a.
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - On a one-die rule set `{dice}` would read "From now on a die decide each hit" (grammar). Lessons only run on the newest preset (two dice), so no player sees it.
+  - Lesson 13's done sheet offers All lessons only, not Your first match (F054-1).
+- **Flags closed / opened:** none closed. Opened `F054-1` (ASK) in `flags/054.md`.
+- **Pull request:** PR_LINK

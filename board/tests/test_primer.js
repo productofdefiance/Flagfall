@@ -7,7 +7,8 @@
 // a rule set lacks is reported as not applicable there (F053-1); every lesson applies to the newest preset.
 // Also: steady dice (attack, pull and special, d6 and 2d6), the text filler, the search's own verdicts, progress by id,
 // the acceptance test (the build-once promise): the newest rule set with changed numbers, no edit to lessons.js; and
-// (Brief 053) the opponent's turn, the new goals, two-turn lessons, the new HP rules and the shared ability text.
+// (Brief 053) the opponent's turn, the new goals, two-turn lessons, the new HP rules and the shared ability text; and
+// (Brief 054) the deployment lesson, real dice, the last turn, a unit on its own flag, goal win and Your first match's row.
 // node tests/test_primer.js            (no browser)
 "use strict";
 const fs = require("fs"), path = require("path");
@@ -38,7 +39,7 @@ ok(PRIMER.lessons.every((l) => P.applies(l, newest)), `every lesson applies to t
   const ids = PRIMER.lessons.map((l) => l.id);
   ok(new Set(ids).size === ids.length, "lesson ids are unique");
   for (const l of PRIMER.lessons) {
-    for (const k of ["id", "chapter", "name", "subject", "teaches", "setup", "goal", "text", "done", "missed"]) ok(l[k] !== undefined, `${l.id}: has ${k}`);
+    for (const k of ["id", "chapter", "name", "subject", "teaches", "setup", "goal", "text", "done", "missed"]) ok(l[k] !== undefined || (k === "missed" && l.start === "deploy"), `${l.id}: has ${k}`);   // Brief 054: a deployment lesson can't be missed
     ok(PRIMER.chapters.some((c) => c.id === l.chapter), `${l.id}: its chapter exists`);
     ok(P.GOAL_TYPES.includes(l.goal.type), `${l.id}: goal type is one this build knows`);
     ok((l.needs || []).every((k) => Object.prototype.hasOwnProperty.call(newest.switches, k)), `${l.id}: needs only switches the rule sets have`);
@@ -53,13 +54,20 @@ ok(PRIMER.lessons.every((l) => P.applies(l, newest)), `every lesson applies to t
   console.log(`Set-ups on ${newest.id}:`);
   for (const l of PRIMER.lessons) {
     const b = P.build(l, newest), st = b.st, side = b.side;
+    if (l.start === "deploy") {   // Brief 054: it opens on the deployment screen: the opponent placed, the player's squad in the tray
+      const mine = st.units.filter((u) => u.team === side);
+      console.log(`  ${l.id}: deployment; your squad ${mine.map((u) => u.card).join(", ")} in the tray; the opponent deployed (${st.units.filter((u) => u.team !== side).map((u) => u.card + " " + u.hex).join(", ")})`);
+      ok(st.phase === "deploy" && !st.deployed[side] && st.deployed[side === "N" ? "S" : "N"] && mine.every((u) => !u.hex), `${l.id}: starts at deployment, the opponent deployed, your units unplaced`);
+      ok(st.steadyDice === true && st.actions.length === 0, `${l.id}: steady dice on, the record starts empty`);
+      continue;
+    }
     const desc = Object.keys(b.roles).map((r) => { const u = E.unitByUid(st, b.roles[r]); return `${r} ${u.card} ${u.hex} HP ${E.fmt(u.hp)}`; }).join(", ");
     console.log(`  ${l.id}: ${desc}${Object.keys(b.marks).length ? "; marks " + JSON.stringify(b.marks) : ""}; Command ${E.fmt(st.cmd)}`);
     ok(st.phase === "play" && st.toMove === side, `${l.id}: starts in play, the player's side to move`);
     ok(st.cmd === E.commandFor(st, side, "full") && st.cmd !== E.commandFor(st, side, "first") || E.commandFor(st, side, "full") === E.commandFor(st, side, "first"), `${l.id}: a normal turn's Command, not the first turn's`);
     ok(st.steadyDice === true, `${l.id}: steady dice on`);
     ok(st.actions.length === 0, `${l.id}: the record starts empty`);
-    ok(b.st.units.every((u) => !E.fieldOf(st).onFlag(u.hex)), `${l.id}: nobody on a flag`);
+    ok(b.st.units.every((u) => !E.fieldOf(st).onFlag(u.hex) || l.setup.units.some((x) => x.at === "ownFlag" && b.roles[x.role] === u.uid && E.isHolder(st, u))), `${l.id}: nobody on a flag (but a unit placed on its own flag, which holds it)`);
   }
   // Lesson 3: dummy HP = one supported normal hit (with the friend walked in beside it), more than one unsupported hit.
   const l3 = PRIMER.lessons.find((l) => l.mustFail);
@@ -110,7 +118,7 @@ ok(PRIMER.lessons.every((l) => P.applies(l, newest)), `every lesson applies to t
   ok(f.missing.length === 0, "filler: every known token fills");
   ok(f.text === [E.fmt(g.stamina), E.fmt(hm.hexCost), E.fmt(hm.cap), E.fmt(E.commandFor(b.st, PRIMER.side, "full")), hm.name, E.fmt(g.supportBonus), E.fmt(g.attackCost), E.fmt(hm.str)].join("|"), `filler: values from the rule set (${f.text})`);
   ok(P.fill("{nope}", newest, b.st).missing[0] === "nope", "filler: an unknown token is reported");
-  for (const l of PRIMER.lessons) { const t = P.lessonText(l, newest, P.build(l, newest).st); ok(!/\{|\}/.test([t.goal, t.why, t.done.title, t.done.line, t.missed.title, t.missed.line].join(" ")), `${l.id}: no brace left in its text`); }
+  for (const l of PRIMER.lessons) { const b = P.build(l, newest), t = P.lessonText(l, newest, b.st, P.runtimeText(b, b.st)); ok(!/\{|\}/.test([t.goal, t.why, t.done.title, t.done.line, t.missed && t.missed.title, t.missed && t.missed.line].join(" ")), `${l.id}: no brace left in its text`); }
 }
 
 // ---------- 6. Steady dice (the one engine change) ----------
@@ -177,7 +185,7 @@ ok(PRIMER.lessons.every((l) => P.applies(l, newest)), `every lesson applies to t
   const probe = "{card:HM.str}|{heavyHexCost}|{stamina}|{supportBonus}|{heavyMoveCap}|{command}|{game:braceReduction}";
   const baseB = P.build(PRIMER.lessons[0], newest), baseProbe = P.fill(probe, newest, baseB.st).text;
   // The HP every HP rule gives, by lesson and role.
-  const hpRules = PRIMER.lessons.flatMap((l) => l.setup.units.filter((u) => u.hp).map((u) => ({ id: l.id, role: u.role })));
+  const hpRules = PRIMER.lessons.flatMap((l) => (l.setup.units || []).filter((u) => u.hp).map((u) => ({ id: l.id, role: u.role })));
   const hpOf = (rs, x) => { const l = P.lessonById(x.id), b = P.build(l, rs); return E.unitByUid(b.st, b.roles[x.role]).hp; };
   const hpLine = (rs) => hpRules.map((x) => `${x.id} ${x.role} ${E.fmt(hpOf(newest, x))} → ${E.fmt(hpOf(rs, x))}`).join(", ");
   // F053-2: lessons 4 (Stamina) and 5 (Command) are set up so the plan spends exactly all of that number: their
@@ -334,6 +342,81 @@ ok(PRIMER.lessons.every((l) => P.applies(l, newest)), `every lesson applies to t
   ok(same === cards, `the unit card's brace and special text is abilities.js's, on every card of every shipped rule set (${same} of ${cards})`);
   ok(P.fill("{special:HM}", newest).text === AB.special(newest, newest.cards.HM.special).name, `{special:HM} is the card's special name (${P.fill("{special:HM}", newest).text})`);
   ok(P.fill("{special:HM}", D.PRESETS.find((p) => !(p.switches && p.switches.specials))).missing[0] === "special:HM", "{special:HM} is unfilled on a rule set without specials");
+}
+
+// ---------- 11. Brief 054: deployment, real dice, the last turn, and Your first match ----------
+{
+  const L = (id) => P.lessonById(id), find = (f) => PRIMER.lessons.find(f);
+  const U = (b, st, role) => E.unitByUid(st, b.roles[role]);
+  const SQ = require("../squad.js"), WT = require("../watch.js");
+  console.log("Brief 054 lessons on " + newest.id + ":");
+  // §C: mustFail as the brief.
+  const dep = find((l) => l.start === "deploy"), dice = find((l) => l.dice === "real"), ends = find((l) => l.turn === "last");
+  ok(!!dep && !!dice && !!ends, "there is a deployment lesson, a real-dice lesson and a last-turn lesson");
+  ok(dep && dep.mustFail === undefined && dice && dice.mustFail === undefined && ends && JSON.stringify(ends.mustFail) === JSON.stringify({ withoutTeach: ["attack"] }), "mustFail as the brief: none, none, without teaching attack");
+
+  // §A.1, §D.1: deployment. The squad is the computer's Pick lineup under Heavy only; Ready with every unit placed is done.
+  { const b = P.build(dep, newest), st = b.st, mine = st.units.filter((u) => u.team === b.side);
+    const want = WT.toLineup(newest, WT.squadCounts(newest, PRIMER.size, "heavy", "", b.side, null)).map((x) => x.card).sort().join(",");
+    console.log(`  ${dep.id}: your squad ${mine.map((u) => u.card).join(", ")} (Pick lineup, Heavy only: ${want}); deploy within ${P.fill("{deployRings}", newest).text} hexes`);
+    ok(mine.map((u) => u.card).sort().join(",") === want && mine.length === PRIMER.size, `${dep.id}: the squad is the computer's Pick lineup for South under Heavy only (${want})`);
+    ok(st.units.every((u) => SQ.weightOf(newest.cards[u.card]) === "Heavy"), `${dep.id}: both squads are Heavy only`);
+    ok(P.fill("{deployRings}", newest).text === String(newest.game.deployRadius5), `{deployRings} is the 5v5 deploy distance on ${newest.id} (${newest.game.deployRadius5})`);
+    const s = E.cloneLite(st), p = P.fillZone(s, b.side), zone = new Set(E.deployZone(s, b.side));
+    ok(Object.values(p).every((h) => zone.has(h)), `${dep.id}: placed on the deployment screen's own legal hexes`);
+    const short = Object.assign({}, p); delete short[mine[0].uid];
+    ok(!E.act(E.cloneLite(st), { type: "deploy", team: b.side, placements: short }).ok, `${dep.id}: Ready with a unit still in the tray is refused (the engine's own rule)`);
+    const a = { type: "deploy", team: b.side, placements: p }; E.apply(s, a);
+    ok(P.decided(b, s, a) === "done" && s.phase === "play", `${dep.id}: Ready with every unit placed: done at once`);
+    ok(P.check(Object.assign(clone(PRIMER.lessons[0]), { id: "t.dep", goal: { type: "deployed" } }), newest).some((x) => /deployed goal goes with start/.test(x)), "a deployed goal without start \"deploy\" fails the check"); }
+
+  // §A.2: real dice. The check plays it steady; on the board the dice roll. Any attack decides it; {dealt} is what it did.
+  { const b = P.build(dice, newest), real = P.build(dice, newest, { realDice: true });
+    ok(b.st.steadyDice === true && !("steadyDice" in real.st), `${dice.id}: steady dice for the check, none on the board (realDice)`);
+    const step = Object.keys(E.options(real.st, b.roles.you).moves).find((h) => E.fieldOf(real.st).dist(h, U(b, real.st, "foe").hex) === 1);
+    const seen = new Set();
+    for (const r of [0, 0.2, 0.5, 0.8, 0.99]) {
+      const st = E.cloneLite(real.st), atk = { type: "attack", uid: b.roles.you, target: b.roles.foe };
+      E.apply(st, { type: "move", uid: b.roles.you, to: step }); const hp0 = U(b, st, "foe").hp;
+      E.apply(st, atk, () => E.rollWith(st, () => r));
+      const d = hp0 - U(b, st, "foe").hp, tx = P.lessonText(dice, newest, st, P.runtimeText(real, st));
+      seen.add(E.fmt(d));
+      ok(P.decided(real, st, atk) === "done" && tx.done.line.includes(`gave ${E.fmt(d)} damage`), `${dice.id}: an attack with any roll is done, and the line says what it dealt (${E.fmt(d)})`);
+    }
+    console.log(`  ${dice.id}: with real dice the one attack dealt ${[...seen].join(", ")} across five rolls`);
+    ok(seen.size > 1, `${dice.id}: real dice give different results`);
+    const none = E.cloneLite(b.st);
+    ok(P.endTurn(b, none) === "missed", `${dice.id}: End turn without attacking: missed (No attack)`);
+    const d6 = SHIPPED.find((p) => !(p.switches && p.switches.dice2d6));
+    ok(P.fill("{dice}", newest).text === "two dice" && P.fill("{dice}", d6).text === "a die", "{dice}: two dice on a 2d6 rule set, a die on a d6 one"); }
+
+  // §A.3 to §A.5: the last turn, a unit on its own flag, goal win.
+  { const b = P.build(ends, newest), st = b.st, foe = U(b, st, "foe"), G = E.fieldOf(st);
+    ok(st.turn === E.turnLimit(st) && b.turn0 === st.turn && P.lastTurn(b, st), `${ends.id}: the match starts on the format's last turn (${st.turn} of ${E.turnLimit(st)})`);
+    ok(foe.hex === G.FLAG[foe.team] && E.isHolder(st, foe), `${ends.id}: the opponent's unit stands on its own flag and holds it`);
+    ok(st.pole.N === 0 && st.pole.S === 0, `${ends.id}: both flags undamaged`);
+    ok(!P.endsAtOnce(b, st), `${ends.id}: End turn plays on (the opponent's turn, then the match's end)`);
+    const now = E.cloneLite(st), r0 = P.endTurn(b, now);
+    ok(r0 === "missed" && now.phase === "over" && now.result.winner === null, `${ends.id}: ending the turn at once: a draw at the turn limit, missed (${now.result && now.result.how})`);
+    const sol = P.search(b), win = E.cloneLite(st);
+    let r1 = null; for (const a of sol.path) { if (a.type === "end") r1 = P.endTurn(b, win); else E.apply(win, a); }
+    console.log(`  ${ends.id}: your unit ${U(b, st, "you").hex}, the holder on ${foe.hex}; the plan ${sol.path.map((a) => a.type + (a.to ? " " + a.to : "")).join(", ")} puts ${E.fmt(win.pole[foe.team])} on the flag: ${win.result && win.result.how}`);
+    ok(r1 === "done" && win.result.winner === b.side && win.pole[foe.team] > 0, `${ends.id}: attacking the holder damages the flag and wins at the limit`);
+    const beside = E.cloneLite(st); beside.units.find((u) => u.uid === b.roles.you).hex = G.NBRS[foe.hex].find((h) => !G.onFlag(h));
+    ok(!E.options(beside, b.roles.you).pull, `${ends.id}: no pull while the flag is held`);
+    const lost = E.cloneLite(st); lost.pole[b.side] = 1;
+    ok(P.endTurn(b, lost) === "missed" && lost.result.winner !== b.side, `${ends.id}: a loss is missed (goal win)`);
+    const old = D.PRESETS.find((p) => !(p.switches && p.switches.flagHolder));
+    ok(!P.applies(ends, old), `${ends.id}: not applicable without the flag holder rules (${old.id})`); }
+
+  // §B: Your first match is the chapter's finale, kept by id ch1.first; it opens once the last lesson is done.
+  { const ch = P.chapters()[0], fin = P.finaleOf(ch), last = P.lessonsOf(ch.id).slice(-1)[0];
+    ok(!!fin && fin.id === "ch1.first" && fin.after === last.id, `the chapter's finale is ch1.first, after ${last.id}`);
+    const before = P.doneSet(P.lessonsOf(ch.id).slice(0, -1).map((l) => l.id)), all = P.doneSet(P.lessonsOf(ch.id).map((l) => l.id));
+    ok(P.finaleState(fin, before) === "locked" && P.finaleState(fin, all) === "next" && P.finaleState(fin, P.doneSet([...all, fin.id])) === "done", "the finale: locked, then next once the last lesson is done, then done");
+    ok(P.doneSet([fin.id, "gone"]).has(fin.id) && !P.doneSet(["gone"]).has("gone"), "progress keeps the finale's id and drops unknown ids");
+    ok(P.progress(ch.id, P.doneSet([...all, fin.id])).of === P.lessonsOf(ch.id).length, "the finale isn't counted as a lesson");
+    ok(fin.next.title === "Your first match" && fin.sheet.title === "A real match" && fin.sheet.rows.length === 5 && fin.match.squad === "heavy", "the finale's row, sheet and match settings are as the brief"); }
 }
 
 console.log(`${n - fails}/${n} primer checks passed`);

@@ -5,11 +5,20 @@
    How a lesson is written
    - id: stable, e.g. "ch1.move". Progress is kept by id, so lessons can be reordered without losing anyone's progress.
    - chapter, group (the heading it sits under in its chapter), name (the row title), subject (the row's grey line).
+   - start (optional, Brief 054): "deploy" opens the lesson on the real deployment screen. Both squads are the computer's
+     Pick lineup under setup.squad (a squad rule, e.g. "heavy"); the opponent deploys at once, as the computer does, and
+     the player's squad waits in the tray. Its goal is { type: "deployed" }. Fill rest is an action ("fill"): dimmed
+     unless taught; Take back and Ready never are.
+   - dice (optional, Brief 054): "real" rolls the dice as a match does (the attack bar has no box). Every other lesson
+     has steady dice: each roll lands its normal result. The check always plays a lesson with steady dice.
+   - turn (optional, Brief 054): "last" puts the match on the format's last turn: End turn passes to the opponent (who may
+     "hold"), and the end of its turn ends the match at the turn limit, as in a match.
    - teaches: the actions that are live. Every other action button is dimmed and does nothing (display only).
      Names: move, attack, reach, brace, special, pull, swap, undo. Cancel, End unit and End turn are never dimmed.
    - setup.units: who is on the field, by class (card code) and by place. A place is a list of steps from the anchor
      (the field's centre): ahead, behind, aheadLeft, aheadRight, behindLeft, behindRight. "Ahead" is toward the enemy
      end. side "player" is your side, "enemy" the dummy's. role names the unit for goals and HP.
+     at: "ownFlag" (Brief 054) places it on its own side's flag: it holds the flag, as in a match.
      hp: omit for full HP, or one of
        { normalHitFrom: "<role>", placing } exactly one normal hit from that unit (the same numbers the attack sheet
          shows: the breakdown, then the normal die), so that attack removes it. placing: { role: mark } reads that hit
@@ -27,11 +36,15 @@
    - goal: never a number. Decided at once, mid-turn:
        { type: "reach", unit, mark }      that unit stands on the mark's hex;
        { type: "removed", unit }          that unit is at 0 HP and removed; { units: [...] } every unit listed;
-       { type: "flagDown", side: "enemy" } the opponent's flag has fallen (the lesson-done sheet replaces the match's end).
+       { type: "flagDown", side: "enemy" } the opponent's flag has fallen (the lesson-done sheet replaces the match's end);
+       { type: "deployed" }               the player tapped Ready with every unit placed (Brief 054; start: "deploy");
+       { type: "attacked", unit }         that unit has made an attack, any result (Brief 054).
      Decided when the opponent's turn ends (Brief 053):
        { type: "hold", unit, mark }       that unit is on the field and on the mark;
        { type: "keepOut", unit, mark }    that opponent unit stands on none of the mark's hexes;
-       { type: "flagStands", side: "player" } the player's flag still stands.
+       { type: "flagStands", side: "player" } the player's flag still stands;
+       { type: "win" }                    the match is over and the player's side won it, by any ending (Brief 054; a draw
+                                          or a loss is missed).
      decide: "firstAttack" ends the lesson at the player's first attack: the goal met then, done; not, missed with
      missed.afterAttack.
    - opponent (optional, Brief 053): what the opponent's units do when the player ends the turn. Absent: End turn ends the
@@ -49,7 +62,10 @@
    - done: the lesson-done sheet's line (its title is always PRIMER.doneTitle, "Lesson complete").
    - missed: the missed sheet's title and line when the attempt ends without the goal; afterAttack: { title, line } when
      a decide-by-first-attack lesson's attack falls short; removed: { title, line } when a hold goal's unit was removed.
-     {hpLeft} is the goal unit's HP at that moment.
+     {hpLeft} is the goal unit's HP at that moment; {dealt} (Brief 054) the damage the player's side has done to the
+     opponent's units in the lesson (in an "attacked" lesson, what that attack did). Other tokens: {deployRings} (how far
+     from its flag a side deploys on the lesson's field), {dice} ("two dice" or "a die": how the rule set rolls).
+     A deployment lesson may leave missed out: it can't end without Ready.
    - mustFail (optional): a variant in which the goal must be impossible: without (roles left out of the set-up),
      withoutTeach (actions left out of teaches), command or stamina (that rule-set number changed, e.g. -1, for this
      lesson only). A variant keeps the full lesson's HP.
@@ -77,7 +93,15 @@
       { id: "ch1", n: 1, title: "The rules", blurb: "One idea at a time, in order. Ends with your first real match.",
         intro: "{count} lessons in order. Each keeps the earlier ones in play.", path: "set",
         groups: [{ id: "rules", title: "The rules" }, { id: "first", title: "Your first match" }],
-        finale: { title: "Then: a real match", line: "5v5 Heavy only, against the computer.", after: "ch1.ends" } },
+        // Brief 054: the chapter's last row. Before lesson `after` is done it reads title / line; then it is the next row
+        // (next.title / next.line, with Start) and opens its sheet; Start match there starts a real match with `match`'s
+        // settings. Progress id `id`: done when that match ends.
+        finale: { id: "ch1.first", after: "ch1.ends", title: "Then: a real match", line: "5v5 Heavy only, against the computer.",
+          next: { title: "Your first match", line: "5v5, Heavy units only, against the computer." },
+          sheet: { kicker: "Chapter 1 · Your first match", title: "A real match",
+            line: "Everything from the lessons, against the computer. Nothing is dimmed and the dice are real.",
+            rows: [["Format", "5v5"], ["Units", "Heavy only"], ["Opponent", "The computer"], ["Moves first", "You"], ["Your squad", "Picked for you; you place it"]] },
+          match: { squad: "heavy" } } },
       { id: "ch2", n: 2, title: "Unit types", blurb: "What Light, Ranged, Mounted units do differently. Start with Read a unit, then any path.", path: "free", hint: "Best after chapter 1", groups: [] },
       { id: "ch3", n: 3, title: "The units", blurb: "Each unit’s own brace and special. Any unit, any order.", path: "free", hint: "Best after chapter 2", groups: [] }
     ],
@@ -248,6 +272,44 @@
         done: { line: "With your unit on the flag, the opponent’s unit couldn’t pull and attacked instead. Your unit and the flag share every hit." },
         missed: { title: "Flag down", line: "The opponent’s unit pulled your flag down. Step onto your flag before you end your turn." },
         mustFail: { withoutTeach: ["move"] }
+      },
+      {
+        id: "ch1.deploy", chapter: "ch1", group: "first", name: "Deploy", subject: "Setting up your squad.",
+        teaches: [], start: "deploy",
+        setup: { squad: "heavy" },
+        goal: { type: "deployed" },
+        text: { goal: "Place all your units, then tap Ready.", why: "They start within {deployRings} hexes of your flag. Tap a unit below, then a hex." },
+        done: { line: "Your squad is on the field. Every match starts this way." }
+      },
+      {
+        id: "ch1.dice", chapter: "ch1", group: "first", name: "Real dice", subject: "The luck in every hit.",
+        teaches: ["move", "attack"], dice: "real",
+        setup: {
+          units: [
+            { role: "you", side: "player", card: "HM", at: [] },
+            { role: "foe", side: "enemy", card: "HM", at: ["ahead", "ahead"] }
+          ]
+        },
+        goal: { type: "attacked", unit: "you" },
+        text: { goal: "Attack the opponent’s unit.", why: "From now on {dice} decide each hit. The bar shows every result and how likely each is; the middle ones come most often." },
+        done: { line: "The dice gave {dealt} damage this time. Every attack from here on rolls the dice." },
+        missed: { title: "No attack", line: "The turn ended before your unit attacked. Move beside the opponent’s unit, then tap Attack." }
+      },
+      {
+        id: "ch1.ends", chapter: "ch1", group: "first", name: "How a match ends", subject: "Every way a match finishes.",
+        teaches: ["move", "attack"], needs: ["fields", "flagHolder"], turn: "last",
+        setup: {
+          units: [
+            { role: "you", side: "player", card: "HM", at: ["ahead", "ahead", "ahead", "ahead"] },
+            { role: "foe", side: "enemy", card: "HM", at: "ownFlag" }
+          ]
+        },
+        opponent: "hold",
+        goal: { type: "win" },
+        text: { goal: "Win the match on its last turn.", why: "When this turn ends, the side that has done more damage to the other’s flag wins. Level is a draw." },
+        done: { line: "You did more damage to the opponent’s flag, so you won at the turn limit. A match also ends when a flag falls, or when a side has no units left." },
+        missed: { title: "A draw", line: "Neither flag was hurt, so the match ended level. Attack the unit on the opponent’s flag: hits on it are shared with the flag." },
+        mustFail: { withoutTeach: ["attack"] }
       }
     ]
   };

@@ -9,6 +9,11 @@
 // - Brief 053: lessons 4 to 10 played to done by taps (brace, warm-up, fire, pull and End turn included), the opponent's
 //   scripted turn played on screen (the card stays up, no "scheming" line, no turn line), lesson 8 across both turns,
 //   lessons 5, 6, 7 and 10 missed once each and retried, and every lesson's title line on one line at 360 px.
+// - Brief 054: lesson 11 placed unit by unit on the deployment screen (Fill rest dimmed, Take back and Ready live), lesson
+//   12 with real dice (no box on the bar) and missed once (End turn without attacking), lesson 13 on the last turn and
+//   missed once (End turn at once: a draw); chapter 1 complete shows Your first match as the next row; Start, Back,
+//   Start, Start match opens deployment with a Heavy-only squad (after abandoning a match in progress); the match is
+//   in Matches; surrendering it marks the row done, with Replay opening the same sheet; the match is filed as any other.
 // node tests/test_primerboard.js   (needs Playwright with Chromium, as sims/lab/board_check.js does)
 "use strict";
 const path = require("path");
@@ -90,7 +95,35 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } else i
       "ch1.command": { how: "End turn at once", title: "Out of Command", acts: () => [{ type: "end" }] },
       "ch1.brace": { how: "attack instead of bracing", title: "Removed", acts: (r, m) => [{ type: "move", uid: r.you, to: m.hold[0] }, { type: "attack", uid: r.you, target: r.foe }, { type: "end" }] },
       "ch1.block": { how: "End turn without moving", title: "It got through", acts: () => [{ type: "end" }] },
-      "ch1.hold": { how: "End turn at once", title: "Flag down", acts: () => [{ type: "end" }] }
+      "ch1.hold": { how: "End turn at once", title: "Flag down", acts: () => [{ type: "end" }] },
+      "ch1.dice": { how: "End turn without attacking", title: "No attack", acts: () => [{ type: "end" }] },
+      "ch1.ends": { how: "End turn at once (a draw)", title: "A draw", acts: () => [{ type: "end" }] }
+    };
+    /** Brief 054: the deployment lesson, placed by taps: a unit in the tray, then a hex; Take back once; Ready. */
+    const playDeploy = async (id) => {
+      const info = await page.evaluate(() => { const G = window.GGApp, st = G.App.st, L = G.App.lesson;
+        return { phase: st.phase, side: L.built.side, mine: st.units.filter((u) => u.team === L.built.side).map((u) => ({ uid: u.uid, card: u.card })), zone: G.E.deployZone(st, L.built.side).filter((h) => h !== G.E.fieldOf(st).FLAG[L.built.side]),
+          heavy: st.units.every((u) => window.GGSquad.weightOf(st.rs.cards[u.card]) === "Heavy"), tray: document.querySelectorAll('[data-act="deploy-pick"]').length }; });
+      ok(info.phase === "deploy" && info.mine.length === 5 && info.heavy, `${tag}: ${id}: opens on the deployment screen, a Heavy-only squad of five (${info.mine.map((u) => u.card).join(", ")})`);
+      ok(info.tray === info.mine.length, `${tag}: ${id}: the squad is in the tray (${info.tray})`);
+      const btn = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll("#actions button[data-act]")].map((b) => [b.dataset.act, { dim: b.classList.contains("lsn-dim"), disabled: b.disabled }])));
+      let b = await btn();
+      ok(b["deploy-fill"] && b["deploy-fill"].dim && b["deploy-fill"].disabled, `${tag}: ${id}: Fill rest is dimmed`);
+      ok(b["deploy-takeback"] && !b["deploy-takeback"].dim && b["deploy-done"] && !b["deploy-done"].dim, `${tag}: ${id}: Take back and Ready are live`);
+      for (let k = 0; k < info.mine.length; k++) {
+        await page.click(`[data-act="deploy-pick"][data-uid="${info.mine[k].uid}"]`); await page.waitForTimeout(40);
+        await tapHex(info.zone[k]);
+        if (k === 0) {   // Take back once, then place it again
+          await page.click(`[data-act="deploy-pick"][data-uid="${info.mine[0].uid}"]`); await page.waitForTimeout(40);
+          await page.click('#actions [data-act="deploy-takeback"]'); await page.waitForTimeout(60);
+          ok(await page.evaluate((u) => !window.GGApp.App.ui.placements[u], info.mine[0].uid), `${tag}: ${id}: Take back returns a unit to the tray`);
+          await page.click(`[data-act="deploy-pick"][data-uid="${info.mine[0].uid}"]`); await page.waitForTimeout(40);
+          await tapHex(info.zone[0]);
+        }
+      }
+      b = await btn();
+      ok(b["deploy-done"] && !b["deploy-done"].disabled, `${tag}: ${id}: every unit placed: Ready is live`);
+      await page.click('#actions [data-act="deploy-done"]'); await page.waitForTimeout(150);
     };
     for (let i = 0; i < ids.length; i++) {
       const id = ids[i];
@@ -105,6 +138,16 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } else i
       // Nothing is written on the field: no "Dummy" over units, no "Go here" on the goal hex (the Editor, 14 Dec).
       ok(await page.evaluate(() => { const l = document.querySelector("#lsnlayer"); return !l || !l.querySelector("text"); }), `${tag}: ${id}: no labels on the field`);
       ok(!/\bDummy\b|Heavy Melee/.test(await page.textContent("#lsncard")), `${tag}: ${id}: the card names no dummy and no class`);
+      if (await page.evaluate(() => window.GGApp.App.st.phase === "deploy")) {
+        ok(/Place all your units, then tap Ready/.test(cardText) && /within \d hexes of your flag/.test(cardText), `${tag}: ${id}: the card says how to deploy`);
+        await playDeploy(id);
+        ok(await page.isVisible("#lsnsheet") && /Lesson complete/i.test(await page.textContent("#lsnsheet")), `${tag}: ${id}: Ready with every unit placed: the lesson-done sheet`);
+        ok(await page.evaluate(() => (window.GGApp.App.st.phase === "play")), `${tag}: ${id}: both sides deployed`);
+        ok(await page.isVisible(`#lsnsheet [data-act="lsn-next"]`), `${tag}: ${id}: Next: the next lesson`);
+        await page.click('#lsnsheet [data-act="lsn-all"]'); await page.waitForTimeout(150);
+        ok(await page.isVisible(`#view-chapter .cr.done[data-id="${id}"] .cr-rp`), `${tag}: ${id}: its row is done, with Replay`);
+        continue;
+      }
       // Untaught actions: dimmed and inert.
       const dim = await page.evaluate(() => {
         const L = window.GGApp.App.lesson, t = window.GGPrimer.lessonById(L.id).teaches;
@@ -135,7 +178,8 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } else i
           await page.evaluate((u) => { window.GGShots = window.GGShots || null; }, null);
           await page.click(`#board .cell[data-hex="${await page.evaluate((u) => window.GGApp.E.unitByUid(window.GGApp.App.st, u).hex, p0.uid)}"]`, { force: true });
           await page.click('#actions [data-act="arm-attack"]'); await page.waitForTimeout(100);
-          ok(await page.evaluate(() => document.querySelectorAll(".ob .ob-steady").length === 1), `${tag}: ${id}: steady dice: the bar boxes the normal result`);
+          const real = await page.evaluate(() => window.GGPrimer.realDice(window.GGPrimer.lessonById(window.GGApp.App.lesson.id)));
+          ok(await page.evaluate((r) => document.querySelectorAll(".ob .ob-steady").length === (r ? 0 : 1), real), real ? `${tag}: ${id}: real dice: the bar has no box` : `${tag}: ${id}: steady dice: the bar boxes the normal result`);
           await page.click('#actions [data-act="sheet-close"]').catch(() => {});
           await page.evaluate(() => { const A = window.GGApp.App; A.ui.sel = null; A.ui.sheet = null; A.ui.armed = null; window.GGApp.render(); });
         }
@@ -182,10 +226,22 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } else i
         const txt = (await page.textContent("#lsnsheet").catch(() => "")).replace(/\s+/g, " ").trim();
         ok(await page.isVisible("#lsnsheet") && txt.includes(MISS[id].title) && /not quite/i.test(txt), `${tag}: ${id}: ${MISS[id].how}: missed, "${txt.slice(0, 110)}"`);
         await page.click('#lsnsheet [data-act="lsn-retry"]'); await page.waitForTimeout(150);
-        ok(await page.evaluate(() => window.GGApp.App.st.actions.length === 0 && window.GGApp.App.lesson.state === "play" && window.GGApp.App.st.turn === 1), `${tag}: ${id}: Try again starts over`);
+        ok(await page.evaluate(() => window.GGApp.App.st.actions.length === 0 && window.GGApp.App.lesson.state === "play" && window.GGApp.App.st.turn === window.GGApp.App.lesson.built.turn0), `${tag}: ${id}: Try again starts over`);
       }
       const turns = await page.evaluate(() => window.GGPrimer.turnsOf(window.GGPrimer.lessonById(window.GGApp.App.lesson.id)));
-      await playSolution();
+      const realDice = await page.evaluate(() => window.GGPrimer.realDice(window.GGPrimer.lessonById(window.GGApp.App.lesson.id)));
+      if (realDice) {   // Brief 054: step in, open the attack sheet (the bar has no box), then attack with the real dice
+        const path2 = await page.evaluate(() => { const G = window.GGApp, P = window.GGPrimer, L = G.App.lesson; return P.search(P.build(P.lessonById(L.id), G.App.st.rs)).path; });
+        const atk = path2.find((a) => a.type === "attack");
+        await tapActions(path2.filter((a) => a.type === "move"));
+        await page.click('#actions [data-act="arm-attack"]'); await page.waitForTimeout(80);
+        if (!(await page.$('#actions [data-act="attack-confirm"]'))) await tapHex(await hexOf(atk.target));
+        ok(await page.evaluate(() => !window.GGApp.App.st.steadyDice && document.querySelectorAll(".ob").length > 0 && document.querySelectorAll(".ob .ob-steady").length === 0), `${tag}: ${id}: real dice: the attack bar shows, with no box`);
+        await page.click('#actions [data-act="attack-confirm"]'); await page.waitForTimeout(150);
+        const txt = (await page.textContent("#lsnsheet").catch(() => "")).replace(/\s+/g, " ");
+        const dealt = await page.evaluate(() => window.GGPrimer.dealt(window.GGApp.App.lesson.built, window.GGApp.App.st));
+        ok(new RegExp(`gave ${String(Math.round(dealt * 100) / 100).replace(".", "\\.")} damage`).test(txt), `${tag}: ${id}: the done line says what the dice gave ("${txt.trim().slice(0, 100)}")`);
+      } else await playSolution();
       await page.waitForTimeout(150);
       if (turns > 1) ok(await page.evaluate(() => window.GGApp.App.st.turn === 2 && window.GGApp.App.st.actions.some((a) => a.type === "end")), `${tag}: ${id}: played across both turns`);
       ok(await page.isVisible("#lsnsheet") && /Lesson complete/i.test(await page.textContent("#lsnsheet")), `${tag}: ${id}: the goal met: the lesson-done sheet ("Lesson complete")`);
@@ -229,6 +285,59 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } else i
     await playSolution(); await page.waitForTimeout(150);
     await page.click('#lsnsheet [data-act="lsn-all"]'); await page.click("#view-chapter .backbar [data-act=go]"); await page.click("#view-learn .backbar [data-act=go]");
     ok(await page.isVisible('[data-act="continue"]') && (await page.evaluate(() => localStorage.getItem("gg.live"))) === live0, `${tag}: the match in progress is untouched by a lesson`);
+
+    // Brief 054 §B: chapter 1 complete shows Your first match as the next row; Start, Back, Start, Start match.
+    const setup0 = await page.evaluate(() => localStorage.getItem("gg.setup") + "|" + localStorage.getItem("gg.lastGame"));
+    await page.click('[data-act="go-learn"]');
+    ok(/Next: Your first match/.test(await page.textContent("#view-learn .lp-ch.main")), `${tag}: Learn to play: Next: Your first match`);
+    await page.click('[data-act="lp-chapter"]');
+    const fin = await page.evaluate(() => { const r = document.querySelector("#view-chapter .cr-first"); return r ? { cls: r.className, text: r.textContent.replace(/\s+/g, " ").trim(), go: !!r.querySelector(".cr-go") } : null; });
+    ok(fin && /\bnext\b/.test(fin.cls) && /Your first match/.test(fin.text) && /5v5, Heavy units only, against the computer\./.test(fin.text) && fin.go, `${tag}: the chapter's last row: Your first match, outlined, with Start (${fin && fin.text})`);
+    await page.click('#view-chapter .cr-first .cr-go'); await page.waitForTimeout(100);
+    const sheetText = (await page.textContent("#view-chapter .fm-sheet").catch(() => "")).replace(/\s+/g, " ");
+    ok(/Chapter 1 · Your first match/i.test(sheetText) && /A real match/.test(sheetText) && /Nothing is dimmed and the dice are real\./.test(sheetText)
+      && /Format\s*5v5/.test(sheetText) && /Units\s*Heavy only/.test(sheetText) && /Opponent\s*The computer/.test(sheetText) && /Moves first\s*You/.test(sheetText) && /Your squad\s*Picked for you; you place it/.test(sheetText), `${tag}: the sheet: "${sheetText.trim().slice(0, 120)}…"`);
+    await page.click('#view-chapter .fm-sheet [data-act="first-back"]'); await page.waitForTimeout(80);
+    ok(!(await page.$("#view-chapter .fm-sheet")) && await page.isVisible("#view-chapter"), `${tag}: Back closes the sheet`);
+    await page.click('#view-chapter .cr-first .cr-go'); await page.waitForTimeout(80);
+    await page.click('#view-chapter .fm-sheet [data-act="first-start"]'); await page.waitForTimeout(150);
+    // A match is in progress (planted above): Start match asks first, as New game does, and files it as unfinished.
+    ok(await page.isVisible("#dialog, .dlg, [data-dlg]") || !!(await page.$("[data-dlg=ok]")), `${tag}: Start match with a match in progress: asks to abandon it first`);
+    await page.click("[data-dlg=ok]"); await page.waitForTimeout(250);
+    const m = await page.evaluate(() => { const A = window.GGApp.App, st = A.st, m = A.match; return { view: A.view, phase: st && st.phase, size: m && m.opts.size, rule: m && m.opts.squadRule, first: m && m.opts.first, players: m && m.opts.players,
+      brain: m && m.brains.N && m.brains.N.id, def: window.GGBrain.DEFAULT_OPPONENT, rs: m && m.rs.id, newest: window.GGPrimer.newestRules(window.GGData).id, lesson: !!(m && m.lesson), steady: !!(st && st.steadyDice),
+      squad: st ? st.units.filter((u) => u.team === "S").map((u) => u.card).sort().join(",") : "", heavy: st ? st.units.every((u) => window.GGSquad.weightOf(st.rs.cards[u.card]) === "Heavy") : false,
+      want: window.GGWatch.toLineup(m.rs, window.GGWatch.squadCounts(m.rs, 5, "heavy", "", "S", null)).map((x) => x.card).sort().join(","), tray: document.querySelectorAll('[data-act="deploy-pick"]').length, mtest: !!(window.GGApp.App.matches || []).find((x) => x.id === "mtest") || !!JSON.parse(localStorage.getItem("gg.matches") || "{}").mtest }; });
+    console.log(`  ${tag}: Your first match: ${m.size}v${m.size}, squad rule ${m.rule}, ${m.first} first, North ${m.players && m.players.N.type} (${m.brain}), South ${m.players && m.players.S.type}; your squad ${m.squad}`);
+    ok(m.view === "play" && m.phase === "deploy" && m.tray === 5, `${tag}: Start match opens deployment, the squad in the tray`);
+    ok(m.size === 5 && m.rule === "heavy" && m.first === "S" && m.players.S.type === "human" && m.players.N.type === "bot" && m.brain === m.def && m.rs === m.newest, `${tag}: a 5v5 Heavy-only match, you South and first, North the computer with the default opponent, today's rules`);
+    ok(m.heavy && m.squad === m.want && !m.lesson && !m.steady, `${tag}: your squad is the computer's Pick lineup under Heavy only (${m.squad}); a real match: no lesson, real dice`);
+    ok(m.mtest, `${tag}: the match in progress was filed as unfinished`);
+    ok(await page.evaluate((x) => localStorage.getItem("gg.setup") + "|" + localStorage.getItem("gg.lastGame") === x, setup0), `${tag}: your own New game choices are left as they were`);
+    // Place the squad (Fill rest: nothing is dimmed in a real match) and Ready.
+    ok(await page.evaluate(() => { const b = document.querySelector('#actions [data-act="deploy-fill"]'); return !!b && !b.classList.contains("lsn-dim"); }), `${tag}: Fill rest is live in the real match`);
+    await page.click('#actions [data-act="deploy-fill"]'); await page.waitForTimeout(60);
+    await page.click('#actions [data-act="deploy-done"]'); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => window.GGApp.App.st.phase === "play" && JSON.parse(localStorage.getItem("gg.live") || "null") && JSON.parse(localStorage.getItem("gg.live")).id === window.GGApp.App.match.id), `${tag}: the match is under way and saved as the live match`);
+    // Leave it and come back later: Continue keeps it; then surrender (Matches) ends it.
+    await page.reload(); await page.waitForFunction(() => document.querySelector('[data-act="continue"]'));
+    await page.click('[data-act="continue"]'); await page.waitForTimeout(200);
+    await page.waitForFunction(() => { const A = window.GGApp.App; return A.st && A.st.phase === "play" && A.match.opts.players[A.st.toMove].type === "human"; }, null, { timeout: 30000 });
+    await page.click('[data-act="go-match"]').catch(() => {});
+    if (!(await page.isVisible("#view-match"))) await page.evaluate(() => window.GGApp.show("match"));
+    await page.waitForTimeout(100);
+    ok(/Current match/.test(await page.textContent("#view-match")) && /Squad rule Heavy only/.test(await page.textContent("#view-match")), `${tag}: the match is in Matches (Current match, Squad rule Heavy only)`);
+    await page.click('#view-match [data-act="surrender"]'); await page.waitForTimeout(80);
+    await page.click("[data-dlg=ok]"); await page.waitForTimeout(300);
+    const id1 = await page.evaluate(() => window.GGApp.App.match.id);
+    ok(await page.evaluate((id) => !!JSON.parse(localStorage.getItem("gg.matches") || "{}")[id] && !!localStorage.getItem("gg.record." + id), id1), `${tag}: the ended match is filed under Matches with its record`);
+    const rec = await page.evaluate((id) => JSON.parse(localStorage.getItem("gg.record." + id)), id1);
+    ok(rec && !("lesson" in rec) && !JSON.stringify(rec).includes("primer") && !JSON.stringify(rec).includes("ch1."), `${tag}: nothing in its record says it came from the primer`);
+    await page.evaluate(() => window.GGApp.show("learn")); await page.click('[data-act="lp-chapter"]');
+    ok(await page.evaluate(() => { const r = document.querySelector("#view-chapter .cr-first"); return !!r && /\bdone\b/.test(r.className) && !!r.querySelector(".cr-rp"); }), `${tag}: once that match ends, the row is done, with Replay`);
+    await page.click('#view-chapter .cr-first .cr-rp'); await page.waitForTimeout(80);
+    ok(await page.isVisible("#view-chapter .fm-sheet"), `${tag}: Replay opens the same sheet`);
+    await page.click('#view-chapter .fm-sheet [data-act="first-back"]');
     ok(errors.length === 0, `${tag}: no page errors (${errors.join("; ")})`);
     await ctx.close();
   }

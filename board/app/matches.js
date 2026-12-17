@@ -56,8 +56,9 @@
     }
   }
   /** Start a match from the New game set-up. Every lineup passes the squad check first (Game Laws 2.2, 2.16): an
-      illegal lineup never starts, from any path. Returns false (and says why) if one is refused. */
-  function startMatch() {
+      illegal lineup never starts, from any path. Returns false (and says why) if one is refused. opt.remember false (Brief
+      054, Your first match): the set-up isn't kept as the last game's, so the player's own New game choices stay. */
+  function startMatch(opt) {
     const s = App.setup, rsId = GGApp.rsIdOf(s), rs = App.rulesets[rsId] || D.DEFAULT_RULESET, fm = formatOf(s.format), rule = Squad.isRule(s.squad) ? s.squad : "open";
     const players = {}, brains = {}, names = {}, lineups = {}, mix = {};
     for (const t of ["N", "S"]) {
@@ -85,7 +86,7 @@
     App.match.setup = { overtime: s.overtime || "none", rounds: s.rounds || 1, dice: s.dice === undefined ? 2 : s.dice, seedMode: s.seedMode || "new",
       sides: { N: sideSetup(s.players.N), S: sideSetup(s.players.S) } };
     App.match.opts.first = s.first === "coin" ? (rand() < 0.5 ? "N" : "S") : s.first;
-    if (s.players) GGApp.rememberGame(s);
+    if (s.players && !(opt && opt.remember === false)) GGApp.rememberGame(s);
     App.botPicks = {};
     rebuild();
     resetUi();

@@ -21,6 +21,20 @@
   const { botTick, updateTurnLine, act } = GGApp;   // botturn.js
   const { saveRs, renderOpponent, saveBrain, renderSheets } = GGApp;   // datasheets.js
   const { toggleLog, renderLog } = GGApp;   // matchlog.js
+  /** Before a new match: a match in progress (here, or kept as the live match) is abandoned, once the player agrees,
+      and saved under Matches as unfinished. False when the player keeps it. New game and (Brief 054) Your first match. */
+  async function abandonCurrent() {
+    const cur = App.match && App.st && App.st.phase !== "over" ? App.match : (liveSummary() ? App.live : null);
+    if (cur) {
+      if (!(await confirmBox("Abandon the match in progress?", "It is saved under Matches as unfinished.", "Abandon and start new", "danger"))) return false;
+      if (!App.match || App.match.id !== cur.id) { App.match = E.clone(cur); rebuild(); }
+      const kept = (Store.local("matches") || {})[cur.id] || App.matches.find((x) => x.id === cur.id);
+      if (!(kept && kept.how !== "abandoned") && App.st.phase !== "over") Store.saveAbandoned(App.match, App.st);   // Brief 029: never re-file a finished match
+      else Store.clearLive();
+      App.match = null; App.st = null; Store.clearLive();
+    }
+    return true;
+  }
   // ---------- Drawing: side column (desktop) ----------
   function renderSide() {
     const st = App.st, el = $("roster");
@@ -240,15 +254,7 @@
         show("play"); break;
       }
       case "new": {
-        const cur = App.match && App.st && App.st.phase !== "over" ? App.match : (liveSummary() ? App.live : null);
-        if (cur) {
-          if (!(await confirmBox("Abandon the match in progress?", "It is saved under Matches as unfinished.", "Abandon and start new", "danger"))) break;
-          if (!App.match || App.match.id !== cur.id) { App.match = E.clone(cur); rebuild(); }
-          const kept = (Store.local("matches") || {})[cur.id] || App.matches.find((x) => x.id === cur.id);
-          if (!(kept && kept.how !== "abandoned") && App.st.phase !== "over") Store.saveAbandoned(App.match, App.st);   // Brief 029: never re-file a finished match
-          else Store.clearLive();
-          App.match = null; App.st = null; Store.clearLive();
-        }
+        if (!(await abandonCurrent())) break;
         App.rematch = null;
         App.setup = loadSetup(); App.botPicks = {}; App.setupScroll = 0;
         show("setup"); break;
@@ -332,6 +338,7 @@
         App.match.actions = E.clone(st.actions);
         ui.deploySel = null;
         beginDeploy(); Store.saveLive(App.match);
+        if (App.lesson) GGApp.lessonAfter();   // Brief 054: a deployment lesson is done at Ready
         render(); break;
       }
       // play
@@ -453,6 +460,6 @@
     }
   }
 
-  Object.assign(GGApp, { renderHint, showCover, render, onBoardTap, onPointerDown, onPointerMove, onPointerUp,
+  Object.assign(GGApp, { abandonCurrent, renderHint, showCover, render, onBoardTap, onPointerDown, onPointerMove, onPointerUp,
     TRAIL, trail, onAction });
 })();
