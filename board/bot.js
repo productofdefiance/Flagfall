@@ -1216,7 +1216,8 @@
     }
     const acts = pre.concat([act]);
     const u = s && E.unitByUid(s, uid);
-    if (u && u.hp > 0 && E.options(s, uid).evading) {
+    if (u && u.hp > 0 && hold14(s, B) === 2 && E.options(s, uid).evading) { /* Brain 14, holdEvade 2: the step waits until no other unit can act */ }
+    else if (u && u.hp > 0 && E.options(s, uid).evading) {
       // Evade: the step that scores best, or none
       let best = { s, v: value5(s, team, B), h: null };
       const steps = E.options(s, uid).moves;
@@ -1310,19 +1311,32 @@
   }
   /** Brain 5 family's whole-turn plan. `cap` (Brief 033, only with plan5.workCap): { left } positions this plan may score;
       the plan picks the widest search that fits and sets cap.width. `only`: plan these units only (a fallback). */
-  function planTurn5(st, B, cap, only) {
-    stats5.plans++;
+  /** The brain as a plan reads it: this format's values and the board read once (Brains 7, 8, 9, 13). */
+  function context5(st, B) {
     if (B.perFormat) B = forFormat9(B, st);   // Brain 9 (Brief 020, F022-10): this format's own values, if it has any
     if (B.lead) { const c7 = lead7Context(st, B); if (c7) B = Object.assign({}, B, { _c7: c7 }); }   // Brain 7: read the lead once per plan
     if (B.approach) { const c8 = approach8Context(st, B); if (c8) B = Object.assign({}, B, { _c8: c8 }); }   // Brain 8: read the board once per plan
     if (B.victory || B.spend) { const c9 = victory9Context(st, B); if (c9) B = Object.assign({}, B, { _c9: c9 }); }   // Brain 9: read the board once per plan
     if (B.model && B.model.loneHold) { const c13 = lone13Context(st, B); if (c13) B = Object.assign({}, B, { _c13: c13 }); }   // Brain 13 (Brief 049): a lone holder's race, once per plan
-    const team = st.toMove, P = B.plan5 || {};
+    return B;
+  }
+  /** Brain 14 (Brief 050): model.holdEvade where it can fire (a rule set with bankEvade), else 0. 1: a pending Evade is a
+      step-only activation the plan may put after other units' actions; 2 (lab only): every Evade is held until no other
+      unit can act. 0, or any rule set without bankEvade: an Evade is now or never, as Brains 5 to 13 play it. */
+  const hold14 = (st, B) => (B.model && B.model.holdEvade && st.rs.switches && st.rs.switches.bankEvade ? B.model.holdEvade : 0);
+  /** Is `uid` waiting on its Evade in position s? (Cheap: read the unit, not the options.) */
+  const waiting14 = (s, uid) => { const u = E.unitByUid(s, uid); return !!(u && u.hp > 0 && !u.done && u.evadeFrom); };
+  function planTurn5(st, B, cap, only) {
+    stats5.plans++;
+    B = context5(st, B);
+    const team = st.toMove, P = B.plan5 || {}, hold = hold14(st, B);
     let K = P.beam || 3, M = P.perUnit || 5;
     let K0 = K, M0 = M;
     let units = E.alive(st).filter((u) => u.team === team && !u.done).map((u) => u.uid);
     if (only) units = units.filter((uid) => only.includes(uid));
-    const evader = units.find((uid) => E.options(st, uid).evading);   // an Evade is now or never (another unit acting ends it)
+    // An Evade is now or never (another unit acting ends it), so the evader decides first. Brain 14 on a banked rule set:
+    // the Evade waits, so the evader is one more unit the plan may order anywhere (holdEvade 2: last of all).
+    const evader = hold ? null : units.find((uid) => E.options(st, uid).evading);
     // Each unit's best few activations from the position as it stands
     const menu = new Map(), v0 = stats5.values;
     for (const uid of units) {
@@ -1348,7 +1362,8 @@
     for (let depth = 0; depth < units.length; depth++) {
       const next = [];
       for (const b of beam) {
-        const cand = depth === 0 && evader ? [evader] : b.left;
+        let cand = depth === 0 && evader ? [evader] : b.left;
+        if (hold === 2) { const rest = cand.filter((uid) => !waiting14(b.s, uid)); if (rest.length) cand = rest; }   // Brain 14, holdEvade 2: held to the end
         for (const uid of cand) {
           for (const a of menu.get(uid)) {
             // pen: Brain 7's attack costs taken so far in this plan, carried so a later unit's step doesn't wash them out (0 for Brain 5)
@@ -1377,25 +1392,53 @@
   }
   /** Brain 5's next action: the next step of its plan, planning again at the start of the turn and after every roll. */
   function chooseAction5(st, B) {
+    const hold = hold14(st, B), r = choosePlanned5(st, B, hold);
+    if (!hold || r.action.type !== "end") return r;
+    // Brain 14 (Brief 050): before ending the turn, take every held Evade that scores above staying; one that doesn't ends
+    // its unit (so an Evade is never left to lapse by oversight).
+    const h = heldEvade14(st, B);
+    if (!h) return r;
+    const p = plan5.get(st); if (p) p.at = st.actions.length + 1;   // the plan in hand (now empty) stays in hand
+    return h;
+  }
+  /** Brain 14: the next held Evade to settle at the end of the plan: the best step if it scores above staying, else End
+      unit. null when none is waiting. */
+  function heldEvade14(st, B) {
+    const team = st.toMove, w = E.alive(st).filter((u) => u.team === team && !u.done && u.evadeFrom && E.options(st, u.uid).evading);
+    if (!w.length) return null;
+    const Bc = context5(st, B), stay = value5(st, team, Bc);
+    let best = null;
+    for (const u of w) for (const h in E.options(st, u.uid).moves) {
+      const mv = { type: "move", uid: u.uid, to: h }, s1 = tryAct(st, mv);
+      if (!s1) continue;
+      const gain = value5(s1, team, Bc) - stay;
+      if (!best || gain > best.gain) best = { mv, gain, u };
+    }
+    if (best && best.gain > 0) return { action: best.mv, reason: `${best.u.id} evades to ${best.mv.to} (held Evade)`, score: best.gain };
+    return { action: { type: "done", uid: w[0].uid }, reason: `${w[0].id} stays (no better hex to evade to)`, score: 0 };
+  }
+  function choosePlanned5(st, B, hold) {
     const key = st.turn + st.toMove;
     let p = plan5.get(st);
     const last = st.actions[st.actions.length - 1];
-    const fresh = !p || p.key !== key || p.at !== st.actions.length || (last && (last.type === "attack" || last.type === "pull") && p.rolled !== st.actions.length);
+    // Brain 14 (holdEvade on a banked rule set): plan again after a special too, so an Evade it leaves can be held.
+    const rolled = (a) => a.type === "attack" || a.type === "pull" || (hold && a.type === "special");
+    const fresh = !p || p.key !== key || p.at !== st.actions.length || (last && rolled(last) && p.rolled !== st.actions.length);
     const cap = (B.plan5 && B.plan5.workCap) || 0;
-    if (cap > 0) return chooseCapped5(st, B, cap, key, p, fresh);   // Brief 033: the work cap (Brain 10)
+    if (cap > 0) return chooseCapped5(st, B, cap, key, p, fresh, hold);   // Brief 033: the work cap (Brain 10)
     if (fresh) {
       const best = planTurn5(st, B);
       p = { key, at: st.actions.length, steps: best ? best.steps : [], v: best ? best.v : 0, rolled: st.actions.length };
       plan5.set(st, p);
     }
-    return nextStep5(st, p);
+    return nextStep5(st, p, hold);
   }
   /** Brief 033: chooseAction5 under a work cap of `cap` positions per side-turn. Each plan of the side-turn (the first, and
       each one after a roll) picks the widest search that fits in what is left. Once the budget is spent no new plan is
       made: the plan in hand carries on, a step the engine now refuses is dropped, and a unit left with no step it can
       take (and none taken yet this side-turn) gets a one-unit plan at width 1 and 1. So a side-turn scores at most the cap
       plus the plan that crossed it (and any such one-unit plans), every unit still acts, and nothing reads a clock. */
-  function chooseCapped5(st, B, cap, key, p, fresh) {
+  function chooseCapped5(st, B, cap, key, p, fresh, hold) {
     const same = p && p.key === key, used = same ? p.used || 0 : 0, acted = same && p.acted ? p.acted : new Set();
     if (fresh && (!same || used < cap)) {
       const c = { left: cap - used }, v0 = stats5.values;
@@ -1421,13 +1464,13 @@
       }
     }
     if (p.steps.length) acted.add(p.steps[0].uid);
-    return nextStep5(st, p);
+    return nextStep5(st, p, hold);
   }
   /** The next step of plan p as chooseAction5 returns it. */
-  function nextStep5(st, p) {
+  function nextStep5(st, p, hold) {
     const a = p.steps.shift();
     if (!a) return { action: { type: "end" }, reason: "Plan done; ends its turn", score: 0 };
-    p.at = st.actions.length + 1; p.rolled = a.type === "attack" || a.type === "pull" ? -1 : p.rolled;
+    p.at = st.actions.length + 1; p.rolled = a.type === "attack" || a.type === "pull" || (hold && a.type === "special") ? -1 : p.rolled;
     const u = E.unitByUid(st, a.uid), t = a.target && E.unitByUid(st, a.target);
     const nx = p.steps[0], intent = a.type === "move" && nx && nx.uid === a.uid && (nx.type === "attack" || nx.type === "special") ? E.unitByUid(st, nx.target) : null;
     const why = a.type === "special" ? `${u.id} fires ${E.specialName(E.specialOf(st, u))} ${a.centre ? `centred on ${a.centre}` : `at ${t.id}`}` : a.type === "warmup" ? `${u.id} warms up ${E.specialName(E.specialOf(st, u))}` : a.type === "attack" ? `${u.id} attacks ${t.id}` : a.type === "move" ? `${u.id} moves to ${a.to}${intent ? ` to attack ${intent.id}` : u.evadeFrom ? " (evade)" : ""}` : a.type === "brace" ? `${u.id} braces` : a.type === "pull" ? `${u.id} pulls` : a.type;

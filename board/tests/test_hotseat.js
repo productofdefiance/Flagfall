@@ -73,8 +73,14 @@ const state = () => {
   ok(SK.tagInk("#1f2421") === "#ffffff", "on a dark jersey the tag text turns white");
   let s = await go({ view: "handoff", turns: 2 });
   ok(!s.tagUp && /^North plays$/i.test(s.tag) && s.tagSide === "N", `hot seat: the tag shows "NORTH PLAYS" at the left (${s.tag}, up ${s.tagUp})`);
-  await page.waitForTimeout(800);   // let the hot-seat snap finish scrolling before aiming the tap
-  const own = await page.evaluate(() => { const { App, E } = window.GGShots; const u = E.alive(App.st).find((x) => x.team === App.st.toMove && !x.done); return u.uid; });
+  await page.waitForTimeout(800);   // let the turn-start slide (Brief 056) finish before aiming the tap
+  // An own unit that can still act and is in view (the turn opens on the furthest-forward unit, so not every one is).
+  const own = await page.evaluate(() => {
+    const { App, E } = window.GGShots, w = document.getElementById("fieldwrap").getBoundingClientRect();
+    const seen = (u) => { const r = document.querySelector(`#board [data-uid="${u.uid}"]`).getBoundingClientRect(); return r.top > w.top + 40 && r.bottom < w.bottom - 40; };
+    const us = E.alive(App.st).filter((x) => x.team === App.st.toMove && !x.done);
+    return (us.find(seen) || us[0]).uid;
+  });
   const box = await page.evaluate((uid) => { const r = document.querySelector(`#board [data-uid="${uid}"]`).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, own);
   await page.evaluate(([uid]) => window.GGShots.revealHex && 0, [own]);
   await page.touchscreen.tap(box[0], box[1]); await page.waitForTimeout(400);

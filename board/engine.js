@@ -219,8 +219,15 @@
     return alive(st).some((e) => e.team !== u.team && card(st, e).trait === "tackle" && fieldOf(st).dist(e.hex, src) === 1 && fieldOf(st).dist(e.hex, dst) !== 1);
   }
   const homeOf = (team, st) => fieldOf(st).GOAL[team];
-  /** v3.3 Evade: the unit attacked, while the attacker may still step away from it; else null. */
-  const evadeTarget = (st, u) => (sw(st, "evade") && u.evadeFrom ? unitByUid(st, u.evadeFrom) : null);
+  /** v3.3 Evade: the unit attacked, while the attacker may still step away from it; else null. v3.14 (bankEvade, ruling
+      1): a target that has been removed gives no Evade (apply() also clears the waiting unit's Evade when that happens). */
+  const evadeTarget = (st, u) => {
+    if (!(sw(st, "evade") && u.evadeFrom)) return null;
+    const t = unitByUid(st, u.evadeFrom);
+    return t && sw(st, "bankEvade") && t.hp <= 0 ? null : t;
+  };
+  /** v3.14 (bankEvade): is `u` waiting on its Evade (attacked, target standing, not yet ended)? */
+  const waitingEvade = (st, u) => !!(sw(st, "bankEvade") && u.hp > 0 && !u.done && evadeTarget(st, u));
   /** Extra Stamina to break tackle: the leaving unit's own hex cost on v3.3 (tackleHexCost), else the flat tackleCost. */
   const tackleCostFor = (st, u) => (sw(st, "tackleHexCost") ? card(st, u).hexCost : st.rs.game.tackleCost);
   /** Hexes of the movement cap that breaking tackle uses up: 1 on v3.3 (tackleUsesCap), else 0. */
@@ -842,8 +849,10 @@
       detail.halvedBy = alive(st).filter((e) => e.team === t.team && fieldOf(st).dist(e.hex, h) === 1).map((e) => e.uid);
     }
     detail.strAfter = v;
-    const helpers = alive(st).filter((a) => a.team === u.team && a !== u && fieldOf(st).dist(a.hex, t.hex) === 1).length;
-    detail.supporters = alive(st).filter((a) => a.team === u.team && a !== u && fieldOf(st).dist(a.hex, t.hex) === 1).map((a) => a.uid);
+    // v3.14 brake (evadeWaitSupport off): a unit waiting on its Evade gives no Support. On (and every older rule set): it does.
+    const brake = sw(st, "bankEvade") && !sw(st, "evadeWaitSupport");
+    const helpers = alive(st).filter((a) => a.team === u.team && a !== u && fieldOf(st).dist(a.hex, t.hex) === 1 && !(brake && waitingEvade(st, a))).length;
+    detail.supporters = alive(st).filter((a) => a.team === u.team && a !== u && fieldOf(st).dist(a.hex, t.hex) === 1 && !(brake && waitingEvade(st, a))).map((a) => a.uid);
     if (helpers) {
       if (t.braced && tc.brace === "noSupport" && !fortAtk) { parts.push("no Support (braced)"); detail.noSupport = true; }
       else {
@@ -1018,7 +1027,8 @@
     const parts = [`Strength ${fmt(v)}`];
     if (sw(st, "pullSupport")) {
       // Pull Support: +1 (supportBonus) for every other friendly unit next to the flag, as Support on an attack.
-      const helpers = alive(st).filter((a) => a.team === u.team && a !== u && homeOf(foe, st).has(a.hex)).length;
+      const brake = sw(st, "bankEvade") && !sw(st, "evadeWaitSupport");   // v3.14 brake: a waiting unit gives no Support
+      const helpers = alive(st).filter((a) => a.team === u.team && a !== u && homeOf(foe, st).has(a.hex) && !(brake && waitingEvade(st, a))).length;
       if (helpers) { const sb = st.rs.game.supportBonus * helpers; v += sb; parts.push(`+${fmt(sb)} Support`); }
     }
     if (alive(st).some((e) => e.team === foe && e.fk && homeOf(foe, st).has(e.hex))) {
@@ -1880,7 +1890,9 @@
       if (u && evadeTarget(st, u) && !["move", "done"].includes(action.type)) fail(`${u.id} attacked this turn and may only evade or end.`);
       const partner = action.type === "swap" ? unitByUid(st, action.with) : null;
       if (partner && evadeTarget(st, partner)) fail(`${partner.id} attacked this turn and may only evade or end.`);
-      for (const x of st.units) if (x.evadeFrom && x !== u) { x.evadeFrom = null; x.done = true; }
+      // v3.14 (bankEvade, 6.5 as amended): a pending Evade survives other units' actions; only the turn ending (or the
+      // unit ending its turn, or its target being removed, below) ends it.
+      if (!sw(st, "bankEvade") || action.type === "end") for (const x of st.units) if (x.evadeFrom && x !== u) { x.evadeFrom = null; x.done = true; }
     }
     switch (action.type) {
       case "move": doMove(st, u, action.to); break;
@@ -1910,6 +1922,15 @@
         log(st, `${w === "N" ? "South" : "North"} surrenders`, "result"); break;
       }
       default: fail("Unknown action " + action.type);
+    }
+    // v3.14 (bankEvade, ruling 1): an Evade whose target has been removed is lost, including any part not yet taken; the
+    // waiting unit's turn ends, as after a kill (3.6).
+    if (sw(st, "bankEvade")) for (const x of st.units) {
+      if (!x.evadeFrom || x.hp <= 0) continue;
+      const t = unitByUid(st, x.evadeFrom);
+      if (t && t.hp > 0) continue;
+      x.evadeFrom = null; x.done = true;
+      log(st, `${x.id}'s Evade is lost: ${t ? t.id : "its target"} was removed`, "info");
     }
     if (rec) { REC = null; fillEvent(st, action, rec); }
     const done = Object.assign({}, action);

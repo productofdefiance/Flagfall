@@ -22,6 +22,8 @@
 // itself again. So merges close together never drop a release run, though GitHub keeps only one waiting lab run.
 //   node sims/lab/release_files.js --base <commit> [--head HEAD]   the pull request decision, as JSON
 //   node sims/lab/release_files.js --main [--results results]      main's backlog, as JSON
+//   node sims/lab/release_files.js --keyed-same --base <commit> [--head HEAD]   Brief 057: fail unless every keyed file
+//                                                                    is identical (the screen-only fast check)
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), cp = require("child_process");
 
@@ -58,6 +60,16 @@ function gameKey(root, ref) {
   const h = require("crypto").createHash("sha256");
   for (const f of KEYED) { let id = "-"; try { id = git(root, ["rev-parse", `${ref}:${f}`]).trim(); } catch (e) { id = "-"; } h.update(`${f} ${id}\n`); }
   return h.digest("hex").slice(0, 16);
+}
+/** Brief 057: the git file id of every keyed file at a commit ("-" when absent): { file: id }. */
+function keyedIds(root, ref) {
+  const out = {};
+  for (const f of KEYED) { let id = "-"; try { id = git(root, ["rev-parse", `${ref}:${f}`]).trim(); } catch (e) { id = "-"; } out[f] = id; }
+  return out;
+}
+/** Brief 057: the keyed files whose ids differ between two { file: id } maps (same id, or both absent, is unchanged). */
+function keyedDiff(baseIds, headIds) {
+  return KEYED.filter((f) => (baseIds[f] || "-") !== (headIds[f] || "-"));
 }
 /** The replay hashes (regress_engine.js) of a board folder. */
 function hashes(boardDir, games, all) {
@@ -282,7 +294,7 @@ function backlog(root, results, ref, waiting) {
   return { same, play, more, broken };
 }
 
-module.exports = { GAME, SCREEN, SCREEN_DIR, isScreen, KEYED, MAX_ATTEMPTS, classify, docsOnly, gameKey, decidePr, backlog, filed, pending, hashes, boardAt,
+module.exports = { GAME, SCREEN, SCREEN_DIR, isScreen, KEYED, MAX_ATTEMPTS, classify, docsOnly, gameKey, keyedIds, keyedDiff, decidePr, backlog, filed, pending, hashes, boardAt,
   checksVerdict, commentLines, postedRuns, latestRelease, planKeys, matrixChecks, expectedChecks, completeChecks, NO_RESULT };
 
 /** The lab's plan step: what this run plays, written to $GITHUB_OUTPUT.
@@ -317,7 +329,14 @@ if (require.main === module) {
   const args = process.argv.slice(2), opt = {};
   for (let i = 0; i < args.length; i++) if (args[i].startsWith("--")) opt[args[i].slice(2)] = args[i + 1] !== undefined && !args[i + 1].startsWith("--") ? args[++i] : true;
   const root = path.join(__dirname, "..", "..");
-  if (opt.plan) {
+  if (opt["keyed-same"]) {
+    // Brief 057: the screen-only fast check. Every keyed file must have the same git id at --head as at --base.
+    if (typeof opt.base !== "string") { console.log("FAIL: no base commit to compare against."); process.exit(1); }
+    const changed = keyedDiff(keyedIds(root, opt.base), keyedIds(root, typeof opt.head === "string" ? opt.head : "HEAD"));
+    for (const f of changed) console.log(`FAIL: ${f} changed, so this build is not screen-only.`);
+    if (changed.length) process.exit(1);
+    console.log(`Screen-only build: game files identical to the base (${KEYED.length} files checked); replay run not needed.`);
+  } else if (opt.plan) {
     let pr = null;
     if (opt.pr) {
       // The release runs posted on this pull request: each lab comment carries "release-key: <key>" and, since

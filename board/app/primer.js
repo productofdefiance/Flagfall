@@ -1,13 +1,13 @@
-/* Flagfall Arena — board app (Brief 046, Approved UI v12): the learn-to-play primer's screens. Home's Learn to play card,
-   the Learn to play screen, a chapter's lessons, and a lesson in play: the lesson card, the dimmed untaught actions, the
-   the highlighted goal hex, and the lesson-done and missed-goal sheets. Every lesson is data (primer/lessons.js) and is
+/* Flagfall Arena — board app (Brief 046, Approved UI v12; Brief 053, v14): the learn-to-play primer's screens. Home's
+   Learn to play card, the Learn to play screen, a chapter's lessons, and a lesson in play: the lesson card, the dimmed
+   untaught actions, the highlighted goal hexes, the opponent's scripted turn, and the lesson-done and missed-goal sheets. Every lesson is data (primer/lessons.js) and is
    built, checked and solved by primer/primer.js; nothing here knows any one lesson. A lesson is a real match on the
    newest rule set, but it never becomes the live match, is never saved, and leaves no record: leaving it discards it.
    Progress is kept on this device only (Store.local("primer"): the ids of finished lessons). */
 (function () {
   "use strict";
   const GGApp = window.GGApp;
-  const { E, D, BR, SK, $, esc, P, ic, Store, App, resetUi, Anim, show, backbar } = GGApp;   // core.js
+  const { E, D, BR, SK, $, esc, P, ic, Store, App, resetUi, Anim, show, backbar, paintView } = GGApp;   // core.js
   const PR = window.GGPrimer;
 
   // Icons drawn for v12: the open book of the Learn to play card, the replay arrow, the done tick, the row's chevron.
@@ -47,9 +47,9 @@
         <span class="lp-bar" role="img" aria-label="${p.done} of ${p.of} lessons done"><span style="width:${pct.toFixed(1)}%"></span></span>
         <div class="lp-foot"><span>${foot}</span><button type="button" class="lp-go${main ? " primary" : ""}" data-act="lp-chapter" data-ch="${esc(ch.id)}">${go}</button></div></div>`;
     };
-    $("view-learn").innerHTML = `<div class="scroll"><div class="wrap lp-wrap">${backbar("Learn to play", "home")}
+    paintView($("view-learn"), `<div class="scroll"><div class="wrap lp-wrap">${backbar("Learn to play", "home")}
       <p class="note lp-note">Every lesson is a short real match on today’s rules.</p>
-      <div class="lp-chs">${PR.chapters().map(card).join("")}</div></div></div>`;
+      <div class="lp-chs">${PR.chapters().map(card).join("")}</div></div></div>`);
   }
 
   // ---------- A chapter (v12-03) ----------
@@ -69,7 +69,7 @@
     for (const g of PR.groupsOf(ch)) h += `<div class="cg">${g.title ? `<span class="cg-t">${esc(g.title)}</span>` : ""}<span class="cg-r">${esc(g.range)}</span></div>${g.lessons.map(row).join("")}`;
     const fin = PR.finaleOf(ch);
     if (fin) h += `<div class="cr finale"><span class="cr-tx"><span class="cr-t">${esc(fin.title)}</span><span class="cr-s">${esc(fin.line)}</span></span>${ic("fwd", 18)}</div>`;
-    $("view-chapter").innerHTML = h + `</div></div>`;
+    paintView($("view-chapter"), h + `</div></div>`);
   }
 
   // ---------- A lesson in play ----------
@@ -89,7 +89,8 @@
         lineups, size: PR.PRIMER.size, format: fm ? fm.id : undefined, steadyDice: true },
       brains: { [foe]: E.clone(BR.DEFAULT_BRAINS[BR.DEFAULT_OPPONENT] || BR.DEFAULT_BRAINS.standard) }, actions: [], draws: 0, view: "handoff" };
     App.st = st;
-    App.lesson = { id, built, state: "play" };
+    if (App.bot.timer) { clearTimeout(App.bot.timer); App.bot.timer = null; }   // an opponent's turn still waiting from before
+    App.lesson = { id, built, state: "play", cursor: 0 };
     App.primerChapter = lesson.chapter;
     Anim.plays = []; Anim.last = null;
     resetUi();
@@ -107,37 +108,83 @@
   function leaveLesson() {
     if (!App.lesson) return;
     App.lesson = null;
+    if (App.bot.timer) { clearTimeout(App.bot.timer); App.bot.timer = null; }
     if (App.match && App.match.lesson) { App.match = null; App.st = null; }
     resetUi();
     const c = $("lsncard"); if (c) c.hidden = true;
     renderLessonSheet();
   }
   /** Called by the board's act() first: a lesson's gate. Returns a result to stop the action, or null to let it play.
-      Untaught actions do nothing (display only: the engine would allow them). End turn ends the attempt. */
+      Untaught actions do nothing (display only: the engine would allow them). End turn on the last turn, with no
+      opponent that acts, ends the attempt at once (as in Brief 046); otherwise it plays, and the opponent's turn follows
+      (lessonTick). During the opponent's turn only its own scripted actions pass. */
   function lessonGate(action) {
-    const L = App.lesson;
+    const L = App.lesson, st = App.st;
     if (!L) return null;
+    if (L.state === "opponent") return st.toMove !== L.built.side ? null : { ok: false, error: "The opponent is playing." };
     if (L.state !== "play") return { ok: false, error: "The lesson is over." };
-    if (!PR.allowed(PR.lessonById(L.id), action, App.st)) return { ok: false, error: "Not in this lesson." };
-    if (action.type === "end") {
-      L.state = PR.goalMet(L.built, App.st) ? "done" : "missed"; L.why = "turn";
-      if (L.state === "done") markDone(L.id);
-      Object.assign(App.ui, { confirmEnd: false, sheet: null, armed: null, ghost: null, sel: null });
+    if (!PR.allowed(PR.lessonById(L.id), action, st)) return { ok: false, error: "Not in this lesson." };
+    if (action.type === "end" && PR.endsAtOnce(L.built, st)) {
+      settle(L, PR.final(L.built, st), PR.missedWhy(L.built, st));
+      Object.assign(App.ui, { confirmEnd: false });
       GGApp.render();
       return { ok: true };
     }
     return null;
   }
-  /** Called by the board's act() after a lesson's action played: done as soon as the goal is met, mid-turn; missed at
-      once when the lesson's first attack decides it and fell short. */
+  /** The attempt is over: done or missed (why: which missed line). The field is framed again above the sheet. */
+  function settle(L, state, why) {
+    L.state = state; L.why = state === "missed" ? why : null; L.frame = true;
+    if (state === "done") markDone(L.id);
+    if (App.bot.timer) { clearTimeout(App.bot.timer); App.bot.timer = null; }
+    Object.assign(App.ui, { sheet: null, sel: null, armed: null, ghost: null, confirmEnd: false });
+  }
+  /** Called by the board's act() after a lesson's action played: done as soon as a goal decided at once is met, mid-turn;
+      missed at once when the lesson's first attack decides it and fell short, or the match ended mid-turn. The player's
+      End turn starts the opponent's turn. */
   function lessonAfter() {
     const L = App.lesson;
     if (!L || L.state !== "play") return;
-    const acts = App.match.actions, d = PR.decided(L.built, App.st, acts[acts.length - 1]);
+    const st = App.st, acts = App.match.actions, a = acts[acts.length - 1], lesson = PR.lessonById(L.id);
+    if (a && a.type === "end" && st.phase === "play") {
+      L.state = "opponent"; L.cursor = 0;
+      Object.assign(App.ui, { sheet: null, sel: null, armed: null, ghost: null, confirmEnd: false });
+      return;
+    }
+    const d = PR.decided(L.built, st, a);
     if (!d) return;
-    L.state = d; L.why = d === "missed" ? "attack" : null;
-    if (d === "done") markDone(L.id);
-    Object.assign(App.ui, { sheet: null, sel: null, armed: null, ghost: null });
+    settle(L, d, lesson.goal.decide === "firstAttack" && a && ["attack", "special", "pull"].includes(a.type) && st.phase === "play" ? "attack" : PR.missedWhy(L.built, st));
+  }
+  /** The opponent's turn (Brief 053 §A): its scripted actions one at a time, each through the board's act() like the
+      computer's in a match (the same turn tag, beats and pace, Skip included), but no brain, no thinking time and no
+      "scheming" line. Then the goal is decided (the last turn), or its turn ends and the player's next one starts.
+      Called from botTick on every redraw; App.bot.timer holds the wait, so Skip and leaving cut it short. */
+  function lessonTick() {
+    const L = App.lesson, st = App.st;
+    if (!L || L.state !== "opponent" || App.view !== "play" || !st || App.bot.timer || App.ui.cover) return;
+    const step = st.phase === "play" && st.toMove !== L.built.side ? PR.opponentStep(L.built, st, L.cursor) : null;
+    const wait = App.noAnim ? 0 : Math.max(0, GGApp.botLandAt(st, step ? step.action : { type: "end" }) - performance.now());
+    App.bot.timer = setTimeout(() => {
+      App.bot.timer = null;
+      if (App.lesson !== L || L.state !== "opponent" || App.st !== st) return;
+      if (step) {
+        L.cursor = step.next;
+        GGApp.revealAction(st, step.action);
+        const r = GGApp.act(step.action);   // redraws, and the redraw asks lessonTick for the next
+        if (!r.ok) finishOpponent(L);
+        return;
+      }
+      finishOpponent(L);
+    }, wait);
+  }
+  /** The opponent has nothing more to do this turn: decide the goal on the last turn (or when the match ended), else end
+      its turn so the player's next one starts. */
+  function finishOpponent(L) {
+    const st = App.st, lesson = PR.lessonById(L.id);
+    if (st.phase !== "play" || st.turn >= PR.turnsOf(lesson)) { settle(L, PR.final(L.built, st), PR.missedWhy(L.built, st)); GGApp.render(); return; }
+    GGApp.act({ type: "end" });
+    L.state = "play"; L.cursor = 0;
+    GGApp.render();
   }
   /** The lesson's text now, with its runtime values ({hpLeft}) read from the match. */
   const textNow = (lesson, L) => PR.lessonText(lesson, App.st.rs, L.built.st, PR.runtimeText(L.built, App.st));
@@ -158,21 +205,34 @@
     c.className = inPanel ? "in-panel" : "";
     c.innerHTML = `<div class="lc-top"><span class="lc-k">Lesson ${pl.n} of ${pl.of} · ${esc(tx.name)}</span><button type="button" class="lc-x" data-act="lsn-exit">Exit</button></div>
       <div class="lc-g">${esc(tx.goal)}</div><div class="lc-w">${esc(tx.why)}</div>`;
-    c.hidden = L.state !== "play";
+    c.hidden = L.state !== "play" && L.state !== "opponent";   // it stays up through the opponent's turn
   }
 
-  // ---------- Marks on the field: the highlighted hex of a reach goal, and nothing written (the Editor, 14 Dec) ----------
+  // ---------- Marks on the field: the goal's highlighted hexes, and nothing written (the Editor, 14 Dec) ----------
+  /** The hexes the field highlights: the goal's mark for reach, hold and keepOut goals (Brief 053 §C.2); none else. */
+  function goalHexes(L) {
+    const g = PR.lessonById(L.id).goal;
+    return ["reach", "hold", "keepOut"].includes(g.type) ? (L.built.marks[g.mark] || []) : [];
+  }
+  /** The flag hexes the goal names (flagDown, flagStands), for framing. */
+  function goalFlags(L, G) {
+    const g = PR.lessonById(L.id).goal;
+    if (g.type !== "flagDown" && g.type !== "flagStands") return [];
+    const team = g.side === "player" ? L.built.side : L.built.side === "N" ? "S" : "N";
+    return [G.FLAG[team]];
+  }
   function lessonMarks(svg) {
     const L = App.lesson;
     if (!L || !App.st || !svg) return;
-    const st = App.st, R = SK.board.hexRadius;
+    const st = App.st, R = SK.board.hexRadius, g = PR.lessonById(L.id).goal;
     let out = "";
-    const g = PR.lessonById(L.id).goal;
-    if (g.type === "reach" && L.state === "play") {
-      const h = L.built.marks[g.mark], u = E.unitByUid(st, L.built.roles[g.unit]);
-      if (h && !(u && u.hex === h)) {
+    if (L.state === "play" || L.state === "opponent") {
+      const u = g.unit && E.unitByUid(st, L.built.roles[g.unit]);
+      for (const h of goalHexes(L)) {
+        if (g.type === "reach" && u && u.hex === h) continue;   // reached: the lesson is decided
+        const taken = st.units.some((x) => x.hp > 0 && x.hex === h);
         const [x, y] = GGApp.pos(h), pts = [0, 1, 2, 3, 4, 5].map((i) => { const a = Math.PI / 3 * i; return `${(x + (R - 3) * Math.cos(a)).toFixed(1)},${(y + (R - 3) * Math.sin(a)).toFixed(1)}`; }).join(" ");
-        out += `<polygon class="lsn-goal" points="${pts}" fill="rgba(217,165,20,.16)" stroke="#d9a514" stroke-width="3" stroke-linejoin="round"/>`;
+        out += `<polygon class="lsn-goal" points="${pts}" fill="${taken ? "none" : "rgba(217,165,20,.16)"}" stroke="#d9a514" stroke-width="3" stroke-linejoin="round"/>`;
       }
     }
     let layer = svg.querySelector("#lsnlayer");
@@ -214,7 +274,7 @@
         <button type="button" class="ls-rp" data-act="lsn-retry">${ic("replay", 14, "currentColor", "", 2)}<span>Replay</span></button>`;
       if (!next) sh.querySelector(".ls-b .btn").remove();   // after the last built lesson, Next becomes All lessons
     } else {
-      const m = L.why === "attack" && tx.afterAttack ? tx.afterAttack : tx.missed;   // what the player did decides the line
+      const m = L.why === "attack" && tx.afterAttack ? tx.afterAttack : L.why === "removed" && tx.removed ? tx.removed : tx.missed;   // what the player did decides the line
       sh.innerHTML = `<div class="ls-h"><span></span></div><div class="ls-k">Lesson ${pl.n} of ${pl.of} · not quite</div><h2 class="ls-t">${esc(m.title)}</h2><p class="ls-l">${esc(m.line)}</p>
         <div class="ls-b"><button type="button" class="btn" data-act="lsn-all">All lessons</button><button type="button" class="btn primary" data-act="lsn-retry">Try again</button></div>`;
     }
@@ -230,19 +290,36 @@
     if (!c || c.hidden || c.parentNode !== $("fieldwrap") || !sc) return 0;
     return Math.max(0, c.getBoundingClientRect().bottom - sc.getBoundingClientRect().top);
   }
-  /** Scroll the field so the lesson's units and marks sit in the middle of the part the card leaves free. */
+  /** Scroll the field so every unit, every highlighted hex and any flag the goal names sit in the middle of the part
+      of the field left free: below the lesson card (phone) and, once the attempt is over, above the sheet (Brief 053
+      §E.2). When they can't all fit (lesson 1's opponent stands five hexes off), the view keeps the most that matters:
+      the player's units first, then the opponent's units and the goal's flag, then each highlighted hex. */
+  const FRAME_WEIGHT = { mine: 4, theirs: 3, flag: 3, mark: 2 };
   function frameLesson() {
     const L = App.lesson, sc = $("fieldscroll"), svg = $("board");
     if (!L || !sc || !svg) return;
-    const st = App.st, G = E.fieldOf(st), anchor = G.centre;
-    const hexes = st.units.filter((u) => u.hp > 0 && G.dist(u.hex, anchor) <= 3).map((u) => u.hex).concat(Object.values(L.built.marks));
-    if (!hexes.length) return;
-    const r = sc.getBoundingClientRect(), at = hexes.map((h) => { const g = svg.querySelector(`.cell[data-hex="${h}"] polygon`); const b = g && g.getBoundingClientRect(); return b ? [b.left + b.width / 2 - r.left + sc.scrollLeft, b.top + b.height / 2 - r.top + sc.scrollTop] : null; }).filter(Boolean);
+    const st = App.st, G = E.fieldOf(st), r = sc.getBoundingClientRect();
+    const items = st.units.filter((u) => u.hp > 0).map((u) => ({ h: u.hex, w: u.team === L.built.side ? FRAME_WEIGHT.mine : FRAME_WEIGHT.theirs }))
+      .concat(goalHexes(L).map((h) => ({ h, w: FRAME_WEIGHT.mark })), goalFlags(L, G).map((h) => ({ h, w: FRAME_WEIGHT.flag })));
+    let hexH = 0;
+    for (const it of items) {
+      const g = svg.querySelector(`.cell[data-hex="${it.h}"] polygon`), b = g && g.getBoundingClientRect();
+      if (b) { it.x = b.left + b.width / 2 - r.left + sc.scrollLeft; it.y = b.top + b.height / 2 - r.top + sc.scrollTop; hexH = Math.max(hexH, b.height); }
+    }
+    const at = items.filter((it) => it.y !== undefined);
     if (!at.length) return;
-    const over = lessonCardOver();
-    const y = (Math.min(...at.map((p) => p[1])) + Math.max(...at.map((p) => p[1]))) / 2, x = at.reduce((s, p) => s + p[0], 0) / at.length;
-    sc.scrollTop = Math.max(0, y - (over + (sc.clientHeight - over) / 2));
-    if (sc.scrollWidth > sc.clientWidth + 2) sc.scrollLeft = Math.max(0, x - sc.clientWidth / 2);
+    const top = lessonCardOver(), sh = $("lsnsheet");
+    const bottom = sh && !sh.hidden ? Math.min(sc.clientHeight, Math.max(top + 1, sh.getBoundingClientRect().top - r.top)) : sc.clientHeight;
+    // The window of the band's height that holds the most weight (each item's whole hex inside), tried from each item.
+    const band = Math.max(hexH, bottom - top), inside = (y0) => at.filter((it) => it.y - hexH / 2 >= y0 - 0.5 && it.y + hexH / 2 <= y0 + band + 0.5);
+    let pick = at, best = -1;
+    for (const it of at.slice().sort((p, q) => p.y - q.y)) {
+      const inn = inside(it.y - hexH / 2), score = inn.reduce((s2, x) => s2 + x.w, 0);
+      if (score > best) { best = score; pick = inn; }
+    }
+    const ys = pick.map((it) => it.y), xs = pick.map((it) => it.x);
+    sc.scrollTop = Math.max(0, (Math.min(...ys) + Math.max(...ys)) / 2 - (top + bottom) / 2);
+    if (sc.scrollWidth > sc.clientWidth + 2) sc.scrollLeft = Math.max(0, (Math.min(...xs) + Math.max(...xs)) / 2 - sc.clientWidth / 2);
     GGApp.updateEdges();
   }
 
@@ -260,5 +337,5 @@
   }
 
   Object.assign(GGApp, { primerHomeLine: homeLine, learnItem, renderLearn, renderChapter, startLesson, rebuildLesson, leaveLesson, lessonGate,
-    lessonAfter, lessonCardOver, renderLesson, renderLessonCard, renderLessonSheet, lessonMarks, lessonDim, onPrimerAction });
+    lessonAfter, lessonTick, lessonCardOver, renderLesson, renderLessonCard, renderLessonSheet, lessonMarks, lessonDim, onPrimerAction });
 })();

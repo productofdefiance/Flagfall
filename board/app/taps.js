@@ -11,7 +11,7 @@
   const { rideNow, spTargets, spKey, spChoices, rideTap, spAction, attackSheet } = GGApp;   // ride.js
   const { wide, renderSheet } = GGApp;   // sheets.js
   const { deployFit, applyZoom, zoomStep, GS, tapsBlocked, moverNow, wantOrient, setOrient, turnAnim, renderTag,
-    snapDue, scrollToEnd, hotSeatSnap } = GGApp;   // zoom.js
+    focusDue, turnFocus, scrollToEnd } = GGApp;   // zoom.js
   const { turnKeyNow, finishAll, undo } = GGApp;   // overlay.js
   const { renderTopbar, renderMenu, openMenu, closeMenu, renderUnitbar, named, spWords, reasonPill, renderActions,
     specialSheet } = GGApp;   // bars.js
@@ -78,7 +78,11 @@
     $("namesbtn").setAttribute("aria-pressed", ui.names ? "true" : "false");
     if (anim) { turnAnim(w, () => render()); return; }
     if (ui.anim) return;
-    if (snapDue()) { App.ui.scrollTo = null; requestAnimationFrame(() => { hotSeatSnap(); updateEdges(); }); }
+    if (focusDue()) {   // Brief 056: a human side's turn opens on its furthest-forward unit (it replaces the opening scrollTo)
+      const key = App.st.turn + App.st.toMove;
+      App.ui.snapped = key; App.ui.scrollTo = null;
+      requestAnimationFrame(() => { turnFocus(key); updateEdges(); });
+    }
     else if (App.ui.scrollEnd) { const t = App.ui.scrollEnd; App.ui.scrollEnd = null; requestAnimationFrame(() => { scrollToEnd(t); updateEdges(); }); }
     else if (App.ui.scrollTo) { const h = App.ui.scrollTo; App.ui.scrollTo = null; requestAnimationFrame(() => { revealHex(h, true); updateEdges(); }); }
     else requestAnimationFrame(updateEdges);
@@ -134,12 +138,14 @@
       }
     }
     ui.ghost = null; ui.armed = null; ui.sheet = null; ui.spRow = false;
-    if (o && o.evading && here && here.team === sel.team && here.uid !== sel.uid) endEvade(sel.uid);   // v3.3
+    if (o && o.evading && here && here.team === sel.team && here.uid !== sel.uid && !banked()) endEvade(sel.uid);   // v3.3 (v3.14: the Evade waits)
     ui.sel = here ? (ui.sel === here.uid ? null : here.uid) : null;
     render();
   }
   /** v3.3: picking another unit ends a pending Evade, as End unit does. */
   function endEvade(uid) { const keep = App.ui.sel; act({ type: "done", uid }); App.ui.sel = keep; }
+  /** v3.14 (bankEvade, Brief 050): a pending Evade lasts until the turn ends, so picking another unit keeps it. */
+  const banked = () => !!(App.st && App.st.rs.switches && App.st.rs.switches.bankEvade);
 
   // ---------- Drag one unit onto a friend to swap ----------
   function onPointerDown(e) {
@@ -171,7 +177,7 @@
       return;
     }
     if (!d.active && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) {
-      const o0 = selOptions(); if (o0 && o0.evading && App.ui.sel !== d.uid) endEvade(App.ui.sel);   // v3.3
+      const o0 = selOptions(); if (o0 && o0.evading && App.ui.sel !== d.uid && !banked()) endEvade(App.ui.sel);   // v3.3 (v3.14: the Evade waits)
       d.active = true; App.ui.sel = d.uid; App.ui.ghost = null; App.ui.armed = null; App.ui.sheet = null; App.ui.spRow = false; render();
     }
     if (!d.active) return;
