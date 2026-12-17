@@ -85,12 +85,26 @@ None: no rule, unit or action changes, and lessons keep their own framing (secti
 *Filled in by Claude Code.*
 
 - **What's in:**
+  - **Screens keep their place (§1).** One helper, `paintView` in `board/app/core.js`, redraws a screen: it reads the old `.scroll` element's position, puts the new HTML in, gives the position back (the browser clamps it if the new content is shorter), and gives focus back to the same control (same tag and the same values of `id`, `data-act`, `data-card`, `data-field`, `data-seg`, `data-val`, `data-to`, `data-id`, `data-uid`, `data-top`, `data-game`, `data-switch`, `data-side`, `data-team`, and no extra ones of those), with `preventScroll` and the text cursor kept in a text box. `show()` still sets the scroll on entering a screen (top, or New game's remembered spot).
+  - Screens given the helper: Home, New game, Game settings, Preferences (newgame.js); Lineup (lineup.js); Learn to play and the chapter screen (primer.js); Unit data, Rules and Opponent (datasheets.js); the Matches view (matches.js). That is every render that replaces a view's `.scroll` element. Left without it, with the reason: the Lineup unit card (keeps its own body's scroll already, `keepScroll`), the persona sheet and the desktop unit list (their scrolling element is not replaced on a redraw, so it never jumped); the play screen (no `.scroll`; its field is §2).
+  - **Your turn opens on your front unit (§2), `board/app/zoom.js`.** `focusDue()` is true once per turn (the `App.ui.snapped` marker) when the match is in play, on the play screen, not a lesson, the side to move is human, no cover is up and no turn animation is running. `frontUnit()` picks that side's living unit with the furthest row toward the enemy flag from the field's own coordinates (`geo`), ties to fewer hexes to the enemy flag, then the lower unit id (`uid` in string order). `turnFocus()` waits for anything still playing on the field, then centres that unit's hex in the visible field (`fieldscroll`'s client area, as `revealHex` measures it), clamped at the edges, at the current zoom. Under one hex's height and width away: no move. Motion: a 450 ms ease-in-out slide on animation frames; at once under reduced motion.
+  - **The player wins.** A touch, pointer press or wheel on the field stops the slide; so does any other scroll, any reveal (`revealHex`, `revealAbove`, `revealPair` now stop it first), and the player selecting, arming or opening anything. If the player has already done so when the slide is due, it doesn't start.
+  - **Hook points:** all in the play screen's `render()` (taps.js), where `hotSeatSnap()` ran: the bot's turn end (its End lands only after its last animation, or at once under Skip, and `act()` redraws); hot seat after the turn animation (there is no cover between play turns; the start cover is respected); play start when a human moves first (it replaces the opening `scrollTo`, so decision D's view never shows first: no fight); a saved match reopened with Continue (`resetUi()` clears the marker; the Continue `scrollTo` is replaced the same way). Bot-against-bot (watch links) never has a human to move; lessons are skipped by `App.lesson`; deployment by the phase.
+  - `hotSeatSnap()` and `snapDue()` are gone (replaced); `scrollToEnd()` stays for deployment.
 - **Anything beyond the brief, and why:**
+  - `test_hotseat.js`: its tag check tapped "the first North unit that can act", assuming the old snap put it on screen. It now taps one that is in view. No check removed or loosened.
+  - The slide also ends a reveal's smooth scroll still running when it starts (the bot's last action under Skip), so the two never fight.
 - **Checks run and results (paste regression hashes):**
+  - Board checks (`node tools/run-tests.js --level quick --job board`), session run: main 14 of 14 passed; this branch 16 of 16 passed (the two new ones included). Rules, brains, slow and invariant jobs not run here: no game file changed (`engine.js`, `bot.js`, `brain.js`, `data.js`, `fields.js`, `watch.js`, `tests/rng.js` and the lab's `play.js`, `order.js`, `plan.js` are identical to `main`); GitHub's checks run them.
+  - New checks fail on `main`, pass here: `test_keepscroll.js` main 5 of 11 fail (Lineup 13v13 at 241 px → 0 after a −; New game 917 → 0; Game settings 645 → 0; focus lost), branch 11 of 11 pass. `test_turnview.js` main 7 of 13 fail (for example "reopened on North's turn: N-LA at F15: scroll 0, centre 713"), branch 13 of 13 pass (the lesson check passes on both, as it should).
+  - `sims/screens/compare.js` against `main` (same unstamped `version.js` on both): 42 of 52 shots identical; the 10 that differ are all phone play screens, where the slide moves the field. With the slide switched off in a scratch copy: 51 of 52 identical; the one left is the hot-seat Flip view (the old flag-end snap, replaced). See F056-1.
+  - Replay hashes (`regress_engine.js <board> 2 all`, every rule set and brain): HASHES
 - **Baseline table (rule changes only):** n/a
 - **Bot minimum (met / not met, with numbers):** n/a
-- **Primer (lessons added or changed, or none):**
+- **Primer (lessons added or changed, or none):** none; lessons keep their own framing (checked in `test_turnview.js`: no slide at a lesson's turn change).
 - **Settings review (brain builds only):** n/a
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - In the scripted screen comparison the phone play states now show the field slid to North's front unit (F056-1).
+  - "Lower unit id" is read as the unit's `uid` in string order (`N-HA` before `N-LA`). Only matters for two units on the same row at the same distance from the enemy flag.
+- **Flags closed / opened:** none closed; opened F056-1 (ASK).
+- **Pull request:** #168, branch `claude/magical-cori-5b7qda` (started from `brief/056-screen-position`, `main` merged in, Brief 053 included).
