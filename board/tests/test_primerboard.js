@@ -1,18 +1,21 @@
 // @test job=board quick=yes release=yes night=no browser
-// The primer on the board (Brief 046, Approved UI v12), in a headless browser at 393 × 665 and 1440 × 900:
+// The primer on the board (Brief 046, Approved UI v12; Brief 053, v14), in a headless browser at 393 × 665 and 1440 × 900:
 // - Home → Learn to play → Chapter 1 → every lesson played to done by tapping, as a player would (the moves come from
 //   the lesson's own solution, found by primer.js's search), and the Attack lesson missed once via End turn → Try again;
 // - progress survives a reload, and Replay from a finished row works;
 // - untaught actions are dimmed and do nothing when tapped;
 // - no match record, Matches entry or live match is written, and a match in progress survives a lesson untouched;
-// - Learn to play sits under New game (under Continue match and New game when a match is in progress).
+// - Learn to play sits under New game (under Continue match and New game when a match is in progress);
+// - Brief 053: lessons 4 to 10 played to done by taps (brace, warm-up, fire, pull and End turn included), the opponent's
+//   scripted turn played on screen (the card stays up, no "scheming" line, no turn line), lesson 8 across both turns,
+//   lessons 5, 6, 7 and 10 missed once each and retried, and every lesson's title line on one line at 360 px.
 // node tests/test_primerboard.js   (needs Playwright with Chromium, as sims/lab/board_check.js does)
 "use strict";
 const path = require("path");
 const { chromium } = require("playwright");
 const boardDir = path.resolve(process.argv[2] || path.join(__dirname, ".."));
 let fails = 0, n = 0;
-const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
+const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } else if (process.env.PRIMER_VERBOSE) console.log("ok:", m); };
 
 (async () => {
   const browser = await chromium.launch();
@@ -48,17 +51,46 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
 
     const ids = await page.evaluate(() => window.GGPrimer.lessonsOf(window.GGPrimer.chapters()[0].id).map((l) => l.id));
     /** Play the lesson open on screen by tapping, along its own solution. */
-    const playSolution = async () => {
-      const path2 = await page.evaluate(() => { const G = window.GGApp, P = window.GGPrimer, L = G.App.lesson; const b = P.build(P.lessonById(L.id), G.App.st.rs); return P.search(b).path; });
+    const hexOf = (uid) => page.evaluate((u) => window.GGApp.E.unitByUid(window.GGApp.App.st, u).hex, uid);
+    const tapHex = async (hx) => { await page.evaluate((x) => { const g = document.querySelector(`#board .cell[data-hex="${x}"]`); g.scrollIntoView({ block: "center" }); }, hx); await page.click(`#board .cell[data-hex="${hx}"]`, { force: true }); await page.waitForTimeout(60); };
+    /** End turn as a player does (End turn, then Confirm); then, if the opponent plays, wait for its turn to finish. */
+    const endTurn = async () => {
+      await page.click('#actions [data-act="end"]'); await page.click('#actions [data-act="end"]'); await page.waitForTimeout(80);
+      await page.waitForFunction(() => { const L = window.GGApp.App.lesson; return !L || L.state !== "opponent"; }, null, { timeout: 20000 });
+      await page.waitForTimeout(120);
+    };
+    /** Play actions on screen by tapping, as a player would. */
+    const tapActions = async (path2) => {
       for (const a of path2) {
-        const hexOf = (uid) => page.evaluate((u) => window.GGApp.E.unitByUid(window.GGApp.App.st, u).hex, uid);
-        const tapHex = async (hx) => { await page.evaluate((x) => { const g = document.querySelector(`#board .cell[data-hex="${x}"]`); g.scrollIntoView({ block: "center" }); }, hx); await page.click(`#board .cell[data-hex="${hx}"]`, { force: true }); await page.waitForTimeout(60); };
+        if (a.type === "end") { await endTurn(); continue; }
         const sel = await page.evaluate(() => window.GGApp.App.ui.sel);
         if (sel !== a.uid) await tapHex(await hexOf(a.uid));
         if (a.type === "move") { await tapHex(a.to); if (await page.evaluate(() => !!window.GGApp.App.ui.ghost)) await tapHex(a.to); }
         else if (a.type === "attack") { await page.click('#actions [data-act="arm-attack"]'); await page.waitForTimeout(60); if (!(await page.$('#actions [data-act="attack-confirm"]'))) await tapHex(await hexOf(a.target)); await page.click('#actions [data-act="attack-confirm"]'); }
+        else if (a.type === "brace") await page.click('#actions [data-act="brace"]');
+        else if (a.type === "warmup") await page.click('#actions [data-act="special"]');
+        else if (a.type === "special") {
+          await page.click('#actions [data-act="special"]'); await page.waitForTimeout(60);
+          if (!(await page.$('[data-act="special-confirm"]'))) { await page.click('#actions [data-act="sp-big"]'); await page.waitForTimeout(60); await tapHex(await hexOf(a.target)); }
+          await page.click('[data-act="special-confirm"]');
+        } else if (a.type === "pull") {
+          await tapHex(await page.evaluate(() => { const G = window.GGApp, L = G.App.lesson; return G.E.fieldOf(G.App.st).FLAG[L.built.side === "N" ? "S" : "N"]; }));
+          await page.click('[data-act="pull-confirm"]');
+        }
         await page.waitForTimeout(80);
       }
+    };
+    const playSolution = async () => {
+      const path2 = await page.evaluate(() => { const G = window.GGApp, P = window.GGPrimer, L = G.App.lesson; const b = P.build(P.lessonById(L.id), G.App.st.rs); return P.search(b).path; });
+      await tapActions(path2);
+    };
+    /** A way to miss the lesson open on screen, for the lessons the brief names (§ Checks): what the player does, and
+        the missed sheet's title it must bring. */
+    const MISS = {
+      "ch1.command": { how: "End turn at once", title: "Out of Command", acts: () => [{ type: "end" }] },
+      "ch1.brace": { how: "attack instead of bracing", title: "Removed", acts: (r, m) => [{ type: "move", uid: r.you, to: m.hold[0] }, { type: "attack", uid: r.you, target: r.foe }, { type: "end" }] },
+      "ch1.block": { how: "End turn without moving", title: "It got through", acts: () => [{ type: "end" }] },
+      "ch1.hold": { how: "End turn at once", title: "Flag down", acts: () => [{ type: "end" }] }
     };
     for (let i = 0; i < ids.length; i++) {
       const id = ids[i];
@@ -78,13 +110,14 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
         const L = window.GGApp.App.lesson, t = window.GGPrimer.lessonById(L.id).teaches;
         return { teaches: t, buttons: [...document.querySelectorAll("#actions button[data-act]")].map((b) => ({ act: b.dataset.act, dim: b.classList.contains("lsn-dim"), disabled: b.disabled })) };
       });
-      const brace = dim.buttons.find((b) => b.act === "brace"), end = dim.buttons.find((b) => b.act === "end"), undo = dim.buttons.find((b) => b.act === "undo");
-      ok(brace && brace.dim && brace.disabled, `${tag}: ${id}: Brace (untaught) is dimmed and disabled`);
+      const untaught = ["brace", "special"].find((x) => !dim.teaches.includes(x));
+      const brace = dim.buttons.find((b) => b.act === untaught), end = dim.buttons.find((b) => b.act === "end"), undo = dim.buttons.find((b) => b.act === "undo");
+      ok(brace && brace.dim && brace.disabled, `${tag}: ${id}: ${untaught} (untaught) is dimmed and disabled`);
       ok(end && !end.dim, `${tag}: ${id}: End turn is never dimmed`);
       ok(undo && !undo.dim, `${tag}: ${id}: Undo is never dimmed (F046-3)`);
       if (!dim.teaches.includes("attack")) { const att = dim.buttons.find((b) => b.act === "arm-attack"); ok(att && att.dim, `${tag}: ${id}: Attack (untaught) is dimmed`); }
       const before = await page.evaluate(() => window.GGApp.App.st.actions.length);
-      await page.click('#actions [data-act="brace"]', { force: true }).catch(() => {});
+      await page.click(`#actions [data-act="${untaught}"]`, { force: true }).catch(() => {});
       ok(await page.evaluate((b) => window.GGApp.App.st.actions.length === b, before), `${tag}: ${id}: tapping a dimmed action does nothing`);
       // The Attack lesson: missed once through End turn, then Try again.
       if (dim.teaches.includes("attack") && i === 1) {
@@ -134,9 +167,28 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
         await page.click('#lsnsheet [data-act="lsn-retry"]'); await page.waitForTimeout(150);
         ok(await page.evaluate(() => window.GGApp.App.st.actions.length === 0 && window.GGApp.App.lesson.state === "play"), `${tag}: ${id}: Try again starts over`);
       }
+      // Brief 053: missed once, then Try again (lessons 5, 6, 7 and 10).
+      if (MISS[id]) {
+        const acts = await page.evaluate(() => { const L = window.GGApp.App.lesson; return { r: L.built.roles, m: L.built.marks }; });
+        const opp = await page.evaluate(() => window.GGPrimer.opponentActs(window.GGPrimer.lessonById(window.GGApp.App.lesson.id)));
+        const seq = MISS[id].acts(acts.r, acts.m);
+        if (opp) {   // watch the opponent's turn on screen: the card stays up, no "scheming", no turn line
+          await tapActions(seq.slice(0, -1));
+          await page.click('#actions [data-act="end"]'); await page.click('#actions [data-act="end"]'); await page.waitForTimeout(60);
+          const mid = await page.evaluate(() => ({ state: window.GGApp.App.lesson.state, card: !document.getElementById("lsncard").hidden, bar: document.getElementById("unitbar").textContent, line: document.getElementById("turnline").hidden }));
+          ok(mid.state === "opponent" && mid.card && !/scheming/i.test(mid.bar) && mid.line, `${tag}: ${id}: the opponent's turn: the card stays up, no "scheming", no turn line (${mid.state}; "${mid.bar.trim().slice(0, 40)}")`);
+          await page.waitForFunction(() => window.GGApp.App.lesson.state !== "opponent", null, { timeout: 20000 }); await page.waitForTimeout(150);
+        } else await tapActions(seq);
+        const txt = (await page.textContent("#lsnsheet").catch(() => "")).replace(/\s+/g, " ").trim();
+        ok(await page.isVisible("#lsnsheet") && txt.includes(MISS[id].title) && /not quite/i.test(txt), `${tag}: ${id}: ${MISS[id].how}: missed, "${txt.slice(0, 110)}"`);
+        await page.click('#lsnsheet [data-act="lsn-retry"]'); await page.waitForTimeout(150);
+        ok(await page.evaluate(() => window.GGApp.App.st.actions.length === 0 && window.GGApp.App.lesson.state === "play" && window.GGApp.App.st.turn === 1), `${tag}: ${id}: Try again starts over`);
+      }
+      const turns = await page.evaluate(() => window.GGPrimer.turnsOf(window.GGPrimer.lessonById(window.GGApp.App.lesson.id)));
       await playSolution();
       await page.waitForTimeout(150);
-      ok(await page.isVisible("#lsnsheet") && /Lesson complete/i.test(await page.textContent("#lsnsheet")), `${tag}: ${id}: the goal met: the lesson-done sheet ("Lesson complete"), without End turn`);
+      if (turns > 1) ok(await page.evaluate(() => window.GGApp.App.st.turn === 2 && window.GGApp.App.st.actions.some((a) => a.type === "end")), `${tag}: ${id}: played across both turns`);
+      ok(await page.isVisible("#lsnsheet") && /Lesson complete/i.test(await page.textContent("#lsnsheet")), `${tag}: ${id}: the goal met: the lesson-done sheet ("Lesson complete")`);
       const last = i === ids.length - 1;
       const nextBtn = await page.$('#lsnsheet [data-act="lsn-next"]');
       ok(last ? !nextBtn : !!nextBtn, `${tag}: ${id}: ${last ? "after the last lesson, no Next (All lessons instead)" : "Next: the next lesson"}`);
@@ -178,6 +230,25 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
     await page.click('#lsnsheet [data-act="lsn-all"]'); await page.click("#view-chapter .backbar [data-act=go]"); await page.click("#view-learn .backbar [data-act=go]");
     ok(await page.isVisible('[data-act="continue"]') && (await page.evaluate(() => localStorage.getItem("gg.live"))) === live0, `${tag}: the match in progress is untouched by a lesson`);
     ok(errors.length === 0, `${tag}: no page errors (${errors.join("; ")})`);
+    await ctx.close();
+  }
+  // Brief 053 §E.1, §G.4: every lesson's card title fits on one line at 360 px, read as the longest it can be in chapter 1
+  // ("Lesson 13 of 13 · <name>"), with no ellipsis needed.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 360, height: 640 } });
+    const page = await ctx.newPage();
+    await page.goto("file://" + path.join(boardDir, "index.html"));
+    await page.waitForFunction(() => window.GGApp && window.GGPrimer && document.querySelector('[data-act="go-learn"]'));
+    const ids = await page.evaluate(() => window.GGPrimer.PRIMER.lessons.map((l) => l.id));
+    await page.evaluate((id) => window.GGApp.startLesson(id), ids[0]); await page.waitForTimeout(200);
+    const fits = await page.evaluate(() => window.GGPrimer.PRIMER.lessons.map((l) => {
+      const k = document.querySelector("#lsncard .lc-k"); k.textContent = `Lesson 13 of 13 · ${l.name}`;
+      const cs = getComputedStyle(k);
+      const rg = document.createRange(); rg.selectNodeContents(k);
+      const w = Math.ceil(rg.getBoundingClientRect().width);   // the text's own width, not its box's
+      return { name: l.name, fits: w <= k.clientWidth && k.scrollWidth <= k.clientWidth, oneLine: cs.whiteSpace === "nowrap" && k.getBoundingClientRect().height <= parseFloat(cs.lineHeight) + 1, w, room: k.clientWidth };
+    }));
+    for (const f of fits) ok(f.fits && f.oneLine, `360 px: "Lesson 13 of 13 · ${f.name}" fits on one line (${f.w} of ${f.room} px)`);
     await ctx.close();
   }
   await browser.close();

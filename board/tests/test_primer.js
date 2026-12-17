@@ -1,10 +1,13 @@
 // @test job=board quick=yes release=yes night=no
-// The every-lesson check (Brief 046): every lesson in board/primer/lessons.js, on every rule set the game ships (the
-// presets), builds as a real match, fills its text, can be won within the turn (a search of the player's taught actions,
-// at most 8 actions and 20,000 positions), isn't won before the first action, and its must-fail variant can't be won.
-// A failure names the lesson and the rule set: "ch1.support on v3.12: must-fail solvable".
+// The every-lesson check (Brief 046; Brief 053): every lesson in board/primer/lessons.js, on every rule set the game ships
+// (the presets), builds as a real match, fills its text, can be won (a search of the player's taught actions, at most 8
+// actions and 20,000 positions a turn, with the opponent's scripted turn played after End turn and both turns of a
+// two-turn lesson), isn't won before the first action or by ending the turn at once, and its must-fail variant can't be
+// won. A failure names the lesson and the rule set: "ch1.support on v3.12: must-fail solvable". A lesson whose `needs`
+// a rule set lacks is reported as not applicable there (F053-1); every lesson applies to the newest preset.
 // Also: steady dice (attack, pull and special, d6 and 2d6), the text filler, the search's own verdicts, progress by id,
-// and the acceptance test (the build-once promise): the newest rule set with changed numbers, no edit to lessons.js.
+// the acceptance test (the build-once promise): the newest rule set with changed numbers, no edit to lessons.js; and
+// (Brief 053) the opponent's turn, the new goals, two-turn lessons, the new HP rules and the shared ability text.
 // node tests/test_primer.js            (no browser)
 "use strict";
 const fs = require("fs"), path = require("path");
@@ -24,10 +27,11 @@ const SKIPPED = {};   // id → reason; none today
 console.log(`Every lesson on every rule set the game ships (${PRIMER.lessons.length} lessons: ${PRIMER.lessons.map((l) => l.id).join(", ")})`);
 for (const rs of SHIPPED) {
   if (SKIPPED[rs.id]) { console.log(`  ${rs.id}: skipped (${SKIPPED[rs.id]})`); continue; }
-  const f = P.checkAll(rs);
+  const f = P.checkAll(rs), na = PRIMER.lessons.filter((l) => !P.applies(l, rs)).map((l) => `${l.id} (needs ${l.needs.filter((k) => !(rs.switches && rs.switches[k])).join(", ")})`);
   for (const line of f) ok(false, line);
-  console.log(`  ${rs.id}: ${f.length ? f.length + " problem(s)" : "all lessons ok"}`);
+  console.log(`  ${rs.id}: ${f.length ? f.length + " problem(s)" : "all lessons ok"}${na.length ? "; not applicable: " + na.join(", ") : ""}`);
 }
+ok(PRIMER.lessons.every((l) => P.applies(l, newest)), `every lesson applies to the newest preset ${newest.id} (lessons run on it)`);
 
 // ---------- 2. The lessons are data ----------
 {
@@ -36,7 +40,8 @@ for (const rs of SHIPPED) {
   for (const l of PRIMER.lessons) {
     for (const k of ["id", "chapter", "name", "subject", "teaches", "setup", "goal", "text", "done", "missed"]) ok(l[k] !== undefined, `${l.id}: has ${k}`);
     ok(PRIMER.chapters.some((c) => c.id === l.chapter), `${l.id}: its chapter exists`);
-    ok(["reach", "removed"].includes(l.goal.type), `${l.id}: goal type is one this build knows`);
+    ok(P.GOAL_TYPES.includes(l.goal.type), `${l.id}: goal type is one this build knows`);
+    ok((l.needs || []).every((k) => Object.prototype.hasOwnProperty.call(newest.switches, k)), `${l.id}: needs only switches the rule sets have`);
   }
   // No lesson-specific code anywhere else: no lesson id appears in the runner or the screen code.
   const files = [path.join(__dirname, "../primer/primer.js")].concat(fs.readdirSync(path.join(__dirname, "../app")).map((f) => path.join(__dirname, "../app", f)));
@@ -169,10 +174,19 @@ for (const rs of SHIPPED) {
 // ---------- 8. Acceptance test: the build-once promise ----------
 {
   console.log(`Acceptance test on copies of ${newest.id} (no edit to lessons.js):`);
-  const probe = "{card:HM.str}|{heavyHexCost}|{stamina}|{supportBonus}|{heavyMoveCap}|{command}";
+  const probe = "{card:HM.str}|{heavyHexCost}|{stamina}|{supportBonus}|{heavyMoveCap}|{command}|{game:braceReduction}";
   const baseB = P.build(PRIMER.lessons[0], newest), baseProbe = P.fill(probe, newest, baseB.st).text;
-  const dummyHp = (rs, id) => { const l = PRIMER.lessons.find((x) => x.id === id); const b = P.build(l, rs); return E.unitByUid(b.st, b.roles.dummy).hp; };
-  const removedIds = PRIMER.lessons.filter((l) => l.setup.units.some((u) => u.hp && u.hp.normalHitFrom)).map((l) => l.id);
+  // The HP every HP rule gives, by lesson and role.
+  const hpRules = PRIMER.lessons.flatMap((l) => l.setup.units.filter((u) => u.hp).map((u) => ({ id: l.id, role: u.role })));
+  const hpOf = (rs, x) => { const l = P.lessonById(x.id), b = P.build(l, rs); return E.unitByUid(b.st, b.roles[x.role]).hp; };
+  const hpLine = (rs) => hpRules.map((x) => `${x.id} ${x.role} ${E.fmt(hpOf(newest, x))} → ${E.fmt(hpOf(rs, x))}`).join(", ");
+  // F053-2: lessons 4 (Stamina) and 5 (Command) are set up so the plan spends exactly all of that number: their
+  // must-fail ("one less: impossible") is what proves it. A copy that gives more of it (more Stamina, cheaper steps)
+  // leaves room to spare, and the check rightly says so. Those failures, and only those, are expected here.
+  const EXPECTED = {
+    "Heavy hex cost halved": ["ch1.stamina on ${rs}: must-fail solvable", "ch1.command on ${rs}: must-fail solvable"],
+    "Stamina +1": ["ch1.stamina on ${rs}: must-fail solvable"]
+  };
   const variants = [
     ["Heavy Melee strength +2", (rs) => { rs.cards.HM.str += 2; }, 0],
     ["Heavy hex cost halved", (rs) => { rs.cards.HM.hexCost /= 2; }, 1],
@@ -181,19 +195,145 @@ for (const rs of SHIPPED) {
   ];
   for (const [name, change, slot] of variants) {
     const rs = clone(newest); rs.id = newest.id + " (" + name + ")"; change(rs);
-    const f = P.checkAll(rs);
+    const f = P.checkAll(rs), want = (EXPECTED[name] || []).map((x) => x.replace("${rs}", rs.id));
     const p = P.fill(probe, rs, P.build(PRIMER.lessons[0], rs).st).text;
     const moved = p.split("|")[slot] !== baseProbe.split("|")[slot];
-    const hps = removedIds.map((id) => `${id} dummy HP ${E.fmt(dummyHp(newest, id))} → ${E.fmt(dummyHp(rs, id))}`).join(", ");
-    console.log(`  ${name}: ${f.length ? f.join("; ") : "every lesson builds, is solvable, not trivial; must-fail still fails"}; card numbers ${baseProbe} → ${p}; ${hps}`);
-    ok(!f.length, `acceptance, ${name}: every lesson still works (${f.join("; ")})`);
+    console.log(`  ${name}: ${f.length ? f.join("; ") : "every lesson builds, is solvable, not trivial; must-fail still fails"}; card numbers ${baseProbe} → ${p}; HP ${hpLine(rs)}`);
+    ok(JSON.stringify(f) === JSON.stringify(want), `acceptance, ${name}: every lesson still works${want.length ? " but the expected " + want.join("; ") : ""} (${f.join("; ") || "no failure"})`);
     ok(moved, `acceptance, ${name}: the card number changes to match`);
-    if (slot === 0 || slot === 3) ok(removedIds.some((id) => dummyHp(rs, id) !== dummyHp(newest, id)), `acceptance, ${name}: the dummy's HP follows the rule set`);
+    if (slot === 0 || slot === 3) ok(hpRules.some((x) => hpOf(rs, x) !== hpOf(newest, x)), `acceptance, ${name}: the lessons' HP follows the rule set`);
   }
   const zero = clone(newest); zero.id = newest.id + " (support bonus 0)"; zero.game.supportBonus = 0;
   const fz = P.checkAll(zero);
   console.log(`  support bonus 0: ${fz.length ? fz.join("; ") : "no failure (wrong!)"}`);
   ok(fz.some((x) => x.startsWith("ch1.support on ")), "acceptance: support bonus 0 makes the check fail, naming ch1.support");
+  // Brief 053 §G.3: brace reduction 0 must fail the check, naming ch1.brace (a braced unit would take the whole hit).
+  const nob = clone(newest); nob.id = newest.id + " (brace reduction 0)"; nob.game.braceReduction = 0;
+  const fb = P.checkAll(nob);
+  console.log(`  brace reduction 0: ${fb.length ? fb.join("; ") : "no failure (wrong!)"}`);
+  ok(fb.length > 0 && fb.every((x) => x.startsWith("ch1.brace on ")), "acceptance: brace reduction 0 makes the check fail, naming ch1.brace (and nothing else)");
+}
+
+// ---------- 9. Brief 053: the lessons' own rules, on the newest rule set ----------
+{
+  const L = (id) => P.lessonById(id), B = (id) => P.build(L(id), newest);
+  const U = (b, st, role) => E.unitByUid(st, b.roles[role]);
+  const play = (b, acts) => { const st = E.cloneLite(b.st); let r = null; for (const a of acts) { if (a.type === "end") { r = P.endTurn(b, st); if (r !== "next") break; } else { E.apply(st, a); r = P.decided(b, st, a); if (r) break; } } return { st, r }; };
+  const step = (b, role, to) => ({ type: "move", uid: b.roles[role], to });
+  const hexOf = (b, mark) => b.marks[mark][0];
+  console.log("Brief 053 lessons on " + newest.id + ":");
+
+  // §F: each lesson's mustFail is the brief's.
+  const MF = { "ch1.stamina": { stamina: -1 }, "ch1.command": { command: -1 }, "ch1.brace": { withoutTeach: ["brace"] }, "ch1.block": { without: ["you"] },
+    "ch1.special": { withoutTeach: ["special"] }, "ch1.flag": undefined, "ch1.hold": { withoutTeach: ["move"] } };
+  for (const id in MF) ok(JSON.stringify(L(id).mustFail) === JSON.stringify(MF[id]), `${id}: mustFail as the brief (${JSON.stringify(L(id).mustFail)})`);
+
+  // Lesson 4: one normal hit from two ahead; the plan spends exactly all Stamina.
+  { const b = B("ch1.stamina"), hp = U(b, b.st, "foe").hp, hit = P.normalHit(L("ch1.stamina"), newest, "you", "foe", { you: "beside" });
+    const sol = P.search(b), spent = (() => { const st = E.cloneLite(b.st); for (const a of sol.path) E.apply(st, a); return newest.game.stamina - U(b, st, "you").stam; })();
+    console.log(`  ch1.stamina: foe HP ${E.fmt(hp)} = one normal hit; the plan (${sol.path.map((a) => a.type).join(", ")}) spends ${E.fmt(spent)} of ${E.fmt(newest.game.stamina)} Stamina`);
+    ok(hp === hit && spent === newest.game.stamina, "ch1.stamina: foe HP is one normal hit, and the plan spends every point of Stamina"); }
+
+  // Lesson 5: the most this turn; one Command less deals less.
+  { const b = B("ch1.command"), hp = U(b, b.st, "foe").hp, v = P.variant(L("ch1.command"), newest);
+    const t = U(v, v.st, "foe"); t.hp = 1e6; const less = P.mostDamage(v, t.uid);
+    const sol = P.search(b), attackers = new Set(sol.path.filter((a) => a.type === "attack").map((a) => a.uid));
+    console.log(`  ch1.command: foe HP ${E.fmt(hp)} = the most four units deal with ${E.fmt(b.st.cmd)} Command (the design chat estimated 34); with ${E.fmt(v.st.cmd)} Command the most is ${E.fmt(less.damage)}; the plan: ${sol.path.map((a) => a.type + (a.to ? " " + a.to : "")).join(", ")}`);
+    ok(less.status === "ok" && less.damage < hp, "ch1.command: one Command less deals less than the foe's HP");
+    ok(attackers.size === 4, "ch1.command: the plan attacks with all four units");
+    const spent = (() => { const st = E.cloneLite(b.st); for (const a of sol.path) E.apply(st, a); return b.st.cmd - st.cmd; })();
+    ok(spent === b.st.cmd, `ch1.command: the plan spends all ${E.fmt(b.st.cmd)} Command (${E.fmt(spent)})`); }
+
+  // Lesson 6: brace on the hex; the opponent attacks; no Parry anywhere (the spear unit's brace is Set Spear).
+  { const b = B("ch1.brace"), you = b.roles.you, hold = hexOf(b, "hold"), hp0 = U(b, b.st, "you").hp;
+    ok(E.card(b.st, U(b, b.st, "you")).brace !== "parry", "ch1.brace: your unit's brace is not Parry");
+    const done = play(b, [step(b, "you", hold), { type: "brace", uid: you }, { type: "end" }]);
+    const left = U(b, done.st, "you").hp, logText = done.st.log.map((x) => x.text).join(" | ");
+    console.log(`  ch1.brace: your unit HP ${E.fmt(hp0)} (one normal hit from the foe); braced on ${hold} it is hit and keeps ${E.fmt(left)} HP`);
+    ok(done.r === "done" && Math.abs(left - newest.game.braceReduction) < 1e-9, `ch1.brace: braced, the hit takes ${E.fmt(newest.game.braceReduction)} less and the hex is held`);
+    ok(!/parr/i.test(logText), `ch1.brace: no Parry fires (${logText.slice(0, 80)}…)`);
+    const hit = play(b, [step(b, "you", hold), { type: "attack", uid: you, target: b.roles.foe }, { type: "end" }]);
+    ok(hit.r === "missed" && P.missedWhy(b, hit.st) === "removed", "ch1.brace: attacking instead of bracing: removed by the opponent's hit, missed (Removed)");
+    const away = play(b, [{ type: "brace", uid: you }, { type: "end" }]);
+    ok(away.r === "missed" && P.missedWhy(b, away.st) === "turn" && U(b, away.st, "you").hp === hp0, "ch1.brace: bracing off the hex: the opponent can't reach, missed (Not on the hex)");
+    const tx = P.lessonText(L("ch1.brace"), newest, b.st);
+    ok(tx.removed && tx.removed.title === "Removed" && tx.missed.title === "Not on the hex", "ch1.brace: two missed lines, chosen by what happened"); }
+
+  // Lesson 7: ending at once lets it through; only a stop beside your unit works.
+  { const b = B("ch1.block"), you = b.roles.you, G = E.fieldOf(b.st);
+    const none = play(b, [{ type: "end" }]);
+    ok(none.r === "missed" && b.marks.flagSide.includes(U(b, none.st, "foe").hex), `ch1.block: ending the turn at once: it reaches ${U(b, none.st, "foe").hex}, next to your flag`);
+    const ends = [null].concat(Object.keys(E.options(b.st, you).moves));
+    const won = [];
+    for (const h of ends) { const r = play(b, (h ? [step(b, "you", h)] : []).concat([{ type: "end" }])); if (r.r === "done") won.push({ at: h || U(b, b.st, "you").hex, foe: U(b, r.st, "foe").hex, beside: G.dist(U(b, r.st, "foe").hex, U(b, r.st, "you").hex) === 1 }); }
+    const detours = won.filter((w) => !w.beside);
+    console.log(`  ch1.block: ${won.length} of ${ends.length} ways to end the turn (stay, or one move) keep it out (the design chat found 5 of 32): ${won.map((w) => `${w.at} (opponent ${w.beside ? "stopped beside it on" : "detours, out of Stamina on"} ${w.foe})`).join(", ")}`);
+    ok(won.length > 0 && won.length < ends.length && won.filter((w) => w.beside).length > 0, "ch1.block: some ways work, most by stopping the opponent next to your unit");
+    // F053-3: standing next to your own flag (one way) also works, by making it detour until its Stamina runs out. Kept
+    // visible here so a change is noticed. The done line was reworded to fit both wins (the Editor's ruling on F053-3).
+    ok(detours.length <= 1, `ch1.block: at most the one known detour win (F053-3): ${detours.map((w) => w.at).join(", ") || "none"}`);
+    ok(!/stepped next to yours/.test(P.lessonText(L("ch1.block"), newest).done.line), "ch1.block: the done line doesn't claim the opponent stopped beside your unit (F053-3: the detour win stops nowhere near it)");
+    // walkTo never moves away: an opponent already on the mark stays.
+    const st = E.cloneLite(b.st); E.apply(st, { type: "end" }); U(b, st, "foe").hex = b.marks.flagSide[0];
+    ok(P.opponentStep(b, st, 0) === null, "ch1.block: an opponent already on the mark doesn't move"); }
+
+  // Lesson 8: two turns; the special warms up on the first and fires on the second.
+  { const b = B("ch1.special"), you = b.roles.you, from = hexOf(b, "from");
+    const hps = ["middle", "left", "right"].map((r) => U(b, b.st, r).hp), sp = P.specialOn(L("ch1.special"), newest, "you", "middle", "middle", { you: "from" });
+    console.log(`  ch1.special: the three opponent units have HP ${hps.map(E.fmt).join(", ")} = what {special:HM} (${P.fill("{special:HM}", newest).text}) does from ${from} centred on the middle one`);
+    ok(hps.every((h) => h === sp), "ch1.special: each HP is the special's hit on it");
+    const s1 = E.cloneLite(b.st); E.apply(s1, step(b, "you", from));
+    ok(!P.moves(b, s1).some((a) => a.type === "special") && P.moves(b, s1).some((a) => a.type === "warmup"), "ch1.special: on the first turn it can only warm up");
+    E.apply(s1, { type: "warmup", uid: you });
+    const r1 = P.endTurn(b, s1);
+    ok(r1 === "next" && s1.toMove === b.side && s1.turn === 2 && s1.cmd === E.commandFor(s1, b.side, "full") && U(b, s1, "you").stam === newest.game.stamina && U(b, s1, "you").sp === "charged",
+      `ch1.special: End turn passes to the player's next turn, Stamina and Command back, the special ready (${r1}, turn ${s1.turn}, Command ${E.fmt(s1.cmd)}, Stamina ${E.fmt(U(b, s1, "you").stam)})`);
+    ok(["middle", "left", "right"].every((r) => U(b, s1, r).hex === U(b, b.st, r).hex), "ch1.special: the opponent's units held still (opponent hold)");
+    const fire = { type: "special", uid: you, target: b.roles.middle }; E.apply(s1, fire);
+    ok(P.decided(b, s1, fire) === "done", "ch1.special: fired on the second turn, it removes all three");
+    const noWarm = play(b, [step(b, "you", from), { type: "end" }, { type: "end" }]);
+    ok(noWarm.r === "missed", "ch1.special: no warm-up on the first turn: missed after the second"); }
+
+  // Lesson 9: a pull brings the flag down; the engine ends the match and the lesson is done.
+  { const b = B("ch1.flag"), sol = P.search(b), r = play(b, sol.path);
+    ok(r.r === "done" && r.st.phase === "over" && E.flagLeft(r.st, "N") <= 1e-9, `ch1.flag: the pull fells the flag and the match ends (${r.st.result && r.st.result.how})`); }
+
+  // Lesson 10: the opponent pulls if it can; on your flag it can't, and attacks.
+  { const b = B("ch1.hold"), you = b.roles.you, G = E.fieldOf(b.st), flag = G.FLAG[b.side];
+    const none = play(b, [{ type: "end" }]);
+    ok(none.r === "missed" && E.flagLeft(none.st, b.side) <= 1e-9, "ch1.hold: ending at once: the opponent pulls the flag down");
+    const on = E.cloneLite(b.st); E.apply(on, step(b, "you", flag)); E.apply(on, { type: "end" });
+    const acts = P.playOpponent(b, on);
+    ok(acts.length === 1 && acts[0].type === "attack" && P.final(b, on) === "done" && on.pole[b.side] > 0, `ch1.hold: on the flag, the opponent attacks instead and the flag stands with the hit shared (flag HP ${E.fmt(E.flagLeft(on, b.side))})`);
+    const beside = Object.keys(E.options(b.st, you).moves).find((h) => G.dist(h, U(b, b.st, "foe").hex) === 1 && h !== flag);
+    if (beside) { const st = E.cloneLite(b.st); E.apply(st, step(b, "you", beside)); E.apply(st, { type: "end" }); const a = P.playOpponent(b, st); ok(a[0] && a[0].type === "pull", `ch1.hold: next to the opponent but off the flag, it still pulls first (${beside})`); } }
+
+  // "act" picks the lowest HP it can hit; ties go to set-up order.
+  { const mk = (hpA, hpB) => ({ id: "t.act", chapter: "ch1", name: "x", subject: "x", teaches: ["move"], opponent: "act",
+      setup: { units: [{ role: "a", side: "player", card: "HM", at: ["aheadLeft"] }, { role: "b", side: "player", card: "HM", at: ["aheadRight"] }, { role: "foe", side: "enemy", card: "HM", at: ["ahead"] }] },
+      goal: { type: "flagStands", side: "player" }, text: { goal: "x", why: "x" }, done: { line: "x" }, missed: { title: "x", line: "x" } });
+    for (const [ha, hb, want] of [[20, 9, "b"], [9, 20, "a"], [12, 12, "a"]]) {
+      const l = mk(), b = P.build(l, newest); U(b, b.st, "a").hp = ha; U(b, b.st, "b").hp = hb;
+      const st = E.cloneLite(b.st); E.apply(st, { type: "end" }); const a = P.playOpponent(b, st);
+      ok(a.length === 1 && a[0].target === b.roles[want], `opponent "act": HP ${ha} and ${hb}: it attacks ${want}`);
+    } }
+}
+
+// ---------- 10. Brief 053 §D: one ability text for the unit card and the lessons ----------
+{
+  const UI = require("../ui.js"), AB = require("../abilities.js");
+  for (const k in AB.SPECIAL) ok(AB.SPECIAL[k].name === E.specialName(k), `abilities.js: ${k} is named as the engine names it (${AB.SPECIAL[k].name})`);
+  let cards = 0, same = 0;
+  for (const rs of SHIPPED) for (const code in rs.cards) {
+    const c = rs.cards[code], secs = UI.cardSections(rs, code), items = [].concat(...secs.map((x) => x.items));
+    cards++;
+    const br = c.brace && AB.brace(rs, c.brace), spc = rs.switches && rs.switches.specials && c.special && AB.special(rs, c.special);
+    const okBrace = !br || items.some((x) => x.name === br.name && x.text === br.text), okSp = !spc || items.some((x) => x.name === spc.name && x.text === spc.text && x.special === c.special);
+    if (okBrace && okSp && (!c.brace || br)) same++;
+  }
+  ok(same === cards, `the unit card's brace and special text is abilities.js's, on every card of every shipped rule set (${same} of ${cards})`);
+  ok(P.fill("{special:HM}", newest).text === AB.special(newest, newest.cards.HM.special).name, `{special:HM} is the card's special name (${P.fill("{special:HM}", newest).text})`);
+  ok(P.fill("{special:HM}", D.PRESETS.find((p) => !(p.switches && p.switches.specials))).missing[0] === "special:HM", "{special:HM} is unfilled on a rule set without specials");
 }
 
 console.log(`${n - fails}/${n} primer checks passed`);
