@@ -1,4 +1,4 @@
-STATUS · updated 17 Dec 2026, 3:50 pm ET
+STATUS · updated 17 Dec 2026, 3:51 pm ET
 
 NEEDS YOU · 2
   1. Review 056 Screen position · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/168/
@@ -11,8 +11,8 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: clear · lab using 1 of 20
-  same v4.06.00 · same games as v4.05.00 (same game key) · 17 Dec
+  Queue: 1 job waiting, oldest 0 min · lab using 1 of 20
+  same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
