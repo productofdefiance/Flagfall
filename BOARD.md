@@ -1,4 +1,4 @@
-STATUS · updated 17 Dec 2026, 9:48 am ET
+STATUS · updated 17 Dec 2026, 9:58 am ET
 
 NEEDS YOU · 1
   1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 9 jobs waiting, oldest 12 min · lab using 5 of 20
+  Queue: 5 jobs waiting, oldest 22 min · lab using 5 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
@@ -34,6 +34,7 @@ BUILDS
     051 Riding
     054 Primer 3
     056 Screen position
+    057 Screen only checks
   Waiting
     055 Cavalry lab ← 051
   Merged (last 3)
