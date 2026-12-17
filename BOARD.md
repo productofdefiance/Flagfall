@@ -1,7 +1,8 @@
-STATUS · updated 17 Dec 2026, 5:23 pm ET
+STATUS · updated 17 Dec 2026, 5:37 pm ET
 
-NEEDS YOU · 1
-  1. F054-1 · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D1
+NEEDS YOU · 2
+  1. F054-2 · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast checks. sims/lab/release_files.js classify… · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D2
+  2. F054-1 · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 9 jobs waiting, oldest 84 min · lab using 5 of 20
+  Queue: 3 jobs waiting, oldest 98 min · lab using 5 of 20
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
@@ -24,6 +25,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under
 
 FLAGS (open, newest first)
+  ! F054-2 · ASK · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast checks…
   ! F054-1 · ASK · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. After the last lesson the done…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
