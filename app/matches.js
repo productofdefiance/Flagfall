@@ -4,7 +4,7 @@
   "use strict";
   const GGApp = window.GGApp;
   const { E, D, Bot, BR, Squad, V, $, esc, say, sideName, ic, toast, Store, WT, formatOf, noKeeper, toLineup, App,
-    resetUi, Anim, show, backbar, dialog, confirmBox } = GGApp;   // core.js
+    resetUi, Anim, show, backbar, dialog, confirmBox, paintView } = GGApp;   // core.js
   // ---------- Matches ----------
   const isBot = (t) => !!(App.match && App.match.opts.players && App.match.opts.players[t] && App.match.opts.players[t].type === "bot");
   const brainOf = (t) => (App.match && App.match.brains && App.match.brains[t]) || BR.DEFAULT_BRAINS.standard;
@@ -226,7 +226,7 @@
       h += `</tbody></table></div><textarea id="record-finished" class="copyarea" readonly hidden></textarea>`;
     }
     h += `</div></div></div>`;
-    el.innerHTML = h;
+    paintView(el, h);
   }
 
   Object.assign(GGApp, { isBot, brainOf, bothHuman, rand, roll, rebuild, deployTeam, nextUnplaced, beginDeploy,

@@ -4,7 +4,7 @@
   "use strict";
   const GGApp = window.GGApp;
   const { E, D, BR, Squad, V, $, esc, FXD, sideName, ic, toast, Store, WT, FORMATS, formatOf, noKeeper, App,
-    teamColor, backbar, dialog } = GGApp;   // core.js
+    teamColor, backbar, dialog, paintView } = GGApp;   // core.js
   const { bothHuman, startMatch } = GGApp;   // matches.js
   const { wide } = GGApp;   // sheets.js
   const { hexPillOn, VIEWS3 } = GGApp;   // zoom.js
@@ -32,7 +32,7 @@
   function renderHome() {
     const cont = liveSummary();
     const item = (act, icon, t, s, primary) => `<button type="button" class="menuitem${primary ? " primary" : ""}" data-act="${act}">${ic(icon, 24)}<span><span class="mt">${t}</span>${s ? `<span class="ms">${s}</span>` : ""}</span></button>`;
-    $("view-home").innerHTML = `<div class="scroll"><div class="wrap" style="padding-top:36px">
+    paintView($("view-home"), `<div class="scroll"><div class="wrap" style="padding-top:36px">
       <div><h1 class="title">Flagfall<br>Arena</h1><p class="note" style="margin-top:8px">${esc(homeLine())}</p></div>
       ${cont ? item("continue", "play", "Continue match", cont, true) : ""}
       ${item("new", "plus", "New game", "Format, sides, lineups", !cont)}
@@ -41,7 +41,7 @@
       ${item("go-opponent", "bot", "Opponent", "How the bot weighs its moves")}
       ${item("go-match", "list", "Matches", "Current match record, past results")}
       <p class="note">Storage: ${Store.mode === "db" ? "saved with the board, so it follows you between devices and Claude can read it." : "this device only."}</p>
-    </div></div>`;
+    </div></div>`);
   }
 
   // ---------- New game (Brief 030, Approved UI v8) ----------
@@ -149,7 +149,7 @@
     // the first block on New game (moved from Game settings, unchanged).
     const rs = App.rulesets[rsIdOf(s)] || D.DEFAULT_RULESET, mounted = Squad.hasMounted(rs);
     const formatBlk = `<div class="blk"><div class="blk-t">FORMAT</div>${seg("format", FORMATS.map((f) => [f.id, sizeLabel(f), f.size >= 9 && !mounted]), s.format)}<span class="hint">${E.turnLimitFor(rs, fm.size)} turns per player.${mounted ? "" : " 9v9 and 13v13 come with Cavalry."}</span></div>`;
-    $("view-setup").innerHTML = `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
+    paintView($("view-setup"), `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
       ${backbar("New game")}
       ${formatBlk}
       ${side("N")}
@@ -161,7 +161,7 @@
         <div class="seedrow"><span class="pk-l"><span>SEED</span></span><div class="seedbox num" id="setup-seed" aria-label="Game seed">${esc(s.seed)}</div>
         <button type="button" class="pk-b" data-act="seed-copy" aria-label="Copy seed">${ic("copy", 20)}</button>
         <button type="button" class="pk-b" data-act="seed-new" aria-label="New random seed">${ic("dice", 20)}</button></div></div>
-    </div><div class="footer"><button class="btn" data-act="go" data-to="home" style="flex:1">Back</button><button class="btn primary" data-act="setup-next" style="flex:2">${s.squad === "random" || !(s.players.N.type === "human" || s.players.S.type === "human") ? "Start match" : "Next: Lineup"}</button></div></div>`;
+    </div><div class="footer"><button class="btn" data-act="go" data-to="home" style="flex:1">Back</button><button class="btn primary" data-act="setup-next" style="flex:2">${s.squad === "random" || !(s.players.N.type === "human" || s.players.S.type === "human") ? "Start match" : "Next: Lineup"}</button></div></div>`);
   }
   function onSetupInput(e) {
     const t = e.target, s = App.setup, k = t.dataset.setup;
@@ -231,7 +231,7 @@
     const rsOpts = `<option value="newest" ${!s.rulesetId || s.rulesetId === "newest" ? "selected" : ""}>Newest (Rules ${esc(newestId())})</option>` + Object.values(App.rulesets).sort((a, b) => a.name.localeCompare(b.name)).map((r) => `<option value="${esc(r.id)}" ${r.id === s.rulesetId ? "selected" : ""}>${esc(r.name)}</option>`).join("");
     const brainOpts = (sel) => `<option value="default" ${!sel || sel === "default" ? "selected" : ""}>Default (${esc(App.brains[BR.DEFAULT_OPPONENT] ? App.brains[BR.DEFAULT_OPPONENT].name : BR.DEFAULT_OPPONENT)})</option>` + Object.values(App.brains).sort((a, b) => a.name.localeCompare(b.name)).map((b) => `<option value="${esc(b.id)}" ${b.id === sel ? "selected" : ""}>${esc(b.name)}</option>`).join("");
     const bots = ["N", "S"].filter((t) => s.players[t].type === "bot"), both = !bots.length;
-    $("view-settings").innerHTML = `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
+    paintView($("view-settings"), `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
       ${backbar("Game settings", "setup").replace('aria-label="Back"', 'aria-label="Back to New game"')}
       <p class="note">Kept for your next game. Format, sides, moves first and squad rules are on the New game screen.</p>
       <div class="blk"><div class="grp-t">MATCH</div>
@@ -242,7 +242,7 @@
       <div class="blk"><div class="grp-t">PLAY</div><div class="field">${lab("Dice", true)}${seg("dice", DICE.map(([v, l]) => [v, l]), s.dice)}<span class="hint">Two is today's game. Zero and One: meanings to come.</span></div></div>
       <div class="blk"><div class="grp-t">HOT SEAT</div>${viewField("view", s.view, !both).replace('<span class="lab">', '<span class="lab set-l">')}</div>
       <div class="blk"><div class="grp-t">SEED</div><div class="field">${lab("Each game")}${seg("seedmode", [["new", "New seed"], ["keep", "Keep this seed"]], s.seedMode)}<span class="hint">New seed: new rolls, coin toss and bot choices every game. The seed itself is shown and copied on the New game screen.</span></div></div>
-    </div><div class="footer"><button class="btn" data-act="settings-reset" style="flex:1">Reset</button><button class="btn primary" data-act="go" data-to="setup" style="flex:2">Done</button></div></div>`;
+    </div><div class="footer"><button class="btn" data-act="settings-reset" style="flex:1">Reset</button><button class="btn primary" data-act="go" data-to="setup" style="flex:2">Done</button></div></div>`);
   }
 
   // ---------- Settings, in a match (Brief 039 §11.4) ----------
@@ -251,13 +251,13 @@
   function renderPrefs() {
     const sp = animSpeed(), S = FXD.SPEEDS, hs = !!App.match && bothHuman();
     const tail = " During the bot\u2019s turn, Skip jumps to the end of its turn; a tap jumps to the end of the attack playing.";
-    $("view-prefs").innerHTML = `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
+    paintView($("view-prefs"), `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
       ${backbar("Settings", "play").replace('aria-label="Back"', 'aria-label="Back to the match"')}
       <p class="note">How the game looks on this phone. Nothing here changes the rules.</p>
       <div class="blk"><div class="grp-t">ANIMATIONS</div><div class="field"><span class="lab set-l">Animation speed</span>${seg("animspeed", Object.keys(S).map((k) => [k, S[k].label]), sp)}<span class="hint">${esc(S[sp].hint + tail)}</span></div></div>
       ${hs ? `<div class="blk"><div class="grp-t">HOT SEAT</div>${viewField("hsview", App.match.view || "handoff").replace('<span class="lab">', '<span class="lab set-l">')}</div>` : ""}
       <div class="blk"><div class="grp-t">FIELD</div><div class="field"><span class="lab set-l">Hex size</span>${seg("hexsize", [["off", "Off"], ["on", "On"]], hexPillOn() ? "on" : "off")}<span class="hint">Shows the hex size on the field as you zoom.</span></div></div>
-    </div><div class="footer"><button class="btn primary" data-act="go" data-to="play" style="flex:1">Done</button></div></div>`;
+    </div><div class="footer"><button class="btn primary" data-act="go" data-to="play" style="flex:1">Done</button></div></div>`);
   }
 
   // ---------- Personality sheet and the discard prompt (Brief 030 §3; display only) ----------

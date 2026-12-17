@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   const GGApp = window.GGApp;
-  const { E, D, BR, SK, $, esc, P, ic, Store, App, resetUi, Anim, show, backbar } = GGApp;   // core.js
+  const { E, D, BR, SK, $, esc, P, ic, Store, App, resetUi, Anim, show, backbar, paintView } = GGApp;   // core.js
   const PR = window.GGPrimer;
 
   // Icons drawn for v12: the open book of the Learn to play card, the replay arrow, the done tick, the row's chevron.
@@ -47,9 +47,9 @@
         <span class="lp-bar" role="img" aria-label="${p.done} of ${p.of} lessons done"><span style="width:${pct.toFixed(1)}%"></span></span>
         <div class="lp-foot"><span>${foot}</span><button type="button" class="lp-go${main ? " primary" : ""}" data-act="lp-chapter" data-ch="${esc(ch.id)}">${go}</button></div></div>`;
     };
-    $("view-learn").innerHTML = `<div class="scroll"><div class="wrap lp-wrap">${backbar("Learn to play", "home")}
+    paintView($("view-learn"), `<div class="scroll"><div class="wrap lp-wrap">${backbar("Learn to play", "home")}
       <p class="note lp-note">Every lesson is a short real match on today’s rules.</p>
-      <div class="lp-chs">${PR.chapters().map(card).join("")}</div></div></div>`;
+      <div class="lp-chs">${PR.chapters().map(card).join("")}</div></div></div>`);
   }
 
   // ---------- A chapter (v12-03) ----------
@@ -69,7 +69,7 @@
     for (const g of PR.groupsOf(ch)) h += `<div class="cg">${g.title ? `<span class="cg-t">${esc(g.title)}</span>` : ""}<span class="cg-r">${esc(g.range)}</span></div>${g.lessons.map(row).join("")}`;
     const fin = PR.finaleOf(ch);
     if (fin) h += `<div class="cr finale"><span class="cr-tx"><span class="cr-t">${esc(fin.title)}</span><span class="cr-s">${esc(fin.line)}</span></span>${ic("fwd", 18)}</div>`;
-    $("view-chapter").innerHTML = h + `</div></div>`;
+    paintView($("view-chapter"), h + `</div></div>`);
   }
 
   // ---------- A lesson in play ----------

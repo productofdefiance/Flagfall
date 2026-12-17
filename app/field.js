@@ -423,6 +423,7 @@
   function revealHex(h, center) {
     const sc = $("fieldscroll"), svg = $("board");
     if (!sc || !svg.clientHeight) return;
+    if (GGApp.stopSlide) GGApp.stopSlide();   // Brief 056: a reveal ends the turn-start slide
     const k = svg.clientHeight / boardH(), y = pos(h)[1] * k + svgOff(svg)[1], x = pos(h)[0] * k + svgOff(svg)[0];
     const top = sc.scrollTop, vis = sc.clientHeight, left = sc.scrollLeft, visW = sc.clientWidth;
     const inY = y > top + 70 && y < top + vis - 70, inX = x > left + 50 && x < left + visW - 50;
@@ -447,6 +448,7 @@
   function revealAbove(h) {
     const sc = $("fieldscroll"), svg = $("board"), sh = $("sheet");
     if (!svg.clientHeight || window.innerWidth >= 900) return;
+    if (GGApp.stopSlide) GGApp.stopSlide();
     GGApp.fieldRoom();
     const k = svg.clientHeight / boardH(), ys = [h, ...previewHexes()].map((x) => pos(x)[1] * k);
     const lo = Math.min(...ys), hi = Math.max(...ys), m = R * k + 8;   // a hex and a little air

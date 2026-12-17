@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.06.01 | v3.14 | brain13 | v14 | 46 |
 | v4.06.00 | v3.14 | brain13 | v14 | 45 |
 | v4.05.00 | v3.14 | brain13 | v13 | 44 |
 | v4.04.01 | v3.13 | brain13 | v13 | 43 |
@@ -47,6 +48,35 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.06.01 · Build 46 — Brief 056 · Screen position (2026-12-18)
+
+Screens keep their place, and your turn opens on your front unit.
+
+**What the Editor will notice**
+- Lineup, New game, Game settings, Settings, Learn to play and the data screens no longer jump back to the top when you tap something: the screen stays exactly where you scrolled it.
+- A control you pressed from the keyboard keeps the focus after the screen redraws (a keyboard or screen-reader user stays on the button they pressed).
+- At the start of each of your turns (against the computer once its turn has played out, and in hot seat once the turn changes), the field slides once so your furthest-forward unit sits in the middle of the view. Your zoom never changes. A touch on the field during the slide stops it, and it doesn't move again that turn.
+- The same happens on the first turn when you move first, and when you reopen a saved match on your turn. Lessons, deployment and watched games are unchanged.
+
+**Under the hood**
+- One helper (`paintView` in `board/app/core.js`) redraws a screen while keeping its scroll position and focus; every screen that redraws goes through it.
+- The turn-start slide replaces the old hot-seat snap to your own flag end (`board/app/zoom.js`).
+- Two new checks: `board/tests/test_keepscroll.js` and `board/tests/test_turnview.js`.
+- The screen comparison tool (`sims/screens/compare.js`) turns the slide off by default so it compares like with like; `--turn-slide` keeps it on.
+- No rule or bot changes: every rule set replays as before.
+
+## No game version · Build 45 — Brief 057 · Screen-only checks (2026-12-18)
+
+A screen-only pull request's checks no longer replay every rule set with every brain (about 67 minutes). Nothing a player sees changes.
+
+**What the Editor will notice**
+- A pull request that changes only screen files (`board/app/`, `ui.js`, `skin.js`, `index.html`) finishes its "version check and replay hashes" check in about a minute instead of about an hour.
+
+**Under the hood**
+- For a screen-only build, two fast checks replace the replay run: every game-key file (the game files, `rng.js`, and the lab's `play.js`, `order.js`, `plan.js`) must be identical to the base's, and the game files must load only game files (`sims/lab/test_game_files.js`, which also runs in every pull request's rules tests and fails on a planted case).
+- A build that changes a game file is unchanged: it still replays 3 games, report only, and still gets its release run.
+- Closes F052-2.
 
 ## v4.06.00 · Build 45 — Brief 053 · Primer 2 (2026-12-17)
 

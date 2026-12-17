@@ -76,6 +76,7 @@
   function revealPair(h1, h2) {
     const sc = $("fieldscroll"), svg = $("board");
     if (!sc || !svg.clientHeight) return;
+    if (GGApp.stopSlide) GGApp.stopSlide();
     const k = svg.clientHeight / boardH(), off = svgOff(svg), ys = [h1, h2].map((h) => pos(h)[1] * k + off[1]), xs = [h1, h2].map((h) => pos(h)[0] * k + off[0]);
     const vis = sc.clientHeight, visW = sc.clientWidth, m = R * k + 10;
     const inY = (y) => y > sc.scrollTop + 70 && y < sc.scrollTop + vis - 70, inX = (x) => x > sc.scrollLeft + 50 && x < sc.scrollLeft + visW - 50;
