@@ -1,7 +1,7 @@
-STATUS · updated 16 Dec 2026, 10:48 pm ET
+STATUS · updated 16 Dec 2026, 10:52 pm ET
 
 NEEDS YOU · 2
-  1. Review 053 Primer 2 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/162/
+  1. Hands-on check, then merge 053 Primer 2 · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/162
   2. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
@@ -30,7 +30,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     050 Banked evade · PR #157 · Draft · checks running · not reviewed
-    053 Primer 2 · PR #162 · Ready · checks pass · not reviewed
+    053 Primer 2 · PR #162 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
