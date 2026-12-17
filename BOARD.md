@@ -1,9 +1,7 @@
-STATUS · updated 16 Dec 2026, 8:02 pm ET
+STATUS · updated 16 Dec 2026, 8:16 pm ET
 
-NEEDS YOU · 3
+NEEDS YOU · 1
   1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
-  2. F050-2 · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D2
-  3. F050-1 · 15 Dec · Lock v3.14 (banked Evade)? · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (16 Dec, 12:24 am ET)
-  Queue: 1 job waiting, oldest 0 min
+  Queue: clear · lab using 1 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -23,15 +21,14 @@ TRENDS (latest release run: stalls, fairness, bot speed)
 
 FLAGS (open, newest first)
   ! F052-2 · ASK · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. For a screen-only build…
-  ! F050-2 · ASK · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
-  ! F050-1 · ASK · 15 Dec · Lock v3.14 (banked Evade)? Stage B (1,000 games a line, fresh deals; table in the brief's…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
     F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
 
 BUILDS
   Building
-    050 Banked evade · PR #157 · Draft · checks pass · not reviewed
+    050 Banked evade · PR #157 · Draft · checks running · not reviewed
     053 Primer 2 · PR #162 · Ready · checks pass · reviewed: hold
   Ready to start
     none
@@ -47,6 +44,7 @@ CHATS
   Open
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
     FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec
+    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec
   Closed (last 5)
     FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…
     FF UI v4.04.00 - Scoreboard Circles · closed
