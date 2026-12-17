@@ -1,7 +1,8 @@
-STATUS · updated 17 Dec 2026, 10:58 am ET
+STATUS · updated 17 Dec 2026, 11:12 am ET
 
-NEEDS YOU · 1
-  1. F056-1 · 17 Dec · The brief's "screen comparison: 0 pixels differ" can't hold on the phone's play screens, because the turn-start slide… · https://github.com/productofdefiance/Flagfall/blob/claude/magical-cori-5b7qda/flags/056.md#:~:text=F056%2D1
+NEEDS YOU · 2
+  1. Review 057 Screen only checks · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/171/
+  2. F056-1 · 17 Dec · The brief's "screen comparison: 0 pixels differ" can't hold on the phone's play screens, because the turn-start slide… · https://github.com/productofdefiance/Flagfall/blob/claude/magical-cori-5b7qda/flags/056.md#:~:text=F056%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 20 jobs waiting, oldest 82 min · lab using 6 of 20
+  Queue: 13 jobs waiting, oldest 96 min · lab using 6 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
@@ -31,7 +32,7 @@ BUILDS
   Building
     051 Riding · PR #169 · Draft · checks running · not reviewed
     056 Screen position · PR #168 · Draft · checks running · not reviewed
-    057 Screen only checks · PR #171 · Draft · checks running · not reviewed
+    057 Screen only checks · PR #171 · Ready · checks pass · not reviewed
   Ready to start
     054 Primer 3
     058 Tests that age
