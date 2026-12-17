@@ -1,8 +1,9 @@
-STATUS · updated 17 Dec 2026, 11:12 am ET
+STATUS · updated 17 Dec 2026, 1:04 pm ET
 
-NEEDS YOU · 2
-  1. Review 057 Screen only checks · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/171/
-  2. F056-1 · 17 Dec · The brief's "screen comparison: 0 pixels differ" can't hold on the phone's play screens, because the turn-start slide… · https://github.com/productofdefiance/Flagfall/blob/claude/magical-cori-5b7qda/flags/056.md#:~:text=F056%2D1
+NEEDS YOU · 3
+  1. Review 056 Screen position · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/168/
+  2. Review 057 Screen only checks · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/171/
+  3. F056-1 · 17 Dec · The brief's "screen comparison: 0 pixels differ" can't hold on the phone's play screens, because the turn-start slide… · https://github.com/productofdefiance/Flagfall/blob/claude/magical-cori-5b7qda/flags/056.md#:~:text=F056%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -11,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 13 jobs waiting, oldest 96 min · lab using 6 of 20
+  Queue: 2 jobs waiting, oldest 168 min · lab using 6 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
@@ -30,8 +31,8 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    051 Riding · PR #169 · Draft · checks running · not reviewed
-    056 Screen position · PR #168 · Draft · checks running · not reviewed
+    051 Riding · PR #169 · Draft · checks pass · not reviewed
+    056 Screen position · PR #168 · Ready · checks pass · not reviewed
     057 Screen only checks · PR #171 · Ready · checks pass · not reviewed
   Ready to start
     054 Primer 3
@@ -45,13 +46,11 @@ BUILDS
 
 CHATS
   Open
-    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
-    FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec
     FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec
     FF Main v4.06.00 - · hit list across Code chats, pull requests and design chats · opened 17 Dec
   Closed (last 5)
+    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…
+    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…
     FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…
     FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…
     FF UI v4.04.00 - Scoreboard Circles · closed
-    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…
-    FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…
