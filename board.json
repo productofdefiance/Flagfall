@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T07:05:14.801Z",
- "board": "STATUS · updated 16 Dec 2026, 2:05 am ET\n\nNEEDS YOU · 3\n  1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2\n  2. F050-2 · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D2\n  3. F050-1 · 15 Dec · Lock v3.14 (banked Evade)? · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.01 · Build 43 · Rules v3.13 · Brain 13\n  Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (16 Dec, 12:24 am ET)\n  Queue: clear\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec\n  screen v4.04.00+pr159 · 5v5 29.0% · 7v7 7.0% on the turn limit · 15 Dec\n  same v4.04.01 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec\n  release v4.04.00 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.04.00: stalls 11.0% In zone · fairness 35.4% Below · bot speed 0.70 s Under\n  7v7 v4.04.00: stalls 9.0% In zone · fairness 51.2% In zone · bot speed 1.3 s Under\n  9v9 v4.04.00: stalls 9.1% In zone · fairness 48.1% In zone · bot speed 2.1 s Under\n  13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under\n\nFLAGS (open, newest first)\n  ! F052-2 · ASK · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. For a screen-only build…\n  ! F050-2 · ASK · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n  ! F050-1 · ASK · 15 Dec · Lock v3.14 (banked Evade)? Stage B (1,000 games a line, fresh deals; table in the brief's…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    050 Banked evade · PR #157 · Draft · checks pass · not reviewed\n    053 Primer 2 · PR #162 · Ready · checks pass · reviewed: hold\n  Ready to start\n    none\n  Waiting\n    051 Riding ← 050\n    054 Primer 3 ← 053\n  Merged (last 3)\n    052 Primer 2 · v4.04.01 · 15 Dec\n    047-4 Flag merge trigger · 15 Dec\n    047-3 Night tooling · 15 Dec\n\nCHATS\n  Open\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec\n    FF Games v4.04.01 - · game analysis: the all-foot squad against a Cavalry-only bot · opened 15 Dec\n  Closed (last 5)\n    FF UI v4.04.00 - Scoreboard Circles · closed\n    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…\n    FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…\n    FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…\n    FF Rules v4.02.00 - v4.04.00 · closed 15 Dec · brief 049 written and amended (merged 15 Dec as v4.04.00); format lab night 1…\n",
+ "updated": "2026-12-17T01:01:52.503Z",
+ "board": "STATUS · updated 16 Dec 2026, 8:01 pm ET\n\nNEEDS YOU · 3\n  1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2\n  2. F050-2 · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D2\n  3. F050-1 · 15 Dec · Lock v3.14 (banked Evade)? · https://github.com/productofdefiance/Flagfall/blob/claude/intelligent-albattani-wocvqc/flags/050.md#:~:text=F050%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.01 · Build 43 · Rules v3.13 · Brain 13\n  Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (16 Dec, 12:24 am ET)\n  Queue: clear\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.04.00: stalls 11.0% In zone · fairness 35.4% Below · bot speed 0.70 s Under\n  7v7 v4.04.00: stalls 9.0% In zone · fairness 51.2% In zone · bot speed 1.3 s Under\n  9v9 v4.04.00: stalls 9.1% In zone · fairness 48.1% In zone · bot speed 2.1 s Under\n  13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under\n\nFLAGS (open, newest first)\n  ! F052-2 · ASK · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. For a screen-only build…\n  ! F050-2 · ASK · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n  ! F050-1 · ASK · 15 Dec · Lock v3.14 (banked Evade)? Stage B (1,000 games a line, fresh deals; table in the brief's…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    050 Banked evade · PR #157 · Draft · checks pass · not reviewed\n    053 Primer 2 · PR #162 · Ready · checks pass · reviewed: hold\n  Ready to start\n    none\n  Waiting\n    051 Riding ← 050\n    054 Primer 3 ← 053\n  Merged (last 3)\n    052 Primer 2 · v4.04.01 · 15 Dec\n    047-4 Flag merge trigger · 15 Dec\n    047-3 Night tooling · 15 Dec\n\nCHATS\n  Open\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec\n    FF Games v4.04.01 - · game analysis: the all-foot squad against a Cavalry-only bot · opened 15 Dec\n  Closed (last 5)\n    FF UI v4.04.00 - Scoreboard Circles · closed\n    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…\n    FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…\n    FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…\n    FF Rules v4.02.00 - v4.04.00 · closed 15 Dec · brief 049 written and amended (merged 15 Dec as v4.04.00); format lab night 1…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 3",
@@ -57,21 +57,6 @@
     },
     {
      "text": "nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "screen v4.04.00+pr159 · 5v5 29.0% · 7v7 7.0% on the turn limit · 15 Dec",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "same v4.04.01 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "release v4.04.00 · 5v5 11.0% · 7v7 9.0% on the turn limit · 15 Dec",
      "indent": 1,
      "mark": null
     }
@@ -292,7 +277,7 @@
   }
  },
  "schema": 2,
- "updatedText": "16 Dec 2026, 2:05 am ET",
+ "updatedText": "16 Dec 2026, 8:01 pm ET",
  "main": {
   "game": "v4.04.01",
   "build": 43,
@@ -409,36 +394,6 @@
    "share5": 0.1,
    "share7": 0.1,
    "line": "4 matchups, 80 games"
-  },
-  {
-   "id": "2026-12-15_screen_opening-grid-5v5-7v7",
-   "kind": "screen",
-   "version": "v4.04.00+pr159",
-   "date": "2026-12-15",
-   "dateText": "15 Dec",
-   "share5": 0.29,
-   "share7": 0.07,
-   "line": "32 matchups, 6,400 games"
-  },
-  {
-   "id": "2026-12-15_same-v4.04.01",
-   "kind": "same",
-   "version": "v4.04.01",
-   "date": "2026-12-15",
-   "dateText": "15 Dec",
-   "share5": 0.11,
-   "share7": 0.09,
-   "line": "4 matchups, 4,000 games"
-  },
-  {
-   "id": "2026-12-15_release_release-v4-04-00",
-   "kind": "release",
-   "version": "v4.04.00",
-   "date": "2026-12-15",
-   "dateText": "15 Dec",
-   "share5": 0.11,
-   "share7": 0.09,
-   "line": "4 matchups, 4,000 games"
   }
  ],
  "resultsMore": 0,
@@ -16135,7 +16090,7 @@
   "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v4.04.00/2026-12-15_release_release-v4-04-00",
   "date": "2026-12-15",
   "dateText": "15 Dec",
-  "recent": true,
+  "recent": false,
   "gamesText": "1,000 games per format",
   "formats": [
    "5v5",
@@ -16236,20 +16191,7 @@
    }
   ]
  },
- "otherRuns": [
-  {
-   "id": "2026-12-15_screen_opening-grid-5v5-7v7",
-   "title": "none test screen",
-   "dateText": "15 Dec",
-   "line": "32 matchups, 6400 games (per-matchup numbers in tables/outcomes.csv)."
-  },
-  {
-   "id": "2026-12-15_same-v4.04.01",
-   "title": "Same games as v4.04.00",
-   "dateText": "15 Dec",
-   "line": "v4.04.01 changed no game, so the lab reused v4.04.00’s release games."
-  }
- ],
+ "otherRuns": [],
  "openFlags": [
   {
    "name": "F047-3-1",
