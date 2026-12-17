@@ -1,7 +1,8 @@
-STATUS · updated 16 Dec 2026, 10:35 pm ET
+STATUS · updated 16 Dec 2026, 10:48 pm ET
 
-NEEDS YOU · 1
-  1. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
+NEEDS YOU · 2
+  1. Review 053 Primer 2 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/162/
+  2. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -9,8 +10,8 @@ VERSION
   Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next
 
 RESULTS (last 24 hours)
-  Nightly checks: didn't start tonight (window opened 16 Dec, 7:00 pm ET)
-  Queue: 1 job waiting, oldest 0 min
+  Nightly checks: pass (16 Dec, 12:24 am ET)
+  Queue: clear
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -29,7 +30,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     050 Banked evade · PR #157 · Draft · checks running · not reviewed
-    053 Primer 2 · PR #162 · Ready · checks pass · reviewed: hold
+    053 Primer 2 · PR #162 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
