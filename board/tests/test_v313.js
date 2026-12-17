@@ -29,8 +29,8 @@ function setup(rs, lineN, lineS, place, opt) {
 }
 
 // ---------------------------------------------------------------- 1. The preset
-ok(V313 && PRESETS[PRESETS.length - 1] === V313, "v3.13 is the newest preset (the new-game default)");
-// Brief 050: v3.14 (a candidate, built on v3.13) keeps it too
+ok(V313 && PRESETS[PRESETS.length - 2] === V313 && PRESETS[PRESETS.length - 1].id === "v3.14", "v3.13 is followed only by v3.14 (Brief 050, locked)");
+// Brief 050: v3.14 (built on v3.13) keeps it too
 ok(V313.switches.limitFlagOnly === true && PRESETS.filter((p) => p !== V313 && p.id !== "v3.14").every((p) => !p.switches.limitFlagOnly), "only v3.13 (and v3.14, built on it) has limitFlagOnly");
 { const a = copy(V312), b = copy(V313);
   for (const k of ["id", "name", "note"]) { delete a[k]; delete b[k]; }

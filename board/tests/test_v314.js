@@ -1,5 +1,5 @@
 // @test job=rules quick=yes release=yes night=yes
-// Rule set v3.14 checks (Brief 050, Game Laws 6.5 as amended 14 Dec, a candidate until the Editor locks it): a banked
+// Rule set v3.14 checks (Brief 050, Game Laws 6.5 as amended 14 Dec, locked by the Editor 17 Dec, without the brake): a banked
 // Evade. Rulings 1 to 4: the Evade is lost when the attacked unit is removed (by a friend's attack or a special); a
 // waiting unit gives Support (and, with the brake evadeWaitSupport off, doesn't); a waiting unit may only Evade or end
 // its turn; the Evade may be split around other units' actions, each step further from where the target stands then
@@ -20,7 +20,8 @@ const act = (st, a) => E.act(st, a, steady(st));
 
 // ---------------------------------------------------------------- 1. The preset
 ok(V314 && V313, "v3.14 and v3.13 are presets");
-ok(PRESETS[PRESETS.length - 1] === V313, "v3.13 stays the newest preset (the new-game default) while v3.14 is a candidate");
+ok(PRESETS[PRESETS.length - 1] === V314 && /^v3\.14 \(\d{4}-\d\d-\d\d\)$/.test(V314.name), `v3.14 is the newest preset, the new-game default (Brief 050, locked 17 Dec): ${V314.name}`);
+ok(V314.switches.evadeWaitSupport === true, "locked without the brake: a waiting unit gives Support");
 ok(V314.switches.bankEvade === true && V314.switches.evadeWaitSupport === true, "v3.14 has bankEvade and evadeWaitSupport on");
 ok(PRESETS.filter((p) => p !== V314).every((p) => !p.switches.bankEvade && p.switches.evadeWaitSupport === undefined), "only v3.14 has the two switches");
 { const a = copy(V313), b = copy(V314);

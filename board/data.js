@@ -249,18 +249,16 @@
   V313.id = "v3.13"; V313.name = "v3.13 (2026-12-13)";
   V313.note = "v3.12 with the turn-limit order of Game Laws 2.7: more damage to the enemy flag wins; level on the flag is a draw (units lost no longer break a tie). A double knockout uses the same order.";
   V313.switches.limitFlagOnly = true;
-  /* Rule set v3.14 (Brief 050, Game Laws 6.5 as amended 14 Dec; a candidate until the Editor locks it): v3.13 plus two
+  /* Rule set v3.14 (Brief 050, Game Laws 6.5 as amended 14 Dec; locked by the Editor 17 Dec, without the brake): v3.13 plus two
      switches. `bankEvade`: a pending Evade lasts until its side's turn ends; other units may act first, the Evade may be
      split into several moves, and it is lost if the attacked unit is removed. `evadeWaitSupport`: a unit waiting on its
-     Evade gives Support (off is the brake: no Support while waiting). Until it is locked it sits before v3.13 in PRESETS,
-     so v3.13 stays the newest preset (the new-game default); on the board it is picked by name. */
+     Evade gives Support (off is the brake: no Support while waiting). It is the newest preset (the new-game default). */
   const V314 = JSON.parse(JSON.stringify(V313));
-  V314.id = "v3.14"; V314.name = "v3.14 (2026-12-15, candidate)";
+  V314.id = "v3.14"; V314.name = "v3.14 (2026-12-17)";
   V314.note = "v3.13 with a banked Evade (6.5): a Light unit keeps its Evade until the end of its side's turn, may let other units act first and split the Evade into several moves, and still gives Support while it waits. The Evade is lost if the unit it attacked is removed.";
   V314.switches.bankEvade = true;
   V314.switches.evadeWaitSupport = true;
-  // v3.14 comes before v3.13 while it is a candidate (the newest preset is the last entry: Brief 050, item 1).
-  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312, V314, V313];
+  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312, V313, V314];
 
   const TRAITS = { tackle: "Tackle", reach: "Reach", ignoreArmor: "Ignores Armor", vault: "Vault", none: "None" };
   const BRACES = { parry: "Parry", dodgeDouble: "Dodge doubles", spike: "Set spear", zone: "Projects Zone of Control", fullStamina: "Full Stamina next turn", noSupport: "No Support against it", trample: "Trample", pursuit: "Pursuit", none: "None" };

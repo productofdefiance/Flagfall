@@ -1,7 +1,6 @@
 // @test job=invariants quick=2 release=20 night=100
 // Random-play test (Brief 049, item 5): games with random legal actions on the newest preset, in all four formats.
-// Brief 050: and on the candidate rule set v3.14 (banked Evade) while it is not the newest preset; the newest's games and
-// seeds are unchanged.
+// Brief 050: v3.14 (banked Evade) was played here too while it was a candidate; locked, it is the newest.
 // Deploys as the board does (watch.js setupMatch and deployBots), then each step plays one action picked at random (a kind,
 // then an action of that kind) from what E.options lists (moves, attacks, pulls, braces, swaps, specials: warm-ups, targets, Charge rides, Arc Hit
 // centres), plus End unit and End turn, with dice and choices from tests/rng.js. It fails on a crash, a listed action
@@ -14,7 +13,7 @@ const E = require("../engine.js"), W = require("../watch.js");
 const { PRESETS } = require("../data.js");
 const rng = require("./rng.js");
 const NEWEST = PRESETS[PRESETS.length - 1];
-const SETS = [NEWEST].concat(PRESETS.filter((p) => p.id === "v3.14" && p !== NEWEST));   // Brief 050: the candidate too
+const SETS = [NEWEST];
 const games = +(process.argv[2] || 2), EPS = 1e-9, t0 = Date.now();
 // Listed-then-refused kinds this test knows about and does not fail on: name -> { flag, test(action, error) }. Each one
 // has an ASK row in the flags of the brief that found it, so the night checks stay green and the hole stays visible.
