@@ -55,22 +55,26 @@ None: tooling only.
 ## The Editor's hands-on check
 None beyond merging: the next screen-only build (054) should show its `checks` finishing in minutes instead of about an hour.
 
-## Report back
-- The fast path's time on the throwaway screen-only pull request, against about 67 minutes before.
-- The global-to-file map the test uses, and any dependency it found that the `GAME` list was missing (if any, raise an `ASK` before changing the list).
-
----
-
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code, 17 Dec, branch `claude/funny-knuth-1zhglh` (started from `brief/057-screen-only-checks`, `main` merged in).*
 
 - **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):** n/a (no game file changes)
+  - **Fast path (`.github/workflows/checks.yml`, `compare`).** When `changes` says `screen_only == true`: a new step runs `sims/lab/release_files.js --keyed-same --base <base>` (every file in `KEYED` must have the same git id as on the base, or be absent on both; otherwise "FAIL: <file> changed, so this build is not screen-only.") and then `sims/lab/test_game_files.js --board board`. The replay step and the base-board checkout are skipped. The job summary prints "Screen-only build: game files identical to the base (11 files checked); replay run not needed."
+  - **Game-file path unchanged.** When `screen_only != true` the replay step runs exactly the commands it ran before (`regress_engine.js base-commit/board 3` and `board 3`, report only via `continue-on-error`); `timeout-minutes: 75` stays. The only difference in that step's text is that the `n=1 all` branch, which only a screen-only build ever took, is gone. Shown by the workflow diff, not by a run (no throwaway that changes a game file, as the brief says).
+  - **New test `sims/lab/test_game_files.js`** (`@test job=rules quick=yes release=yes night=yes`; `run-tests.js --list` shows it). It reads every file in `GAME` and fails, naming both files, on: a `require` that isn't a string resolving to a `GAME` file (Node modules and run-time names fail too); a global read through `root.`, `window.`, `self.`, `globalThis.`, `global.` or a bare `GGName` that maps to a file outside `GAME` or that the map doesn't know; `importScripts` or `import`. It also checks that each map entry's file really defines its global, tries 8 planted copies of `engine.js` (each caught) and an unplanted copy (passes), and tests the keyed comparison.
+  - **`sims/lab/release_files.js`:** two small exports for the fast check, `keyedIds` (git id of each keyed file at a commit) and `keyedDiff`, plus the `--keyed-same` command. `gameKey` and `decidePr` are untouched.
+  - `sims/lab/test_workflows.js`: the old "replay hashes must match for a screen-only build" assertion is replaced by three on the new structure (fast step on screen-only and no `continue-on-error`; replay skipped on screen-only, 3 games report-only otherwise; no `all` replay in `compare`, 75-minute limit kept).
+- **The proof run (item 3):** throwaway Draft #172 (one comment in `board/app/core.js`). `what changed` said screen-only; `compare` took the fast path: base checkout and replay **skipped**, fast checks **passed**, the whole job **24 seconds** (15:35:36 to 15:36:00 UTC, after waiting about 12 minutes for a machine), against about 67 minutes on Brief 052. The lab's plan said `release: false` ("screen files only: board/app/core.js"). #172 is closed unmerged. To pass the version check it carried `releases/057.json` as ZZ and this brief's header as ZZ (board/ changed); neither reached this branch. **Its branch could not be deleted from this session** (the session's GitHub proxy refuses branch deletion): the Editor deletes `claude/funny-knuth-1zhglh-throwaway` with the "Delete branch" button on #172.
+- **Global-to-file map the test uses:** GGEngine engine.js, GGBot bot.js, GGBrain brain.js, GGData data.js, GGFields fields.js, GGWatch watch.js, GGSquad squad.js (the game files); GGUi ui.js, GGSkin skin.js, GGFx fx.js, GGVersion version.js, GGAbilities abilities.js, GGLessons primer/lessons.js, GGPrimer primer/primer.js (not game files: reading one from a game file fails). All under `board/`. **No missing dependency found:** the seven game files load only each other (engine → fields; bot → engine; watch → engine, bot, data, brain, squad; brain, data, fields and squad load nothing). `GAME` unchanged.
+- **Anything beyond the brief, and why:** the fast step also runs `test_game_files.js` itself (it is in the rules tests too, as the brief asks), so the `compare` summary shows both checks in one place; it adds under a second. The base-board checkout is skipped on screen-only builds since nothing reads it there.
+- **Checks run and results (paste regression hashes):** n/a (no game file changes; `board/` untouched). In this session: `run-tests.js --check` (82 test files, all declare how they run), `run-tests.js --level quick --job rules,invariants` **55 of 55 passed**, `test_game_files.js` passed, `test_workflows.js` passed, `check-release.js` with this title OK (bump none). Planted case on the command line: `main`'s board passes ("Game files load only game files (7 files)"); the same board with `require("./abilities.js")` added to `engine.js` fails ("FAIL: board/engine.js loads board/abilities.js, which is not in GAME", exit 1). Skipped locally: the slow, brains and board jobs (no rule, bot or screen change); GitHub runs them on this pull request.
 - **Baseline table (rule changes only):** n/a
 - **Bot minimum (met / not met, with numbers):** n/a
 - **Primer (lessons added or changed, or none):** none
 - **Settings review (brain builds only):** n/a
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - Pushes to `main` are never classified screen-only (`changes` has no pull request base on a push), so they keep the 3-game report-only replay as before (a few minutes); the brief's "screen-only pushes to main" path doesn't exist to change. Not an issue for time.
+  - The scan reads the files' text: a comment that mentions `root.GGSomething` or `require("…")` counts as a load. That errs toward failing, never toward passing.
+  - As before this build, the guard covers the game files only. The lab's `play.js` also loads `board/version.js` and `sims/lab/measures.js`; neither is a screen file, so neither can make a build screen-only, and neither decides moves.
+- **Flags closed / opened:** F052-2 FIXED (`flags/052.md`). None opened.
+- **Pull request:** #171 (Draft until `checks` passes).
