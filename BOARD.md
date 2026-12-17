@@ -1,7 +1,8 @@
-STATUS · updated 17 Dec 2026, 1:09 pm ET
+STATUS · updated 17 Dec 2026, 2:19 pm ET
 
-NEEDS YOU · 1
-  1. Review 057 Screen only checks · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/171/
+NEEDS YOU · 2
+  1. Review 056 Screen position · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/168/
+  2. Review 057 Screen only checks · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/171/
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 2 jobs waiting, oldest 173 min · lab using 6 of 20
+  Queue: clear · lab using 5 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
@@ -29,7 +30,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     051 Riding · PR #169 · Draft · checks pass · not reviewed
-    056 Screen position · PR #168 · Draft · checks running · not reviewed
+    056 Screen position · PR #168 · Ready · checks pass · not reviewed
     057 Screen only checks · PR #171 · Ready · checks pass · not reviewed
   Ready to start
     054 Primer 3
