@@ -113,8 +113,8 @@ This build is the primer: chapter 1 lessons 11 to 13 and Your first match.
     ```
   - **Acceptance test** (copies of v3.14, no edit to `lessons.js`), lessons 1 to 13: Strength +2 and support doubled: every lesson builds, is solvable, not trivial, must-fail still fails; Heavy hex cost halved and Stamina +1: only the known F053-2 failures (lessons 4 and 5); support bonus 0 fails naming `ch1.support`; brace reduction 0 fails naming only `ch1.brace`. Unchanged from 053.
   - `test_primerboard.js` (browser, 393 × 665 and 1440 × 900): **531/531 passed**: lessons 11 to 13 played to done by taps (lesson 11 placed unit by unit with one Take back); lesson 12 missed once (End turn without attacking: "No attack"), then attacked with real dice (no box on the bar, the done line names the damage); lesson 13 missed once (End turn at once: "A draw"), then won; Your first match next; Start, Back, Start, Start match (after abandoning a planted match in progress) opens deployment with a Heavy-only squad; the match in Matches; reload and Continue; surrender ends it; the row is done; Replay opens the sheet.
-  - `node tools/run-tests.js --level quick`: RUNTESTS_RESULT
-  - **Replay hashes:** no game file changed (`engine.js`, `bot.js`, `brain.js`, `data.js`, `fields.js`, `watch.js`, `tests/rng.js`, the lab's `play.js`, `order.js`, `plan.js` are byte-identical to `main`), and `sims/lab/test_game_files.js` passes, so every preset plays and replays identically. REGRESS_RESULT
+  - `node tools/run-tests.js --level quick --job board` in this session: **16 of 16 pass** (EXIT 0), including `test_primer.js` 593/593 and `test_primerboard.js` 529/529 (the full quick run outlasted the session's 10-minute limit while the replay run shared the machine, so only the board group ran here). On GitHub, `tests (rules)`, `(brains)`, `(invariants)`, `(slow)` and `(board)` all passed on the pushed commit.
+  - **Replay hashes:** no game file changed (`engine.js`, `bot.js`, `brain.js`, `data.js`, `fields.js`, `watch.js`, `tests/rng.js`, the lab's `play.js`, `order.js`, `plan.js` are byte-identical to `main`), and `sims/lab/test_game_files.js` passes, so every preset plays and replays identically. A local `regress_engine.js … 2 all` run was stopped part-way (107 of the base's lines) to free the machine; GitHub's "version check and replay hashes" runs the full replay on this pull request, because the classifier doesn't count `board/primer/` as screen code (F054-2).
 - **Baseline table (rule changes only):** n/a, no rule change.
 - **Bot minimum (met / not met, with numbers):** n/a (the brief: the first match uses today's default opponent unchanged; lessons use no bot).
 - **Primer (lessons added or changed, or none):** added lessons 11 (`ch1.deploy`), 12 (`ch1.dice`), 13 (`ch1.ends`) and the finale `ch1.first` (Your first match). Lessons 1 to 10 unchanged (their checks and browser plays pass as before).
@@ -122,5 +122,5 @@ This build is the primer: chapter 1 lessons 11 to 13 and Your first match.
 - **Known gaps:**
   - On a one-die rule set `{dice}` would read "From now on a die decide each hit" (grammar). Lessons only run on the newest preset (two dice), so no player sees it.
   - Lesson 13's done sheet offers All lessons only, not Your first match (F054-1).
-- **Flags closed / opened:** none closed. Opened `F054-1` (ASK) in `flags/054.md`.
-- **Pull request:** PR_LINK
+- **Flags closed / opened:** none closed. Opened `F054-1` and `F054-2` (ASK) in `flags/054.md`.
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/176 (Draft until the checks pass). Play: https://productofdefiance.github.io/Flagfall/pr/176/
