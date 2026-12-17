@@ -1,0 +1,5 @@
+matchup,games,bot_turns,bot_ms,bot_ms_max_turn,bot_positions,bot_positions_max_turn
+5v5,20,568,14255,490,240028,2429
+7v7,20,669,37852,667,424732,3722
+9v9,20,756,55077,944,513436,5295
+13v13,20,576,184704,3167,997292,9493

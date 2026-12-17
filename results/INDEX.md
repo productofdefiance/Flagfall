@@ -2,6 +2,7 @@
 
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
+- 2026-12-17 · nightly · v4.04.01 · [2026-12-17_nightly_health](v4.04.01/2026-12-17_nightly_health/SUMMARY.md): passed: all 15 night checks
 - 2026-12-16 · nightly · v4.04.01 · [2026-12-16_nightly_health](v4.04.01/2026-12-16_nightly_health/SUMMARY.md): passed: all 15 night checks
 - 2026-12-15 · same · v4.04.01 · [2026-12-15_same-v4.04.01](v4.04.00/2026-12-15_release_release-v4-04-00/SUMMARY.md): same games as v4.04.00 (same game key)
 - 2026-12-15 · release · v4.04.00 · [2026-12-15_release_release-v4-04-00](v4.04.00/2026-12-15_release_release-v4-04-00/SUMMARY.md): 5v5: mirror, 11.0% ended on the turn limit, A/B 489–465; 7v7: mirror, 9.0% ended on the turn limit, A/B 495–480; 9v9: mirror, 9.1% ended on the turn limit, A/B 481–512; 13v13: mirror, 4.8% ended on the turn limit, A/B 490–502.
