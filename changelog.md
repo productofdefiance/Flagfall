@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.05.00 | v3.14 | brain13 | v13 | 44 |
 | v4.04.01 | v3.13 | brain13 | v13 | 43 |
 | v4.04.00 | v3.13 | brain13 | v12 | 42 |
 | v4.03.00 | v3.12 | brain12 | v12 | 41 |
@@ -45,6 +46,15 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.05.00 · Build 44 — Brief 050 · Banked Evade (2026-12-17)
+
+**What the Editor will notice**
+- New rule set **v3.14**, the new-game default (locked by the Editor 17 Dec, without the brake). A Light unit that attacks and leaves its target standing keeps its Evade until its side's turn ends: other units may act first, it still gives Support while it waits, and it may split the Evade into several moves. The Evade is lost if the unit it attacked is removed. Older rule sets play exactly as before.
+- Picking another unit no longer ends a waiting Evade on v3.14; picking the Light unit again shows its Evade hexes. The Rules sheet's Evade row reads as the amended rule.
+- A new opponent, **Brain 14 (banked Evade)**, on the Opponent tab: Brain 13 that, on v3.14, lets its Light units attack, lend their Support to the attacks that follow, and step away before the turn ends. On every other rule set it plays Brain 13 move for move. The computer opponent stays Brain 13 (Brain 14 was level with it at 5v5 and 9v9).
+- Fixed: the Rules sheet's switch table drew nothing (a missing comma from Brief 049).
+- The lab counts banked Evades (`banked`): held, lost to a kill, lapsed at the turn end, and the Support waiting units gave.
 
 ## v4.04.01 · Build 43 — Brief 052 · Scoreboard circles (2026-12-16)
 
