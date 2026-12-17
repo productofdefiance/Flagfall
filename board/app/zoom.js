@@ -1,11 +1,11 @@
-/* Flagfall Arena — board app (Brief 045): field zoom, gestures, hot-seat views and the turn cue; the hot-seat snap.
+/* Flagfall Arena — board app (Brief 045): field zoom, gestures, hot-seat views and the turn cue; the turn-start view (Brief 056).
    */
 (function () {
   "use strict";
   const GGApp = window.GGApp;
-  const { E, SK, $, LIGHT, P, ic, Store, FORMATS, formatOf, App } = GGApp;   // core.js
-  const { bothHuman, deployTeam } = GGApp;   // matches.js
-  const { R, PAD, fld, boardW, boardH, pos, renderBoard, svgOff, updateEdges } = GGApp;   // field.js
+  const { E, SK, $, LIGHT, P, ic, Store, FORMATS, formatOf, App, Anim } = GGApp;   // core.js
+  const { bothHuman, deployTeam, isBot } = GGApp;   // matches.js
+  const { R, H, PAD, fld, boardW, boardH, pos, renderBoard, svgOff, updateEdges } = GGApp;   // field.js
   const { wide } = GGApp;   // sheets.js
   // ---------- Field zoom, gestures, hot-seat views and the turn cue (Brief 018, Approved UI v4) ----------
   /* Zoom is k, screen px per field unit (a hex is 2R = 60 units wide, so k = 1 is "close", 60 px hexes). ui.zoom null
@@ -297,35 +297,82 @@
     el.setAttribute("aria-hidden", show ? "false" : "true");
   }
 
-  // ---------- The hot-seat snap (Brief 014) ----------
-  /* When both sides are human, each time the side to move changes during play (the first turn after the start cover
-     included) the field scrolls so that side's own end is at the edge of the view nearest it: North to the very top,
-     South to the very bottom. Not against the bot, not during deployment (its covers scroll on their own), not while a
-     cover is up. The player can scroll freely after it. */
-  function snapDue() {
+  // ---------- The turn-start view (Brief 056; replaces Brief 014's hot-seat snap) ----------
+  /* Once at the start of each turn of a human side in play (against the bot once its turn has played out; in hot seat
+     once the turn animation is done; the first turn when a human moves first; a saved match reopened on a human's turn),
+     the field slides so that side's furthest-forward unit is in the middle of the view, at the zoom the player has. Not
+     in deployment, a lesson, a bot-against-bot match or while a cover is up. It does not move again that turn
+     (App.ui.snapped, the once-per-turn marker); the player can scroll freely after it, and a touch stops it. */
+  const SLIDE_MS = 450;
+  let Slide = null;
+  function focusDue() {
     const st = App.st;
-    return !!(st && st.phase === "play" && bothHuman() && !App.ui.cover && !App.ui.anim && App.ui.snapped !== st.turn + st.toMove);
+    return !!(st && st.phase === "play" && App.view === "play" && !App.lesson && !isBot(st.toMove) && !App.ui.cover && !App.ui.anim && App.ui.snapped !== st.turn + st.toMove);
   }
-  /** Scroll so a side's own end of the field is in view (its flag's end as drawn), across onto its flag if wider. */
+  /** The side's living unit nearest the enemy's end of the field, along the field's length (from the field's own
+      coordinates, so the same in every view); ties: fewer hexes to the enemy flag, then the lower unit id. */
+  function frontUnit(st, team) {
+    const G = fld(), ef = G.FLAG[E.foeOf(team)], row = (h) => G.geo(...G.parse(h))[1];
+    const dir = row(ef) > row(G.FLAG[team]) ? 1 : -1;
+    let best = null, bk = null;
+    for (const u of E.alive(st)) {
+      if (u.team !== team || !u.hex) continue;
+      const k = [dir * row(u.hex), -G.dist(u.hex, ef)];
+      if (!best || k[0] > bk[0] || (k[0] === bk[0] && (k[1] > bk[1] || (k[1] === bk[1] && u.uid < best.uid)))) { best = u; bk = k; }
+    }
+    return best;
+  }
+  /** Where the scroll goes to put a hex in the middle of the visible field, clamped at the field's edges. */
+  function centreOn(h) {
+    const sc = $("fieldscroll"), svg = $("board"), k = svg.clientHeight / boardH(), off = svgOff(svg), [px, py] = pos(h);
+    const cl = (v, hi) => Math.max(0, Math.min(v, Math.max(0, hi)));
+    return { top: cl(py * k + off[1] - sc.clientHeight / 2, sc.scrollHeight - sc.clientHeight), left: cl(px * k + off[0] - sc.clientWidth / 2, sc.scrollWidth - sc.clientWidth), hexH: H * k, hexW: 2 * R * k };
+  }
+  function stopSlide() {
+    const s = Slide;
+    if (!s) return;
+    Slide = null; cancelAnimationFrame(s.raf);
+    for (const ev of ["pointerdown", "touchstart", "wheel"]) s.sc.removeEventListener(ev, stopSlide, true);
+  }
+  /** A smooth slide (at once under reduced motion). The player's touch, wheel or any other scroll stops it. */
+  function slideTo(top, left) {
+    const sc = $("fieldscroll");
+    stopSlide();
+    sc.scrollTo({ top: sc.scrollTop, left: sc.scrollLeft, behavior: "auto" });   // ends a reveal's smooth scroll still running (the bot's last action, under Skip)
+    if (reduced()) { sc.scrollTop = top; sc.scrollLeft = left; return; }
+    const t0 = performance.now(), y0 = sc.scrollTop, x0 = sc.scrollLeft, s = { sc, raf: 0, at: [x0, y0] };
+    for (const ev of ["pointerdown", "touchstart", "wheel"]) sc.addEventListener(ev, stopSlide, { capture: true, passive: true });
+    const step = () => {
+      if (Slide !== s) return;
+      if (Math.abs(sc.scrollLeft - s.at[0]) > 2 || Math.abs(sc.scrollTop - s.at[1]) > 2) { stopSlide(); return; }   // moved by someone else: they win
+      const p = Math.min(1, (performance.now() - t0) / SLIDE_MS), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      sc.scrollTop = y0 + (top - y0) * e; sc.scrollLeft = x0 + (left - x0) * e;
+      s.at = [sc.scrollLeft, sc.scrollTop];
+      if (p < 1) s.raf = requestAnimationFrame(step); else stopSlide();
+    };
+    Slide = s; s.raf = requestAnimationFrame(step);
+  }
+  /** The turn-start view, for the turn `key` (turn + side). Waits for anything still playing on the field to end. */
+  function turnFocus(key) {
+    const st = App.st, sc = $("fieldscroll"), svg = $("board");
+    if (!st || App.view !== "play" || st.phase !== "play" || st.turn + st.toMove !== key || !sc || !svg.clientHeight) return;
+    const left = Math.max(0, ...Anim.plays.map((r) => r.t0 + r.dur - performance.now()));
+    if (left > 0) { setTimeout(() => turnFocus(key), left + 20); return; }
+    const u = frontUnit(st, st.toMove);
+    if (!u) return;
+    const to = centreOn(u.hex);
+    if (Math.abs(to.top - sc.scrollTop) < to.hexH && Math.abs(to.left - sc.scrollLeft) < to.hexW) return;   // under a hex away: stay (no jitter)
+    slideTo(to.top, to.left);
+  }
+  /** Scroll so a side's own end of the field is in view (its flag's end as drawn), across onto its flag if wider.
+      Deployment's view (deployFit). */
   function scrollToEnd(t) {
     const sc = $("fieldscroll"), k = curK(), [fx, fy] = pos(fld().FLAG[t]), off = svgOff($("board")), v = viewBox();
     sc.scrollTop = fy < boardH() / 2 ? 0 : sc.scrollHeight - sc.clientHeight;
     sc.scrollLeft = Math.max(0, fx * k + off[0] - v.w / 2);
   }
-  function hotSeatSnap() {
-    const st = App.st, sc = $("fieldscroll");
-    App.ui.snapped = st.turn + st.toMove;
-    if (!sc) return;
-    // Brief 018: to the mover's own flag end as drawn (the top in view 1 for North; the bottom in view 2; the mover's near
-    // end in view 3), and across onto its flag when the field is wider than the view.
-    const k = curK(), [fx, fy] = pos(fld().FLAG[st.toMove]), svg = $("board"), v = viewBox();
-    const to = { behavior: "smooth" };
-    if (sc.scrollHeight > sc.clientHeight + 2) to.top = fy < boardH() / 2 ? 0 : sc.scrollHeight - sc.clientHeight;
-    if (sc.scrollWidth > sc.clientWidth + 2) to.left = Math.max(0, fx * k + svgOff(svg)[0] - v.w / 2);
-    if (to.top !== undefined || to.left !== undefined) sc.scrollTo(to);
-  }
 
   Object.assign(GGApp, { viewBox, curK, hexPx, deployFit, applyZoom, hexPillOn, hexLine, copyHexLine, boardAt,
     zoomTo, zoomStep, reduced, GS, tapsBlocked, gDown, gMove, gUp, gWheel, VIEWS3, moverNow, wantOrient, setOrient,
-    turnAnim, renderTag, snapDue, scrollToEnd, hotSeatSnap });
+    turnAnim, renderTag, focusDue, frontUnit, turnFocus, stopSlide, scrollToEnd });
 })();
