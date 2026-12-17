@@ -94,10 +94,11 @@ None: no rule, unit or action changes, and lessons keep their own framing (secti
 - **Anything beyond the brief, and why:**
   - `test_hotseat.js`: its tag check tapped "the first North unit that can act", assuming the old snap put it on screen. It now taps one that is in view. No check removed or loosened.
   - The slide also ends a reveal's smooth scroll still running when it starts (the bot's last action under Skip), so the two never fight.
+  - Asked for by the Editor on F056-1: `sims/screens/compare.js` turns the slide off in every board it drives (`App.noTurnSlide`, a switch the board itself never sets; a board without the slide ignores it), so future screen comparisons compare like with like. `--turn-slide` leaves it on, to look at the slide itself. It's the default rather than an opt-in flag so nobody has to remember it.
 - **Checks run and results (paste regression hashes):**
   - Board checks (`node tools/run-tests.js --level quick --job board`), session run: main 14 of 14 passed; this branch 16 of 16 passed (the two new ones included). Rules, brains, slow and invariant jobs not run here: no game file changed (`engine.js`, `bot.js`, `brain.js`, `data.js`, `fields.js`, `watch.js`, `tests/rng.js` and the lab's `play.js`, `order.js`, `plan.js` are identical to `main`); GitHub's checks run them.
   - New checks fail on `main`, pass here: `test_keepscroll.js` main 5 of 11 fail (Lineup 13v13 at 241 px → 0 after a −; New game 917 → 0; Game settings 645 → 0; focus lost), branch 11 of 11 pass. `test_turnview.js` main 7 of 13 fail (for example "reopened on North's turn: N-LA at F15: scroll 0, centre 713"), branch 13 of 13 pass (the lesson check passes on both, as it should).
-  - `sims/screens/compare.js` against `main` (same unstamped `version.js` on both): 42 of 52 shots identical; the 10 that differ are all phone play screens, where the slide moves the field. With the slide switched off in a scratch copy: 51 of 52 identical; the one left is the hot-seat Flip view (the old flag-end snap, replaced). See F056-1.
+  - `sims/screens/compare.js` against `main` (same unstamped `version.js` on both), with the slide on: 42 of 52 shots identical; the 10 that differ are all phone play screens, where the slide moves the field (F056-1, accepted). With the slide off, as `compare.js` now runs by default: **51 of 52 identical**; the one difference is the hot-seat Flip view (the old flag-end snap, replaced), as intended. The same board on both sides: 52 of 52 identical. `--turn-slide` still gives the 10 differences.
   - Replay hashes (`regress_engine.js <board> 2 all`, every rule set and brain): identical to `main` on every line both runs finished (174 of 176: the session's `main` run hit its time limit before v3.6 with Brain 9 and Brain 10; GitHub's replay-hash check compares all of them). No game file changed, so no release run.
 
 <details><summary>Hashes (this branch)</summary>
@@ -287,7 +288,6 @@ v3.6 brain10         062e4586ac2b284e {"TKO":1,"KO":3}
 - **Primer (lessons added or changed, or none):** none; lessons keep their own framing (checked in `test_turnview.js`: no slide at a lesson's turn change).
 - **Settings review (brain builds only):** n/a
 - **Known gaps:**
-  - In the scripted screen comparison the phone play states now show the field slid to North's front unit (F056-1).
   - "Lower unit id" is read as the unit's `uid` in string order (`N-HA` before `N-LA`). Only matters for two units on the same row at the same distance from the enemy flag.
-- **Flags closed / opened:** none closed; opened F056-1 (ASK).
-- **Pull request:** #168, branch `claude/magical-cori-5b7qda` (started from `brief/056-screen-position`, `main` merged in, Brief 053 included).
+- **Flags closed / opened:** opened F056-1 and closed it (accepted, the Editor, 17 Dec).
+- **Pull request:** #168, branch `claude/magical-cori-5b7qda` (started from `brief/056-screen-position`, `main` merged in twice: Brief 053, then the 17 Dec CLAUDE.md docs change).

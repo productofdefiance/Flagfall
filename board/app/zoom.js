@@ -302,12 +302,14 @@
      once the turn animation is done; the first turn when a human moves first; a saved match reopened on a human's turn),
      the field slides so that side's furthest-forward unit is in the middle of the view, at the zoom the player has. Not
      in deployment, a lesson, a bot-against-bot match or while a cover is up. It does not move again that turn
-     (App.ui.snapped, the once-per-turn marker); the player can scroll freely after it, and a touch stops it. */
+     (App.ui.snapped, the once-per-turn marker); the player can scroll freely after it, and a touch stops it.
+     App.noTurnSlide (never set by the board) turns it off: sims/screens/compare.js sets it so its scripted screens compare
+     like with like (F056-1). */
   const SLIDE_MS = 450;
   let Slide = null;
   function focusDue() {
     const st = App.st;
-    return !!(st && st.phase === "play" && App.view === "play" && !App.lesson && !isBot(st.toMove) && !App.ui.cover && !App.ui.anim && App.ui.snapped !== st.turn + st.toMove);
+    return !!(st && st.phase === "play" && App.view === "play" && !App.lesson && !App.noTurnSlide && !isBot(st.toMove) && !App.ui.cover && !App.ui.anim && App.ui.snapped !== st.turn + st.toMove);
   }
   /** The side's living unit nearest the enemy's end of the field, along the field's length (from the field's own
       coordinates, so the same in every view); ties: fewer hexes to the enemy flag, then the lower unit id. */
