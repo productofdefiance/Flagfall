@@ -195,7 +195,7 @@
         opponent: { walkTo: "flagSide" },
         goal: { type: "keepOut", unit: "foe", mark: "flagSide" },
         text: { goal: "Stop the opponent’s unit before it reaches your flag.", why: "On its turn it walks toward the highlighted hexes. An enemy that steps next to your unit must stop there." },
-        done: { line: "The opponent’s unit stepped next to yours and had to stop. Your units stop any enemy that comes close." },
+        done: { line: "Your unit blocked the way, and the opponent’s unit couldn’t reach your flag. An enemy has to stop when it steps next to your unit." },
         missed: { title: "It got through", line: "The opponent’s unit reached a hex next to your flag. Stand where its path passes next to your unit." },
         mustFail: { without: ["you"] }
       },
