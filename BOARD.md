@@ -1,4 +1,4 @@
-STATUS · updated 17 Dec 2026, 10:37 am ET
+STATUS · updated 17 Dec 2026, 10:40 am ET
 
 NEEDS YOU · 1
   1. F056-1 · 17 Dec · The brief's "screen comparison: 0 pixels differ" can't hold on the phone's play screens, because the turn-start slide… · https://github.com/productofdefiance/Flagfall/blob/claude/magical-cori-5b7qda/flags/056.md#:~:text=F056%2D1
@@ -6,11 +6,11 @@ NEEDS YOU · 1
 
 VERSION
   On main: v4.06.00 · Build 45 · Rules v3.14 · Brain 13
-  Building: 051 → YY · would be v4.07.00 if merged next; 056 → ZZ · would be v4.06.01 if merged next; 057 → none · no version; 057 → none · no version
+  Building: 051 → YY · would be v4.07.00 if merged next; 056 → ZZ · would be v4.06.01 if merged next; 057 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 29 jobs waiting, oldest 60 min · lab using 7 of 20
+  Queue: 36 jobs waiting, oldest 64 min · lab using 10 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
@@ -32,7 +32,6 @@ BUILDS
     051 Riding · PR #169 · Draft · checks running · not reviewed
     056 Screen position · PR #168 · Draft · checks running · not reviewed
     057 Screen only checks · PR #171 · Draft · checks running · not reviewed
-    057 Screen only checks · PR #172 · Draft · checks running · not reviewed
   Ready to start
     054 Primer 3
     058 Tests that age
