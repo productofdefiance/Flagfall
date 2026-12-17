@@ -1202,5 +1202,57 @@ MEASURES.riding = {
   }
 };
 
+// Brief 051 Stage B readings (the Editor, 17 Dec: readings only, no new setting), per side (a_ / b_).
+const RP_SIDE = ["rider_turns", "rider_attacks", "cmd_unused", "charge_warm", "charge_noride", "leave_full", "two_rider_turns"], RP_COLS = [];
+for (const w of ["a", "b"]) for (const k of RP_SIDE) RP_COLS.push(`rp_${w}_${k}`);
+MEASURES.rider_play = {
+  about: "Brief 051 Stage B readings (the Editor, 17 Dec), per side (a_ = brain A's, b_ = brain B's): side-turns that start with at least one of its riders alive (rider_turns); attacks and specials by its riders (rider_attacks); Command left unspent at the end of those side-turns, summed (cmd_unused; / rider_turns = the average); Charge warm-ups (charge_warm) and those after which the Heavy Cavalry, at the start of its next turn, had no Charge to make (charge_noride: the engine refuses a Charge from every ride end; a rider removed before then counts in neither); riders at full HP that start a side-turn with an enemy within 2 hexes and end it with none within 2, without attacking (leave_full: leaving the fight, the guard on cav.riderCaution); side-turns with two or more rider attacks or specials (two_rider_turns). The 13v13 turn-limit share is the outcome table's.",
+  columns: RP_COLS,
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(RP_COLS.map((k) => [k, 0]));
+    const who = (t) => (t === ctx.aTeam ? "a" : "b"), inc = (t, k, n) => { o[`rp_${who(t)}_${k}`] += n === undefined ? 1 : n; };
+    const mounted = (st, u) => !!E.card(st, u).mounted;
+    const near2 = (st, u) => E.alive(st).some((e) => e.team !== u.team && E.fieldOf(st).dist(e.hex, u.hex) <= 2);
+    let key = null, turn = null, pend = null;
+    const pendWarm = new Map();   // HC uid -> its side, warmed and waiting for its next turn
+    const startTurn = (st) => {
+      const t = st.toMove, riders = E.alive(st).filter((u) => u.team === t && mounted(st, u));
+      turn = { team: t, riders: riders.length > 0, attacks: 0, attacked: new Set(), close: riders.filter((u) => u.hp >= u.maxHp - 1e-9 && near2(st, u)).map((u) => u.uid) };
+      if (turn.riders) inc(t, "rider_turns");
+      for (const [uid, side] of [...pendWarm]) {
+        if (side !== t) continue;
+        pendWarm.delete(uid);
+        const u = E.unitByUid(st, uid);
+        if (u && u.hp > 0 && u.sp === "charged" && E.fireBlock(st, u) !== null) inc(t, "charge_noride");
+      }
+    };
+    return {
+      before(st, c) {
+        pend = null;
+        if (!(st.rs.switches && st.rs.switches.cavalry) || st.phase !== "play") return;
+        const k = st.turn + st.toMove;
+        if (k !== key) { key = k; startTurn(st); }
+        const a = c.action, u = a.uid && E.unitByUid(st, a.uid);
+        if (a.type === "end") { pend = { end: true, cmd: st.cmd }; return; }
+        if (u && mounted(st, u) && (a.type === "attack" || a.type === "special")) pend = { attack: u.uid };
+        else if (u && a.type === "warmup" && E.specialOf(st, u) === "charge") pend = { warm: u.uid, team: u.team };
+      },
+      after(st, c, r) {
+        if (!r || !r.ok || c.refusedEnd || !pend || !turn) { pend = null; return; }
+        if (pend.attack) { turn.attacks++; turn.attacked.add(pend.attack); inc(turn.team, "rider_attacks"); }
+        if (pend.warm) { inc(pend.team, "charge_warm"); pendWarm.set(pend.warm, pend.team); }
+        if (pend.end) {
+          if (turn.riders) inc(turn.team, "cmd_unused", Math.round(pend.cmd * 100) / 100);
+          if (turn.attacks >= 2) inc(turn.team, "two_rider_turns");
+          for (const uid of turn.close) { const u = E.unitByUid(st, uid); if (u && u.hp >= u.maxHp - 1e-9 && !turn.attacked.has(uid) && !near2(st, u)) inc(turn.team, "leave_full"); }
+          key = null; turn = null;
+        }
+        pend = null;
+      },
+      end() { for (const k in o) o[k] = Math.round(o[k] * 100) / 100; return o; }
+    };
+  }
+};
+
 const ALWAYS = ["outcome", "timing", "stall", "lead", "alone", "victory", "sideturn", "holder_sorties", "open_flag"];   // sideturn: Brief 033; holder_sorties: Brief 040; open_flag: Brief 049
 module.exports = { MEASURES, ALWAYS };
