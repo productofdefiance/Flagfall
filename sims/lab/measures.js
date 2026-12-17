@@ -85,6 +85,73 @@ const MEASURES = {
     }
   },
 
+  banked: {
+    about: "Brief 050 (banked Evade, v3.14): every Evade an attack (or special) leaves pending, per game. chances: Evades left pending; taken: at least one step taken; held: another friendly unit acted while it waited; held_support: held, and a friend's attack counted its Support; lost_kill: lost because the attacked unit was removed (ruling 1); lost_end: still pending at End turn with a legal step left (a lapse); end_nostep: pending at End turn with no legal step; declined: ended with End unit and no step taken although one was legal; split: two or more Evade moves; cut: ended by another unit's action (the old rule, v3.13). support_wait: Support points on attacks from units waiting on their Evade; support_split: the part of those from units already part-way through a split Evade. _a columns: the same for brain A's side. light_lost_a / _b: Light units removed, brain A's side and brain B's.",
+    columns: ["bank_chances", "bank_taken", "bank_held", "bank_held_support", "bank_lost_kill", "bank_lost_end", "bank_end_nostep", "bank_declined", "bank_split", "bank_cut",
+      "bank_support_wait", "bank_support_split", "bank_chances_a", "bank_taken_a", "bank_held_a", "bank_held_support_a", "bank_lost_kill_a", "bank_lost_end_a", "bank_support_wait_a", "bank_support_split_a",
+      "light_lost_a", "light_lost_b"],
+    make(ctx) {
+      const { E } = ctx, o = Object.fromEntries(MEASURES.banked.columns.map((k) => [k, 0])), ep = new Map();   // uid -> the Evade it waits on
+      const add = (k, team, n) => { o[k] += n === undefined ? 1 : n; if (team === ctx.aTeam && o[k + "_a"] !== undefined) o[k + "_a"] += n === undefined ? 1 : n; };
+      const close = (uid, e, how) => {
+        add("bank_chances", e.team); if (e.moves) add("bank_taken", e.team); if (e.held) add("bank_held", e.team); if (e.held && e.supported) add("bank_held_support", e.team);
+        if (e.moves >= 2) o.bank_split++;
+        if (how) add(how, e.team);
+        ep.delete(uid);
+      };
+      const legalStep = (st, uid) => Object.keys(E.options(st, uid).moves).length > 0;
+      return {
+        before(st, c) {
+          const a = c.action;
+          if (a.type === "attack" && a.uid && a.target) {   // Support from waiting units on this attack (specials not counted)
+            const u = E.unitByUid(st, a.uid), t = E.unitByUid(st, a.target);
+            if (u && t && u.hp > 0 && t.hp > 0) {
+              const d = E.breakdown(st, u, t, u.hex).detail;
+              if (!d.noSupport && d.support > 0) {
+                const per = d.support / d.supporters.length;
+                for (const sid of d.supporters) {
+                  const e = ep.get(sid), x = E.unitByUid(st, sid);
+                  if (!e || !x || x.done || !x.evadeFrom) continue;
+                  add("bank_support_wait", e.team, per); if (x.evadeMoved) add("bank_support_split", e.team, per);
+                  e.supported = true;
+                }
+              }
+            }
+          }
+          if (a.type === "end") for (const [uid, e] of [...ep]) {
+            const x = E.unitByUid(st, uid);
+            close(uid, e, x && x.hp > 0 && !x.done && x.evadeFrom ? (legalStep(st, uid) ? "bank_lost_end" : "bank_end_nostep") : null);
+          }
+          if (a.type === "done" && ep.has(a.uid)) { const e = ep.get(a.uid); e.declining = !e.moves && legalStep(st, a.uid); }
+        },
+        after(st, c, r) {
+          const a = c.action;
+          if (!r || !r.ok || a.type === "end") return;
+          for (const [uid, e] of [...ep]) {
+            const x = E.unitByUid(st, uid);
+            const still = !!(x && x.hp > 0 && !x.done && x.evadeFrom);
+            if (a.uid === uid && a.type === "move") e.moves++;
+            else if (a.uid && a.uid !== uid && still) e.held = true;   // it waited past another unit's action (the old rule cuts it instead)
+            if (still) continue;
+            const t = E.unitByUid(st, e.target);
+            const how = x && x.hp <= 0 ? null : a.uid === uid ? (a.type === "done" && e.declining ? "bank_declined" : null) : t && t.hp <= 0 ? "bank_lost_kill" : "bank_cut";
+            close(uid, e, how);
+          }
+          if ((a.type === "attack" || a.type === "special") && a.uid) {
+            const u = E.unitByUid(st, a.uid);
+            if (u && u.hp > 0 && !u.done && u.evadeFrom && !ep.has(u.uid)) ep.set(u.uid, { team: u.team, target: u.evadeFrom, moves: 0, held: false, supported: false });
+          }
+        },
+        end(st) {
+          for (const [uid, e] of [...ep]) close(uid, e, null);
+          for (const u of st.units) if (u.hp <= 0 && isLight(E, st, u)) o[u.team === ctx.aTeam ? "light_lost_a" : "light_lost_b"]++;
+          for (const k of ["bank_support_wait", "bank_support_split", "bank_support_wait_a", "bank_support_split_a"]) o[k] = Math.round(o[k] * 100) / 100;
+          return o;
+        }
+      };
+    }
+  },
+
   light: {
     about: "Light units: removed, attacked, and their Dodge when attacked (sum of percentages; divide by light_attacked).",
     columns: ["light_start", "light_removed", "light_attacked", "light_dodge_sum"],
