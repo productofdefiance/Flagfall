@@ -136,7 +136,7 @@ This build is the primer: chapter 1 lessons 4 to 10.
     - 4 Stamina: you HM D9; foe HM D6, HP 7 (one normal hit). Plan: move to D7, attack: 3 of 3 Stamina.
     - 5 Command: foe HM D8, HP **40** (the design chat estimated 34); you D10, D11, B8, F8. Plan: move C7, E7, C8, D9, then four attacks, all 10 Command. With 9 Command the most is 30.
     - 6 Brace: you **HA** D10, HP 7 (one normal hit from the foe on D9); foe HM D8; hold mark D9. Braced on D9 it is hit and keeps 2 HP; no Parry fires (tested).
-    - 7 Block the way: you HM A14; foe HM D12; your flag's hexes C14, C15, D14, D16, E14, E15. 4 of 18 ways to end the turn (stay, or one move) keep it out: C13, C12 and D13 stop it beside you; D14 wins by a detour (F053-3).
+    - 7 Block the way: you HM A14; foe HM D12; your flag's hexes C14, C15, D14, D16, E14, E15. 4 of 18 ways to end the turn (stay, or one move) keep it out: C13, C12 and D13 stop it beside you; D14 wins by a detour (F053-3). Done line as ruled on F053-3: "Your unit blocked the way, and the opponent’s unit couldn’t reach your flag. An enemy has to stop when it steps next to your unit."
     - 8 Special attacks: you HM D11; foes D9, C9, E9, HP 7 each (Arc Hit from D10 centred on D9). Turn 1 warm-up, turn 2 fire.
     - 9 Take the flag: you HM D6; foe HM A5. Move beside the flag, pull: the flag falls (the lesson-done sheet replaces the match end).
     - 10 Hold the flag: you HM E12; foe HM C14. Step onto D15 and end: it attacks instead of pulling, the flag stands with the hit shared.
@@ -150,7 +150,7 @@ This build is the primer: chapter 1 lessons 4 to 10.
   - **The search** finds lesson 5's most damage with a bounded search (about 0.1 s at load) instead of trying every plan (over half a million positions), and tries the moves toward the targets first so lesson 5's must-fail on odd rule copies finishes.
   - The missed sheet after the opponent's turn says why from the match: "Removed" when your unit fell, the lesson's other missed line otherwise.
 - **Checks run and results (paste regression hashes):**
-  - `test_primer.js`: **455/455 passed**.
+  - `test_primer.js`: **455/455 passed**; **456/456** after the F053-3 line (one new check: lesson 7's done line no longer says the opponent stopped beside your unit; it fails on the old line).
     ```
 Every lesson on every rule set the game ships (10 lessons: ch1.move, ch1.attack, ch1.support, ch1.stamina, ch1.command, ch1.brace, ch1.block, ch1.special, ch1.flag, ch1.hold)
   match3: all lessons ok; not applicable: ch1.command (needs supportPerUnit), ch1.special (needs specials), ch1.flag (needs fields), ch1.hold (needs fields, flagHolder)
@@ -226,8 +226,7 @@ Acceptance test on copies of v3.13 (no edit to lessons.js):
 - **Primer (lessons added or changed, or none):** added chapter 1 lessons 4 to 10 (`ch1.stamina`, `ch1.command`, `ch1.brace`, `ch1.block`, `ch1.special`, `ch1.flag`, `ch1.hold`). Lessons 1 to 3 unchanged (same set-ups, same checks).
 - **Settings review (brain builds only):** n/a.
 - **Known gaps:**
-  - Lesson 7's done line doesn't fit its D14 win (F053-3).
   - Lesson 1's opponent stays above the card on a phone (F053-4).
   - After an opponent turn the field's turn tag reads "North plays" behind the sheet (the turn still belongs to North); 046's sheets show "South plays" the same way, as v12-10 draws it.
-- **Flags closed / opened:** closed F046-5 (lesson 5 has its own "Out of Command" missed line). Opened F053-1 to F053-4 (`flags/053.md`), all `ASK`.
+- **Flags closed / opened:** closed F046-5 (lesson 5 has its own "Out of Command" missed line). Opened F053-1 to F053-4 (`flags/053.md`); the Editor ruled all four on 15 Dec (F053-1, -2, -4 as built; F053-3: lesson 7's done line reworded, built in this pull request after syncing `main` with 052).
 - **Pull request:** #162.

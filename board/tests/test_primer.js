@@ -270,8 +270,9 @@ ok(PRIMER.lessons.every((l) => P.applies(l, newest)), `every lesson applies to t
     console.log(`  ch1.block: ${won.length} of ${ends.length} ways to end the turn (stay, or one move) keep it out (the design chat found 5 of 32): ${won.map((w) => `${w.at} (opponent ${w.beside ? "stopped beside it on" : "detours, out of Stamina on"} ${w.foe})`).join(", ")}`);
     ok(won.length > 0 && won.length < ends.length && won.filter((w) => w.beside).length > 0, "ch1.block: some ways work, most by stopping the opponent next to your unit");
     // F053-3: standing next to your own flag (one way) also works, by making it detour until its Stamina runs out. Kept
-    // visible here so a change is noticed; the done line speaks only of the stop.
+    // visible here so a change is noticed. The done line was reworded to fit both wins (the Editor's ruling on F053-3).
     ok(detours.length <= 1, `ch1.block: at most the one known detour win (F053-3): ${detours.map((w) => w.at).join(", ") || "none"}`);
+    ok(!/stepped next to yours/.test(P.lessonText(L("ch1.block"), newest).done.line), "ch1.block: the done line doesn't claim the opponent stopped beside your unit (F053-3: the detour win stops nowhere near it)");
     // walkTo never moves away: an opponent already on the mark stays.
     const st = E.cloneLite(b.st); E.apply(st, { type: "end" }); U(b, st, "foe").hex = b.marks.flagSide[0];
     ok(P.opponentStep(b, st, 0) === null, "ch1.block: an opponent already on the mark doesn't move"); }
