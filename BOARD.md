@@ -1,18 +1,17 @@
-STATUS · updated 17 Dec 2026, 3:25 am ET
+STATUS · updated 17 Dec 2026, 9:36 am ET
 
-NEEDS YOU · 3
-  1. Review 050 Banked evade · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/157/
-  2. Hands-on check, then merge 053 Primer 2 · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/162
-  3. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
+NEEDS YOU · 2
+  1. Hands-on check, then merge 053 Primer 2 · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/162
+  2. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.04.01 · Build 43 · Rules v3.13 · Brain 13
-  Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next
+  On main: v4.05.00 · Build 44 · Rules v3.14 · Brain 13
+  Building: 053 → YY · would be v4.06.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: clear
+  Queue: 1 job waiting, oldest 0 min · lab using 1 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
@@ -31,18 +30,16 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    050 Banked evade · PR #157 · Ready · checks pass · not reviewed
     053 Primer 2 · PR #162 · Ready · checks pass · reviewed: merge
   Ready to start
-    none
+    051 Riding
   Waiting
-    051 Riding ← 050
     054 Primer 3 ← 053
     055 Cavalry lab ← 051
   Merged (last 3)
+    050 Banked evade · v4.05.00 · 17 Dec
     052 Primer 2 · v4.04.01 · 15 Dec
     047-4 Flag merge trigger · 15 Dec
-    047-3 Night tooling · 15 Dec
 
 CHATS
   Open
