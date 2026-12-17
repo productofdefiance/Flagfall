@@ -1,8 +1,7 @@
-STATUS · updated 17 Dec 2026, 1:05 pm ET
+STATUS · updated 17 Dec 2026, 1:09 pm ET
 
-NEEDS YOU · 2
+NEEDS YOU · 1
   1. Review 057 Screen only checks · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/171/
-  2. F056-1 · 17 Dec · The brief's "screen comparison: 0 pixels differ" can't hold on the phone's play screens, because the turn-start slide… · https://github.com/productofdefiance/Flagfall/blob/claude/magical-cori-5b7qda/flags/056.md#:~:text=F056%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -11,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 2 jobs waiting, oldest 169 min · lab using 6 of 20
+  Queue: 2 jobs waiting, oldest 173 min · lab using 6 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
@@ -22,7 +21,6 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under
 
 FLAGS (open, newest first)
-  ! F056-1 · ASK · 17 Dec · The brief's "screen comparison: 0 pixels differ" can't hold on the phone's play screens…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
@@ -31,7 +29,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     051 Riding · PR #169 · Draft · checks pass · not reviewed
-    056 Screen position · PR #168 · Draft · checks pass · not reviewed
+    056 Screen position · PR #168 · Draft · checks running · not reviewed
     057 Screen only checks · PR #171 · Ready · checks pass · not reviewed
   Ready to start
     054 Primer 3
