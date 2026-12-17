@@ -1,4 +1,4 @@
-STATUS · updated 17 Dec 2026, 3:10 am ET
+STATUS · updated 17 Dec 2026, 3:25 am ET
 
 NEEDS YOU · 3
   1. Review 050 Banked evade · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/157/
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: clear · lab using 1 of 20
+  Queue: clear
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
