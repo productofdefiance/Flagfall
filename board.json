@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17T03:59:56.237Z",
- "board": "STATUS · updated 16 Dec 2026, 10:59 pm ET\n\nNEEDS YOU · 3\n  1. Review 050 Banked evade · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/157/\n  2. Hands-on check, then merge 053 Primer 2 · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/162\n  3. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.01 · Build 43 · Rules v3.13 · Brain 13\n  Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (16 Dec, 12:24 am ET)\n  Queue: clear\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.04.00: stalls 11.0% In zone · fairness 35.4% Below · bot speed 0.70 s Under\n  7v7 v4.04.00: stalls 9.0% In zone · fairness 51.2% In zone · bot speed 1.3 s Under\n  9v9 v4.04.00: stalls 9.1% In zone · fairness 48.1% In zone · bot speed 2.1 s Under\n  13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under\n\nFLAGS (open, newest first)\n  ! F052-2 · ASK · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. For a screen-only build…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    050 Banked evade · PR #157 · Ready · checks pass · not reviewed\n    053 Primer 2 · PR #162 · Ready · checks pass · reviewed: merge\n  Ready to start\n    none\n  Waiting\n    051 Riding ← 050\n    054 Primer 3 ← 053\n    055 Cavalry lab ← 051\n  Merged (last 3)\n    052 Primer 2 · v4.04.01 · 15 Dec\n    047-4 Flag merge trigger · 15 Dec\n    047-3 Night tooling · 15 Dec\n\nCHATS\n  Open\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.04.01 - · full look and hit list; the Lineup screen jump fix · opened 16 Dec\n  Closed (last 5)\n    FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…\n    FF UI v4.04.00 - Scoreboard Circles · closed\n    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…\n    FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…\n    FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…\n",
+ "updated": "2026-12-17T08:10:52.849Z",
+ "board": "STATUS · updated 17 Dec 2026, 3:10 am ET\n\nNEEDS YOU · 3\n  1. Review 050 Banked evade · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/157/\n  2. Hands-on check, then merge 053 Primer 2 · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/162\n  3. F052-2 · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. · https://github.com/productofdefiance/Flagfall/blob/main/flags/052.md#:~:text=F052%2D2\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.04.01 · Build 43 · Rules v3.13 · Brain 13\n  Building: 050 → YY · would be v4.05.00 if merged next; 053 → YY · would be v4.05.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (17 Dec, 1:31 am ET)\n  Queue: clear · lab using 1 of 20\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.04.00: stalls 11.0% In zone · fairness 35.4% Below · bot speed 0.70 s Under\n  7v7 v4.04.00: stalls 9.0% In zone · fairness 51.2% In zone · bot speed 1.3 s Under\n  9v9 v4.04.00: stalls 9.1% In zone · fairness 48.1% In zone · bot speed 2.1 s Under\n  13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under\n\nFLAGS (open, newest first)\n  ! F052-2 · ASK · 15 Dec · Screen-only builds run an hour of replay games that cannot fail. For a screen-only build…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    050 Banked evade · PR #157 · Ready · checks pass · not reviewed\n    053 Primer 2 · PR #162 · Ready · checks pass · reviewed: merge\n  Ready to start\n    none\n  Waiting\n    051 Riding ← 050\n    054 Primer 3 ← 053\n    055 Cavalry lab ← 051\n  Merged (last 3)\n    052 Primer 2 · v4.04.01 · 15 Dec\n    047-4 Flag merge trigger · 15 Dec\n    047-3 Night tooling · 15 Dec\n\nCHATS\n  Open\n    FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec\n    FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.04.01 - · full look and hit list; the Lineup screen jump fix · opened 16 Dec\n  Closed (last 5)\n    FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…\n    FF UI v4.04.00 - Scoreboard Circles · closed\n    FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…\n    FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…\n    FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 3",
@@ -46,12 +46,17 @@
    "title": "RESULTS (last 24 hours)",
    "lines": [
     {
-     "text": "Nightly checks: pass (16 Dec, 12:24 am ET)",
+     "text": "Nightly checks: pass (17 Dec, 1:31 am ET)",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "Queue: clear",
+     "text": "Queue: clear · lab using 1 of 20",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec",
      "indent": 1,
      "mark": null
     },
@@ -282,7 +287,7 @@
   }
  },
  "schema": 2,
- "updatedText": "16 Dec 2026, 10:59 pm ET",
+ "updatedText": "17 Dec 2026, 3:10 am ET",
  "main": {
   "game": "v4.04.01",
   "build": 43,
@@ -296,16 +301,16 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear",
+  "text": "Queue: clear · lab using 1 of 20",
   "mark": null,
   "jobsWaiting": 0,
   "oldestWaitMin": 0,
-  "labUsing": 0
+  "labUsing": 1
  },
  "nightly": {
   "state": "pass",
-  "time": "2026-12-16T05:24:27Z",
-  "timeText": "16 Dec, 12:24 am ET"
+  "time": "2026-12-17T06:31:27Z",
+  "timeText": "17 Dec, 1:31 am ET"
  },
  "builds": {
   "building": [
@@ -399,6 +404,16 @@
   "mergedLimit": 3
  },
  "results": [
+  {
+   "id": "2026-12-17_nightly_health",
+   "kind": "nightly",
+   "version": "v4.04.01",
+   "date": "2026-12-17",
+   "dateText": "17 Dec",
+   "share5": 0.1,
+   "share7": 0.1,
+   "line": "4 matchups, 80 games"
+  },
   {
    "id": "2026-12-16_nightly_health",
    "kind": "nightly",
