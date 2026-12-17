@@ -1,4 +1,4 @@
-STATUS · updated 17 Dec 2026, 10:21 am ET
+STATUS · updated 17 Dec 2026, 10:23 am ET
 
 NEEDS YOU · 1
   1. F056-1 · 17 Dec · The brief's "screen comparison: 0 pixels differ" can't hold on the phone's play screens, because the turn-start slide… · https://github.com/productofdefiance/Flagfall/blob/claude/magical-cori-5b7qda/flags/056.md#:~:text=F056%2D1
@@ -6,11 +6,11 @@ NEEDS YOU · 1
 
 VERSION
   On main: v4.06.00 · Build 45 · Rules v3.14 · Brain 13
-  Building: 051 → YY · would be v4.07.00 if merged next; 056 → ZZ · would be v4.06.01 if merged next; 057 → none · no version
+  Building: 051 → YY · would be v4.07.00 if merged next; 056 → ZZ · would be v4.06.01 if merged next; 057 → none · no version; 057 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 30 jobs waiting, oldest 45 min · lab using 11 of 20
+  Queue: 39 jobs waiting, oldest 47 min · lab using 11 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
@@ -32,6 +32,7 @@ BUILDS
     051 Riding · PR #169 · Draft · checks running · not reviewed
     056 Screen position · PR #168 · Draft · checks running · not reviewed
     057 Screen only checks · PR #171 · Draft · checks running · not reviewed
+    057 Screen only checks · PR #172 · Draft · checks running · not reviewed
   Ready to start
     054 Primer 3
     058 Tests that age
@@ -47,10 +48,9 @@ CHATS
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
     FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec
     FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec
-    FF Main v4.04.01 - · full look and hit list; the Lineup screen jump fix · opened 16 Dec
   Closed (last 5)
+    FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…
     FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…
     FF UI v4.04.00 - Scoreboard Circles · closed
     FF Main v4.03.00 - v4.04.00 · closed 15 Dec · brief 049 explained and reviewed (merged); F049-3 tested (not the draw rule)…
     FF Banked Evade v4.02.00 - v4.04.00 · closed 15 Dec · brief 050 written and building (#157); rulings 1 to 4 and the 6.5 text agreed…
-    FF Games v4.01.00 - v4.02.00 · closed 15 Dec · nine of the Editor's 13v13 games replayed and analysed; bot behaviour queue…
