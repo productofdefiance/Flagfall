@@ -62,24 +62,28 @@ Every preset plays and replays identically (no engine change). Every older brain
 ## The Editor's hands-on check
 Play one 9v9 or 13v13 game against the new brain with a squad that has riders (the play link). Watch its Light Cavalry on turns 2 to 4: does it still ride in alone and die, and does it fire Breakaway or circle?
 
-## Report back
-- Stage A tables per setting (head to head, bar, rider warm-ups warmed / fired / lapsed per game for Charge and Breakaway, Pursuits per game, `charge_mult`, riders speared), the value chosen and why, one line each.
-- Stage B: head to head, the bars, Measurement 3, the lineup screen next to #143's, the identity check, bot speed (median and slowest side-turn), and whether the rule for the default holds.
-- Bot behaviour queue items 2, 7 and 11: seen less, the same, or more (riders dead by their side's turn 3; Breakaway warm-ups in a row with no firing; Heavy Cavalry braces in a row).
-- Settings review: no effect found; missing settings (with evidence).
-
----
-
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code. Status: **Stage A running** (screens queued in this pull request). Stage B, the default decision and the settings review follow.*
 
 - **What's in:**
+  - **Base: Brain 13.** It is the default on `main` (050 locked v3.14 but kept Brain 13 as the default; Brain 14 is not the default). The brief's "Brain 14 if 050 is locked" assumed the lock would also make Brain 14 the default; it didn't, so the build follows "the default brain on `main`". Brain 15 therefore has no `holdEvade` (Brain 14's setting). Measured on v3.14, the newest preset.
+  - **Brain 15 (Riding)** (`brain.js`): a copy of Brain 13 plus three settings in `cav`, at base values that play Brain 13 game for game (`warmFromRide` 0, `pursuitSetup` 0, `riderCaution` 1). Not the default yet. Settings lines on the Opponent tab; carried by watch links and lab orders (`brain15:warmFromRide=0.5`).
+  - **`cav.warmFromRide`** (`bot.js`, `warmEdge`, `rideBest51`): a rider's warm-up is valued at (1 − w) × its guess + w × its best ride next turn, in the guess's units. The best ride is worked out once per warm-up reading, from the rider's own hex (the same sums as 043's `rideNext5`) and from its `rideHexes` (4) best move hexes next turn. Without a plan search, "best" move hexes are the hexes it could move to next turn that are next to no enemy, nearest an enemy off its flag first. Its friends are left off the board for this reading (they can move out of the way first next turn), so a plan that moves only friends reads it once (speed, below). `warmRide` stays at 0 and unchanged.
+  - **`cav.pursuitSetup`** (`cav5`): a braced Light Cavalry with Pursuit ready gains `pursuitSetup` × (Pursuit's damage × `model.hp` + the Pursued Stamina loss × `model.stamina`) for each enemy next to it with an open hex (empty, not a flag) not next to the rider. The model already prices Stamina (`model.stamina`, 0.5 a point), so no ASK was needed. `pursuitBrace` unchanged.
+  - **`cav.riderCaution`** (`risk5Detail`): the hits a rider could take next turn count `riderCaution` times when it ends with no friend next to it and no kill this turn. A kill is read two ways, so a plan made again after a roll still knows it: a mark on the planned position when the rider's attack removes an enemy, and, at the start of a plan, the match's own actions this turn (a rider whose attack target is now removed). As Light caution worked for foot, the multiplier also changes which hits the enemy is expected to make first.
+  - **Charge lines:** no new setting yet; `charge_mult`, `spear_riders` and the speared counts are read in every screen line (below).
+  - **New lab measure `riding`** (`sims/lab/measures.js`): the queue items, per side: riders removed before their side's 4th turn starts (by the end of the enemy turn after its 3rd), the longest run of Breakaway warm-ups with no firing between them (and runs of 3+), the longest run of a Heavy Cavalry's turns ending braced (and runs of 3+).
+  - **Tests:** `test_brain15.js` (58 checks): Brain 15 differs from Brain 13 only in the three settings; base values play Brain 13's 9v9 game; the 5v5 and 7v7 identity at the shipped and at extreme values; untaught, the settings are never read; one position per setting where the base value plays as Brain 13 and a non-base value changes the choice (a Light Cavalry whose only ride next turn is the strike alone: Brain 13 warms, `warmFromRide` 1 braces; a Light Cavalry two hexes from a Light Ranged: Brain 13 attacks, `pursuitSetup` 2 rides beside it and braces; the turn-2 lone ride from a real 9v9 game: Brain 13 rides deep to hit an archer and ends alone in reach of 6 enemies, `riderCaution` 2.5 strikes nearer and steps back beside a friend). Four older tests (`test_brain11`, `12`, `13`, `regress_engine`) now allow Brain 15; no check loosened beyond that.
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
+  - A rider with a valued warm-up and **no ride at all** next turn did not occur in 7,000 random 5v5-field positions (Heavy and Light Cavalry, 4 enemies within 4 hexes): when the warm-up reading finds a target in reach, a ride nearly always exists. So `warmFromRide`'s work is mostly on weak rides (Breakaway with the strike alone, 1 hit against a guess of 2; Charge with a short run), not on none. The test position uses the one-hit Breakaway.
+- **Checks run and results (paste regression hashes):** session run, 17 Dec, Brain 15 at its base values:
+  - `node tools/run-tests.js --level quick`: 81 of 81 pass (`board_check.js` 10: 11 games, 0 different; `test_version.js` failed once only because the copy was stamped before `releases/051.json` was added; re-stamped, 41 of 41).
+  - `regress_engine.js` against `main`'s board (3 games a set): all 41 lines identical, e.g. `match3 37397ef2bd3ed86b`, `v3 26371927b53d4413`, `v3.12 9v9 brain13 fddff0fcfaa86be3`, `v3.13 13v13 brain14 840da267a4004391`. New lines (Brain 15) equal Brain 13's: `v3.11 9v9 brain15 5901725c37fb9839`, `v3.11 13v13 f8d014b884a03d21`, `v3.12 9v9 fddff0fcfaa86be3`, `v3.12 13v13 c54cf9489b1571bc`, `v3.13 9v9 abff2592cced08b4`, `v3.13 13v13 840da267a4004391`. No engine change.
+  - Speed, one 13v13 session game, `warmFromRide` 1 against Brain 13: the ride reading costs about 1.2 s of a game side's 6 s; worst side-turn 2.2 s (limit 10 s). Positions scored per side-turn are unchanged by the reading (it scores none); the lab's timing over Stage A is below.
 - **Baseline table (rule changes only):** n/a
-- **Bot minimum (met / not met, with numbers):**
-- **Primer (lessons added or changed, or none):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+- **Bot minimum (met / not met, with numbers):** pending Stage A.
+- **Primer (lessons added or changed, or none):** none.
+- **Settings review (brain builds only):** pending.
+- **Known gaps:** pending.
+- **Flags closed / opened:** pending.
+- **Pull request:** #169, branch `claude/dazzling-fermat-861yuq` (started from `brief/051-riding`, `main` merged in).
