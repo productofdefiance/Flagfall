@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17T21:31:11.198Z",
- "board": "STATUS · updated 17 Dec 2026, 4:31 pm ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.06.01 · Build 46 · Rules v3.14 · Brain 13\n  Building: 051 → YY · would be v4.07.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (17 Dec, 1:31 am ET)\n  Queue: 8 jobs waiting, oldest 32 min · lab using 6 of 20\n  same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under\n  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under\n  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under\n  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under\n\nFLAGS (open, newest first)\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    051 Riding · PR #169 · Draft · checks pass · not reviewed\n  Ready to start\n    054 Primer 3\n    058 Tests that age\n  Waiting\n    055 Cavalry lab ← 051\n  Merged (last 3)\n    056 Screen position · v4.06.01 · 17 Dec\n    057 Screen only checks · 17 Dec\n    053 Primer 2 · v4.06.00 · 17 Dec\n\nCHATS\n  Open\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.06.00 - · hit list across Code chats, pull requests and design chats · opened 17 Dec\n  Closed (last 5)\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n    FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…\n    FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…\n    FF UI v4.04.00 - Scoreboard Circles · closed\n",
+ "updated": "2026-12-17T21:32:29.662Z",
+ "board": "STATUS · updated 17 Dec 2026, 4:32 pm ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.06.01 · Build 46 · Rules v3.14 · Brain 13\n  Building: 051 → YY · would be v4.07.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (17 Dec, 1:31 am ET)\n  Queue: 12 jobs waiting, oldest 33 min · lab using 5 of 20\n  same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under\n  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under\n  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under\n  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under\n\nFLAGS (open, newest first)\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    051 Riding · PR #169 · Draft · checks pass · not reviewed\n  Ready to start\n    054 Primer 3\n    058 Tests that age\n  Waiting\n    055 Cavalry lab ← 051\n  Merged (last 3)\n    056 Screen position · v4.06.01 · 17 Dec\n    057 Screen only checks · 17 Dec\n    053 Primer 2 · v4.06.00 · 17 Dec\n\nCHATS\n  Open\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.06.00 - · hit list across Code chats, pull requests and design chats · opened 17 Dec\n  Closed (last 5)\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n    FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…\n    FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…\n    FF UI v4.04.00 - Scoreboard Circles · closed\n",
  "sections": [
   {
    "title": "NEEDS YOU · 0",
@@ -41,7 +41,12 @@
      "mark": null
     },
     {
-     "text": "Queue: 8 jobs waiting, oldest 32 min · lab using 6 of 20",
+     "text": "Queue: 12 jobs waiting, oldest 33 min · lab using 5 of 20",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec",
      "indent": 1,
      "mark": null
     },
@@ -263,7 +268,7 @@
   }
  },
  "schema": 2,
- "updatedText": "17 Dec 2026, 4:31 pm ET",
+ "updatedText": "17 Dec 2026, 4:32 pm ET",
  "main": {
   "game": "v4.06.01",
   "build": 46,
@@ -277,11 +282,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 8 jobs waiting, oldest 32 min · lab using 6 of 20",
+  "text": "Queue: 12 jobs waiting, oldest 33 min · lab using 5 of 20",
   "mark": "running",
-  "jobsWaiting": 8,
-  "oldestWaitMin": 32,
-  "labUsing": 6
+  "jobsWaiting": 12,
+  "oldestWaitMin": 33,
+  "labUsing": 5
  },
  "nightly": {
   "state": "pass",
@@ -359,6 +364,16 @@
   "mergedLimit": 3
  },
  "results": [
+  {
+   "id": "2026-12-17_same-v4.06.01",
+   "kind": "same",
+   "version": "v4.06.01",
+   "date": "2026-12-17",
+   "dateText": "17 Dec",
+   "share5": 0.119,
+   "share7": 0.099,
+   "line": "4 matchups, 4,000 games"
+  },
   {
    "id": "2026-12-17_same-v4.06.00",
    "kind": "same",
@@ -17356,6 +17371,12 @@
   ]
  },
  "otherRuns": [
+  {
+   "id": "2026-12-17_same-v4.06.01",
+   "title": "Same games as v4.05.00",
+   "dateText": "17 Dec",
+   "line": "v4.06.01 changed no game, so the lab reused v4.05.00’s release games."
+  },
   {
    "id": "2026-12-17_same-v4.06.00",
    "title": "Same games as v4.05.00",
