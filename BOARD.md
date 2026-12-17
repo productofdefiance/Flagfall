@@ -1,4 +1,4 @@
-STATUS · updated 17 Dec 2026, 3:22 pm ET
+STATUS · updated 17 Dec 2026, 3:50 pm ET
 
 NEEDS YOU · 2
   1. Review 056 Screen position · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/168/
@@ -11,17 +11,17 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 1 job waiting, oldest 0 min · lab using 2 of 20
+  Queue: clear · lab using 1 of 20
   same v4.06.00 · same games as v4.05.00 (same game key) · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
-  5v5 v4.04.00: stalls 11.0% In zone · fairness 35.4% Below · bot speed 0.70 s Under
-  7v7 v4.04.00: stalls 9.0% In zone · fairness 51.2% In zone · bot speed 1.3 s Under
-  9v9 v4.04.00: stalls 9.1% In zone · fairness 48.1% In zone · bot speed 2.1 s Under
-  13v13 v4.04.00: stalls 4.8% In zone · fairness 30.6% Below · bot speed 6.3 s Under
+  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under
+  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under
+  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under
+  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under
 
 FLAGS (open, newest first)
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
