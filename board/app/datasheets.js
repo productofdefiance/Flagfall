@@ -61,8 +61,10 @@
     ["doubleKoToTiebreak", "A double knockout goes to the tiebreaks", "v3.2: if one action finishes both sides, the turn-limit order decides: more pull damage, then less unit cap lost, then a draw."],
     ["turnLimitByFormat", "Turn limit per format", "v3.4: 5v5 and 7v7 each have their own turn limit (Turn limit, 5v5 / 7v7); other formats use Turn limit."],
     ["fields", "One field per format", "v3.8: 5v5 and 7v7 each play on their own field (5v5: 103 hexes, flags D3 and D15, deploy radius 5v5; 7v7: 147 hexes). Off: every format plays on the old 139-hex field."],
-    ["routeRule211", "Routes (2.11)", "v3.9: a move walks the cheapest route to the hex you pick (then one that arrives, then fewer dangers, then toward the centre column, then toward your own flag). It stops where it enters a Mark on the way, and set spear can hit it on the way. Off: the move jumps to the hex."]
+    ["routeRule211", "Routes (2.11)", "v3.9: a move walks the cheapest route to the hex you pick (then one that arrives, then fewer dangers, then toward the centre column, then toward your own flag). It stops where it enters a Mark on the way, and set spear can hit it on the way. Off: the move jumps to the hex."],   // Brief 050: the missing comma here (Brief 049) dropped this row and the next and stopped the Rules sheet drawing
     ["limitFlagOnly", "Turn limit: flag damage only (2.7)", "v3.13: at the turn limit, and in a double knockout, more pull damage wins; level on the flag is a draw. Unit cap lost no longer breaks a tie."],
+    ["bankEvade", "Evade waits until the turn ends (6.5)", "v3.14: a pending Evade lasts until its side's turn ends. Other units may act first, and the Evade may be split into several moves. It is lost if the unit it attacked is removed."],
+    ["evadeWaitSupport", "A unit waiting on its Evade gives Support", "v3.14: a unit that has attacked and not yet finished its Evade still gives Support. Off: no Support while it waits."],
   ];
   const CARD_FIELDS = [
     ["icon", "Icon", "icon"],
@@ -112,6 +114,8 @@
   /** Brief 049: the rows that state the turn-limit order say it as this rule set plays it (v3.13, limitFlagOnly: flag
       damage only; older rule sets keep their text). */
   function orderText(rs, k, desc) {
+    // Brief 050 (v3.14, bankEvade): the Evade row as the amended 6.5 reads.
+    if (k === "evade" && rs.switches && rs.switches.bankEvade) return "After an adjacent attack that leaves the target standing, a unit with Evade may keep moving, each step further from the target, with its remaining movement, Stamina and Command. " + (rs.switches.evadeWaitSupport ? "It still gives Support; no attack, brace, pull or swap after." : "No Support while it waits; no attack, brace, pull or swap after.");
     if (!(rs.switches && rs.switches.limitFlagOnly)) return desc;
     if (k === "turnLimit") return "Turns per player. Then more pull damage wins; level on the flag is a draw.";
     if (k === "doubleKoToTiebreak") return "v3.2: if one action finishes both sides, the turn-limit order decides: more pull damage, then a draw (v3.13: unit cap lost no longer counts).";

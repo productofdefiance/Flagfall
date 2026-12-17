@@ -134,12 +134,14 @@
       }
     }
     ui.ghost = null; ui.armed = null; ui.sheet = null; ui.spRow = false;
-    if (o && o.evading && here && here.team === sel.team && here.uid !== sel.uid) endEvade(sel.uid);   // v3.3
+    if (o && o.evading && here && here.team === sel.team && here.uid !== sel.uid && !banked()) endEvade(sel.uid);   // v3.3 (v3.14: the Evade waits)
     ui.sel = here ? (ui.sel === here.uid ? null : here.uid) : null;
     render();
   }
   /** v3.3: picking another unit ends a pending Evade, as End unit does. */
   function endEvade(uid) { const keep = App.ui.sel; act({ type: "done", uid }); App.ui.sel = keep; }
+  /** v3.14 (bankEvade, Brief 050): a pending Evade lasts until the turn ends, so picking another unit keeps it. */
+  const banked = () => !!(App.st && App.st.rs.switches && App.st.rs.switches.bankEvade);
 
   // ---------- Drag one unit onto a friend to swap ----------
   function onPointerDown(e) {
@@ -171,7 +173,7 @@
       return;
     }
     if (!d.active && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) {
-      const o0 = selOptions(); if (o0 && o0.evading && App.ui.sel !== d.uid) endEvade(App.ui.sel);   // v3.3
+      const o0 = selOptions(); if (o0 && o0.evading && App.ui.sel !== d.uid && !banked()) endEvade(App.ui.sel);   // v3.3 (v3.14: the Evade waits)
       d.active = true; App.ui.sel = d.uid; App.ui.ghost = null; App.ui.armed = null; App.ui.sheet = null; App.ui.spRow = false; render();
     }
     if (!d.active) return;
