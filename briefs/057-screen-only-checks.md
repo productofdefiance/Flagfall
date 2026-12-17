@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Game version | **none** (tooling: the checks workflow and the lab's file lists; nothing a player sees). `releases/057.json`: `"bump": "none"` |
+| Game version | **ZZ** (throwaway only) (tooling: the checks workflow and the lab's file lists; nothing a player sees). `releases/057.json`: `"bump": "none"` |
 | Chat name | FF Build 057 Screen Checks |
 | Lane | Lab (tooling) |
 | Rule set | none |

@@ -1,4 +1,4 @@
-/* Flagfall Arena — board app: screens, drawing, taps, data sheets and storage, in one file per screen area under
+/* Flagfall Arena (throwaway, Brief 057 fast-path proof; never merged) — board app: screens, drawing, taps, data sheets and storage, in one file per screen area under
    board/app/ (Brief 045). This file is the shared start: the constants and helpers every file uses, the skin, line icons,
    storage, formats, the App state, unit-type icons, navigation and the dialog. It creates window.GGApp, the namespace the
    other files share: each reads what it needs from it at its top and puts what others call on it at its end.
