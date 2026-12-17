@@ -56,9 +56,11 @@
     }
   }
   /** Start a match from the New game set-up. Every lineup passes the squad check first (Game Laws 2.2, 2.16): an
-      illegal lineup never starts, from any path. Returns false (and says why) if one is refused. */
-  function startMatch() {
-    const s = App.setup, rsId = GGApp.rsIdOf(s), rs = App.rulesets[rsId] || D.DEFAULT_RULESET, fm = formatOf(s.format), rule = Squad.isRule(s.squad) ? s.squad : "open";
+      illegal lineup never starts, from any path. Returns false (and says why) if one is refused.
+      Brief 054: `setup` and `picks` (the human sides' lineups) start one from another set-up (Your first match, from the
+      primer) by the same path; without them, New game's own (App.setup, App.picks). */
+  function startMatch(setup, picks) {
+    const s = setup || App.setup, humanPicks = picks || App.picks, rsId = GGApp.rsIdOf(s), rs = App.rulesets[rsId] || D.DEFAULT_RULESET, fm = formatOf(s.format), rule = Squad.isRule(s.squad) ? s.squad : "open";
     const players = {}, brains = {}, names = {}, lineups = {}, mix = {};
     for (const t of ["N", "S"]) {
       const p = s.players[t];
@@ -71,7 +73,7 @@
       } else {
         players[t] = { type: "human" }; names[t] = (p.name || "").trim() || sideName(t);
         if (rule === "random") { mix[t] = "random"; pick = WT.squadCounts(rs, fm.size, "random", s.seed, t, null); }
-        else pick = App.picks[t];
+        else pick = humanPicks[t];
       }
       const chk = pick ? Squad.check(rs, fm.size, pick, rule) : { status: "blocked", reason: "No lineup." };
       if (chk.status === "blocked") { toast(`${sideName(t)}: ${chk.reason}`); return false; }

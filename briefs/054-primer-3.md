@@ -87,25 +87,28 @@ This build is the primer: chapter 1 lessons 11 to 13 and Your first match.
 2. In lesson 13, end the turn at once: a draw and the missed sheet. Then win it.
 3. Start Your first match from the chapter 1 list and play it through. Afterwards, its row shows done, and the match is in Matches.
 
-## Report back
-- The result and the play link.
-- Lesson 13's set-up as built on v3.13, and the squad Pick lineup chose for the first match.
-- The `test_primer.js` and acceptance-test output.
-- Screenshots next to their v14 and v12 artboards.
-- Anything beyond the brief, and why.
-
----
-
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code (branch `claude/clever-curie-1jjwtc`, started from `brief/054-primer-3` with `main` merged in).*
 
 - **What's in:**
+  - **Runner (`board/primer/primer.js`, §A):** `start: "deploy"` (the engine's own new match, still deploying, each side the computer's Pick lineup under `setup.squad`; the player deploys first, then the opponent as the computer does); `dice: "real"` (steady dice off; the check still builds it steady); `turn: "last"` (the turn set to the format's limit before the first action; End turn plays the opponent's turn and its end, so the match ends at the limit); `at: "ownFlag"`; goals `deployed`, `attacked { unit }` and `win`; tokens `{dice}`, `{deployRings}` and the runtime `{dealt}` (read from the match's own record of the attack).
+  - **Lessons 11 to 13 (`board/primer/lessons.js`, §C)** with the brief's text, under the group "Your first match". Lesson 13 `needs` fields, flagHolder and limitFlagOnly (v3.13 on), as F053-1 ruled for such lessons; "Level is a draw" is only true from v3.13.
+  - **Lesson 13 as built on v3.13 (and v3.14, the same):** your HM D5, the opponent's HM D3 (on North's flag, holding it), both 20 HP, both flags 10; turn 25 of 25; opponent `hold`. The plan the check finds: move D4, attack, End turn: 2.33 damage on the flag, "turn limit, more pull damage", you win. Ending at once: "turn limit, draw". Without Attack: impossible (mustFail). No pull is offered while the flag is held.
+  - **The squad Pick lineup chose (lesson 11 and the first match):** HM, HM2, HR, HA, HA2 (Heavy Melee ×2, Heavy Ranged, Heavy Anti-Cavalry ×2), the same for any seed under Heavy only; the opponent's is the same.
+  - **Your first match (§B):** the chapter's last row has three states (as before; then outlined "Your first match" with Start; done, with Replay); the sheet (v14-15); Start match goes through New game's own `startMatch` with a set-up of 5v5, Heavy only, South human and first, North the computer with the default opponent ("default", today's), and South's lineup from the computer's Pick lineup. A match in progress is first abandoned with New game's own question (shared now). Which match is the first match is kept on this device only (`primerFirst`), never in the record; when any match ends and is saved, the row is marked done if it is that match (so leaving and continuing later counts too).
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Primer (lessons added or changed, or none):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
+  - Lesson 11 has a missed line ("Not placed …") although the brief says none: every lesson must have one for the runner and the check; it can never show (the lesson can't end without Ready).
+  - Starting a lesson hides any dice line still showing from the one before (it carried "Dice 7" from lesson 12 into lesson 13). Display only.
+  - The board's "Abandon the match in progress?" step moved into one shared function (`abandonCurrent`) so New game and Start match ask the same way; New game behaves as before.
+- **Checks run and results (paste regression hashes):** REGRESS_PLACEHOLDER
+- **Baseline table (rule changes only):** n/a, no rule change.
+- **Bot minimum (met / not met, with numbers):** n/a (the brief: the first match uses today's default opponent unchanged; lessons use no bot).
+- **Primer (lessons added or changed, or none):** added lessons 11 (`ch1.deploy`), 12 (`ch1.dice`), 13 (`ch1.ends`) and the finale Your first match (`ch1.first`). Lessons 1 to 10 unchanged (`lessons.js` diff touches only the header and the new entries; their checks print the same set-ups and plans as after 053).
+- **Settings review (brain builds only):** n/a.
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - The v14 and v12 artboards aren't in this repository, so the screenshots (`briefs/img/054/`, 393 × 665) stand alone: please compare them with v14-14, v14-15 and the v12 lesson artboards yourself. `v14-14-…` and `v14-15-…` are the two new screens; `chapter1-before-lesson13` shows the old "Then: a real match" row; `chapter1-first-match-done` the row after the match.
+  - "Your first match"'s row line wraps to two lines at 393 px, so that row is taller than the lesson rows.
+  - Lesson 13 shows the flag and unit as display-rounded halves (7.5 and 15.5) for 7.67 and 15.33; the done line names no number, so nothing reads wrong.
+  - Learn to play's chapter card says "All done" before the first match is played (F054-1).
+- **Flags closed / opened:** none closed. Opened in `flags/054.md`: F054-1 (ASK: the chapter card before the first match), F054-2 (ASK: `{dice}` wording on a one-die rule set).
+- **Pull request:** PR_PLACEHOLDER
