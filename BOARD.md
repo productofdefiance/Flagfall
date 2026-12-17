@@ -1,4 +1,4 @@
-STATUS · updated 17 Dec 2026, 10:23 am ET
+STATUS · updated 17 Dec 2026, 10:37 am ET
 
 NEEDS YOU · 1
   1. F056-1 · 17 Dec · The brief's "screen comparison: 0 pixels differ" can't hold on the phone's play screens, because the turn-start slide… · https://github.com/productofdefiance/Flagfall/blob/claude/magical-cori-5b7qda/flags/056.md#:~:text=F056%2D1
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 39 jobs waiting, oldest 47 min · lab using 11 of 20
+  Queue: 29 jobs waiting, oldest 60 min · lab using 7 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
@@ -48,6 +48,7 @@ CHATS
     FF UI v4.03.00 - Primer 2 · learn-to-play primer part 2: chapter 1 lessons 4 to 13 and Your first match (drawings, then the brief) · opened 14 Dec
     FF Main v4.04.00 - · reviews of 047-4 and 047-3; riding brief; 050 verdict and opening grid reading · opened 15 Dec
     FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec
+    FF Main v4.06.00 - · hit list across Code chats, pull requests and design chats · opened 17 Dec
   Closed (last 5)
     FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…
     FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…
