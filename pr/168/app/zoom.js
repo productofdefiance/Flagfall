@@ -344,7 +344,7 @@
     for (const ev of ["pointerdown", "touchstart", "wheel"]) sc.addEventListener(ev, stopSlide, { capture: true, passive: true });
     const step = () => {
       if (Slide !== s) return;
-      if (Math.abs(sc.scrollLeft - s.at[0]) > 2 || Math.abs(sc.scrollTop - s.at[1]) > 2) { stopSlide(); return; }   // moved by someone else: they win
+      if (Math.abs(sc.scrollLeft - s.at[0]) > 2 || Math.abs(sc.scrollTop - s.at[1]) > 2 || App.ui.sel || App.ui.armed || App.ui.sheet) { stopSlide(); return; }   // moved by someone else, or the player has begun: they win
       const p = Math.min(1, (performance.now() - t0) / SLIDE_MS), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       sc.scrollTop = y0 + (top - y0) * e; sc.scrollLeft = x0 + (left - x0) * e;
       s.at = [sc.scrollLeft, sc.scrollTop];
@@ -358,6 +358,7 @@
     if (!st || App.view !== "play" || st.phase !== "play" || st.turn + st.toMove !== key || !sc || !svg.clientHeight) return;
     const left = Math.max(0, ...Anim.plays.map((r) => r.t0 + r.dur - performance.now()));
     if (left > 0) { setTimeout(() => turnFocus(key), left + 20); return; }
+    if (App.ui.sel || App.ui.armed || App.ui.sheet) return;   // the player has already started the turn: their view wins
     const u = frontUnit(st, st.toMove);
     if (!u) return;
     const to = centreOn(u.hex);
