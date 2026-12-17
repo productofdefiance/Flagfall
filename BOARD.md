@@ -1,17 +1,16 @@
-STATUS · updated 17 Dec 2026, 4:11 pm ET
+STATUS · updated 17 Dec 2026, 4:30 pm ET
 
-NEEDS YOU · 2
+NEEDS YOU · 1
   1. Review 056 Screen position · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/168/
-  2. Review 057 Screen only checks · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/171/
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.06.00 · Build 45 · Rules v3.14 · Brain 13
-  Building: 051 → YY · would be v4.07.00 if merged next; 056 → ZZ · would be v4.06.01 if merged next; 057 → none · no version
+  Building: 051 → YY · would be v4.07.00 if merged next; 056 → ZZ · would be v4.06.01 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 5 jobs waiting, oldest 12 min · lab using 5 of 20
+  Queue: 9 jobs waiting, oldest 31 min · lab using 5 of 20
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
@@ -33,16 +32,15 @@ BUILDS
   Building
     051 Riding · PR #169 · Draft · checks pass · not reviewed
     056 Screen position · PR #168 · Ready · checks pass · not reviewed
-    057 Screen only checks · PR #171 · Ready · checks pass · not reviewed
   Ready to start
     054 Primer 3
     058 Tests that age
   Waiting
     055 Cavalry lab ← 051
   Merged (last 3)
+    057 Screen only checks · 17 Dec
     053 Primer 2 · v4.06.00 · 17 Dec
     050 Banked evade · v4.05.00 · 17 Dec
-    052 Primer 2 · v4.04.01 · 15 Dec
 
 CHATS
   Open
