@@ -64,6 +64,7 @@
     else Think.ready = { t, c, used: d.used };   // kept until the match is on screen again
   }
   function botTick() {
+    if (App.lesson) { GGApp.lessonTick(); return; }   // Brief 053: a lesson's opponent is a script, never the bot
     const st = App.st;
     if (Think.pending && !ticketLive(Think.pending)) stopWorker();   // the match was left or changed: no old answer lands
     if (Think.ready && !ticketLive(Think.ready.t)) Think.ready = null;
@@ -137,6 +138,7 @@
   /** The unit bar's bot line (Brief 034 §2): "North is scheming" and three moving dots before its first action of the
       turn; after that its last reason this turn, without the plan's step count. */
   function botBarLine(st) {
+    if (App.lesson) return `${ic("bot", 18)}<span>The opponent’s turn</span>`;   // Brief 053: a script: no "scheming" line
     const moves = botMovesThisTurn(st), last = moves[moves.length - 1];
     if (last) return `${ic("bot", 18)}<span>${esc(UI.botReasonShown(last.reason))}</span>`;
     return `${ic("bot", 18)}<span class="botthink">${esc(UI.botThinking(st.names[st.toMove] || sideName(st.toMove)))}<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span>`;
@@ -152,7 +154,7 @@
     const el = lineEl();
     if (!el) return;
     const st = App.st, m = App.match;
-    const live = App.view === "play" && st && m && st.phase === "play" && !App.ui.cover;
+    const live = App.view === "play" && st && m && st.phase === "play" && !App.ui.cover && !App.lesson;   // Brief 053: a lesson's opponent doesn't think
     if (!st || !m || st.phase !== "play" || (Line && Line.match !== m.id)) Line = null;   // over, or another match: gone at once
     const bot = live && isBot(st.toMove) ? { key: m.id + ":" + st.turn + st.toMove, team: st.toMove, turn: st.turn } : null;
     if (Line && !Line.end && (!bot || bot.key !== Line.key)) lineEnd();   // its turn ended: run to full, hold, fade

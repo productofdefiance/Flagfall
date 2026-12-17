@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const GGApp = window.GGApp;
-  const { E, D, BR, $, esc, toast, Store, App, iconInline, backbar } = GGApp;   // core.js
+  const { E, D, BR, $, esc, toast, Store, App, iconInline, backbar, paintView } = GGApp;   // core.js
   // ---------- Data sheet: rule sets ----------
   const GAME_FIELDS = [
     ["command", "Command per turn", "Shared pool for the whole team. Every action spends it; unspent Command is lost."],
@@ -61,8 +61,10 @@
     ["doubleKoToTiebreak", "A double knockout goes to the tiebreaks", "v3.2: if one action finishes both sides, the turn-limit order decides: more pull damage, then less unit cap lost, then a draw."],
     ["turnLimitByFormat", "Turn limit per format", "v3.4: 5v5 and 7v7 each have their own turn limit (Turn limit, 5v5 / 7v7); other formats use Turn limit."],
     ["fields", "One field per format", "v3.8: 5v5 and 7v7 each play on their own field (5v5: 103 hexes, flags D3 and D15, deploy radius 5v5; 7v7: 147 hexes). Off: every format plays on the old 139-hex field."],
-    ["routeRule211", "Routes (2.11)", "v3.9: a move walks the cheapest route to the hex you pick (then one that arrives, then fewer dangers, then toward the centre column, then toward your own flag). It stops where it enters a Mark on the way, and set spear can hit it on the way. Off: the move jumps to the hex."]
+    ["routeRule211", "Routes (2.11)", "v3.9: a move walks the cheapest route to the hex you pick (then one that arrives, then fewer dangers, then toward the centre column, then toward your own flag). It stops where it enters a Mark on the way, and set spear can hit it on the way. Off: the move jumps to the hex."],   // Brief 050: the missing comma here (Brief 049) dropped this row and the next and stopped the Rules sheet drawing
     ["limitFlagOnly", "Turn limit: flag damage only (2.7)", "v3.13: at the turn limit, and in a double knockout, more pull damage wins; level on the flag is a draw. Unit cap lost no longer breaks a tie."],
+    ["bankEvade", "Evade waits until the turn ends (6.5)", "v3.14: a pending Evade lasts until its side's turn ends. Other units may act first, and the Evade may be split into several moves. It is lost if the unit it attacked is removed."],
+    ["evadeWaitSupport", "A unit waiting on its Evade gives Support", "v3.14: a unit that has attacked and not yet finished its Evade still gives Support. Off: no Support while it waits."],
   ];
   const CARD_FIELDS = [
     ["icon", "Icon", "icon"],
@@ -107,11 +109,13 @@
       <tr><td>Parry damage</td><td><input type="number" min="0" step="0.5" data-top="parryDamage" value="${rs.parryDamage}"></td><td class="desc">A braced unit with “Parry” hits back an adjacent attacker that hits it. Used when Parry % is 0.</td></tr>
       <tr><td>Parry %</td><td><input type="number" min="0" step="1" data-top="parryPct" value="${rs.parryPct || 0}"></td><td class="desc">Parry as this share of the attacker's Strength, to the half point. 0 = use the flat number above.</td></tr></tbody></table></div>`;
     h += `<p class="note">Traits and brace benefits are picked from a list because each one is a rule in the engine. A new kind of trait or benefit needs a code change; any number here does not.</p></div></div>`;
-    el.innerHTML = h;
+    paintView(el, h);
   }
   /** Brief 049: the rows that state the turn-limit order say it as this rule set plays it (v3.13, limitFlagOnly: flag
       damage only; older rule sets keep their text). */
   function orderText(rs, k, desc) {
+    // Brief 050 (v3.14, bankEvade): the Evade row as the amended 6.5 reads.
+    if (k === "evade" && rs.switches && rs.switches.bankEvade) return "After an adjacent attack that leaves the target standing, a unit with Evade may keep moving, each step further from the target, with its remaining movement, Stamina and Command. " + (rs.switches.evadeWaitSupport ? "It still gives Support; no attack, brace, pull or swap after." : "No Support while it waits; no attack, brace, pull or swap after.");
     if (!(rs.switches && rs.switches.limitFlagOnly)) return desc;
     if (k === "turnLimit") return "Turns per player. Then more pull damage wins; level on the flag is a draw.";
     if (k === "doubleKoToTiebreak") return "v3.2: if one action finishes both sides, the turn-limit order decides: more pull damage, then a draw (v3.13: unit cap lost no longer counts).";
@@ -129,7 +133,7 @@
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Switch</th><th>On</th><th>What it does</th></tr></thead><tbody>`;
     for (const [k, label, desc] of SWITCHES) h += `<tr><td>${label}</td><td><input type="checkbox" data-switch="${k}" ${rs.switches[k] ? "checked" : ""} aria-label="${label}"></td><td class="desc">${orderText(rs, k, desc)}</td></tr>`;
     h += `</tbody></table></div><p class="note">Lineups are picked on the New game screens, not here.</p></div></div>`;
-    el.innerHTML = h;
+    paintView(el, h);
   }
   function markDirty() {
     App.dirty = true;
@@ -201,7 +205,7 @@
       if (b.perFormat && Object.values(b.perFormat).some((o) => Object.keys(o).length)) h += `<p class="note">Per-format values: ${esc(Object.entries(b.perFormat).filter(([, o]) => Object.keys(o).length).map(([f, o]) => `${f}v${f}: ` + Object.entries(o).map(([k, v]) => `${k} ${v}`).join(", ")).join("; "))}. They replace the values above in that format.</p>`;
     } else h += table("weights", "Weight");
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Setting</th><th>Value</th><th>What it means</th></tr></thead><tbody>${Object.keys(b.settings).map((k) => row("settings", k)).join("")}</tbody></table></div></div></div>`;
-    el.innerHTML = h;
+    paintView(el, h);
   }
   function onBrainInput(e) {
     const t = e.target;

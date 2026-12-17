@@ -10,7 +10,7 @@
   const { hexPx, applyZoom, hexLine, copyHexLine, zoomTo, zoomStep, GS, tapsBlocked, gDown, gMove, gUp, gWheel,
     wantOrient } = GGApp;   // zoom.js
   const { finishAll, fxPaint, undo } = GGApp;   // overlay.js
-  const { closeMenu, renderUnitbar, PICK, SP_WORDS, spWords, reasonPill, renderActions } = GGApp;   // bars.js
+  const { closeMenu, renderUnitbar, fitDots, PICK, SP_WORDS, spWords, reasonPill, renderActions } = GGApp;   // bars.js
   const { liveSummary, renderHome, loadSetup, settingsItems, renderSetup, onSetupInput, onSeg, setupNext,
     renderSettings, renderPrefs, renderPersona, onPersonaInput } = GGApp;   // newgame.js
   const { curPick, renderLineupCard, renderLineup, lineupNext } = GGApp;   // lineup.js
@@ -115,7 +115,7 @@
     window.addEventListener("resize", () => {
       if (App.view !== "play" || !App.st) return;
       const dk = wide() + ":" + logDocked();
-      if (App.ui.dockKey !== dk) { App.ui.dockKey = dk; App.ui.logOverlay = false; render(); } else { renderUnitbar(); renderActions(); renderSheet(); }
+      if (App.ui.dockKey !== dk) { App.ui.dockKey = dk; App.ui.logOverlay = false; render(); } else { fitDots(); renderUnitbar(); renderActions(); renderSheet(); }
     });   // phone ↔ desktop (Brief 025)
     window.addEventListener("beforeunload", (e) => { if (App.dirty || App.brainDirty) { e.preventDefault(); e.returnValue = ""; } });
   }

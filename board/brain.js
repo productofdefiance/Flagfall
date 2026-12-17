@@ -272,6 +272,17 @@
   BRAIN_13.perFormat = { 5: {}, 7: {}, 9: {}, 13: {} };   // per-format values (F022-10): none yet; the 13v13 opening value goes here
   Object.assign(BRAIN_13.model, { fortPull: 1, loneHold: 1 });
 
+  /* Brain 14 (Brief 050, 2026-12-15): Brain 13 (the default after Brief 049) plus one setting, model.holdEvade, read only
+     on rule sets with bankEvade (v3.14). 0: an Evade is now or never, as Brain 13 plays it. 1 (ships on): a pending Evade
+     is one more activation the plan may put after other units' attacks (so the waiting unit's Support counts), and it is
+     planned again after a special as after a roll; before ending the turn it takes every held Evade that scores above
+     staying, and ends the unit otherwise. 2 (lab only, an upper bound): every Evade is held until no other unit can act.
+     On every rule set without bankEvade it plays Brain 13 game for game, whatever holdEvade says. */
+  const BRAIN_14 = JSON.parse(JSON.stringify(BRAIN_13));
+  BRAIN_14.id = "brain14"; BRAIN_14.name = "Brain 14 (banked Evade)";
+  BRAIN_14.note = "Brain 13 that, where the rules let an Evade wait (v3.14), lets its Light units attack, give Support to the attacks that follow, and step away before the turn ends.";
+  BRAIN_14.model.holdEvade = 1;
+
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],
     keeperBase: ["Flagkeeper bonus", "Extra value of the Flagkeeper, on either side."],
@@ -307,6 +318,7 @@
     "model.fortGuard": ["Fort guard", "While our holder is on its flag and the enemy could finish it next turn: value of each friend within 2 hexes of it (up to 2), times the value per flag point. 0 = off."],
     "model.fortPull": ["Fort pull (1 on, 0 off)", "When our flag would be empty, it reads the enemy's best single pull next turn: pull Strength plus the Support its friends can bring into our goal zone, on the top die. If that could bring the flag down, leaving costs the Fort flag price. 0: only the sum of average pulls counts (Brain 12)."],
     "model.loneHold": ["Lone holder stays (1 on, 0 off)", "When the holder is its side's last unit and an enemy could pull our flag next turn, it leaves the flag only when the race check says its attack brings the enemy flag down before any enemy unit can bring ours down. 0: no such check (Brain 12)."],
+    "model.holdEvade": ["Hold an Evade (0, 1, 2)", "On rule sets where an Evade waits until the end of the turn: 1 lets a Light unit that has attacked wait while other units attack (it still gives Support), then step away if that scores better than staying. 2 always waits until no other unit can act (a lab ceiling). 0: it steps at once or not at all, as before."],
     "model.fortFlag": ["Fort flag", "Fort flag: the price of leaving our flag where the enemy could pull it down next turn. 0 = Brain 10's old cost."],
     "model.flagDanger": ["Empty flag danger", "Cost of leaving our flag empty where enemy units could pull it down next turn."],
     "model.clock": ["Clock weight", "Value of being ahead on the tiebreak (more flag damage, then fewer units lost), and the cost of being behind, on the last turn. Earlier it counts for less, and nothing before the clock starts."],
@@ -374,6 +386,6 @@
   // The brain a new match gives the computer side, and the one the release run plays against itself (Brief 031,
   // amendment 6, H4: moved here from app.js, so a screen change can't change the release exam).
   const DEFAULT_OPPONENT = "brain13";   // Brief 049, F049-1 (was brain12, Brief 043; brain11, Brief 040)
-  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12, brain13: BRAIN_13 }, BRAIN_LABELS: LABELS };
+  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12, brain13: BRAIN_13, brain14: BRAIN_14 }, BRAIN_LABELS: LABELS };
   if (typeof module !== "undefined") module.exports = api; else root.GGBrain = api;
 })(this);

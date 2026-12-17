@@ -4,7 +4,7 @@
  * screenshots pixel by pixel. Brief 045 split board/app.js into board/app/*.js with no change in behaviour: this is the
  * proof that every screen still draws the same. Use it again whenever screen code is moved without meaning to change it.
  *
- *   node sims/screens/compare.js <boardA> <boardB> [--out <dir>] [--only <state number>] [--save-all]
+ *   node sims/screens/compare.js <boardA> <boardB> [--out <dir>] [--only <state number>] [--save-all] [--turn-slide]
  *
  * Always run it with the same board on both sides first (`compare.js <main> <main>`): every state must show 0 pixels
  * differing. If it doesn't, the script isn't deterministic and a difference between two boards proves nothing.
@@ -19,6 +19,10 @@
  * - CSS animations are stopped for the shot (Playwright's animations: "disabled"); most states also ask for reduced
  *   motion; the bot's turn (10) and the attack overlay (11) don't, as those are the moving parts being shown;
  * - the bot thinks on the screen's thread (Think.brokenFor), never in its Web Worker, whose timing can't be frozen;
+ * - the turn-start slide (Brief 056) is off (App.noTurnSlide): it moves the field when a play state opens on a human's
+ *   turn, so with it on every phone play shot differs from a board without it (F056-1, the Editor, 17 Dec). With it off,
+ *   the one shot that still differs from a board before Brief 056 is the hot-seat Flip view, whose old snap to the flag
+ *   end the slide replaced. --turn-slide leaves it on (to look at the slide itself);
  * - nothing leaves the machine: requests to other hosts (the web fonts) get an empty answer, so both boards draw with
  *   the same fallback fonts.
  * Both boards are served one after the other from the same local address, so their pages have the same URL.
@@ -35,18 +39,20 @@ const { chromium } = require("playwright");
 
 // ---------- Arguments ----------
 const argv = process.argv.slice(2), pos = [];
-let outDir = null, only = null, saveAll = false;
+let outDir = null, only = null, saveAll = false, turnSlide = false;
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === "--out") outDir = argv[++i];
   else if (argv[i] === "--only") only = argv[++i].split(",").map(Number);
   else if (argv[i] === "--save-all") saveAll = true;
+  else if (argv[i] === "--turn-slide") turnSlide = true;
   else pos.push(argv[i]);
 }
-if (pos.length !== 2) { console.log("usage: node sims/screens/compare.js <boardA> <boardB> [--out <dir>] [--only <n>[,<n>…]] [--save-all]"); process.exit(2); }
+if (pos.length !== 2) { console.log("usage: node sims/screens/compare.js <boardA> <boardB> [--out <dir>] [--only <n>[,<n>…]] [--save-all] [--turn-slide]"); process.exit(2); }
 const boards = pos.map((p) => path.resolve(p));
 for (const b of boards) if (!fs.existsSync(path.join(b, "index.html"))) { console.log(`no index.html in ${b}`); process.exit(2); }
 outDir = path.resolve(outDir || fs.mkdtempSync(path.join(os.tmpdir(), "ff-screens-")));
 fs.mkdirSync(outDir, { recursive: true });
+console.log(`turn-start slide (Brief 056): ${turnSlide ? "on (--turn-slide)" : "off"}`);
 
 const SIZES = [[393, 665], [1280, 800]];
 const T0 = Date.UTC(2026, 10, 30, 9, 0, 0);   // the page clock starts here...
@@ -297,6 +303,7 @@ async function shootBoard(browser, base, label) {
       try {
         await page.goto(base + "index.html?shots=1");
         for (let i = 0; i < 200; i++) { if (await page.evaluate(() => !!(window.GGShots && window.GGShots.App && document.querySelector('[data-act="new"]')))) break; await sleep(50); }
+        if (!turnSlide) await page.evaluate(() => { window.GGShots.App.noTurnSlide = true; });   // F056-1: like with like (a board without the slide ignores it)
         await page.evaluate(() => document.fonts.ready.then(() => 0));
         await page.clock.pauseAt(T_PAUSE);
         await S.settle();
