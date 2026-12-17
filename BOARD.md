@@ -1,4 +1,4 @@
-STATUS · updated 17 Dec 2026, 5:37 pm ET
+STATUS · updated 17 Dec 2026, 6:34 pm ET
 
 NEEDS YOU · 2
   1. F054-2 · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast checks. sims/lab/release_files.js classify… · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D2
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 3 jobs waiting, oldest 98 min · lab using 5 of 20
+  Queue: clear · lab using 6 of 20
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
@@ -34,8 +34,8 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    051 Riding · PR #169 · Draft · checks pass · not reviewed
-    054 Primer 3 · PR #176 · Draft · checks running · not reviewed
+    051 Riding · PR #169 · Draft · checks running · not reviewed
+    054 Primer 3 · PR #176 · Draft · checks pass · not reviewed
   Ready to start
     058 Tests that age
   Waiting
