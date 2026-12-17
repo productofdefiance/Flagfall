@@ -1,4 +1,4 @@
-STATUS · updated 17 Dec 2026, 9:37 am ET
+STATUS · updated 17 Dec 2026, 9:44 am ET
 
 NEEDS YOU · 2
   1. Hands-on check, then merge 053 Primer 2 · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/162
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 11 jobs waiting, oldest 1 min · lab using 5 of 20
+  Queue: 11 jobs waiting, oldest 8 min · lab using 5 of 20
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
   nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 16 Dec
 
@@ -33,6 +33,7 @@ BUILDS
     053 Primer 2 · PR #162 · Ready · checks pass · reviewed: merge
   Ready to start
     051 Riding
+    056 Screen position
   Waiting
     054 Primer 3 ← 053
     055 Cavalry lab ← 051
