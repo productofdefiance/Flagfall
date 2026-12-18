@@ -1,9 +1,9 @@
-STATUS · updated 18 Dec 2026, 12:52 am ET
+STATUS · updated 18 Dec 2026, 3:35 am ET
 
 NEEDS YOU · 4
   1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/
-  2. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to "the preset they were written for"; I… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1
-  3. F054-2 · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast checks… · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D2
+  2. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to "the preset they… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1
+  3. F054-2 · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast… · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D2
   4. F054-1 · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
@@ -12,8 +12,8 @@ VERSION
   Building: 051 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 058 → ZZ · would be v4.06.02 if merged next
 
 RESULTS (last 24 hours)
-  Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: clear · lab using 5 of 20
+  Nightly checks: didn't start tonight (window opened 17 Dec, 7:00 pm ET)
+  Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
@@ -26,17 +26,17 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under
 
 FLAGS (open, newest first)
-  ! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to "the preset…
-  ! F054-2 · ASK · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast…
-  ! F054-1 · ASK · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. After the last…
-    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B…
-    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…
+  ! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js…
+  ! F054-2 · ASK · 17 Dec · Primer builds get the hour-long replay run instead of the…
+  ! F054-1 · ASK · 17 Dec · Lesson 13's done sheet doesn't point to Your first match…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should…
+    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
 
 BUILDS
   Building
-    051 Riding · PR #169 · Draft · checks pass · not reviewed
+    051 Riding · PR #169 · Draft · checks running · not reviewed
     054 Primer 3 · PR #176 · Draft · checks pass · not reviewed
     054 Primer 3 · PR #177 · Ready · checks pass · not reviewed
     058 Tests that age · PR #178 · Draft · checks pass · not reviewed
