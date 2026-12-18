@@ -1,4 +1,4 @@
-STATUS · updated 17 Dec 2026, 7:47 pm ET
+STATUS · updated 17 Dec 2026, 8:10 pm ET
 
 NEEDS YOU · 4
   1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/
@@ -13,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: clear · lab using 4 of 20
+  Queue: clear
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
@@ -36,7 +36,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    051 Riding · PR #169 · Draft · checks fail · not reviewed
+    051 Riding · PR #169 · Draft · checks running · not reviewed
     054 Primer 3 · PR #176 · Draft · checks pass · not reviewed
     054 Primer 3 · PR #177 · Ready · checks pass · not reviewed
     058 Tests that age · PR #178 · Draft · checks pass · not reviewed
