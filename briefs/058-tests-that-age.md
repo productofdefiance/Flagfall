@@ -92,5 +92,5 @@ None: nothing a player sees changes. The proof is the next rule or brain build (
   - Left following "current" on purpose: `test_brain8.js` (the default carries every Brain 8 setting at Brain 8's value), `test_brain10.js` (the default keeps Brain 10's work cap) and `test_brain11.js` (the default keeps Brain 11's fort flag). They name no brain, but a future default that changes one of those values will trip them. That is the point of each check; the build that does it should change the check with the Editor's agreement.
   - `test_events.js` plays the last four presets, so each new rule set moves its window by one (v3.11 drops out at the next one). By design (the brief lists it as newest-following); it did not fail in the experiment.
   - `test_v31.js` to `test_v37.js` keep "still offered, behind the newest preset" (index < last). It looks forward but stays true whenever a preset is added, so it never breaks; left as is.
-- **Flags closed / opened:** opened F058-1 (ASK: pinned to v3.14, not to the preset each brain test was first written for). None closed.
+- **Flags closed / opened:** opened F058-1 (pinned to v3.14, not to the preset each brain test was first written for); closed by the Editor, 18 Dec: keep v3.14.
 - **Pull request:** #178 (https://github.com/productofdefiance/Flagfall/pull/178).
