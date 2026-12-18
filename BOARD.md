@@ -1,4 +1,4 @@
-STATUS · updated 18 Dec 2026, 9:45 am ET
+STATUS · updated 18 Dec 2026, 9:46 am ET
 
 NEEDS YOU · 4
   1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/
@@ -13,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 17 Dec, 7:00 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: 1 job waiting, oldest 0 min · lab using 1 of 20
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
