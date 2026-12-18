@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18T09:13:59.070Z",
- "board": "STATUS · updated 18 Dec 2026, 4:13 am ET\n\nNEEDS YOU · 6\n  1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/\n  2. F051-2 · 18 Dec · Missing brain setting: Command left unspent while riders… · https://github.com/productofdefiance/Flagfall/blob/claude/dazzling-fermat-861yuq/flags/051.md#:~:text=F051%2D2\n  3. F051-1 · 18 Dec · Missing brain setting: Brain 15 warms Breakaway over and… · https://github.com/productofdefiance/Flagfall/blob/claude/dazzling-fermat-861yuq/flags/051.md#:~:text=F051%2D1\n  4. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1\n  5. F054-2 · 17 Dec · Primer builds get the hour-long replay run instead of the… · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D2\n  6. F054-1 · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.06.01 · Build 46 · Rules v3.14 · Brain 13\n  Building: 051 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 058 → ZZ · would be v4.06.02 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (17 Dec, 1:31 am ET)\n  Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20\n  same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under\n  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under\n  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under\n  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under\n\nFLAGS (open, newest first)\n  ! F051-2 · ASK · 18 Dec · Missing brain setting: Command left unspent…\n  ! F051-1 · ASK · 18 Dec · Missing brain setting: Brain 15 warms…\n  ! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to…\n  ! F054-2 · ASK · 17 Dec · Primer builds get the hour-long replay run…\n  ! F054-1 · ASK · 17 Dec · Lesson 13's done sheet doesn't point to Your…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    051 Riding · PR #169 · Draft · checks running · not reviewed\n    054 Primer 3 · PR #176 · Draft · checks pass · not reviewed\n    054 Primer 3 · PR #177 · Ready · checks pass · not reviewed\n    058 Tests that age · PR #178 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 051\n  Merged (last 3)\n    056 Screen position · v4.06.01 · 17 Dec\n    057 Screen only checks · 17 Dec\n    053 Primer 3 · v4.06.00 · 17 Dec\n\nCHATS\n  Open\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.06.00 - · hit list across Code chats, pull requests and design chats · opened 17 Dec\n  Closed (last 5)\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n(cut to fit: the rest is on the status page)\n",
+ "updated": "2026-12-18T10:20:09.382Z",
+ "board": "STATUS · updated 18 Dec 2026, 5:20 am ET\n\nNEEDS YOU · 6\n  1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/\n  2. F051-2 · 18 Dec · Missing brain setting: Command left unspent while riders… · https://github.com/productofdefiance/Flagfall/blob/claude/dazzling-fermat-861yuq/flags/051.md#:~:text=F051%2D2\n  3. F051-1 · 18 Dec · Missing brain setting: Brain 15 warms Breakaway over and… · https://github.com/productofdefiance/Flagfall/blob/claude/dazzling-fermat-861yuq/flags/051.md#:~:text=F051%2D1\n  4. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1\n  5. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2\n  6. F054-1 · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.06.01 · Build 46 · Rules v3.14 · Brain 13\n  Building: 051 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 058 → ZZ · would be v4.06.02 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (17 Dec, 1:31 am ET)\n  Queue: 8 jobs waiting, oldest 66 min · lab using 6 of 20\n  same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under\n  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under\n  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under\n  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under\n\nFLAGS (open, newest first)\n  ! F051-2 · ASK · 18 Dec · Missing brain setting: Command left unspent…\n  ! F051-1 · ASK · 18 Dec · Missing brain setting: Brain 15 warms…\n  ! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to…\n  ! F054-2 · ASK · 17 Dec · {dice} on a one-die rule set makes lesson…\n  ! F054-1 · ASK · 17 Dec · After lesson 13, the Learn to play screen's…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    051 Riding · PR #169 · Draft · checks pass · not reviewed\n    054 Primer 3 · PR #177 · Ready · checks pass · not reviewed\n    058 Tests that age · PR #178 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 051\n  Merged (last 3)\n    056 Screen position · v4.06.01 · 17 Dec\n    057 Screen only checks · 17 Dec\n    053 Primer 3 · v4.06.00 · 17 Dec\n\nCHATS\n  Open\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.06.00 - · hit list across Code chats, pull requests and design chats · opened 17 Dec\n  Closed (last 5)\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n(cut to fit: the rest is on the status page)\n",
  "sections": [
   {
    "title": "NEEDS YOU · 6",
@@ -26,12 +26,12 @@
      "mark": "ask"
     },
     {
-     "text": "5. F054-2 · 17 Dec · Primer builds get the hour-long replay run instead of the… · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D2",
+     "text": "5. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "6. F054-1 · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D1",
+     "text": "6. F054-1 · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1",
      "indent": 1,
      "mark": "ask"
     },
@@ -51,7 +51,7 @@
      "mark": null
     },
     {
-     "text": "Building: 051 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 058 → ZZ · would be v4.06.02 if merged next",
+     "text": "Building: 051 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 058 → ZZ · would be v4.06.02 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -66,7 +66,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20",
+     "text": "Queue: 8 jobs waiting, oldest 66 min · lab using 6 of 20",
      "indent": 1,
      "mark": null
     },
@@ -136,12 +136,12 @@
      "mark": "ask"
     },
     {
-     "text": "! F054-2 · ASK · 17 Dec · Primer builds get the hour-long replay run…",
+     "text": "! F054-2 · ASK · 17 Dec · {dice} on a one-die rule set makes lesson…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F054-1 · ASK · 17 Dec · Lesson 13's done sheet doesn't point to Your…",
+     "text": "! F054-1 · ASK · 17 Dec · After lesson 13, the Learn to play screen's…",
      "indent": 1,
      "mark": "ask"
     },
@@ -176,12 +176,7 @@
      "mark": null
     },
     {
-     "text": "051 Riding · PR #169 · Draft · checks running · not reviewed",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "054 Primer 3 · PR #176 · Draft · checks pass · not reviewed",
+     "text": "051 Riding · PR #169 · Draft · checks pass · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -323,7 +318,7 @@
   }
  },
  "schema": 2,
- "updatedText": "18 Dec 2026, 4:13 am ET",
+ "updatedText": "18 Dec 2026, 5:20 am ET",
  "main": {
   "game": "v4.06.01",
   "build": 46,
@@ -337,11 +332,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20",
-  "mark": null,
-  "jobsWaiting": 2,
-  "oldestWaitMin": 0,
-  "labUsing": 1
+  "text": "Queue: 8 jobs waiting, oldest 66 min · lab using 6 of 20",
+  "mark": "heads",
+  "jobsWaiting": 8,
+  "oldestWaitMin": 66,
+  "labUsing": 6
  },
  "nightly": {
   "state": "pass",
@@ -355,7 +350,7 @@
     "name": "Riding",
     "pr": 169,
     "draft": true,
-    "checks": "running",
+    "checks": "pass",
     "review": null,
     "sync": null,
     "release": "pass",
@@ -365,23 +360,6 @@
     "waitsOn": null,
     "size": "YY",
     "play": "https://productofdefiance.github.io/Flagfall/pr/169/",
-    "inNeeds": false
-   },
-   {
-    "brief": "054",
-    "name": "Primer 3",
-    "pr": 176,
-    "draft": true,
-    "checks": "pass",
-    "review": null,
-    "sync": null,
-    "release": null,
-    "state": "running",
-    "version": null,
-    "next": "v4.07.00",
-    "waitsOn": null,
-    "size": "YY",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/176/",
     "inNeeds": false
    },
    {
@@ -527,16 +505,16 @@
    "name": "F054-2",
    "status": "ASK",
    "date": "17 Dec",
-   "issue": "Primer builds get the hour-long replay run instead of the screen-only fast checks. sims/lab/release_files.js classify puts board/primer/lessons.js and board/primer/primer.js under \"other\", not screen, so a build that changes only the primer and the screen is not screen-only and checks → \"version…",
-   "issueFull": "Primer builds get the hour-long replay run instead of the screen-only fast checks. sims/lab/release_files.js classify puts board/primer/lessons.js and board/primer/primer.js under \"other\", not screen, so a build that changes only the primer and the screen is not screen-only and checks → \"version check and replay hashes\" replays every preset and brain (this pull request: game files byte-identical to main, the run still takes about an hour). The primer files are loaded by no game file (sims/lab/test_game_files.js passes). Not caused by this build (Brief 053 had the same). Recommendation: a tooling build adds board/primer/ to the screen list in release_files.js (bump none).",
-   "next": "Design chat / the Editor"
+   "issue": "{dice} on a one-die rule set makes lesson 12's card read \"From now on a die decide each hit.\" The brief's wording fits \"two dice\" (every preset from v1 on rolls 2d6); only the original Match 3 set rolls one die, and lessons only ever run on the newest preset, so no player sees it today…",
+   "issueFull": "{dice} on a one-die rule set makes lesson 12's card read \"From now on a die decide each hit.\" The brief's wording fits \"two dice\" (every preset from v1 on rolls 2d6); only the original Match 3 set rolls one die, and lessons only ever run on the newest preset, so no player sees it today. Recommendation: leave it; if a one-die rule set ever comes back, reword the line so both read (\"{dice} decides\" / a {diceVerb} token).",
+   "next": "Design chat"
   },
   {
    "name": "F054-1",
    "status": "ASK",
    "date": "17 Dec",
-   "issue": "Lesson 13's done sheet doesn't point to Your first match. After the last lesson the done sheet shows only All lessons (as after any chapter's last lesson since Brief 046); the player then finds Your first match as the next row of the chapter list. The brief and v14-14/15 don't say what the sheet…",
-   "issueFull": "Lesson 13's done sheet doesn't point to Your first match. After the last lesson the done sheet shows only All lessons (as after any chapter's last lesson since Brief 046); the player then finds Your first match as the next row of the chapter list. The brief and v14-14/15 don't say what the sheet should offer. Recommendation: a later UI build gives lesson 13's done sheet \"Next: Your first match\", opening the v14-15 sheet. Built as-is for now.",
+   "issue": "After lesson 13, the Learn to play screen's chapter 1 card says \"All done\" while Your first match is still to play. The brief only changes the chapter list's last row (v14-14); the chapter card on Learn to play (v12-02) and Home's line (\"Chapter 1 · 13 of 13 lessons done\") count lessons only, so…",
+   "issueFull": "After lesson 13, the Learn to play screen's chapter 1 card says \"All done\" while Your first match is still to play. The brief only changes the chapter list's last row (v14-14); the chapter card on Learn to play (v12-02) and Home's line (\"Chapter 1 · 13 of 13 lessons done\") count lessons only, so they read as finished before the match is played. Built: as the brief says; nothing changed on those two screens. Recommendation: the chapter card's foot reads \"Next: Your first match\" (with Continue) until that match ends; Home's line stays as it is. A small UI change for a later build or a design-chat ruling.",
    "next": "Design chat / the Editor"
   },
   {
@@ -17681,10 +17659,10 @@
     "kind": "ask",
     "pill": "Needs an answer",
     "title": "F054-2 · 17 Dec",
-    "body": "Primer builds get the hour-long replay run instead of the screen-only fast checks. sims/lab/release_files.js classify puts board/primer/lessons.js and…",
+    "body": "{dice} on a one-die rule set makes lesson 12's card read \"From now on a die decide each hit.\" The brief's wording fits \"two dice\" (every preset from v1 on…",
     "action": {
      "text": "Read the flag",
-     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D2"
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2"
     },
     "flag": "F054-2"
    },
@@ -17692,10 +17670,10 @@
     "kind": "ask",
     "pill": "Needs an answer",
     "title": "F054-1 · 17 Dec",
-    "body": "Lesson 13's done sheet doesn't point to Your first match.",
+    "body": "After lesson 13, the Learn to play screen's chapter 1 card says \"All done\" while Your first match is still to play.",
     "action": {
      "text": "Read the flag",
-     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D1"
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1"
     },
     "flag": "F054-1"
    }
@@ -17865,7 +17843,7 @@
  "openFlagsCount": 4,
  "openFlagsMore": 0,
  "tiles": {
-  "building": 4,
+  "building": 3,
   "flagsAsk": 5,
   "flagsNewest": "F051-2",
   "flagsMoreAsk": 0,
