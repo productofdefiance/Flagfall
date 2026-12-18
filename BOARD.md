@@ -1,4 +1,4 @@
-STATUS · updated 18 Dec 2026, 10:03 am ET
+STATUS · updated 18 Dec 2026, 10:04 am ET
 
 NEEDS YOU · 2
   1. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read "From now on a die decide each hit." The brief's wording fits… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 17 Dec, 7:00 pm ET)
-  Queue: 2 jobs waiting, oldest 0 min · lab using 2 of 20
+  Queue: clear · lab using 1 of 20
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
