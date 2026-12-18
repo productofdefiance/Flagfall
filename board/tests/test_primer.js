@@ -423,7 +423,8 @@ ok(PRIMER.lessons.every((l) => P.applies(l, newest)), `every lesson applies to t
     ok(P.finaleState(fin, P.doneSet(ids)) === "next", "once lesson 13 is done it is the next row");
     ok(P.doneSet(ids.concat([fin.id])).has(fin.id) && P.finaleState(fin, P.doneSet(ids.concat([fin.id]))) === "done", "its id is kept, and the row is done once the match ends");
     ok(P.progress("ch1", P.doneSet(ids.concat([fin.id]))).done === ids.length, "the chapter still counts lessons only");
-    ok(fin.match.size === 5 && fin.match.squad === "heavy" && fin.sheet.rows.length === 5, "the first match: 5v5, Heavy only, five rows on its sheet"); }
+    ok(fin.match.size === 5 && fin.match.squad === "heavy" && fin.sheet.rows.length === 5, "the first match: 5v5, Heavy only, five rows on its sheet");
+    ok(fin.match.first === "computer" && fin.sheet.rows.some(([k, v]) => k === "Moves first" && v === "The computer"), "the first match: the computer moves first, and the sheet says so (the Editor, 18 Dec)"); }
 }
 
 console.log(`${n - fails}/${n} primer checks passed`);

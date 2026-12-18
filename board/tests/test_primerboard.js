@@ -13,7 +13,8 @@
 //   live), lesson 12 with real dice (the bar has no box; the done line says the damage rolled) and missed once (End turn
 //   without attacking), lesson 13 missed once (End turn at once: a draw) and won at the turn limit; then Your first
 //   match: the next row once chapter 1 is done, Start, Back, Start, Start match opens deployment with a Heavy-only squad,
-//   a real match in every way (live, then in Matches), and ending it (resign) marks the row done, with Replay.
+//   a real match in every way (live, then in Matches), the computer moving first so your first turn has full Command
+//   (the Editor, 18 Dec), and ending it (resign) marks the row done, with Replay.
 // node tests/test_primerboard.js   (needs Playwright with Chromium, as sims/lab/board_check.js does)
 "use strict";
 const path = require("path");
@@ -265,19 +266,22 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } else i
       await page.click("#view-chapter .cr.first .cr-go"); await page.waitForTimeout(120);
       const sheet = (await page.textContent("#fmsheet")).replace(/\s+/g, " ");
       ok(await page.isVisible("#fmsheet") && /Chapter 1 · Your first match/.test(sheet) && /A real match/.test(sheet) && /Nothing is dimmed and the dice are real\./.test(sheet), `${tag}: Start opens the sheet ("${sheet.trim().slice(0, 80)}…")`);
-      ok(["Format5v5", "UnitsHeavy only", "OpponentThe computer", "Moves firstYou", "Your squadPicked for you; you place it"].every((x) => sheet.replace(/ /g, "").includes(x.replace(/ /g, ""))), `${tag}: the sheet's five rows`);
+      ok(["Format5v5", "UnitsHeavy only", "OpponentThe computer", "Moves firstThe computer", "Your squadPicked for you; you place it"].every((x) => sheet.replace(/ /g, "").includes(x.replace(/ /g, ""))), `${tag}: the sheet's five rows`);
       await page.click('#fmsheet [data-act="first-back"]'); await page.waitForTimeout(80);
       ok(!(await page.isVisible("#fmsheet")) && (await page.isVisible("#view-chapter")), `${tag}: Back closes the sheet`);
       await page.click("#view-chapter .cr.first .cr-go"); await page.waitForTimeout(80);
       await page.click('#fmsheet [data-act="first-go"]'); await page.waitForTimeout(300);
       const m = await page.evaluate(() => { const A = window.GGApp.App, st = A.st, o = A.match.opts; return { view: A.view, phase: st.phase, lesson: !!A.match.lesson || !!A.lesson, size: o.size, squad: o.squadRule, first: o.first, pN: o.players.N, pS: o.players.S, brain: A.match.brains.N && A.match.brains.N.id, def: window.GGBrain.DEFAULT_OPPONENT, mine: st.units.filter((u) => u.team === "S").map((u) => u.card).sort().join(" "), id: A.match.id, keys: Object.keys(A.match).sort().join(","), live: (JSON.parse(localStorage.getItem("gg.live") || "null") || {}).id }; });
       ok(m.view === "play" && m.phase === "deploy" && !m.lesson, `${tag}: Start match opens deployment, a real match (${m.view}, ${m.phase})`);
-      ok(m.size === 5 && m.squad === "heavy" && m.first === "S" && m.pS.type === "human" && m.pN.type === "bot" && m.brain === m.def, `${tag}: 5v5, Heavy only, you South and first, North the computer with the default opponent (${m.brain})`);
+      ok(m.size === 5 && m.squad === "heavy" && m.first === "N" && m.pS.type === "human" && m.pN.type === "bot" && m.brain === m.def, `${tag}: 5v5, Heavy only, you South, North the computer with the default opponent (${m.brain}), moving first`);
       ok(/^(H\w* ?)+$/.test(m.mine), `${tag}: your squad is Heavy only (${m.mine})`);
       ok(m.live === m.id && !/lesson|primer|first/i.test(m.keys), `${tag}: saved as the live match, nothing in its record marks the primer (${m.keys})`);
       ok(await page.evaluate(() => { const b = document.querySelector('#actions [data-act="deploy-fill"]'); return !!b && !b.classList.contains("lsn-dim") && !b.disabled; }), `${tag}: nothing is dimmed in the real match`);
       await page.click('#actions [data-act="deploy-fill"]'); await page.click('#actions [data-act="deploy-done"]'); await page.waitForTimeout(300);
       ok(await page.evaluate(() => window.GGApp.App.st.phase === "play"), `${tag}: deployed, the match is in play`);
+      await page.waitForFunction(() => { const st = window.GGApp.App.st; return st.toMove === "S" || st.phase !== "play"; }, null, { timeout: 120000 }); await page.waitForTimeout(300);
+      const t1 = await page.evaluate(() => { const st = window.GGApp.App.st, E = window.GGApp.E; return { turn: st.turn, cmd: st.cmd, full: E.commandFor(st, "S", "full"), botActed: st.actions.some((a) => a.type !== "deploy" && a.type !== "end" && a.uid && a.uid.startsWith("N-")) || st.actions.some((a) => a.type === "end") }; });
+      ok(t1.turn === 1 && t1.cmd === t1.full && t1.botActed, `${tag}: the computer moved first; your first turn has full Command (${t1.cmd} of ${t1.full})`);
       await page.evaluate(() => window.GGApp.act({ type: "surrender", team: "S" })); await page.waitForTimeout(300);
       const fin = await page.evaluate((id) => ({ over: window.GGApp.App.st.phase === "over", listed: !!(JSON.parse(localStorage.getItem("gg.matches") || "{}"))[id], live: localStorage.getItem("gg.live") }), m.id);
       ok(fin.over && fin.listed, `${tag}: ended (resign): the match is in Matches`);

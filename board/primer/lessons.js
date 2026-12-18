@@ -95,8 +95,10 @@
         finale: { id: "ch1.first", title: "Then: a real match", line: "5v5 Heavy only, against the computer.", after: "ch1.ends",
           next: { title: "Your first match", line: "5v5, Heavy units only, against the computer." },
           sheet: { kicker: "Chapter 1 · Your first match", title: "A real match", line: "Everything from the lessons, against the computer. Nothing is dimmed and the dice are real.",
-            rows: [["Format", "5v5"], ["Units", "Heavy only"], ["Opponent", "The computer"], ["Moves first", "You"], ["Your squad", "Picked for you; you place it"]] },
-          match: { size: 5, squad: "heavy" } } },
+            rows: [["Format", "5v5"], ["Units", "Heavy only"], ["Opponent", "The computer"], ["Moves first", "The computer"], ["Your squad", "Picked for you; you place it"]] },
+          // The computer moves first (the Editor, 18 Dec): the player's first turn then has full Command, so the
+          // first-turn Command needs no explaining yet.
+          match: { size: 5, squad: "heavy", first: "computer" } } },
       { id: "ch2", n: 2, title: "Unit types", blurb: "What Light, Ranged, Mounted units do differently. Start with Read a unit, then any path.", path: "free", hint: "Best after chapter 1", groups: [] },
       { id: "ch3", n: 3, title: "The units", blurb: "Each unit’s own brace and special. Any unit, any order.", path: "free", hint: "Best after chapter 2", groups: [] }
     ],
