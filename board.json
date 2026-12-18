@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-18T00:12:25.936Z",
- "board": "STATUS · updated 17 Dec 2026, 7:12 pm ET\n\nNEEDS YOU · 3\n  1. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset they were written for\"; I pinned them to… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1\n  2. F054-2 · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast checks. sims/lab/release_files.js classify… · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D2\n  3. F054-1 · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.06.01 · Build 46 · Rules v3.14 · Brain 13\n  Building: 051 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 058 → ZZ · would be v4.06.02 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (17 Dec, 1:31 am ET)\n  Queue: clear · lab using 4 of 20\n  same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under\n  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under\n  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under\n  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under\n\nFLAGS (open, newest first)\n  ! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset they were…\n  ! F054-2 · ASK · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast checks…\n  ! F054-1 · ASK · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. After the last lesson the done…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    051 Riding · PR #169 · Draft · checks fail · not reviewed\n    054 Primer 3 · PR #176 · Draft · checks pass · not reviewed\n    054 Primer 3 · PR #177 · Draft · checks running · not reviewed\n    058 Tests that age · PR #178 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 051\n  Merged (last 3)\n    056 Screen position · v4.06.01 · 17 Dec\n    057 Screen only checks · 17 Dec\n    053 Primer 3 · v4.06.00 · 17 Dec\n\nCHATS\n  Open\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.06.00 - · hit list across Code chats, pull requests and design chats · opened 17 Dec\n  Closed (last 5)\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n    FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…\n    FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…\n    FF UI v4.04.00 - Scoreboard Circles · closed\n",
+ "updated": "2026-12-18T00:20:22.758Z",
+ "board": "STATUS · updated 17 Dec 2026, 7:20 pm ET\n\nNEEDS YOU · 3\n  1. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset they were written for\"; I… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1\n  2. F054-2 · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast checks… · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D2\n  3. F054-1 · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.06.01 · Build 46 · Rules v3.14 · Brain 13\n  Building: 051 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 058 → ZZ · would be v4.06.02 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (17 Dec, 1:31 am ET)\n  Queue: 2 jobs waiting, oldest 0 min · lab using 4 of 20\n  same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under\n  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under\n  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under\n  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under\n\nFLAGS (open, newest first)\n  ! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset…\n  ! F054-2 · ASK · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast…\n  ! F054-1 · ASK · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. After the last…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…\n\nBUILDS\n  Building\n    051 Riding · PR #169 · Draft · checks fail · not reviewed\n    054 Primer 3 · PR #176 · Draft · checks pass · not reviewed\n    054 Primer 3 · PR #177 · Draft · checks running · not reviewed\n    058 Tests that age · PR #178 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 051\n  Merged (last 3)\n    056 Screen position · v4.06.01 · 17 Dec\n    057 Screen only checks · 17 Dec\n    053 Primer 3 · v4.06.00 · 17 Dec\n\nCHATS\n  Open\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.06.00 - · hit list across Code chats, pull requests and design chats · opened 17 Dec\n  Closed (last 5)\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n    FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…\n    FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…\n    FF UI v4.04.00 - Scoreboard Circles · closed\n",
  "sections": [
   {
    "title": "NEEDS YOU · 3",
    "lines": [
     {
-     "text": "1. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset they were written for\"; I pinned them to… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1",
+     "text": "1. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset they were written for\"; I… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "2. F054-2 · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast checks. sims/lab/release_files.js classify… · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D2",
+     "text": "2. F054-2 · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast checks… · https://github.com/productofdefiance/Flagfall/blob/claude/practical-cannon-ad1ppz/flags/054.md#:~:text=F054%2D2",
      "indent": 1,
      "mark": "ask"
     },
@@ -51,7 +51,7 @@
      "mark": null
     },
     {
-     "text": "Queue: clear · lab using 4 of 20",
+     "text": "Queue: 2 jobs waiting, oldest 0 min · lab using 4 of 20",
      "indent": 1,
      "mark": null
     },
@@ -106,37 +106,37 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset they were…",
+     "text": "! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F054-2 · ASK · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast checks…",
+     "text": "! F054-2 · ASK · 17 Dec · Primer builds get the hour-long replay run instead of the screen-only fast…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F054-1 · ASK · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. After the last lesson the done…",
+     "text": "! F054-1 · ASK · 17 Dec · Lesson 13's done sheet doesn't point to Your first match. After the last…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "  F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…",
+     "text": "  F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…",
+     "text": "  F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…",
+     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…",
      "indent": 1,
      "mark": null
     }
@@ -298,7 +298,7 @@
   }
  },
  "schema": 2,
- "updatedText": "17 Dec 2026, 7:12 pm ET",
+ "updatedText": "17 Dec 2026, 7:20 pm ET",
  "main": {
   "game": "v4.06.01",
   "build": 46,
@@ -312,9 +312,9 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear · lab using 4 of 20",
+  "text": "Queue: 2 jobs waiting, oldest 0 min · lab using 4 of 20",
   "mark": null,
-  "jobsWaiting": 0,
+  "jobsWaiting": 2,
   "oldestWaitMin": 0,
   "labUsing": 4
  },
