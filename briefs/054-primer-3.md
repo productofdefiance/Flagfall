@@ -114,6 +114,6 @@ This build is the primer: chapter 1 lessons 11 to 13 and Your first match.
   - The v14 and v12 artboards aren't in this repository, so the screenshots (`briefs/img/054/`, 393 × 665) stand alone: please compare them with v14-14, v14-15 and the v12 lesson artboards yourself. `v14-14-…` and `v14-15-…` are the two new screens; `chapter1-before-lesson13` shows the old "Then: a real match" row; `chapter1-first-match-done` the row after the match.
   - "Your first match"'s row line wraps to two lines at 393 px, so that row is taller than the lesson rows.
   - Lesson 13 shows the flag and unit as display-rounded halves (7.5 and 15.5) for 7.67 and 15.33; the done line names no number, so nothing reads wrong.
-  - Learn to play's chapter card says "All done" before the first match is played (F054-1).
-- **Flags closed / opened:** none closed. Opened in `flags/054.md`: F054-1 (ASK: the chapter card before the first match), F054-2 (ASK: `{dice}` wording on a one-die rule set); F054-3 (the computer moves first in Your first match) opened and closed by the Editor's ruling.
+  - Learn to play's chapter card says "All done" before the first match is played (F054-1: kept, by the Editor's ruling).
+- **Flags closed / opened:** none closed. Opened in `flags/054.md`: F054-1 (the chapter card before the first match; closed 18 Dec, leave it), F054-2 (`{dice}` wording on a one-die rule set; closed 18 Dec, folded into the primer's dice redesign); F054-3 (the computer moves first in Your first match) opened and closed by the Editor's ruling.
 - **Pull request:** https://github.com/productofdefiance/Flagfall/pull/177 (`054 UI · Primer 3 (YY)`). Play this build: https://productofdefiance.github.io/Flagfall/pr/177/
