@@ -1,4 +1,4 @@
-STATUS · updated 18 Dec 2026, 6:54 am ET
+STATUS · updated 18 Dec 2026, 7:34 am ET
 
 NEEDS YOU · 4
   1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/
@@ -13,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 17 Dec, 7:00 pm ET)
-  Queue: 1 job waiting, oldest 160 min · lab using 1 of 20
+  Queue: clear · lab using 1 of 20
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
@@ -42,8 +42,9 @@ BUILDS
   Ready to start
     none
   Waiting
-    055 Cavalry lab ← 051
+    055 Cavalry lab ← 051, 060
     059 Evade holding ← 051
+    060 Breakaway weave ← 051, 059
   Merged (last 3)
     056 Screen position · v4.06.01 · 17 Dec
     057 Screen only checks · 17 Dec
