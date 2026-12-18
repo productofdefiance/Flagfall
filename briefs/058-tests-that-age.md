@@ -93,4 +93,4 @@ None: nothing a player sees changes. The proof is the next rule or brain build (
   - `test_events.js` plays the last four presets, so each new rule set moves its window by one (v3.11 drops out at the next one). By design (the brief lists it as newest-following); it did not fail in the experiment.
   - `test_v31.js` to `test_v37.js` keep "still offered, behind the newest preset" (index < last). It looks forward but stays true whenever a preset is added, so it never breaks; left as is.
 - **Flags closed / opened:** opened F058-1 (ASK: pinned to v3.14, not to the preset each brain test was first written for). None closed.
-- **Pull request:** see the pull request for this branch.
+- **Pull request:** #178 (https://github.com/productofdefiance/Flagfall/pull/178).
