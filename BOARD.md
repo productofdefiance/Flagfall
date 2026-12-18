@@ -1,8 +1,9 @@
-STATUS · updated 18 Dec 2026, 10:43 am ET
+STATUS · updated 18 Dec 2026, 1:22 pm ET
 
-NEEDS YOU · 2
+NEEDS YOU · 3
   1. Review 051 Riding · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/169/
-  2. Review 058 Tests that age · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/178/
+  2. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/
+  3. Review 058 Tests that age · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/178/
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -11,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 17 Dec, 7:00 pm ET)
-  Queue: 1 job waiting, oldest 0 min
+  Queue: clear
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
@@ -32,7 +33,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     051 Riding · PR #169 · Ready · checks pass · not reviewed
-    054 Primer 3 · PR #177 · Ready · checks running · not reviewed
+    054 Primer 3 · PR #177 · Ready · checks pass · not reviewed
     058 Tests that age · PR #178 · Ready · checks pass · not reviewed
   Ready to start
     none
