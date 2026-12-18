@@ -145,8 +145,8 @@ const g4 = (extraN, extraP) => setup(V312, [["HM", "HM"]].concat(extraN || []), 
   ok(unfinished === 0, `Brain 13 against Brain 12 finishes every game (${played} games, all four formats)`); }
 
 
-// F049-1 (the Editor, 14 Dec): Brain 13 is the default opponent; the release run reads it from brain.js
-ok(require("../brain.js").DEFAULT_OPPONENT === "brain13", "Brain 13 is the default opponent (F049-1)");
+// F049-1 (the Editor, 14 Dec): Brain 13 became the default opponent; the release run reads it from brain.js.
+// Brief 058: which brain is the default is checked in test_current.js only.
 
 console.log(`${n - fails}/${n} Brain 13 checks passed`);
 process.exit(fails ? 1 : 0);

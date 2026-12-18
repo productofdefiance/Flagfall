@@ -61,6 +61,7 @@ node tests/test_v35.js
 node tests/test_v36.js
 node tests/test_v37.js
 node tests/test_v313.js
+node tests/test_current.js
 node tests/test_fields.js
 node tests/test_route.js
 node tests/test_v310.js
@@ -138,6 +139,8 @@ For a build that must not change play at all, `node tests/regress_engine.js <boa
 `test_v313.js` checks rule set v3.13 (Brief 049, Game Laws 2.7 and 2.8): at the turn limit more flag damage wins and level on the flag is a draw (fewer units lost no longer counts), the double knockout the same, the "Draw at the turn limit" wording, and F012-2-1: no unit is offered a move onto its own hex (every rule set), while two moves out and back, an Evade back to where the unit began its turn and a Breakaway through its own start hex stay legal.
 
 `test_brain13.js` checks Brain 13 (Brief 049): Brain 12 plus Brain 9's victory values, an empty per-format block and two holder settings (`model.fortPull`, `model.loneHold`); with the victory values and both settings off it plays Brain 12 game for game; Game 4's position (13v13, turn 13: Brain 12 walks its lone holder off its flag, Brain 13 doesn't); the settings staying silent where they shouldn't fire; the fort flag and the victory term together near the limit. The lab's `open_flag` measure counts side-turns ending with a side's flag empty while an enemy could pull it next turn, and how often it then fell.
+
+`test_current.js` is the tripwire (Brief 058): the one test that names the current default opponent and the newest preset. Every other test checks a brain or a rule set by its id and never which one is current, so a build that changes the default or adds a rule set updates only this file among the old tests, and says so in its Report.
 
 `test_random_play.js` plays games of random legal actions on the newest preset in all four formats (Brief 049): deployed as the board does, then each step a random kind and a random action of that kind from `E.options`, dice from `tests/rng.js`. It fails on a crash, an impossible state, a listed action the engine refuses (unless its kind is on the test's allow-list, each with an `ASK` row) or a game with no result. `node tests/test_random_play.js 25` plays 25 games a format.
 

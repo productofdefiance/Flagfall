@@ -54,23 +54,43 @@ None.
 ## The Editor's hands-on check
 None: nothing a player sees changes. The proof is the next rule or brain build (the consistency pass, or 051 if it becomes the default): it should touch only `test_current.js` among the old tests.
 
-## Report back
-- Each test changed, one line each: what it pinned, what it checks now.
-- The item 5 counts, before and after.
-- Any assertion left pinning the current state on purpose, with the reason.
-
----
-
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code, 18 Dec. Branch `claude/beautiful-brown-nh0zrn`, started from `brief/058-tests-that-age` with `main` merged in.*
 
 - **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
+  - **The tripwire**, `board/tests/test_current.js` (rules job, every level): names the default opponent (`brain13`) and the newest preset (`v3.14`) and nothing else. Its failure says "The default opponent changed to X … If the Editor agreed, update DEFAULT_OPPONENT in tests/test_current.js and say so in the Report" (the same for the newest preset). Listed in `README.md`.
+  - **Each test changed** (what it pinned → what it checks now):
+    - `test_brain5.js` to `test_brain11.js` (7 files): seeded games on "the newest preset" → on v3.14 by id (see F058-1).
+    - `test_brain8.js`: "the default is Brain 8 plus a list of named additions (work cap, fort flag, Cavalry, arcEmpty, …, loneHold)" → the default is a Brain 8 descendant: every Brain 8 setting kept at Brain 8's value, only additions allowed; plus a check that this tells Brain 5 from Brain 8. Meaning kept.
+    - `test_brain10.js:63`: message no longer says "Brain 11 is the default" (the check was already a property: the default keeps Brain 10's work cap).
+    - `test_brain11.js:46`: "only brain11 to brain14 may have a fort flag" → every brain older than Brain 11 (the kits, Brain 5 to Brain 10) has none. `:48`: "the default is Brain 11, 12, 13 or 14 with the fort flag" → the default keeps Brain 11's fort flag, whichever it is. Meaning kept.
+    - `test_brain12.js:233`, `test_brain13.js:149`, `test_brain14.js:26`: "Brain 12 / Brain 13 is (stays) the default" → removed; the tripwire holds it.
+    - `test_brain14.js:27`, `test_v314.js:26`: "only v3.14 has bankEvade (and evadeWaitSupport)" → v3.14 has them and no older preset has.
+    - `test_v314.js:23`: "v3.14 is the newest preset" → v3.14 follows v3.13, with its date in its name; which is newest is the tripwire's.
+    - `test_v313.js:32`: "v3.13 is followed only by v3.14" → v3.13 follows v3.12. `:34`: "only v3.13 and v3.14 have limitFlagOnly" → v3.13 has it and no older preset has.
+    - `test_squad.js:19-22`: the Cavalry rule set was "the newest preset" → v3.14 by id (its cards are v3.11's, unchanged). `:76`: "exactly v3.11, v3.12, v3.13, v3.14 have mounted units" → v3.11 has them and no older preset has.
+    - `test_fields.js:24`: "v3.8 follows v3.7 and is at least 7th from the end" → v3.8 follows v3.7. `:130`: "the newest preset's turn-1 reach is 7" → v3.14's turn-1 reach is 7 (by id, with a comment to revisit when a rule set changes a card's reach); the gap check (every field's gap beats the turn-1 reach) still runs on the newest preset by design.
+    - `test_route.js:20`, `test_v311.js:54`: wording only ("v3.10 is the newest", "newer rule sets come after it" dropped); the checks only looked backwards already.
+    - `test_gamestart.js:92-94`: "the newest rule set (v3.11)" dropped from the comment and the check's message; the check's job is the newest rule set, whichever it is.
+  - **Which kind each test is (item 3):**
+    - *Pinned by id* (now): `test_brain5.js` to `test_brain11.js`, `test_squad.js` (Cavalry set), `test_fields.js` (the number 7). Already pinned: `test_brain12.js` (v3.12), `test_brain13.js` (v3.13, v3.12), `test_brain14.js` (v3.14, v3.13), every `test_v*.js`, `test_foot_identity.js`, `test_groundwork.js`, `test_format_size.js`' v3.10 checks, `sims/lab/test_stall.js` (v3.5), `board_check.js` (v3.11 Cavalry game).
+    - *Follow the newest preset by design*: `test_invariants.js`, `test_kitd.js`, `test_stamina.js` (bot games and floor check on every preset), `test_events.js` (the last four presets and its newest check), `test_random_play.js`, `test_reasons.js`, `test_spengine.js`, `test_ui.js`, `test_fx.js`, `test_format_size.js` (newest draw), `test_fields.js` (gap check), and the screen tests that open a match on the newest rule set (`test_gamestart.js`, `test_hotseat.js`, `test_phone.js`, `test_rematch.js`, `test_scoreboard.js`, `test_spflow.js`, `test_turnview.js`, `test_primerboard.js`, `test_fxboard.js`).
+    - *Follow the default opponent by design*: `test_botline.js` (the default's reasons carry the step count), `test_brain8.js`, `test_brain10.js`, `test_brain11.js` (properties above).
+- **Anything beyond the brief, and why:** none. One choice differs from the brief's words: F058-1.
+- **Checks run and results:**
+  - **Item 5, the experiment** (scratch copies of the whole repository, not committed: a v3.15 that is v3.14 plus an unused switch `unusedProbe`, and Brain 14 as the default opponent; every test at the quick level, all five jobs):
+    - Before (this branch's base, `main` plus the brief): **8 of 83 tests fail**, 11 checks: `test_brain8.js` (default not Brain 8 plus the listed additions), `test_brain12.js`, `test_brain13.js`, `test_brain14.js` (×2: default, only v3.14 has bankEvade), `test_fields.js` (v3.8's place from the end), `test_squad.js` (mounted list), `test_v313.js` (×2), `test_v314.js` (×2).
+    - After: **1 of 84 tests fails**: `test_current.js`, both its lines, with the messages above. No test whose job is the newest rules depended on the new content.
+  - **Item 6, each rewritten check still fails on its bug** (scratch copies, 12 plants, 12 caught): the default set to Brain 5 (`test_brain8.js`); the default set to Brain 10 (`test_brain11.js`, fort flag); Brain 10 given a fort flag; v3.12 given bankEvade (`test_brain14.js` and `test_v314.js`); v3.12 given limitFlagOnly; v3.13 and v3.14 swapped; v3.12 and v3.13 swapped; a mounted card in v3.10 (`test_squad.js`); v3.14's caps +1 (`test_fields.js`: reach 8, and the gap check fails at 5v5 and 7v7); the tripwire for each of its two lines.
+  - Each changed test passes on this branch run alone (`test_brain5.js` to `test_brain14.js`, `test_fields`, `test_route`, `test_squad`, `test_v311`, `test_v313`, `test_v314`, `test_current`, `test_version`).
+  - **Skipped, and why:** the regression hashes and the full checks on the plain branch. No game file, screen file or brain changed (test files, `README.md` and docs only), so every hash equals `main`'s by construction and there is no release run; the experiment's "after" run already played every quick test on this branch's tests. GitHub's checks run them all.
 - **Baseline table (rule changes only):** n/a
 - **Bot minimum (met / not met, with numbers):** n/a
 - **Primer (lessons added or changed, or none):** none
 - **Settings review (brain builds only):** n/a
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - Left following "current" on purpose: `test_brain8.js` (the default carries every Brain 8 setting at Brain 8's value), `test_brain10.js` (the default keeps Brain 10's work cap) and `test_brain11.js` (the default keeps Brain 11's fort flag). They name no brain, but a future default that changes one of those values will trip them. That is the point of each check; the build that does it should change the check with the Editor's agreement.
+  - `test_events.js` plays the last four presets, so each new rule set moves its window by one (v3.11 drops out at the next one). By design (the brief lists it as newest-following); it did not fail in the experiment.
+  - `test_v31.js` to `test_v37.js` keep "still offered, behind the newest preset" (index < last). It looks forward but stays true whenever a preset is added, so it never breaks; left as is.
+- **Flags closed / opened:** opened F058-1 (ASK: pinned to v3.14, not to the preset each brain test was first written for). None closed.
+- **Pull request:** see the pull request for this branch.
