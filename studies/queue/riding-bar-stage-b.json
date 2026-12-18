@@ -1,0 +1,65 @@
+{
+ "id": "riding-bar-stage-b",
+ "seed_name": "cavalry-bar",
+ "kind": "study",
+ "brief": "051",
+ "question": "Brief 051 Stage B, the bar (overnight, v3.14, default lineups): Brain 15 against itself untaught and Brain 13 against itself untaught (riders played like foot), on the bar's own deals (cavalry-bar: bar-9 and bar-13, as in 043 and Stage A), 2,000 games each (1,000 per side). Share of decisive games for the taught side; gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brief051",
+  "brain15",
+  "brain13",
+  "cavalry",
+  "bar",
+  "v3.14",
+  "stage-b"
+ ],
+ "measures": [
+  "warmups",
+  "cavalry",
+  "riding",
+  "rider_play",
+  "rideovers"
+ ],
+ "matchups": [
+  {
+   "name": "bar-9-brain15",
+   "a": "brain15",
+   "b": "brain15:taught=0",
+   "rules": "v3.14",
+   "format": "s9",
+   "mix": "default",
+   "games": 2000,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "bar-9-brain13",
+   "a": "brain13",
+   "b": "brain13:taught=0",
+   "rules": "v3.14",
+   "format": "s9",
+   "mix": "default",
+   "games": 2000,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "bar-13-brain15",
+   "a": "brain15",
+   "b": "brain15:taught=0",
+   "rules": "v3.14",
+   "format": "s13",
+   "mix": "default",
+   "games": 2000,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "bar-13-brain13",
+   "a": "brain13",
+   "b": "brain13:taught=0",
+   "rules": "v3.14",
+   "format": "s13",
+   "mix": "default",
+   "games": 2000,
+   "seed_as": "bar-13"
+  }
+ ]
+}

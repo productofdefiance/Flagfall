@@ -289,11 +289,15 @@
      warmFromRide (F043-3): a rider's warm-up is worth (1 - w) x its guess + w x its best ride next turn (from its own hex
      and its rideHexes best move hexes). pursuitSetup: a braced Light Cavalry with Pursuit ready is worth this x (Pursuit's
      damage + the Pursued Stamina loss) for each enemy next to it that could step away. riderCaution: a rider out alone (no
-     friend next to it, no kill this turn) counts the hits it could take next turn this many times. */
+     friend next to it, no kill this turn) counts the hits it could take next turn this many times. Stage A picked
+     riderCaution 1.5 and kept the other two at their base values (below). */
   const BRAIN_15 = JSON.parse(JSON.stringify(BRAIN_13));
   BRAIN_15.id = "brain15"; BRAIN_15.name = "Brain 15 (Riding)";
-  BRAIN_15.note = "Brain 13 that rides better: it warms Charge and Breakaway for the ride it can really make next turn, braces its Light Cavalry where an enemy must choose between taking the Pursuit and staying, and keeps a lone rider out of reach.";
-  Object.assign(BRAIN_15.cav, { warmFromRide: 0, pursuitSetup: 0, riderCaution: 1 });
+  BRAIN_15.note = "Brain 13 that keeps its riders out of reach when they would end a turn alone: a rider with no friend beside it and no kill counts the hits it could take next turn one and a half times.";
+  // Stage A (17 Dec, 400 games a line, by the rule in the brief's Report): riderCaution 1.5 gained on all four readings
+  // (head to head vs Brain 13 +1.5 at 9v9, +14.4 at 13v13; the bar +9.4 and +10.9); warmFromRide lost at every value
+  // (9v9 head to head 38 to 41%) and pursuitSetup showed no effect at 0.5 and 1 and lost at 2, so both stay at 0.
+  Object.assign(BRAIN_15.cav, { warmFromRide: 0, pursuitSetup: 0, riderCaution: 1.5 });
 
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],

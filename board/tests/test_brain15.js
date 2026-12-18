@@ -36,6 +36,7 @@ const play = (spec) => W.playOut(Object.assign({ rules: RS.id, mixN: "default", 
 
 // ---- 1. What Brain 15 is
 ok(B15 && B15.id === "brain15" && B15.name === "Brain 15 (Riding)" && B15.note, "Brain 15 exists with its name and note");
+ok(B15.cav.riderCaution === 1.5 && B15.cav.warmFromRide === 0 && B15.cav.pursuitSetup === 0, "Brain 15 ships Stage A's picks: riderCaution 1.5, warmFromRide 0, pursuitSetup 0");
 { const back = clone(B15); back.id = B13.id; back.name = B13.name; back.note = B13.note; for (const k in NEW) delete back.cav[k];
   ok(JSON.stringify(back) === JSON.stringify(B13), "Brain 15 differs from Brain 13 only in id, name, note and the three new Cavalry settings"); }
 for (const k in NEW) {
@@ -46,7 +47,9 @@ for (const k in NEW) {
   const link = W.fromQuery(W.toQuery({ rules: RS.id, format: "s9", n: `brain15:${k}=0.75`, s: "brain15", seed: "AAAA-BBBB-CCCC" }));
   ok(link.n === `brain15:${k}=0.75`, `... and it survives a round trip through the link (${link.n})`);
 }
-for (const id of Object.keys(DEFAULT_BRAINS)) if (id !== "brain15") ok(!(DEFAULT_BRAINS[id].cav && Object.keys(NEW).some((k) => k in DEFAULT_BRAINS[id].cav)), `${id} has none of the new settings (frozen)`);
+// the brains before Brain 15, by id (CLAUDE.md pitfall, 17 Dec: never list the brains that come after one)
+const BEFORE = ["standard", "easy", "kitA", "kitA2", "kitC", "kitB", "batchC", "kitD", "brain5", "brain6", "brain7", "brain8", "brain9", "brain10", "brain11", "brain12", "brain13", "brain14"];
+for (const id of BEFORE) if (DEFAULT_BRAINS[id]) ok(!(DEFAULT_BRAINS[id].cav && Object.keys(NEW).some((k) => k in DEFAULT_BRAINS[id].cav)), `${id} has none of the new settings (frozen)`);
 
 // ---- 2. Game for game
 const h = (spec) => W.actionsHash(play(spec).actions);
@@ -116,10 +119,10 @@ for (let g = 0; g < Math.max(1, games); g++) {
 }
 
 // ---- 5. cav.riderCaution: the rider rides in alone (queue item 2), a real 9v9 game
-{ // Brain 15 mirror, 9v9, seed from rng("mine51-s9", 0), South's turn 2: Brain 13 rides its Light Cavalry deep to hit an
+{ // Brain 13 mirror (Brain 15 at its base values when the position was found), 9v9, seed from rng("mine51-s9", 0), South's turn 2: Brain 13 rides its Light Cavalry deep to hit an
   // archer, alone among North's units; at 2.5 it strikes nearer and steps back.
   const seed = W.seedFrom(rng("mine51-s9", 0)), seen = []; let last = null;
-  W.playOut({ seed, rules: RS.id, format: "s9", n: "brain15", s: "brain15", mixN: "default", mixS: "default", first: "coin" }, { before(st) { const k = st.turn + st.toMove; if (k !== last && st.phase === "play") { last = k; seen.push(E.cloneLite(st)); } } });
+  W.playOut({ seed, rules: RS.id, format: "s9", n: "brain13", s: "brain13", mixN: "default", mixS: "default", first: "coin" }, { before(st) { const k = st.turn + st.toMove; if (k !== last && st.phase === "play") { last = k; seen.push(E.cloneLite(st)); } } });
   const st = seen.find((s) => s.turn === 2 && s.toMove === "S"), G = st && E.fieldOf(st);
   if (!st) ok(false, "riderCaution: South's turn 2 position not found");
   else {
