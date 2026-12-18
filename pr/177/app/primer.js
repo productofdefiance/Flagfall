@@ -102,8 +102,8 @@
       <div class="ls-b"><button type="button" class="btn" data-act="first-back">Back</button><button type="button" class="btn primary" data-act="first-go">Start match</button></div>`;
   }
   /** Start match (§B.3): a real match through New game's own path (startMatch), with the finale's settings: its format,
-      its squad rule, the player South and human, North the computer with today's default opponent and settings, South
-      first. The player's squad is the one the computer's Pick lineup chooses for South under that rule. A match in
+      its squad rule, the player South and human, North the computer with today's default opponent and settings, and who
+      moves first (`first`: "computer", North, by the Editor's ruling of 18 Dec, or "player"). The player's squad is the one the computer's Pick lineup chooses for South under that rule. A match in
       progress is first abandoned, as New game asks. Nothing marks the match as the primer's in its record. */
   async function startFirstMatch() {
     const fin = openFinale();
@@ -111,7 +111,7 @@
     if (!(await GGApp.abandonCurrent())) return;
     const fm = GGApp.FORMATS.find((f) => f.size === fin.match.size && !f.soon);
     const s = GGApp.defaultSetup();
-    s.format = fm.id; s.squad = fin.match.squad; s.first = "S";
+    s.format = fm.id; s.squad = fin.match.squad; s.first = fin.match.first === "player" ? "S" : "N";
     s.players.N.type = "bot"; s.players.N.name = "North"; s.players.N.brainId = "default";
     s.players.S.type = "human"; s.players.S.name = "South";
     const rs = App.rulesets[GGApp.rsIdOf(s)] || PR.newestRules(D);
