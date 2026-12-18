@@ -1,9 +1,8 @@
-STATUS · updated 18 Dec 2026, 9:51 am ET
+STATUS · updated 18 Dec 2026, 10:03 am ET
 
-NEEDS YOU · 3
-  1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/
-  2. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read "From now on a die decide each hit." The brief's wording fits… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2
-  3. F054-1 · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card says "All done" while Your first match is still to play. · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1
+NEEDS YOU · 2
+  1. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read "From now on a die decide each hit." The brief's wording fits… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2
+  2. F054-1 · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card says "All done" while Your first match is still to play. · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 17 Dec, 7:00 pm ET)
-  Queue: 2 jobs waiting, oldest 0 min
+  Queue: 2 jobs waiting, oldest 0 min · lab using 2 of 20
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
@@ -35,7 +34,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     051 Riding · PR #169 · Ready · checks running · not reviewed
-    054 Primer 3 · PR #177 · Ready · checks pass · not reviewed
+    054 Primer 3 · PR #177 · Draft · checks running · not reviewed
     058 Tests that age · PR #178 · Draft · checks running · not reviewed
   Ready to start
     none
@@ -51,6 +50,7 @@ BUILDS
 CHATS
   Open
     FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec
+    FF Main v4.06.01 - · hit list: 051 verdict, F058-1, 054 review · opened 18 Dec
   Closed (last 5)
     FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…
     FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…
