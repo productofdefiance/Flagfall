@@ -288,6 +288,35 @@
     else if (v === "play") GGApp.render();
     if (v !== "play") { const sc = $("view-" + v).querySelector(".scroll"); if (sc) sc.scrollTop = v === "setup" ? App.setupScroll || 0 : 0; }
   }
+  /* Brief 056: every screen redraws from scratch (so it is always drawn from the state), but a redraw of a screen that
+     is already showing must not move it. paintView puts the new HTML in and gives the new .scroll element the old one's
+     scroll position (the browser clamps it if the new content is shorter), and gives focus back to the control that had
+     it when the new content has the same control. Scroll is set only on entering a screen, by show(). Every render that
+     replaces a view's .scroll element goes through here. */
+  const FOCUS_KEYS = ["id", "data-act", "data-card", "data-field", "data-seg", "data-val", "data-to", "data-id", "data-uid", "data-top", "data-game", "data-switch", "data-side", "data-team"];
+  function focusSel(el) {
+    const a = document.activeElement;
+    if (!a || a === document.body || !el.contains(a)) return null;
+    const parts = FOCUS_KEYS.filter((k) => a.hasAttribute(k)).map((k) => `[${k}="${CSS.escape(a.getAttribute(k))}"]`);
+    if (!parts.length) return null;
+    const sel = { css: a.tagName.toLowerCase() + parts.join(""), keys: FOCUS_KEYS.filter((k) => a.hasAttribute(k)) };
+    if (typeof a.selectionStart === "number") { try { sel.range = [a.selectionStart, a.selectionEnd]; } catch (e) { /* not a text box */ } }
+    return sel;
+  }
+  function paintView(el, html) {
+    const old = el.querySelector(".scroll"), top = old ? old.scrollTop : 0, left = old ? old.scrollLeft : 0, f = focusSel(el);
+    el.innerHTML = html;
+    const sc = el.querySelector(".scroll");
+    if (sc && old) { sc.scrollTop = top; sc.scrollLeft = left; }
+    if (f) {
+      // the same control: the same attributes that named it, and no extra ones of those (so a "+" is not taken for a "−" of another card)
+      const to = [...el.querySelectorAll(f.css)].find((x) => FOCUS_KEYS.every((k) => x.hasAttribute(k) === f.keys.includes(k)));
+      if (to) {
+        to.focus({ preventScroll: true });
+        if (f.range && typeof to.setSelectionRange === "function") { try { to.setSelectionRange(f.range[0], f.range[1]); } catch (e) { /* not a text box */ } }
+      }
+    }
+  }
   const backbar = (title, target) => `<div class="backbar"><button type="button" class="iconbtn" data-act="go" data-to="${target || "home"}" aria-label="Back">${ic("back", 20)}</button><h2>${esc(title)}</h2></div>`;
 
   // ---------- Dialog ----------
@@ -304,5 +333,5 @@
 
   Object.assign(GGApp, { E, D, SK, Bot, BR, Squad, V, $, esc, FXD, UI, say, sideName, fmt, EPS, LIGHT, P, ic,
     pickNote, toast, Store, WT, FORMATS, formatOf, noKeeper, toLineup, beingsOf, App, resetUi, Anim, iconKey,
-    iconShape, iconInline, tokenInline, teamColor, statLine, show, backbar, dialog, confirmBox });
+    iconShape, iconInline, tokenInline, teamColor, statLine, show, paintView, backbar, dialog, confirmBox });
 })();

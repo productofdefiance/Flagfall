@@ -11,7 +11,7 @@
   const { rideNow, spTargets, spKey, spChoices, rideTap, spAction, attackSheet } = GGApp;   // ride.js
   const { wide, renderSheet } = GGApp;   // sheets.js
   const { deployFit, applyZoom, zoomStep, GS, tapsBlocked, moverNow, wantOrient, setOrient, turnAnim, renderTag,
-    snapDue, scrollToEnd, hotSeatSnap } = GGApp;   // zoom.js
+    focusDue, turnFocus, scrollToEnd } = GGApp;   // zoom.js
   const { turnKeyNow, finishAll, undo } = GGApp;   // overlay.js
   const { renderTopbar, renderMenu, openMenu, closeMenu, renderUnitbar, named, spWords, reasonPill, renderActions,
     specialSheet } = GGApp;   // bars.js
@@ -78,7 +78,11 @@
     $("namesbtn").setAttribute("aria-pressed", ui.names ? "true" : "false");
     if (anim) { turnAnim(w, () => render()); return; }
     if (ui.anim) return;
-    if (snapDue()) { App.ui.scrollTo = null; requestAnimationFrame(() => { hotSeatSnap(); updateEdges(); }); }
+    if (focusDue()) {   // Brief 056: a human side's turn opens on its furthest-forward unit (it replaces the opening scrollTo)
+      const key = App.st.turn + App.st.toMove;
+      App.ui.snapped = key; App.ui.scrollTo = null;
+      requestAnimationFrame(() => { turnFocus(key); updateEdges(); });
+    }
     else if (App.ui.scrollEnd) { const t = App.ui.scrollEnd; App.ui.scrollEnd = null; requestAnimationFrame(() => { scrollToEnd(t); updateEdges(); }); }
     else if (App.ui.scrollTo) { const h = App.ui.scrollTo; App.ui.scrollTo = null; requestAnimationFrame(() => { revealHex(h, true); updateEdges(); }); }
     else requestAnimationFrame(updateEdges);

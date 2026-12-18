@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const GGApp = window.GGApp;
-  const { E, D, BR, $, esc, toast, Store, App, iconInline, backbar } = GGApp;   // core.js
+  const { E, D, BR, $, esc, toast, Store, App, iconInline, backbar, paintView } = GGApp;   // core.js
   // ---------- Data sheet: rule sets ----------
   const GAME_FIELDS = [
     ["command", "Command per turn", "Shared pool for the whole team. Every action spends it; unspent Command is lost."],
@@ -109,7 +109,7 @@
       <tr><td>Parry damage</td><td><input type="number" min="0" step="0.5" data-top="parryDamage" value="${rs.parryDamage}"></td><td class="desc">A braced unit with “Parry” hits back an adjacent attacker that hits it. Used when Parry % is 0.</td></tr>
       <tr><td>Parry %</td><td><input type="number" min="0" step="1" data-top="parryPct" value="${rs.parryPct || 0}"></td><td class="desc">Parry as this share of the attacker's Strength, to the half point. 0 = use the flat number above.</td></tr></tbody></table></div>`;
     h += `<p class="note">Traits and brace benefits are picked from a list because each one is a rule in the engine. A new kind of trait or benefit needs a code change; any number here does not.</p></div></div>`;
-    el.innerHTML = h;
+    paintView(el, h);
   }
   /** Brief 049: the rows that state the turn-limit order say it as this rule set plays it (v3.13, limitFlagOnly: flag
       damage only; older rule sets keep their text). */
@@ -133,7 +133,7 @@
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Switch</th><th>On</th><th>What it does</th></tr></thead><tbody>`;
     for (const [k, label, desc] of SWITCHES) h += `<tr><td>${label}</td><td><input type="checkbox" data-switch="${k}" ${rs.switches[k] ? "checked" : ""} aria-label="${label}"></td><td class="desc">${orderText(rs, k, desc)}</td></tr>`;
     h += `</tbody></table></div><p class="note">Lineups are picked on the New game screens, not here.</p></div></div>`;
-    el.innerHTML = h;
+    paintView(el, h);
   }
   function markDirty() {
     App.dirty = true;
@@ -205,7 +205,7 @@
       if (b.perFormat && Object.values(b.perFormat).some((o) => Object.keys(o).length)) h += `<p class="note">Per-format values: ${esc(Object.entries(b.perFormat).filter(([, o]) => Object.keys(o).length).map(([f, o]) => `${f}v${f}: ` + Object.entries(o).map(([k, v]) => `${k} ${v}`).join(", ")).join("; "))}. They replace the values above in that format.</p>`;
     } else h += table("weights", "Weight");
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Setting</th><th>Value</th><th>What it means</th></tr></thead><tbody>${Object.keys(b.settings).map((k) => row("settings", k)).join("")}</tbody></table></div></div></div>`;
-    el.innerHTML = h;
+    paintView(el, h);
   }
   function onBrainInput(e) {
     const t = e.target;
