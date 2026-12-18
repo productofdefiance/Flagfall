@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-18T10:20:09.382Z",
- "board": "STATUS · updated 18 Dec 2026, 5:20 am ET\n\nNEEDS YOU · 6\n  1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/\n  2. F051-2 · 18 Dec · Missing brain setting: Command left unspent while riders… · https://github.com/productofdefiance/Flagfall/blob/claude/dazzling-fermat-861yuq/flags/051.md#:~:text=F051%2D2\n  3. F051-1 · 18 Dec · Missing brain setting: Brain 15 warms Breakaway over and… · https://github.com/productofdefiance/Flagfall/blob/claude/dazzling-fermat-861yuq/flags/051.md#:~:text=F051%2D1\n  4. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1\n  5. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2\n  6. F054-1 · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.06.01 · Build 46 · Rules v3.14 · Brain 13\n  Building: 051 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 058 → ZZ · would be v4.06.02 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (17 Dec, 1:31 am ET)\n  Queue: 8 jobs waiting, oldest 66 min · lab using 6 of 20\n  same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under\n  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under\n  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under\n  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under\n\nFLAGS (open, newest first)\n  ! F051-2 · ASK · 18 Dec · Missing brain setting: Command left unspent…\n  ! F051-1 · ASK · 18 Dec · Missing brain setting: Brain 15 warms…\n  ! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to…\n  ! F054-2 · ASK · 17 Dec · {dice} on a one-die rule set makes lesson…\n  ! F054-1 · ASK · 17 Dec · After lesson 13, the Learn to play screen's…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    051 Riding · PR #169 · Draft · checks pass · not reviewed\n    054 Primer 3 · PR #177 · Ready · checks pass · not reviewed\n    058 Tests that age · PR #178 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 051\n  Merged (last 3)\n    056 Screen position · v4.06.01 · 17 Dec\n    057 Screen only checks · 17 Dec\n    053 Primer 3 · v4.06.00 · 17 Dec\n\nCHATS\n  Open\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.06.00 - · hit list across Code chats, pull requests and design chats · opened 17 Dec\n  Closed (last 5)\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n(cut to fit: the rest is on the status page)\n",
+ "updated": "2026-12-18T10:51:29.423Z",
+ "board": "STATUS · updated 18 Dec 2026, 5:51 am ET\n\nNEEDS YOU · 4\n  1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/\n  2. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset they were written for\"; I… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1\n  3. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read \"From now on a die decide each hit.\" The… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2\n  4. F054-1 · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card says \"All done\" while Your first match… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.06.01 · Build 46 · Rules v3.14 · Brain 13\n  Building: 051 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 058 → ZZ · would be v4.06.02 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: didn't start tonight (window opened 17 Dec, 7:00 pm ET)\n  Queue: 6 jobs waiting, oldest 97 min · lab using 1 of 20\n  same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec\n  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under\n  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under\n  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under\n  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under\n\nFLAGS (open, newest first)\n  ! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset…\n  ! F054-2 · ASK · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read \"From now on a…\n  ! F054-1 · ASK · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card says \"All done\"…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…\n\nBUILDS\n  Building\n    051 Riding · PR #169 · Draft · checks running · not reviewed\n    054 Primer 3 · PR #177 · Ready · checks pass · not reviewed\n    058 Tests that age · PR #178 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 051\n  Merged (last 3)\n    056 Screen position · v4.06.01 · 17 Dec\n    057 Screen only checks · 17 Dec\n    053 Primer 3 · v4.06.00 · 17 Dec\n\nCHATS\n  Open\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.06.00 - · hit list across Code chats, pull requests and design chats · opened 17 Dec\n  Closed (last 5)\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n    FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…\n    FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…\n    FF UI v4.04.00 - Scoreboard Circles · closed\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 6",
+   "title": "NEEDS YOU · 4",
    "lines": [
     {
      "text": "1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/",
@@ -11,27 +11,17 @@
      "mark": "ask"
     },
     {
-     "text": "2. F051-2 · 18 Dec · Missing brain setting: Command left unspent while riders… · https://github.com/productofdefiance/Flagfall/blob/claude/dazzling-fermat-861yuq/flags/051.md#:~:text=F051%2D2",
+     "text": "2. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset they were written for\"; I… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "3. F051-1 · 18 Dec · Missing brain setting: Brain 15 warms Breakaway over and… · https://github.com/productofdefiance/Flagfall/blob/claude/dazzling-fermat-861yuq/flags/051.md#:~:text=F051%2D1",
+     "text": "3. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read \"From now on a die decide each hit.\" The… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "4. F058-1 · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js… · https://github.com/productofdefiance/Flagfall/blob/claude/beautiful-brown-nh0zrn/flags/058.md#:~:text=F058%2D1",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "5. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "6. F054-1 · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1",
+     "text": "4. F054-1 · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card says \"All done\" while Your first match… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1",
      "indent": 1,
      "mark": "ask"
     },
@@ -61,12 +51,12 @@
    "title": "RESULTS (last 24 hours)",
    "lines": [
     {
-     "text": "Nightly checks: pass (17 Dec, 1:31 am ET)",
+     "text": "Nightly checks: didn't start tonight (window opened 17 Dec, 7:00 pm ET)",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "Queue: 8 jobs waiting, oldest 66 min · lab using 6 of 20",
+     "text": "Queue: 6 jobs waiting, oldest 97 min · lab using 1 of 20",
      "indent": 1,
      "mark": null
     },
@@ -121,47 +111,37 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "! F051-2 · ASK · 18 Dec · Missing brain setting: Command left unspent…",
+     "text": "! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to test_brain11.js to \"the preset…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F051-1 · ASK · 18 Dec · Missing brain setting: Brain 15 warms…",
+     "text": "! F054-2 · ASK · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read \"From now on a…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F058-1 · ASK · 17 Dec · Brief item 3 asks to pin test_brain5.js to…",
+     "text": "! F054-1 · ASK · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card says \"All done\"…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F054-2 · ASK · 17 Dec · {dice} on a one-die rule set makes lesson…",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "! F054-1 · ASK · 17 Dec · After lesson 13, the Learn to play screen's…",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "  F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…",
+     "text": "  F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…",
+     "text": "  F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…",
+     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…",
      "indent": 1,
      "mark": null
     }
@@ -176,7 +156,7 @@
      "mark": null
     },
     {
-     "text": "051 Riding · PR #169 · Draft · checks pass · not reviewed",
+     "text": "051 Riding · PR #169 · Draft · checks running · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -318,7 +298,7 @@
   }
  },
  "schema": 2,
- "updatedText": "18 Dec 2026, 5:20 am ET",
+ "updatedText": "18 Dec 2026, 5:51 am ET",
  "main": {
   "game": "v4.06.01",
   "build": 46,
@@ -332,16 +312,16 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 8 jobs waiting, oldest 66 min · lab using 6 of 20",
+  "text": "Queue: 6 jobs waiting, oldest 97 min · lab using 1 of 20",
   "mark": "heads",
-  "jobsWaiting": 8,
-  "oldestWaitMin": 66,
-  "labUsing": 6
+  "jobsWaiting": 6,
+  "oldestWaitMin": 97,
+  "labUsing": 1
  },
  "nightly": {
-  "state": "pass",
-  "time": "2026-12-17T06:31:27Z",
-  "timeText": "17 Dec, 1:31 am ET"
+  "state": "missed",
+  "time": "2026-12-18T00:00:00.000Z",
+  "timeText": "Didn't start tonight (window opened 17 Dec, 7:00 pm ET)"
  },
  "builds": {
   "building": [
@@ -350,7 +330,7 @@
     "name": "Riding",
     "pr": 169,
     "draft": true,
-    "checks": "pass",
+    "checks": "running",
     "review": null,
     "sync": null,
     "release": "pass",
@@ -478,22 +458,6 @@
  "resultsMore": 0,
  "flags": [
   {
-   "name": "F051-2",
-   "status": "ASK",
-   "date": "2026-12-18",
-   "issue": "Missing brain setting: Command left unspent while riders live rises under Brain 15. Stage B bar, Command left at the end of side-turns that start with a rider alive, per side-turn: 4.2 against Brain 13's 3.6 (9v9), 3.8 against 2.8 (13v13). Example: 9XBG-G8DL-GHPB, 13v13 bar, South's turn 8: 11…",
-   "issueFull": "Missing brain setting: Command left unspent while riders live rises under Brain 15. Stage B bar, Command left at the end of side-turns that start with a rider alive, per side-turn: 4.2 against Brain 13's 3.6 (9v9), 3.8 against 2.8 (13v13). Example: 9XBG-G8DL-GHPB, 13v13 bar, South's turn 8: 11 Command left, with the Heavy Cavalry on F14 and the Light Cavalry on I14. Likely cause, not isolated: the caution makes a rider's move out alone score below standing still, and nothing else uses the Command. Harder to prove than a useless setting, and it may be harmless (Brain 15 wins more). Suggested setting: a rider exempt from riderCaution when the side would otherwise leave Command unspent (cav.idleCmdRide), or a small worth for Command spent.",
-   "next": "Recommend: hold until F051-1's screen. If the warm-up runs fall and Command left still sits a point above Brain 13's, screen this one."
-  },
-  {
-   "name": "F051-1",
-   "status": "ASK",
-   "date": "2026-12-18",
-   "issue": "Missing brain setting: Brain 15 warms Breakaway over and over without firing (Bot behaviour queue item 7), more often than Brain 13. Stage B bar (2,000 games a line, the same deals): games where one Light Cavalry warms Breakaway 3 or more times with no firing between, Brain 15 7.4% (9v9) and 10.4%…",
-   "issueFull": "Missing brain setting: Brain 15 warms Breakaway over and over without firing (Bot behaviour queue item 7), more often than Brain 13. Stage B bar (2,000 games a line, the same deals): games where one Light Cavalry warms Breakaway 3 or more times with no firing between, Brain 15 7.4% (9v9) and 10.4% (13v13) against Brain 13's 0.75% and 2.4%. Example: 9XBG-G8DL-GHPB, 13v13 bar (South, Brain 15): the Light Cavalry warms on turns 1, 3, 4, 5, 8 and 9 and fires on turn 10. Likely cause, not isolated: the lone-rider caution keeps the rider out of reach, and a warm-up is then its best action that turn. warmFromRide was meant to cover item 7 and lost at every value (Stage A). Harder to prove than a useless setting. Suggested setting: cav.warmRunCost, where each further warm-up in a run (with no firing between) is worth less, so after one or two the rider rides or does something else.",
-   "next": "Recommend: screen it in a follow-up brain build (051-2, ZZ). This does not block Brain 15 as the default: it wins by more despite the habit."
-  },
-  {
    "name": "F058-1",
    "status": "ASK",
    "date": "17 Dec",
@@ -540,6 +504,14 @@
    "issue": "How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3, applied to all lessons to come (chapters 2 and 3 included): (1) nothing written on the field, no \"Dummy\" or \"Go here\" (this overrides the v12 drawings); (2) no class names until a lesson has taught classes: \"your…",
    "issueFull": "How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3, applied to all lessons to come (chapters 2 and 3 included): (1) nothing written on the field, no \"Dummy\" or \"Go here\" (this overrides the v12 drawings); (2) no class names until a lesson has taught classes: \"your unit\", \"your other unit\", \"the opponent's unit\"; (3) the card's title is the goal in plain words, its line says how, the simplest way first (at most one more), with at most one rule and no jargon not yet met; (4) every done sheet is titled \"Lesson complete\", its line says what the player did and the rule shown; (5) a missed line says what happened and what to do, reacting to what the player did when it can; (6) lessons stack: each set-up makes the player use earlier lessons (move to attack, move to support); (7) the game's own words: a unit at 0 HP is \"removed\" (the match log's word), never \"knocked out\" (KO is a match result). Written at the top of board/primer/lessons.js. (8) The Editor, 14 Dec (chat FF UI v4.01.01 - Primer), confirming (1) to (7) and naming their point: the card's goal and instructions bring in one new concept at a time, so a new player is never overwhelmed. Next step: the design chat carries these into the chapter 2 and 3 briefs and the Game Laws' primer section.",
    "next": "Built for lessons 1 to 3 in this pull request."
+  },
+  {
+   "name": "F40",
+   "status": "TEST",
+   "date": "20 Nov",
+   "issue": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it…",
+   "issueFull": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it lapse. A stricter line-up check still gave 0 in 60 local 7v7 games",
+   "next": "Has a home, no answer needed now (the Editor, 20 Nov): decide after Cavalry (brief 012), when Anti-Cavalry has its real targets. Count Skewer firings in brief 012's runs, then choose. Code's options: Not a bot problem. Recommended: in a later preset, give Skewer a reason to fire alone: for example ×1.5 on the first hit (as Bullseye), or a second hit on any enemy next to the first target, not only one directly behind. The Editor picks"
   }
  ],
  "chats": {
@@ -17609,7 +17581,7 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 6,
+  "count": 4,
   "rows": [
    {
     "kind": "review",
@@ -17621,28 +17593,6 @@
      "href": "https://productofdefiance.github.io/Flagfall/pr/177/"
     },
     "pr": 177
-   },
-   {
-    "kind": "ask",
-    "pill": "Needs an answer",
-    "title": "F051-2 · 18 Dec",
-    "body": "Missing brain setting: Command left unspent while riders live rises under Brain 15.",
-    "action": {
-     "text": "Read the flag",
-     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/dazzling-fermat-861yuq/flags/051.md#:~:text=F051%2D2"
-    },
-    "flag": "F051-2"
-   },
-   {
-    "kind": "ask",
-    "pill": "Needs an answer",
-    "title": "F051-1 · 18 Dec",
-    "body": "Missing brain setting: Brain 15 warms Breakaway over and over without firing (Bot behaviour queue item 7), more often than Brain 13.",
-    "action": {
-     "text": "Read the flag",
-     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/dazzling-fermat-861yuq/flags/051.md#:~:text=F051%2D1"
-    },
-    "flag": "F051-1"
    },
    {
     "kind": "ask",
@@ -17844,9 +17794,9 @@
  "openFlagsMore": 0,
  "tiles": {
   "building": 3,
-  "flagsAsk": 5,
-  "flagsNewest": "F051-2",
+  "flagsAsk": 3,
+  "flagsNewest": "F058-1",
   "flagsMoreAsk": 0,
-  "flagsMoreOpen": 1
+  "flagsMoreOpen": 0
  }
 }
