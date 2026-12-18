@@ -146,7 +146,7 @@ const g4 = (extraN, extraP) => setup(V312, [["HM", "HM"]].concat(extraN || []), 
 
 
 // F049-1 (the Editor, 14 Dec): Brain 13 is the default opponent; the release run reads it from brain.js
-ok(require("../brain.js").DEFAULT_OPPONENT === "brain13", "Brain 13 is the default opponent (F049-1)");
+{ const BRd = require("../brain.js"); ok(!!BRd.DEFAULT_BRAINS[BRd.DEFAULT_OPPONENT], "the default opponent is a built-in brain (Brain 13 was it from F049-1; Brief 051: this test no longer names the default)"); }
 
 console.log(`${n - fails}/${n} Brain 13 checks passed`);
 process.exit(fails ? 1 : 0);

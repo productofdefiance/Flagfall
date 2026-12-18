@@ -63,7 +63,7 @@ Every preset plays and replays identically (no engine change). Every older brain
 Play one 9v9 or 13v13 game against the new brain with a squad that has riders (the play link). Watch its Light Cavalry on turns 2 to 4: does it still ride in alone and die, and does it fire Breakaway or circle?
 
 ## Report
-*Filled in by Claude Code. Status: **Stage B queued** (18 Dec, overnight; queued by Code without the Editor, as he asked). Stage A picked `riderCaution` 1.5 by the rule below; the other two settings stay at their base values. The default decision and the settings review follow Stage B.*
+*Filled in by Claude Code. Status: **done** (18 Dec). Stage A picked `riderCaution` 1.5 and left the other two settings off. Stage B passed the rule for the default on every count, so **Brain 15 is the new default opponent**. Two missing settings are raised as ASKs (`F051-1`, `F051-2`).*
 
 - **What's in:**
   - **Base: Brain 13.** It is the default on `main` (050 locked v3.14 but kept Brain 13 as the default; Brain 14 is not the default). The brief's "Brain 14 if 050 is locked" assumed the lock would also make Brain 14 the default; it didn't, so the build follows "the default brain on `main`". Brain 15 therefore has no `holdEvade` (Brain 14's setting). Measured on v3.14, the newest preset.
@@ -100,14 +100,42 @@ Play one 9v9 or 13v13 game against the new brain with a squad that has riders (t
   - **`riderCaution`: 1.5** (the largest mean gain; nothing mixed). Riders dead by their side's turn 3 fall from 0.65 to 0.71 a game to 0.34 to 0.38 (both formats, both screens); Breakaway warm-ups rise (0.87 to 1.3 a game at 9v9) and lapse more (0.21 to 0.42); the longest Breakaway run reaches 3 in 8 to 11% of games (base 1 to 3%). The 13v13 first mover's share moves from 26.6% to 34 to 44% (13v13 fairness reads Below on the board).
   - Charge lines: `charge_mult` averages 1.5 to 1.65 in every line (the Charge's multiplier when fired), unchanged by any setting; riders speared 0.00 to 0.02 a game: the brain does not ride into set spears. Short Charges it could have lined up aren't measured directly; the multiplier says the average Charge rides about one hex.
   - Bot speed: positions per side-turn, median, base bar → `riderCaution` 1.5 bar: 9v9 386 → 480 (+24%), 13v13 1,093 → 843; worst side-turn 1.8 s and 5.8 s. Different games, not the same positions: Stage B reads the median on the default decision's lines.
+- **Stage B (confirm, overnight 17 to 18 Dec, played on GitHub; `results/v4.06.01+051/2026-12-17_study_riding-stage-b/` and `..._riding-bar-stage-b/`).** v3.14, 2,000 games a line (1,000 a side), fresh deals. Share = KO/TKO wins over all KO/TKO wins, ± 1 SE (about 1.1); tiebreak wins and draws listed apart.
+  - **Head to head, Brain 15 vs Brain 13:** 9v9 **52.8** (978 to 876; tiebreak wins 58 to 72; 16 draws), 13v13 **66.8** (1,278 to 634; tiebreak 35 to 40; 13 draws). No loss in any format.
+  - **The bar (taught vs untaught, the same deals), Brain 15 against Brain 13:** 9v9 **61.1 vs 54.2 (+7.0)** (1,141 to 725, tiebreak 66 to 59, 9 draws; against 965 to 816, tiebreak 107 to 94, 18 draws); 13v13 **64.7 vs 51.1 (+13.6)** (1,238 to 674, tiebreak 37 to 38, 13 draws; against 979 to 937, tiebreak 40 to 35, 9 draws).
+  - **Measurement 3** (the default squad, the riders' side, against HC → HM + LM and LC → LR + LA, the same deals): 9v9 **7.0 vs 5.8 (+1.2)**, 13v13 **20.6 vs 11.9 (+8.8)**. The riders' squad still loses heavily; Brain 15 narrows it at 13v13.
+  - **#143's lineup screen played by Brain 15** (1,000 games a line; all foot's share): against one rider 80.1 (9v9) and 65.8 (13v13); against the default 92.7 and 78.3; against Cavalry only 99.6 and 99.3. #143 (Brain 12, v3.12, 200 games) read 84.2 / 74.6, 93.8 / 89.4, 100 / 99.0. A different brain and rule set, so this is not a controlled comparison. Cavalry still costs a squad games at every count.
+  - **5v5 and 7v7 identity:** 200 of 200 games identical to Brain 13's at each (the same actions hash, game for game).
+  - **Guards.** 13v13 turn-limit share: bar 4.4% (Brain 13 4.2%), head to head 4.4%, Measurement 3 3.1% (2.4%), all well under +4 points. Slowest side-turn: 7.6 s (all foot against one rider, 13v13); Brain 15's bar and head to head 6.2 s; Measurement 3 at 13v13 6.8 s (Brain 13 7.8 s). All under 10 s. 13v13 first mover's share of the bar: 35.5% (Brain 13 28.5%), nearer to even.
+  - **Median positions per side-turn (the brief's 10% guard).** In the lab's games (both sides' turns): bar 9v9 480 against Brain 13's 403 (+19%), bar 13v13 919 against 880 (+4%), Measurement 3 679 against 709 (−4%) and 1,141 against 1,192 (−4%). The games differ (Brain 15's riders live longer), so a session check timed both brains **on the same positions**: every taught side-turn of 30 bar games at 9v9 and 10 at 13v13, played by each brain, both brains choosing from the same position. Median 695 against 688 and 501 against 501 at 9v9; 433 against 412 and 1,185 against 1,184 at 13v13 (Brain 13 first). **Brain 15 does no more work per position (median change −5% to 0%).** The worst side-turn's positions rise a little (5,718 to 5,993; 7,746 to 8,327), under the 10,000 cap. The +19% comes from the games, not the brain (likely, not isolated: more riders alive means more moves to score). Session run, scripts not in the repository.
+  - **The rule for the default: passed.** No loss beyond 2 SE in any format; 5v5 and 7v7 identical; slowest side-turn 7.6 s; the 9v9 bar +7.0, the 13v13 bar +13.6 and Measurement 3 at 13v13 +8.8 (each more than 4 points). Nothing mixed, so **Brain 15 becomes the default opponent** (`DEFAULT_OPPONENT`, `releases/051.json` `brain`).
+  - **The Bot behaviour queue** (bar lines, per taught side, Brain 15 against Brain 13):
+    - **Item 2 (lone ride on turn 2, dead by turn 3): fixed in most games.** Riders removed by their side's turn 3: 0.34 against 0.70 a game (9v9), 0.39 against 0.78 (13v13).
+    - **Item 7 (Breakaway warmed again and again, never fired): worse.** Games with a run of 3 or more warm-ups: 7.4% against 0.75% (9v9), 10.4% against 2.4% (13v13). `F051-1`.
+    - **Item 11 (a Heavy Cavalry braced turn after turn): not reproduced at default squads.** Runs of 3 or more in 0.1% of games under both brains.
+  - **The Editor's readings** (`rider_play`, bar lines, per taught side, Brain 15 against Brain 13):
+    - Rider attacks (attacks and specials) per game: 7.2 against 5.9 (9v9), 6.3 against 4.8 (13v13).
+    - Command left unspent per side-turn while riders live: 4.2 against 3.6 (9v9), 3.8 against 2.8 (13v13). `F051-2`.
+    - Charge warm-ups with no Charge to make next turn: 27.5% against 24.7% (9v9), 20.0% against 16.9% (13v13), of about 2,000 to 2,400 warm-ups. Up about 3 points, about 2 SE.
+    - Riders leaving the fight at full HP (the guard on `riderCaution`): 0.21 against 0.14 a game (9v9), 0.64 against 0.51 (13v13). Per side-turn with a rider alive: 1.7% against 1.4% (9v9), 5.6% against 5.8% (13v13). A small rise, under one a game. Riders live longer, so they have more turns in which to do it. The guard holds.
+    - Side-turns with two or more rider attacks: 1.02 against 0.39 a game (9v9), 0.81 against 0.32 (13v13). `riderCaution` moved it (about 2.6 times), so no ASK.
 - **Checks run and results (paste regression hashes):** session run, 17 Dec, Brain 15 at its base values:
   - `node tools/run-tests.js --level quick`: 81 of 81 pass (`board_check.js` 10: 11 games, 0 different; `test_version.js` failed once only because the copy was stamped before `releases/051.json` was added; re-stamped, 41 of 41).
   - `regress_engine.js` against `main`'s board (3 games a set): all 41 lines identical, e.g. `match3 37397ef2bd3ed86b`, `v3 26371927b53d4413`, `v3.12 9v9 brain13 fddff0fcfaa86be3`, `v3.13 13v13 brain14 840da267a4004391`. New lines (Brain 15) equal Brain 13's: `v3.11 9v9 brain15 5901725c37fb9839`, `v3.11 13v13 f8d014b884a03d21`, `v3.12 9v9 fddff0fcfaa86be3`, `v3.12 13v13 c54cf9489b1571bc`, `v3.13 9v9 abff2592cced08b4`, `v3.13 13v13 840da267a4004391`. No engine change.
   - Speed, one 13v13 session game, `warmFromRide` 1 against Brain 13: the ride reading costs about 1.2 s of a game side's 6 s; worst side-turn 2.2 s (limit 10 s). Positions scored per side-turn are unchanged by the reading (it scores none); the lab's timing over Stage A is below.
 - **Baseline table (rule changes only):** n/a
-- **Bot minimum (met / not met, with numbers):** pending Stage A.
+- **Bot minimum (met / not met, with numbers):** met. Brain 15 uses its setting in every game with riders: riders lost by turn 3 halve (0.70 to 0.34 a game at 9v9, 0.78 to 0.39 at 13v13), rider attacks rise 23 to 30%, and side-turns with two rider attacks rise 2.6 times. The two settings left off (`warmFromRide`, `pursuitSetup`) are taught and read when set (tests), and lost games when on (Stage A).
 - **Primer (lessons added or changed, or none):** none.
-- **Settings review (brain builds only):** pending.
-- **Known gaps:** pending.
-- **Flags closed / opened:** pending.
+- **Settings review (brain builds only):**
+  - **No effect found:** `cav.pursuitSetup` at 0.5 and 1 (gains −2.2, +2.0, +0.2, 0.0 and −2.0, +0.9, +0.4, −0.7 over h2h 9 / h2h 13 / bar 9 / bar 13, 400 games a line, all under the 4-point noise; Pursuits 0.01 to 0.08 a game). At 2 it is harmful (−7.5 to −15.3). Kept at 0; not retired.
+  - **Has an effect, harmful:** `cav.warmFromRide` at every value 0.25 to 1 (9v9 −6.4 to −11.9). Kept at 0.
+  - **Has an effect, helps:** `cav.riderCaution` (1 = Brain 13: Stage B above; 1.5 mean +9.1, 2.5 mean +5.5 in Stage A).
+  - Brain 15's other settings are Brain 13's, screened in their own builds (043, 049). Not moved here.
+  - **Missing settings (ASKs, harder to prove than the list above):** `F051-1` (Breakaway warm-up runs, item 7: `cav.warmRunCost`), `F051-2` (Command left unspent while riders live: `cav.idleCmdRide`). Each has its evidence and an example game in `flags/051.md`.
+- **Known gaps:**
+  - Item 7 is worse under Brain 15 (`F051-1`).
+  - #143's comparison is not controlled (different brain, rule set and size).
+  - The same-position speed check ran in this session (40 games), not in the lab.
+  - The regression lines for Brain 15 above are from its base values, before the pick. Since the pick they differ from Brain 13's, as they should. The `checks` workflow's replay hashes passed on the pushed build (every older brain and preset identical).
+- **Flags closed / opened:** opened `F051-1` and `F051-2` (ASK). None closed.
 - **Pull request:** #169, branch `claude/dazzling-fermat-861yuq` (started from `brief/051-riding`, `main` merged in).

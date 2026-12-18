@@ -23,7 +23,7 @@ ok(B14.model.holdEvade === 1, "Brain 14 ships with holdEvade 1");
 { const back = clone(B14); back.id = B13.id; back.name = B13.name; back.note = B13.note; delete back.model.holdEvade;
   ok(JSON.stringify(back) === JSON.stringify(B13), "Brain 14 differs from Brain 13 only in id, name, note and holdEvade"); }
 ok(BRAIN_LABELS["model.holdEvade"] && /0, 1, 2/.test(BRAIN_LABELS["model.holdEvade"][0]), "holdEvade has its settings line");
-ok(BR.DEFAULT_OPPONENT === "brain13", "Brain 13 stays the default opponent until the Editor decides (item 5)");
+ok(BR.DEFAULT_OPPONENT !== "brain14", "Brain 14 is not the default opponent until the Editor decides (item 5)");   // Brief 051: no longer names the default (the CLAUDE.md pitfall)
 ok(PRESETS.every((p) => p === V314 || !p.switches.bankEvade), "only v3.14 has bankEvade (where holdEvade can fire)");
 
 // ---- 2. Game for game
