@@ -1,4 +1,4 @@
-STATUS · updated 18 Dec 2026, 7:34 am ET
+STATUS · updated 18 Dec 2026, 9:45 am ET
 
 NEEDS YOU · 4
   1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/
@@ -53,11 +53,9 @@ BUILDS
 CHATS
   Open
     FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec
-    FF Main v4.06.00 - · hit list across Code chats, pull requests and design chats · opened 17 Dec
-    FF Cavalry v4.06.01 - · Breakaway weave: rule, numbers and mocks before brief 055 · opened 18 Dec
   Closed (last 5)
+    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…
+    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…
     FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…
     FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…
     FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…
-    FF Games v4.04.01 · closed 16 Dec · Games 10 to 17 analysed and filed with a running tally; bot queue items 12 to…
-    FF UI v4.04.00 - Scoreboard Circles · closed
