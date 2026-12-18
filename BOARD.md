@@ -1,8 +1,10 @@
-STATUS · updated 18 Dec 2026, 10:04 am ET
+STATUS · updated 18 Dec 2026, 10:18 am ET
 
-NEEDS YOU · 2
-  1. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read "From now on a die decide each hit." The brief's wording fits… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2
-  2. F054-1 · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card says "All done" while Your first match is still to play. · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1
+NEEDS YOU · 4
+  1. Review 051 Riding · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/169/
+  2. Review 058 Tests that age · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/178/
+  3. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read "From now on a die decide each hit." The brief's wording fits… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2
+  4. F054-1 · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card says "All done" while Your first match is still to play. · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -11,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 17 Dec, 7:00 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: clear
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
@@ -33,9 +35,9 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    051 Riding · PR #169 · Ready · checks running · not reviewed
+    051 Riding · PR #169 · Ready · checks pass · not reviewed
     054 Primer 3 · PR #177 · Draft · checks running · not reviewed
-    058 Tests that age · PR #178 · Draft · checks running · not reviewed
+    058 Tests that age · PR #178 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
