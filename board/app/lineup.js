@@ -3,7 +3,7 @@
   "use strict";
   const GGApp = window.GGApp;
   const { E, D, Squad, $, esc, UI, sideName, fmt, ic, Store, WT, formatOf, beingsOf, App, iconKey, tokenInline,
-    teamColor, statLine, show, backbar } = GGApp;   // core.js
+    teamColor, statLine, show, backbar, paintView } = GGApp;   // core.js
   const { startMatch, startRematch } = GGApp;   // matches.js
   const { unitCardHtml } = GGApp;   // sheets.js
   const { rsIdOf, brainIdOf, sizeLabel } = GGApp;   // newgame.js
@@ -85,7 +85,7 @@
     const back = bot ? backbar(title).replace('data-act="go" data-to="home" aria-label="Back"', 'data-act="botpick-back" aria-label="Back to Your lineup"')
       : App.rematch ? backbar(title).replace('data-act="go" data-to="home"', 'data-act="rematch-back"') : backbar(title, "setup").replace('aria-label="Back"', 'aria-label="Back to New game"');
     const blocked = chk.status === "blocked";
-    $("view-lineup").innerHTML = `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
+    paintView($("view-lineup"), `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
       ${back}
       <p class="note">${sideName(t)} · Squad rule: ${esc(Squad.label(rule))}.${bot ? " For this game only." : kept ? ` Kept from your last ${esc(sizeLabel(formatOf(format)))} game.` : ""}</p>
       <div class="counter"><div class="row" style="justify-content:space-between"><span class="lab" style="font:600 13px/1 var(--body)">Unit cap (UC)</span><span class="num" style="font:600 15px/1 var(--num)">${used}/${size}</span></div><div class="pips">${pips}</div></div>
@@ -96,7 +96,7 @@
           <span class="hint">${statLine(kc)}. Moves ${E.capOf({ rs }, { card: pick.keeper, fk: true })} as keeper.</span></div></div></div>` : ""}
       <div class="urows">${rows}</div>${botBlock}
     </div><div class="lpill" id="lpill" role="status" hidden></div><div class="footer"><button class="btn" data-act="lineup-reset" style="flex:1">Reset</button>
-      <button class="btn primary${blocked ? " dis" : ""}" data-act="lineup-next" style="flex:2" ${blocked ? `aria-disabled="true" data-why="${esc(chk.reason)}"` : ""}>${label}</button></div></div>`;
+      <button class="btn primary${blocked ? " dis" : ""}" data-act="lineup-next" style="flex:2" ${blocked ? `aria-disabled="true" data-why="${esc(chk.reason)}"` : ""}>${label}</button></div></div>`);
   }
   /** The board's dark pill above the Lineup footer, for 3 seconds. */
   function lineupPill(msg) {
