@@ -5,13 +5,13 @@
 | Game version | YY if the Editor locks a version after the lab (it becomes the newest preset); none if he locks nothing (the pull request closes unmerged) |
 | Chat name | FF Build 055 Cavalry Lab |
 | Lane | Lab (with Rules, Units and UI) |
-| Rule set | candidate presets on top of the newest preset on `main` when the build starts (v3.14 if brief 050 is locked, else v3.13); lab and hands-on only until the Editor locks one |
+| Rule set | candidate presets on top of the newest preset on `main` when the build starts (v3.15, the Breakaway weave, once brief 060 merges); lab and hands-on only until the Editor locks one |
 | Date | 16 Dec 2026 |
 | Goal | Measure four candidate Cavalry changes, each adding one step, against a rider being worth 1.5 foot units |
 | Branch | Any branch your session may push to, started from `brief/055-cavalry-lab` |
 | Flags | none |
-| Waits on | 051 |
-| Order | After brief 051's verdict: the lab runs on the brain that rides (bot before rules), and 051 measures on the newest preset, which this brief must not change under it |
+| Waits on | 051, 060 |
+| Order | After briefs 051 and 060 merge (060 itself waits on 059): the lab runs on the brain that rides and plans the weave (bot before rules), on the preset with the weave, so Light Cavalry is measured once with the Breakaway it keeps (the Editor, 18 Dec) |
 
 ## Context
 The riders do not earn their UC. Brief 043 and the format lab (docs pull request #143): all foot beats a squad with one rider 82% (9v9) and 73% (13v13), and Cavalry only loses to every type; Measurement 3 gives the riders' side 5.0% (9v9) and 13.0% (13v13). The Editor's games 10 to 17 (Dev Handover, Bot and evidence, running tally): the Cavalry-only squad won 0 of 8; Charge fired 5 times from 69 warm-ups, the nearest enemy sitting one hex outside its reach of 4 (Games 12 and 17); two Bullseyes (27) removed a full-health Heavy Cavalry (25 HP) in Game 17.
@@ -23,7 +23,7 @@ Game Laws: 1.10 (UC), 2.2 (a squad may be under the cap, never over), 6.16 and 6
 ## Scope
 In: four candidate changes behind settings, the candidate presets that combine them, halves of a UC wherever a UC is counted or shown, the default 9v9 and 13v13 lineups for 1.5 UC, the lab below, a playable candidate for the Editor's hands-on.
 
-Out: Anti-Cavalry's rules (unchanged by the Editor's ruling, 16 Dec); Light Cavalry HP; Heavy Cavalry Strength (kept at 10: Charge multiplies it); Breakaway's costs; Heavy Ranged (a base-eight question for the consistency pass); any brain setting (the brain is the default on `main` when the lab starts); 5v5 and 7v7 Cavalry; any lock.
+Out: Anti-Cavalry's rules (unchanged by the Editor's ruling, 16 Dec); Light Cavalry HP; Heavy Cavalry Strength (kept at 10: Charge multiplies it); Breakaway's costs and rules (the weave, Game Laws 6.17 locked 18 Dec, is built by brief 060 and is version 0's Breakaway here); Heavy Ranged, including Pierce halving Armor (a base-eight question for the consistency pass); any brain setting (the brain is the default on `main` when the lab starts); 5v5 and 7v7 Cavalry; any lock.
 
 ## What to build
 Each setting sits in the rule set at a value that plays exactly as today.
