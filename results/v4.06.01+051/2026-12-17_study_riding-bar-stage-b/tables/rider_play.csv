@@ -1,0 +1,5 @@
+matchup,games,rp_a_rider_turns,rp_a_rider_attacks,rp_a_cmd_unused,rp_a_charge_warm,rp_a_charge_noride,rp_a_leave_full,rp_a_two_rider_turns,rp_b_rider_turns,rp_b_rider_attacks,rp_b_cmd_unused,rp_b_charge_warm,rp_b_charge_noride,rp_b_leave_full,rp_b_two_rider_turns
+bar-9-brain15,2000,24310,14451,101705,2037,561,424,2047,19440,12145,74992,18,9,255,1115
+bar-9-brain13,2000,20089,11738,72367.5,2006,495,272,788,19434,12738,72455,28,11,363,1097
+bar-13-brain15,2000,22540,12575,86541,2415,482,1270,1613,17730,9379,59862.5,10,2,465,423
+bar-13-brain13,2000,17681,9679,50065,2185,369,1023,642,18370,9913,57401.5,12,2,789,580
