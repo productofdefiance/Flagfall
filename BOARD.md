@@ -1,11 +1,8 @@
-STATUS · updated 18 Dec 2026, 10:42 am ET
+STATUS · updated 18 Dec 2026, 10:43 am ET
 
-NEEDS YOU · 5
+NEEDS YOU · 2
   1. Review 051 Riding · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/169/
-  2. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/
-  3. Review 058 Tests that age · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/178/
-  4. F054-2 · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read "From now on a die… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D2
-  5. F054-1 · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card says "All done"… · https://github.com/productofdefiance/Flagfall/blob/claude/clever-curie-1jjwtc/flags/054.md#:~:text=F054%2D1
+  2. Review 058 Tests that age · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/178/
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -14,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: didn't start tonight (window opened 17 Dec, 7:00 pm ET)
-  Queue: 5 jobs waiting, oldest 0 min
+  Queue: 1 job waiting, oldest 0 min
   same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
   release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
@@ -27,17 +24,15 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under
 
 FLAGS (open, newest first)
-  ! F054-2 · ASK · 17 Dec · {dice} on a one-die rule set makes lesson 12's card read…
-  ! F054-1 · ASK · 17 Dec · After lesson 13, the Learn to play screen's chapter 1 card…
-    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should…
-    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
+    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
 
 BUILDS
   Building
     051 Riding · PR #169 · Ready · checks pass · not reviewed
-    054 Primer 3 · PR #177 · Ready · checks pass · not reviewed
+    054 Primer 3 · PR #177 · Ready · checks running · not reviewed
     058 Tests that age · PR #178 · Ready · checks pass · not reviewed
   Ready to start
     none
