@@ -63,7 +63,7 @@ Every preset plays and replays identically (no engine change). Every older brain
 Play one 9v9 or 13v13 game against the new brain with a squad that has riders (the play link). Watch its Light Cavalry on turns 2 to 4: does it still ride in alone and die, and does it fire Breakaway or circle?
 
 ## Report
-*Filled in by Claude Code. Status: **done** (18 Dec). Stage A picked `riderCaution` 1.5 and left the other two settings off. Stage B passed the rule for the default on every count, so **Brain 15 is the new default opponent**. Two missing settings are raised as ASKs (`F051-1`, `F051-2`).*
+*Filled in by Claude Code. Status: **done** (18 Dec). Stage A picked `riderCaution` 1.5 and left the other two settings off. Stage B passed the rule for the default on every count, so **Brain 15 is the new default opponent**. Two missing settings were raised (`F051-1`, `F051-2`); the Editor sent both to the coaching kit.*
 
 - **What's in:**
   - **Base: Brain 13.** It is the default on `main` (050 locked v3.14 but kept Brain 13 as the default; Brain 14 is not the default). The brief's "Brain 14 if 050 is locked" assumed the lock would also make Brain 14 the default; it didn't, so the build follows "the default brain on `main`". Brain 15 therefore has no `holdEvade` (Brain 14's setting). Measured on v3.14, the newest preset.
@@ -137,5 +137,5 @@ Play one 9v9 or 13v13 game against the new brain with a squad that has riders (t
   - #143's comparison is not controlled (different brain, rule set and size).
   - The same-position speed check ran in this session (40 games), not in the lab.
   - The regression lines for Brain 15 above are from its base values, before the pick. Since the pick they differ from Brain 13's, as they should. The `checks` workflow's replay hashes passed on the pushed build (every older brain and preset identical).
-- **Flags closed / opened:** opened `F051-1` and `F051-2` (ASK). None closed.
+- **Flags closed / opened:** opened `F051-1` and `F051-2` (ASK). The Editor, 18 Dec: both CLOSED into the coaching kit, no follow-up build. The kit notes in `flags/051.md` also record a check of `riderCaution` against Light Room Dodge: partly priced; the melee attacker's own blocking isn't counted for any Light unit.
 - **Pull request:** #169, branch `claude/dazzling-fermat-861yuq` (started from `brief/051-riding`, `main` merged in).
