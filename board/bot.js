@@ -1492,6 +1492,7 @@
       beam = kept;
     }
     if (cap) cap.beam = stats5.values - v0 - cap.menu;
+    stats5.lastBeam = beam.map((b) => ({ steps: b.steps.slice(), v: b.v }));   // Brief 059: the plans kept at the end, best first (read only by tests; never by play)
     return beam[0];
   }
   /** Brain 5's next action: the next step of its plan, planning again at the start of the turn and after every roll. */
@@ -1703,6 +1704,6 @@
   }
 
   const api = { specMult, arcPairs, warmEdge, rideNext5, fortDefence, arcPairOn, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, bestPull13, race13, lone13Context, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
-    risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, cav5, rideBest51, riderCare51, kills51, markKill51 };
+    risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, context5, cav5, rideBest51, riderCare51, kills51, markKill51 };
   if (typeof module !== "undefined") module.exports = api; else root.GGBot = api;
 })(this);

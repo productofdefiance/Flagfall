@@ -1,0 +1,145 @@
+{
+ "id": "2026-12-19_study_evade-holding-confirm",
+ "kind": "study",
+ "version": "v4.08.01+059",
+ "build": null,
+ "commit": "2b1e5cc66b34050bf68f44670333c981e0efcc9a",
+ "brief": "059",
+ "question": "Brief 059 confirm (overnight, v3.14, 1,000 games a side, fresh deals): Brain 16 against Brain 15 head to head, default lineups, every format (the rule for the default, brief item 4); and F050-2's line: all Light (A) against the default lineup at 13v13, the Light side played by Brain 16 and by Brain 15, the default side by Brain 15, on the same deals. Share of decisive games (KO/TKO) for brain A, tiebreak wins apart. Gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brief059",
+  "brain16",
+  "brain15",
+  "evade-holding",
+  "v3.14",
+  "f050-2",
+  "confirm"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-19T06:21:49.000Z",
+ "finished": "2026-12-19T08:34:52.233Z",
+ "games": 12000,
+ "seed_from": "tests/rng.js lab:evade-holding-confirm:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "h2h-5",
+    "a": "brain16",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 2000
+   },
+   {
+    "name": "h2h-7",
+    "a": "brain16",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "std7",
+    "mix": "default",
+    "games": 2000
+   },
+   {
+    "name": "h2h-9",
+    "a": "brain16",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 2000
+   },
+   {
+    "name": "h2h-13",
+    "a": "brain16",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 2000
+   },
+   {
+    "name": "f0502-brain16",
+    "a": "brain16",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "LC",
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LA",
+     "LR",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "LR",
+     "LA",
+     "LM",
+     "LM"
+    ],
+    "games": 2000,
+    "seed_as": "f0502"
+   },
+   {
+    "name": "f0502-brain15",
+    "a": "brain15",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s13",
+    "lineup_a": [
+     "LC",
+     "LC",
+     "LM",
+     "LM",
+     "LM",
+     "LA",
+     "LA",
+     "LA",
+     "LR",
+     "LR",
+     "LR"
+    ],
+    "lineup_b": [
+     "HC",
+     "LC",
+     "HM",
+     "HM",
+     "HA",
+     "HA",
+     "HR",
+     "LR",
+     "LA",
+     "LM",
+     "LM"
+    ],
+    "games": 2000,
+    "seed_as": "f0502"
+   }
+  ],
+  "measures": [
+   "banked",
+   "evadehold",
+   "light"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "h2h-5: brain16 took 50.0% of games against brain15 (decisive 910–900, tiebreak 52–63, draws 75); h2h-7: brain16 took 52.0% of games against brain15 (decisive 955–864, tiebreak 60–71, draws 50); h2h-9: brain16 took 53.1% of games against brain15 (decisive 996–874, tiebreak 55–54, draws 21); h2h-13: brain16 took 54.7% of games against brain15 (decisive 1045–870, tiebreak 41–27, draws 17); f0502-brain16: brain16 took 65.5% of games against brain15 (decisive 1230–628, tiebreak 77–59, draws 6); f0502-brain15: mirror, 5.2% ended on the turn limit, A/B 1371–623."
+}
