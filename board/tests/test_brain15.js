@@ -7,7 +7,8 @@
 // node tests/test_brain15.js [games, default 1]
 const E = require("../engine.js"), Bot = require("../bot.js"), W = require("../watch.js"), rng = require("./rng.js");
 const { PRESETS } = require("../data.js"), BR = require("../brain.js"), { DEFAULT_BRAINS, BRAIN_LABELS } = BR;
-const RS = PRESETS[PRESETS.length - 1], B13 = DEFAULT_BRAINS.brain13, B15 = DEFAULT_BRAINS.brain15;
+const RS = PRESETS.find((p) => p.id === "v3.14");   // pinned by id (Brief 058): the rule set these checks were written on
+const B13 = DEFAULT_BRAINS.brain13, B15 = DEFAULT_BRAINS.brain15;
 const games = process.argv[2] === undefined ? 1 : +process.argv[2];
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
@@ -21,7 +22,7 @@ const steps = (p, uid) => p.steps.filter((a) => a.uid === uid).map((a) => a.type
 const FIVE = [["HM", "HM"], ["HM2", "HM"], ["HA", "HA"], ["LM", "LM"], ["LR", "LR"]];
 const LCN = [["LC", "LC"], ["HM", "HM"], ["HA", "HA"], ["LM", "LM"], ["LR", "LR"]];
 const CAV_N = [["HC", "HC"], ["HM", "HM"], ["HA", "HA"], ["LM", "LM"], ["LR", "LR"]];
-/** A position on the newest rule set: these lineups deployed, then each unit where the test says ([hex, hp]), North to
+/** A position on v3.14 (RS): these lineups deployed, then each unit where the test says ([hex, hp]), North to
     move on turn 4 with a full turn's Command. Specials are spent except `keep`'s. (test_brain12's setup.) */
 function setup(lineN, lineS, place, opt) {
   opt = opt || {};

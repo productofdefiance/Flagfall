@@ -89,9 +89,10 @@ const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelect
     noFormat: !document.querySelector('#view-settings [data-seg="format"]'), note: document.querySelector("#view-settings .note").textContent,
     rs: document.querySelector("#setup-rs").options[0].textContent, brain: document.querySelector("#brain-S") && document.querySelector("#brain-S").options[0].textContent, hs: document.querySelector('#view-settings [data-seg="view"]').disabled, nb: document.querySelectorAll("#view-settings .nb-tag").length }));
   ok(gs.view === "settings" && gs.groups.join(",") === "MATCH,BOT,PLAY,HOT SEAT,SEED", "Game settings: the five groups " + gs.groups);
-  // Brief 012: the newest rule set (v3.11) has mounted cards, so 9v9 is open
+  // Brief 012: the newest rule set has mounted cards (since v3.11), so 9v9 is open. Brief 058: the job here is the newest
+  // rule set, whichever it is; which one is newest is checked in test_current.js only
   ok(gs.noFormat && gs.note === "Kept for your next game. Format, sides, moves first and squad rules are on the New game screen.", "Game settings: no Format (Brief 042), the note names it");
-  ok(!gs.f9 && /^Newest \(Rules v/.test(gs.rs) && /^Default \(/.test(gs.brain) && gs.hs && gs.nb === 3, "9v9 open on the newest rule set (v3.11), Newest and Default first, hot-seat view greyed vs a bot, three Not built yet tags");
+  ok(!gs.f9 && /^Newest \(Rules v/.test(gs.rs) && /^Default \(/.test(gs.brain) && gs.hs && gs.nb === 3, "9v9 open on the newest rule set, Newest and Default first, hot-seat view greyed vs a bot, three Not built yet tags");
   await page.evaluate(() => { window.GGShots.App.setup.format = "blitz5"; });   // as chosen on New game
   await seg("overtime", "golden"); await seg("dice", "1");
   await click(page, '[data-act="settings-reset"]');

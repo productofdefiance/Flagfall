@@ -4,7 +4,8 @@
 // node tests/test_brain8.js [games per format and lineup, default 30]
 const E = require("../engine.js"), Bot = require("../bot.js");
 const { PRESETS } = require("../data.js"); const { DEFAULT_BRAINS, BRAIN_LABELS } = require("../brain.js");
-const RS = PRESETS[PRESETS.length - 1], B5 = DEFAULT_BRAINS.brain5, B7 = DEFAULT_BRAINS.brain7, B8 = DEFAULT_BRAINS.brain8;
+const RS = PRESETS.find((p) => p.id === "v3.14");   // pinned by id (Brief 058): the rule set these games were last checked on
+const B5 = DEFAULT_BRAINS.brain5, B7 = DEFAULT_BRAINS.brain7, B8 = DEFAULT_BRAINS.brain8;
 const RS_B4 = PRESETS.find((p) => p.id === "v3.6");   // Brain 7's holder-joins position (test_brain7.js) was built on v3.6
 const games = process.argv[2] === undefined ? 30 : +process.argv[2];
 let fails = 0, n = 0;
@@ -48,8 +49,14 @@ const B8A = variant({ safe: 1, respect: 1 });   // the positions for A1 and A2 s
   const BRm = require("../brain.js");
   // Brief 033: the default became Brain 10, which is Brain 8 with a work cap and nothing else changed
   // Brief 040: then Brain 11, which is Brain 10 with a fort flag (model.fortFlag) and nothing else changed
-  const strip = (b) => { const c = JSON.parse(JSON.stringify(b)); delete c.id; delete c.name; delete c.note; if (c.plan5) delete c.plan5.workCap; if (c.model) { delete c.model.fortFlag; delete c.model.arcEmpty; delete c.model.arcPair; delete c.model.fortBrace; delete c.model.fortGuard; delete c.model.fortPull; delete c.model.loneHold; } delete c.cav; delete c.victory; delete c.perFormat; return JSON.stringify(c); };   // Brief 012: and Brain 11's Cavalry settings; Brief 041: and model.arcEmpty (v3.12 only); Brief 043: and arcPair, fortBrace, fortGuard (as before at Brain 11's values); Brief 049: and Brain 13's victory group, perFormat, fortPull, loneHold
-  ok(strip(BRm.DEFAULT_BRAINS[BRm.DEFAULT_OPPONENT]) === strip(B8), `a new match's computer opponent is Brain 8, or Brain 8 with only a work cap and a fort flag added (found ${BRm.DEFAULT_OPPONENT}; Cavalry settings and arcEmpty aside)`);
+  // Brief 049: then Brain 13 (Brain 12 plus a victory group, perFormat, fortPull, loneHold); Brief 050: Brain 14 is Brain 13 plus holdEvade.
+  // Brief 058: the point kept as a property, without naming the default or listing what each later brain added: the
+  // default is a Brain 8 descendant, so it carries every Brain 8 setting at Brain 8's value and only adds settings.
+  const flat = (o, p = "", r = {}) => { for (const k in o) { const v = o[k]; if (v && typeof v === "object" && !Array.isArray(v)) flat(v, p + k + ".", r); else r[p + k] = JSON.stringify(v); } return r; };
+  const kept = (b) => { const a = flat(B8), d = flat(b); return Object.keys(a).filter((k) => !/^(id|name|note)$/.test(k) && a[k] !== d[k]); };
+  const lost = kept(BRm.DEFAULT_BRAINS[BRm.DEFAULT_OPPONENT]);
+  ok(lost.length === 0, `a new match's computer opponent is Brain 8 or a descendant of it: every Brain 8 setting kept at Brain 8's value (found ${BRm.DEFAULT_OPPONENT}${lost.length ? ", differs in " + lost.join(", ") : ""})`);
+  ok(kept(DEFAULT_BRAINS.brain5).length > 0, "the descendant check tells Brain 5 from Brain 8");
   // Brief 030: a bot side's brain is "default" until one is chosen, and "default" resolves to DEFAULT_OPPONENT.
   ok(/brainId: BR\.DEFAULT_OPPONENT/.test(app) || /brainId === "default"[^\n]*\? BR\.DEFAULT_OPPONENT/.test(app), "the app's new-match set-up reads brain.js's DEFAULT_OPPONENT");
   ok(!/brainId = "brain5"/.test(app), "a missing saved brain falls back to Brain 8, not Brain 5");

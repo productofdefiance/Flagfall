@@ -3,10 +3,11 @@
 // the model's reasoning; then legal play over seeded games. node tests/test_brain7.js [games per format and lineup, default 30]
 const E = require("../engine.js"), Bot = require("../bot.js");
 const { PRESETS } = require("../data.js"); const { DEFAULT_BRAINS, BRAIN_LABELS } = require("../brain.js");
-const RS = PRESETS[PRESETS.length - 1], B5 = DEFAULT_BRAINS.brain5, B7 = DEFAULT_BRAINS.brain7;
+const RS = PRESETS.find((p) => p.id === "v3.14");   // pinned by id (Brief 058): the rule set these games were last checked on
+const B5 = DEFAULT_BRAINS.brain5, B7 = DEFAULT_BRAINS.brain7;
 // The five hand-built positions were set up on v3.6, the rule set brief 019 builds and measures Brain 7 on, and stay there.
 // On v3.7 (specials, brief 011) Brain 5 warms up a special in the care and regroup positions instead of attacking, so the
-// positions no longer show the contrast. The all-off check and the seeded games below play the newest preset.
+// positions no longer show the contrast. The all-off check and the seeded games below play v3.14, pinned by id (Brief 058).
 const RS_POS = PRESETS.find((p) => p.id === "v3.6");
 const games = process.argv[2] === undefined ? 30 : +process.argv[2];
 let fails = 0, n = 0;
