@@ -1,0 +1,58 @@
+{
+ "id": "evade-holding-screen",
+ "seed_name": "evade-holding",
+ "kind": "screen",
+ "brief": "059",
+ "question": "Brief 059 screen: Brain 16 (Brain 15 plus holdEvade 1) against Brain 15, head to head, v3.14, default lineups, all four formats, 400 games a line (200 per side). Share of decisive games (KO/TKO) for Brain 16, tiebreak wins apart. Evade counts per side (banked, evadehold), Light units lost (light), side-turn times (timing). A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brief059",
+  "brain16",
+  "brain15",
+  "evade-holding",
+  "v3.14",
+  "screen"
+ ],
+ "measures": [
+  "banked",
+  "evadehold",
+  "light"
+ ],
+ "matchups": [
+  {
+   "name": "h2h-5",
+   "a": "brain16",
+   "b": "brain15",
+   "rules": "v3.14",
+   "format": "blitz5",
+   "mix": "default",
+   "games": 400
+  },
+  {
+   "name": "h2h-7",
+   "a": "brain16",
+   "b": "brain15",
+   "rules": "v3.14",
+   "format": "std7",
+   "mix": "default",
+   "games": 400
+  },
+  {
+   "name": "h2h-9",
+   "a": "brain16",
+   "b": "brain15",
+   "rules": "v3.14",
+   "format": "s9",
+   "mix": "default",
+   "games": 400
+  },
+  {
+   "name": "h2h-13",
+   "a": "brain16",
+   "b": "brain15",
+   "rules": "v3.14",
+   "format": "s13",
+   "mix": "default",
+   "games": 400
+  }
+ ]
+}

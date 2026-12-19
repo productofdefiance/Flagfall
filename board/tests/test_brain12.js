@@ -40,7 +40,7 @@ for (const [k, v] of Object.entries(NEW)) {
   const link = W.fromQuery(W.toQuery({ rules: RS.id, format: "blitz5", n: `brain11:${key}=0.75`, s: "brain11", seed: "AAAA-BBBB-CCCC" }));
   ok(link.n === `brain11:${key}=0.75`, `... and it survives a round trip through the link (${link.n})`);
 }
-for (const id of Object.keys(DEFAULT_BRAINS)) if (!/^brain1[12345]$/.test(id)) {
+for (const id of ["standard", "easy", "kitA", "kitA2", "kitC", "kitB", "batchC", "kitD", "brain5", "brain6", "brain7", "brain8", "brain9", "brain10"]) if (DEFAULT_BRAINS[id]) {   // Brief 059: the brains before Brain 11, by id (CLAUDE.md pitfall)
   const b = DEFAULT_BRAINS[id];
   ok(!(b.model && ("arcPair" in b.model || "fortBrace" in b.model || "fortGuard" in b.model)) && !(b.cav && "warmRide" in b.cav), `${id} has none of the new settings (frozen)`);
 }
