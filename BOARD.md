@@ -1,4 +1,4 @@
-STATUS · updated 19 Dec 2026, 12:40 pm ET
+STATUS · updated 19 Dec 2026, 12:52 pm ET
 
 NEEDS YOU · 3
   1. Main is broken · The lab's results are waiting to merge in #184 (open 13 h): their checks passed, but it hasn't merged. · https://github.com/productofdefiance/Flagfall/pull/184
@@ -13,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: 11 jobs waiting, oldest 0 min · lab using 5 of 20
+  Queue: 11 jobs waiting, oldest 12 min · lab using 5 of 20
   screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec
   same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
   same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
