@@ -1,4 +1,4 @@
-STATUS · updated 18 Dec 2026, 7:58 pm ET
+STATUS · updated 18 Dec 2026, 8:13 pm ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -6,11 +6,11 @@ NEEDS YOU · 0
 
 VERSION
   On main: v4.08.00 · Build 48 · Rules v3.14 · Brain 15
-  Building: 058 → ZZ · would be v4.08.01 if merged next
+  Building: 058 → ZZ · would be v4.08.01 if merged next; 059 → YY · would be v4.09.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 25 jobs waiting, oldest 15 min · lab using 15 of 20
+  Queue: 45 jobs waiting, oldest 30 min · lab using 11 of 20
   none
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -27,9 +27,10 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    058 Tests that age · PR #178 · Ready · checks running · not reviewed
+    058 Tests that age · PR #178 · Draft · checks running · not reviewed
+    059 Evade holding · PR #180 · Draft · checks running · not reviewed
   Ready to start
-    059 Evade holding
+    none
   Waiting
     055 Cavalry lab ← 060
     060 Breakaway weave ← 059
