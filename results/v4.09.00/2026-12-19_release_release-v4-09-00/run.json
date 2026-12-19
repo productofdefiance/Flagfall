@@ -1,0 +1,82 @@
+{
+ "id": "2026-12-19_release_release-v4-09-00",
+ "kind": "release",
+ "version": "v4.09.00",
+ "build": 50,
+ "commit": "161813c320f88930db966e303a1101cb92212c30",
+ "brief": null,
+ "question": "v4.09.00's final exam: how do games end with the default brain (Brain 16 (Evade holding)) against itself, newest rule set v3.14, 1,000 games per format?",
+ "tags": [
+  "release",
+  "brain16",
+  "v3.14"
+ ],
+ "trigger": "day",
+ "started": "2026-12-19T17:39:38.000Z",
+ "finished": "2026-12-19T23:21:10.615Z",
+ "games": 4000,
+ "seed_from": "tests/rng.js lab:release-v4-09-00:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "5v5",
+    "a": "brain16",
+    "b": "brain16",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "7v7",
+    "a": "brain16",
+    "b": "brain16",
+    "rules": "v3.14",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "9v9",
+    "a": "brain16",
+    "b": "brain16",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000
+   },
+   {
+    "name": "13v13",
+    "a": "brain16",
+    "b": "brain16",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 1000
+   }
+  ],
+  "measures": [
+   "play",
+   "evade",
+   "light",
+   "clock",
+   "cavalry"
+  ]
+ },
+ "failed": null,
+ "extra": {
+  "extra": {
+   "previous_version": null,
+   "game_key": "5d4a13503601d4a8",
+   "why": "v4.09.00 has no release run yet"
+  },
+  "previous_version": null,
+  "game_key": "5d4a13503601d4a8",
+  "why": "v4.09.00 has no release run yet"
+ },
+ "answer": "5v5: mirror, 8.1% ended on the turn limit, A/B 466–505; 7v7: mirror, 11.4% ended on the turn limit, A/B 487–483; 9v9: mirror, 7.7% ended on the turn limit, A/B 494–492; 13v13: mirror, 3.1% ended on the turn limit, A/B 494–498."
+}
