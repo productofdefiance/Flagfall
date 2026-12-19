@@ -2,6 +2,7 @@
 
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
+- 2026-12-18 · same · v4.08.01 · [2026-12-18_same-v4.08.01](v4.07.00/2026-12-18_release_release-v4-07-00/SUMMARY.md): same games as v4.07.00 (same game key)
 - 2026-12-18 · nightly · v4.07.00 · [2026-12-18_nightly_health](v4.07.00/2026-12-18_nightly_health/SUMMARY.md): passed: all 19 night checks
 - 2026-12-17 · study · v4.06.01+051 · brief 051 · [2026-12-17_study_riding-stage-b](v4.06.01+051/2026-12-17_study_riding-stage-b/SUMMARY.md): 16 matchups, 18800 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 52.2% (h2h-9) to 66.0% (h2h-13). Mirrors ended on the turn limit in 3.3% of games.
 - 2026-12-17 · study · v4.06.01+051 · brief 051 · [2026-12-17_study_riding-bar-stage-b](v4.06.01+051/2026-12-17_study_riding-bar-stage-b/SUMMARY.md): bar-9-brain15: brain15 took 60.6% of games against brain15:taught=0 (decisive 1141–725, tiebreak 66–59, draws 9); bar-9-brain13: brain13 took 54.0% of games against brain13:taught=0 (decisive 965–816, tiebreak 107–94, draws 18); bar-13-brain15: brain15 took 64.1% of games against brain15:taught=0 (decisive 1238–674, tiebreak 37–38, draws 13); bar-13-brain13: brain13 took 51.2% of games against brain13:taught=0 (decisive 979–937, tiebreak 40–35, draws 9).
