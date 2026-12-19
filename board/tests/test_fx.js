@@ -126,8 +126,10 @@ const at = (p, ms) => FX.sample(p, ms);
 // where the ride ended. A ride from where it stands plays as before.
 {
   const CAV = [["HC", "HC"], ["LC", "LC"], ["HM", "HM"], ["HA", "HA"], ["HR", "HR"], ["LR", "LR"], ["LA", "LA"]];
-  const ride9 = (place) => {
-    const st = E.newMatch(NEW, { first: "N", size: 9, lineups: { N: L(CAV), S: L(CAV) } }), G = E.fieldOf(st);
+  // Brief 060: pinned to v3.14 (ridden over only); v3.15 weaves past the same Light Ranged instead (checked below).
+  const V314 = PRESETS.find((x) => x.id === "v3.14");
+  const ride9 = (place, rs) => {
+    const st = E.newMatch(rs || V314, { first: "N", size: 9, lineups: { N: L(CAV), S: L(CAV) } }), G = E.fieldOf(st);
     for (const team of ["N", "S"]) { const z = E.deployZone(st, team).filter((h) => !G.onFlag(h)), p = {}; let i = 0; for (const u of st.units.filter((x) => x.team === team)) p[u.uid] = z[i++]; E.act(st, { type: "deploy", team, placements: p }); }
     const park = { N: G.CELLS.filter((h) => /^A/.test(h)), S: G.CELLS.filter((h) => new RegExp("^" + G.COLS[G.COLS.length - 1]).test(h)) };
     for (const u of st.units) u.hex = park[u.team].shift();
@@ -159,6 +161,17 @@ const at = (p, ms) => FX.sample(p, ms);
   ok(trace.fadeAt === hMain.t && before.svg.includes(whole) && !gone.svg.includes(whole) && gone.svg !== "", "the route stays until the strike lands, then clears (it would cover the HP numbers along it), the rest of the play goes on");
   const endS = at(p, FX.duration(p) + 1);
   ok(Object.keys(endS.tokens).length === 0 && endS.svg === "", "after the beats nothing is overridden: the field is the engine's state");
+  // Brief 060 (v3.15): the same taps weave past Light Ranged and hit it from the side as the rider reaches the hex it is hit from.
+  {
+    const V315 = PRESETS.find((x) => x.id === "v3.15");
+    const w = play(ride9({ "N-LC": "D9", "S-LR": "D12", "S-LA": "C13" }, V315), { type: "special", uid: "N-LC", target: "S-LA", taps: ["D12", "D13"] });
+    const wr = w.ev.ride, wk = w.p.tokens["N-LC"], wh = w.p.hits.find((h) => h.uid === "S-LR"), wm = w.p.hits.find((h) => h.uid === "S-LA");
+    const side = (wr.overHits || []).find((o) => o.uid === "S-LR");
+    ok(side && side.side && wr.path.indexOf(side.from) > 0, `v3.15: the engine hits Light Ranged from the side (${JSON.stringify(side)})`);
+    const ti = side ? wk.path[wr.path.indexOf(side.from)].t : -1, lance = side && w.p.strikes.find((x) => x.shape === "lance" && JSON.stringify(x.from) === JSON.stringify(w.pos(side.from)) && JSON.stringify(x.to) === JSON.stringify(w.pos("D12")));
+    ok(wh && wm && wh.t === ti && wh.t < wm.t, `v3.15: the side hit lands as the rider reaches ${side && side.from} (${wh && wh.t} ms vs ${ti}), before the strike`);
+    ok(!!lance && lance.t < wh.t, "v3.15: a lance strikes the unit hit from the side");
+  }
   // Charge: Heavy Cavalry F9 rides 3 hexes to F12 and strikes Heavy Ranged F13 head-on.
   const sc = ride9({ "N-HC": "F9", "S-HR": "F13" });
   const o = E.options(sc, "N-HC").special, r3 = o.rides.find((x) => x.hexes === 3 && x.targets.some((t) => t.target === "S-HR"));
