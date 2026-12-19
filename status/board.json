@@ -1,22 +1,42 @@
 {
- "updated": "2026-12-19T17:52:24.492Z",
- "board": "STATUS · updated 19 Dec 2026, 12:52 pm ET\n\nNEEDS YOU · 3\n  1. Main is broken · The lab's results are waiting to merge in #184 (open 13 h): their checks passed, but it hasn't merged. · https://github.com/productofdefiance/Flagfall/pull/184\n  2. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2\n  3. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.09.00 · Build 50 · Rules v3.14 · Brain 16\n  ! main broken since #184 (results waiting to merge in #184)\n  Building: none\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (18 Dec, 7:43 pm ET)\n  Queue: 11 jobs waiting, oldest 12 min · lab using 5 of 20\n  screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec\n  same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  release v4.07.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  nightly v4.07.00 · 5v5 10.0% · 7v7 10.0% on the turn limit · 18 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.07.00: stalls 10.2% In zone · fairness 38.5% Below · bot speed 0.79 s Under\n  7v7 v4.07.00: stalls 8.7% In zone · fairness 49.8% In zone · bot speed 1.4 s Under\n  9v9 v4.07.00: stalls 6.2% In zone · fairness 46.6% In zone · bot speed 2.3 s Under\n  13v13 v4.07.00: stalls 3.3% In zone · fairness 54.7% In zone · bot speed 6.6 s Under\n\nFLAGS (open, newest first)\n  ! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58…\n  ! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the step before a kill. Brain 16's value barely…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    none\n  Ready to start\n    060 Breakaway weave\n  Waiting\n    055 Cavalry lab ← 060\n  Merged (last 3)\n    059 Evade holding · v4.09.00 · 19 Dec\n    058 Tests that age · v4.08.01 · 18 Dec\n    054 Primer 3 · v4.08.00 · 18 Dec\n\nCHATS\n  Open\n    FF Main v4.06.01 - · hit list: 051 verdict, F058-1, 054 review · opened 18 Dec\n  Closed (last 5)\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n",
+ "updated": "2026-12-19T18:05:58.422Z",
+ "board": "STATUS · updated 19 Dec 2026, 1:05 pm ET\n\nNEEDS YOU · 7\n  1. Main is broken · The lab's results are waiting to merge in #184 (open 13 h)… · https://github.com/productofdefiance/Flagfall/pull/184\n  2. F060-4 · 19 Dec · A tap on an enemy that can't be the strike yet. · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D4\n  3. F060-3 · 19 Dec · Which hex a hit from the side comes from when the route… · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D3\n  4. F060-2 · 19 Dec · Does the strike's target Pursue during the ride? · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D2\n  5. F060-1 · 19 Dec · One hex, one hit against two units ridden over in a row. · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D1\n  6. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2\n  7. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a… · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.09.00 · Build 50 · Rules v3.14 · Brain 16\n  ! main broken since #184 (results waiting to merge in #184)\n  Building: 060 → YY · would be v4.10.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (18 Dec, 7:43 pm ET)\n  Queue: 10 jobs waiting, oldest 26 min · lab using 5 of 20\n  screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec\n  same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  release v4.07.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  nightly v4.07.00 · 5v5 10.0% · 7v7 10.0% on the turn limit · 18 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.07.00: stalls 10.2% In zone · fairness 38.5% Below · bot speed 0.79 s Under\n  7v7 v4.07.00: stalls 8.7% In zone · fairness 49.8% In zone · bot speed 1.4 s Under\n  9v9 v4.07.00: stalls 6.2% In zone · fairness 46.6% In zone · bot speed 2.3 s Under\n  13v13 v4.07.00: stalls 3.3% In zone · fairness 54.7% In zone · bot speed 6.6 s Under\n\nFLAGS (open, newest first)\n  ! F060-4 · ASK · 19 Dec · A tap on an enemy that can't be the strike…\n  ! F060-3 · ASK · 19 Dec · Which hex a hit from the side comes from…\n  ! F060-2 · ASK · 19 Dec · Does the strike's target Pursue during the…\n  ! F060-1 · ASK · 19 Dec · One hex, one hit against two units ridden…\n  ! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a…\n  ! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    060 Breakaway weave · PR #186 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 060\n  Merged (last 3)\n    059 Evade holding · v4.09.00 · 19 Dec\n    058 Tests that age · v4.08.01 · 18 Dec\n    054 Primer 3 · v4.08.00 · 18 Dec\n\nCHATS\n  Open\n    FF Main v4.06.01 - · hit list: 051 verdict, F058-1, 054 review · opened 18 Dec\n  Closed (last 5)\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n(cut to fit: the rest is on the status page)\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 3",
+   "title": "NEEDS YOU · 7",
    "lines": [
     {
-     "text": "1. Main is broken · The lab's results are waiting to merge in #184 (open 13 h): their checks passed, but it hasn't merged. · https://github.com/productofdefiance/Flagfall/pull/184",
+     "text": "1. Main is broken · The lab's results are waiting to merge in #184 (open 13 h)… · https://github.com/productofdefiance/Flagfall/pull/184",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "2. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2",
+     "text": "2. F060-4 · 19 Dec · A tap on an enemy that can't be the strike yet. · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D4",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "3. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1",
+     "text": "3. F060-3 · 19 Dec · Which hex a hit from the side comes from when the route… · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D3",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "4. F060-2 · 19 Dec · Does the strike's target Pursue during the ride? · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D2",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "5. F060-1 · 19 Dec · One hex, one hit against two units ridden over in a row. · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D1",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "6. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "7. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a… · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1",
      "indent": 1,
      "mark": "ask"
     },
@@ -41,7 +61,7 @@
      "mark": "ask"
     },
     {
-     "text": "Building: none",
+     "text": "Building: 060 → YY · would be v4.10.00 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -56,7 +76,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 11 jobs waiting, oldest 12 min · lab using 5 of 20",
+     "text": "Queue: 10 jobs waiting, oldest 26 min · lab using 5 of 20",
      "indent": 1,
      "mark": null
     },
@@ -116,32 +136,52 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58…",
+     "text": "! F060-4 · ASK · 19 Dec · A tap on an enemy that can't be the strike…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the step before a kill. Brain 16's value barely…",
+     "text": "! F060-3 · ASK · 19 Dec · Which hex a hit from the side comes from…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "  F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…",
+     "text": "! F060-2 · ASK · 19 Dec · Does the strike's target Pursue during the…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F060-1 · ASK · 19 Dec · One hex, one hit against two units ridden…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "  F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…",
+     "text": "  F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…",
+     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…",
      "indent": 1,
      "mark": null
     }
@@ -156,7 +196,7 @@
      "mark": null
     },
     {
-     "text": "none",
+     "text": "060 Breakaway weave · PR #186 · Draft · checks running · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -166,7 +206,7 @@
      "mark": null
     },
     {
-     "text": "060 Breakaway weave",
+     "text": "none",
      "indent": 2,
      "mark": null
     },
@@ -284,7 +324,7 @@
   }
  },
  "schema": 2,
- "updatedText": "19 Dec 2026, 12:52 pm ET",
+ "updatedText": "19 Dec 2026, 1:05 pm ET",
  "main": {
   "game": "v4.09.00",
   "build": 50,
@@ -298,10 +338,10 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 11 jobs waiting, oldest 12 min · lab using 5 of 20",
-  "mark": null,
-  "jobsWaiting": 11,
-  "oldestWaitMin": 12,
+  "text": "Queue: 10 jobs waiting, oldest 26 min · lab using 5 of 20",
+  "mark": "running",
+  "jobsWaiting": 10,
+  "oldestWaitMin": 26,
   "labUsing": 5
  },
  "nightly": {
@@ -310,7 +350,25 @@
   "timeText": "18 Dec, 7:43 pm ET"
  },
  "builds": {
-  "building": [],
+  "building": [
+   {
+    "brief": "060",
+    "name": "Breakaway weave",
+    "pr": 186,
+    "draft": true,
+    "checks": "running",
+    "review": null,
+    "sync": null,
+    "release": null,
+    "state": "running",
+    "version": null,
+    "next": "v4.10.00",
+    "waitsOn": null,
+    "size": "YY",
+    "play": "https://productofdefiance.github.io/Flagfall/pr/186/",
+    "inNeeds": false
+   }
+  ],
   "waiting": [
    {
     "brief": "055",
@@ -319,13 +377,6 @@
      "060"
     ],
     "ready": false,
-    "stated": true
-   },
-   {
-    "brief": "060",
-    "name": "Breakaway weave",
-    "waitsOn": null,
-    "ready": true,
     "stated": true
    }
   ],
@@ -409,6 +460,38 @@
  "resultsMore": 0,
  "flags": [
   {
+   "name": "F060-4",
+   "status": "ASK",
+   "date": "2026-12-19",
+   "issue": "A tap on an enemy that can't be the strike yet. The fuzz check found 2 of 4,530 legal rides the board couldn't build: an enemy that can be hit on the way but not struck from where the ride could end (e.g. every hex beside it costs tackle). Built on v3.15: such a tap is taken as a hit on the way…",
+   "issueFull": "A tap on an enemy that can't be the strike yet. The fuzz check found 2 of 4,530 legal rides the board couldn't build: an enemy that can be hit on the way but not struck from where the ride could end (e.g. every hex beside it costs tackle). Built on v3.15: such a tap is taken as a hit on the way (veiled, no sheet yet) when a strike is still legal after it; the next enemy tapped is the strike. The pictures don't show this state. Older rule sets keep today's refusal (the same gap exists there for ridden-over units).",
+   "next": "Chat / the Editor: keep, and add it to the v3.15 pictures? Recommend keeping it."
+  },
+  {
+   "name": "F060-3",
+   "status": "ASK",
+   "date": "2026-12-19",
+   "issue": "Which hex a hit from the side comes from when the route allows several. 2.11 picks the route (cheapest, then fewer dangers, then the default direction); on one route a unit can often be hit from two hexes. Built: the earliest hex on the route. The player can choose another with a waypoint (item 4)…",
+   "issueFull": "Which hex a hit from the side comes from when the route allows several. 2.11 picks the route (cheapest, then fewer dangers, then the default direction); on one route a unit can often be hit from two hexes. Built: the earliest hex on the route. The player can choose another with a waypoint (item 4). Numbers can differ (Dodge room, Support from that hex).",
+   "next": "Chat / the Editor: confirm \"earliest\". Recommend keeping it."
+  },
+  {
+   "name": "F060-2",
+   "status": "ASK",
+   "date": "2026-12-19",
+   "issue": "Does the strike's target Pursue during the ride? Item 5 says no unit tapped in the Breakaway Pursues during the ride; the strike is tapped too, but \"the strike: may react, as today\". Built: the strike's target never Pursues during the ride (as the hits on the way); it still parries or Tramples on…",
+   "issueFull": "Does the strike's target Pursue during the ride? Item 5 says no unit tapped in the Breakaway Pursues during the ride; the strike is tapped too, but \"the strike: may react, as today\". Built: the strike's target never Pursues during the ride (as the hits on the way); it still parries or Tramples on the strike, and Pursues on the rider's Evade after it, as today. Rare: the rider must pass beside its target and leave it before landing next to it.",
+   "next": "Chat / the Editor: confirm. Recommend keeping it (one rule for every tapped unit during the ride)."
+  },
+  {
+   "name": "F060-1",
+   "status": "ASK",
+   "date": "2026-12-19",
+   "issue": "One hex, one hit against two units ridden over in a row. Item 3 says no two hits on the way come from the same hex, but a unit ridden over has its hit counted from the last empty hex before it, so two units in a row (6.14's test, \"keep Breakaway's Vault the same as a move's\") both count from one…",
+   "issueFull": "One hex, one hit against two units ridden over in a row. Item 3 says no two hits on the way come from the same hex, but a unit ridden over has its hit counted from the last empty hex before it, so two units in a row (6.14's test, \"keep Breakaway's Vault the same as a move's\") both count from one hex. Built: two hits that are both ridden over may share their hex (also when a friend vaulted sits between them); every other pair may not, and no hit on the way comes from the landing.",
+   "next": "Chat / the Editor: confirm the exception. Recommend keeping it (otherwise 6.14's two-in-a-row ride loses its second hit)."
+  },
+  {
    "name": "F059-2",
    "status": "ASK",
    "date": "2026-12-19",
@@ -439,22 +522,6 @@
    "issue": "Not yet proven: does the lab follow a night started by the board? The board starts the night checks with the workflow's own token (as the brief asks: only actions: write grows). GitHub lets that token start a workflow by hand (workflow_dispatch is the exception to \"the workflow's token starts no…",
    "issueFull": "Not yet proven: does the lab follow a night started by the board? The board starts the night checks with the workflow's own token (as the brief asks: only actions: write grows). GitHub lets that token start a workflow by hand (workflow_dispatch is the exception to \"the workflow's token starts no workflows\"), but this build couldn't confirm that the lab's \"after night checks\" start (workflow_run) then fires as well: GitHub's docs site is blocked from this session, and this repository has never started the night checks that way. If it doesn't fire, a board-started night runs the night checks but not the queued lab runs, and the scheduled starts stand down, so the lab waits a day. Likely fine, not proven.",
    "next": "Ruled (the Editor, 15 Dec, chat FF Main v4.04.00, as recommended): keep boardStartsNight on. A design chat checks on the morning of 16 Dec, from GitHub's API, whether a lab run started right after the night checks the board started. If it didn't: boardStartsNight to false the same day, and a short follow-up has the night checks start the lab themselves at their end (gh workflow run lab.yml with the workflow's own token, as the lab already restarts itself), not the lab key in the status board. If it did: CLOSED."
-  },
-  {
-   "name": "F046-6",
-   "status": "OPEN",
-   "date": "14 Dec",
-   "issue": "How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3, applied to all lessons to come (chapters 2 and 3 included): (1) nothing written on the field, no \"Dummy\" or \"Go here\" (this overrides the v12 drawings); (2) no class names until a lesson has taught classes: \"your…",
-   "issueFull": "How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3, applied to all lessons to come (chapters 2 and 3 included): (1) nothing written on the field, no \"Dummy\" or \"Go here\" (this overrides the v12 drawings); (2) no class names until a lesson has taught classes: \"your unit\", \"your other unit\", \"the opponent's unit\"; (3) the card's title is the goal in plain words, its line says how, the simplest way first (at most one more), with at most one rule and no jargon not yet met; (4) every done sheet is titled \"Lesson complete\", its line says what the player did and the rule shown; (5) a missed line says what happened and what to do, reacting to what the player did when it can; (6) lessons stack: each set-up makes the player use earlier lessons (move to attack, move to support); (7) the game's own words: a unit at 0 HP is \"removed\" (the match log's word), never \"knocked out\" (KO is a match result). Written at the top of board/primer/lessons.js. (8) The Editor, 14 Dec (chat FF UI v4.01.01 - Primer), confirming (1) to (7) and naming their point: the card's goal and instructions bring in one new concept at a time, so a new player is never overwhelmed. Next step: the design chat carries these into the chapter 2 and 3 briefs and the Game Laws' primer section.",
-   "next": "Built for lessons 1 to 3 in this pull request."
-  },
-  {
-   "name": "F40",
-   "status": "TEST",
-   "date": "20 Nov",
-   "issue": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it…",
-   "issueFull": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it lapse. A stricter line-up check still gave 0 in 60 local 7v7 games",
-   "next": "Has a home, no answer needed now (the Editor, 20 Nov): decide after Cavalry (brief 012), when Anti-Cavalry has its real targets. Count Skewer firings in brief 012's runs, then choose. Code's options: Not a bot problem. Recommended: in a later preset, give Skewer a reason to fire alone: for example ×1.5 on the first hit (as Bullseye), or a second hit on any enemy next to the first target, not only one directly behind. The Editor picks"
   }
  ],
  "chats": {
@@ -18734,7 +18801,7 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 3,
+  "count": 7,
   "rows": [
    {
     "kind": "broken",
@@ -18745,6 +18812,50 @@
      "text": "Open the pull request",
      "href": "https://github.com/productofdefiance/Flagfall/pull/184"
     }
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F060-4 · 19 Dec",
+    "body": "A tap on an enemy that can't be the strike yet.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D4"
+    },
+    "flag": "F060-4"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F060-3 · 19 Dec",
+    "body": "Which hex a hit from the side comes from when the route allows several.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D3"
+    },
+    "flag": "F060-3"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F060-2 · 19 Dec",
+    "body": "Does the strike's target Pursue during the ride?",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D2"
+    },
+    "flag": "F060-2"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F060-1 · 19 Dec",
+    "body": "One hex, one hit against two units ridden over in a row.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D1"
+    },
+    "flag": "F060-1"
    },
    {
     "kind": "ask",
@@ -18940,10 +19051,10 @@
  "openFlagsCount": 4,
  "openFlagsMore": 0,
  "tiles": {
-  "building": 0,
-  "flagsAsk": 2,
-  "flagsNewest": "F059-2",
+  "building": 1,
+  "flagsAsk": 6,
+  "flagsNewest": "F060-4",
   "flagsMoreAsk": 0,
-  "flagsMoreOpen": 0
+  "flagsMoreOpen": 2
  }
 }
