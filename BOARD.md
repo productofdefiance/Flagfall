@@ -1,4 +1,4 @@
-STATUS · updated 18 Dec 2026, 7:53 pm ET
+STATUS · updated 18 Dec 2026, 7:58 pm ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 12 jobs waiting, oldest 10 min · lab using 17 of 20
+  Queue: 25 jobs waiting, oldest 15 min · lab using 15 of 20
   none
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -27,7 +27,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    058 Tests that age · PR #178 · needs sync · checks pass · not reviewed
+    058 Tests that age · PR #178 · Ready · checks running · not reviewed
   Ready to start
     059 Evade holding
   Waiting
