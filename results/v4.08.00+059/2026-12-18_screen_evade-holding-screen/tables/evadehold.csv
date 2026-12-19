@@ -1,0 +1,5 @@
+matchup,games,ev_pending_a,ev_pending_b,ev_held_a,ev_held_b,ev_taken_a,ev_taken_b,ev_lost_kill_a,ev_lost_kill_b,ev_lapsed_a,ev_lapsed_b,kill_ev_lost_a,kill_ev_lost_b,kill_ev_lost_heavy_a,kill_ev_lost_heavy_b,light_kills_a,light_kills_b,light_kills_top_hp_a,light_kills_top_hp_b,light_turn_end_a,light_turn_end_b,light_exposed_a,light_exposed_b,ev_no_cmd_a,ev_no_cmd_b
+h2h-5,400,199,175,145,121,151,126,17,19,0,55,77,82,32,18,101,91,95,85,2339,2416,942,980,4,7
+h2h-7,400,460,363,392,289,208,279,168,126,0,71,523,478,134,112,232,152,113,68,4299,4058,2269,2253,30,16
+h2h-9,400,1067,901,924,737,635,797,330,212,0,205,530,405,108,84,257,187,120,98,5218,4833,2447,2241,43,13
+h2h-13,400,1256,1247,1164,1149,579,1055,578,545,0,153,1080,1006,167,167,590,460,270,206,7988,7856,4484,4099,58,35

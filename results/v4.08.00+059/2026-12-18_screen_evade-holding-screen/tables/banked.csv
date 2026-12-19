@@ -1,0 +1,5 @@
+matchup,games,bank_chances,bank_taken,bank_held,bank_held_support,bank_lost_kill,bank_lost_end,bank_end_nostep,bank_declined,bank_split,bank_cut,bank_support_wait,bank_support_split,bank_chances_a,bank_taken_a,bank_held_a,bank_held_support_a,bank_lost_kill_a,bank_lost_end_a,bank_support_wait_a,bank_support_split_a,light_lost_a,light_lost_b
+h2h-5,400,747,277,632,407,315,55,169,28,0,0,572,0,374,151,318,225,166,0,312,0,743,752
+h2h-7,400,1139,487,956,328,407,71,263,58,4,0,386,7,626,208,544,220,228,0,261,0,1140,1160
+h2h-9,400,2183,1432,1837,512,589,205,568,75,10,0,628,19,1177,635,1009,420,356,0,511,1,1097,1124
+h2h-13,400,3147,1635,2898,903,1425,153,722,79,16,0,1096,47,1573,579,1456,639,726,0,776,3,1946,1937
