@@ -215,6 +215,19 @@
   const TRAIL = [];
   function trail(what) { TRAIL.push(new Date().toISOString().slice(11, 19) + " " + what); if (TRAIL.length > 40) TRAIL.shift(); }
   const BOT_TURN_LOCKED = new Set(["move-confirm", "attack-confirm", "pull-confirm", "special-confirm", "sp-big", "sp-warm", "brace", "done", "swap", "undo", "end", "menu-surrender"]);
+  /** A match in progress is abandoned before a new one starts, after asking (New game; Brief 054: Your first match too).
+      Returns false when the player keeps it. */
+  async function abandonCurrent() {
+    const cur = App.match && App.st && App.st.phase !== "over" && !App.match.lesson ? App.match : (liveSummary() ? App.live : null);
+    if (!cur) return true;
+    if (!(await confirmBox("Abandon the match in progress?", "It is saved under Matches as unfinished.", "Abandon and start new", "danger"))) return false;
+    if (!App.match || App.match.id !== cur.id) { App.match = E.clone(cur); rebuild(); }
+    const kept = (Store.local("matches") || {})[cur.id] || App.matches.find((x) => x.id === cur.id);
+    if (!(kept && kept.how !== "abandoned") && App.st.phase !== "over") Store.saveAbandoned(App.match, App.st);   // Brief 029: never re-file a finished match
+    else Store.clearLive();
+    App.match = null; App.st = null; Store.clearLive();
+    return true;
+  }
   async function onAction(a, el) {
     const ui = App.ui, st = App.st;
     if (App.view === "play" && st) trail(`${a}${el && el.dataset.target ? " → " + el.dataset.target : ""} (sel ${ui.sel || "-"}, sheet ${ui.sheet ? ui.sheet.kind : "-"}, armed ${ui.armed || "-"}, actions ${App.match ? App.match.actions.length : 0})`);
@@ -240,15 +253,7 @@
         show("play"); break;
       }
       case "new": {
-        const cur = App.match && App.st && App.st.phase !== "over" ? App.match : (liveSummary() ? App.live : null);
-        if (cur) {
-          if (!(await confirmBox("Abandon the match in progress?", "It is saved under Matches as unfinished.", "Abandon and start new", "danger"))) break;
-          if (!App.match || App.match.id !== cur.id) { App.match = E.clone(cur); rebuild(); }
-          const kept = (Store.local("matches") || {})[cur.id] || App.matches.find((x) => x.id === cur.id);
-          if (!(kept && kept.how !== "abandoned") && App.st.phase !== "over") Store.saveAbandoned(App.match, App.st);   // Brief 029: never re-file a finished match
-          else Store.clearLive();
-          App.match = null; App.st = null; Store.clearLive();
-        }
+        if (!(await abandonCurrent())) break;
         App.rematch = null;
         App.setup = loadSetup(); App.botPicks = {}; App.setupScroll = 0;
         show("setup"); break;
@@ -332,6 +337,7 @@
         App.match.actions = E.clone(st.actions);
         ui.deploySel = null;
         beginDeploy(); Store.saveLive(App.match);
+        if (App.match.lesson) GGApp.lessonAfter();   // Brief 054: a lesson that starts at deployment is decided at Ready
         render(); break;
       }
       // play
@@ -453,6 +459,6 @@
     }
   }
 
-  Object.assign(GGApp, { renderHint, showCover, render, onBoardTap, onPointerDown, onPointerMove, onPointerUp,
+  Object.assign(GGApp, { abandonCurrent, renderHint, showCover, render, onBoardTap, onPointerDown, onPointerMove, onPointerUp,
     TRAIL, trail, onAction });
 })();

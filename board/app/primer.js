@@ -3,7 +3,10 @@
    untaught actions, the highlighted goal hexes, the opponent's scripted turn, and the lesson-done and missed-goal sheets. Every lesson is data (primer/lessons.js) and is
    built, checked and solved by primer/primer.js; nothing here knows any one lesson. A lesson is a real match on the
    newest rule set, but it never becomes the live match, is never saved, and leaves no record: leaving it discards it.
-   Progress is kept on this device only (Store.local("primer"): the ids of finished lessons). */
+   Progress is kept on this device only (Store.local("primer"): the ids of finished lessons).
+   Brief 054: a lesson that starts at deployment, real dice, the last turn; and Your first match, the chapter's last
+   row: its sheet (v14-15) starts a real match through New game's own path, recorded like any other. Which match it
+   was is kept on this device only (Store.local("primerFirst")), never in the record; the row is done when it ends. */
 (function () {
   "use strict";
   const GGApp = window.GGApp;
@@ -68,8 +71,62 @@
     let h = `<div class="scroll"><div class="wrap lp-wrap ch-wrap">${backbar(`Chapter ${ch.n} · ${ch.title}`, "learn")}<p class="note lp-note">${esc(PR.introOf(ch))}</p>`;
     for (const g of PR.groupsOf(ch)) h += `<div class="cg">${g.title ? `<span class="cg-t">${esc(g.title)}</span>` : ""}<span class="cg-r">${esc(g.range)}</span></div>${g.lessons.map(row).join("")}`;
     const fin = PR.finaleOf(ch);
-    if (fin) h += `<div class="cr finale"><span class="cr-tx"><span class="cr-t">${esc(fin.title)}</span><span class="cr-s">${esc(fin.line)}</span></span>${ic("fwd", 18)}</div>`;
+    if (fin) h += finaleRow(fin, done);
     paintView($("view-chapter"), h + `</div></div>`);
+    renderFirstSheet();
+  }
+  /** The chapter's last row (Brief 054 §B.1, v14-14): "Then: a real match" until the lesson before it is done (as Brief
+      046 drew it); then Your first match, outlined, with Start; once that match has ended, done, with Replay. Start
+      and Replay both open its sheet. */
+  function finaleRow(fin, done) {
+    const s = PR.finaleState(fin, done);
+    if (s === "soon") return `<div class="cr finale"><span class="cr-tx"><span class="cr-t">${esc(fin.title)}</span><span class="cr-s">${esc(fin.line)}</span></span>${ic("fwd", 18)}</div>`;
+    const t = fin.next || fin, open = `data-act="first-open" data-id="${esc(fin.id)}"`;
+    const mark = s === "done" ? `<span class="cr-ic done">${ic("tick", 16, "#fff", "", 2.4)}</span>` : `<span class="cr-ic num">${ic("flag", 15)}</span>`;
+    const btn = s === "done" ? `<button type="button" class="cr-rp" ${open}>${ic("replay", 14, "currentColor", "", 2)}<span>Replay</span></button>` : `<button type="button" class="cr-go" ${open}>Start</button>`;
+    return `<div class="cr ${s} first" ${open} role="button" tabindex="0" aria-label="${esc(t.title)}${s === "done" ? ", done" : ""}">${mark}<span class="cr-tx"><span class="cr-t">${esc(t.title)}</span><span class="cr-s">${esc(t.line)}</span></span>${btn}</div>`;
+  }
+
+  // ---------- Your first match (Brief 054 §B) ----------
+  /** The finale the sheet is open for (App.firstSheet: its id), or null. */
+  const openFinale = () => (App.firstSheet && App.view === "chapter" ? PR.finaleById(App.firstSheet) : null);
+  /** Its sheet (v14-15): what the match will be, then Back and Start match. */
+  function renderFirstSheet() {
+    const sh = $("fmsheet"), scrim = $("fmscrim"), fin = openFinale();
+    if (!sh) return;
+    sh.hidden = scrim.hidden = !fin;
+    if (!fin) { sh.innerHTML = ""; return; }
+    const t = fin.sheet;
+    sh.innerHTML = `<div class="ls-h"><span></span></div><div class="ls-k">${esc(t.kicker)}</div><h2 class="ls-t">${esc(t.title)}</h2><p class="ls-l">${esc(t.line)}</p>
+      <div class="fm-rows">${t.rows.map(([k, v]) => `<div class="fm-r"><span class="fm-k">${esc(k)}</span><span class="fm-v">${esc(v)}</span></div>`).join("")}</div>
+      <div class="ls-b"><button type="button" class="btn" data-act="first-back">Back</button><button type="button" class="btn primary" data-act="first-go">Start match</button></div>`;
+  }
+  /** Start match (§B.3): a real match through New game's own path (startMatch), with the finale's settings: its format,
+      its squad rule, the player South and human, North the computer with today's default opponent and settings, and who
+      moves first (`first`: "computer", North, by the Editor's ruling of 18 Dec, or "player"). The player's squad is the one the computer's Pick lineup chooses for South under that rule. A match in
+      progress is first abandoned, as New game asks. Nothing marks the match as the primer's in its record. */
+  async function startFirstMatch() {
+    const fin = openFinale();
+    if (!fin) return;
+    if (!(await GGApp.abandonCurrent())) return;
+    const fm = GGApp.FORMATS.find((f) => f.size === fin.match.size && !f.soon);
+    const s = GGApp.defaultSetup();
+    s.format = fm.id; s.squad = fin.match.squad; s.first = fin.match.first === "player" ? "S" : "N";
+    s.players.N.type = "bot"; s.players.N.name = "North"; s.players.N.brainId = "default";
+    s.players.S.type = "human"; s.players.S.name = "South";
+    const rs = App.rulesets[GGApp.rsIdOf(s)] || PR.newestRules(D);
+    const picks = { S: GGApp.WT.squadCounts(rs, fm.size, s.squad, s.seed, "S", App.brains[BR.DEFAULT_OPPONENT] || BR.DEFAULT_BRAINS[BR.DEFAULT_OPPONENT]) };
+    App.firstSheet = null;
+    App.rematch = null; App.botPicks = {};
+    if (GGApp.startMatch(s, picks)) Store.local("primerFirst", { id: App.match.id, finale: fin.id });
+  }
+  /** Called when any match ends and is saved (core.js): the first match's row is done when that match ends, whatever the
+      result, also after leaving it and continuing later. */
+  function primerMatchEnded(matchId) {
+    const f = Store.local("primerFirst");
+    if (!f || f.id !== matchId) return;
+    markDone(f.finale);
+    Store.local("primerFirst", null);
   }
 
   // ---------- A lesson in play ----------
@@ -86,15 +143,17 @@
     const fm = GGApp.FORMATS.find((f) => f.size === PR.PRIMER.size && !f.soon) || GGApp.FORMATS.find((f) => f.size === PR.PRIMER.size);
     App.match = { id: "lesson", lesson: { id }, started: new Date().toISOString(), rs: E.clone(rs),
       opts: { first: side, players: { [side]: { type: "human" }, [foe]: { type: "bot", brainId: BR.DEFAULT_OPPONENT } }, names: { N: "North", S: "South" },
-        lineups, size: PR.PRIMER.size, format: fm ? fm.id : undefined, steadyDice: true },
+        lineups, size: PR.PRIMER.size, format: fm ? fm.id : undefined, steadyDice: !!st.steadyDice },   // Brief 054: a real-dice lesson rolls
       brains: { [foe]: E.clone(BR.DEFAULT_BRAINS[BR.DEFAULT_OPPONENT] || BR.DEFAULT_BRAINS.standard) }, actions: [], draws: 0, view: "handoff" };
     App.st = st;
     if (App.bot.timer) { clearTimeout(App.bot.timer); App.bot.timer = null; }   // an opponent's turn still waiting from before
+    const tt = $("toast"); if (tt) tt.hidden = true;   // Brief 054: the last lesson's dice line (real dice) doesn't carry over
     App.lesson = { id, built, state: "play", cursor: 0 };
     App.primerChapter = lesson.chapter;
     Anim.plays = []; Anim.last = null;
     resetUi();
-    App.lesson.frame = true;   // once drawn, the lesson's hexes are framed below the card
+    if (st.phase === "deploy") GGApp.beginDeploy();   // Brief 054: the real deployment screen, the player's squad in the tray
+    App.lesson.frame = st.phase !== "deploy";   // once drawn, the lesson's hexes are framed below the card
     show("play");
   }
   /** A lesson's match rebuilt from its own set-up and actions (the board's rebuild, for a lesson). */
@@ -180,9 +239,11 @@
   /** The opponent has nothing more to do this turn: decide the goal on the last turn (or when the match ended), else end
       its turn so the player's next one starts. */
   function finishOpponent(L) {
-    const st = App.st, lesson = PR.lessonById(L.id);
-    if (st.phase !== "play" || st.turn >= PR.turnsOf(lesson)) { settle(L, PR.final(L.built, st), PR.missedWhy(L.built, st)); GGApp.render(); return; }
+    const st = App.st;
+    if (!PR.opponentEnds(L.built, st)) { settle(L, PR.final(L.built, st), PR.missedWhy(L.built, st)); GGApp.render(); return; }
     GGApp.act({ type: "end" });
+    // Brief 054: on the match's last turn the opponent's end reaches the turn limit, and the match is decided.
+    if (App.st.phase !== "play") { settle(L, PR.final(L.built, App.st), PR.missedWhy(L.built, App.st)); GGApp.render(); return; }
     L.state = "play"; L.cursor = 0;
     GGApp.render();
   }
@@ -243,8 +304,9 @@
 
   // ---------- Untaught actions: dimmed and inert (display only) ----------
   const ACT_OF = { "arm-attack": "attack", "attack-confirm": "attack", "arm-reach": "reach", special: "special", "sp-big": "special", "sp-warm": "special",
-    "special-confirm": "special", brace: "brace", "pull-confirm": "pull", swap: "swap", "move-confirm": "move" };
-  // Undo is never dimmed either (the Editor, F046-3): what a match allows, a lesson allows.
+    "special-confirm": "special", brace: "brace", "pull-confirm": "pull", swap: "swap", "move-confirm": "move", "deploy-fill": "fill" };
+  // Undo is never dimmed either (the Editor, F046-3): what a match allows, a lesson allows. At deployment (Brief 054)
+  // Take back and Ready never are; Fill rest is, unless taught.
   function lessonDim(el) {
     const L = App.lesson;
     if (!L || !el) return;
@@ -332,10 +394,14 @@
       case "lsn-next": startLesson(el.dataset.id); return true;
       case "lsn-retry": if (App.lesson) startLesson(App.lesson.id); return true;
       case "lsn-all": case "lsn-exit": show("chapter"); return true;
+      case "first-open": App.firstSheet = el.dataset.id; renderFirstSheet(); return true;   // Brief 054: Start and Replay open the sheet
+      case "first-back": App.firstSheet = null; renderFirstSheet(); return true;
+      case "first-go": startFirstMatch(); return true;
       default: return false;
     }
   }
 
   Object.assign(GGApp, { primerHomeLine: homeLine, learnItem, renderLearn, renderChapter, startLesson, rebuildLesson, leaveLesson, lessonGate,
-    lessonAfter, lessonTick, lessonCardOver, renderLesson, renderLessonCard, renderLessonSheet, lessonMarks, lessonDim, onPrimerAction });
+    lessonAfter, lessonTick, lessonCardOver, renderLesson, renderLessonCard, renderLessonSheet, lessonMarks, lessonDim, onPrimerAction,
+    renderFirstSheet, primerMatchEnded });
 })();
