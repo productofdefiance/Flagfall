@@ -1,4 +1,4 @@
-STATUS · updated 18 Dec 2026, 8:25 pm ET
+STATUS · updated 18 Dec 2026, 9:01 pm ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 43 jobs waiting, oldest 21 min · lab using 8 of 20
+  Queue: 43 jobs waiting, oldest 57 min · lab using 17 of 20
   none
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -41,11 +41,10 @@ BUILDS
 
 CHATS
   Open
-    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec
     FF Main v4.06.01 - · hit list: 051 verdict, F058-1, 054 review · opened 18 Dec
   Closed (last 5)
+    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…
     FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…
     FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…
     FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…
     FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…
-    FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…
