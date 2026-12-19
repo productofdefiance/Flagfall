@@ -1,4 +1,4 @@
-STATUS · updated 18 Dec 2026, 10:44 pm ET
+STATUS · updated 18 Dec 2026, 10:46 pm ET
 
 NEEDS YOU · 2
   1. Main is broken · The checks fail on main since 054. · https://github.com/productofdefiance/Flagfall/actions/runs/50420395256
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: 6 jobs waiting, oldest 0 min · lab using 2 of 20
+  Queue: clear · lab using 2 of 20
   nightly v4.07.00 · 5v5 10.0% · 7v7 10.0% on the turn limit · 18 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
