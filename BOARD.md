@@ -1,4 +1,4 @@
-STATUS · updated 18 Dec 2026, 8:13 pm ET
+STATUS · updated 18 Dec 2026, 8:20 pm ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: 45 jobs waiting, oldest 30 min · lab using 11 of 20
+  Queue: 39 jobs waiting, oldest 22 min · lab using 11 of 20
   none
 
 TRENDS (latest release run: stalls, fairness, bot speed)
