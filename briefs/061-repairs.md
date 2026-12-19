@@ -62,12 +62,49 @@ The 18 Dec sequence with run links and the cause (proven or likely, say which); 
 ---
 
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code. Branch: `claude/serene-noether-67j4av`, started from `brief/061-repairs` (main already in it).*
 
-- **What's in:**
+### The 18 Dec night (item 2): cause proven, the 2-hour limit
+
+The night of 17 Dec ET (window opened 7 pm ET = 00:00 UTC 18 Dec), from GitHub's own records:
+
+1. 00:11 UTC, the board's night start ([50189964764](https://github.com/productofdefiance/Flagfall/actions/runs/50189964764)): `full checks` ended cancelled at 02:16 inside "The night's tests".
+2. 04:59 UTC, the 00:07 schedule line, about 5 h late ([50228778215](https://github.com/productofdefiance/Flagfall/actions/runs/50228778215)): `once` said go (run 1 was cancelled, so it didn't count). `full checks` started 05:00:25, "The night's tests" was cancelled at 07:00:38, job ended 07:05:26.
+3. 05:51 UTC backup ([50235356752](https://github.com/productofdefiance/Flagfall/actions/runs/50235356752)) and 07:03 UTC backup ([50244956264](https://github.com/productofdefiance/Flagfall/actions/runs/50244956264)): both stood down because run 2 was still playing (run 2 ended 07:05, 1.5 minutes after the second backup looked). Each cancelled only itself.
+4. 08:35 UTC, the board's night start ([50258122764](https://github.com/productofdefiance/Flagfall/actions/runs/50258122764)): cancelled the same way at 10:40.
+
+Every one of runs 1, 2 and 4 carries GitHub's annotation **"The job has exceeded the maximum execution time of 2h0m0s"** (also run [49626717412](https://github.com/productofdefiance/Flagfall/actions/runs/49626717412), 15 Dec). The tests step dies at exactly 120 minutes and the job 5 minutes later (GitHub's grace for the cleanup steps). So: **proven, its own timeout**. No backup cancelled a playing run: the only `gh run cancel` in the workflow cancels `$GITHUB_RUN_ID` (itself), and night-checks has no concurrency group. The lab didn't play that night either (lab.yml ignores a cancelled night).
+
+**Not isolated:** why the same commit sometimes finishes in 82 to 99 minutes and sometimes passes 120 (dd226d0b: two timeouts, then 93 min; 396e3fe6: timeout, then 82 min). Slower machines or a test that sometimes stalls; logs of cancelled jobs aren't kept, so I can't tell. The parts now report their own times, which will show it.
+
+**`full checks` job time, last 10 nights** (by start, UTC; "limit" = hit the 2-hour limit):
+- 9 Dec 23:21: 46 min · 11 Dec 01:26: 36 · 12 Dec 01:24: 104 · 12 Dec 23:58: 101 · 14 Dec 13:49: 75
+- 15 Dec 19:24: limit · 16 Dec 00:06: limit, 05:24: 86 · 17 Dec 01:01: limit, 03:35: limit, 06:31: 98
+- 18 Dec 00:11, 04:59, 08:35: limit ×3 · 19 Dec 00:43: 105 (99 of it tests)
+
+Per test on 19 Dec ([50420144517](https://github.com/productofdefiance/Flagfall/actions/runs/50420144517)): foot identity 24 min, invariants 25, v3.2 16, brain tests about 28 together, everything else under 4. As parts: slow about 41 min, brains about 28 (plus Brain 16's), invariants about 28, rules about 3.
+
+### What each fix does
+- **Results refresh:** a results pull request that clashes with main in `same.csv` or `nightly.csv` now merges itself; both sides' rows are kept (`sims/lab/union_csv.js`), the index rebuilt as before. Any other clash still waits for a person.
+- **Night checks:** the night's tests run as four parts side by side, each with its own 2-hour limit (not raised); a fifth job files the night, opens the issue and turns the run red as before. A part that doesn't finish is named in the issue, files nothing, and the night doesn't count as run, so the next backup or the board's night start runs it again.
+- **Board:** a results pull request open over 6 hours is a Needs you row, "Results waiting to merge", with its link (and a `! results waiting to merge:` line on BOARD.md), never "Main is broken". A lab run GitHub dropped from the queue or that was stopped counts as didn't run, never as a failed release run.
+
+### The 15 Dec false alarm (item 3b): reproduced
+Lab run [49525931083](https://github.com/productofdefiance/Flagfall/actions/runs/49525931083) (push, 11:07 UTC) ended **cancelled with no job ever started**, 2 seconds after run 49527304971 was created: the lab-main group lets only one run wait, and GitHub cancels the waiting one when a newer one arrives. It was main's newest finished lab run until 13:59, so Brief 048's check read it as "release run was cancelled before filing" and main showed Broken. Same shape on 14 Dec (49316697651). The test uses that run's API shape.
+
+- **What's in:** the three repairs and their tests: `sims/lab/union_csv.js` (new), `refresh.sh`, `index.js` (exports its CSV reader), `night-checks.yml`, `night_once.js`, `night_start.js`, `tools/run-tests.js` (`--parts`), `sims/status/board.js`, `page.js` (the row's pill). New test file `sims/lab/test_union_csv.js`; new checks in `test_night_once.js`, `test_board.js`, `test_workflows.js`.
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
+  - The board's night start (`night_start.js`) reads runs the same way as `night_once.js` (shared `readRuns`), so it too restarts a night whose part ran out of time. Without it the two would disagree.
+  - Brief 048's test "cancelled before filing → Broken" is replaced by its opposite, as item 3b asks; and Brief 044-3's "stuck delivery → Broken" tests become "stuck delivery → its own row".
+  - A night with a part that didn't finish now ends **failed** (red, issue opened) where the one job used to end cancelled and silent. So the lab plays after it (it ignores only cancelled nights), the same as after any failed night.
+- **Checks run and results (paste regression hashes):** in this session: `run-tests.js --level quick --job rules,board` (every test in those two groups, including all new ones): 70 of 70 passed (11 min). The new checks fail on main's scripts (run against a copy of main): `test_board.js` 3 fails then a crash on the missing row, `test_union_csv.js` 5 fails, `test_night_once.js` 2 fails then a crash. **Skipped here:** the slow, brains and invariants groups and `regress_engine.js`: no game file changed (`git diff origin/main --stat -- board/` is empty), so the hashes are main's by construction; GitHub's checks run them all anyway. Night-checks run on this branch with the `full checks` label: NIGHT_PLACEHOLDER.
 - **Baseline table (rule changes only):** n/a
 - **Bot minimum (met / not met, with numbers):** n/a
 - **Primer (lessons added or changed, or none):** none
 - **Settings review (brain builds only):** n/a
+- **Known gaps:**
+  - Why one commit's night sometimes takes 25% longer than another run of it: not isolated (above).
+  - A release run that is stopped now shows nothing at all on the board. The next lab run on main plays that version again (the release backlog), so it heals itself, but nothing says it is waiting.
+  - The backups (00:37, 01:37 UTC) often start hours late and can both land while a long run plays; the board's night start covers that, but only until 4 am ET.
+- **Flags closed / opened:** none.
+- **Pull request:** PR_PLACEHOLDER

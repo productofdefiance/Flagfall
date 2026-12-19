@@ -11,6 +11,8 @@
  *
  *   node tools/run-tests.js --level quick|release|night [--job rules,slow] [--out <folder>]   run them
  *   node tools/run-tests.js --list [--level …] [--job …]                                       print the list
+ *   node tools/run-tests.js --parts --level night        the jobs that have tests at that level, as a JSON list (Brief
+ *                                                       061: night-checks runs one part per job, in parallel)
  *   node tools/run-tests.js --check                     fail if a test file has no @test line (and isn't in SKIP),
  *                                                       names a job that isn't one of the five, or runs at no level
  * A run fails if any test fails, if no test matches, or if the list itself fails --check (every run checks it first).
@@ -69,6 +71,12 @@ function select(level, jobs, root) {
     return { file: t.file, name: path.basename(t.file) + (count ? ` (${count})` : ""), cwd: path.join(root, inBoard ? "board" : ""), argv, browser: t.h.browser, job: t.h.job };
   });
 }
+/** Brief 061: the jobs (in JOBS order) that have at least one test at a level: night-checks' parallel parts. Together
+    they run exactly select(level). */
+function parts(level, root) {
+  const have = new Set(select(level, null, root).map((t) => t.job));
+  return JOBS.filter((j) => have.has(j));
+}
 /** Test files with no @test line that aren't in SKIP (should be none). */
 function missing(root) { return list(root).filter((t) => !t.h && !(t.file in SKIP)).map((t) => t.file); }
 /** Every problem with the list (review F2): no @test line, a job that isn't one of the five, or a test that runs at
@@ -84,7 +92,7 @@ function problems(root) {
   return out;
 }
 
-module.exports = { discover, header, list, select, missing, problems, SKIP, JOBS };
+module.exports = { discover, header, list, select, parts, missing, problems, SKIP, JOBS };
 
 if (require.main === module) {
   const args = process.argv.slice(2), opt = {};
@@ -97,6 +105,7 @@ if (require.main === module) {
     process.exit(0);
   }
   const level = opt.level || "quick", jobs = typeof opt.job === "string" ? opt.job.split(",") : null;
+  if (opt.parts) { console.log(JSON.stringify(parts(level, root))); process.exit(0); }
   const tests = select(level, jobs, root);
   if (opt.list) { for (const t of tests) console.log(`${t.name}\t${t.job}${t.browser ? " browser" : ""}\t${t.argv.join(" ")}`); process.exit(0); }
   const m = problems(root);

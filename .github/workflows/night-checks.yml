@@ -11,6 +11,12 @@
 # Brief 008: a night or on-demand run also files its result in results/: one INDEX line ("no change, passed") when main
 # hasn't changed since the last passing night, otherwise a `nightly` run folder with a small health run. The lab
 # (lab.yml) then plays whatever job orders are queued.
+# Brief 061: the night's tests run as parallel parts, one per test job that has night tests (tools/run-tests.js
+# --parts), each with its own 2-hour limit. As one job they took 82 to 105 minutes when they finished, and hit the
+# 2-hour limit on 15, 16, 17 and 18 Dec (GitHub: "The job has exceeded the maximum execution time of 2h0m0s"), so those
+# nights filed nothing. The longest part is now about 41 minutes. A part that doesn't finish (its limit, or a stop) is
+# named in the issue, files nothing, and the run doesn't count as tonight's (sims/lab/night_once.js): the next backup
+# start, or the board's night start, runs them again.
 name: night-checks
 
 on:
@@ -57,14 +63,36 @@ jobs:
           gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
           for i in $(seq 1 60); do sleep 5; done
 
-  full:
-    name: full checks
+  # Brief 061: which parts tonight has (the jobs with night tests), so a new job's night test is picked up by itself.
+  parts:
+    name: night test parts
     needs: once
     # Brief 027: never on a results-only pull request (head branch lab/**), even with the label.
     # Brief 047-2: runs when `once` was skipped (not a scheduled start), said go, or failed (better twice than never).
     if: ${{ !cancelled() && needs.once.outputs.go != 'false' && (github.event_name != 'pull_request' || (contains(github.event.pull_request.labels.*.name, 'full checks') && !startsWith(github.event.pull_request.head.ref, 'lab/'))) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: The night's parts
+        id: p
+        run: echo "parts=$(node tools/run-tests.js --parts --level night)" | tee -a "$GITHUB_OUTPUT"
+
+  full:
+    name: full checks (${{ matrix.part }})
+    needs: [once, parts]
+    if: ${{ !cancelled() && needs.parts.result == 'success' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.parts.outputs.parts) }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -79,27 +107,87 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: if [ -n "$PR" ]; then node tools/stamp-version.js --pr --pr-number "$PR"; else node tools/stamp-version.js; fi
       # Brief 031 (amendment 9): every test whose @test line has a night count (tools/run-tests.js), so a new brain's
-      # test is picked up the day it is added. No hand list here.
+      # test is picked up the day it is added. No hand list here. Brief 061: this part's share of them.
       - name: Install a headless browser (Playwright), for any night test that needs one
+        env:
+          PART: ${{ matrix.part }}
         run: |
-          if node tools/run-tests.js --list --level night | grep -q browser; then
+          if node tools/run-tests.js --list --level night --job "$PART" | grep -q browser; then
             mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm install --no-audit --no-fund playwright@1.49.1 > /dev/null
             npx playwright install --with-deps chromium > /dev/null
           fi
-      - name: The night's tests
+      - name: The night's tests (${{ matrix.part }})
         id: tests
         continue-on-error: true
         env:
           NODE_PATH: /tmp/pw/node_modules
-        run: node tools/run-tests.js --level night --out /tmp/night
+          PART: ${{ matrix.part }}
+        run: node tools/run-tests.js --level night --job "$PART" --out /tmp/night
+      # Brief 061: success or failure means the part finished; anything else (cancelled: its limit or a stop) didn't.
+      - name: Mark how this part ended
+        if: always()
+        env:
+          PART: ${{ matrix.part }}
+          OUTCOME: ${{ steps.tests.outcome }}
+        run: mkdir -p /tmp/night && echo "$OUTCOME" > "/tmp/night/finished-$PART.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: night-${{ matrix.part }}
+          path: /tmp/night/
+          retention-days: 7
+      - name: Fail this part if a check failed
+        if: steps.tests.outcome != 'success'
+        run: exit 1
+
+  # Brief 061: after every part, one job files the night, opens the issue and turns the run red, as the one job did.
+  file:
+    name: file the night
+    needs: [parts, full]
+    if: ${{ !cancelled() && needs.parts.result == 'success' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Stamp the version
+        run: node tools/stamp-version.js
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: night-*
+          path: /tmp/night
+          merge-multiple: true
+      - name: Did every part finish?
+        id: parts
+        env:
+          PARTS: ${{ needs.parts.outputs.parts }}
+        run: |
+          unfinished=""; failed=false
+          for p in $(echo "$PARTS" | node -e 'console.log(JSON.parse(require("fs").readFileSync(0,"utf8")).join(" "))'); do
+            o=$(cat "/tmp/night/finished-$p.txt" 2>/dev/null || true)
+            case "$o" in
+              success) ;;
+              failure) failed=true ;;
+              *) unfinished="$unfinished $p" ;;
+            esac
+          done
+          grep -qh failure /tmp/night/check-*.txt 2>/dev/null && failed=true
+          echo "unfinished=${unfinished# }" >> "$GITHUB_OUTPUT"
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+          echo "parts: $PARTS; did not finish: ${unfinished:- none}; a check failed: $failed"
       - name: File the night in results/ (Brief 008)
-        if: always() && github.event_name != 'pull_request'
+        if: steps.parts.outputs.unfinished == ''
         env:
           GH_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
           SHA: ${{ github.sha }}
         run: |
           cat /tmp/night/check-*.txt > /tmp/checks.txt 2>/dev/null || true
-          [ "${{ steps.tests.outcome }}" = success ] || grep -q failure /tmp/checks.txt || echo "night test run (did not finish)=failure" >> /tmp/checks.txt
           # the health run: the default brain against itself, 20 games per format, newest rule set
           node sims/lab/plan.js --orders "" --release /dev/null --release-only 1 --release-games 20 --out /tmp/nightly > /dev/null
           o=$(ls /tmp/nightly/*.json | head -1)
@@ -108,19 +196,25 @@ jobs:
           node sims/lab/nightly.js --commit "$SHA" --checks /tmp/checks.txt --parts /tmp/parts --order "$o"
           bash sims/lab/deliver.sh main "Night checks $(date -u +%Y-%m-%d)"
       - name: Open an issue if a night or on-demand run failed
-        if: steps.tests.outcome != 'success' && github.event_name != 'pull_request'
+        if: steps.parts.outputs.failed == 'true' || steps.parts.outputs.unfinished != ''
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          UNFINISHED: ${{ steps.parts.outputs.unfinished }}
         run: |
           failed=$(grep -h failure /tmp/night/check-*.txt 2>/dev/null | sed 's/=failure//; s/^/- /')
+          late=""
+          for p in $UNFINISHED; do late="$late
+          - the $p part did not finish (its 2-hour limit, or it was stopped): nothing filed; the next start runs the night again"; done
+          list="${failed}${late}"
+          [ -n "${list//[[:space:]]/}" ] || list="- the test run did not finish"
           body="The full checks failed on \`main\` ($(date -u +%Y-%m-%d)). Run: $RUN
 
-          ${failed:-- the test run did not finish}
+          ${list}
 
           Opened automatically by the night-checks workflow (Brief 003). Close it once a fix is merged."
           n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Night checks failed"' --json number --jq '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"; else gh issue create --repo "$GITHUB_REPOSITORY" --title "Night checks failed" --body "$body"; fi
-      - name: Fail the run if a check failed
-        if: steps.tests.outcome != 'success'
+      - name: Fail the run if a check failed or a part didn't finish
+        if: steps.parts.outputs.failed == 'true' || steps.parts.outputs.unfinished != ''
         run: exit 1
