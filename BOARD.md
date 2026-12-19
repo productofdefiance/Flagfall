@@ -1,19 +1,23 @@
-STATUS · updated 19 Dec 2026, 12:52 pm ET
+STATUS · updated 19 Dec 2026, 1:05 pm ET
 
-NEEDS YOU · 3
-  1. Main is broken · The lab's results are waiting to merge in #184 (open 13 h): their checks passed, but it hasn't merged. · https://github.com/productofdefiance/Flagfall/pull/184
-  2. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2
-  3. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1
+NEEDS YOU · 7
+  1. Main is broken · The lab's results are waiting to merge in #184 (open 13 h)… · https://github.com/productofdefiance/Flagfall/pull/184
+  2. F060-4 · 19 Dec · A tap on an enemy that can't be the strike yet. · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D4
+  3. F060-3 · 19 Dec · Which hex a hit from the side comes from when the route… · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D3
+  4. F060-2 · 19 Dec · Does the strike's target Pursue during the ride? · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D2
+  5. F060-1 · 19 Dec · One hex, one hit against two units ridden over in a row. · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D1
+  6. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2
+  7. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a… · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.09.00 · Build 50 · Rules v3.14 · Brain 16
   ! main broken since #184 (results waiting to merge in #184)
-  Building: none
+  Building: 060 → YY · would be v4.10.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: 11 jobs waiting, oldest 12 min · lab using 5 of 20
+  Queue: 10 jobs waiting, oldest 26 min · lab using 5 of 20
   screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec
   same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
   same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
@@ -27,18 +31,22 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.07.00: stalls 3.3% In zone · fairness 54.7% In zone · bot speed 6.6 s Under
 
 FLAGS (open, newest first)
-  ! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58…
-  ! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the step before a kill. Brain 16's value barely…
-    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
-    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
+  ! F060-4 · ASK · 19 Dec · A tap on an enemy that can't be the strike…
+  ! F060-3 · ASK · 19 Dec · Which hex a hit from the side comes from…
+  ! F060-2 · ASK · 19 Dec · Does the strike's target Pursue during the…
+  ! F060-1 · ASK · 19 Dec · One hex, one hit against two units ridden…
+  ! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a…
+  ! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…
+    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…
 
 BUILDS
   Building
-    none
+    060 Breakaway weave · PR #186 · Draft · checks running · not reviewed
   Ready to start
-    060 Breakaway weave
+    none
   Waiting
     055 Cavalry lab ← 060
   Merged (last 3)
@@ -52,6 +60,4 @@ CHATS
   Closed (last 5)
     FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…
     FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…
-    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…
-    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…
-    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…
+(cut to fit: the rest is on the status page)
