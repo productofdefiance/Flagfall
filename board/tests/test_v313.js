@@ -29,9 +29,9 @@ function setup(rs, lineN, lineS, place, opt) {
 }
 
 // ---------------------------------------------------------------- 1. The preset
-ok(V313 && PRESETS[PRESETS.length - 2] === V313 && PRESETS[PRESETS.length - 1].id === "v3.14", "v3.13 is followed only by v3.14 (Brief 050, locked)");
+ok(V313 && PRESETS.indexOf(V313) === PRESETS.findIndex((p) => p.id === "v3.12") + 1, "v3.13 follows v3.12");   // Brief 058: what comes after it isn't this test's business
 // Brief 050: v3.14 (built on v3.13) keeps it too
-ok(V313.switches.limitFlagOnly === true && PRESETS.filter((p) => p !== V313 && p.id !== "v3.14").every((p) => !p.switches.limitFlagOnly), "only v3.13 (and v3.14, built on it) has limitFlagOnly");
+ok(V313.switches.limitFlagOnly === true && PRESETS.slice(0, PRESETS.indexOf(V313)).every((p) => !p.switches.limitFlagOnly), "v3.13 has limitFlagOnly and no older preset has it (newer ones built on it keep it)");
 { const a = copy(V312), b = copy(V313);
   for (const k of ["id", "name", "note"]) { delete a[k]; delete b[k]; }
   delete b.switches.limitFlagOnly;
