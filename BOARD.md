@@ -1,20 +1,19 @@
-STATUS · updated 19 Dec 2026, 12:11 pm ET
+STATUS · updated 19 Dec 2026, 12:39 pm ET
 
-NEEDS YOU · 4
-  1. Main is broken · The lab's results are waiting to merge in #184 (open 12 h): their checks passed, but it hasn't merged. · https://github.com/productofdefiance/Flagfall/pull/184
-  2. Hands-on check, then merge 059 Evade holding · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/180
-  3. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D2
-  4. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D1
+NEEDS YOU · 3
+  1. Main is broken · The lab's results are waiting to merge in #184 (open 13 h): their checks passed, but it hasn't merged. · https://github.com/productofdefiance/Flagfall/pull/184
+  2. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2
+  3. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.08.01 · Build 49 · Rules v3.14 · Brain 15
+  On main: v4.09.00 · Build 50 · Rules v3.14 · Brain 16
   ! main broken since #184 (results waiting to merge in #184)
-  Building: 059 → YY · would be v4.09.00 if merged next
+  Building: none
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: clear
+  Queue: 5 jobs waiting, oldest 0 min
   screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec
   same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
   same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
@@ -37,16 +36,15 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    059 Evade holding · PR #180 · Ready · checks pass · reviewed: merge
-  Ready to start
     none
+  Ready to start
+    060 Breakaway weave
   Waiting
     055 Cavalry lab ← 060
-    060 Breakaway weave ← 059
   Merged (last 3)
+    059 Evade holding · v4.09.00 · 19 Dec
     058 Tests that age · v4.08.01 · 18 Dec
     054 Primer 3 · v4.08.00 · 18 Dec
-    051 Riding · v4.07.00 · 18 Dec
 
 CHATS
   Open
