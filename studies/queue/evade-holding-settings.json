@@ -1,0 +1,63 @@
+{
+ "id": "evade-holding-settings",
+ "seed_name": "evade-holding",
+ "kind": "screen",
+ "brief": "059",
+ "question": "Brief 059 settings review: Brain 16 with holdEvade 2 (every Evade held until no other unit can act) against Brain 15, head to head, v3.14, default lineups, every format, 400 games a line (200 per side), on the screen's deals (holdEvade 0 is Brain 15 itself, so the screen's own lines read 1 against 0). Share of decisive games (KO/TKO) for brain A, tiebreak wins apart. A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brief059",
+  "brain16",
+  "brain15",
+  "evade-holding",
+  "v3.14",
+  "screen",
+  "settings-review"
+ ],
+ "measures": [
+  "banked",
+  "evadehold",
+  "light"
+ ],
+ "matchups": [
+  {
+   "name": "hold2-5",
+   "a": "brain16:holdEvade=2",
+   "b": "brain15",
+   "rules": "v3.14",
+   "format": "blitz5",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-5"
+  },
+  {
+   "name": "hold2-7",
+   "a": "brain16:holdEvade=2",
+   "b": "brain15",
+   "rules": "v3.14",
+   "format": "std7",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-7"
+  },
+  {
+   "name": "hold2-9",
+   "a": "brain16:holdEvade=2",
+   "b": "brain15",
+   "rules": "v3.14",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-9"
+  },
+  {
+   "name": "hold2-13",
+   "a": "brain16:holdEvade=2",
+   "b": "brain15",
+   "rules": "v3.14",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-13"
+  }
+ ]
+}
