@@ -1,4 +1,4 @@
-STATUS · updated 19 Dec 2026, 5:04 pm ET
+STATUS · updated 19 Dec 2026, 6:22 pm ET
 
 NEEDS YOU · 3
   1. Review 061 Repairs · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/187/
@@ -12,15 +12,16 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: 2 jobs waiting, oldest 192 min · lab using 6 of 20
+  Queue: clear · lab using 5 of 20
   study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec
+  release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec
   screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec
   screen v4.08.00+059 · 5v5 10.3% · 7v7 6.8% on the turn limit · 18 Dec
   screen v4.08.00+059 · 5v5 9.5% · 7v7 6.3% on the turn limit · 18 Dec
   same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
   same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
   release v4.07.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
-  nightly v4.07.00 · 5v5 10.0% · 7v7 10.0% on the turn limit · 18 Dec
+  +1 more in results/INDEX.md
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.07.00: stalls 10.2% In zone · fairness 38.5% Below · bot speed 0.79 s Under
