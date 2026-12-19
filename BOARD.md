@@ -1,18 +1,17 @@
-STATUS · updated 18 Dec 2026, 10:46 pm ET
+STATUS · updated 18 Dec 2026, 11:33 pm ET
 
-NEEDS YOU · 2
-  1. Main is broken · The checks fail on main since 054. · https://github.com/productofdefiance/Flagfall/actions/runs/50420395256
-  2. Review 058 Tests that age · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/178/
+NEEDS YOU · 1
+  1. Review 058 Tests that age · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/178/
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.08.00 · Build 48 · Rules v3.14 · Brain 15
-  ! main broken since 054
   Building: 058 → ZZ · would be v4.08.01 if merged next; 059 → YY · would be v4.09.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: clear · lab using 2 of 20
+  Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20
+  release v4.07.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
   nightly v4.07.00 · 5v5 10.0% · 7v7 10.0% on the turn limit · 18 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
