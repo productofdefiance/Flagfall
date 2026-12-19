@@ -1,4 +1,4 @@
-STATUS · updated 19 Dec 2026, 1:51 pm ET
+STATUS · updated 19 Dec 2026, 2:10 pm ET
 
 NEEDS YOU · 3
   1. Main is broken · The lab's results are waiting to merge in #184 (open 14 h): their checks are still running. · https://github.com/productofdefiance/Flagfall/pull/184
@@ -13,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: 10 jobs waiting, oldest 71 min · lab using 7 of 20
+  Queue: 14 jobs waiting, oldest 90 min · lab using 10 of 20
   study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec
   screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec
   screen v4.08.00+059 · 5v5 10.3% · 7v7 6.8% on the turn limit · 18 Dec
@@ -51,10 +51,10 @@ BUILDS
 
 CHATS
   Open
-    FF Main v4.06.01 - · hit list: 051 verdict, F058-1, 054 review · opened 18 Dec
+    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec
   Closed (last 5)
+    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…
     FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…
     FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…
     FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…
     FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…
-    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…
