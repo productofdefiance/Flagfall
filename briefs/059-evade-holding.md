@@ -62,7 +62,12 @@ The six-position table (choice, top alternatives, why); the counts beside Brain 
 ---
 
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code. Status: **in progress** (19 Dec). Brain 16, the positions and the counts are built; the screen is running on GitHub; the confirm follows by the reading rule below.*
+
+### Reading rule (written before the screen landed)
+Brain 16's share of decisive games (KO/TKO) against Brain 15, tiebreak wins and draws apart; one SE is about 2.5 points at 200 games a side and about 1.1 at 1,000.
+- **Screen** (`studies/queue/evade-holding-screen.json`, 200 a side, every format). It can't decide the default; it only stops a hopeless run. **Queue the confirm unless** Brain 16 is below 50% by more than 3 SE (about 7.5 points) in some format, or the slowest side-turn reaches 10 s, or Brain 16 lapses a held Evade at End turn (`ev_lapsed_a` above 0) or holds none in some format (`ev_held_a` 0). If any of those, no confirm: an `ASK` with the numbers.
+- **Confirm** (`studies/queue/evade-holding-confirm.json`, 1,000 a side, overnight): the head to head every format, and F050-2's line: all Light (A) against the default lineup at 13v13, played once by Brain 16 and once by Brain 15 on the Light side, against Brain 15 on the default side, on the same deals. Read by the brief's item 4 exactly: Brain 16 becomes the default only if no format is below 50% by more than 2 SE, at least one is above 50% by more than 2 SE, and the slowest side-turn is under 10 s. Anything else is an `ASK`. F050-2: joining the brains "makes it worse" if Brain 16's Light side scores below Brain 15's by more than 2 SE and more than 4 points (F23).
 
 - **What's in:**
 - **Anything beyond the brief, and why:**
