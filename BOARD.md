@@ -1,16 +1,16 @@
-STATUS · updated 18 Dec 2026, 11:34 pm ET
+STATUS · updated 18 Dec 2026, 11:42 pm ET
 
-NEEDS YOU · 1
-  1. Review 058 Tests that age · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/178/
+NEEDS YOU · 0
+  Nothing needs you.
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.08.00 · Build 48 · Rules v3.14 · Brain 15
-  Building: 058 → ZZ · would be v4.08.01 if merged next; 059 → YY · would be v4.09.00 if merged next
+  On main: v4.08.01 · Build 49 · Rules v3.14 · Brain 15
+  Building: 059 → YY · would be v4.09.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: 3 jobs waiting, oldest 0 min · lab using 2 of 20
   same v4.08.00 · same games as v4.07.00 (same game key) · 18 Dec
   release v4.07.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
   nightly v4.07.00 · 5v5 10.0% · 7v7 10.0% on the turn limit · 18 Dec
@@ -29,17 +29,16 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    058 Tests that age · PR #178 · Ready · checks pass · not reviewed
-    059 Evade holding · PR #180 · Draft · checks fail · not reviewed
+    059 Evade holding · PR #180 · needs sync · checks fail · not reviewed
   Ready to start
     none
   Waiting
     055 Cavalry lab ← 060
     060 Breakaway weave ← 059
   Merged (last 3)
+    058 Tests that age · v4.08.01 · 18 Dec
     054 Primer 3 · v4.08.00 · 18 Dec
     051 Riding · v4.07.00 · 18 Dec
-    056 Screen position · v4.06.01 · 17 Dec
 
 CHATS
   Open
