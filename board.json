@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-19T05:07:34.362Z",
- "board": "STATUS · updated 19 Dec 2026, 12:07 am ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.08.01 · Build 49 · Rules v3.14 · Brain 15\n  Building: 059 → YY · would be v4.09.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (18 Dec, 7:43 pm ET)\n  Queue: 1 job waiting, oldest 7 min · lab using 1 of 20\n  screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec\n  same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  release v4.07.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  nightly v4.07.00 · 5v5 10.0% · 7v7 10.0% on the turn limit · 18 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.07.00: stalls 10.2% In zone · fairness 38.5% Below · bot speed 0.79 s Under\n  7v7 v4.07.00: stalls 8.7% In zone · fairness 49.8% In zone · bot speed 1.4 s Under\n  9v9 v4.07.00: stalls 6.2% In zone · fairness 46.6% In zone · bot speed 2.3 s Under\n  13v13 v4.07.00: stalls 3.3% In zone · fairness 54.7% In zone · bot speed 6.6 s Under\n\nFLAGS (open, newest first)\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    059 Evade holding · PR #180 · needs sync · checks fail · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 060\n    060 Breakaway weave ← 059\n  Merged (last 3)\n    058 Tests that age · v4.08.01 · 18 Dec\n    054 Primer 3 · v4.08.00 · 18 Dec\n    051 Riding · v4.07.00 · 18 Dec\n\nCHATS\n  Open\n    FF Main v4.06.01 - · hit list: 051 verdict, F058-1, 054 review · opened 18 Dec\n  Closed (last 5)\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n",
+ "updated": "2026-12-19T05:30:44.531Z",
+ "board": "STATUS · updated 19 Dec 2026, 12:30 am ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.08.01 · Build 49 · Rules v3.14 · Brain 15\n  Building: 059 → YY · would be v4.09.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (18 Dec, 7:43 pm ET)\n  Queue: clear · lab using 1 of 20\n  screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec\n  same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  release v4.07.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  nightly v4.07.00 · 5v5 10.0% · 7v7 10.0% on the turn limit · 18 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.07.00: stalls 10.2% In zone · fairness 38.5% Below · bot speed 0.79 s Under\n  7v7 v4.07.00: stalls 8.7% In zone · fairness 49.8% In zone · bot speed 1.4 s Under\n  9v9 v4.07.00: stalls 6.2% In zone · fairness 46.6% In zone · bot speed 2.3 s Under\n  13v13 v4.07.00: stalls 3.3% In zone · fairness 54.7% In zone · bot speed 6.6 s Under\n\nFLAGS (open, newest first)\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    059 Evade holding · PR #180 · needs sync · checks fail · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 060\n    060 Breakaway weave ← 059\n  Merged (last 3)\n    058 Tests that age · v4.08.01 · 18 Dec\n    054 Primer 3 · v4.08.00 · 18 Dec\n    051 Riding · v4.07.00 · 18 Dec\n\nCHATS\n  Open\n    FF Main v4.06.01 - · hit list: 051 verdict, F058-1, 054 review · opened 18 Dec\n  Closed (last 5)\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 0",
@@ -41,7 +41,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 1 job waiting, oldest 7 min · lab using 1 of 20",
+     "text": "Queue: clear · lab using 1 of 20",
      "indent": 1,
      "mark": null
     },
@@ -264,7 +264,7 @@
   }
  },
  "schema": 2,
- "updatedText": "19 Dec 2026, 12:07 am ET",
+ "updatedText": "19 Dec 2026, 12:30 am ET",
  "main": {
   "game": "v4.08.01",
   "build": 49,
@@ -278,10 +278,10 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 1 job waiting, oldest 7 min · lab using 1 of 20",
+  "text": "Queue: clear · lab using 1 of 20",
   "mark": null,
-  "jobsWaiting": 1,
-  "oldestWaitMin": 7,
+  "jobsWaiting": 0,
+  "oldestWaitMin": 0,
   "labUsing": 1
  },
  "nightly": {
@@ -15798,6 +15798,273 @@
       }
      }
     }
+   },
+   {
+    "version": "v4.08.01",
+    "id": "2026-12-18_release_release-v4-07-00",
+    "path": "v4.07.00/2026-12-18_release_release-v4-07-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v4.07.00/2026-12-18_release_release-v4-07-00",
+    "rules": "v3.14",
+    "brain": "Brain 15",
+    "same": "v4.07.00",
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.898,
+      "tiebreak": 0.073,
+      "draw": 0.029,
+      "holder_ko": 0.864,
+      "pull_ko": 0.001,
+      "tko": 0.033,
+      "turn_limit": 0.102,
+      "pull": 0.001,
+      "avg_turn": 14.46,
+      "avg_turn_sd": 6.41,
+      "decisive": 898,
+      "first_mover": 0.3853,
+      "first_contact": 2.06,
+      "first_contact_sd": 0.32,
+      "first_contact_n": 1000,
+      "pos_median": 211,
+      "pos_p95": 1545,
+      "pos_median_se": 4.87,
+      "pos_p95_se": 17.01,
+      "pos_worst": 3021,
+      "ms_median": 11.07,
+      "ms_p95": 130.8,
+      "ms_worst": 794,
+      "holder_left": 0.6535,
+      "holder_lost_after": 0.399388,
+      "holder_fell_off": 0.000765,
+      "turn_cap": 25
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.913,
+      "tiebreak": 0.062,
+      "draw": 0.025,
+      "holder_ko": 0.88,
+      "pull_ko": 0.002,
+      "tko": 0.031,
+      "turn_limit": 0.087,
+      "pull": 0.002,
+      "avg_turn": 16.54,
+      "avg_turn_sd": 7.92,
+      "decisive": 913,
+      "first_mover": 0.4984,
+      "first_contact": 2.14,
+      "first_contact_sd": 0.37,
+      "first_contact_n": 1000,
+      "pos_median": 325,
+      "pos_p95": 2186,
+      "pos_median_se": 16.15,
+      "pos_p95_se": 17.2,
+      "pos_worst": 5153,
+      "ms_median": 18.62,
+      "ms_p95": 297.91,
+      "ms_worst": 1410,
+      "holder_left": 0.6875,
+      "holder_lost_after": 0.320727,
+      "holder_fell_off": 0.001455,
+      "turn_cap": 35
+     },
+     "9v9": {
+      "games": 1000,
+      "ko": 0.938,
+      "tiebreak": 0.053,
+      "draw": 0.009,
+      "holder_ko": 0.909,
+      "pull_ko": 0.001,
+      "tko": 0.028,
+      "turn_limit": 0.062,
+      "pull": 0.001,
+      "avg_turn": 17.22,
+      "avg_turn_sd": 8.37,
+      "decisive": 938,
+      "first_mover": 0.4659,
+      "first_contact": 2.39,
+      "first_contact_sd": 0.52,
+      "first_contact_n": 1000,
+      "pos_median": 440,
+      "pos_p95": 2960,
+      "pos_median_se": 14.61,
+      "pos_p95_se": 29.24,
+      "pos_worst": 7619,
+      "ms_median": 35.66,
+      "ms_p95": 523.21,
+      "ms_worst": 2321,
+      "holder_left": 0.4695,
+      "holder_lost_after": 0.227902,
+      "holder_fell_off": 0.001065,
+      "turn_cap": 40
+     },
+     "13v13": {
+      "games": 1000,
+      "ko": 0.967,
+      "tiebreak": 0.026,
+      "draw": 0.007,
+      "holder_ko": 0.955,
+      "pull_ko": 0.002,
+      "tko": 0.01,
+      "turn_limit": 0.033,
+      "pull": 0.003,
+      "avg_turn": 17.38,
+      "avg_turn_sd": 8.41,
+      "decisive": 967,
+      "first_mover": 0.5471,
+      "first_contact": 2.02,
+      "first_contact_sd": 0.13,
+      "first_contact_n": 1000,
+      "pos_median": 960,
+      "pos_p95": 4978,
+      "pos_median_se": 41.94,
+      "pos_p95_se": 42.11,
+      "pos_worst": 11386,
+      "ms_median": 105.33,
+      "ms_p95": 1545.38,
+      "ms_worst": 6575,
+      "holder_left": 0.5395,
+      "holder_lost_after": 0.346617,
+      "holder_fell_off": 0.001854,
+      "turn_cap": 50
+     }
+    },
+    "build": 49,
+    "date": "2026-12-19",
+    "brief": "058",
+    "name": "Tests that age well",
+    "change": {
+     "rules": null,
+     "brain": null
+    },
+    "j": {},
+    "step": {},
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.102,
+       "pooled": 0.102,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3853,
+       "pooled": 0.3853,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 794,
+       "median": 11.07,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.087,
+       "pooled": 0.087,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4984,
+       "pooled": 0.4984,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 1410,
+       "median": 18.62,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "9v9": {
+      "stalls": {
+       "value": 0.062,
+       "pooled": 0.062,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4659,
+       "pooled": 0.4659,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 2321,
+       "median": 35.66,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "13v13": {
+      "stalls": {
+       "value": 0.033,
+       "pooled": 0.033,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5471,
+       "pooled": 0.5471,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 6575,
+       "median": 105.33,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    }
   ],
   "stretches": {
@@ -16662,10 +16929,10 @@
     },
     {
      "from": "v4.07.00",
-     "to": "v4.07.00",
+     "to": "v4.08.01",
      "rules": "v3.14",
      "brain": "Brain 15",
-     "versions": 1,
+     "versions": 2,
      "runs": 1,
      "pooled": {
       "ko": {
@@ -17584,10 +17851,10 @@
     },
     {
      "from": "v4.07.00",
-     "to": "v4.07.00",
+     "to": "v4.08.01",
      "rules": "v3.14",
      "brain": "Brain 15",
-     "versions": 1,
+     "versions": 2,
      "runs": 1,
      "pooled": {
       "ko": {
@@ -17958,10 +18225,10 @@
     },
     {
      "from": "v4.07.00",
-     "to": "v4.07.00",
+     "to": "v4.08.01",
      "rules": "v3.14",
      "brain": "Brain 15",
-     "versions": 1,
+     "versions": 2,
      "runs": 1,
      "pooled": {
       "ko": {
@@ -18332,10 +18599,10 @@
     },
     {
      "from": "v4.07.00",
-     "to": "v4.07.00",
+     "to": "v4.08.01",
      "rules": "v3.14",
      "brain": "Brain 15",
-     "versions": 1,
+     "versions": 2,
      "runs": 1,
      "pooled": {
       "ko": {
