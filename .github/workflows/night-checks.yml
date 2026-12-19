@@ -11,12 +11,12 @@
 # Brief 008: a night or on-demand run also files its result in results/: one INDEX line ("no change, passed") when main
 # hasn't changed since the last passing night, otherwise a `nightly` run folder with a small health run. The lab
 # (lab.yml) then plays whatever job orders are queued.
-# Brief 061: the night's tests run as parallel parts, one per test job that has night tests (tools/run-tests.js
-# --parts), each with its own 2-hour limit. As one job they took 82 to 105 minutes when they finished, and hit the
-# 2-hour limit on 15, 16, 17 and 18 Dec (GitHub: "The job has exceeded the maximum execution time of 2h0m0s"), so those
-# nights filed nothing. The longest part is now about 41 minutes. A part that doesn't finish (its limit, or a stop) is
-# named in the issue, files nothing, and the run doesn't count as tonight's (sims/lab/night_once.js): the next backup
-# start, or the board's night start, runs them again.
+# Brief 061: the night's tests run as parallel parts (tools/run-tests.js --parts: one per test job, and one per slow
+# test), each with its own 2-hour limit. As one job they took 82 to 105 minutes when they finished, and hit the 2-hour
+# limit on 15, 16, 17 and 18 Dec (GitHub: "The job has exceeded the maximum execution time of 2h0m0s"), so those nights
+# filed nothing. The longest part is now one test: about 24 to 36 minutes. A part that doesn't finish (its limit, or a
+# stop) is named in the issue, files nothing, and the run doesn't count as tonight's (sims/lab/night_once.js): the next
+# backup start, or the board's night start, runs them again.
 name: night-checks
 
 on:
@@ -112,7 +112,7 @@ jobs:
         env:
           PART: ${{ matrix.part }}
         run: |
-          if node tools/run-tests.js --list --level night --job "$PART" | grep -q browser; then
+          if node tools/run-tests.js --list --level night --part "$PART" | grep -q browser; then
             mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm install --no-audit --no-fund playwright@1.49.1 > /dev/null
             npx playwright install --with-deps chromium > /dev/null
           fi
@@ -122,7 +122,7 @@ jobs:
         env:
           NODE_PATH: /tmp/pw/node_modules
           PART: ${{ matrix.part }}
-        run: node tools/run-tests.js --level night --job "$PART" --out /tmp/night
+        run: node tools/run-tests.js --level night --part "$PART" --out /tmp/night
       # Brief 061: success or failure means the part finished; anything else (cancelled: its limit or a stop) didn't.
       - name: Mark how this part ended
         if: always()

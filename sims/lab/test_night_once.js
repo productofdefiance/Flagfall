@@ -105,10 +105,10 @@ ok(/github\.event\.workflow_run\.conclusion != 'cancelled'/.test(wf("lab.yml")),
   // The split: one part per job with night tests, each with its own limit, together exactly the night list.
   const RT = require("../../tools/run-tests.js");
   const parts = RT.parts("night"), all = RT.select("night").map((t) => t.file).sort();
-  const union = [].concat(...parts.map((p) => RT.select("night", [p]).map((t) => t.file))).sort();
+  const union = [].concat(...parts.map((p) => RT.partTests("night", p).map((t) => t.file))).sort();
   ok(parts.length >= 2 && JSON.stringify(union) === JSON.stringify(all) && new Set(union).size === union.length, `the parts (${parts.join(", ")}) together run exactly the night list (${all.length} tests), each once`);
   ok(/node tools\/run-tests\.js --parts --level night/.test(night) && /part: \$\{\{ fromJSON\(needs\.parts\.outputs\.parts\) \}\}/.test(night) && /fail-fast: false/.test(night) &&
-    /node tools\/run-tests\.js --level night --job "\$PART" --out \/tmp\/night/.test(night), "night-checks: a matrix of the parts, each running its own list from run-tests.js");
+    /node tools\/run-tests\.js --level night --part "\$PART" --out \/tmp\/night/.test(night) && parts.includes("slow-1") && parts.includes("slow-2") && RT.partTests("night", "slow-2").length === 1, "night-checks: a matrix of the parts, each running its own list from run-tests.js; each slow test is a part of its own");
   const fullJob = night.slice(night.indexOf("\n  full:"), night.indexOf("\n  file:"));
   ok(/timeout-minutes: 120\n/.test(fullJob), "night-checks: each part keeps the 2-hour limit (not raised)");
   const fileJob = night.slice(night.indexOf("\n  file:"));
