@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.09.00 | v3.14 | brain16 | v14 | 50 |
 | v4.08.01 | v3.14 | brain15 | v14 | 49 |
 | v4.08.00 | v3.14 | brain15 | v14 | 48 |
 | v4.07.00 | v3.14 | brain15 | v14 | 47 |
@@ -51,6 +52,13 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.09.00 · Build 50 — Brief 059 · Evade holding (2026-12-19)
+
+**What the Editor will notice**
+- **The computer opponent is now Brain 16 (Evade holding)**: Brain 15's riding plus Brain 14's way with Banked Evade. On v3.14 a Light unit that has attacked can wait while its friends attack (giving them Support), then step away before the turn ends; it never leaves a held Evade to lapse. It beats Brain 15 53.3% at 9v9 and 54.6% at 13v13, and is level at 5v5 and 7v7 (2,000 games a format, KO and TKO wins).
+- Where it still differs from the Editor's way: with no Heavy to finish, it kills without first stepping its waiting Light unit to safety; with Command for one action left, it takes one more hit over the Evade; and it barely cares which Light unit finishes a kill (`F059-1`, `F059-2`). It takes about half as many Evades as Brain 15 in the bigger formats (`F050-2`).
+- The lab counts how Evades are held, taken, lost to a kill and lapsed for each side, kills that cost a Light unit its Evade when a Heavy could have struck instead, who finishes all-Light kills, Light units left within reach of two or more enemies, and Evades missed for lack of Command (`evadehold`).
 
 ## v4.08.01 · Build 49 — Brief 058 · Tests that age well (2026-12-19)
 
