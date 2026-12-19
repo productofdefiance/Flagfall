@@ -40,7 +40,9 @@ for (const [k, v] of Object.entries(NEW)) {
   const link = W.fromQuery(W.toQuery({ rules: RS.id, format: "blitz5", n: `brain11:${key}=0.75`, s: "brain11", seed: "AAAA-BBBB-CCCC" }));
   ok(link.n === `brain11:${key}=0.75`, `... and it survives a round trip through the link (${link.n})`);
 }
-for (const id of Object.keys(DEFAULT_BRAINS)) if (!/^brain1[12345]$/.test(id)) {
+// Brief 058: every brain older than Brain 11 has none of them; brains from Brain 11 on may keep them
+const fromB11 = (id) => { const m = /^brain(\d+)$/.exec(id); return !!m && +m[1] >= 11; };
+for (const id of Object.keys(DEFAULT_BRAINS)) if (!fromB11(id)) {
   const b = DEFAULT_BRAINS[id];
   ok(!(b.model && ("arcPair" in b.model || "fortBrace" in b.model || "fortGuard" in b.model)) && !(b.cav && "warmRide" in b.cav), `${id} has none of the new settings (frozen)`);
 }
@@ -229,8 +231,7 @@ const fort = (b, g) => { const x = clone(B11); x.model.fortBrace = b; x.model.fo
 }
 
 // Brief 043, rule for the default (Stage B held: no format lost beyond 2 SE, 5v5 turn-limit share 32.4% -> 27.3%)
-// Brief 049 (F049-1): Brain 13 took over as the default
-{ const BRd = require("../brain.js"); ok(!!BRd.DEFAULT_BRAINS[BRd.DEFAULT_OPPONENT], "the default opponent is a built-in brain (Brain 12 was it from Brief 043; Brief 051: this test no longer names the default)"); }
+// Brief 049 (F049-1): Brain 13 took over as the default. Brief 058: which brain is the default is checked in test_current.js only.
 
 console.log(fails ? `${fails} of ${n} checks FAILED` : `All ${n} Brief 043 checks passed.`);
 process.exit(fails ? 1 : 0);

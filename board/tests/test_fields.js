@@ -21,7 +21,7 @@ const sameSet = (a, b) => a.length === b.length && new Set(a).size === a.length 
 
 // ---- The preset ----
 ok(V38 && V38.switches.fields === true && V38.game.deployRadius5 === 2 && V38.game.deployRadius === 3, "v3.8: switch fields, 5v5 deploy radius 2, others 3");
-ok(PRESETS.indexOf(V38) === PRESETS.indexOf(V37) + 1 && PRESETS.indexOf(V38) >= PRESETS.length - 7, "v3.8 follows v3.7 (v3.9 to v3.14 come after it)");
+ok(PRESETS.indexOf(V38) === PRESETS.indexOf(V37) + 1, "v3.8 follows v3.7");   // Brief 058: what comes after it isn't this test's business
 { const a = JSON.parse(JSON.stringify(V37)), b = JSON.parse(JSON.stringify(V38));
   for (const k of ["id", "name", "note"]) { delete a[k]; delete b[k]; }
   delete b.switches.fields; delete b.game.deployRadius5;
@@ -126,8 +126,11 @@ function attackRange(rs, c) {
   if (c.reachBonus) r += c.reachBonus;
   return r;
 }
-const turnOneReach = Math.max(...Object.values(NEWEST.cards).map((c) => c.cap + attackRange(NEWEST, c)));
-ok(turnOneReach === 7, `the furthest turn-1 reach in the newest preset is 7 today (got ${turnOneReach})`);
+const reachOf = (rs) => Math.max(...Object.values(rs.cards).map((c) => c.cap + attackRange(rs, c)));
+// The gap check below follows the newest preset by design. The number 7 is pinned to v3.14 by id (Brief 058), so a new
+// rule set doesn't move it; revisit it when a rule set changes a card's reach.
+const turnOneReach = reachOf(NEWEST), V314 = PRESETS.find((p) => p.id === "v3.14");
+ok(reachOf(V314) === 7, `the furthest turn-1 reach in v3.14 is 7 (got ${reachOf(V314)})`);
 for (const id of ["5v5", "7v7", "9v9", "13v13"]) ok(gapOf(E.FIELDS[id]) > turnOneReach, `${id}: gap ${gapOf(E.FIELDS[id])} > turn-1 reach ${turnOneReach} (2.4)`);
 
 // ---- Rules it touches, on the 7-column field (v3.8 5v5, where parity is flipped) ----
