@@ -14,7 +14,7 @@
 # Brief 061: the night's tests run as parallel parts (tools/run-tests.js --parts: one per test job, and one per slow
 # test), each with its own 2-hour limit. As one job they took 82 to 105 minutes when they finished, and hit the 2-hour
 # limit on 15, 16, 17 and 18 Dec (GitHub: "The job has exceeded the maximum execution time of 2h0m0s"), so those nights
-# filed nothing. The longest part is now one test: about 24 to 36 minutes. A part that doesn't finish (its limit, or a
+# filed nothing. Split, the run took 41 minutes (19 Dec, longest part invariants). A part that doesn't finish (its limit, or a
 # stop) is named in the issue, files nothing, and the run doesn't count as tonight's (sims/lab/night_once.js): the next
 # backup start, or the board's night start, runs them again.
 name: night-checks
