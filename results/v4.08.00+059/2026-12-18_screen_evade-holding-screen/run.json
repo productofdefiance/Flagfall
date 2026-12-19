@@ -1,0 +1,74 @@
+{
+ "id": "2026-12-18_screen_evade-holding-screen",
+ "kind": "screen",
+ "version": "v4.08.00+059",
+ "build": null,
+ "commit": "c7f241b19a38b44c6506657cafb3c244c4dbd480",
+ "brief": "059",
+ "question": "Brief 059 screen: Brain 16 (Brain 15 plus holdEvade 1) against Brain 15, head to head, v3.14, default lineups, all four formats, 400 games a line (200 per side). Share of decisive games (KO/TKO) for Brain 16, tiebreak wins apart. Evade counts per side (banked, evadehold), Light units lost (light), side-turn times (timing). A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brief059",
+  "brain16",
+  "brain15",
+  "evade-holding",
+  "v3.14",
+  "screen"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-19T01:25:19.000Z",
+ "finished": "2026-12-19T06:14:46.556Z",
+ "games": 1600,
+ "seed_from": "tests/rng.js lab:evade-holding:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "h2h-5",
+    "a": "brain16",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 400
+   },
+   {
+    "name": "h2h-7",
+    "a": "brain16",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "std7",
+    "mix": "default",
+    "games": 400
+   },
+   {
+    "name": "h2h-9",
+    "a": "brain16",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400
+   },
+   {
+    "name": "h2h-13",
+    "a": "brain16",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400
+   }
+  ],
+  "measures": [
+   "banked",
+   "evadehold",
+   "light"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "h2h-5: brain16 took 51.9% of games against brain15 (decisive 190–172, tiebreak 9–12, draws 17); h2h-7: brain16 took 57.6% of games against brain15 (decisive 216–159, tiebreak 8–4, draws 13); h2h-9: brain16 took 55.1% of games against brain15 (decisive 213–166, tiebreak 6–12, draws 3); h2h-13: brain16 took 55.9% of games against brain15 (decisive 217–166, tiebreak 6–10, draws 1)."
+}

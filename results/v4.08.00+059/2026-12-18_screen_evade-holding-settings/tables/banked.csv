@@ -1,0 +1,5 @@
+matchup,games,bank_chances,bank_taken,bank_held,bank_held_support,bank_lost_kill,bank_lost_end,bank_end_nostep,bank_declined,bank_split,bank_cut,bank_support_wait,bank_support_split,bank_chances_a,bank_taken_a,bank_held_a,bank_held_support_a,bank_lost_kill_a,bank_lost_end_a,bank_support_wait_a,bank_support_split_a,light_lost_a,light_lost_b
+hold2-5,400,674,198,595,400,307,54,164,30,0,0,563,0,307,71,283,218,158,0,305,0,743,755
+hold2-7,400,1015,376,857,270,337,91,284,74,1,0,314,9,452,59,392,160,149,0,184,0,1144,1149
+hold2-9,400,1858,1206,1503,327,464,283,724,85,10,0,399,21,541,140,431,193,154,0,236,0,1135,1080
+hold2-13,400,2707,1291,2471,703,1198,219,779,84,11,0,833,54,980,113,887,420,469,0,489,0,1948,1919
