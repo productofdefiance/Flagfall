@@ -107,6 +107,6 @@ Play 13v13 with the Cavalry-only squad against the computer on v3.15. Tap a Heav
 - **Bot minimum (met / not met, with numbers):** pending Stage A. Session check (not a lab result): one 13v13 Brain 17 mirror on v3.15 fired 2 Breakaways for 6 hits, 4 of them from the side; the same deal on v3.14 with Brain 16, 2 for 3.
 - **Primer (lessons added or changed, or none):** none (5v5 and 7v7, foot only). Checked: no primer screen copies Breakaway's line; the `{special:LC}` token reads `abilities.js`.
 - **Settings review (brain builds only):** pending Stage A (`cav.weaveTaps` 0 vs 1; `cav.breakGuess` 1.5, 2, 2.5, 3).
-- **Known gaps:** none yet beyond the four ASKs.
-- **Flags closed / opened:** none closed. Opened in `flags/060.md`: F060-1 to F060-4 (ASK).
+- **Known gaps:** none found so far.
+- **Flags closed / opened:** opened and closed in `flags/060.md`: F060-1 to F060-4 (the Editor, 19 Dec: keep all four as built). F060-4's tap state still needs adding to the v15 pictures (the design chat's).
 - **Pull request:** pending.
