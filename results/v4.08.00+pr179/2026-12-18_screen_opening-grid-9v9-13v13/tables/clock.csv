@@ -1,0 +1,41 @@
+matchup,games,late_behind_turns,late_behind_press,late_ahead_turns,late_ahead_press,lead_at_3,lead_at_3_end,trail_attackers_at_3
+tfm50-tsm50-9v9,200,26,1,26,6,level:20 ended_earlier:170 S:5 N:5,won_tiebreak:7 lost:3,11
+tfm50-ts0-9v9,200,20,0,20,2,ended_earlier:184 N:6 S:7 level:3,lost:7 won_tiebreak:6,25
+tfm50-tsp50-9v9,200,38,3,37,8,ended_earlier:179 N:7 S:11 level:3,lost:7 won_tiebreak:9 won_decisive:2,25
+tfm50-tsp100-9v9,200,31,1,33,6,ended_earlier:183 N:5 level:2 S:10,lost:4 won_tiebreak:9 won_decisive:2,20
+tfm25-tsm50-9v9,200,34,1,30,10,ended_earlier:176 N:5 level:15 S:4,won_tiebreak:5 lost:1 won_decisive:3,8
+tfm25-ts0-9v9,200,34,1,35,7,ended_earlier:179 N:12 level:4 S:5,won_tiebreak:9 won_decisive:5 lost:3,15
+tfm25-tsp50-9v9,200,36,1,38,3,ended_earlier:184 S:8 N:7 level:1,won_tiebreak:11 lost:2 won_decisive:2,13
+tfm25-tsp100-9v9,200,37,4,33,5,ended_earlier:181 S:9 N:9 level:1,won_tiebreak:9 lost:5 won_decisive:3 draw:1,22
+tf0-tsm50-9v9,200,28,2,27,8,ended_earlier:186 level:4 N:7 S:3,won_tiebreak:6 won_decisive:2 lost:2,11
+tf0-ts0-9v9,200,21,2,23,8,ended_earlier:185 level:4 N:6 S:5,won_tiebreak:5 lost:4 won_decisive:2,14
+tf0-tsp50-9v9,200,16,1,17,5,ended_earlier:188 level:3 N:5 S:4,won_tiebreak:4 lost:3 won_decisive:2,15
+tf0-tsp100-9v9,200,29,1,30,8,ended_earlier:187 N:5 S:7 level:1,won_tiebreak:7 lost:4 won_decisive:1,18
+tfp50-tsm50-9v9,200,26,1,28,10,N:6 ended_earlier:182 S:8 level:4,won_decisive:3 won_tiebreak:6 lost:5,22
+tfp50-ts0-9v9,200,20,0,22,7,level:10 ended_earlier:181 N:5 S:4,won_tiebreak:5 won_decisive:2 lost:2,12
+tfp50-tsp50-9v9,200,28,1,29,3,ended_earlier:182 S:6 level:5 N:7,lost:3 won_tiebreak:8 won_decisive:2,14
+tfp50-tsp100-9v9,200,34,0,35,6,ended_earlier:180 S:9 N:6 level:5,lost:3 won_tiebreak:10 won_decisive:2,14
+tfp100-tsm50-9v9,200,26,0,26,5,ended_earlier:184 N:7 S:6 level:3,won_tiebreak:7 lost:4 won_decisive:2,16
+tfp100-ts0-9v9,200,28,0,30,3,N:8 ended_earlier:181 level:5 S:6,won_tiebreak:9 lost:2 won_decisive:3,14
+tfp100-tsp50-9v9,200,21,1,23,4,ended_earlier:187 level:3 S:6 N:4,lost:2 won_tiebreak:6 won_decisive:2,8
+tfp100-tsp100-9v9,200,35,5,35,8,ended_earlier:178 level:5 N:6 S:11,won_tiebreak:8 lost:7 won_decisive:2,24
+tfm50-tsm50-13v13,200,12,0,14,5,ended_earlier:174 level:20 N:4 S:2,won_tiebreak:2 won_decisive:2 lost:2,7
+tfm50-ts0-13v13,200,27,3,25,10,ended_earlier:186 N:8 level:5 S:1,won_tiebreak:5 won_decisive:3 lost:1,10
+tfm50-tsp50-13v13,200,24,0,24,8,ended_earlier:188 N:2 level:7 S:3,won_tiebreak:5,4
+tfm50-tsp100-13v13,200,24,3,26,9,ended_earlier:186 N:4 level:7 S:3,won_tiebreak:5 won_decisive:2,6
+tfm25-tsm50-13v13,200,19,2,19,5,ended_earlier:191 level:3 N:3 S:3,lost:2 won_tiebreak:3 won_decisive:1,8
+tfm25-ts0-13v13,200,8,2,7,2,ended_earlier:193 level:5 N:1 S:1,won_tiebreak:1 won_decisive:1,2
+tfm25-tsp50-13v13,200,23,5,20,7,ended_earlier:187 N:3 level:7 S:3,won_tiebreak:2 lost:3 won_decisive:1,6
+tfm25-tsp100-13v13,200,17,4,19,10,ended_earlier:192 level:4 N:4,won_tiebreak:2 lost:2,5
+tf0-tsm50-13v13,200,16,0,17,8,level:5 ended_earlier:189 N:3 S:3,won_decisive:3 won_tiebreak:3,8
+tf0-ts0-13v13,200,15,3,16,4,ended_earlier:188 N:4 level:5 S:3,lost:2 won_tiebreak:4 won_decisive:1,11
+tf0-tsp50-13v13,200,31,3,30,9,ended_earlier:186 S:3 N:5 level:6,lost:3 won_tiebreak:5,11
+tf0-tsp100-13v13,200,32,1,36,18,ended_earlier:184 S:4 N:5 level:7,won_tiebreak:5 draw:1 won_decisive:2 lost:1,11
+tfp50-tsm50-13v13,200,6,0,8,8,ended_earlier:194 N:2 level:4,won_decisive:2,0
+tfp50-ts0-13v13,200,19,3,15,5,ended_earlier:192 level:3 N:4 S:1,won_tiebreak:2 won_decisive:2 lost:1,4
+tfp50-tsp50-13v13,200,18,3,15,9,ended_earlier:193 level:3 S:3 N:1,won_tiebreak:1 won_decisive:1 lost:2,6
+tfp50-tsp100-13v13,200,15,2,17,7,ended_earlier:191 level:3 N:2 S:4,won_tiebreak:3 won_decisive:2 lost:1,5
+tfp100-tsm50-13v13,200,13,2,11,4,ended_earlier:189 level:6 N:3 S:2,lost:3 won_tiebreak:2,8
+tfp100-ts0-13v13,200,17,5,18,6,ended_earlier:190 level:4 S:4 N:2,lost:1 won_tiebreak:2 won_decisive:3,8
+tfp100-tsp50-13v13,200,25,1,24,9,ended_earlier:183 S:4 level:10 N:3,won_decisive:1 lost:2 won_tiebreak:4,9
+tfp100-tsp100-13v13,200,24,0,24,11,ended_earlier:188 N:2 S:3 level:7,won_decisive:2 won_tiebreak:3,3
