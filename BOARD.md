@@ -1,22 +1,17 @@
-STATUS · updated 18 Dec 2026, 1:22 pm ET
+STATUS · updated 18 Dec 2026, 7:43 pm ET
 
-NEEDS YOU · 3
-  1. Review 051 Riding · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/169/
-  2. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/
-  3. Review 058 Tests that age · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/178/
+NEEDS YOU · 1
+  1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.06.01 · Build 46 · Rules v3.14 · Brain 13
-  Building: 051 → YY · would be v4.07.00 if merged next; 054 → YY · would be v4.07.00 if merged next; 058 → ZZ · would be v4.06.02 if merged next
+  On main: v4.07.00 · Build 47 · Rules v3.14 · Brain 15
+  Building: 054 → YY · would be v4.08.00 if merged next; 058 → ZZ · would be v4.07.01 if merged next
 
 RESULTS (last 24 hours)
-  Nightly checks: didn't start tonight (window opened 17 Dec, 7:00 pm ET)
-  Queue: clear
-  same v4.06.01 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
-  same v4.06.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
-  release v4.05.00 · 5v5 11.9% · 7v7 9.9% on the turn limit · 17 Dec
-  nightly v4.04.01 · 5v5 10.0% · 7v7 10.0% on the turn limit · 17 Dec
+  Nightly checks: pass (17 Dec, 1:31 am ET)
+  Queue: clear · lab using 1 of 20
+  none
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under
@@ -32,19 +27,17 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    051 Riding · PR #169 · Ready · checks pass · not reviewed
     054 Primer 3 · PR #177 · Ready · checks pass · not reviewed
-    058 Tests that age · PR #178 · Ready · checks pass · not reviewed
+    058 Tests that age · PR #178 · needs sync · checks pass · not reviewed
   Ready to start
-    none
+    059 Evade holding
   Waiting
-    055 Cavalry lab ← 051, 060
-    059 Evade holding ← 051
-    060 Breakaway weave ← 051, 059
+    055 Cavalry lab ← 060
+    060 Breakaway weave ← 059
   Merged (last 3)
+    051 Riding · v4.07.00 · 18 Dec
     056 Screen position · v4.06.01 · 17 Dec
     057 Screen only checks · 17 Dec
-    053 Primer 3 · v4.06.00 · 17 Dec
 
 CHATS
   Open
