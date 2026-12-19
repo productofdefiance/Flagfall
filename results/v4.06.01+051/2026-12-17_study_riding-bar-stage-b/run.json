@@ -1,0 +1,81 @@
+{
+ "id": "2026-12-17_study_riding-bar-stage-b",
+ "kind": "study",
+ "version": "v4.06.01+051",
+ "build": null,
+ "commit": "46e59d9998c6522b369fcec4a2a1d0d7aed5c0a5",
+ "brief": "051",
+ "question": "Brief 051 Stage B, the bar (overnight, v3.14, default lineups): Brain 15 against itself untaught and Brain 13 against itself untaught (riders played like foot), on the bar's own deals (cavalry-bar: bar-9 and bar-13, as in 043 and Stage A), 2,000 games each (1,000 per side). Share of decisive games for the taught side; gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brief051",
+  "brain15",
+  "brain13",
+  "cavalry",
+  "bar",
+  "v3.14",
+  "stage-b"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-18T01:14:09.000Z",
+ "finished": "2026-12-18T08:33:56.084Z",
+ "games": 8000,
+ "seed_from": "tests/rng.js lab:cavalry-bar:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "bar-9-brain15",
+    "a": "brain15",
+    "b": "brain15:taught=0",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 2000,
+    "seed_as": "bar-9"
+   },
+   {
+    "name": "bar-9-brain13",
+    "a": "brain13",
+    "b": "brain13:taught=0",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 2000,
+    "seed_as": "bar-9"
+   },
+   {
+    "name": "bar-13-brain15",
+    "a": "brain15",
+    "b": "brain15:taught=0",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 2000,
+    "seed_as": "bar-13"
+   },
+   {
+    "name": "bar-13-brain13",
+    "a": "brain13",
+    "b": "brain13:taught=0",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 2000,
+    "seed_as": "bar-13"
+   }
+  ],
+  "measures": [
+   "warmups",
+   "cavalry",
+   "riding",
+   "rider_play",
+   "rideovers"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "bar-9-brain15: brain15 took 60.6% of games against brain15:taught=0 (decisive 1141–725, tiebreak 66–59, draws 9); bar-9-brain13: brain13 took 54.0% of games against brain13:taught=0 (decisive 965–816, tiebreak 107–94, draws 18); bar-13-brain15: brain15 took 64.1% of games against brain15:taught=0 (decisive 1238–674, tiebreak 37–38, draws 13); bar-13-brain13: brain13 took 51.2% of games against brain13:taught=0 (decisive 979–937, tiebreak 40–35, draws 9)."
+}
