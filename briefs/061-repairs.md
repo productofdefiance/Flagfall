@@ -107,4 +107,4 @@ Lab run [49525931083](https://github.com/productofdefiance/Flagfall/actions/runs
   - A release run that is stopped now shows nothing at all on the board. The next lab run on main plays that version again (the release backlog), so it heals itself, but nothing says it is waiting.
   - The backups (00:37, 01:37 UTC) often start hours late and can both land while a long run plays; the board's night start covers that, but only until 4 am ET.
 - **Flags closed / opened:** none.
-- **Pull request:** PR_PLACEHOLDER
+- **Pull request:** #187 (draft)
