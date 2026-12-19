@@ -1,19 +1,17 @@
-STATUS · updated 19 Dec 2026, 2:14 pm ET
+STATUS · updated 19 Dec 2026, 2:31 pm ET
 
-NEEDS YOU · 3
-  1. Main is broken · The lab's results are waiting to merge in #184 (open 14 h): their checks are still running. · https://github.com/productofdefiance/Flagfall/pull/184
-  2. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2
-  3. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1
+NEEDS YOU · 2
+  1. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2
+  2. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.09.00 · Build 50 · Rules v3.14 · Brain 16
-  ! main broken since #184 (results waiting to merge in #184)
-  Building: 060 → YY · would be v4.10.00 if merged next
+  Building: 060 → YY · would be v4.10.00 if merged next; 061 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: 21 jobs waiting, oldest 94 min · lab using 8 of 20
+  Queue: 14 jobs waiting, oldest 112 min · lab using 7 of 20
   study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec
   screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec
   screen v4.08.00+059 · 5v5 10.3% · 7v7 6.8% on the turn limit · 18 Dec
@@ -40,8 +38,9 @@ FLAGS (open, newest first)
 BUILDS
   Building
     060 Breakaway weave · PR #186 · Draft · checks running · not reviewed
+    061 Repairs · PR #187 · Draft · checks running · not reviewed
   Ready to start
-    061 Repairs
+    none
   Waiting
     055 Cavalry lab ← 060
   Merged (last 3)
