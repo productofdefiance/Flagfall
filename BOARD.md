@@ -1,16 +1,16 @@
-STATUS · updated 18 Dec 2026, 7:43 pm ET
+STATUS · updated 18 Dec 2026, 7:48 pm ET
 
-NEEDS YOU · 1
-  1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/
+NEEDS YOU · 0
+  Nothing needs you.
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.07.00 · Build 47 · Rules v3.14 · Brain 15
-  Building: 054 → YY · would be v4.08.00 if merged next; 058 → ZZ · would be v4.07.01 if merged next
+  On main: v4.08.00 · Build 48 · Rules v3.14 · Brain 15
+  Building: 058 → ZZ · would be v4.08.01 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (17 Dec, 1:31 am ET)
-  Queue: clear · lab using 1 of 20
+  Queue: 18 jobs waiting, oldest 5 min · lab using 14 of 20
   none
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -27,7 +27,6 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    054 Primer 3 · PR #177 · Ready · checks pass · not reviewed
     058 Tests that age · PR #178 · needs sync · checks pass · not reviewed
   Ready to start
     059 Evade holding
@@ -35,9 +34,9 @@ BUILDS
     055 Cavalry lab ← 060
     060 Breakaway weave ← 059
   Merged (last 3)
+    054 Primer 3 · v4.08.00 · 18 Dec
     051 Riding · v4.07.00 · 18 Dec
     056 Screen position · v4.06.01 · 17 Dec
-    057 Screen only checks · 17 Dec
 
 CHATS
   Open

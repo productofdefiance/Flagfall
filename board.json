@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-19T00:43:23.197Z",
- "board": "STATUS · updated 18 Dec 2026, 7:43 pm ET\n\nNEEDS YOU · 1\n  1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.07.00 · Build 47 · Rules v3.14 · Brain 15\n  Building: 054 → YY · would be v4.08.00 if merged next; 058 → ZZ · would be v4.07.01 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (17 Dec, 1:31 am ET)\n  Queue: clear · lab using 1 of 20\n  none\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under\n  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under\n  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under\n  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under\n\nFLAGS (open, newest first)\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    054 Primer 3 · PR #177 · Ready · checks pass · not reviewed\n    058 Tests that age · PR #178 · needs sync · checks pass · not reviewed\n  Ready to start\n    059 Evade holding\n  Waiting\n    055 Cavalry lab ← 060\n    060 Breakaway weave ← 059\n  Merged (last 3)\n    051 Riding · v4.07.00 · 18 Dec\n    056 Screen position · v4.06.01 · 17 Dec\n    057 Screen only checks · 17 Dec\n\nCHATS\n  Open\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.06.01 - · hit list: 051 verdict, F058-1, 054 review · opened 18 Dec\n  Closed (last 5)\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n    FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…\n",
+ "updated": "2026-12-19T00:48:23.888Z",
+ "board": "STATUS · updated 18 Dec 2026, 7:48 pm ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.08.00 · Build 48 · Rules v3.14 · Brain 15\n  Building: 058 → ZZ · would be v4.08.01 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (17 Dec, 1:31 am ET)\n  Queue: 18 jobs waiting, oldest 5 min · lab using 14 of 20\n  none\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under\n  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under\n  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under\n  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under\n\nFLAGS (open, newest first)\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    058 Tests that age · PR #178 · needs sync · checks pass · not reviewed\n  Ready to start\n    059 Evade holding\n  Waiting\n    055 Cavalry lab ← 060\n    060 Breakaway weave ← 059\n  Merged (last 3)\n    054 Primer 3 · v4.08.00 · 18 Dec\n    051 Riding · v4.07.00 · 18 Dec\n    056 Screen position · v4.06.01 · 17 Dec\n\nCHATS\n  Open\n    FF Cavalry v4.04.01 - · Cavalry changes: candidates and one lab plan (Games 10 to 17) · opened 16 Dec\n    FF Main v4.06.01 - · hit list: 051 verdict, F058-1, 054 review · opened 18 Dec\n  Closed (last 5)\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n    FF Main v4.04.01 - v4.06.00 · closed 17 Dec · briefs 056 (screen position), 057 (screen-only checks) and 058 (test cleanup)…\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 1",
+   "title": "NEEDS YOU · 0",
    "lines": [
     {
-     "text": "1. Review 054 Primer 3 · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/177/",
+     "text": "Nothing needs you.",
      "indent": 1,
-     "mark": "ask"
+     "mark": null
     },
     {
      "text": "Also: questions waiting in the Dev Handover (Roadmap, Open questions)",
@@ -21,12 +21,12 @@
    "title": "VERSION",
    "lines": [
     {
-     "text": "On main: v4.07.00 · Build 47 · Rules v3.14 · Brain 15",
+     "text": "On main: v4.08.00 · Build 48 · Rules v3.14 · Brain 15",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "Building: 054 → YY · would be v4.08.00 if merged next; 058 → ZZ · would be v4.07.01 if merged next",
+     "text": "Building: 058 → ZZ · would be v4.08.01 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -41,7 +41,7 @@
      "mark": null
     },
     {
-     "text": "Queue: clear · lab using 1 of 20",
+     "text": "Queue: 18 jobs waiting, oldest 5 min · lab using 14 of 20",
      "indent": 1,
      "mark": null
     },
@@ -111,11 +111,6 @@
      "mark": null
     },
     {
-     "text": "054 Primer 3 · PR #177 · Ready · checks pass · not reviewed",
-     "indent": 2,
-     "mark": null
-    },
-    {
      "text": "058 Tests that age · PR #178 · needs sync · checks pass · not reviewed",
      "indent": 2,
      "mark": null
@@ -151,17 +146,17 @@
      "mark": null
     },
     {
+     "text": "054 Primer 3 · v4.08.00 · 18 Dec",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "051 Riding · v4.07.00 · 18 Dec",
      "indent": 2,
      "mark": null
     },
     {
      "text": "056 Screen position · v4.06.01 · 17 Dec",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "057 Screen only checks · 17 Dec",
      "indent": 2,
      "mark": null
     }
@@ -253,10 +248,10 @@
   }
  },
  "schema": 2,
- "updatedText": "18 Dec 2026, 7:43 pm ET",
+ "updatedText": "18 Dec 2026, 7:48 pm ET",
  "main": {
-  "game": "v4.07.00",
-  "build": 47,
+  "game": "v4.08.00",
+  "build": 48,
   "rules": "v3.14",
   "brain": "brain15",
   "brainName": "Brain 15",
@@ -267,11 +262,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear · lab using 1 of 20",
+  "text": "Queue: 18 jobs waiting, oldest 5 min · lab using 14 of 20",
   "mark": null,
-  "jobsWaiting": 0,
-  "oldestWaitMin": 0,
-  "labUsing": 1
+  "jobsWaiting": 18,
+  "oldestWaitMin": 5,
+  "labUsing": 14
  },
  "nightly": {
   "state": "pass",
@@ -280,23 +275,6 @@
  },
  "builds": {
   "building": [
-   {
-    "brief": "054",
-    "name": "Primer 3",
-    "pr": 177,
-    "draft": false,
-    "checks": "pass",
-    "review": null,
-    "sync": null,
-    "release": null,
-    "state": "review",
-    "version": null,
-    "next": "v4.08.00",
-    "waitsOn": null,
-    "size": "YY",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/177/",
-    "inNeeds": true
-   },
    {
     "brief": "058",
     "name": "Tests that age",
@@ -308,7 +286,7 @@
     "release": null,
     "state": "sync",
     "version": null,
-    "next": "v4.07.01",
+    "next": "v4.08.01",
     "waitsOn": null,
     "size": "ZZ",
     "play": "https://productofdefiance.github.io/Flagfall/pr/178/",
@@ -344,6 +322,13 @@
   ],
   "merged": [
    {
+    "brief": "054",
+    "name": "Primer 3",
+    "pr": 177,
+    "version": "v4.08.00",
+    "date": "18 Dec"
+   },
+   {
     "brief": "051",
     "name": "Riding",
     "pr": 169,
@@ -355,13 +340,6 @@
     "name": "Screen position",
     "pr": 168,
     "version": "v4.06.01",
-    "date": "17 Dec"
-   },
-   {
-    "brief": "057",
-    "name": "Screen only checks",
-    "pr": 171,
-    "version": null,
     "date": "17 Dec"
    }
   ],
@@ -17470,20 +17448,8 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 1,
-  "rows": [
-   {
-    "kind": "review",
-    "pill": "Review",
-    "title": "Review 054 Primer 3",
-    "body": "Your move: play it, then type “review” in a design chat.",
-    "action": {
-     "text": "Play this build",
-     "href": "https://productofdefiance.github.io/Flagfall/pr/177/"
-    },
-    "pr": 177
-   }
-  ],
+  "count": 0,
+  "rows": [],
   "last": {
    "kind": "questions",
    "pill": "Open questions",
@@ -17636,7 +17602,7 @@
  "openFlagsCount": 4,
  "openFlagsMore": 0,
  "tiles": {
-  "building": 2,
+  "building": 1,
   "flagsAsk": 0,
   "flagsNewest": null,
   "flagsMoreAsk": 0,
