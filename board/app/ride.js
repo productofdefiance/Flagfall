@@ -20,7 +20,7 @@
   function setRideSeq(r, seq) {
     const last = seq[seq.length - 1];
     r.seq = seq;
-    r.strike = last && last.uid ? last.uid : null;
+    r.strike = last && last.uid && !last.way ? last.uid : null;   // Brief 060: { way: true }, an enemy tapped to be hit on the way only
     r.taps = (r.strike ? seq.slice(0, -1) : seq).map((x) => x.hex);
   }
   /** Breakaway: the engine's preview of striking `t` after the taps so far (the current strike, if another enemy is
@@ -28,9 +28,17 @@
   function breakPreview(st, sel, r, t, why) {
     if (r.strike === t.uid) return E.ridePreview(st, sel, t, { taps: r.taps });
     const s0 = r.strike && E.unitByUid(st, r.strike), taps = s0 ? r.taps.concat([s0.hex]) : r.taps;
-    if (taps.includes(t.hex)) { if (why) why.text = `${UI.unitName(st, t)} is already ridden over`; return null; }
+    const weave = !!st.rs.switches.breakawayWeave;   // v3.15 (Brief 060): the weave's words
+    if (taps.includes(t.hex)) { if (why) why.text = `${UI.unitName(st, t)} is already ${weave ? "hit on the way" : "ridden over"}`; return null; }
     const plan = E.breakawayPlan(st, sel, taps, t);
-    if (plan.why || plan.removed) { if (why) why.text = plan.why || `${UI.unitName(st, sel)} would be removed on the way`; return null; }
+    if (plan.why || plan.removed) {
+      if (why) {
+        why.text = plan.why || `${UI.unitName(st, sel)} would be removed on the way`;
+        // The one-hex rule (item 3): refused only because two hits would share a hex, or one would come from the landing.
+        if (weave && plan.why && s0) { const loose = E.breakawayPlan(st, sel, taps, t, { relaxOneHex: true }); if (!loose.why && !loose.removed) why.text = `No hex left to hit ${UI.unitName(st, s0)} from`; }
+      }
+      return null;
+    }
     return E.ridePreview(st, sel, t, { taps, plan });
   }
   /** The special's targets as the screen shows them now, each the engine's own preview: Charge with an end hex picked,
@@ -44,9 +52,9 @@
     }
     if (r && r.kind === "breakaway" && (r.taps.length || r.strike)) {
       const key = st.actions.length + "|" + sel.uid + "|" + r.taps.join(".") + "|" + r.strike;
-      if (spTargets.key === key) return spTargets.list;
+      if (spTargets.key === key && spTargets.st === st) return spTargets.list;   // Brief 060: the same match only (a new one can repeat the key)
       const list = E.alive(st).filter((t) => t.team !== sel.team).map((t) => breakPreview(st, sel, r, t)).filter(Boolean);
-      spTargets.key = key; spTargets.list = list;
+      spTargets.key = key; spTargets.list = list; spTargets.st = st;
       return list;
     }
     return o.special.centres && o.special.centres.length ? o.special.targets.concat(o.special.centres) : o.special.targets;   // Brief 041: Arc Hit's hex centres
@@ -60,14 +68,14 @@
   function breakReach(st, sel, r) {
     const s0 = r.strike && E.unitByUid(st, r.strike), taps = s0 ? r.taps.concat([s0.hex]) : r.taps;
     const key = st.actions.length + "|" + sel.uid + "|" + taps.join(".");
-    if (breakReach.key !== key) { breakReach.key = key; breakReach.list = E.breakawayReach(st, sel, taps); }
+    if (breakReach.key !== key || breakReach.st !== st) { breakReach.key = key; breakReach.st = st; breakReach.list = E.breakawayReach(st, sel, taps); }
     return breakReach.list;
   }
   /** The preview for the special sheet's target. */
   const spPick = (st, sel, o, target) => spTargets(st, sel, o).find((x) => spKey(x) === target) || null;
   /** A tap on the field while Charge or Breakaway is armed (decision E). Charge: a lit end hex picks the ride (its
       targets light up), an unlit line gives its reason; a target picks the best ride to it if none is picked. Breakaway:
-      an enemy becomes the strike (the strike before it is ridden over), an empty hex a waypoint; the engine refuses or
+      an enemy becomes the strike (the strike before it is ridden over, or on v3.15 hit on the way), an empty hex a waypoint; the engine refuses or
       allows each tap. Returns true when the tap was the ride's. */
   function rideTap(st, sel, o, hex, here) {
     const r = rideNow(), ui = App.ui;
@@ -90,6 +98,13 @@
     }
     if (here && here.team !== sel.team) {
       const why = {}, p = breakPreview(st, sel, r, here, why);
+      if (!p && st.rs.switches.breakawayWeave && r.strike !== here.uid) {
+        // Brief 060 (the fuzz check): an enemy that can't be the strike from here may still be hit on the way, when a
+        // strike is legal after it. It is tapped (veiled, no sheet yet) and the next enemy tapped is the strike.
+        const s0 = r.strike && E.unitByUid(st, r.strike), taps = (s0 ? r.taps.concat([s0.hex]) : r.taps).concat([here.hex]);
+        const later = !r.seq.some((x) => x.hex === here.hex) && E.alive(st).some((t) => t.team !== sel.team && !taps.includes(t.hex) && (() => { const pl = E.breakawayPlan(st, sel, taps, t); return !pl.why && !pl.removed; })());
+        if (later) { setRideSeq(r, r.seq.concat([{ hex: here.hex, uid: here.uid, way: true }])); return open(null); }
+      }
       if (!p) { GGApp.reasonPill(why.text || "Not a strike it can reach"); return true; }
       if (r.strike !== here.uid) setRideSeq(r, r.seq.concat([{ hex: here.hex, uid: here.uid }]));   // the strike before it is now ridden over
       return open(here.uid);
@@ -150,7 +165,7 @@
     // F012-2 (Laws 6.17): the range shrinks after each tap. Shade where the next tap can reach from the last tapped hex
     // (the strike counts as one: tapping another enemy rides over it), the engine's own count (breakawayReach).
     for (const h of breakReach(st, sel, r)) { const [x, y] = pos(h); out += `<polygon class="reach" data-hex="${h}" points="${hexPts(x, y, R - 2)}" fill="${gold}" fill-opacity="0.12" stroke="none" pointer-events="none"/>`; }
-    if (!r.taps.length && !r.strike) keyNote("breakaway", `Breakaway: tap enemies to ride over (Light or Heavy foot units, not next to a live spear), the last one is the strike; tap an empty hex to ride through it.`);
+    if (!r.taps.length && !r.strike) keyNote("breakaway", st.rs.switches.breakawayWeave ? "Breakaway: tap enemies to hit on the way, by riding over them or from the side; the last one is the strike; tap an empty hex to ride through it." : `Breakaway: tap enemies to ride over (Light or Heavy foot units, not next to a live spear), the last one is the strike; tap an empty hex to ride through it.`);
     else keyNote("breakaway", `Breakaway: the shaded hexes are where the next tap can reach with the Stamina, cap and Command left (the strike's cost kept back).`);
     if (chosen) tackle(chosen);
     return out;

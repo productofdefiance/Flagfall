@@ -309,6 +309,15 @@
   BRAIN_16.note = "Brain 15 that, where the rules let an Evade wait (v3.14), lets its Light units attack, give Support to the attacks that follow, and step away before the turn ends (Brain 14's Evade holding).";
   BRAIN_16.model.holdEvade = 1;
 
+  /* Brain 17 (Brief 060, Breakaway weave): Brain 16 (the default when the build started) plus one setting, cav.weaveTaps,
+     read only on rule sets with the weave (v3.15). 1: Breakaway's tap candidates are every enemy in reach of any type
+     (an enemy hit from the side needs the rider only next to it), nearest first, at most 3 as before. 0: Brain 16's
+     candidates (Ranged or Light foot units only), so it plays Brain 16 game for game on every preset. */
+  const BRAIN_17 = JSON.parse(JSON.stringify(BRAIN_16));
+  BRAIN_17.id = "brain17"; BRAIN_17.name = "Brain 17 (Breakaway weave)";
+  BRAIN_17.note = "Brain 16 that, where Breakaway hits every enemy it passes (v3.15), plans its Breakaways through any enemy in reach, riders and spears included.";
+  BRAIN_17.cav.weaveTaps = 1;
+
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],
     keeperBase: ["Flagkeeper bonus", "Extra value of the Flagkeeper, on either side."],
@@ -408,6 +417,7 @@
     "cav.warmFromRide": ["Warm-up from the ride", "How much a rider's warm-up is worth from the best ride it could make next turn (from where it stands and its best few move hexes) rather than from the guess above: 0 = the guess alone, 1 = the ride alone (no ride next turn, no worth)."],
     "cav.pursuitSetup": ["Pursuit set-up", "A braced Light Cavalry with its Pursuit ready is worth this times Pursuit's damage and the Stamina it takes, for each enemy next to it that could step away from it (that enemy must choose: take the Pursuit or stay). 0 = off."],
     "cav.riderCaution": ["Lone rider caution", "The hits a rider could take next turn count this many times when it ends its turn with no friend next to it and no kill this turn. 1 = as any unit."],
+    "cav.weaveTaps": ["Weave taps (1 on, 0 off)", "On rule sets where Breakaway hits every enemy it passes: 1 plans Breakaways through any enemy in reach, of any type. 0: only through Ranged or Light foot units, as before."],
     "cav.lastFoot": ["Last foot unit", "Its last foot unit counts as that unit plus the flag it alone can hold (the enemy's too)."],
     "plan5.workCap": ["Work cap", "The most positions it may weigh up in one turn, counting every plan of that turn. When a turn would need more, it searches narrower (fewer choices per unit, then fewer plans) and stops planning again once the cap is spent; every unit still acts. 0 means no cap. It counts work, not seconds, so every device plays the same move."]
   };
@@ -415,6 +425,6 @@
   // The brain a new match gives the computer side, and the one the release run plays against itself (Brief 031,
   // amendment 6, H4: moved here from app.js, so a screen change can't change the release exam).
   const DEFAULT_OPPONENT = "brain16";   // Brief 059 (the confirm passed the rule for the default; was brain15, Brief 051; brain13, Brief 049, F049-1; brain12, Brief 043; brain11, Brief 040)
-  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12, brain13: BRAIN_13, brain14: BRAIN_14, brain15: BRAIN_15, brain16: BRAIN_16 }, BRAIN_LABELS: LABELS };
+  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12, brain13: BRAIN_13, brain14: BRAIN_14, brain15: BRAIN_15, brain16: BRAIN_16, brain17: BRAIN_17 }, BRAIN_LABELS: LABELS };
   if (typeof module !== "undefined") module.exports = api; else root.GGBrain = api;
 })(this);

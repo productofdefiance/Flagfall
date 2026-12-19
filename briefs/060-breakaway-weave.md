@@ -86,24 +86,27 @@ Stage A, screens (200 games a line, day): the bot proof above; Brain 17 against 
 ## The Editor's hands-on check
 Play 13v13 with the Cavalry-only squad against the computer on v3.15. Tap a Heavy Cavalry, then a Light Cavalry, then a third unit with a Breakaway: does the route go round them as you expect, and does the preview show who gets hit, and from where, before you confirm? Try one braced spear: it should still stop you, with the red set spear badge on the spearman before you confirm. Tap a braced unit first: does its Parry or Trample show, and go once you tap another?
 
-## Report back
-- The Breakaway table per lineup and format, v3.14 base brain beside v3.15 Brain 17, same seeds.
-- Measurement 3 and the lineup screen, both rule sets.
-- Bot speed (median positions on the same positions; slowest 13v13 side-turn).
-- The settings review (Brain 17): `cav.weaveTaps`, `cav.breakGuess`.
-
----
-
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code. Branch `claude/zealous-davinci-lx7ybr`, started from `brief/060-breakaway-weave` with `main` merged in (051 and 059 merged).*
 
 - **What's in:**
+  - Rule set **v3.15** = v3.14 + `breakawayWeave` (the newest preset, so the new-game default; `test_current.js` updated). Every number kept.
+  - Engine: `weavePlan` / `weaveReach` / `weaveHook` (only read under the switch; v3.11 to v3.14 run the old code untouched). Any enemy off a flag may be tapped; each one before the strike is hit on the way, ridden over (Vault as a move, counted from the last empty hex) or from the side (an empty hex the route rides into, next to it, never the start hex as it starts). One hex, one hit; none from the landing. Hits in tap order along the route. A waypoint tapped right after an enemy and next to it is the hex its hit comes from. Route by 2.11, then on one route the earliest hit (F060-3). No unit tapped in the Breakaway reacts or Pursues during the ride (F060-2); an untapped braced Light Cavalry beside the route Pursues as on any move. The strike, Evade, spear stop, tackle and cap as today.
+  - Board: the first hint, the key's line, "already hit on the way", "No hex left to hit … from", the log's "hits X from the side (hex, from hex)"; the aim feeds every hit on the way (ridden over or from the side) into `GGFx.breakawayAim`; a hit from the side gets its gold lance and its disc moves top left when the lance comes from the right; the animation plays a side hit when the rider reaches its hex, with its lance; the strike's row shows Trample as well as Parry (every rule set); Undo of a Breakaway tap reopens the previous strike's sheet (Parry or Trample back); the set spear badge for Charge and Breakaway on every rule set (from the ride's own events).
+  - Ability line for v3.15 (older presets keep theirs). The primer reads it from `abilities.js` (no copy).
+  - **Brain 17** = Brain 16 + `cav.weaveTaps` 1 (tap pool: every enemy in reach, any type, nearest first, at most 3). At 0, or on any rule set without the weave, it plays Brain 16 game for game. Not the default yet (Stage A pending).
+  - Lab: `cavalry` measure gains `break_pass`, `break_pass_ca`, `break_three` and `break_ca_firings` per side (added after every old column).
+  - Stage A job orders in `studies/queue/`: `weave-proof-screen` (the bot proof, 20 lines × 200), `weave-h2h-screen` (Brain 17 and its `breakGuess` 1.5 / 2.5 / 3 against Brain 16, 400 a line), `weave-bar-screen` (the bar, Brains 16 and 17 and the `breakGuess` values, 400 a line), `weave-lineups-screen` (Measurement 3 and #143's lineup screen on v3.14 Brain 15 and v3.15 Brain 17, plus 5v5 / 7v7 identity hashes).
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Primer (lessons added or changed, or none):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - `break_ca_firings` column: the bot-minimum bar is counted per firing; the three named columns count hits.
+  - The board takes a tap on an enemy that can't be the strike yet as a hit on the way (v3.15 only), so every ride the engine accepts can be built from taps (the fuzz check found 2 of 4,530 it couldn't; F060-4).
+  - Fixed a stale cache in the board's Breakaway previews (keyed without the match, so a new match with the same taps could show the old previews).
+  - `breakawayPlan` takes an optional 5th argument (`relaxOneHex` for the board's refusal words, `full` for the fuzz check's route-rule comparison); no caller passes it in play.
+- **Checks run and results (paste regression hashes):** pending: see the next update of this Report.
+- **Baseline table (rule changes only):** pending Stage A (`weave-proof-screen`).
+- **Bot minimum (met / not met, with numbers):** pending Stage A. Session check (not a lab result): one 13v13 Brain 17 mirror on v3.15 fired 2 Breakaways for 6 hits, 4 of them from the side; the same deal on v3.14 with Brain 16, 2 for 3.
+- **Primer (lessons added or changed, or none):** none (5v5 and 7v7, foot only). Checked: no primer screen copies Breakaway's line; the `{special:LC}` token reads `abilities.js`.
+- **Settings review (brain builds only):** pending Stage A (`cav.weaveTaps` 0 vs 1; `cav.breakGuess` 1.5, 2, 2.5, 3).
+- **Known gaps:** none yet beyond the four ASKs.
+- **Flags closed / opened:** none closed. Opened in `flags/060.md`: F060-1 to F060-4 (ASK).
+- **Pull request:** pending.

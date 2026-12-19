@@ -43,6 +43,9 @@ for (const base of sets) if (mounted(base) && DEFAULT_BRAINS.brain15) for (const
 // Brief 059: and for Brain 16 (new lines; none above move).
 for (const base of sets) if (mounted(base) && DEFAULT_BRAINS.brain16) for (const size of [9, 13])
   if (base.lineups && base.lineups[size]) runs.push({ base, label: `${base.id} ${size}v${size} brain16`, pick: () => "brain16", sizes: [size], games: 3 });
+// Brief 060: and for Brain 17 (new lines; none above move).
+for (const base of sets) if (mounted(base) && DEFAULT_BRAINS.brain17) for (const size of [9, 13])
+  if (base.lineups && base.lineups[size]) runs.push({ base, label: `${base.id} ${size}v${size} brain17`, pick: () => "brain17", sizes: [size], games: 3 });
 for (const { base, label, pick, sizes, games: own } of runs) {
   const h = crypto.createHash("sha256"); let ends = {};
   for (let g = 0; g < (own || games); g++) {

@@ -244,11 +244,19 @@
     return out;
   }
   /** Breakaway, aiming (frame 27): the route dashed in gold to a dashed gold end hex, a gold ring and count disc on
-      each enemy ridden over, the red ring on the final target, the gold lance from the end hex to it. */
-  function breakawayAim(route, over, target, hexR) {
+      each enemy hit on the way, the red ring on the final target, the gold lance from the end hex to it.
+      Brief 060 (Approved UI v15): `from`, parallel to `over`, the point a unit hit from the side is hit from (null when
+      ridden over): it gets the same short gold lance as the strike, and its disc moves to the top left when that lance
+      comes in from the right, so a lance never covers a number. */
+  function breakawayAim(route, over, target, hexR, from) {
     let out = dashed(route, GOLD, 2.6, "7 5"), end = route[route.length - 1];
     out += hexOutline(end, (hexR || 30) - 3, GOLD, "5 3");
-    over.forEach((c, i) => { out += ring(c, 24.6, GOLD, 3) + disc(add(c, [16, -16]), i + 1); });
+    over.forEach((c, i) => {
+      const f = from && from[i];
+      out += ring(c, 24.6, GOLD, 3);
+      if (f) out += lance(f, c, GOLD, 1, true);
+      out += disc(add(c, [f && f[0] > c[0] + 0.5 ? -16 : 16, -16]), i + 1);
+    });
     out += ring(target, 24.6, RED, 4.5) + lance(end, target, GOLD, 1, true);
     return out;
   }
@@ -336,7 +344,10 @@
         play.marks.push({ uid: u.uid, t0: 0, t1: per * n, dir: sub(pts[n], pts[0]) });
         for (const o of ev.ride.overHits || []) {   // ridden over: hit as the rider reaches the unit's hex
           const x = tg.find((y) => y.uid === o.uid); if (!x) continue;
-          const i = rideHexes.indexOf(x.from), t = at(i > 0 ? i : rideHexes.indexOf(o.from) + 1);
+          // Brief 060 (v3.15): hit from the side, as the rider reaches the hex the hit comes from (o.at on the route),
+          // with the hit's own short gold lance from that hex to the unit.
+          const i = rideHexes.indexOf(x.from), t = o.side && o.at ? at(o.at) : at(i > 0 ? i : rideHexes.indexOf(o.from) + 1);
+          if (o.side) play.strikes.push({ shape: "lance", from: pos(o.from), to: pos(x.from), gold: true, t: Math.max(0, t - T.strike / 2), dur: T.strike / 2 });
           const out = x.removed;
           play.hits.push({ uid: x.uid, at: pos(x.from), text: floatText(capTo(x.dmg, leftOf(ev, x)), out, fmt), kind: out ? "kill" : "special", gold: true, icon: out ? null : "special", t });
           hpStep(x, t, out ? 0 : x.hpAfter); if (out) killAt(x, t);

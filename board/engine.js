@@ -282,11 +282,12 @@
       (any step: a move, a hex ridden over, a swap, an Evade, a ride, taking a hex). The first enemy each turn to leave
       contact is Pursued once: 20% of the LC's Strength, flat, not reduced; next turn 1 Stamina down. The fort: a step onto
       or off its own flag never triggers it. Returns the log text ("" if nothing). */
-  function pursuitCheck(st, u, prev, next, events) {
+  function pursuitCheck(st, u, prev, next, events, exempt) {
     if (!sw(st, "cavalry") || u.hp <= 0 || u.pursuedTurn || !prev || prev === next) return "";
     const G = fieldOf(st);
     if (sw(st, "fort") && sw(st, "flagHolder") && (prev === G.FLAG[u.team] || next === G.FLAG[u.team])) return "";   // 4.5
-    const lcs = reactOrder(st, alive(st).filter((e) => e.team !== u.team && e.braced && card(st, e).brace === "pursuit" && !e.pursuitUsed && G.dist(e.hex, prev) === 1 && G.dist(e.hex, next) !== 1));
+    // v3.15 (breakawayWeave, 1.12, 6.12): `exempt`, the units a Breakaway hits on the way, never Pursue during that ride.
+    const lcs = reactOrder(st, alive(st).filter((e) => e.team !== u.team && e.braced && card(st, e).brace === "pursuit" && !e.pursuitUsed && G.dist(e.hex, prev) === 1 && G.dist(e.hex, next) !== 1 && !(exempt && exempt.has(e.uid))));
     if (!lcs.length) return "";
     const e = lcs[0], g = st.rs.game, amount = half(card(st, e).str * (g.pursuitDamagePct || 0) / 100);
     e.pursuitUsed = true; u.pursuedTurn = true;
@@ -535,7 +536,7 @@
       u.hex = h; m = nm; walked.push(h);
       if (over) vaulted.push(h);
       if (u.hp > 0 && !over) { const sp = spikeCheck(st, u, h, prev, events); spear += sp; if (rider && sp && u.speared) { stopped = true; events.push({ type: "stop", hex: h, by: u.speared, why: "spear" }); } }
-      if (u.hp > 0) spear += pursuitCheck(st, u, prev, h, events);   // v3.11: the spear first, then Pursuit (3.13)
+      if (u.hp > 0) spear += pursuitCheck(st, u, prev, h, events, opt && opt.noPursuit);   // v3.11: the spear first, then Pursuit (3.13)
       if (stopMode(m)) events.push({ type: "mark", hex: h, by: markerOf(st, u, h) });
       if (opt && opt.onStep && u.hp > 0) spear += opt.onStep(st, u, prev, h, over) || "";   // v3.11: Breakaway's hits as it passes
       if (u.hp <= 0 || stopMode(m) || stopped) break;
@@ -1388,7 +1389,7 @@
         const headOn = k > 0 && G.hexBehind(prev, su.hex) === t.hex;
         return { target: t.uid, headOn, mult: 1 + (g.chargePerHex || 0) * k + (headOn ? g.chargeHeadOn || 0 : 0) };
       }) : [];
-      out.push({ from: su.hex, hexes: k, path: [u.hex].concat(path), prev, stop, removed: su.hp <= 0, cost: r.cost, tackle: !!r.tackle, targets, why: targets.length ? null : noStrikeWhy(s, su) });
+      out.push({ from: su.hex, hexes: k, path: [u.hex].concat(path), prev, stop, removed: su.hp <= 0, cost: r.cost, tackle: !!r.tackle, targets, why: targets.length ? null : noStrikeWhy(s, su), events: r.events });   // events: Brief 060 (the set spear badge)
     };
     add(0, [], null, rideScratch(st, u, [], u.hex));
     if (u.speared) return out;   // stopped by a set spear: a standing Charge only
@@ -1438,6 +1439,7 @@
   function breakawayReach(st, u, taps) {
     const G = fieldOf(st), g = st.rs.game, c = card(st, u), max = g.breakawayMaxTargets || 3;
     taps = taps || [];
+    if (sw(st, "breakawayWeave")) return weaveReach(st, u, taps);   // v3.15 (Brief 060)
     if (u.speared || !u.hex) return [];
     const V = vaultMap(st, u), n = taps.length;
     let overN = 0;
@@ -1476,10 +1478,11 @@
     }
     return [...out];
   }
-  function breakawayPlan(st, u, taps, t) {
+  function breakawayPlan(st, u, taps, t, opt) {
     const G = fieldOf(st), g = st.rs.game, c = card(st, u), max = g.breakawayMaxTargets || 3;
     taps = taps || [];
     if (!Array.isArray(taps)) return { why: "Taps must be a list of hexes" };
+    if (sw(st, "breakawayWeave")) return weavePlan(st, u, taps, t, opt);   // v3.15 (Brief 060): the weave
     if (!t || t.hp <= 0 || t.team === u.team) return { why: "No such target" };
     if (G.onFlag(t.hex)) return { why: "Never a flag holder" };
     const V = vaultMap(st, u), over = [], overHexes = new Set();
@@ -1572,6 +1575,223 @@
     }
     return { why: `No hex next to ${t.id} where it can land` };
   }
+  // ---------- The Breakaway weave (v3.15, Brief 060, Game Laws 6.17 Breakaway row with 1.12 and 6.12; switch breakawayWeave) ----------
+  /* Any enemy not on a flag hex may be tapped, of any type. Each enemy tapped before the strike is hit on the way: ridden
+     over (its hex on the path; Vault as a move: a Melee or Ranged unit not in a live spear's ring), the hit counted from
+     the last empty hex before it, as v3.14 counts it; or from the side, from an empty hex the path rides into (never the
+     start hex as it starts) next to it. One hex, one hit: no two hits on the way come from the same hex, and none from the
+     landing (Brief 060 item 3); two units ridden over in a row share their hex (6.14 as a move vaults them; F060-1). Hits
+     come in tap order along the path. A waypoint next to an enemy, tapped right after it, is the hex its hit comes from.
+     The route: cheapest (Stamina, cap, Command), then fewer dangers, then the default direction (2.11); then, on one path,
+     each hit as early as it can come. No unit hit on the way reacts during the ride (no parry, Trample or Pursuit). */
+  /** The taps checked and read: { enemies: [{ i, e }], forced: { tap index: hex }, why }. */
+  function weaveTaps(st, u, taps, t) {
+    const G = fieldOf(st), max = st.rs.game.breakawayMaxTargets || 3, V = vaultMap(st, u), seen = new Set(), enemies = [];
+    for (let i = 0; i < taps.length; i++) {
+      const h = taps[i];
+      if (!G.CELLSET.has(h)) return { why: `${h} is not on the field` };
+      if (h === t.hex) return { why: `${t.id} is the strike: it can't be hit on the way too` };
+      const e = alive(st).find((x) => x.hex === h && x !== u);
+      if (e && e.team !== u.team) {
+        if (seen.has(h)) return { why: `${e.id} is already tapped: each enemy is hit once` };
+        if (G.onFlag(h)) return { why: "Never a flag holder" };
+        seen.add(h); enemies.push({ i, e });
+      } else if (e || !V.stand(h)) return { why: `${h} can't be tapped: tap enemies and empty hexes` };
+    }
+    if (enemies.length > max - 1) return { why: `At most ${max - 1} hit on the way, plus the strike` };
+    const forced = {};   // an enemy tap followed by a waypoint next to it: its hit comes from that waypoint
+    for (const { i, e } of enemies) if (i + 1 < taps.length && V.stand(taps[i + 1]) && G.dist(taps[i + 1], e.hex) === 1) forced[i] = taps[i + 1];
+    return { enemies, forced, V };
+  }
+  /** The weave's search, shared by the plan and the reach. State: [hex, tap index, last empty hex, hit hexes so far
+      ("h" from the side, "h*" ridden over), terminal]. `next(state, nx)` lists the states one step onto nx, each with the
+      hit it takes there ({ tap, over, from }) or none. */
+  function weaveStepper(st, u, taps, opt) {
+    const G = fieldOf(st), V = opt.V, n = taps.length, forced = opt.forced, spears = u.spearTaken ? [] : liveSpears(st, u);
+    const arrives = (h, nx) => spears.some((e) => G.dist(e.hex, nx) === 1 && G.dist(e.hex, h) !== 1);
+    const enemyAt = (h) => { const x = V.occ.get(h); return x && x.team !== u.team ? x : null; };
+    const isEnemyTap = (i) => i < n && !!enemyAt(taps[i]);
+    // One hex, one hit: a hit from `from` clashes with an earlier one from the same hex unless both are ridden over.
+    const clash = opt.relax ? () => false : (used, from, over) => used.some((x) => x.from === from && !(x.over && over));
+    return function next(s, nx) {
+      const [h, i, lastEmpty, used] = s, out = [], en = enemyAt(nx);
+      if (en) {
+        if (isEnemyTap(i) && taps[i] === nx && V.over(nx) && forced[i] === undefined && !clash(used, lastEmpty, true))
+          out.push({ s: [nx, i + 1, lastEmpty, used.concat([{ from: lastEmpty, over: true }]), false], hit: { tap: i, over: true, from: lastEmpty } });
+        return out;
+      }
+      if (V.over(nx)) { out.push({ s: [nx, i, lastEmpty, used, false], hit: null }); return out; }   // a friend: vaulted freely
+      if (!V.stand(nx)) return out;
+      const term = arrives(h, nx);
+      let ni = i;
+      if (ni < n && taps[ni] === nx) ni++;   // a waypoint reached
+      out.push({ s: [nx, ni, nx, used, term], hit: null });
+      // From the side: the next tap is an enemy next to nx (never on a hex that ends the ride: that is the landing).
+      if (!term && isEnemyTap(ni) && G.dist(enemyAt(taps[ni]).hex, nx) === 1 && (forced[ni] === undefined || forced[ni] === nx) && !clash(used, nx, false)) {
+        let nj = ni + 1;
+        if (forced[ni] === nx) nj++;   // the waypoint that chose this hex
+        out.unshift({ s: [nx, nj, nx, used.concat([{ from: nx, over: false }]), false], hit: { tap: ni, over: false, from: nx } });   // the hit taken now first: on one path, the earliest hit wins
+      }
+      return out;
+    };
+  }
+  const weaveKey = (s) => `${s[0]}|${s[1]}|${s[2]}|${s[3].map((x) => x.from + (x.over ? "*" : "")).join(",")}|${s[4] ? 1 : 0}`;
+  /** Breakaway's hits as it passes, under the weave: `plan` lists each hit on the way with the path index it comes at
+      ({ uid, at, over, from }). Ridden over: counted with the rider on `from`, the last empty hex before it; from the side:
+      on the hex it stands on. No dice; no reaction. Returns the hook walkPath calls at each hex. */
+  function weaveHook(st, u, plan, hits) {
+    let k = 0;
+    return (s, su, prev, h, over) => {
+      k++;
+      const p = plan.find((x) => x.at === k);
+      if (!p) return "";
+      const x = unitByUid(s, p.uid);
+      if (!x || x.hp <= 0) return "";
+      const here = su.hex; su.hex = p.from;
+      const hit = specialHit(s, su, x, specNums(s, "breakaway").mult || 1, { reach: false, why: p.over ? `ridden over, counted from ${p.from}` : `from the side, from ${p.from}` });
+      su.hex = here;
+      hurt(s, x, hit.dmg);
+      hit.from = p.from; hit.side = !p.over; hit.at = k; hits.push(hit);
+      const tail = `${hit.parts.join(", ")} = ${fmt(hit.value)}; no dice${hit.dodge ? `, Dodge ${hit.dodge}%` : ""}; ×${fmt(hit.mult)} → ${fmt(hit.dmg)} damage; ${x.id} HP ${fmt(Math.max(x.hp, 0))}` + (x.hp <= 0 ? ` — ${x.id} REMOVED` : "");
+      return p.over ? `; rides over ${x.id} (${x.hex}): ${tail}` : `; hits ${x.id} from the side (${x.hex}, from ${p.from}): ${tail}`;
+    };
+  }
+  /** breakawayPlan under the weave: the same answer shape, plus `side` (uids hit from the side), `hitPlan` (each hit on
+      the way: { uid, at, over, from }) and `over` listing every unit hit on the way in tap order. */
+  function weavePlan(st, u, taps, t, opt) {
+    const G = fieldOf(st), g = st.rs.game, c = card(st, u);
+    if (!t || t.hp <= 0 || t.team === u.team) return { why: "No such target" };
+    if (G.onFlag(t.hex)) return { why: "Never a flag holder" };
+    const tp = weaveTaps(st, u, taps, t);
+    if (tp.why) return tp;
+    if (u.speared && taps.length) return { why: `${u.id} was stopped by a set spear: it may only strike from where it stands` };
+    // No unit tapped in this Breakaway Pursues during the ride, the strike's target included (1.12, 6.12; F060-2): the
+    // strike's own reactions (parry, Trample) and a Pursuit on the rider's Evade after it stay as today.
+    const V = tp.V, n = taps.length, over = tp.enemies.map((x) => x.e.uid), exempt = new Set(over.concat([t.uid]));
+    const budget = Math.min(u.stam, st.cmd) - g.attackCost, capLeft = capOf(st, u) - u.moved;
+    const maxSteps = u.speared ? 0 : Math.max(0, Math.min(capLeft, Math.floor(budget / c.hexCost + EPS)));
+    const landing = new Set(G.NBRS[t.hex].filter((h) => V.stand(h)));
+    // opt.relaxOneHex (the board, to word a refusal): the same search without the one-hex rule.
+    const relax = !!(opt && opt.relaxOneHex);
+    const next = weaveStepper(st, u, taps, { V, forced: tp.forced, relax });
+    const lands = (s) => s[1] === n && landing.has(s[0]) && (relax || !s[3].some((x) => x.from === s[0]));   // no hit on the way from the landing
+    // Fewest steps to each landing (breadth first over the search's states).
+    const best = {}, s0 = [u.hex, 0, u.hex, [], false], q = [[s0, 0]], seen = new Set([weaveKey(s0)]);
+    while (q.length) {
+      const [s, d] = q.shift();
+      if (d > 0 && lands(s) && best[s[0]] === undefined) best[s[0]] = d;
+      if (s[4] || d >= maxSteps) continue;
+      for (const nx of G.NBRS[s[0]]) for (const o of next(s, nx)) {
+        const key = weaveKey(o.s);
+        if (seen.has(key)) continue;
+        seen.add(key); q.push([o.s, d + 1]);
+      }
+    }
+    if (u.hex && landing.size === 0 && G.dist(u.hex, t.hex) !== 1) return { why: `No hex next to ${t.id} where it can land` };
+    const tiers = Object.keys(best).map((L) => {
+      const tk = tackleApplies(st, u, u.hex, L), cost = best[L] * c.hexCost + (tk ? tackleCostFor(st, u) : 0), hexes = best[L] + (tk ? tackleHexes(st) : 0);
+      return { L, steps: best[L], cost, hexes, tk };
+    }).filter((x) => x.cost <= budget + EPS && x.hexes <= capLeft).sort((a, b) => (a.cost - b.cost) || (a.hexes - b.hexes));
+    if (G.dist(u.hex, t.hex) === 1 && !taps.length && !tiers.some((x) => x.L === u.hex)) tiers.unshift({ L: u.hex, steps: 0, cost: 0, hexes: 0, tk: false });
+    if (!tiers.length) return { why: `${t.id} is out of reach with the strike kept back` };
+    // A lower bound on the steps left: an enemy tap may be passed one hex short of it (from the side).
+    const lb = (h, i, L) => {
+      let d = 0, at = h, slackAt = 0;
+      for (let j = i; j < n; j++) { const en = V.occ.has(taps[j]) ? 1 : 0; d += Math.max(0, G.dist(at, taps[j]) - slackAt - en); at = taps[j]; slackAt = en; }
+      return d + Math.max(0, G.dist(at, L) - slackAt);
+    };
+    const pathsTo = (L, S) => {
+      const out = [], path = [u.hex], hits = [];
+      (function dfs(s, r) {
+        if (r === 0) { if (lands(s) && s[0] === L) out.push({ path: path.slice(), hits: hits.slice() }); return; }
+        if (s[4] || lb(s[0], s[1], L) > r) return;
+        for (const nx of G.NBRS[s[0]]) for (const o of next(s, nx)) {
+          path.push(nx); if (o.hit) hits.push({ uid: V.occ.get(taps[o.hit.tap]).uid, at: path.length - 1, over: o.hit.over, from: o.hit.from });
+          dfs(o.s, r - 1);
+          path.pop(); if (o.hit) hits.pop();
+        }
+      })(s0, S);
+      return out;
+    };
+    const quiet = slips(st, u) && !liveSpears(st, u).length && !alive(st).some((e) => e.team !== u.team && e.braced && card(st, e).brace === "pursuit" && !e.pursuitUsed && !exempt.has(e.uid));
+    const tryOne = (x, w) => {
+      const rideHits = [];
+      const scr = rideScratch(st, u, w.path.slice(1), x.L, { onStep: weaveHook(st, u, w.hits, rideHits), noPursuit: exempt });
+      if (!scr || (scr.su.hp > 0 && scr.r.end !== x.L)) return null;
+      if (scr.su.hp > 0 && scr.su.speared && scr.su.speared !== t.uid) return null;   // a spear would leave only another target
+      if (scr.su.hp > 0 && !keepsStrike(scr.s, scr.su)) return null;
+      return { path: w.path, landing: x.L, steps: x.steps, cost: scr.r.cost, tackle: !!scr.r.tackle, events: scr.r.events, removed: scr.su.hp <= 0, s: scr.s, su: scr.su, rideHits,
+        over: over.slice(), side: w.hits.filter((h) => !h.over).map((h) => h.uid), hitPlan: w.hits.map((h) => Object.assign({}, h)), noPursuit: [...exempt] };
+    };
+    let i0 = 0;
+    while (i0 < tiers.length) {
+      const tier = tiers.filter((x) => x.cost === tiers[i0].cost && x.hexes === tiers[i0].hexes);
+      i0 += tier.length;
+      const ws = [];
+      for (const x of tier) {
+        if (x.steps === 0) { ws.push({ x, w: { path: [u.hex], hits: [] } }); continue; }
+        for (const w of pathsTo(x.L, x.steps)) ws.push({ x, w });
+      }
+      const order = (a, b) => dirCompare(st, u, a.w.path.slice(1), b.w.path.slice(1));
+      if (quiet && !(opt && opt.full)) {   // no danger anywhere on the way: rule 4 (then the earliest hits) alone decides, so walk only until one works (opt.full: rank them all, for the fuzz check)
+        ws.forEach((y, k) => (y.k = k));
+        ws.sort((a, b) => order(a, b) || (a.k - b.k));
+        for (const y of ws) { const r = tryOne(y.x, y.w); if (r) return r; }
+        continue;
+      }
+      const cands = [];
+      for (const y of ws) { const r = tryOne(y.x, y.w); if (r) cands.push(r); }
+      if (!cands.length) continue;
+      const dangers = (r) => r.events.filter((e) => e.type === "mark" || e.type === "spear" || e.type === "pursuit").length;
+      cands.sort((a, b) => (dangers(a) - dangers(b)) || dirCompare(st, u, a.path.slice(1), b.path.slice(1)));
+      return cands[0];
+    }
+    return { why: `No hex next to ${t.id} where it can land` };
+  }
+  /** breakawayReach under the weave: the empty hexes the next tap could stand on after `taps`, and the enemies (any type,
+      not on a flag, not tapped) it could still hit on the way: ridden over, or from an empty hex it reaches next to them.
+      Display only. */
+  function weaveReach(st, u, taps) {
+    const G = fieldOf(st), g = st.rs.game, c = card(st, u), max = g.breakawayMaxTargets || 3;
+    if (u.speared || !u.hex) return [];
+    const V = vaultMap(st, u), n = taps.length, tapped = new Set(taps);
+    let enemiesN = 0;
+    for (const h of taps) {
+      const e = V.occ.get(h);
+      if (e && e.team !== u.team) { if (G.onFlag(h)) return []; enemiesN++; }
+      else if (e || !V.stand(h)) return [];
+    }
+    const tp = weaveTaps(st, u, taps, { hex: null, id: "" });
+    if (tp.why) return [];
+    const budget = Math.min(u.stam, st.cmd) - g.attackCost, capLeft = capOf(st, u) - u.moved;
+    const maxSteps = Math.max(0, Math.min(capLeft, Math.floor(budget / c.hexCost + EPS)));
+    const fits = (h, d) => {
+      const tk = tackleApplies(st, u, u.hex, h);
+      return d * c.hexCost + (tk ? tackleCostFor(st, u) : 0) <= budget + EPS && d + (tk ? tackleHexes(st) : 0) <= capLeft;
+    };
+    const next = weaveStepper(st, u, taps, { V, forced: tp.forced });
+    const out = new Set(), s0 = [u.hex, 0, u.hex, [], false], q = [[s0, 0]], seen = new Set([weaveKey(s0)]);
+    const more = enemiesN < max - 1;
+    while (q.length) {
+      const [s, d] = q.shift();
+      const [h, i, lastEmpty, used, term] = s;
+      if (i === n && d > 0 && !tapped.has(h) && V.stand(h) && fits(h, d)) {
+        out.add(h);
+        if (more && !term && !used.some((x) => x.from === h)) for (const nb of G.NBRS[h]) { const e = V.occ.get(nb); if (e && e.team !== u.team && !tapped.has(nb) && !G.onFlag(nb)) out.add(nb); }
+      }
+      if (term || d >= maxSteps) continue;
+      for (const nx of G.NBRS[h]) {
+        const e = V.occ.get(nx);
+        if (i === n && more && e && e.team !== u.team && !tapped.has(nx) && V.over(nx) && fits(nx, d + 1) && !used.some((x) => x.from === lastEmpty && !x.over)) out.add(nx);
+        for (const o of next(s, nx)) {
+          const key = weaveKey(o.s);
+          if (seen.has(key)) continue;
+          seen.add(key); q.push([o.s, d + 1]);
+        }
+      }
+    }
+    return [...out];
+  }
   /** The strike that ends a ride, on `st` with `u` where the ride ended (§9, §10): ×mult on the normal hit, no dice; the
       aimed unit may react (parry, Trample: 1.12); a kill takes the hex (3.6); Light Cavalry may Evade after a strike that
       leaves its target standing (6.5). Returns the log text. */
@@ -1641,8 +1861,11 @@
       mult = specNums(st, "breakaway").mult || 1;
       u.sp = "used";
       const rideHits = [];
-      const w = plan.steps ? walkPath(st, u, plan.path.slice(1), plan.landing, { ride: true, onStep: breakawayHook(st, u, new Set(plan.over.map((x) => unitByUid(st, x).hex)), rideHits) }) : null;
-      ride = { kind, path: plan.path.slice(), taps: taps.slice(), landing: plan.landing, over: plan.over.slice(), overHits: rideHits.map((h) => ({ uid: h.uid, dmg: h.dmg, from: h.from })), tackle: plan.tackle };
+      const weave = sw(st, "breakawayWeave");   // v3.15 (Brief 060): hits on the way from the plan, none of them reacting
+      const hook = weave ? weaveHook(st, u, plan.hitPlan, rideHits) : breakawayHook(st, u, new Set(plan.over.map((x) => unitByUid(st, x).hex)), rideHits);
+      const w = plan.steps ? walkPath(st, u, plan.path.slice(1), plan.landing, Object.assign({ ride: true, onStep: hook }, weave ? { noPursuit: new Set(plan.noPursuit) } : {})) : null;
+      ride = { kind, path: plan.path.slice(), taps: taps.slice(), landing: plan.landing, over: plan.over.slice(), overHits: rideHits.map((h) => (weave ? { uid: h.uid, dmg: h.dmg, from: h.from, side: h.side, at: h.at } : { uid: h.uid, dmg: h.dmg, from: h.from })), tackle: plan.tackle };
+      if (weave) ride.side = plan.side.slice();
       msg = `${u.id} (${src}) fires Breakaway` + (w ? `: rides ${w.msg.slice(u.id.length + 1)}` : " from where it stands");
     }
     note(st, { special: specialName(kind), str: card(st, u).str, ride });
@@ -1665,12 +1888,13 @@
       const r = a && a.ride && a.ride.from === from ? a.ride : chargeRides(st, u).find((x) => x.from === from), tg = r && r.targets.find((x) => x.target === t.uid);
       if (!tg) return null;
       const scr = rideScratch(st, u, r.path.slice(1), from); s = scr.s; su = scr.su; mult = tg.mult;
-      base = { from, hexes: r.hexes, headOn: tg.headOn, path: r.path, stop: r.stop, tackle: r.tackle, cost: r.cost, rideHits: [] };
+      base = { from, hexes: r.hexes, headOn: tg.headOn, path: r.path, stop: r.stop, tackle: r.tackle, cost: r.cost, rideHits: [], events: r.events || [] };
     } else {
       const plan = a && a.plan ? a.plan : breakawayPlan(st, u, (a && a.taps) || [], t);   // a.plan: one the caller already made
       if (plan.why || plan.removed) return null;
       s = plan.s; su = plan.su; mult = specNums(st, "breakaway").mult || 1;
-      base = { taps: ((a && a.taps) || []).slice(), landing: plan.landing, from: plan.landing, path: plan.path, over: plan.over, tackle: plan.tackle, cost: plan.cost, rideHits: plan.rideHits };
+      base = { taps: ((a && a.taps) || []).slice(), landing: plan.landing, from: plan.landing, path: plan.path, over: plan.over, tackle: plan.tackle, cost: plan.cost, rideHits: plan.rideHits, events: plan.events || [] };
+      if (plan.side) { base.side = plan.side.slice(); base.hitPlan = plan.hitPlan; }   // v3.15 (Brief 060): who is hit from the side, and from where
     }
     const st2 = unitByUid(s, t.uid);
     if (!st2 || st2.hp <= 0) return null;
