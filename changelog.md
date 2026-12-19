@@ -6,6 +6,8 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.08.01 | v3.14 | brain15 | v14 | 49 |
+| v4.08.00 | v3.14 | brain15 | v14 | 48 |
 | v4.07.00 | v3.14 | brain15 | v14 | 47 |
 | v4.06.01 | v3.14 | brain13 | v14 | 46 |
 | v4.06.00 | v3.14 | brain13 | v14 | 45 |
@@ -49,6 +51,32 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.08.01 · Build 49 — Brief 058 · Tests that age well (2026-12-19)
+
+The checks stop naming "the current default brain" and "the newest rule set" all over the place. Nothing a player sees changes.
+
+**What the Editor will notice**
+- The next build that adds a rule set or changes the default opponent should touch only one old test, `board/tests/test_current.js` (the tripwire), instead of breaking checks written for other builds.
+
+**Under the hood**
+- New `test_current.js` names the default opponent (Brain 15) and the newest preset (v3.14), and nothing else; its failure says what to update.
+- The other tests check what a brain or a rule set is, by its id: "v3.13 follows v3.12 and no older preset has its switch" in place of "only v3.13 and v3.14 have it"; "the default keeps Brain 11's fort flag" in place of "the default is Brain 11, 12, 13 or 14".
+- Brain 5 to Brain 11 and Brain 15's seeded games and the squad checks now play v3.14 by id instead of "the newest preset", so the same games are played whatever rule set comes next.
+
+## v4.08.00 · Build 48 — Brief 054 · Primer 3 (2026-12-19)
+
+Learn to play, chapter 1 finished: lessons 11 to 13 (Deploy, Real dice, How a match ends) and Your first match, a real 5v5 against the computer.
+
+**What the Editor will notice**
+- Chapter 1 has a second group, **Your first match**, with three lessons. Deploy opens on the real deployment screen: you place a Heavy-only squad yourself (Fill rest is dimmed) and tap Ready. Real dice is the first lesson where the dice roll: the attack bar has no box, and the done sheet says how much damage the roll gave. How a match ends starts on the match's last turn: ending at once is a draw; attacking the unit on the opponent's flag puts damage on the flag and wins at the turn limit.
+- Once lesson 13 is done, the chapter's last row becomes **Your first match**, with Start. Its sheet says what the match will be (5v5, Heavy only, against the computer, which moves first, your squad picked for you); Start match begins a real match at deployment. With the computer first, your own first turn has full Command.
+- That match is an ordinary match in every way: saved, in Matches, with links, rematch and the end-of-match sheet. When it ends, whatever the result, the row shows done, with Replay.
+
+**Under the hood**
+- The lesson runner gained a lesson that starts at deployment, real dice in a lesson, a lesson on the last turn, a unit placed on its own flag, and the goals "deployed", "attacked" and "win"; the check proves each new lesson as the earlier ones.
+- New game's start and its "abandon the match in progress?" question are shared with Your first match, so both start matches the same way.
+- No rule changes: every rule set replays as before.
 
 ## v4.07.00 · Build 47 — Brief 051 · Riding (2026-12-19)
 

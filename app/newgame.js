@@ -299,7 +299,7 @@
     toast("DEFAULT is the only preset for now.");
   }
 
-  Object.assign(GGApp, { liveSummary, buildNote, renderHome, rsIdOf, brainIdOf, sizeLabel, SETTINGS_DEFAULTS,
+  Object.assign(GGApp, { liveSummary, buildNote, renderHome, rsIdOf, brainIdOf, sizeLabel, SETTINGS_DEFAULTS, defaultSetup,
     loadSetup, saveSetup, settingsItems, rememberGame, renderSetup, onSetupInput, onSeg, swapEnds, setupNext,
     renderSettings, renderPrefs, renderPersona, onPersonaInput, stepPersona });
 })();

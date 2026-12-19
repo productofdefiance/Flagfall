@@ -1,4 +1,5 @@
-/* Flagfall Arena — the primer's lesson runner (Brief 046; Brief 053: the opponent's turn, more goals, two-turn lessons).
+/* Flagfall Arena — the primer's lesson runner (Brief 046; Brief 053: the opponent's turn, more goals, two-turn lessons;
+   Brief 054: a lesson that starts at deployment, real dice, the last turn, a unit on its own flag, the win goal).
    No screen code: it builds a lesson as a real match, fills its text from the rule set, plays the opponent's scripted
    turn, checks its goal against the match, and searches whether the goal can be reached. The board
    (board/app/primer.js) and the every-lesson check (board/tests/test_primer.js) both use it, so they can never disagree.
@@ -9,6 +10,10 @@
   const E = node ? require("../engine.js") : root.GGEngine;
   const PRIMER = node ? require("./lessons.js") : root.GGLessons;
   const AB = node ? require("../abilities.js") : root.GGAbilities;   // Brief 053: {special:<code>} reads the shared ability names
+  // Brief 054: the computer's Pick lineup (watch.js) and its default brain, for a lesson's squad. Read when first needed:
+  // on the board they load after this file.
+  const WT = () => (node ? require("../watch.js") : root.GGWatch);
+  const BR = () => (node ? require("../brain.js") : root.GGBrain);
   const EPS = 1e-9;
 
   const foeOf = (t) => (t === "N" ? "S" : "N");
@@ -47,6 +52,8 @@
       case "heavyMoveCap": return cards.HM ? num(cards.HM.cap) : undefined;
       case "supportBonus": return num(g.supportBonus);
       case "attackCost": return num(g.attackCost);
+      case "dice": return rs.switches && rs.switches.dice2d6 ? "two dice" : "a die";   // Brief 054: how the rule set rolls, in words
+      case "deployRings": return num(E.deployRadiusFor(rs, PRIMER.size));   // Brief 054: the format's deploy distance from the flag
       default: return undefined;
     }
   }
@@ -75,10 +82,13 @@
     out.missing = missing;
     return out;
   }
-  /** Runtime text values for a built lesson in match `st`: { hpLeft: the goal unit's HP, as the board shows it }. */
+  /** Runtime text values for a built lesson in match `st`: { hpLeft: the goal unit's HP, as the board shows it;
+      dealt: the damage of the goal unit's first attack, read from the match's own record of it (Brief 054), 0 before it
+      attacks or where the match keeps no record (the search's copies) }. */
   function runtimeText(built, st) {
-    const u = E.unitByUid(st, built.roles[goalUnits(built.lesson.goal)[0]]);
-    return { hpLeft: u ? E.fmt(Math.max(0, u.hp)) : undefined };
+    const uid = built.roles[goalUnits(built.lesson.goal)[0]], u = E.unitByUid(st, uid);
+    const ev = uid && st.events ? st.events.find((e) => e.action === "attack" && e.unit && e.unit.uid === uid && e.targets && e.targets.length) : null;
+    return { hpLeft: u ? E.fmt(Math.max(0, u.hp)) : undefined, dealt: E.fmt(ev ? ev.targets[0].dmg || 0 : 0) };
   }
 
   // ---------- Building a lesson ----------
@@ -104,9 +114,13 @@
       lesson's HP), else from `lesson` and `rs`. opt.noHp: every unit at full HP (the scratch copies the HP rules read).
       opt.emptyOk (must-fail variants only, never the board): the player may have no unit left; the engine would end
       that match at once, so its result is pre-set and it stays in play for the opponent's turn.
+      opt.steady: steady dice even in a `dice: "real"` lesson (the check: its goal never depends on the roll).
+      Brief 054: a lesson with `start: "deploy"` is built by buildDeploy; `dice: "real"` keeps the dice real;
+      `turn: "last"` sets the turn to the format's turn limit; a unit `at: "ownFlag"` stands on its own flag.
       Returns { st, lesson, roles: { role: uid }, marks: { name: [hexes] }, side } or throws with the reason. */
   function build(lesson, rs, opt) {
     opt = opt || {};
+    if (lesson.start === "deploy") return buildDeploy(lesson, rs);
     const side = PRIMER.side, foe = foeOf(side), without = new Set(opt.without || []);
     const units = lesson.setup.units;
     for (const u of units) if (!rs.cards || !rs.cards[u.card]) throw new Error(`unknown class ${u.card}`);
@@ -122,7 +136,7 @@
     const emptyPlayer = !lineups[side].length;
     if (emptyPlayer && !opt.emptyOk) throw new Error("no unit on the player's side");
     if (!lineups[foe].length) throw new Error("no unit on the enemy side");
-    const st = E.newMatch(rs, { first: side, size: PRIMER.size, lineups, names: { N: "North", S: "South" }, steadyDice: true });
+    const st = E.newMatch(rs, { first: side, size: PRIMER.size, lineups, names: { N: "North", S: "South" }, steadyDice: lesson.dice !== "real" || !!opt.steady });
     if (emptyPlayer) st.result = { check: "the player has no unit (a must-fail variant)" };   // the engine never ends it
     const G = E.fieldOf(st);
     // Both sides deploy anywhere legal (the engine's own path into play), then the set-up places them.
@@ -135,9 +149,10 @@
     if (emptyPlayer) st.phase = "play";
     const taken = new Set();
     for (const u of all) {
-      const h = placeHex(G, side, u.at);
+      const team = u.side === "player" ? side : foe;
+      const h = u.at === "ownFlag" ? G.FLAG[team] : placeHex(G, side, u.at);   // Brief 054: on its own flag it holds it, as in a match
       if (!h) throw new Error(`${u.role} is placed off the field`);
-      if (G.onFlag(h)) throw new Error(`${u.role} is placed on a flag hex`);
+      if (G.onFlag(h) && u.at !== "ownFlag") throw new Error(`${u.role} is placed on a flag hex`);
       if (taken.has(h)) throw new Error(`two units on ${h}`);
       taken.add(h);
       E.unitByUid(st, roles[u.role]).hex = h;
@@ -148,6 +163,9 @@
       if (!hs) throw new Error(`mark ${name} is off the field`);
       marks[name] = hs;
     }
+    // Brief 054: the last turn. The format's turn limit, before the first action: the player's End turn, then the
+    // opponent's turn, ends the match at the limit.
+    if (lesson.turn === "last") { st.turn = E.turnLimit(st); const rec0 = st.spend[st.spend.length - 1]; if (rec0) rec0.turn = st.turn; }
     // A normal turn, not the first: the side's per-turn Command (commandFor "full").
     st.cmd = E.commandFor(st, side, "full");
     const rec = st.spend[st.spend.length - 1]; if (rec) rec.cmd = st.cmd;
@@ -163,6 +181,34 @@
     st.actions = [];   // the set-up is not an action: a lesson's record starts empty
     if (st.events) st.events.length = 0;
     return { st, lesson, roles, marks, side };
+  }
+  /** The computer's Pick lineup for `team` under squad rule `rule` on the lesson's format (the Lineup screen's Pick lineup,
+      with today's default opponent), as the engine's lineup. Brief 054: lesson 11 and Your first match field the same. */
+  function pickLineup(rs, rule, team) {
+    const W = WT(), B = BR(), brain = B.DEFAULT_BRAINS[B.DEFAULT_OPPONENT] || B.DEFAULT_BRAINS.standard;
+    return W.toLineup(rs, W.squadCounts(rs, PRIMER.size, rule, "primer", team, brain));
+  }
+  /** Brief 054 §A.1: a lesson that starts at deployment. The engine's own new match on the 5v5 field, still deploying:
+      each side's squad is the computer's Pick lineup under the set-up's squad rule (setup.squad), nobody placed yet, the
+      player's side first (it deploys first, then the opponent as the computer does). */
+  function buildDeploy(lesson, rs) {
+    const side = PRIMER.side, foe = foeOf(side), rule = (lesson.setup && lesson.setup.squad) || "open";
+    const lineups = { [side]: pickLineup(rs, rule, side), [foe]: pickLineup(rs, rule, foe) };
+    const st = E.newMatch(rs, { first: side, size: PRIMER.size, lineups, names: { N: "North", S: "South" }, steadyDice: true });
+    if (st.events) st.events.length = 0;
+    return { st, lesson, roles: {}, marks: {}, side };
+  }
+  /** Brief 054 §D.1: the player's placements on the deployment screen's own legal hexes (its deploy zone, the field's
+      order; a mounted unit never on the flag). Null when the squad doesn't fit. */
+  function deployPlacements(built, st) {
+    const G = E.fieldOf(st), side = built.side, zone = E.deployZone(st, side), p = {}, used = new Set();
+    for (const u of st.units.filter((x) => x.team === side)) {
+      const mounted = !!E.card(st, u).mounted;
+      const h = zone.find((x) => !used.has(x) && !(mounted && x === G.FLAG[side]));
+      if (!h) return null;
+      p[u.uid] = h; used.add(h);
+    }
+    return p;
   }
   /** One unit's HP from its set-up rule (Brief 046, Brief 053):
       { normalHitFrom: role, placing }   exactly one normal hit from that unit;
@@ -223,9 +269,9 @@
   }
 
   // ---------- Goals ----------
-  /* Decided at once, mid-turn: reach, removed, flagDown. Decided when the opponent's turn ends (Brief 053): hold,
-     keepOut, flagStands. A goal is never a number. */
-  const NOW = ["reach", "removed", "flagDown"], AT_END = ["hold", "keepOut", "flagStands"], GOAL_TYPES = NOW.concat(AT_END);
+  /* Decided at once, mid-turn: reach, removed, flagDown; deployed and attacked (Brief 054). Decided when the opponent's
+     turn ends (Brief 053): hold, keepOut, flagStands; win (Brief 054), when the match ends. A goal is never a number. */
+  const NOW = ["reach", "removed", "flagDown", "deployed", "attacked"], AT_END = ["hold", "keepOut", "flagStands", "win"], GOAL_TYPES = NOW.concat(AT_END);
   /** The units a goal names: { unit } or { units: [...] }. */
   const goalUnits = (g) => (g.units ? g.units.slice() : g.unit ? [g.unit] : []);
   const flagTeam = (built, which) => (which === "player" ? built.side : which === "enemy" ? foeOf(built.side) : null);
@@ -239,6 +285,9 @@
       case "keepOut": return !on(unit(g.unit), g.mark);
       case "flagDown": return E.flagLeft(st, flagTeam(built, g.side)) <= EPS;
       case "flagStands": return E.flagLeft(st, flagTeam(built, g.side)) > EPS;
+      case "deployed": return !!(st.deployed && st.deployed[built.side]);   // Brief 054: Ready tapped with every unit placed
+      case "attacked": { const u = unit(g.unit); return !!u && !!u.attackedThis; }   // Brief 054: one attack, any result
+      case "win": return !!st.result && st.result.winner === built.side;   // Brief 054: by any ending; a draw or a loss is missed
       default: throw new Error(`unknown goal type ${g.type}`);
     }
   }
@@ -250,7 +299,7 @@
   function decided(built, st, action) {
     const g = built.lesson.goal;
     if (NOW.includes(g.type) && goalMet(built, st)) return "done";
-    if (st.phase !== "play") return final(built, st);
+    if (st.phase === "over") return final(built, st);   // deployment (Brief 054) plays on
     if (g.decide === "firstAttack" && action && ATTACKS.has(action.type)) return "missed";
     return null;
   }
@@ -317,21 +366,33 @@
     while ((step = opponentStep(built, st, i))) { E.apply(st, step.action); acts.push(step.action); i = step.next; }
     return acts;
   }
+  /** Brief 054: a lesson on the match's last turn (`turn: "last"`): its attempt ends when the match does, at the limit. */
+  const atLimit = (lesson) => lesson.turn === "last";
+  /** Is the player's turn now the attempt's last? */
+  const lastTurn = (built, st) => atLimit(built.lesson) || st.turn >= turnsOf(built.lesson);
   /** Does End turn now end the attempt without the engine's end of turn (the last turn, and no opponent that acts)?
-      Lessons 1 to 3 work this way, as in Brief 046. */
-  const endsAtOnce = (built, st) => st.turn >= turnsOf(built.lesson) && !opponentActs(built.lesson);
+      Lessons 1 to 3 work this way, as in Brief 046. A last-turn lesson never does: the match must reach its limit. */
+  const endsAtOnce = (built, st) => lastTurn(built, st) && !opponentActs(built.lesson) && !atLimit(built.lesson);
   /** End the player's turn on `st` (in place), as End turn does in a lesson. On the last turn the opponent plays (if it
       acts) and the attempt ends: "done" or "missed". Before it, the opponent's turn plays and ends, and the player's
       next turn starts with Stamina and Command back as in a match: "next". */
   function endTurn(built, st) {
     if (endsAtOnce(built, st)) return final(built, st);
-    const last = st.turn >= turnsOf(built.lesson);
     E.apply(st, { type: "end" });
     if (st.phase === "play") playOpponent(built, st);
-    if (last || st.phase !== "play") return final(built, st);
+    return afterOpponent(built, st);
+  }
+  /** The opponent's scripted turn has played on `st`: "done" or "missed" when the attempt is over (the last turn; the
+      match ended), else its turn ends and the player's next starts: "next". A last-turn lesson ends the opponent's turn
+      too, so the match ends at the limit (Brief 054). The board's opponent turn asks the same (opponentEnds). */
+  function afterOpponent(built, st) {
+    if (!opponentEnds(built, st)) return final(built, st);
     E.apply(st, { type: "end" });
     return st.phase === "play" ? "next" : final(built, st);
   }
+  /** After the opponent's scripted actions: does its turn still end through the engine (a turn follows, or the match
+      reaches its limit)? False when the attempt is over now. */
+  const opponentEnds = (built, st) => st.phase === "play" && (atLimit(built.lesson) || st.turn < turnsOf(built.lesson));
   /** Is the lesson won before the player does anything: its goal already met, or met by ending every turn at once? */
   function trivial(built) {
     if (NOW.includes(built.lesson.goal.type) && goalMet(built, built.st)) return true;
@@ -581,7 +642,7 @@
       if (mf.command) { const k = r.game["command" + PRIMER.size] !== undefined ? "command" + PRIMER.size : "command"; r.game[k] += mf.command; }
       if (mf.stamina) { r.game.stamina += mf.stamina; for (const code in r.cards) if (r.cards[code].stamina !== undefined) r.cards[code].stamina += mf.stamina; }
     }
-    return build(l, r, { without: mf.without, hpLesson: lesson, hpRules: rs, emptyOk: true });
+    return build(l, r, { without: mf.without, hpLesson: lesson, hpRules: rs, emptyOk: true, steady: true });
   }
   /** Does rule set `rs` have every switch the lesson's idea relies on (its `needs`)? A lesson only ever runs on the
       newest preset; the check skips it, and says so, on an older one without them (F053-1). */
@@ -592,14 +653,18 @@
   function check(lesson, rs, opt) {
     const name = `${lesson.id} on ${rs.id || rs.name}`, out = [], g = lesson.goal;
     if (!GOAL_TYPES.includes(g.type)) return [`${name}: unknown goal type ${g.type}`];
+    if (lesson.start === "deploy") return checkDeploy(lesson, rs, name);
+    if (g.type === "deployed") return [`${name}: a deployed goal needs start "deploy"`];
     let built;
-    try { built = build(lesson, rs); } catch (e) { return [`${name}: cannot build (${e.message})`]; }
+    // Brief 054 §D.2: checked with steady dice, even in a real-dice lesson (its goal doesn't depend on the roll).
+    try { built = build(lesson, rs, { steady: true }); } catch (e) { return [`${name}: cannot build (${e.message})`]; }
     const tx = lessonText(lesson, rs, built.st, runtimeText(built, built.st));
     if (tx.missing.length) out.push(`${name}: unfilled ${tx.missing.map((m) => "{" + m + "}").join(", ")}`);
     if (g.mark !== undefined && !built.marks[g.mark]) out.push(`${name}: goal names no mark "${g.mark}"`);
     for (const r of goalUnits(g)) if (!built.roles[r]) out.push(`${name}: goal names no unit "${r}"`);
     if (lesson.opponent && lesson.opponent.walkTo && !built.marks[lesson.opponent.walkTo]) out.push(`${name}: the opponent walks to no mark "${lesson.opponent.walkTo}"`);
-    if (lesson.opponent === "hold" && turnsOf(lesson) < 2) out.push(`${name}: opponent "hold" is only for lessons of more than one turn`);
+    if (lesson.opponent === "hold" && turnsOf(lesson) < 2 && !atLimit(lesson)) out.push(`${name}: opponent "hold" is only for lessons of more than one turn, or on the last turn`);
+    if (atLimit(lesson) && turnsOf(lesson) > 1) out.push(`${name}: a lesson on the last turn has one turn`);
     if (out.length) return out;
     let tv;
     try { tv = trivial(built); } catch (e) { return [`${name}: the opponent's turn fails (${e.message})`]; }
@@ -616,6 +681,25 @@
     }
     return out;
   }
+  /** Brief 054 §D.1: a lesson that starts at deployment. It builds still deploying, isn't won before Ready, and the
+      player's squad placed on the deployment screen's own legal hexes, then Ready, meets its goal at once. Not searched. */
+  function checkDeploy(lesson, rs, name) {
+    let built;
+    try { built = build(lesson, rs); } catch (e) { return [`${name}: cannot build (${e.message})`]; }
+    const st = built.st, out = [], tx = lessonText(lesson, rs, st, runtimeText(built, st));
+    if (tx.missing.length) out.push(`${name}: unfilled ${tx.missing.map((m) => "{" + m + "}").join(", ")}`);
+    if (lesson.goal.type !== "deployed") out.push(`${name}: a lesson that starts at deployment has the deployed goal`);
+    if (lesson.mustFail || lesson.opponent) out.push(`${name}: a lesson that starts at deployment has no must-fail or opponent`);
+    if (out.length) return out;
+    if (st.phase !== "deploy" || !st.units.some((u) => u.team === built.side) || st.units.some((u) => u.hex)) return [`${name}: doesn't start at deployment with the squad unplaced`];
+    if (goalMet(built, st)) return [`${name}: trivial`];
+    const p = deployPlacements(built, st), s = E.clone(st);
+    if (!p) return [`${name}: impossible (the squad doesn't fit the deploy zone)`];
+    const a = { type: "deploy", team: built.side, placements: p }, r = E.act(s, a);
+    if (!r.ok) return [`${name}: impossible (deployment refused: ${r.error})`];
+    if (decided(built, s, a) !== "done") out.push(`${name}: impossible`);
+    return out;
+  }
   /** Every lesson on rule set `rs`. */
   function checkAll(rs, opt) { return PRIMER.lessons.filter((l) => applies(l, rs)).reduce((acc, l) => acc.concat(check(l, rs, opt)), []); }
 
@@ -626,8 +710,10 @@
   const lessonById = (id) => PRIMER.lessons.find((l) => l.id === id) || null;
   /** A lesson's place in its chapter: { n, of }. */
   function placeOf(lesson) { const ls = lessonsOf(lesson.chapter); return { n: ls.indexOf(lesson) + 1, of: ls.length }; }
-  /** The finished lesson ids kept on this device, cleaned of ids no lesson has (a lesson may have been renamed). */
-  const doneSet = (ids) => new Set((Array.isArray(ids) ? ids : []).filter((id) => lessonById(id)));
+  /** A chapter's finale (Brief 054: Your first match) by its progress id, or null. */
+  const finaleById = (id) => { const ch = PRIMER.chapters.find((c) => c.finale && c.finale.id === id); return ch ? ch.finale : null; };
+  /** The finished lesson ids kept on this device, cleaned of ids no lesson (or finale) has (a lesson may have been renamed). */
+  const doneSet = (ids) => new Set((Array.isArray(ids) ? ids : []).filter((id) => lessonById(id) || finaleById(id)));
   /** Chapter progress: { done, of, next (the first lesson not finished, or null) }. */
   function progress(chId, done) {
     const ls = lessonsOf(chId), d = ls.filter((l) => done.has(l.id)).length;
@@ -660,10 +746,17 @@
   const introOf = (ch) => String(ch.intro || "").replace("{count}", numberWord(lessonsOf(ch.id).length));
   /** The finale row (Then: a real match) shows only once the lesson it follows exists. */
   const finaleOf = (ch) => (ch.finale && lessonById(ch.finale.after) ? ch.finale : null);
+  /** Brief 054 §B: the finale row's state. "soon" until the lesson it follows is done (as Brief 046 drew it); then
+      "next" (Your first match, with Start); "done" once that match has ended (Replay). */
+  function finaleState(fin, done) {
+    if (!fin || !fin.id) return "soon";
+    if (done.has(fin.id)) return "done";
+    return done.has(fin.after) ? "next" : "soon";
+  }
 
   const api = { PRIMER, placeHex, stepOf, fill, tokenValue, lessonText, newestRules, build, normalHit, goalMet, decided, runtimeText, allowed, isReach, moves,
-    search, guided, check, checkAll, turnsOf, markHexes, hpOf, specialOn, mostThisTurn, mostDamage, damageBound, GOAL_TYPES, NOW, AT_END, goalUnits, final,
+    search, guided, check, checkAll, buildDeploy, pickLineup, deployPlacements, checkDeploy, atLimit, lastTurn, afterOpponent, opponentEnds, turnsOf, markHexes, hpOf, specialOn, mostThisTurn, mostDamage, damageBound, GOAL_TYPES, NOW, AT_END, goalUnits, final,
     applies, missedWhy, opponentActs, opponentStep, playOpponent, endsAtOnce, endTurn, trivial, variant, lessonsOf, chapters, lessonById, placeOf, doneSet, progress, rowState, homeChapter, nextLesson,
-    groupsOf, introOf, finaleOf, numberWord };
+    groupsOf, introOf, finaleOf, finaleById, finaleState, numberWord };
   if (node) module.exports = api; else root.GGPrimer = api;
 })(this);
