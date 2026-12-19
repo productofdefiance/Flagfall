@@ -1,7 +1,8 @@
-STATUS · updated 19 Dec 2026, 3:35 am ET
+STATUS · updated 19 Dec 2026, 3:41 am ET
 
-NEEDS YOU · 0
-  Nothing needs you.
+NEEDS YOU · 2
+  1. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D2
+  2. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: clear
+  Queue: 2 jobs waiting, oldest 0 min
   screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec
   same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
   same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
@@ -24,6 +25,8 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.07.00: stalls 3.3% In zone · fairness 54.7% In zone · bot speed 6.6 s Under
 
 FLAGS (open, newest first)
+  ! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58…
+  ! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the step before a kill. Brain 16's value barely…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…

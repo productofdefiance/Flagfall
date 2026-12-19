@@ -1,14 +1,19 @@
 {
- "updated": "2026-12-19T08:35:54.905Z",
- "board": "STATUS · updated 19 Dec 2026, 3:35 am ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.08.01 · Build 49 · Rules v3.14 · Brain 15\n  Building: 059 → YY · would be v4.09.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (18 Dec, 7:43 pm ET)\n  Queue: clear\n  screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec\n  same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  release v4.07.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  nightly v4.07.00 · 5v5 10.0% · 7v7 10.0% on the turn limit · 18 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.07.00: stalls 10.2% In zone · fairness 38.5% Below · bot speed 0.79 s Under\n  7v7 v4.07.00: stalls 8.7% In zone · fairness 49.8% In zone · bot speed 1.4 s Under\n  9v9 v4.07.00: stalls 6.2% In zone · fairness 46.6% In zone · bot speed 2.3 s Under\n  13v13 v4.07.00: stalls 3.3% In zone · fairness 54.7% In zone · bot speed 6.6 s Under\n\nFLAGS (open, newest first)\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    059 Evade holding · PR #180 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 060\n    060 Breakaway weave ← 059\n  Merged (last 3)\n    058 Tests that age · v4.08.01 · 18 Dec\n    054 Primer 3 · v4.08.00 · 18 Dec\n    051 Riding · v4.07.00 · 18 Dec\n\nCHATS\n  Open\n    FF Main v4.06.01 - · hit list: 051 verdict, F058-1, 054 review · opened 18 Dec\n  Closed (last 5)\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n",
+ "updated": "2026-12-19T08:41:23.425Z",
+ "board": "STATUS · updated 19 Dec 2026, 3:41 am ET\n\nNEEDS YOU · 2\n  1. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D2\n  2. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.08.01 · Build 49 · Rules v3.14 · Brain 15\n  Building: 059 → YY · would be v4.09.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (18 Dec, 7:43 pm ET)\n  Queue: 2 jobs waiting, oldest 0 min\n  screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec\n  same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  release v4.07.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec\n  nightly v4.07.00 · 5v5 10.0% · 7v7 10.0% on the turn limit · 18 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.07.00: stalls 10.2% In zone · fairness 38.5% Below · bot speed 0.79 s Under\n  7v7 v4.07.00: stalls 8.7% In zone · fairness 49.8% In zone · bot speed 1.4 s Under\n  9v9 v4.07.00: stalls 6.2% In zone · fairness 46.6% In zone · bot speed 2.3 s Under\n  13v13 v4.07.00: stalls 3.3% In zone · fairness 54.7% In zone · bot speed 6.6 s Under\n\nFLAGS (open, newest first)\n  ! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58…\n  ! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the step before a kill. Brain 16's value barely…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    059 Evade holding · PR #180 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 060\n    060 Breakaway weave ← 059\n  Merged (last 3)\n    058 Tests that age · v4.08.01 · 18 Dec\n    054 Primer 3 · v4.08.00 · 18 Dec\n    051 Riding · v4.07.00 · 18 Dec\n\nCHATS\n  Open\n    FF Main v4.06.01 - · hit list: 051 verdict, F058-1, 054 review · opened 18 Dec\n  Closed (last 5)\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n    FF UI v4.03.00 - v4.06.00 · closed 17 Dec · Round 10 approved as Approved UI v14; briefs 053 (merged, #162) and 054…\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 0",
+   "title": "NEEDS YOU · 2",
    "lines": [
     {
-     "text": "Nothing needs you.",
+     "text": "1. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D2",
      "indent": 1,
-     "mark": null
+     "mark": "ask"
+    },
+    {
+     "text": "2. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D1",
+     "indent": 1,
+     "mark": "ask"
     },
     {
      "text": "Also: questions waiting in the Dev Handover (Roadmap, Open questions)",
@@ -41,7 +46,7 @@
      "mark": null
     },
     {
-     "text": "Queue: clear",
+     "text": "Queue: 2 jobs waiting, oldest 0 min",
      "indent": 1,
      "mark": null
     },
@@ -100,6 +105,16 @@
   {
    "title": "FLAGS (open, newest first)",
    "lines": [
+    {
+     "text": "! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the step before a kill. Brain 16's value barely…",
+     "indent": 1,
+     "mark": "ask"
+    },
     {
      "text": "  F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…",
      "indent": 1,
@@ -264,7 +279,7 @@
   }
  },
  "schema": 2,
- "updatedText": "19 Dec 2026, 3:35 am ET",
+ "updatedText": "19 Dec 2026, 3:41 am ET",
  "main": {
   "game": "v4.08.01",
   "build": 49,
@@ -278,9 +293,9 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear",
+  "text": "Queue: 2 jobs waiting, oldest 0 min",
   "mark": null,
-  "jobsWaiting": 0,
+  "jobsWaiting": 2,
   "oldestWaitMin": 0,
   "labUsing": 0
  },
@@ -408,6 +423,22 @@
  ],
  "resultsMore": 0,
  "flags": [
+  {
+   "name": "F059-2",
+   "status": "ASK",
+   "date": "2026-12-19",
+   "issue": "Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58, turn 4, Command 1): it spends the last Command on one more hit (78.3) over the waiting unit's Evade step (73.0). Confirm: Brain 16 misses 0.08 / 0.11 / 0.17 Evades a game for lack of Command at 7v7 / 9v9 /…",
+   "issueFull": "Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58, turn 4, Command 1): it spends the last Command on one more hit (78.3) over the waiting unit's Evade step (73.0). Confirm: Brain 16 misses 0.08 / 0.11 / 0.17 Evades a game for lack of Command at 7v7 / 9v9 / 13v13, against Brain 15's 0.05 / 0.04 / 0.10. Small numbers and no isolated cost; the Editor named this trade (18 Dec). Suggested setting: a reserve, the Command a held Evade needs counted as spent unless the hit's gain beats the step's by a margin.",
+   "next": "Chat / the Editor: worth a setting, or noise? Recommend leaving it until F059-1 and 050-2 are measured."
+  },
+  {
+   "name": "F059-1",
+   "status": "ASK",
+   "date": "2026-12-19",
+   "issue": "Missing brain setting: who finishes, and the step before a kill. Brain 16's value barely sees who finishes a kill or that a step can't follow one. P4 (5JMQ-QQMT-ZWFZ 7v7, action 38, turn 3): no Heavy can finish; it kills with its Light Ranged at once (16.6) and its waiting Light Melee stays put…",
+   "issueFull": "Missing brain setting: who finishes, and the step before a kill. Brain 16's value barely sees who finishes a kill or that a step can't follow one. P4 (5JMQ-QQMT-ZWFZ 7v7, action 38, turn 3): no Heavy can finish; it kills with its Light Ranged at once (16.6) and its waiting Light Melee stays put (stepping first 6.2) where Brain 15 steps it first. P5 (MG5X-VCKW-SJXU 7v7 all Light, action 81, turn 6): three possible finishers score within 0.6, and the 8.5 HP unit finishes over the 12 HP one. Confirm (1,000 a side): in all-Light kills the healthiest attacker finishes 51 / 44 / 46% at 7v7 / 9v9 / 13v13 (Brain 15 49 / 56 / 46%); kills costing a Light unit its Evade 1.2 to 2.7 a game, of which a Heavy could have struck 0.25 to 0.48. Suggested setting: in a kill, the cost of the Light attackers left next to the dead unit's friends without an Evade (their expected hits taken next turn), so a step first or a Heavy or healthier finisher wins when it saves more. Harder to prove than a useless setting; may overlap F050-2's holdEvade 3.",
+   "next": "Chat / the Editor: build it as a setting (after 050-2), fold it into 050-2, or leave it."
+  },
   {
    "name": "F050-2",
    "status": "OPEN",
@@ -18718,8 +18749,31 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 0,
-  "rows": [],
+  "count": 2,
+  "rows": [
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F059-2 · 19 Dec",
+    "body": "Missing brain setting: Command kept for a held Evade.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D2"
+    },
+    "flag": "F059-2"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F059-1 · 19 Dec",
+    "body": "Missing brain setting: who finishes, and the step before a kill.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D1"
+    },
+    "flag": "F059-1"
+   }
+  ],
   "last": {
    "kind": "questions",
    "pill": "Open questions",
@@ -18892,8 +18946,8 @@
  "openFlagsMore": 0,
  "tiles": {
   "building": 1,
-  "flagsAsk": 0,
-  "flagsNewest": null,
+  "flagsAsk": 2,
+  "flagsNewest": "F059-2",
   "flagsMoreAsk": 0,
   "flagsMoreOpen": 0
  }
