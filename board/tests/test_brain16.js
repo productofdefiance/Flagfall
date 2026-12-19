@@ -93,7 +93,7 @@ const danger = (st, u) => E.alive(st).filter((e) => e.team !== u.team && Bot.can
   ok(later.length >= 1, `P1: ${later.length} later hit(s) on ${P1.target} land while ${P1.uid} waits`);
   ok(U(sEnd, P1.target).hp > 0, `P1: ${P1.target} survives every hit North makes this turn (HP ${U(sEnd, P1.target).hp})`);
   ok(stepAt > 0 && d0 !== null && d1 !== null && d1 < d0 - 1e-9, `P1: then ${P1.uid} steps to a hex that scores safer than staying (expected damage next turn ${d0 === null ? "?" : d0.toFixed(1)} -> ${d1 === null ? "?" : d1.toFixed(1)})`);
-  console.log(`  P1 ${P1.seed} 7v7 (North all Light) turn ${s0.turn}: Brain 16 ${seen.map((x) => say(x.a)).join("; ")}. Brain 15 first: ${say(a15)}.`);
+  console.log(`  P1 ${P1.seed} 7v7 (North all Light) turn ${s0.turn}: Brain 16 ${seen.map((x) => say(x.a)).join("; ")}. Brain 15 first: ${say(a15)}. Expected damage next turn on ${P1.uid}: ${d0 === null ? "?" : d0.toFixed(1)} before its step, ${d1 === null ? "?" : d1.toFixed(1)} after.`);
 }
 
 // ---- 4. P2 to P6 (reported, not judged): Brain 16's choice, its top three plans, and Brain 15's choice

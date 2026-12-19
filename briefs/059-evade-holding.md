@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Game version | ZZ while Brain 16 ships as an opponent only; YY if it becomes the default (then `releases/059.json` changes with it). Order changed by Code, same meaning: the checks read the first size |
+| Game version | YY: Brain 16 became the default (the confirm passed item 4); it would have been ZZ as an opponent only. Order changed by Code, same meaning: the checks read the first size |
 | Chat name | FF Build 059 Evade Holding |
 | Lane | Bot (with Lab) |
 | Rule set | none (plays on v3.14, the newest preset) |
@@ -62,7 +62,7 @@ The six-position table (choice, top alternatives, why); the counts beside Brain 
 ---
 
 ## Report
-*Filled in by Claude Code. Status: **in progress** (19 Dec). Brain 16, the positions and the counts are built; the screen is running on GitHub; the confirm follows by the reading rule below.*
+*Filled in by Claude Code. Status: **done** (19 Dec). The screen and the confirm passed; by item 4's rule **Brain 16 is the new default opponent**. Three disagreements with the Editor's view of Banked Evade are listed under the positions; two missing settings are raised (`F059-1`, `F059-2`).*
 
 ### Reading rule (written before the screen landed)
 Brain 16's share of decisive games (KO/TKO) against Brain 15, tiebreak wins and draws apart; one SE is about 2.5 points at 200 games a side and about 1.1 at 1,000.
@@ -71,6 +71,24 @@ Brain 16's share of decisive games (KO/TKO) against Brain 15, tiebreak wins and 
 
 ### Screen (landed 19 Dec, 200 games a side; `results/v4.08.00+059/2026-12-18_screen_evade-holding-screen/`)
 Brain 16's share of decisive games against Brain 15 (KO/TKO; tiebreak wins and draws apart), ± 1 SE about 2.6: **5v5 52.5** (190 to 172; tiebreak 9 to 12, draws 17), **7v7 57.6** (216 to 159; 8 to 4, 13), **9v9 56.2** (213 to 166; 6 to 12, 3), **13v13 56.7** (217 to 166; 6 to 10, 1). Slowest side-turn 6.0 s (13v13); median 11 ms to 93 ms. No lapsed hold (`ev_lapsed_a` 0 in every format); holds in every format. **Against the reading rule: confirm queued.** A screen: not a ruling (F23).
+
+### Confirm (landed 19 Dec, 1,000 games a side, fresh deals; `results/v4.08.01+059/2026-12-19_study_evade-holding-confirm/`)
+Brain 16's share of decisive games against Brain 15 (KO/TKO; tiebreak wins and draws apart), ± 1 SE about 1.2:
+
+| Format | Brain 16 | KO/TKO wins | Tiebreak wins | Draws | From even |
+|---|---|---|---|---|---|
+| 5v5 | 50.3 | 910 to 900 | 52 to 63 | 75 | +0.2 SE |
+| 7v7 | 52.5 | 955 to 864 | 60 to 71 | 50 | +2.1 SE |
+| 9v9 | 53.3 | 996 to 874 | 55 to 54 | 21 | +2.8 SE |
+| 13v13 | 54.6 | 1045 to 870 | 41 to 27 | 17 | +4.0 SE |
+
+Counting tiebreak wins as wins changes no reading by more than 0.6 points (7v7 then reads 1.8 SE; 9v9 and 13v13 stay past 2 SE). Slowest side-turn in the head to head 6.3 s (13v13); median 10 to 81 ms. The screen's 57.6 at 7v7 settled to 52.5: screen noise, as F23 warns.
+
+**The rule for the default (item 4): passed.** No format loses beyond 2 SE (lowest 5v5, +0.2 SE); 9v9 and 13v13 win by more than 2 SE; slowest side-turn 6.3 s. Nothing mixed, so **Brain 16 becomes the default opponent**: `DEFAULT_OPPONENT` in `board/brain.js` is `brain16`, `tests/test_current.js` (Brief 058's tripwire) expects `brain16`, `releases/059.json` is `YY` with `"brain": "brain16"`. The release run follows on this pull request.
+
+**F050-2's line** (all Light against the default lineup at 13v13, same deals, Brain 15 on the default side): the Light side's share of decisive games is **66.2 played by Brain 16** (1,230 to 628) and **69.4 played by Brain 15** (1,315 to 581): **−3.2 points, about 2 SE, under the 4-point bar** (F23). By the reading rule, joining the brains does not measurably make F050-2 worse; it still costs the Light side a little. The counts show the same pattern as F050-2: on the Light side Brain 16 takes 5.5 Evades a game against Brain 15's 10.1, loses 4.6 to its own kills (Brain 15: 4.4), and lapses none (Brain 15 leaves 3.3 a game untaken at End turn). Slowest side-turn on this line 9.3 s (both brains; under 10 s, but the closest to the limit anywhere). Likely, not isolated: the holdEvade 3 follow-up (`050-2`) is the test.
+
+Confirm counts, per side per game, Brain 16 / Brain 15 (5v5 · 7v7 · 9v9 · 13v13): held 0.32/0.31 · 0.91/0.93 · 2.06/2.01 · 2.78/2.87; taken 0.30/0.29 · **0.50/0.88 · 1.37/2.13 · 1.26/2.58**; lost to a kill 0.08/0.04 · 0.38/0.36 · 0.77/0.62 · 1.45/1.40; **lapsed 0 / 0.13 · 0 / 0.26 · 0 / 0.53 · 0 / 0.43**; kills costing a Light unit its Evade 0.26/0.22 · 1.23/1.19 · 1.22/1.11 · 2.65/2.50, of which a Heavy could have struck 0.07/0.05 · 0.30/0.29 · 0.25/0.20 · 0.48/0.45; all-Light kills finished by the healthiest 98%/93% · 51%/49% · 44%/56% · 46%/46%; Lights ending within reach of two or more enemies 39%/41% · 52%/53% · 48%/46% · 56%/53%; Evades missed for lack of Command 0.01/0.03 · 0.08/0.05 · 0.11/0.04 · 0.17/0.10; Light units lost 1.86/1.88 · 2.85/2.87 · 2.77/2.77 · 4.87/4.86.
 
 ### The six positions (`test_brain16.js`; real Brain 16 games on v3.14, found by `sims/find_evade_positions.js`)
 Each is the moment just before Brain 16 acts, rebuilt from the seed. "Alone" scores are each unit's best next activation scored as the plan scores it (the position after it, over the dice); the plan score is the whole turn's.
@@ -99,7 +117,7 @@ Disagreements for the Editor to judge: **P4** (kills without repositioning; Brai
 Reading: Brain 16 takes fewer Evades than Brain 15 at 9v9 and 13v13 and loses more to its own kills, yet wins the head to head there; it never lapses one, where Brain 15 leaves 0.1 to 0.5 a game. It misses more for lack of Command (P6's pattern). Who finishes all-Light kills is no better than Brain 15's (about half the time the healthiest). "Within reach" uses the bot's own reach check (`canThreaten`).
 
 - **What's in:**
-  - **Brain 16 (Evade holding)** (`brain.js`): a copy of Brain 15 plus `model.holdEvade` 1 (Brain 14's value). 051's three rider settings keep their values (1.5, 0, 0). No step is hard-coded: who strikes, in which order, and whether a waiting unit steps is left to the plan search. On the Opponent tab with its settings line (holdEvade's existing line); carried in watch links and lab orders (`brain16:holdEvade=N`). Not the default (see the default decision).
+  - **Brain 16 (Evade holding)** (`brain.js`): a copy of Brain 15 plus `model.holdEvade` 1 (Brain 14's value). 051's three rider settings keep their values (1.5, 0, 0). No step is hard-coded: who strikes, in which order, and whether a waiting unit steps is left to the plan search. On the Opponent tab with its settings line (holdEvade's existing line); carried in watch links and lab orders (`brain16:holdEvade=N`). **The default opponent** since the confirm (see the default decision).
   - **Positions** (`tests/test_brain16.js`, 28 checks): what Brain 16 is; holdEvade 0 plays Brain 15 game for game on v3.14 (5v5, 9v9); on v3.13 it plays Brain 15 at holdEvade 1; P1 pass/fail; P2 to P6 printed. The positions come from real Brain 16 games (`sims/find_evade_positions.js` finds them; the test rebuilds each from its seed and action number).
   - **Counts** (`sims/lab/measures.js`): new measure `evadehold`, every column per side (`_a` brain A, `_b` brain B), named above. Nothing renamed; `banked` unchanged.
   - **Lab orders:** the screen, the holdEvade 2 settings screen (both played and filed), and the confirm (`studies/queue/evade-holding-confirm.json`).
@@ -107,19 +125,19 @@ Reading: Brain 16 takes fewer Evades than Brain 15 at 9v9 and 13v13 and loses mo
   - `bot.js` gained two read-only lines for the positions test: the plans the search kept at the end (`stats5.lastBeam`, a copy) and `context5` in the exports. Neither is read in play; every replay hash is unchanged.
   - The alternatives in P2 to P6 are each unit's best next activation scored alone, not the beam's other plans: the beam keeps 3 plans and they differ only in an idle unit's last move, so they said nothing about who finishes.
   - I first rewrote the "frozen" checks in `test_brain11/12/13` to list the older brains by id, so a Brain 16 wouldn't break them. Brief 058 merged meanwhile and fixed the same tests by brain number; at the sync I took 058's version and dropped mine.
-  - The brief's Game version row now names ZZ first ("ZZ while Brain 16 ships as an opponent only; YY if it becomes the default"). Same meaning; the checks read the first size named and failed on "YY if…".
+  - The brief's Game version row was reworded twice so its first size is the true one (the checks read the first size named): ZZ while Brain 16 was an opponent only, YY once the confirm made it the default. Same meaning.
 - **Checks run and results (paste regression hashes):**
   - Quick level, all 85 tests (`tools/run-tests.js --level quick`, a session run before the sync): 84 passed first time; `test_version` failed on a stale local stamp (stamped before `releases/059.json` was added) and passed after re-stamping. After the sync: `test_current` (058's tripwire), `test_brain11`, `test_brain12`, `test_brain13`, `test_brain16` pass (session run). GitHub's checks pass on the pull request.
   - `regress_engine.js`, 3 games a set, **all** mode (every preset including v3.14, one line per rule set and brain), main's board against this one (a session run): **all 382 of main's lines identical**; the 26 new lines are Brain 16's. E.g. `v3.14 brain15 f7bbfcc653bdf46c`, `v3.14 brain14 03bd5d20862a4134`, `v3.14 brain13 f7bbfcc653bdf46c`, `v3.14 9v9 brain15 ab8c6f160575200b`, `v3.14 13v13 brain15 6b53c937977f17f5`, `v3.13 9v9 brain15 405979bdff382c13`. New: `v3.14 brain16 03bd5d20862a4134` (equal to Brain 14's: no riders at the default size, so Brain 16 plays Brain 14 there), `v3.14 9v9 brain16 3d869f74181d83f1`, `v3.14 13v13 brain16 d908c26f416fc649`; on v3.13 Brain 16's lines equal Brain 15's (e.g. `v3.13 13v13 9432bb0ceeed0355`): holdEvade can't fire without bankEvade.
   - The lab's own release checks on the pull request: all 85 passed in both screens (`tables/checks.csv`).
 - **Baseline table (rule changes only):** n/a
-- **Bot minimum (met / not met, with numbers):** in the screen, Brain 16 holds Evades in every format (0.4 · 1.0 · 2.3 · 2.9 a game) and **lapses none at End turn** (0 in 1,600 games); P1 passes. The confirm's numbers follow.
+- **Bot minimum (met / not met, with numbers):** **met.** In the confirm Brain 16 holds Evades in every format (0.3 · 0.9 · 2.1 · 2.8 a game; 9.7 on the all-Light side at 13v13) and **lapses none at End turn** (0 in 12,000 games; the screen too); P1 passes.
 - **Primer (lessons added or changed, or none):** none (a brain change).
 - **Settings review (brain builds only):** Brain 16's one setting beyond Brain 15 is `model.holdEvade`.
   - **0** is Brain 15 itself (game for game, `test_brain16`), so the screen's lines are 1 against 0: 52.5 / 57.6 / 56.2 / 56.7.
   - **2** (hold every Evade until no other unit can act), same deals: 52.6 / 56.6 / **45.4 / 46.0**. Level with 1 at 5v5 and 7v7; about 11 points worse at 9v9 and 13v13 (about 4 SE). The setting has an effect; 1 stays.
   - Brain 15's other settings were reviewed in Briefs 049 to 051 and are unchanged; not re-swept here.
-  - **Settings that seem to be missing** (harder to prove than the list above): (1) **who finishes**: in P5 the three possible finishers score within 0.6, and across the screen the healthiest attacker finishes all-Light kills only about half the time (46 to 49% at 7v7 to 13v13), no better than Brain 15. The value counts a unit's HP but not that a finisher loses its Evade and stays next to the dead unit's friends. (2) **the step before the kill**: in P4 it kills and leaves its waiting unit unmoved; a step can't follow a kill, and nothing in the value weighs that. Both overlap `F050-2` (hold only when a friend's attack will use the Support), which the Editor sent to the follow-up `050-2`. Whether to raise them as their own setting waits on the confirm's F050-2 line.
+  - **Settings that seem to be missing** (harder to prove than the list above): (1) **who finishes**: in P5 the three possible finishers score within 0.6, and across the screen the healthiest attacker finishes all-Light kills only about half the time (46 to 49% at 7v7 to 13v13), no better than Brain 15. The value counts a unit's HP but not that a finisher loses its Evade and stays next to the dead unit's friends. (2) **the step before the kill**: in P4 it kills and leaves its waiting unit unmoved; a step can't follow a kill, and nothing in the value weighs that. Both overlap `F050-2` (hold only when a friend's attack will use the Support), which the Editor sent to the follow-up `050-2`. Raised as `F059-1` (the finisher and the step before a kill) and `F059-2` (Command for a held Evade), with the confirm's numbers.
 - **Known gaps:** positions are rebuilt fresh, so the work cap starts full: in a real turn the cap may be part spent. "A Heavy could finish" counts any Heavy that can hit the target (from where it stands or after a move), not one that would kill. `ev_no_cmd` counts only when Command, not Stamina or the cap, is the reason the step is missing.
-- **Flags closed / opened:** none closed. F050-2: see the confirm. Any ASK follows the confirm.
-- **Pull request:**
+- **Flags closed / opened:** none closed. F050-2 re-read: not measurably worse with Brain 16 (−3.2, under the 4-point bar), still open for `050-2`. Opened `F059-1`, `F059-2` (ASK).
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/180 (branch `claude/cool-darwin-uhtxgy`, started from `brief/059-evade-holding`).
