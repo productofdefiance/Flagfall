@@ -1,4 +1,4 @@
-STATUS · updated 18 Dec 2026, 11:49 pm ET
+STATUS · updated 19 Dec 2026, 12:00 am ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,17 +10,18 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20
-  same v4.08.01 · same games as v4.07.00 (same game key) · 18 Dec
+  Queue: 6 jobs waiting, oldest 0 min · lab using 1 of 20
+  screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec
+  same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
   same v4.08.00 · same games as v4.07.00 (same game key) · 18 Dec
   release v4.07.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
   nightly v4.07.00 · 5v5 10.0% · 7v7 10.0% on the turn limit · 18 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
-  5v5 v4.05.00: stalls 11.9% In zone · fairness 37.1% Below · bot speed 0.71 s Under
-  7v7 v4.05.00: stalls 9.9% In zone · fairness 52.5% In zone · bot speed 1.5 s Under
-  9v9 v4.05.00: stalls 11.2% In zone · fairness 47.0% In zone · bot speed 2.0 s Under
-  13v13 v4.05.00: stalls 4.2% In zone · fairness 32.4% Below · bot speed 5.4 s Under
+  5v5 v4.07.00: stalls 10.2% In zone · fairness 38.5% Below · bot speed 0.79 s Under
+  7v7 v4.07.00: stalls 8.7% In zone · fairness 49.8% In zone · bot speed 1.4 s Under
+  9v9 v4.07.00: stalls 6.2% In zone · fairness 46.6% In zone · bot speed 2.3 s Under
+  13v13 v4.07.00: stalls 3.3% In zone · fairness 54.7% In zone · bot speed 6.6 s Under
 
 FLAGS (open, newest first)
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
