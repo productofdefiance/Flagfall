@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.07.00 | v3.14 | brain15 | v14 | 47 |
 | v4.06.01 | v3.14 | brain13 | v14 | 46 |
 | v4.06.00 | v3.14 | brain13 | v14 | 45 |
 | v4.05.00 | v3.14 | brain13 | v13 | 44 |
@@ -48,6 +49,13 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.07.00 · Build 47 — Brief 051 · Riding (2026-12-19)
+
+**What the Editor will notice**
+- **The computer opponent is now Brain 15 (Riding)**: Brain 13 that keeps its riders out of reach when they would end a turn alone. A rider with no friend beside it and no kill counts the hits it could take next turn one and a half times, so the turn-2 lone ride is gone far more often (riders lost by their side's turn 3 roughly halve in the screens). It beats Brain 13 52.8% at 9v9 and 66.8% at 13v13 (2,000 games each, KO and TKO wins). Its riders warm Breakaway again and again more often than Brain 13's (a known gap, `F051-1`).
+- Two more Cavalry settings on the Opponent tab, both off on Brain 15 because the screens showed they lose games: **Warm-up from the ride** (a rider values its warm-up from the ride it could make next turn) and **Pursuit set-up** (a braced Light Cavalry counts the Pursuit an enemy beside it must risk).
+- The lab counts the rider habits from the Bot behaviour queue (`riding`: riders lost by turn 3, Breakaway warm-ups in a row, Heavy Cavalry braces in a row) and the Editor's riding readings (`rider_play`: rider attacks, Command left unspent while riders live, Charge warm-ups with no Charge next turn, riders leaving the fight at full HP, turns with two or more rider attacks). 5v5 and 7v7 games are unchanged.
 
 ## v4.06.01 · Build 46 — Brief 056 · Screen position (2026-12-18)
 
