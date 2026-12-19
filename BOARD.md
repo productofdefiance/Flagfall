@@ -1,8 +1,8 @@
-STATUS · updated 19 Dec 2026, 8:33 am ET
+STATUS · updated 19 Dec 2026, 12:11 pm ET
 
 NEEDS YOU · 4
-  1. Main is broken · The lab's results are waiting to merge in #184 (open 8 h): their checks passed, but it hasn't merged. · https://github.com/productofdefiance/Flagfall/pull/184
-  2. Review 059 Evade holding · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/180/
+  1. Main is broken · The lab's results are waiting to merge in #184 (open 12 h): their checks passed, but it hasn't merged. · https://github.com/productofdefiance/Flagfall/pull/184
+  2. Hands-on check, then merge 059 Evade holding · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/180
   3. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D2
   4. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/claude/cool-darwin-uhtxgy/flags/059.md#:~:text=F059%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
@@ -37,7 +37,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    059 Evade holding · PR #180 · Ready · checks pass · not reviewed
+    059 Evade holding · PR #180 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
