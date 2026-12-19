@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Game version | YY if Brain 16 becomes the default; ZZ if it ships as an opponent only |
+| Game version | ZZ while Brain 16 ships as an opponent only; YY if it becomes the default (then `releases/059.json` changes with it). Order changed by Code, same meaning: the checks read the first size |
 | Chat name | FF Build 059 Evade Holding |
 | Lane | Bot (with Lab) |
 | Rule set | none (plays on v3.14, the newest preset) |
