@@ -1,4 +1,4 @@
-STATUS · updated 19 Dec 2026, 12:30 am ET
+STATUS · updated 19 Dec 2026, 1:21 am ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: 9 jobs waiting, oldest 0 min · lab using 1 of 20
   screen v4.08.00+pr179 · 40 matchups, 8,000 games · 18 Dec
   same v4.08.01 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
   same v4.08.00 · 5v5 10.2% · 7v7 8.7% on the turn limit · 18 Dec
@@ -31,7 +31,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    059 Evade holding · PR #180 · needs sync · checks fail · not reviewed
+    059 Evade holding · PR #180 · Draft · checks running · not reviewed
   Ready to start
     none
   Waiting
