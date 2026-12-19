@@ -7,7 +7,8 @@
 // node tests/test_brain11.js [games per format, default 10]
 const E = require("../engine.js"), Bot = require("../bot.js"), W = require("../watch.js"), rng = require("./rng.js");
 const { PRESETS } = require("../data.js"); const BR = require("../brain.js"), { DEFAULT_BRAINS, BRAIN_LABELS } = BR;
-const RS = PRESETS[PRESETS.length - 1], B10 = DEFAULT_BRAINS.brain10, B11 = DEFAULT_BRAINS.brain11;
+const RS = PRESETS.find((p) => p.id === "v3.14");   // pinned by id (Brief 058): the rule set these games were last checked on
+const B10 = DEFAULT_BRAINS.brain10, B11 = DEFAULT_BRAINS.brain11;
 const RS_B4 = PRESETS.find((p) => p.id === "v3.6");   // Brain 7's holder-joins position (test_brain7.js, test_brain8.js) was built on v3.6
 const games = process.argv[2] === undefined ? 10 : +process.argv[2];
 let fails = 0, n = 0;
@@ -43,9 +44,12 @@ ok(B11 && B11.id === "brain11" && B11.name === "Brain 11 (fort flag)", "Brain 11
 ok(B11.plan5.workCap === B10.plan5.workCap && B11.plan5.workCap > 0, "Brain 11 keeps Brain 10's work cap");
 ok(B11.model.fortFlag > 0, `Brain 11 ships with a fort flag (${B11.model.fortFlag})`);
 // Brief 043: Brain 12 is a copy of Brain 11, fort flag included (test_brain12.js checks it differs only in two settings)
-for (const id of Object.keys(DEFAULT_BRAINS)) if (!/^brain1[1234]$/.test(id)) ok(!(DEFAULT_BRAINS[id].model && DEFAULT_BRAINS[id].model.fortFlag), `${id} has no fort flag (frozen)`);
-// Brief 043: Brain 12 (a copy of Brain 11 with two settings changed) took over as the default; it keeps the fort flag
-ok(["brain11", "brain12", "brain13", "brain14"].includes(BR.DEFAULT_OPPONENT) && DEFAULT_BRAINS[BR.DEFAULT_OPPONENT].model.fortFlag === B11.model.fortFlag, `the default opponent is Brain 11, 12, 13 or 14, with Brain 11's fort flag (found ${BR.DEFAULT_OPPONENT})`);
+// Brief 058: every brain older than Brain 11 (the kits, Brain 5 to Brain 10) has none; brains from Brain 11 on may keep it
+const fromB11 = (id) => { const m = /^brain(\d+)$/.exec(id); return !!m && +m[1] >= 11; };
+for (const id of Object.keys(DEFAULT_BRAINS)) if (!fromB11(id)) ok(!(DEFAULT_BRAINS[id].model && DEFAULT_BRAINS[id].model.fortFlag), `${id} has no fort flag (frozen)`);
+// Brief 043: Brain 12 (a copy of Brain 11 with two settings changed) took over as the default; it keeps the fort flag.
+// Brief 058: checked as a property of whichever brain is the default (test_current.js names it).
+ok(DEFAULT_BRAINS[BR.DEFAULT_OPPONENT].model && DEFAULT_BRAINS[BR.DEFAULT_OPPONENT].model.fortFlag === B11.model.fortFlag, `the default opponent keeps Brain 11's fort flag (found ${BR.DEFAULT_OPPONENT})`);
 ok(BRAIN_LABELS["model.fortFlag"] && BRAIN_LABELS["model.fortFlag"][0] === "Fort flag" && /0 = Brain 10's old cost/.test(BRAIN_LABELS["model.fortFlag"][1]), "the fort flag has the brief's label");
 { const r = W.brainFromSpec("brain11:fortFlag=100");
   ok(r.brain.model.fortFlag === 100 && r.mods === "fortFlag=100", "a watch link can carry a changed fort flag (n=brain11:fortFlag=100)"); }

@@ -1,0 +1,5 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+bar-9-brain15,brain15,brain15:taught=0,v3.14,s9,default,2000,1141,725,66,59,9,0,0,1803,2,61,125,9,134,4,15.96,1866,0.4539,0.6058,0.0112
+bar-9-brain13,brain13,brain13:taught=0,v3.14,s9,default,2000,965,816,107,94,18,0,0,1703,6,72,201,18,219,6,16.4,1781,0.4413,0.5405,0.0112
+bar-13-brain15,brain15,brain15:taught=0,v3.14,s13,default,2000,1238,674,37,38,13,0,0,1879,6,27,75,13,88,6,17.5,1912,0.3551,0.6408,0.0112
+bar-13-brain13,brain13,brain13:taught=0,v3.14,s13,default,2000,979,937,40,35,9,0,0,1882,4,30,75,9,84,5,17.45,1916,0.285,0.5118,0.0112

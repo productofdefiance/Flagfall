@@ -1,0 +1,5 @@
+matchup,games,ev_pending_a,ev_pending_b,ev_held_a,ev_held_b,ev_taken_a,ev_taken_b,ev_lost_kill_a,ev_lost_kill_b,ev_lapsed_a,ev_lapsed_b,kill_ev_lost_a,kill_ev_lost_b,kill_ev_lost_heavy_a,kill_ev_lost_heavy_b,light_kills_a,light_kills_b,light_kills_top_hp_a,light_kills_top_hp_b,light_turn_end_a,light_turn_end_b,light_exposed_a,light_exposed_b,ev_no_cmd_a,ev_no_cmd_b
+hold2-5,400,129,173,108,125,71,127,9,19,0,54,71,84,30,22,99,93,92,85,2368,2373,945,982,16,7
+hold2-7,400,259,408,224,335,59,317,78,133,0,91,445,485,112,109,205,165,116,74,4384,4246,2283,2256,48,22
+hold2-9,400,366,1199,292,968,140,1066,102,282,0,283,259,551,52,110,195,215,110,113,4985,5414,2408,2419,45,16
+hold2-13,400,502,1390,448,1286,113,1178,218,578,0,219,825,1077,133,244,487,452,284,221,8083,8205,4415,4196,76,40

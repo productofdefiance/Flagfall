@@ -1,0 +1,5 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+bar-9-brain15,2000,154,S:71 N:83,341,1181,93,N:40 S:53
+bar-9-brain13,2000,180,N:97 S:83,402,1323,176,N:92 S:84
+bar-13-brain15,2000,176,N:93 S:83,419,1113,60,S:25 N:35
+bar-13-brain13,2000,171,S:96 N:75,434,1032,50,S:26 N:24

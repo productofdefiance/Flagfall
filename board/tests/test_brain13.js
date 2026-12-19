@@ -55,7 +55,9 @@ for (const k of ["model.fortPull", "model.loneHold"]) {
   const link = W.fromQuery(W.toQuery({ rules: V313.id, format: "blitz5", n: `brain13:${key}=0`, s: "brain13", seed: "AAAA-BBBB-CCCC" }));
   ok(link.n === `brain13:${key}=0`, `... and it survives a round trip through the link (${link.n})`);
 }
-for (const id of Object.keys(DEFAULT_BRAINS)) if (id !== "brain13" && id !== "brain14") {   // Brief 050: Brain 14 is a copy of Brain 13
+// Brief 058: every brain older than Brain 13 has neither; brains from Brain 13 on (Brain 14 and 15 are copies) may keep them
+const fromB13 = (id) => { const m = /^brain(\d+)$/.exec(id); return !!m && +m[1] >= 13; };
+for (const id of Object.keys(DEFAULT_BRAINS)) if (!fromB13(id)) {
   const b = DEFAULT_BRAINS[id];
   ok(!(b.model && ("fortPull" in b.model || "loneHold" in b.model)), `${id} has neither holder setting (frozen)`);
 }
@@ -145,8 +147,8 @@ const g4 = (extraN, extraP) => setup(V312, [["HM", "HM"]].concat(extraN || []), 
   ok(unfinished === 0, `Brain 13 against Brain 12 finishes every game (${played} games, all four formats)`); }
 
 
-// F049-1 (the Editor, 14 Dec): Brain 13 is the default opponent; the release run reads it from brain.js
-ok(require("../brain.js").DEFAULT_OPPONENT === "brain13", "Brain 13 is the default opponent (F049-1)");
+// F049-1 (the Editor, 14 Dec): Brain 13 became the default opponent; the release run reads it from brain.js.
+// Brief 058: which brain is the default is checked in test_current.js only.
 
 console.log(`${n - fails}/${n} Brain 13 checks passed`);
 process.exit(fails ? 1 : 0);

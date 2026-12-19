@@ -51,7 +51,7 @@ const brace = (st, uid) => { const u = U(st, uid); u.braced = true; u.spikeUsed 
   ok(E.fieldOf(st).id === "9v9" && JSON.stringify(E.fieldOf(st).NBRS.F10) === JSON.stringify(["E9", "E10", "F9", "F11", "G9", "G10"]) && E.fieldOf(st).hexBehind("F11", "F12") === "F13", "9v9 geometry as the checks expect"); }
 
 // ---------------------------------------------------------------- 1. The preset
-ok(V311.id === "v3.11" && PRESETS.indexOf(V311) === PRESETS.indexOf(V310) + 1, "v3.11 follows v3.10 (newer rule sets come after it)");
+ok(V311.id === "v3.11" && PRESETS.indexOf(V311) === PRESETS.indexOf(V310) + 1, "v3.11 follows v3.10");
 ok(["cavalry", "fort", "markWhereStands", "aimedReacts"].every((k) => V311.switches[k] === true), "v3.11's four switches are on");
 ok(PRESETS.slice(0, PRESETS.indexOf(V311)).every((p) => !p.switches.cavalry && !p.switches.fort && !p.switches.markWhereStands && !p.switches.aimedReacts), "no older preset has any of them");
 { const g = V311.game;

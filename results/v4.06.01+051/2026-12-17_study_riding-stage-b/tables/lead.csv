@@ -1,0 +1,17 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+h2h-9,2000,165,S:75 N:90,357,1170,118,N:55 S:63
+h2h-13,2000,193,N:101 S:91 both:1,506,1145,66,S:38 N:28
+m3-9-brain15,2000,124,N:67 S:57,272,847,56,S:29 N:27
+m3-9-brain13,2000,76,N:48 S:28,168,436,37,N:18 S:19
+m3-13-brain15,2000,170,N:89 S:81,425,1149,46,S:25 N:21
+m3-13-brain13,2000,120,N:72 S:48,308,735,33,S:22 N:11
+lineup-foot-v-rider1-9,1000,42,S:19 N:23,94,304,44,N:25 S:19
+lineup-foot-v-default-9,1000,54,S:20 N:34,117,391,25,S:11 N:14
+lineup-foot-v-cav-9,1000,10,S:6 N:4,29,31,1,N:1
+lineup-foot-v-rider1-13,1000,75,S:46 N:28 both:1,193,544,33,S:17 N:16
+lineup-foot-v-default-13,1000,82,S:33 N:49,205,579,24,S:12 N:12
+lineup-foot-v-cav-13,1000,36,S:14 N:22,115,175,5,S:4 N:1
+id-5-brain15,200,8,S:4 N:4,14,69,15,N:7 S:8
+id-5-brain13,200,8,S:4 N:4,14,69,15,N:7 S:8
+id-7-brain15,200,9,S:5 N:4,17,100,11,S:5 N:6
+id-7-brain13,200,9,S:5 N:4,17,100,11,S:5 N:6

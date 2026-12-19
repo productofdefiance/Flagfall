@@ -20,10 +20,11 @@ const act = (st, a) => E.act(st, a, steady(st));
 
 // ---------------------------------------------------------------- 1. The preset
 ok(V314 && V313, "v3.14 and v3.13 are presets");
-ok(PRESETS[PRESETS.length - 1] === V314 && /^v3\.14 \(\d{4}-\d\d-\d\d\)$/.test(V314.name), `v3.14 is the newest preset, the new-game default (Brief 050, locked 17 Dec): ${V314.name}`);
+// Brief 058: which preset is the newest (the new-game default) is checked in test_current.js only
+ok(PRESETS.indexOf(V314) === PRESETS.indexOf(V313) + 1 && /^v3\.14 \(\d{4}-\d\d-\d\d\)$/.test(V314.name), `v3.14 follows v3.13, with its date in its name (Brief 050, locked 17 Dec): ${V314.name}`);
 ok(V314.switches.evadeWaitSupport === true, "locked without the brake: a waiting unit gives Support");
 ok(V314.switches.bankEvade === true && V314.switches.evadeWaitSupport === true, "v3.14 has bankEvade and evadeWaitSupport on");
-ok(PRESETS.filter((p) => p !== V314).every((p) => !p.switches.bankEvade && p.switches.evadeWaitSupport === undefined), "only v3.14 has the two switches");
+ok(PRESETS.slice(0, PRESETS.indexOf(V314)).every((p) => !p.switches.bankEvade && p.switches.evadeWaitSupport === undefined), "no preset older than v3.14 has the two switches (newer ones built on it keep them)");
 { const a = copy(V313), b = copy(V314);
   for (const k of ["id", "name", "note"]) { delete a[k]; delete b[k]; }
   delete b.switches.bankEvade; delete b.switches.evadeWaitSupport;

@@ -1,0 +1,79 @@
+{
+ "id": "2026-12-18_screen_evade-holding-settings",
+ "kind": "screen",
+ "version": "v4.08.00+059",
+ "build": null,
+ "commit": "c7f241b19a38b44c6506657cafb3c244c4dbd480",
+ "brief": "059",
+ "question": "Brief 059 settings review: Brain 16 with holdEvade 2 (every Evade held until no other unit can act) against Brain 15, head to head, v3.14, default lineups, every format, 400 games a line (200 per side), on the screen's deals (holdEvade 0 is Brain 15 itself, so the screen's own lines read 1 against 0). Share of decisive games (KO/TKO) for brain A, tiebreak wins apart. A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brief059",
+  "brain16",
+  "brain15",
+  "evade-holding",
+  "v3.14",
+  "screen",
+  "settings-review"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-19T01:25:19.000Z",
+ "finished": "2026-12-19T06:14:46.832Z",
+ "games": 1600,
+ "seed_from": "tests/rng.js lab:evade-holding:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "hold2-5",
+    "a": "brain16:holdEvade=2",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-5"
+   },
+   {
+    "name": "hold2-7",
+    "a": "brain16:holdEvade=2",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "std7",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-7"
+   },
+   {
+    "name": "hold2-9",
+    "a": "brain16:holdEvade=2",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "hold2-13",
+    "a": "brain16:holdEvade=2",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   }
+  ],
+  "measures": [
+   "banked",
+   "evadehold",
+   "light"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "hold2-5: brain16:holdEvade=2 took 52.3% of games against brain15 (decisive 189–170, tiebreak 14–15, draws 12); hold2-7: brain16:holdEvade=2 took 57.0% of games against brain15 (decisive 211–162, tiebreak 12–5, draws 10); hold2-9: brain16:holdEvade=2 took 46.4% of games against brain15 (decisive 169–203, tiebreak 14–9, draws 5); hold2-13: brain16:holdEvade=2 took 45.9% of games against brain15 (decisive 176–207, tiebreak 6–8, draws 3)."
+}

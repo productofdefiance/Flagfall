@@ -3,10 +3,11 @@
 // node tests/test_brain6.js [games per format and lineup, default 30]
 const E = require("../engine.js"), Bot = require("../bot.js");
 const { PRESETS } = require("../data.js"); const { DEFAULT_BRAINS } = require("../brain.js");
-const RS = PRESETS[PRESETS.length - 1], B5 = DEFAULT_BRAINS.brain5, B6 = DEFAULT_BRAINS.brain6;
+const RS = PRESETS.find((p) => p.id === "v3.14");   // pinned by id (Brief 058): the rule set these games were last checked on
+const B5 = DEFAULT_BRAINS.brain5, B6 = DEFAULT_BRAINS.brain6;
 // The hand-built positions (clock 1, clock 2, Evade) were set up on v3.4's dice and stay there (Brief 010). On v3.5 the
 // clock 2 attack has the same kill chance and average hit, but its spread tips Brain 5 itself into bracing, so the
-// position no longer shows the clock's effect. The seeded games below still play the newest preset.
+// position no longer shows the clock's effect. The seeded games below play v3.14, pinned by id (Brief 058).
 const RS_POS = PRESETS.find((p) => p.id === "v3.4");
 const games = +(process.argv[2] || 30);
 let fails = 0, n = 0;

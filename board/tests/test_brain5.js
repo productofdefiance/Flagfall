@@ -3,7 +3,8 @@
 // node tests/test_brain5.js [games per format and lineup, default 30]
 const E = require("../engine.js"), Bot = require("../bot.js");
 const { PRESETS } = require("../data.js"); const { DEFAULT_BRAINS } = require("../brain.js");
-const RS = PRESETS[PRESETS.length - 1], B5 = DEFAULT_BRAINS.brain5;
+const RS = PRESETS.find((p) => p.id === "v3.14");   // pinned by id (Brief 058): the rule set these games were last checked on
+const B5 = DEFAULT_BRAINS.brain5;
 const games = +(process.argv[2] || 30);
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };

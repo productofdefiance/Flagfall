@@ -16,10 +16,11 @@ const N = Math.max(0, +process.argv[2] || 2);
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
 
-// Brief 012: NEW is the newest foot-only preset (v3.10); CAV is the real Cavalry rule set (the newest preset, v3.11, with
-// its two mounted cards worth 2 UC each). Before Brief 012 CAV was a test list built the same way.
+// Brief 012: NEW is the newest foot-only preset (v3.10); CAV is a real Cavalry rule set, with its two mounted cards worth
+// 2 UC each (v3.11's cards; v3.12 to v3.14 keep them). Before Brief 012 CAV was a test list built the same way.
+// Brief 058: CAV is pinned by id to v3.14, the rule set these checks ran on, so a newer rule set doesn't move them.
 const NEW = D.PRESETS.filter((p) => !SQ.hasMounted(p)).pop();
-const CAV = D.PRESETS[D.PRESETS.length - 1];
+const CAV = D.PRESETS.find((p) => p.id === "v3.14"), V311 = D.PRESETS.find((p) => p.id === "v3.11");
 const pick = (counts) => ({ keeper: null, counts });
 
 // ---- 1. The check table ----
@@ -73,7 +74,7 @@ ok(SQ.row(CAV, "HM", "cavalry", 9, pick({ HA: 1, HC: 2 })).locked === "Squad rul
 ok(!SQ.row(NEW, "HM", "open", 7, pick({ HM: 7 })).canAdd, "no + at the cap");
 ok(!SQ.row(CAV, "HC", "open", 9, pick({ HM: 8 })).canAdd && SQ.row(CAV, "HM", "open", 9, pick({ HM: 8 })).canAdd, "a 2 UC unit can't go in with 1 UC left; a 1 UC unit can");
 ok(SQ.isMounted(CAV.cards.HC) && !SQ.isMounted(NEW.cards.HA) && !SQ.isMounted(NEW.cards.LA), "mounted from the unit data: Cavalry yes, Anti-Cavalry no");
-ok(!SQ.hasMounted(NEW) && SQ.hasMounted(CAV) && D.PRESETS.filter((p) => SQ.hasMounted(p)).map((p) => p.id).join() === "v3.11,v3.12,v3.13,v3.14", "only v3.11, v3.12, v3.13 and v3.14 have mounted units (the real cards)");
+ok(!SQ.hasMounted(NEW) && SQ.hasMounted(CAV) && SQ.hasMounted(V311) && D.PRESETS.slice(0, D.PRESETS.indexOf(V311)).every((p) => !SQ.hasMounted(p)), "v3.11 has mounted units (the real cards) and no older preset has (Brief 058: newer ones may keep them)");
 ok(CAV.cards.HC.beings === 2 && CAV.cards.LC.beings === 2 && SQ.isMounted(CAV.cards.LC), "the real Cavalry cards: mounted, 2 UC");
 
 // ---- 3. The bot's lineup inside each rule, and the watch link ----

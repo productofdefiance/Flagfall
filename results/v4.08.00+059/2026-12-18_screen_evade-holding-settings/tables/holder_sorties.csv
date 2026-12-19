@@ -1,0 +1,5 @@
+matchup,games,hs_a_join,hs_a_join_hit,hs_a_join_fell,hs_a_threat,hs_a_threat_hit,hs_a_threat_fell,hs_a_free,hs_a_free_hit,hs_a_free_fell,hs_b_join,hs_b_join_hit,hs_b_join_fell,hs_b_threat,hs_b_threat_hit,hs_b_threat_fell,hs_b_free,hs_b_free_hit,hs_b_free_fell
+hold2-5,400,169,0,0,2,0,0,119,0,0,182,0,0,0,0,0,147,0,0
+hold2-7,400,227,0,0,2,0,0,101,0,0,158,0,0,3,0,0,138,0,0
+hold2-9,400,136,0,0,2,0,0,54,0,0,152,0,0,4,0,0,65,2,2
+hold2-13,400,116,0,0,3,0,0,109,0,0,129,0,0,3,0,0,116,1,1

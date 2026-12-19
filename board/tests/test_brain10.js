@@ -8,7 +8,8 @@
 const fs = require("fs"), path = require("path");
 const E = require("../engine.js"), Bot = require("../bot.js"), W = require("../watch.js"), rng = require("./rng.js");
 const { PRESETS } = require("../data.js"); const BR = require("../brain.js"), { DEFAULT_BRAINS, BRAIN_LABELS } = BR;
-const RS = PRESETS[PRESETS.length - 1], B8 = DEFAULT_BRAINS.brain8, B10 = DEFAULT_BRAINS.brain10;
+const RS = PRESETS.find((p) => p.id === "v3.14");   // pinned by id (Brief 058): the rule set these games were last checked on
+const B8 = DEFAULT_BRAINS.brain8, B10 = DEFAULT_BRAINS.brain10;
 const games = process.argv[2] === undefined ? 20 : +process.argv[2];
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
@@ -60,7 +61,7 @@ ok(B10.note === "Brain 8 with a ceiling on how hard it thinks in one turn. It pl
   ok(JSON.stringify(a) === JSON.stringify(b), "Brain 10 is Brain 8 with plan5.workCap set and nothing else changed"); }
 ok(B10.plan5.workCap > 0, `Brain 10 ships with a work cap (${B10.plan5.workCap} positions per side-turn)`);
 for (const id of ["brain5", "brain6", "brain7", "brain8", "brain9"]) ok(!DEFAULT_BRAINS[id].plan5.workCap, `${id} has no work cap (frozen)`);
-ok(DEFAULT_BRAINS[BR.DEFAULT_OPPONENT].plan5.workCap === B10.plan5.workCap, `the default opponent keeps Brain 10's work cap (Brief 040: Brain 11 is the default; found ${BR.DEFAULT_OPPONENT})`);
+ok(DEFAULT_BRAINS[BR.DEFAULT_OPPONENT].plan5.workCap === B10.plan5.workCap, `the default opponent keeps Brain 10's work cap (found ${BR.DEFAULT_OPPONENT})`);
 ok(BRAIN_LABELS["plan5.workCap"] && BRAIN_LABELS["plan5.workCap"][0] === "Work cap" && /0 means no cap/.test(BRAIN_LABELS["plan5.workCap"][1]), "the work cap has a plain label and help line");
 ok(JSON.stringify(Bot.widths5(5, 3)) === JSON.stringify([[5, 3], [4, 3], [3, 3], [2, 3], [1, 3], [1, 2], [1, 1]]), "a capped plan steps down: fewer choices per unit, then a narrower beam, down to 1 and 1");
 

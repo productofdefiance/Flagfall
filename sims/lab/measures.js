@@ -152,6 +152,89 @@ const MEASURES = {
     }
   },
 
+  evadehold: {
+    about: "Brief 059 (Evade holding, v3.14), per game, each column for brain A's side (_a) and brain B's (_b). ev_pending: Evades an attack (or special) left pending with a legal step; ev_held: of those, still waiting after another friendly unit acted; ev_taken: a step taken; ev_lost_kill: lost because the attacked unit was removed (ruling 1); ev_lapsed: still pending at End turn with a legal step left. kill_ev_lost: kills (the target removed by an attack or special) that cost one or more Light units an Evade, the finisher's own included (a Light finisher next to its target would have had one); kill_ev_lost_heavy: of those, a Heavy friend that had not finished could attack the target just before the kill (in reach to finish instead; it need not have killed). light_kills: kills of a target that two or more of the side's units attacked that turn, all of them Light; light_kills_top_hp: of those, the finisher had the most HP left among the attackers still on the field (ties count). light_turn_end: Light units on the field at their side's End turn; light_exposed: of those, within reach of two or more enemies next turn (the bot's canThreaten). ev_no_cmd: Evades not taken for lack of Command (no legal step after the attack, or none at End turn, because Command ran out), each Evade counted once.",
+    columns: ["ev_pending_a", "ev_pending_b", "ev_held_a", "ev_held_b", "ev_taken_a", "ev_taken_b", "ev_lost_kill_a", "ev_lost_kill_b", "ev_lapsed_a", "ev_lapsed_b",
+      "kill_ev_lost_a", "kill_ev_lost_b", "kill_ev_lost_heavy_a", "kill_ev_lost_heavy_b", "light_kills_a", "light_kills_b", "light_kills_top_hp_a", "light_kills_top_hp_b",
+      "light_turn_end_a", "light_turn_end_b", "light_exposed_a", "light_exposed_b", "ev_no_cmd_a", "ev_no_cmd_b"],
+    make(ctx) {
+      const { E, Bot } = ctx, o = Object.fromEntries(MEASURES.evadehold.columns.map((k) => [k, 0]));
+      const inc = (k, team) => { o[k + (team === ctx.aTeam ? "_a" : "_b")]++; };
+      const heavy = (st, u) => /^heavy/.test(E.card(st, u).icon || "");
+      const ep = new Map();          // uid -> { team, target, moves, held, noCmd }
+      let hit = new Map();           // target uid -> Set of attackers this side-turn
+      let pre = null;                // what stood just before an attack or special
+      const noCmd = (st, u) => /Command for a step/.test(E.whyNoMove(st, u) || "");
+      const legal = (st, uid) => Object.keys(E.options(st, uid).moves).length > 0;
+      const close = (uid, e, how) => { if (how) inc(how, e.team); if (e.moves) inc("ev_taken", e.team); if (e.held) inc("ev_held", e.team); ep.delete(uid); };
+      return {
+        before(st, c) {
+          const a = c.action;
+          pre = null;
+          if ((a.type === "attack" || a.type === "special") && a.uid) {
+            const u = E.unitByUid(st, a.uid), t = a.target && E.unitByUid(st, a.target);
+            if (u && t && t.team !== u.team && t.hp > 0) {
+              const waiting = [...ep].filter(([uid, e]) => e.target === t.uid && uid !== u.uid).map(([uid]) => uid);
+              const ownEvade = isLight(E, st, u) && !!E.card(st, u).evade && E.fieldOf(st).dist(u.hex, t.hex) === 1;
+              const heavyIn = E.alive(st).some((h) => h.team === u.team && h !== u && !h.done && heavy(st, h) && E.options(st, h.uid).attacks.some((x) => x.target === t.uid));
+              const before = [...(hit.get(t.uid) || [])].filter((x) => x !== u.uid).map((x) => E.unitByUid(st, x)).filter((x) => x && x.hp > 0);
+              pre = { team: u.team, target: t.uid, waiting, ownEvade, heavyIn, uHp: u.hp, uLight: isLight(E, st, u), others: before, allLight: isLight(E, st, u) && before.every((x) => isLight(E, st, x)), ids: new Set([u.uid].concat([...(hit.get(t.uid) || [])])) };
+            }
+          }
+          if (a.type === "end") {
+            for (const [uid, e] of [...ep]) {
+              const x = E.unitByUid(st, uid);
+              if (x && x.hp > 0 && !x.done && x.evadeFrom) {
+                if (legal(st, uid)) close(uid, e, "ev_lapsed");
+                else { if (!e.moves && !e.noCmd && noCmd(st, x)) { e.noCmd = true; inc("ev_no_cmd", e.team); } close(uid, e, null); }
+              } else close(uid, e, null);
+            }
+            for (const u of E.alive(st)) if (u.team === st.toMove && isLight(E, st, u)) {
+              inc("light_turn_end", u.team);
+              if (E.alive(st).filter((e) => e.team !== u.team && Bot.canThreaten(st, e, u.hex)).length >= 2) inc("light_exposed", u.team);
+            }
+          }
+          if (a.type === "done" && ep.has(a.uid)) {
+            const e = ep.get(a.uid), x = E.unitByUid(st, a.uid);
+            if (x && !e.moves && !e.noCmd && !legal(st, a.uid) && noCmd(st, x)) { e.noCmd = true; inc("ev_no_cmd", e.team); }
+          }
+        },
+        after(st, c, r) {
+          const a = c.action;
+          if (a.type === "end") { hit = new Map(); pre = null; return; }
+          if (!r || !r.ok) { pre = null; return; }
+          if (pre) {
+            const t = E.unitByUid(st, pre.target);
+            if (!hit.has(pre.target)) hit.set(pre.target, new Set());
+            hit.get(pre.target).add(a.uid);
+            if (t && t.hp <= 0) {
+              const lost = pre.waiting.some((uid) => { const x = E.unitByUid(st, uid); return x && isLight(E, st, x); }) || pre.ownEvade;
+              if (lost) { inc("kill_ev_lost", pre.team); if (pre.heavyIn) inc("kill_ev_lost_heavy", pre.team); }
+              if (pre.others.length >= 1 && pre.allLight) { inc("light_kills", pre.team); if (pre.others.every((x) => pre.uHp >= x.hp)) inc("light_kills_top_hp", pre.team); }
+            }
+          }
+          for (const [uid, e] of [...ep]) {
+            const x = E.unitByUid(st, uid), still = !!(x && x.hp > 0 && !x.done && x.evadeFrom);
+            if (a.uid === uid && a.type === "move") e.moves++;
+            else if (a.uid && a.uid !== uid && still) e.held = true;
+            if (still) continue;
+            const t = E.unitByUid(st, e.target);
+            close(uid, e, x && x.hp > 0 && a.uid !== uid && t && t.hp <= 0 ? "ev_lost_kill" : null);
+          }
+          if ((a.type === "attack" || a.type === "special") && a.uid) {
+            const u = E.unitByUid(st, a.uid);
+            if (u && u.hp > 0 && !u.done && u.evadeFrom && !ep.has(u.uid)) {
+              if (legal(st, u.uid)) { ep.set(u.uid, { team: u.team, target: u.evadeFrom, moves: 0, held: false, noCmd: false }); inc("ev_pending", u.team); }
+              else if (noCmd(st, u)) inc("ev_no_cmd", u.team);
+            }
+          }
+          pre = null;
+        },
+        end(st) { for (const [uid, e] of [...ep]) close(uid, e, null); return o; }
+      };
+    }
+  },
+
   light: {
     about: "Light units: removed, attacked, and their Dodge when attacked (sum of percentages; divide by light_attacked).",
     columns: ["light_start", "light_removed", "light_attacked", "light_dodge_sum"],
@@ -1152,6 +1235,104 @@ MEASURES.open_flag = {
         }
       },
       end() { return o; }
+    };
+  }
+};
+
+// Brief 051 (Riding): the Bot behaviour queue's three rider habits, per side (a_ = brain A's, b_ = brain B's).
+const RD_SIDE = ["riders", "dead_t3", "break_run", "break_run3", "hc_brace_run", "hc_brace_run3"], RD_COLS = [];
+for (const w of ["a", "b"]) for (const k of RD_SIDE) RD_COLS.push(`rd_${w}_${k}`);
+MEASURES.riding = {
+  about: "Brief 051 (Riding), the Bot behaviour queue's items 2, 7 and 11, per side (a_ = brain A's, b_ = brain B's): riders at the start (riders); riders removed before their side's 4th turn starts, so by the end of the enemy turn after its 3rd (dead_t3, item 2: the lone ride on turn 2); the longest run of Breakaway warm-ups by one Light Cavalry with no Breakaway fired between them (break_run, item 7; a lapse doesn't end the run, a firing does) and how many runs reached 3 (break_run3); the longest run of a Heavy Cavalry's own turns ending braced (hc_brace_run, item 11) and how many reached 3 (hc_brace_run3).",
+  columns: RD_COLS,
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(RD_COLS.map((k) => [k, 0]));
+    const who = (t) => (t === ctx.aTeam ? "a" : "b"), inc = (t, k) => { o[`rd_${who(t)}_${k}`]++; }, top = (t, k, v) => { const c = `rd_${who(t)}_${k}`; if (v > o[c]) o[c] = v; };
+    const mounted = (st, u) => !!E.card(st, u).mounted;
+    const turns = { N: 0, S: 0 }, counted = { N: false, S: false }, brk = new Map(), hcb = new Map();
+    let started = false, pend = null;
+    const count3 = (st, t) => { if (counted[t]) return; counted[t] = true; for (const u of st.units) if (u.team === t && mounted(st, u) && u.hp <= 0) inc(t, "dead_t3"); };
+    return {
+      before(st, c) {
+        pend = null;
+        if (!(st.rs.switches && st.rs.switches.cavalry) || st.phase !== "play") return;
+        if (!started) { started = true; for (const u of st.units) if (mounted(st, u)) inc(u.team, "riders"); }
+        const a = c.action, t = st.toMove;
+        if (turns[t] === 3 && !counted[t]) count3(st, t);   // its 4th turn starts
+        if (a.type === "end") {
+          for (const x of E.alive(st)) if (x.team === t && E.card(st, x).special === "charge") {
+            const n = x.braced ? (hcb.get(x.uid) || 0) + 1 : 0; hcb.set(x.uid, n);
+            if (n) { top(t, "hc_brace_run", n); if (n === 3) inc(t, "hc_brace_run3"); }
+          }
+          pend = { end: t };
+          return;
+        }
+        const u = a.uid && E.unitByUid(st, a.uid);
+        if (u && E.specialOf(st, u) === "breakaway" && (a.type === "warmup" || a.type === "special")) pend = { uid: u.uid, team: u.team, type: a.type };
+      },
+      after(st, c, r) {
+        if (!r || !r.ok || c.refusedEnd || !pend) { pend = null; return; }
+        if (pend.end) turns[pend.end]++;
+        else if (pend.type === "warmup") { const n = (brk.get(pend.uid) || 0) + 1; brk.set(pend.uid, n); top(pend.team, "break_run", n); if (n === 3) inc(pend.team, "break_run3"); }
+        else brk.set(pend.uid, 0);
+        pend = null;
+      },
+      end(st) {
+        if (started) for (const t of ["N", "S"]) if (turns[t] >= 3 || st.result) count3(st, t);
+        return o;
+      }
+    };
+  }
+};
+
+// Brief 051 Stage B readings (the Editor, 17 Dec: readings only, no new setting), per side (a_ / b_).
+const RP_SIDE = ["rider_turns", "rider_attacks", "cmd_unused", "charge_warm", "charge_noride", "leave_full", "two_rider_turns"], RP_COLS = [];
+for (const w of ["a", "b"]) for (const k of RP_SIDE) RP_COLS.push(`rp_${w}_${k}`);
+MEASURES.rider_play = {
+  about: "Brief 051 Stage B readings (the Editor, 17 Dec), per side (a_ = brain A's, b_ = brain B's): side-turns that start with at least one of its riders alive (rider_turns); attacks and specials by its riders (rider_attacks); Command left unspent at the end of those side-turns, summed (cmd_unused; / rider_turns = the average); Charge warm-ups (charge_warm) and those after which the Heavy Cavalry, at the start of its next turn, had no Charge to make (charge_noride: the engine refuses a Charge from every ride end; a rider removed before then counts in neither); riders at full HP that start a side-turn with an enemy within 2 hexes and end it with none within 2, without attacking (leave_full: leaving the fight, the guard on cav.riderCaution); side-turns with two or more rider attacks or specials (two_rider_turns). The 13v13 turn-limit share is the outcome table's.",
+  columns: RP_COLS,
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(RP_COLS.map((k) => [k, 0]));
+    const who = (t) => (t === ctx.aTeam ? "a" : "b"), inc = (t, k, n) => { o[`rp_${who(t)}_${k}`] += n === undefined ? 1 : n; };
+    const mounted = (st, u) => !!E.card(st, u).mounted;
+    const near2 = (st, u) => E.alive(st).some((e) => e.team !== u.team && E.fieldOf(st).dist(e.hex, u.hex) <= 2);
+    let key = null, turn = null, pend = null;
+    const pendWarm = new Map();   // HC uid -> its side, warmed and waiting for its next turn
+    const startTurn = (st) => {
+      const t = st.toMove, riders = E.alive(st).filter((u) => u.team === t && mounted(st, u));
+      turn = { team: t, riders: riders.length > 0, attacks: 0, attacked: new Set(), close: riders.filter((u) => u.hp >= u.maxHp - 1e-9 && near2(st, u)).map((u) => u.uid) };
+      if (turn.riders) inc(t, "rider_turns");
+      for (const [uid, side] of [...pendWarm]) {
+        if (side !== t) continue;
+        pendWarm.delete(uid);
+        const u = E.unitByUid(st, uid);
+        if (u && u.hp > 0 && u.sp === "charged" && E.fireBlock(st, u) !== null) inc(t, "charge_noride");
+      }
+    };
+    return {
+      before(st, c) {
+        pend = null;
+        if (!(st.rs.switches && st.rs.switches.cavalry) || st.phase !== "play") return;
+        const k = st.turn + st.toMove;
+        if (k !== key) { key = k; startTurn(st); }
+        const a = c.action, u = a.uid && E.unitByUid(st, a.uid);
+        if (a.type === "end") { pend = { end: true, cmd: st.cmd }; return; }
+        if (u && mounted(st, u) && (a.type === "attack" || a.type === "special")) pend = { attack: u.uid };
+        else if (u && a.type === "warmup" && E.specialOf(st, u) === "charge") pend = { warm: u.uid, team: u.team };
+      },
+      after(st, c, r) {
+        if (!r || !r.ok || c.refusedEnd || !pend || !turn) { pend = null; return; }
+        if (pend.attack) { turn.attacks++; turn.attacked.add(pend.attack); inc(turn.team, "rider_attacks"); }
+        if (pend.warm) { inc(pend.team, "charge_warm"); pendWarm.set(pend.warm, pend.team); }
+        if (pend.end) {
+          if (turn.riders) inc(turn.team, "cmd_unused", Math.round(pend.cmd * 100) / 100);
+          if (turn.attacks >= 2) inc(turn.team, "two_rider_turns");
+          for (const uid of turn.close) { const u = E.unitByUid(st, uid); if (u && u.hp >= u.maxHp - 1e-9 && !turn.attacked.has(uid) && !near2(st, u)) inc(turn.team, "leave_full"); }
+          key = null; turn = null;
+        }
+        pend = null;
+      },
+      end() { for (const k in o) o[k] = Math.round(o[k] * 100) / 100; return o; }
     };
   }
 };

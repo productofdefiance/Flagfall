@@ -5,7 +5,8 @@
 // node tests/test_brain9.js [games per format and lineup, default 30]
 const E = require("../engine.js"), Bot = require("../bot.js"), W = require("../watch.js");
 const { PRESETS } = require("../data.js"); const { DEFAULT_BRAINS, BRAIN_LABELS } = require("../brain.js");
-const RS = PRESETS[PRESETS.length - 1], B8 = DEFAULT_BRAINS.brain8, B9 = DEFAULT_BRAINS.brain9;
+const RS = PRESETS.find((p) => p.id === "v3.14");   // pinned by id (Brief 058): the rule set these games were last checked on
+const B8 = DEFAULT_BRAINS.brain8, B9 = DEFAULT_BRAINS.brain9;
 const games = process.argv[2] === undefined ? 30 : +process.argv[2];
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };

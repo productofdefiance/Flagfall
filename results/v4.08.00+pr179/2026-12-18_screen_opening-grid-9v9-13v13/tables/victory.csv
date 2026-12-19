@@ -1,0 +1,41 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+tfm50-tsm50-9v9,200,level:21 ended_earlier:170 N:5 S:4,0,3,0,0,27,21,46,79,94,93,3,0,17,27,level:21 ended_earlier:170 S:5 N:4,4,35,clock_win:6 lost:3,90,258,-18,192,174,1329,1805.5
+tfm50-ts0-9v9,200,ended_earlier:184 S:6 N:7 level:3,0,7,0,0,29,17,0,0,13,13,0,5,13,27,ended_earlier:184 N:6 S:7 level:3,7,38,lost:7 clock_win:6,144,240,37,155,192,1329,2319.5
+tfm50-tsp50-9v9,200,ended_earlier:179 S:8 N:9 level:4,0,8,1,0,40,35,1,2,14,14,5,5,30,38,ended_earlier:179 N:8 S:9 level:4,16,64,lost:8 clock_win:9,165,209,66,121,187,1329,2316
+tfm50-tsp100-9v9,200,ended_earlier:183 S:6 level:3 N:8,0,5,3,0,44,18,7,0,10,11,0,8,16,43,ended_earlier:183 N:6 level:3 S:8,8,55,lost:5 clock_win:9,173,205,76,113,189,1329,2322
+tfm25-tsm50-9v9,200,ended_earlier:176 S:5 level:16 N:3,0,3,0,5,19,33,44,3,59,57,0,0,28,18,ended_earlier:176 N:5 level:16 S:3,6,33,clock_win:5 lost:3,140,226,37,146,183,1382.5,1560
+tfm25-ts0-9v9,200,ended_earlier:179 S:10 N:5 level:6,3,4,0,0,21,48,1,0,19,19,0,0,46,18,ended_earlier:179 N:10 S:5 level:6,14,58,clock_win:8 lost:4 finished:3,238,138,155,33,188,1382.5,2197
+tfm25-tsp50-9v9,200,ended_earlier:184 N:7 S:7 level:2,1,2,0,0,35,32,0,0,5,6,0,0,31,35,ended_earlier:184 S:7 N:7 level:2,5,64,clock_win:11 lost:2 finished:1,253,123,175,13,188,1382.5,2269
+tfm25-tsp100-9v9,200,ended_earlier:181 N:10 S:6 level:3,1,6,5,0,39,34,1,0,9,7,1,0,31,35,ended_earlier:181 S:10 N:6 level:3,16,67,clock_win:9 lost:5 draw:1 finished:1,191,187,97,92,189,1382.5,2246.5
+tf0-tsm50-9v9,200,ended_earlier:186 level:6 S:6 N:2,0,2,2,0,18,28,1,5,18,18,0,0,27,18,ended_earlier:186 level:6 N:6 S:2,2,38,clock_win:6 lost:2,153,229,48,143,191,1376,1436.5
+tf0-ts0-9v9,200,ended_earlier:185 level:4 S:5 N:6,1,5,0,0,21,24,0,0,18,18,0,0,24,19,ended_earlier:185 level:4 N:5 S:6,15,42,clock_win:5 lost:5 finished:1,190,192,94,97,191,1376,2141
+tf0-tsp50-9v9,200,ended_earlier:188 level:5 S:4 N:3,0,3,0,0,11,23,0,0,16,17,0,0,22,10,ended_earlier:188 level:5 N:4 S:3,6,27,clock_win:4 lost:3,244,142,160,33,193,1376,2243.5
+tf0-tsp100-9v9,200,ended_earlier:187 S:4 N:8 level:1,0,5,5,0,25,29,5,0,5,5,0,0,29,24,ended_earlier:187 N:4 S:8 level:1,11,53,clock_win:7 lost:5,149,235,42,150,192,1376,2225
+tfp50-tsm50-9v9,200,level:6 ended_earlier:182 S:5 N:7,0,6,10,0,29,27,6,8,15,16,2,1,26,25,level:6 ended_earlier:182 N:5 S:7,10,45,clock_win:6 lost:6,176,208,76,116,192,1367.5,1473.5
+tfp50-ts0-9v9,200,level:11 ended_earlier:181 S:6 N:2,1,2,0,0,15,24,10,2,41,42,0,2,23,15,level:11 ended_earlier:181 N:6 S:2,5,32,clock_win:5 lost:2 finished:1,177,199,80,108,188,1367.5,2125.5
+tfp50-tsp50-9v9,200,ended_earlier:182 N:5 level:6 S:7,1,3,1,0,26,27,5,0,25,26,0,0,28,26,ended_earlier:182 S:5 level:6 N:7,13,52,lost:3 clock_win:8 finished:1,175,197,79,107,186,1367.5,2241.5
+tfp50-tsp100-9v9,200,ended_earlier:180 N:8 S:6 level:6,1,3,5,5,30,34,10,1,23,25,0,0,34,27,ended_earlier:180 S:8 N:6 level:6,7,58,lost:3 clock_win:10 finished:1,127,243,19,166,185,1367.5,2262
+tfp100-tsm50-9v9,200,ended_earlier:184 S:6 N:6 level:4,1,4,0,0,22,29,5,0,15,16,0,0,30,19,ended_earlier:184 N:6 S:6 level:4,5,47,clock_win:7 lost:4 finished:1,171,209,71,119,190,1363,1794.5
+tfp100-ts0-9v9,200,S:8 ended_earlier:181 N:5 level:6,0,4,0,0,21,36,5,0,19,20,0,0,35,20,N:8 ended_earlier:181 S:5 level:6,5,52,clock_win:9 lost:4,190,186,96,92,188,1363,2184.5
+tfp100-tsp50-9v9,200,ended_earlier:187 N:6 S:3 level:4,0,3,0,0,25,17,5,0,13,13,0,0,17,23,ended_earlier:187 S:6 N:3 level:4,6,38,lost:3 clock_win:6,149,235,43,149,192,1363,2291
+tfp100-tsp100-9v9,200,ended_earlier:178 N:13 S:4 level:5,0,9,11,0,48,24,6,1,22,21,0,2,22,44,ended_earlier:178 S:13 N:4 level:5,20,66,lost:9 clock_win:8,160,212,61,125,186,1363,2296
+tfm50-tsm50-13v13,200,ended_earlier:174 level:21 S:4 N:1,0,3,0,2,10,15,55,65,95,95,0,0,13,10,ended_earlier:174 level:21 N:4 S:1,3,16,clock_win:2 lost:3,182,176,93,86,179,1962.5,2340.5
+tfm50-ts0-13v13,200,ended_earlier:186 S:7 level:6 N:1,2,1,0,0,14,30,5,0,17,18,7,0,29,12,ended_earlier:186 N:7 level:6 S:1,9,34,clock_win:5 finished:2 lost:1,189,195,92,100,192,1962.5,3036.5
+tfm50-tsp50-13v13,200,ended_earlier:188 S:2 level:7 N:3,0,0,0,0,20,14,0,0,25,25,4,0,14,20,ended_earlier:188 N:2 level:7 S:3,2,25,clock_win:5,208,170,119,70,189,1962.5,3137
+tfm50-tsp100-13v13,200,ended_earlier:186 S:2 level:7 N:5,0,2,1,1,26,17,0,2,21,22,0,3,16,22,ended_earlier:186 N:2 level:7 S:5,5,29,clock_win:5 lost:2,167,215,66,125,191,1962.5,3092.5
+tfm25-tsm50-13v13,200,ended_earlier:191 level:4 S:3 N:2,0,2,0,0,13,17,2,0,9,10,3,0,17,13,ended_earlier:191 level:4 N:3 S:2,6,23,lost:2 clock_win:3,208,180,114,80,194,1834,1703
+tfm25-ts0-13v13,200,ended_earlier:193 level:5 S:1 N:1,1,0,0,0,5,8,2,0,21,21,0,0,7,4,ended_earlier:193 level:5 N:1 S:1,3,10,clock_win:1 finished:1,202,188,106,89,195,1834,2485
+tfm25-tsp50-13v13,200,ended_earlier:187 S:3 level:7 N:3,1,3,0,4,14,21,5,0,27,27,0,1,20,12,ended_earlier:187 N:3 level:7 S:3,10,25,clock_win:2 lost:3 finished:1,98,282,-21,211,190,1834,2924.5
+tfm25-tsp100-13v13,200,ended_earlier:192 level:4 S:4,0,2,0,2,6,21,0,0,9,10,0,0,20,6,ended_earlier:192 level:4 N:4,4,17,clock_win:2 lost:2,206,186,110,86,196,1834,2988
+tf0-tsm50-13v13,200,level:6 ended_earlier:189 N:4 S:1,1,1,0,0,17,11,0,2,20,21,6,0,11,16,level:6 ended_earlier:189 S:4 N:1,5,19,lost:1 clock_win:3 finished:1,194,194,97,97,194,1852,1628.5
+tf0-ts0-13v13,200,ended_earlier:188 S:4 level:5 N:3,1,2,0,0,16,13,0,10,22,21,0,0,14,16,ended_earlier:188 N:4 level:5 S:3,6,27,lost:2 clock_win:4 finished:1,189,195,93,99,192,1852,2431
+tf0-tsp50-13v13,200,ended_earlier:186 N:3 S:5 level:6,0,3,0,1,13,34,0,7,20,20,2,1,33,12,ended_earlier:186 S:3 N:5 level:6,7,35,lost:3 clock_win:5,190,190,94,96,190,1852,2781.5
+tf0-tsp100-13v13,200,ended_earlier:184 N:3 S:5 level:8,1,2,5,2,23,29,0,1,23,23,9,2,29,23,ended_earlier:184 S:3 N:5 level:8,10,39,clock_win:5 draw:1 finished:1 lost:1,190,188,95,94,189,1852,2993
+tfp50-tsm50-13v13,200,ended_earlier:194 S:2 level:4,2,0,0,0,0,11,5,0,17,16,0,0,12,0,ended_earlier:194 N:2 level:4,9,10,finished:2,237,157,149,48,197,1819,1604
+tfp50-ts0-13v13,200,ended_earlier:192 level:3 S:4 N:1,2,1,1,0,6,23,0,0,10,10,3,0,21,4,ended_earlier:192 level:3 N:4 S:1,9,23,clock_win:2 finished:2 lost:1,160,230,53,142,195,1819,2391
+tfp50-tsp50-13v13,200,ended_earlier:193 level:3 N:2 S:2,0,3,0,1,17,10,1,4,9,8,0,7,7,16,ended_earlier:193 level:3 S:2 N:2,13,18,clock_win:1 lost:3,191,201,92,104,196,1819,2867.5
+tfp50-tsp100-13v13,200,ended_earlier:191 level:5 S:2 N:2,0,1,0,0,16,11,0,0,12,14,0,5,11,16,ended_earlier:191 level:5 N:2 S:2,3,19,clock_win:3 lost:1,126,262,12,182,194,1819,2997.5
+tfp100-tsm50-13v13,200,ended_earlier:189 level:6 S:3 N:2,0,3,0,1,14,9,0,8,27,26,0,5,6,14,ended_earlier:189 level:6 N:3 S:2,5,18,lost:3 clock_win:2,200,186,105,88,193,1806,1587.5
+tfp100-ts0-13v13,200,ended_earlier:190 level:4 N:5 S:1,2,2,10,0,19,11,5,0,15,14,0,0,10,20,ended_earlier:190 level:4 S:5 N:1,11,25,lost:2 clock_win:2 finished:2,158,230,52,142,194,1806,2425
+tfp100-tsp50-13v13,200,ended_earlier:183 level:11 S:3 N:3,0,2,0,0,20,18,1,7,42,40,3,2,16,20,ended_earlier:183 level:11 N:3 S:3,3,25,lost:2 clock_win:4,215,159,129,58,187,1806,2851
+tfp100-tsp100-13v13,200,ended_earlier:188 S:2 N:3 level:7,2,0,0,0,25,10,0,0,21,20,3,0,10,24,ended_earlier:188 N:2 S:3 level:7,5,22,finished:2 clock_win:3,281,105,207,-14,193,1806,3010.5
