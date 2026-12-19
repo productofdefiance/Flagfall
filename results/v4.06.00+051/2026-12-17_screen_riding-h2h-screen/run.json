@@ -1,0 +1,220 @@
+{
+ "id": "2026-12-17_screen_riding-h2h-screen",
+ "kind": "screen",
+ "version": "v4.06.00+051",
+ "build": null,
+ "commit": "80ff7e617d56689fdf0e52c7072655115031e17a",
+ "brief": "051",
+ "question": "Brief 051 Stage A, head to head: Brain 15 with one setting changed from the base against Brain 13 (the base): cav.warmFromRide 0.25, 0.5, 0.75, 1; cav.pursuitSetup 0.5, 1, 2; cav.riderCaution 1.5, 2.5. v3.14, 9v9 and 13v13 default lineups, 400 games a line (200 per side) on the same deals for every line of a format. Base = Brain 15 at its base values (warmFromRide 0, pursuitSetup 0, riderCaution 1), which plays Brain 13 game for game. Rider warm-ups warmed, fired and lapsed, Pursuits, Charge multipliers, riders speared (warmups, cavalry), riders dead by their side's turn 3, Breakaway warm-up runs, Heavy Cavalry brace runs (riding). A screen: gaps under about 4 points are noise (F23).",
+ "tags": [
+  "brief051",
+  "brain15",
+  "cavalry",
+  "riding",
+  "v3.14",
+  "f043-3",
+  "stage-a"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-17T15:16:16.000Z",
+ "finished": "2026-12-18T01:09:08.359Z",
+ "games": 7200,
+ "seed_from": "tests/rng.js lab:riding:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "wfr025-h2h-9",
+    "a": "brain15:warmFromRide=0.25",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "wfr05-h2h-9",
+    "a": "brain15:warmFromRide=0.5",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "wfr075-h2h-9",
+    "a": "brain15:warmFromRide=0.75",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "wfr1-h2h-9",
+    "a": "brain15:warmFromRide=1",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "ps05-h2h-9",
+    "a": "brain15:pursuitSetup=0.5",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "ps1-h2h-9",
+    "a": "brain15:pursuitSetup=1",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "ps2-h2h-9",
+    "a": "brain15:pursuitSetup=2",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "rc15-h2h-9",
+    "a": "brain15:riderCaution=1.5",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "rc25-h2h-9",
+    "a": "brain15:riderCaution=2.5",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "wfr025-h2h-13",
+    "a": "brain15:warmFromRide=0.25",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "wfr05-h2h-13",
+    "a": "brain15:warmFromRide=0.5",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "wfr075-h2h-13",
+    "a": "brain15:warmFromRide=0.75",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "wfr1-h2h-13",
+    "a": "brain15:warmFromRide=1",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "ps05-h2h-13",
+    "a": "brain15:pursuitSetup=0.5",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "ps1-h2h-13",
+    "a": "brain15:pursuitSetup=1",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "ps2-h2h-13",
+    "a": "brain15:pursuitSetup=2",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "rc15-h2h-13",
+    "a": "brain15:riderCaution=1.5",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "rc25-h2h-13",
+    "a": "brain15:riderCaution=2.5",
+    "b": "brain13",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   }
+  ],
+  "measures": [
+   "warmups",
+   "cavalry",
+   "riding",
+   "rideovers"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "18 matchups, 7200 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 38.1% (wfr05-h2h-9) to 64.4% (rc15-h2h-13)."
+}

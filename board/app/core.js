@@ -190,6 +190,7 @@
       const s = this.summary(match, st, st.result.how, st.result.winner);
       const loc = this.local("matches") || {}; loc[match.id] = s; this.local("matches", loc);
       this.local("record." + match.id, match);   // the full match, for Copy on the Matches screen (Build 3 on)
+      if (GGApp.primerMatchEnded) GGApp.primerMatchEnded(match.id);   // Brief 054: Your first match's row is done when it ends
       return this.write("matches/" + match.id, Object.assign({}, s, { match })).catch(() => {});
     },
     saveAbandoned(match, st) {
@@ -269,6 +270,7 @@
     if (App.view === "setup" && v !== "setup") { const sc = $("view-setup").querySelector(".scroll"); App.setupScroll = sc ? sc.scrollTop : 0; }   // Brief 030: kept when you come back
     if (v !== "setup" && App.personaSide) { App.personaSide = null; GGApp.renderPersona(); }
     App.view = v;
+    if (v !== "chapter" && GGApp.renderFirstSheet) { App.firstSheet = null; GGApp.renderFirstSheet(); }   // Brief 054: the first match's sheet closes on leaving
     if (v !== "lineup" && App.lineupCard) { App.lineupCard = null; GGApp.renderLineupCard(); }
     if (v !== "play" && App.ui.menu) { App.ui.menu = false; GGApp.renderMenu(); }
     VIEWS.forEach((x) => ($("view-" + x).hidden = x !== v));
