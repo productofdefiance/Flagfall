@@ -1,7 +1,7 @@
-STATUS · updated 20 Dec 2026, 7:51 am ET
+STATUS · updated 20 Dec 2026, 9:04 am ET
 
-NEEDS YOU · 0
-  Nothing needs you.
+NEEDS YOU · 1
+  1. Review 060 Breakaway weave · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/186/
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (19 Dec, 7:00 pm ET)
-  Queue: 2 jobs waiting, oldest 0 min
+  Queue: clear
   study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec
   release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec
   nightly v4.09.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 19 Dec
@@ -30,7 +30,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    060 Breakaway weave · PR #186 · Draft · checks running · not reviewed
+    060 Breakaway weave · PR #186 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
