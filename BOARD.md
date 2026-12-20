@@ -1,4 +1,4 @@
-STATUS · updated 20 Dec 2026, 7:23 am ET
+STATUS · updated 20 Dec 2026, 7:40 am ET
 
 NEEDS YOU · 1
   1. F060-6 · 20 Dec · The release run's replay-hash check now takes 4 h 08 min of its 5 h limit (3 h 12 min before Brain 17 became the… · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D6
@@ -35,7 +35,8 @@ BUILDS
   Ready to start
     none
   Waiting
-    055 Cavalry lab ← 060
+    055 Cavalry lab ← 060, 062
+    062 Replay hash parts ← 060
   Merged (last 3)
     061 Repairs · 20 Dec
     059 Evade holding · v4.09.00 · 19 Dec
