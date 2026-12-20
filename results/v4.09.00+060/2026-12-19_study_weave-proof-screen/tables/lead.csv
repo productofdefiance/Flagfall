@@ -1,0 +1,21 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+proof-default-9-v314,200,15,N:7 S:8,33,94,13,S:8 N:5
+proof-default-9-v315,200,10,S:7 N:3,21,88,10,S:4 N:6
+proof-foot-9-v314,200,15,N:7 S:8,32,108,5,N:4 S:1
+proof-foot-9-v315,200,12,N:7 S:5,24,78,4,N:3 S:1
+proof-heavy-9-v314,200,15,S:7 N:8,38,76,8,S:5 N:3
+proof-heavy-9-v315,200,17,S:8 N:9,43,127,3,S:2 N:1
+proof-cav-9-v314,200,4,S:1 N:3,10,24,2,S:2
+proof-cav-9-v315,200,11,N:4 S:7,31,48,7,S:3 N:4
+proof-cavsquad-v-foot-9-v314,200,5,S:4 N:1,14,19,1,S:1
+proof-cavsquad-v-foot-9-v315,200,5,N:3 S:2,10,28,2,N:1 S:1
+proof-default-13-v314,200,17,S:9 N:8,43,113,5,S:4 N:1
+proof-default-13-v315,200,16,N:10 S:6,42,81,1,N:1
+proof-foot-13-v314,200,14,N:7 S:7,37,90,8,S:5 N:3
+proof-foot-13-v315,200,21,N:9 S:12,49,174,4,S:2 N:2
+proof-heavy-13-v314,200,18,S:10 N:8,47,81,2,S:1 N:1
+proof-heavy-13-v315,200,14,N:7 S:7,35,75,2,S:2
+proof-cav-13-v314,200,12,S:9 N:3,48,42,0,
+proof-cav-13-v315,200,35,S:12 N:23,156,135,1,N:1
+proof-cavsquad-v-foot-13-v314,200,5,N:3 S:2,17,26,0,
+proof-cavsquad-v-foot-13-v315,200,20,N:7 S:13,64,73,0,

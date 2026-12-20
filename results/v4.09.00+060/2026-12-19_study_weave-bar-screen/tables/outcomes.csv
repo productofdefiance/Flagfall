@@ -1,0 +1,11 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+b16-bar-9,brain16,brain16:taught=0,v3.15,s9,default,400,247,128,8,13,4,0,0,362,1,12,21,4,25,1,16.16,375,0.4187,0.6425,0.025
+base-bar-9,brain17,brain17:taught=0,v3.15,s9,default,400,284,92,8,14,2,0,0,368,0,8,22,2,24,0,15.56,376,0.4043,0.7325,0.025
+bg15-bar-9,brain17:breakGuess=1.5,brain17:taught=0,v3.15,s9,default,400,257,110,13,17,3,0,0,358,0,9,30,3,33,0,16.2,367,0.4469,0.6787,0.025
+bg25-bar-9,brain17:breakGuess=2.5,brain17:taught=0,v3.15,s9,default,400,280,95,13,10,2,0,0,365,1,9,23,2,25,1,15.5,375,0.3547,0.735,0.025
+bg3-bar-9,brain17:breakGuess=3,brain17:taught=0,v3.15,s9,default,400,268,104,15,12,1,0,0,366,0,6,27,1,28,0,15.41,372,0.4301,0.7087,0.025
+b16-bar-13,brain16,brain16:taught=0,v3.15,s13,default,400,257,132,5,5,1,0,0,379,1,9,10,1,11,1,16.82,389,0.3085,0.6563,0.025
+base-bar-13,brain17,brain17:taught=0,v3.15,s13,default,400,251,130,9,9,1,0,0,366,1,14,18,1,19,1,17.24,381,0.336,0.6512,0.025
+bg15-bar-13,brain17:breakGuess=1.5,brain17:taught=0,v3.15,s13,default,400,244,141,4,9,2,0,0,369,1,15,13,2,15,2,17.28,385,0.3013,0.6225,0.025
+bg25-bar-13,brain17:breakGuess=2.5,brain17:taught=0,v3.15,s13,default,400,233,151,6,7,3,0,0,373,0,11,13,3,16,0,17.17,384,0.3151,0.6012,0.025
+bg3-bar-13,brain17:breakGuess=3,brain17:taught=0,v3.15,s13,default,400,251,136,4,7,2,0,0,378,0,9,11,2,13,0,16.86,387,0.3385,0.64,0.025

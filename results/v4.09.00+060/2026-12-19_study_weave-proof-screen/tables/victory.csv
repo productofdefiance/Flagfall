@@ -1,0 +1,21 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+proof-default-9-v314,200,ended_earlier:176 S:10 N:10 level:4,0,10,0,0,40,44,0,1,16,15,0,0,40,38,ended_earlier:176 N:10 S:10 level:4,17,75,lost:10 clock_win:10,208,166,119,68,187,1387.5,2236.5
+proof-default-9-v315,200,ended_earlier:177 S:9 level:9 N:5,1,7,0,4,28,36,0,14,33,32,0,1,32,25,ended_earlier:177 N:9 level:9 S:5,12,52,clock_win:6 draw:1 lost:6 finished:1,155,221,52,136,188,1387.5,2236.5
+proof-foot-9-v314,200,ended_earlier:187 N:4 level:5 S:4,1,3,0,0,21,26,0,0,13,15,0,2,24,20,ended_earlier:187 S:4 level:5 N:4,12,36,clock_win:4 finished:1 lost:3,195,191,98,95,193,1382.5,2318.5
+proof-foot-9-v315,200,ended_earlier:192 N:3 S:2 level:3,1,1,0,0,15,12,5,0,10,12,0,0,12,14,ended_earlier:192 S:3 N:2 level:3,6,23,finished:1 clock_win:3 lost:1,215,175,122,73,195,1382.5,2318.5
+proof-heavy-9-v314,200,ended_earlier:189 level:3 N:5 S:3,1,2,0,0,20,19,0,0,12,12,0,0,19,19,ended_earlier:189 level:3 S:5 N:3,9,35,lost:2 clock_win:5 finished:1,180,204,81,111,192,1371.5,2321.5
+proof-heavy-9-v315,200,ended_earlier:193 N:5 S:1 level:1,1,1,0,0,20,8,0,0,3,3,0,0,8,20,ended_earlier:193 S:5 N:1 level:1,4,26,finished:1 clock_win:4 lost:1,202,190,106,90,196,1371.5,2321.5
+proof-cav-9-v314,200,ended_earlier:193 level:5 S:1 N:1,0,2,0,0,2,10,5,0,17,15,0,0,10,1,ended_earlier:193 level:5 N:1 S:1,1,5,lost:2,190,206,89,109,198,1341.5,1945
+proof-cav-9-v315,200,ended_earlier:182 level:14 S:3 N:1,0,2,0,0,13,25,10,10,37,36,0,0,23,12,ended_earlier:182 level:14 N:3 S:1,4,15,clock_win:2 lost:2,203,183,108,85,193,1341.5,1945
+proof-cavsquad-v-foot-9-v314,200,ended_earlier:199 N:1,0,0,0,0,5,0,0,0,0,0,0,0,0,5,ended_earlier:199 S:1,0,5,clock_win:1,200,198,101,98,199,1358.5,2125
+proof-cavsquad-v-foot-9-v315,200,ended_earlier:198 S:1 N:1,0,0,0,0,5,5,0,0,0,0,0,0,5,5,ended_earlier:198 N:1 S:1,0,10,clock_win:2,206,190,109,89,198,1358.5,2125
+proof-default-13-v314,200,ended_earlier:185 level:7 N:5 S:3,2,3,1,0,33,19,3,0,22,21,0,0,17,30,ended_earlier:185 level:7 S:5 N:3,15,38,finished:2 lost:3 clock_win:3,187,197,91,101,192,1854,2999
+proof-default-13-v315,200,ended_earlier:192 level:6 N:1 S:1,0,1,0,0,8,7,0,0,24,24,0,0,7,8,ended_earlier:192 level:6 S:1 N:1,3,10,lost:1 clock_win:1,203,187,108,87,195,1854,2999
+proof-foot-13-v314,200,ended_earlier:181 level:10 N:4 S:5,1,5,0,0,25,31,4,0,34,33,1,0,30,23,ended_earlier:181 level:10 S:4 N:5,21,38,lost:5 clock_win:3 finished:1,191,189,95,95,190,1923,3100
+proof-foot-13-v315,200,ended_earlier:188 N:4 level:5 S:3,2,1,2,0,23,18,0,2,11,12,0,0,18,21,ended_earlier:188 S:4 level:5 N:3,11,31,clock_win:4 finished:2 lost:1,290,98,217,-23,194,1923,3100
+proof-heavy-13-v314,200,ended_earlier:194 level:3 S:2 N:1,0,2,0,0,5,8,0,0,12,13,0,0,7,4,ended_earlier:194 level:3 N:2 S:1,3,9,clock_win:1 lost:2,212,182,117,80,197,1895,2987
+proof-heavy-13-v315,200,S:3 ended_earlier:195 N:1 level:1,0,4,0,0,3,11,0,0,6,6,0,0,10,3,N:3 ended_earlier:195 S:1 level:1,9,14,lost:4,212,184,117,81,198,1895,2987
+proof-cav-13-v314,200,ended_earlier:200,,,0,0,0,0,0,0,0,0,0,0,0,0,ended_earlier:200,0,0,,216,184,120,80,200,1775,2972
+proof-cav-13-v315,200,ended_earlier:197 S:3,0,2,0,0,2,11,0,0,0,0,0,0,9,2,ended_earlier:197 N:3,4,11,lost:2 clock_win:1,206,192,108,91,199,1775,2972
+proof-cavsquad-v-foot-13-v314,200,ended_earlier:199 S:1,1,0,0,0,0,2,0,0,0,0,0,0,2,0,ended_earlier:199 N:1,2,2,finished:1,200,200,100,100,200,1850,3065.5
+proof-cavsquad-v-foot-13-v315,200,ended_earlier:199 N:1,1,0,0,0,2,0,0,0,0,0,0,0,0,3,ended_earlier:199 S:1,3,3,finished:1,212,188,115,85,200,1850,3065.5

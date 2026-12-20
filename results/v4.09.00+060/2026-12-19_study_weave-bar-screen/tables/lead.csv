@@ -1,0 +1,11 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+b16-bar-9,400,34,N:19 S:15,71,271,22,S:13 N:9
+base-bar-9,400,34,N:17 S:17,67,237,21,S:13 N:8
+bg15-bar-9,400,37,S:15 N:22,78,229,31,S:14 N:17
+bg25-bar-9,400,27,N:15 S:12,56,188,21,N:6 S:15
+bg3-bar-9,400,21,N:12 S:9,48,141,22,N:10 S:12
+b16-bar-13,400,33,N:21 S:12,92,238,8,N:3 S:5
+base-bar-13,400,34,N:19 S:15,90,304,16,N:10 S:6
+bg15-bar-13,400,28,N:15 S:13,75,248,10,N:5 S:5
+bg25-bar-13,400,29,N:18 S:11,78,254,11,S:6 N:5
+bg3-bar-13,400,31,S:20 N:11,83,243,10,S:7 N:3

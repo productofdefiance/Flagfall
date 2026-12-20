@@ -1,0 +1,11 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+b16-bar-9,400,ended_earlier:369 N:11 S:14 level:6,0,6,0,2,55,66,11,1,22,24,0,1,64,51,ended_earlier:369 S:11 N:14 level:6,15,111,clock_win:19 lost:5 draw:1,348,402,153,222,375,2764,4533.5
+base-bar-9,400,ended_earlier:374 N:12 S:11 level:3,0,1,0,0,60,56,10,0,10,11,5,1,56,59,ended_earlier:374 S:12 N:11 level:3,9,112,clock_win:22 lost:1,396,356,213,163,376,2764,4533.5
+bg15-bar-9,400,ended_earlier:360 N:17 S:16 level:7,0,5,0,3,87,73,5,7,25,25,0,1,69,86,ended_earlier:360 S:17 N:16 level:7,11,149,clock_win:28 lost:5,387,347,209,158,367,2764,4573
+bg25-bar-9,400,ended_earlier:368 S:12 N:16 level:4,0,7,9,5,69,58,10,0,16,16,5,0,56,66,ended_earlier:368 N:12 S:16 level:4,13,120,clock_win:21 lost:7,418,332,241,134,375,2764,4594
+bg3-bar-9,400,ended_earlier:368 S:16 N:13 level:3,1,4,10,5,70,67,5,1,11,13,0,0,67,68,ended_earlier:368 N:16 S:13 level:3,9,133,clock_win:24 finished:1 lost:4,395,349,215,157,372,2764,4528
+b16-bar-13,400,ended_earlier:379 level:10 S:4 N:7,3,2,0,3,38,33,0,5,29,27,0,0,29,36,ended_earlier:379 level:10 N:4 S:7,13,47,lost:2 clock_win:6 finished:3,491,287,322,67,389,3698,5895.5
+base-bar-13,400,ended_earlier:373 level:11 S:10 N:6,3,2,4,2,40,68,0,1,26,25,0,0,64,36,ended_earlier:373 level:11 N:10 S:6,15,76,lost:2 clock_win:11 finished:3,445,317,269,112,381,3698,5895.5
+bg15-bar-13,400,ended_earlier:371 level:15 S:5 N:9,7,1,2,3,48,47,0,1,42,42,2,1,43,46,ended_earlier:371 level:15 N:5 S:9,28,62,finished:7 clock_win:6 lost:1,446,324,268,117,385,3698,5907.5
+bg25-bar-13,400,ended_earlier:375 level:13 N:5 S:7,3,1,0,0,42,45,1,0,36,36,9,0,42,39,ended_earlier:375 level:13 S:5 N:7,14,59,finished:3 lost:1 clock_win:8,475,293,306,78,384,3698,5941.5
+bg3-bar-13,400,level:12 ended_earlier:376 S:9 N:3,4,2,0,0,25,64,0,1,28,25,1,4,62,22,level:12 ended_earlier:376 N:9 S:3,19,56,clock_win:6 finished:4 lost:2,486,288,317,70,387,3698,5899

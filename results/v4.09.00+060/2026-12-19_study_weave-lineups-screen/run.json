@@ -1,0 +1,289 @@
+{
+ "id": "2026-12-19_study_weave-lineups-screen",
+ "kind": "study",
+ "version": "v4.09.00+060",
+ "build": null,
+ "commit": "988dafbe76a8c767d6c5733aec3c553b78ed02c7",
+ "brief": "060",
+ "question": "Brief 060 Stage A, how far the weave alone moves Light Cavalry before brief 055: Measurement 3 (the default lineup, brain A, against HC -> HM + LM and LC -> LR + LA, brain B; mirrors, 400 games a line) and #143's lineup screen (all foot, brain A, against one rider, the default and Cavalry only; mirrors, 200 games a line), each on v3.14 played by Brain 15 and on v3.15 played by Brain 17, on the same deals; and the 5v5 and 7v7 identity check: v3.15 Brain 17 mirrors against v3.14 Brain 16 mirrors, 200 games each on the same deals, every game's hash (no riders there, so every hash should match).",
+ "tags": [
+  "brief060",
+  "brain17",
+  "brain15",
+  "brain16",
+  "cavalry",
+  "breakaway-weave",
+  "v3.15",
+  "v3.14",
+  "stage-a",
+  "screen",
+  "lineups",
+  "identity"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-19T18:52:11.000Z",
+ "finished": "2026-12-20T04:02:02.099Z",
+ "games": 4800,
+ "seed_from": "tests/rng.js lab:weave-lineups:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "m3-9-v314",
+    "a": "brain15",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "m3-9",
+    "lineup_a": "HC LC HM HA HR LR LA",
+    "lineup_b": "HM LM LR LA HM HA HR LR LA"
+   },
+   {
+    "name": "lineup-foot-v-rider1-9-v314",
+    "a": "brain15",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-9",
+    "lineup_a": "HM HM LM HA HR LR LR LA LA",
+    "lineup_b": "LC HM HM LM HA HR LR LA"
+   },
+   {
+    "name": "lineup-foot-v-default-9-v314",
+    "a": "brain15",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-9",
+    "lineup_a": "HM HM LM HA HR LR LR LA LA",
+    "lineup_b": "HC LC HM HA HR LR LA"
+   },
+   {
+    "name": "lineup-foot-v-cav-9-v314",
+    "a": "brain15",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-9",
+    "lineup_a": "HM HM LM HA HR LR LR LA LA",
+    "lineup_b": "HC HC LC LC HM"
+   },
+   {
+    "name": "m3-9-v315",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "m3-9",
+    "lineup_a": "HC LC HM HA HR LR LA",
+    "lineup_b": "HM LM LR LA HM HA HR LR LA"
+   },
+   {
+    "name": "lineup-foot-v-rider1-9-v315",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-9",
+    "lineup_a": "HM HM LM HA HR LR LR LA LA",
+    "lineup_b": "LC HM HM LM HA HR LR LA"
+   },
+   {
+    "name": "lineup-foot-v-default-9-v315",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-9",
+    "lineup_a": "HM HM LM HA HR LR LR LA LA",
+    "lineup_b": "HC LC HM HA HR LR LA"
+   },
+   {
+    "name": "lineup-foot-v-cav-9-v315",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-9",
+    "lineup_a": "HM HM LM HA HR LR LR LA LA",
+    "lineup_b": "HC HC LC LC HM"
+   },
+   {
+    "name": "m3-13-v314",
+    "a": "brain15",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "m3-13",
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM",
+    "lineup_b": "HM LM LR LA HM HM HA HA HR LR LA LM LM"
+   },
+   {
+    "name": "lineup-foot-v-rider1-13-v314",
+    "a": "brain15",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-13",
+    "lineup_a": "HM HM HM LM LM LM HA HA HR LR LR LA LA",
+    "lineup_b": "LC HM HM HM LM LM LM HA HA HR LR LA"
+   },
+   {
+    "name": "lineup-foot-v-default-13-v314",
+    "a": "brain15",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-13",
+    "lineup_a": "HM HM HM LM LM LM HA HA HR LR LR LA LA",
+    "lineup_b": "HC LC HM HM HA HA HR LR LA LM LM"
+   },
+   {
+    "name": "lineup-foot-v-cav-13-v314",
+    "a": "brain15",
+    "b": "brain15",
+    "rules": "v3.14",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-13",
+    "lineup_a": "HM HM HM LM LM LM HA HA HR LR LR LA LA",
+    "lineup_b": "HC HC HC LC LC LC HM"
+   },
+   {
+    "name": "m3-13-v315",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "m3-13",
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM",
+    "lineup_b": "HM LM LR LA HM HM HA HA HR LR LA LM LM"
+   },
+   {
+    "name": "lineup-foot-v-rider1-13-v315",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-13",
+    "lineup_a": "HM HM HM LM LM LM HA HA HR LR LR LA LA",
+    "lineup_b": "LC HM HM HM LM LM LM HA HA HR LR LA"
+   },
+   {
+    "name": "lineup-foot-v-default-13-v315",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-13",
+    "lineup_a": "HM HM HM LM LM LM HA HA HR LR LR LA LA",
+    "lineup_b": "HC LC HM HM HA HA HR LR LA LM LM"
+   },
+   {
+    "name": "lineup-foot-v-cav-13-v315",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "lineup-13",
+    "lineup_a": "HM HM HM LM LM LM HA HA HR LR LR LA LA",
+    "lineup_b": "HC HC HC LC LC LC HM"
+   },
+   {
+    "name": "id-5-v314-brain16",
+    "a": "brain16",
+    "b": "brain16",
+    "rules": "v3.14",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "id-5",
+    "measures": [
+     "hash"
+    ]
+   },
+   {
+    "name": "id-5-v315-brain17",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "id-5",
+    "measures": [
+     "hash"
+    ]
+   },
+   {
+    "name": "id-7-v314-brain16",
+    "a": "brain16",
+    "b": "brain16",
+    "rules": "v3.14",
+    "format": "std7",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "id-7",
+    "measures": [
+     "hash"
+    ]
+   },
+   {
+    "name": "id-7-v315-brain17",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "mix": "default",
+    "games": 200,
+    "seed_as": "id-7",
+    "measures": [
+     "hash"
+    ]
+   }
+  ],
+  "measures": [
+   "warmups",
+   "cavalry",
+   "riding",
+   "rideovers"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "20 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 4.1% of games."
+}
