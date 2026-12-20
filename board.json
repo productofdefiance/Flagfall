@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T19:17:43.818Z",
- "board": "STATUS · updated 20 Dec 2026, 2:17 pm ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.10.00 · Build 51 · Rules v3.15 · Brain 17\n  Building: none\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (19 Dec, 7:00 pm ET)\n  Queue: 8 jobs waiting, oldest 0 min\n  study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec\n  release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec\n  nightly v4.09.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 19 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.09.00: stalls 8.1% In zone · fairness 33.1% Below · bot speed 0.84 s Under\n  7v7 v4.09.00: stalls 11.4% In zone · fairness 49.6% In zone · bot speed 1.3 s Under\n  9v9 v4.09.00: stalls 7.7% In zone · fairness 48.8% In zone · bot speed 2.5 s Under\n  13v13 v4.09.00: stalls 3.1% In zone · fairness 42.3% Below · bot speed 5.6 s Under\n\nFLAGS (open, newest first)\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    none\n  Ready to start\n    062 Replay hash parts\n  Waiting\n    055 Cavalry lab ← 062\n  Merged (last 3)\n    060 Breakaway weave · v4.10.00 · 20 Dec\n    061 Repairs · 20 Dec\n    059 Evade holding · v4.09.00 · 19 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec\n  Closed (last 5)\n    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n",
+ "updated": "2026-12-20T19:18:28.890Z",
+ "board": "STATUS · updated 20 Dec 2026, 2:18 pm ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.10.00 · Build 51 · Rules v3.15 · Brain 17\n  Building: none\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (19 Dec, 7:00 pm ET)\n  Queue: 13 jobs waiting, oldest 0 min · lab using 3 of 20\n  study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec\n  release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec\n  nightly v4.09.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 19 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.09.00: stalls 8.1% In zone · fairness 33.1% Below · bot speed 0.84 s Under\n  7v7 v4.09.00: stalls 11.4% In zone · fairness 49.6% In zone · bot speed 1.3 s Under\n  9v9 v4.09.00: stalls 7.7% In zone · fairness 48.8% In zone · bot speed 2.5 s Under\n  13v13 v4.09.00: stalls 3.1% In zone · fairness 42.3% Below · bot speed 5.6 s Under\n\nFLAGS (open, newest first)\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    none\n  Ready to start\n    062 Replay hash parts\n  Waiting\n    055 Cavalry lab ← 062\n  Merged (last 3)\n    060 Breakaway weave · v4.10.00 · 20 Dec\n    061 Repairs · 20 Dec\n    059 Evade holding · v4.09.00 · 19 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec\n  Closed (last 5)\n    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 0",
@@ -41,7 +41,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 8 jobs waiting, oldest 0 min",
+     "text": "Queue: 13 jobs waiting, oldest 0 min · lab using 3 of 20",
      "indent": 1,
      "mark": null
     },
@@ -255,7 +255,7 @@
   }
  },
  "schema": 2,
- "updatedText": "20 Dec 2026, 2:17 pm ET",
+ "updatedText": "20 Dec 2026, 2:18 pm ET",
  "main": {
   "game": "v4.10.00",
   "build": 51,
@@ -269,11 +269,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 8 jobs waiting, oldest 0 min",
+  "text": "Queue: 13 jobs waiting, oldest 0 min · lab using 3 of 20",
   "mark": null,
-  "jobsWaiting": 8,
+  "jobsWaiting": 13,
   "oldestWaitMin": 0,
-  "labUsing": 0
+  "labUsing": 3
  },
  "nightly": {
   "state": "pass",
