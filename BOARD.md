@@ -1,9 +1,7 @@
-STATUS · updated 19 Dec 2026, 7:16 pm ET
+STATUS · updated 19 Dec 2026, 10:27 pm ET
 
-NEEDS YOU · 3
-  1. Review 061 Repairs · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/187/
-  2. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2
-  3. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1
+NEEDS YOU · 1
+  1. Hands-on check, then merge 061 Repairs · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/187
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -11,10 +9,11 @@ VERSION
   Building: 060 → YY · would be v4.10.00 if merged next; 061 → none · no version
 
 RESULTS (last 24 hours)
-  Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: 1 job waiting, oldest 0 min · lab using 4 of 20
+  Nightly checks: pass (19 Dec, 7:00 pm ET)
+  Queue: clear · lab using 2 of 20
   study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec
   release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec
+  nightly v4.09.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 19 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.09.00: stalls 8.1% In zone · fairness 33.1% Below · bot speed 0.84 s Under
@@ -23,8 +22,6 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.09.00: stalls 3.1% In zone · fairness 42.3% Below · bot speed 5.6 s Under
 
 FLAGS (open, newest first)
-  ! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58…
-  ! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the step before a kill. Brain 16's value barely…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
@@ -33,7 +30,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     060 Breakaway weave · PR #186 · Draft · checks pass · not reviewed
-    061 Repairs · PR #187 · Ready · checks pass · not reviewed
+    061 Repairs · PR #187 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
