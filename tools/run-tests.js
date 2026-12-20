@@ -11,6 +11,10 @@
  *
  *   node tools/run-tests.js --level quick|release|night [--job rules,slow] [--out <folder>]   run them
  *   node tools/run-tests.js --list [--level …] [--job …]                                       print the list
+ *   node tools/run-tests.js --parts --level night        the parts of a level, as a JSON list (Brief 061: night-checks
+ *                                                       runs them in parallel): one per job, except that each test of
+ *                                                       a job in SPLIT_EACH is a part of its own (slow-1, slow-2, …)
+ *   node tools/run-tests.js --level night --part <part>  run (or --list) one part
  *   node tools/run-tests.js --check                     fail if a test file has no @test line (and isn't in SKIP),
  *                                                       names a job that isn't one of the five, or runs at no level
  * A run fails if any test fails, if no test matches, or if the list itself fails --check (every run checks it first).
@@ -69,6 +73,28 @@ function select(level, jobs, root) {
     return { file: t.file, name: path.basename(t.file) + (count ? ` (${count})` : ""), cwd: path.join(root, inBoard ? "board" : ""), argv, browser: t.h.browser, job: t.h.job };
   });
 }
+/** Brief 061: jobs whose tests each run as a part of their own: each slow test takes 16 to 36 minutes alone. Together
+    they took 64 minutes on one machine (19 Dec), more than half the 2-hour limit. */
+const SPLIT_EACH = ["slow"];
+/** Brief 061: night-checks' parallel parts of a level, in JOBS order: one per job with tests at that level, except a
+    SPLIT_EACH job with more than one test, which gives "<job>-1", "<job>-2", … in select() order. Together they run
+    exactly select(level), each test once (partTests). */
+function parts(level, root) {
+  const out = [];
+  for (const j of JOBS) {
+    const n = select(level, [j], root).length;
+    if (!n) continue;
+    if (SPLIT_EACH.includes(j) && n > 1) for (let i = 1; i <= n; i++) out.push(`${j}-${i}`);
+    else out.push(j);
+  }
+  return out;
+}
+/** The tests of one part (a name from parts()). */
+function partTests(level, part, root) {
+  const m = /^(\w+)-(\d+)$/.exec(String(part));
+  if (m && SPLIT_EACH.includes(m[1])) { const t = select(level, [m[1]], root)[Number(m[2]) - 1]; return t ? [t] : []; }
+  return select(level, [String(part)], root);
+}
 /** Test files with no @test line that aren't in SKIP (should be none). */
 function missing(root) { return list(root).filter((t) => !t.h && !(t.file in SKIP)).map((t) => t.file); }
 /** Every problem with the list (review F2): no @test line, a job that isn't one of the five, or a test that runs at
@@ -84,7 +110,7 @@ function problems(root) {
   return out;
 }
 
-module.exports = { discover, header, list, select, missing, problems, SKIP, JOBS };
+module.exports = { discover, header, list, select, parts, partTests, missing, problems, SKIP, JOBS, SPLIT_EACH };
 
 if (require.main === module) {
   const args = process.argv.slice(2), opt = {};
@@ -97,7 +123,8 @@ if (require.main === module) {
     process.exit(0);
   }
   const level = opt.level || "quick", jobs = typeof opt.job === "string" ? opt.job.split(",") : null;
-  const tests = select(level, jobs, root);
+  if (opt.parts) { console.log(JSON.stringify(parts(level, root))); process.exit(0); }
+  const tests = typeof opt.part === "string" ? partTests(level, opt.part, root) : select(level, jobs, root);
   if (opt.list) { for (const t of tests) console.log(`${t.name}\t${t.job}${t.browser ? " browser" : ""}\t${t.argv.join(" ")}`); process.exit(0); }
   const m = problems(root);
   if (m.length) { console.error(`The test list has problems:\n- ${m.join("\n- ")}`); process.exit(1); }

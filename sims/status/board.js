@@ -286,8 +286,11 @@ function latestReleaseChecks(indexRows, show) {
 }
 // ---------- Brief 048 (F044-4): a release run on main that failed before filing ----------
 
-/** The lab run conclusions that mean a run finished (a skipped run never started: the gate's "not for main"). */
-const LAB_DONE = ["success", "failure", "cancelled", "timed_out", "startup_failure"];
+/** The lab run conclusions that mean a run finished (a skipped run never started: the gate's "not for main").
+    Brief 061: a cancelled run is not one of them. A run GitHub dropped from the queue (a newer start in the lab-main
+    group replaces a waiting one, as on 15 Dec: run 49525931083, cancelled with no job ever started) or one stopped
+    before it finished didn't run: it never makes main read Broken, and the next lab run on main plays the version. */
+const LAB_DONE = ["success", "failure", "timed_out", "startup_failure"];
 /** A release run on main that failed or was cancelled before filing its results, read from the lab workflow's own runs
     (GitHub's API), not from results/: such a run leaves no folder. Every lab run on main plays the oldest version that
     has neither a release run nor a same-games line in results/ (release_files.js backlog), so when main's newest finished
@@ -323,7 +326,8 @@ function releaseBroken(filed, failedRun) {
 }
 // ---------- Brief 044-3 (F048-2): a results delivery that never merges ----------
 
-/** Hours a lab delivery pull request (lab/**) may stay open before main shows Broken. */
+/** Hours a lab delivery pull request (lab/**) may stay open before Needs you shows "Results waiting to merge"
+    (Brief 061: its own row, never "Main is broken": main itself is fine). */
 const STUCK_HOURS = 6;
 /** Release versions a delivery carries, from the files it changes: results/<version>/<date>_release_… folders. */
 function deliveryVersions(files) {
@@ -353,35 +357,39 @@ function stuckText(st) {
 }
 /** One "main is broken" state from its two causes: the checks workflow failed on main's head (checks: { since, run }),
     and/or main's newest release run failed its release checks (release: latestReleaseChecks(...), not passed).
-    { since, kind: "checks"|"release"|"both", reason, href, linkText } or null. */
-function brokenState(checks, release, stuck) {
-  if (!checks && !release && !stuck) return null;
-  if (!checks && !release) {   // Brief 044-3 (F048-2): only a stuck delivery
-    return { since: stuck.versions[0] || `#${stuck.number}`, kind: "stuck", reason: stuckText(stuck), href: stuck.href, linkText: "Open the pull request",
-      releaseNote: `results waiting to merge in #${stuck.number}`, stuckNote: `results waiting to merge in #${stuck.number}` };
-  }
+    { since, kind: "checks"|"release"|"both", reason, href, linkText } or null.
+    Brief 061: a stuck results delivery is no longer a cause (a third argument is ignored); it has its own Needs you row,
+    "Results waiting to merge" (stuckRow). */
+function brokenState(checks, release) {
+  if (!checks && !release) return null;
   const parts = [];
   if (checks) parts.push(`The checks fail on main since ${checks.since}.`);
   if (release && release.prefiled) parts.push(`${release.version}'s release run ${release.cancelled ? "was cancelled" : "failed"} before filing its results.`);   // Brief 048 (F044-4)
   else if (release) parts.push(`${release.version}'s release run failed its release checks${release.failed && release.failed.length ? `: ${release.failed.slice(0, 3).join(", ")}${release.failed.length > 3 ? ` and ${release.failed.length - 3} more` : ""}` : ""}.`);
-  if (stuck) parts.push(stuckText(stuck));   // Brief 044-3: one more reason, below a failed release run
   return { since: checks ? checks.since : release.version, kind: checks && release ? "both" : checks ? "checks" : "release", reason: parts.join(" "),
     href: checks ? checks.run || null : release.href || null, linkText: checks ? "See the failing checks" : release.prefiled ? "Open the failed run" : "Open the release run",
-    releaseNote: release ? (release.prefiled ? `release run ${release.cancelled ? "cancelled" : "failed"}` : "release checks failed") : null,
-    stuckNote: stuck ? `results waiting to merge in #${stuck.number}` : null };
+    releaseNote: release ? (release.prefiled ? `release run ${release.cancelled ? "cancelled" : "failed"}` : "release checks failed") : null };
+}
+/** Brief 061: the Needs you row for a results delivery open past STUCK_HOURS (stuckDelivery), or null. */
+function stuckRow(st) {
+  if (!st) return null;
+  return { kind: "stuck", pill: "Heads up", title: "Results waiting to merge", body: stuckText(st), action: { text: "Open the pull request", href: st.href }, pr: st.number };
 }
 
 // ---------- Brief 044: Needs you ----------
 
 const NEED_REVIEW = "Your move: play it, then type “review” in a design chat.";
 const NEED_MERGE = "Your move: do the hands-on check, then merge.";
-/** The rows of Needs you, in the brief's order: main broken; builds waiting for review; builds labelled review: merge;
+/** The rows of Needs you, in the brief's order: main broken; results waiting to merge (Brief 061); builds waiting for
+    review; builds labelled review: merge;
     flags with status ASK or DECIDE, newest first; stale chats as one row. (The Open questions row is always added
     after these by the page and BOARD.md, and is never counted.) */
 function needsYouRows(ctx) {
   const rows = [];
   const b = ctx.broken;
   if (b) rows.push({ kind: "broken", pill: "Broken", title: "Main is broken", body: b.reason, action: b.href ? { text: b.linkText, href: b.href } : null });
+  const st = stuckRow(ctx.stuck);
+  if (st) rows.push(st);
   for (const p of ctx.building.filter((x) => x.state === "review")) {
     rows.push({ kind: "review", pill: "Review", title: `Review ${p.brief} ${p.name}`, body: NEED_REVIEW, action: { text: "Play this build", href: p.play }, pr: p.pr });
   }
@@ -529,11 +537,11 @@ function buildBoard(facts, opts) {
   });
   // Brief 044 (F038-2): a broken main carries its reason (checks, release checks or both); an older fact has only "since".
   const mb = facts.mainBroken ? Object.assign({ kind: "checks", reason: `The checks fail on main since ${facts.mainBroken.since}.`, href: facts.mainBroken.run || null, linkText: "See the failing checks" }, facts.mainBroken) : null;
-  // Brief 044-3: a stuck delivery alone reads "(results waiting to merge in #N)"; beside another cause it is added after it.
-  const note = !mb ? [] : mb.kind === "stuck" ? [] : mb.kind === "checks" ? [] : [mb.kind === "both" ? (/^release run/.test(mb.releaseNote || "") ? "checks and release run" : "checks and release checks") : mb.releaseNote || "release checks failed"];
-  if (mb && mb.stuckNote) note.push(mb.stuckNote);
+  const note = !mb ? [] : mb.kind === "checks" ? [] : [mb.kind === "both" ? (/^release run/.test(mb.releaseNote || "") ? "checks and release run" : "checks and release checks") : mb.releaseNote || "release checks failed"];
   const notes = note.length ? ` (${note.join("; ")})` : "";
   const broken = mb ? [line(`! main broken since ${mb.since}${notes}`, 1, "ask")] : [];
+  // Brief 061: a results delivery open past STUCK_HOURS is its own line, not a broken main.
+  if (facts.stuckDelivery) broken.push(line(`! results waiting to merge: ${stuckText(facts.stuckDelivery)}`, 1, "ask"));
   const key = labKeyLine(facts.labKeyExpires, now);
   if (key) broken.push(line(`! ${key.text}`, 1, "ask"));
   sections.push({ title: "VERSION", lines: [
@@ -680,7 +688,7 @@ function buildBoard(facts, opts) {
   const staleChats = openChats.filter((c) => c.lastChange && now - new Date(c.lastChange) >= LIMITS.staleDays * 864e5)
     .map((c) => ({ name: c.name || c.file, opened: c.opened ? shortChatDate(c.opened) : null, openedAt: c.opened || "" }))
     .sort((a, b) => String(a.openedAt).localeCompare(String(b.openedAt)));
-  const needRows = needsYouRows({ broken: mb, building: view.builds.building, asks: asksAll, staleChats });
+  const needRows = needsYouRows({ broken: mb, stuck: facts.stuckDelivery || null, building: view.builds.building, asks: asksAll, staleChats });
   view.needsYou = { count: needRows.length, rows: needRows, last: NEED_LAST };
   view.release = releaseView(facts.trends, now);
   view.otherRuns = otherRuns(recent, view.release ? view.release.id : null);
@@ -992,7 +1000,7 @@ function gather(opts) {
     });
     stuck = stuckDelivery(deliveries, opts.now || new Date());
   } catch (e) { stuck = null; }
-  const mainBroken = brokenState(checksBroken, releaseBroken(filedRelease, failedRun), stuck);
+  const mainBroken = brokenState(checksBroken, releaseBroken(filedRelease, failedRun));   // Brief 061: a stuck delivery is not a cause
 
   for (const p of prs) delete p.base;
   // Brief 037: the Trends tab, from every release run on main (never from a pull request's results).
@@ -1003,7 +1011,7 @@ function gather(opts) {
   } catch (e) { trends = null; process.stderr.write(`Trends not built: ${e.message}\n`); }
   // Brief 036 (F027-1): the lab key's expiry date, a repository variable (never the key itself).
   const labKeyExpires = (process.env.LAB_TOKEN_EXPIRES || "").trim() || null;
-  return { facts: { now: (opts.now || new Date()).toISOString(), main, mainBroken, labKeyExpires, trends, mergedBriefs: [...mergedOnMain].sort(), nightly, queue, results, flags, briefs, prs, chats }, cache, old };
+  return { facts: { now: (opts.now || new Date()).toISOString(), main, mainBroken, stuckDelivery: stuck, labKeyExpires, trends, mergedBriefs: [...mergedOnMain].sort(), nightly, queue, results, flags, briefs, prs, chats }, cache, old };
 }
 
 /** Write a file through a temp file and a rename, so a failed run never leaves half a file. */
@@ -1032,5 +1040,5 @@ function main() {
   process.stdout.write(`changed=${process.env.STATUS_FORCE === "true" || changed(old, json)}\n`);
 }
 
-module.exports = { nightlyFacts, missedText, briefNumOf, briefFileOf, briefsFromRefs, addedBrief, nameFromSlug, firstSentence, flagHref, brainLabel, latestReleaseChecks, releaseRunFailed, releaseBroken, brokenState, STUCK_HOURS, deliveryVersions, stuckDelivery, stuckText, needsYouRows, runTitle, runLine, releaseView, otherRuns, labKeyLine, buildBoard, renderHtml, boardJson, pageData, changed, syncState, buildState, resultShares, resultLine, parseFlags, parseBrief, parseCsv, parseChat, briefFromTitle, nameFromTitle, cut, etTime, LIMITS };
+module.exports = { nightlyFacts, missedText, briefNumOf, briefFileOf, briefsFromRefs, addedBrief, nameFromSlug, firstSentence, flagHref, brainLabel, latestReleaseChecks, releaseRunFailed, releaseBroken, brokenState, STUCK_HOURS, deliveryVersions, stuckDelivery, stuckText, stuckRow, needsYouRows, runTitle, runLine, releaseView, otherRuns, labKeyLine, buildBoard, renderHtml, boardJson, pageData, changed, syncState, buildState, resultShares, resultLine, parseFlags, parseBrief, parseCsv, parseChat, briefFromTitle, nameFromTitle, cut, etTime, LIMITS };
 if (require.main === module) main();

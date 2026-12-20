@@ -47,6 +47,7 @@
     hold: { cls: "p-heads", icon: "heads" },
     heads: { cls: "p-heads", icon: "heads" },
     stale: { cls: "p-heads", icon: "heads" },
+    stuck: { cls: "p-heads", icon: "heads" },   // Brief 061: results waiting to merge
     broken: { cls: "p-broken", icon: "broken" },
     running: { cls: "p-running", icon: "running" },
     ask: { cls: "p-ask", icon: "ask" },
