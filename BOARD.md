@@ -1,7 +1,7 @@
-STATUS · updated 20 Dec 2026, 6:07 am ET
+STATUS · updated 20 Dec 2026, 7:22 am ET
 
-NEEDS YOU · 0
-  Nothing needs you.
+NEEDS YOU · 1
+  1. F060-6 · 20 Dec · The release run's replay-hash check now takes 4 h 08 min of its 5 h limit (3 h 12 min before Brain 17 became the… · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D6
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (19 Dec, 7:00 pm ET)
-  Queue: clear · lab using 1 of 20
+  Queue: 1 job waiting, oldest 0 min
   study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec
   release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec
   nightly v4.09.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 19 Dec
@@ -22,6 +22,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.09.00: stalls 3.1% In zone · fairness 42.3% Below · bot speed 5.6 s Under
 
 FLAGS (open, newest first)
+  ! F060-6 · ASK · 20 Dec · The release run's replay-hash check now takes 4 h 08 min of its 5 h limit (3 h 12 min…
     F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
