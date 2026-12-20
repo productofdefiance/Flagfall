@@ -1,4 +1,4 @@
-STATUS · updated 19 Dec 2026, 7:00 pm ET
+STATUS · updated 19 Dec 2026, 7:15 pm ET
 
 NEEDS YOU · 3
   1. Review 061 Repairs · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/187/
@@ -17,10 +17,10 @@ RESULTS (last 24 hours)
   release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
-  5v5 v4.07.00: stalls 10.2% In zone · fairness 38.5% Below · bot speed 0.79 s Under
-  7v7 v4.07.00: stalls 8.7% In zone · fairness 49.8% In zone · bot speed 1.4 s Under
-  9v9 v4.07.00: stalls 6.2% In zone · fairness 46.6% In zone · bot speed 2.3 s Under
-  13v13 v4.07.00: stalls 3.3% In zone · fairness 54.7% In zone · bot speed 6.6 s Under
+  5v5 v4.09.00: stalls 8.1% In zone · fairness 33.1% Below · bot speed 0.84 s Under
+  7v7 v4.09.00: stalls 11.4% In zone · fairness 49.6% In zone · bot speed 1.3 s Under
+  9v9 v4.09.00: stalls 7.7% In zone · fairness 48.8% In zone · bot speed 2.5 s Under
+  13v13 v4.09.00: stalls 3.1% In zone · fairness 42.3% Below · bot speed 5.6 s Under
 
 FLAGS (open, newest first)
   ! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58…
