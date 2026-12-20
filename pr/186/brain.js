@@ -424,7 +424,7 @@
 
   // The brain a new match gives the computer side, and the one the release run plays against itself (Brief 031,
   // amendment 6, H4: moved here from app.js, so a screen change can't change the release exam).
-  const DEFAULT_OPPONENT = "brain16";   // Brief 059 (the confirm passed the rule for the default; was brain15, Brief 051; brain13, Brief 049, F049-1; brain12, Brief 043; brain11, Brief 040)
+  const DEFAULT_OPPONENT = "brain17";   // Brief 060 (Stage B passed the rule for the default; was brain16, Brief 059; brain15, Brief 051; brain13, Brief 049, F049-1; brain12, Brief 043; brain11, Brief 040)
   const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12, brain13: BRAIN_13, brain14: BRAIN_14, brain15: BRAIN_15, brain16: BRAIN_16, brain17: BRAIN_17 }, BRAIN_LABELS: LABELS };
   if (typeof module !== "undefined") module.exports = api; else root.GGBrain = api;
 })(this);
