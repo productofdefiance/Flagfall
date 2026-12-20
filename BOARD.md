@@ -1,4 +1,4 @@
-STATUS · updated 19 Dec 2026, 7:15 pm ET
+STATUS · updated 19 Dec 2026, 7:16 pm ET
 
 NEEDS YOU · 3
   1. Review 061 Repairs · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/187/
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (18 Dec, 7:43 pm ET)
-  Queue: clear · lab using 4 of 20
+  Queue: 1 job waiting, oldest 0 min · lab using 4 of 20
   study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec
   release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec
 
