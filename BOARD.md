@@ -1,7 +1,7 @@
-STATUS · updated 20 Dec 2026, 9:04 am ET
+STATUS · updated 20 Dec 2026, 2:15 pm ET
 
 NEEDS YOU · 1
-  1. Review 060 Breakaway weave · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/186/
+  1. Hands-on check, then merge 060 Breakaway weave · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/186
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -30,7 +30,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    060 Breakaway weave · PR #186 · Ready · checks pass · not reviewed
+    060 Breakaway weave · PR #186 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
