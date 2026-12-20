@@ -144,7 +144,8 @@
     const r = rideNow();
     if (r && (r.kind === "charge" ? r.from : r.taps.length || r.strike)) {   // Brief 012: the last tap of the ride being aimed
       if (r.kind === "charge") r.from = null; else setRideSeq(r, r.seq.slice(0, -1));   // Brief 012-2 (F3): one tap back
-      App.ui.sheet = null; GGApp.render(); return;
+      // Brief 060: a Breakaway tap taken back puts the ride back as it was, its strike's sheet included (Parry, Trample)
+      App.ui.sheet = r.kind === "breakaway" && r.strike ? GGApp.specialSheet(r.strike) : null; GGApp.render(); return;
     }
     finishAll(true);
     App.match.actions.pop();

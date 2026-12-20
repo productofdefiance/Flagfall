@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.10.00 | v3.15 | brain17 | v15 | 51 |
 | v4.09.00 | v3.14 | brain16 | v14 | 50 |
 | v4.08.01 | v3.14 | brain15 | v14 | 49 |
 | v4.08.00 | v3.14 | brain15 | v14 | 48 |
@@ -52,6 +53,16 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.10.00 · Build 51 — Brief 060 · Breakaway weave (2026-12-21)
+
+**What the Editor will notice**
+- **New rule set v3.15, the new-game default.** Light Cavalry's Breakaway now hits every enemy it passes, of any type: riders and spear units too. Each enemy tapped before the strike is hit on the way, either ridden over (as before, Melee and Ranged units) or from the side, from a hex of the route next to it. Up to two hits on the way, then the strike; one hit each. No unit hit on the way reacts (no Parry, Trample or Pursuit against the rider during the ride). Older rule sets play exactly as before.
+- **The preview shows who is hit, and from where**: a unit hit from the side gets its own short gold lance from the hex its hit comes from; its number moves to the top left when that lance comes in from the right. Tapping a second enemy turns the first into a hit on the way: its row keeps its Brace and loses Parry or Trample; Undo brings them back.
+- **The set spear badge** now shows on the braced spearman when a Charge or Breakaway would take its spear (every rule set).
+- New words on v3.15: "Tap enemies to hit on the way, then the strike", the key's Breakaway line, "already hit on the way", "No hex left to hit … from", and the log's "hits X from the side". The ability line reads "Rides past up to 2 enemies, hitting each once as it goes, then strikes a last one. A normal hit each."
+- **Brain 17 (Breakaway weave) is the new default opponent**: Brain 16 that plans its Breakaways through any enemy in reach. It beats Brain 16 at 9v9 (55%, 1,000 games) and holds level at 13v13; 5v5 and 7v7 play exactly as Brain 16.
+- The lab counts Breakaway hits from the side, those on Cavalry or Anti-Cavalry, three-hit firings and firings with a rider or spear hit on the way.
 
 ## No game version · Build 50 — Brief 061 · Repairs (2026-12-20)
 

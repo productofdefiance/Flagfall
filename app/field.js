@@ -313,6 +313,9 @@
       const p = GGApp.spPick(st, sel, opts, ui.sheet.target), t = p && E.unitByUid(st, p.target);
       const ss = t && UI.specialSheet(st, sel, t, p);
       for (const e of (ss && ss.rows[0].pills) || []) if (e.type === "spear") { const by = E.unitByUid(st, e.by); if (by) { badges += badge(by.hex, "spear"); keyNote("spear", `If ${E.specialName(E.specialOf(st, sel))} kills, ${UI.unitName(st, sel)} takes the hex and the braced ${UI.unitName(st, by)} on ${by.hex} deals ${fmt(e.amount)}.`); } }
+      // Brief 060 (addition 3, every rule set): a ride (Charge, Breakaway) that would take a set spear, by its own events:
+      // the spear badge on the braced spearman, as a move preview shows it. The ride stays legal.
+      if (p && (p.kind === "charge" || p.kind === "breakaway")) for (const e of p.events || []) if (e.type === "spear") { const by = E.unitByUid(st, e.by); if (by) { badges += badge(by.hex, "spear"); keyNote("spear", `The braced ${UI.unitName(st, by)} on ${by.hex} deals ${fmt(e.amount)} when ${UI.unitName(st, sel)} arrives on ${e.hex}.`); } }
     }
     out += rangeSvg + routeSvg;
     // Units
@@ -390,7 +393,11 @@
         const p = GGApp.spPick(st, sel, opts, t.uid), kind = E.specialOf(st, sel), shp = FXD.SPECIAL_LINE[kind] || "cut";
         const hits = ((p && p.hits) || []).map((h) => E.unitByUid(st, h.uid)).filter((x) => x && x.hex);
         if (p && kind === "charge") aim = FXD.chargeAim(p.path.map(pos), pos(t.hex), p.headOn);
-        else if (p && kind === "breakaway") aim = FXD.breakawayAim(p.path.map(pos), (p.over || []).map((uid) => E.unitByUid(st, uid)).filter((x) => x && x.hp > 0).map((x) => pos(x.hex)), pos(t.hex), R * AP);
+        else if (p && kind === "breakaway") {   // Brief 060: a unit hit from the side gets its lance from the hex its hit comes from
+          const hitOn = (p.over || []).map((uid) => E.unitByUid(st, uid)).filter((x) => x && x.hp > 0);
+          const fromOf = (x) => { const hp = (p.hitPlan || []).find((y) => y.uid === x.uid && !y.over); return hp ? pos(hp.from) : null; };
+          aim = FXD.breakawayAim(p.path.map(pos), hitOn.map((x) => pos(x.hex)), pos(t.hex), R * AP, hitOn.map(fromOf));
+        }
         else if (p && shp === "arc") aim = FXD.strike({ shape: "arc", from: A, targets: hits.map((x) => pos(x.hex)), gold: true }, 1);
         else if (p && kind === "skewer") aim = FXD.strike({ shape: "thrust", from: A, to: pos((hits[hits.length - 1] || t).hex), gold: true }, 1);
         else if (p) aim = FXD.strike({ shape: shp, from: A, to: pos(t.hex), gold: true }, 1);
