@@ -44,7 +44,7 @@
     let t = "";
     if (o && ui.ghost && o.moves[ui.ghost]) {
       t = "";   // Brief 017: the route, its badges and the Move button say it all
-    } else if (o && ui.armed) { const r = rideNow(); t = r && r.kind === "charge" && !r.from ? "Tap an end hex or a target" : r && r.kind === "breakaway" ? (r.taps.length || r.strike ? "Tap the next enemy, or confirm" : "Tap enemies to ride over, then the strike") : "Tap a target"; }   // Brief 026: words name the thing, not the mark; Brief 012: the ride's taps
+    } else if (o && ui.armed) { const r = rideNow(); t = r && r.kind === "charge" && !r.from ? "Tap an end hex or a target" : r && r.kind === "breakaway" ? (r.taps.length || r.strike ? "Tap the next enemy, or confirm" : (st.rs.switches.breakawayWeave ? "Tap enemies to hit on the way, then the strike" : "Tap enemies to ride over, then the strike")) : "Tap a target"; }   // Brief 026: words name the thing, not the mark; Brief 012: the ride's taps
     else if (o && o.evading) { const tg = E.unitByUid(st, o.evading); t = Object.keys(o.moves).length ? `Evade: step further from ${tg ? UI.unitName(st, tg) : "the target"}, or End unit` : `Can't evade: ${spWords(E.whyNoMove(st, E.unitByUid(st, ui.sel)))} · End unit`; }
     if (ui.pill && st && st.phase === "play") t = ui.pill;   // Brief 026: a tapped reason, for a moment
     el.hidden = !t || !!ui.sheet; el.textContent = t;

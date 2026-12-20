@@ -1,0 +1,122 @@
+{
+ "id": "2026-12-19_study_weave-h2h-screen",
+ "kind": "study",
+ "version": "v4.09.00+060",
+ "build": null,
+ "commit": "988dafbe76a8c767d6c5733aec3c553b78ed02c7",
+ "brief": "060",
+ "question": "Brief 060 Stage A, head to head on v3.15: Brain 17 (Brain 16 plus cav.weaveTaps 1) against Brain 16 (its base, the default) at 9v9 and 13v13 default lineups, 400 games a line (200 per side) on the same deals for every line; the screen of cav.breakGuess at 1.5 (down), 2 (the base), 2.5 and 3. cav.weaveTaps 0 is Brain 16 game for game (test_v315.js, test_brain17.js), so it needs no line.",
+ "tags": [
+  "brief060",
+  "brain17",
+  "brain16",
+  "cavalry",
+  "breakaway-weave",
+  "v3.15",
+  "stage-a",
+  "screen",
+  "brain-change"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-19T18:52:11.000Z",
+ "finished": "2026-12-20T04:02:01.429Z",
+ "games": 3200,
+ "seed_from": "tests/rng.js lab:weave-h2h:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "base-h2h-9",
+    "a": "brain17",
+    "b": "brain16",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "bg15-h2h-9",
+    "a": "brain17:breakGuess=1.5",
+    "b": "brain16",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "bg25-h2h-9",
+    "a": "brain17:breakGuess=2.5",
+    "b": "brain16",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "bg3-h2h-9",
+    "a": "brain17:breakGuess=3",
+    "b": "brain16",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-9"
+   },
+   {
+    "name": "base-h2h-13",
+    "a": "brain17",
+    "b": "brain16",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "bg15-h2h-13",
+    "a": "brain17:breakGuess=1.5",
+    "b": "brain16",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "bg25-h2h-13",
+    "a": "brain17:breakGuess=2.5",
+    "b": "brain16",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   },
+   {
+    "name": "bg3-h2h-13",
+    "a": "brain17:breakGuess=3",
+    "b": "brain16",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "h2h-13"
+   }
+  ],
+  "measures": [
+   "warmups",
+   "cavalry",
+   "riding",
+   "rideovers"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "8 matchups, 3200 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 47.5% (bg3-h2h-13) to 59.4% (bg25-h2h-9)."
+}

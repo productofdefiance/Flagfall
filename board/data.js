@@ -252,13 +252,23 @@
   /* Rule set v3.14 (Brief 050, Game Laws 6.5 as amended 14 Dec; locked by the Editor 17 Dec, without the brake): v3.13 plus two
      switches. `bankEvade`: a pending Evade lasts until its side's turn ends; other units may act first, the Evade may be
      split into several moves, and it is lost if the attacked unit is removed. `evadeWaitSupport`: a unit waiting on its
-     Evade gives Support (off is the brake: no Support while waiting). It is the newest preset (the new-game default). */
+     Evade gives Support (off is the brake: no Support while waiting). */
   const V314 = JSON.parse(JSON.stringify(V313));
   V314.id = "v3.14"; V314.name = "v3.14 (2026-12-17)";
   V314.note = "v3.13 with a banked Evade (6.5): a Light unit keeps its Evade until the end of its side's turn, may let other units act first and split the Evade into several moves, and still gives Support while it waits. The Evade is lost if the unit it attacked is removed.";
   V314.switches.bankEvade = true;
   V314.switches.evadeWaitSupport = true;
-  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312, V313, V314];
+  /* Rule set v3.15 (Brief 060, Game Laws 6.17 Breakaway row with 1.12 and 6.12, locked by the Editor 18 Dec): v3.14 plus one
+     switch, `breakawayWeave`: Breakaway may tap any enemy not on a flag hex, of any type. Each enemy tapped before the strike
+     is hit on the way, ridden over (Vault, as a move) or from the side (from an empty hex of the path next to it), each hit
+     from its own hex and never from the landing. No unit hit on the way reacts (no parry, Trample or Pursuit against the
+     rider during the ride). Every number stays (at most 3 enemies, a normal hit each). It is the newest preset (the
+     new-game default). */
+  const V315 = JSON.parse(JSON.stringify(V314));
+  V315.id = "v3.15"; V315.name = "v3.15 (2026-12-18)";
+  V315.note = "v3.14 with the Breakaway weave (6.17): Light Cavalry's Breakaway hits every enemy it passes, of any type, riding over it or from the side, then strikes a last one. Each hit on the way comes from its own hex; none of them reacts.";
+  V315.switches.breakawayWeave = true;
+  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312, V313, V314, V315];
 
   const TRAITS = { tackle: "Tackle", reach: "Reach", ignoreArmor: "Ignores Armor", vault: "Vault", none: "None" };
   const BRACES = { parry: "Parry", dodgeDouble: "Dodge doubles", spike: "Set spear", zone: "Projects Zone of Control", fullStamina: "Full Stamina next turn", noSupport: "No Support against it", trample: "Trample", pursuit: "Pursuit", none: "None" };

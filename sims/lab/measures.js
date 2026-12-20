@@ -971,8 +971,13 @@ CAV_COLS.push("cv_first_removed_turn", "cv_first_pull_turn", "cv_lc_ranged_turn"
   "cv_pursuit_dmg", "cv_pursuit_removed", "cv_pursuit_stamina", "cv_lastfoot_flag_dmg", "cv_lastfoot_end", "cv_three_ha_end",
   "cv_fort_parry", "cv_fort_trample", "cv_fort_weave", "cv_fort_fend", "cv_fort_spear", "cv_fort_pursuit", "cv_aimed_removed",
   "cv_menu_rider_pos", "cv_menu_rider_n", "cv_menu_foot_pos", "cv_menu_foot_n");
+// Brief 060 (the Breakaway weave, v3.15), added after every older column: per side, Breakaway hits taken from the side
+// (break_pass), of them on Cavalry or Anti-Cavalry (break_pass_ca), firings with three hits (break_three), and firings
+// with at least one hit on the way on Cavalry or Anti-Cavalry (break_ca_firings, the brief's 25% bar). 0 before v3.15.
+const CAV_SIDE_060 = ["break_pass", "break_pass_ca", "break_three", "break_ca_firings"];
+for (const w of ["a", "b"]) for (const k of CAV_SIDE_060) CAV_COLS.push(`cv_${w}_${k}`);
 MEASURES.cavalry = {
-  about: "Brief 012 (v3.11 Cavalry), per side (a_ = brain A's, b_ = brain B's): HC and LC appearances; Charge and Breakaway warmed, fired, lapsed, warmed riders removed before firing, kills, damage; Charge multipliers summed (charge_mult / charge_fired = the average), head-on and full (3 hexes ridden) Charges; Breakaway hits (strike plus ridden over) and ridden-over hits; braces, and braces with an enemy in reach (the bot's canThreaten); vault moves, and HC vaults landing nearer the enemy flag than a unit ridden over (landing behind a line); Tramples and Pursuits made by that side's riders; that side's riders hit by a set spear; pulls by riders; LC attacks or specials on Ranged; the side losing its last foot unit; its keeper lost (by Heavy or Light); a turn with three or more Heavy Anti-Cavalry braced. Game-wide: the first turn a unit was removed and the first pull turn (the game's own KO turn is `turns` where `how` is KO), the first LC hit on a Ranged unit, Trample swaps (into a set spear, attackers removed), Pursuit damage, units removed and Stamina taken, flag damage taken after a side lost its last foot unit and how such games ended, how three-spear games ended, what the fort blocked (parry and Trample from the log; Weave, Fend, spear stepping onto the flag, Pursuit stepping off it, counted where they would have worked), and side parries that only-the-aimed-unit removed. Menu work (both sides): positions scored building riders' and foot units' activation menus, and how many menus (positions per menu by unit type).",
+  about: "Brief 012 (v3.11 Cavalry), per side (a_ = brain A's, b_ = brain B's): HC and LC appearances; Charge and Breakaway warmed, fired, lapsed, warmed riders removed before firing, kills, damage; Charge multipliers summed (charge_mult / charge_fired = the average), head-on and full (3 hexes ridden) Charges; Breakaway hits (strike plus ridden over) and ridden-over hits (on v3.15, every hit on the way); braces, and braces with an enemy in reach (the bot's canThreaten); vault moves, and HC vaults landing nearer the enemy flag than a unit ridden over (landing behind a line); Tramples and Pursuits made by that side's riders; that side's riders hit by a set spear; pulls by riders; LC attacks or specials on Ranged; the side losing its last foot unit; its keeper lost (by Heavy or Light); a turn with three or more Heavy Anti-Cavalry braced. Game-wide: the first turn a unit was removed and the first pull turn (the game's own KO turn is `turns` where `how` is KO), the first LC hit on a Ranged unit, Trample swaps (into a set spear, attackers removed), Pursuit damage, units removed and Stamina taken, flag damage taken after a side lost its last foot unit and how such games ended, how three-spear games ended, what the fort blocked (parry and Trample from the log; Weave, Fend, spear stepping onto the flag, Pursuit stepping off it, counted where they would have worked), and side parries that only-the-aimed-unit removed. Menu work (both sides): positions scored building riders' and foot units' activation menus, and how many menus (positions per menu by unit type). Brief 060 (v3.15), per side: Breakaway hits from the side (break_pass), of them on Cavalry or Anti-Cavalry (break_pass_ca), firings with three hits (break_three), and firings with a hit on the way on Cavalry or Anti-Cavalry (break_ca_firings).",
   columns: CAV_COLS,
   make(ctx) {
     const { E, Bot } = ctx, o = Object.fromEntries(CAV_COLS.map((k) => [k, 0]));
@@ -1041,7 +1046,15 @@ MEASURES.cavalry = {
               inc(team, "charge_mult", p.ride.mult || 1);
               if (p.ride.headOn) inc(team, "charge_headon");
               if ((p.ride.hexes || 0) >= (st.rs.game.chargeMaxHexes || 3)) inc(team, "charge_full");
-            } else { inc(team, "break_hits", hits.length); inc(team, "break_over", Math.max(0, hits.length - 1)); }
+            } else {
+              inc(team, "break_hits", hits.length); inc(team, "break_over", Math.max(0, hits.length - 1));
+              // Brief 060: hits from the side (v3.15 previews list them), on riders and spears, and three-hit firings
+              const side = p.ride.side || [], isCa = (uid) => { const x = E.unitByUid(st, uid); const c = x && E.card(st, x); return !!c && (!!c.mounted || /anticav/i.test(c.icon || "")); };
+              const caWay = (p.ride.over || []).filter(isCa).length;
+              inc(team, "break_pass", side.length); inc(team, "break_pass_ca", side.filter(isCa).length);
+              if (hits.length >= 3) inc(team, "break_three");
+              if (caWay) inc(team, "break_ca_firings");
+            }
           }
           if (a.type === "brace") { inc(team, "braces"); if (p.reach) inc(team, "braces_reach"); }
           if (/riding over/.test(lines) && (a.type === "move" || a.type === "special")) {

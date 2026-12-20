@@ -1,0 +1,5 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+base-h2h-9,1000,83,N:45 S:38,176,756,46,N:28 S:18
+bg25-h2h-9,1000,91,S:47 N:44,200,755,55,N:32 S:23
+base-h2h-13,1000,77,N:34 S:43,197,514,34,N:20 S:14
+bg25-h2h-13,1000,83,S:54 N:29,231,509,31,N:17 S:14

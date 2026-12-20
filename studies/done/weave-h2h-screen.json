@@ -1,0 +1,106 @@
+{
+ "id": "weave-h2h-screen",
+ "seed_name": "weave-h2h",
+ "kind": "study",
+ "brief": "060",
+ "question": "Brief 060 Stage A, head to head on v3.15: Brain 17 (Brain 16 plus cav.weaveTaps 1) against Brain 16 (its base, the default) at 9v9 and 13v13 default lineups, 400 games a line (200 per side) on the same deals for every line; the screen of cav.breakGuess at 1.5 (down), 2 (the base), 2.5 and 3. cav.weaveTaps 0 is Brain 16 game for game (test_v315.js, test_brain17.js), so it needs no line.",
+ "tags": [
+  "brief060",
+  "brain17",
+  "brain16",
+  "cavalry",
+  "breakaway-weave",
+  "v3.15",
+  "stage-a",
+  "screen",
+  "brain-change"
+ ],
+ "measures": [
+  "warmups",
+  "cavalry",
+  "riding",
+  "rideovers"
+ ],
+ "matchups": [
+  {
+   "name": "base-h2h-9",
+   "a": "brain17",
+   "b": "brain16",
+   "rules": "v3.15",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-9"
+  },
+  {
+   "name": "bg15-h2h-9",
+   "a": "brain17:breakGuess=1.5",
+   "b": "brain16",
+   "rules": "v3.15",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-9"
+  },
+  {
+   "name": "bg25-h2h-9",
+   "a": "brain17:breakGuess=2.5",
+   "b": "brain16",
+   "rules": "v3.15",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-9"
+  },
+  {
+   "name": "bg3-h2h-9",
+   "a": "brain17:breakGuess=3",
+   "b": "brain16",
+   "rules": "v3.15",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-9"
+  },
+  {
+   "name": "base-h2h-13",
+   "a": "brain17",
+   "b": "brain16",
+   "rules": "v3.15",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-13"
+  },
+  {
+   "name": "bg15-h2h-13",
+   "a": "brain17:breakGuess=1.5",
+   "b": "brain16",
+   "rules": "v3.15",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-13"
+  },
+  {
+   "name": "bg25-h2h-13",
+   "a": "brain17:breakGuess=2.5",
+   "b": "brain16",
+   "rules": "v3.15",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-13"
+  },
+  {
+   "name": "bg3-h2h-13",
+   "a": "brain17:breakGuess=3",
+   "b": "brain16",
+   "rules": "v3.15",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "h2h-13"
+  }
+ ]
+}
