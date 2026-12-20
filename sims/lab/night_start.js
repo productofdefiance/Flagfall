@@ -36,11 +36,7 @@ function main() {
   // Only ask GitHub inside the window (and with the switch on): the board runs every hour.
   const pre = decide([], now);
   if (pre.start) {
-    try {
-      const repo = process.env.GITHUB_REPOSITORY || "productofdefiance/Flagfall";
-      const out = require("child_process").execFileSync("gh", ["api", `repos/${repo}/actions/workflows/night-checks.yml/runs?branch=main&per_page=50`], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-      runs = JSON.parse(out).workflow_runs || null;
-    } catch (e) { runs = null; }
+    runs = NO.readRuns(process.env.GITHUB_REPOSITORY || "productofdefiance/Flagfall", null, now);   // Brief 061: with the jobs of a failed run
   }
   const d = pre.start ? decide(runs, now) : pre;
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `start=${d.start}\n`);

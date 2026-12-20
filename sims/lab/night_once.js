@@ -7,6 +7,10 @@
    a scheduled or hand-started night-checks run on main, created since then, and not cancelled (a cancelled run is a
    backup that stood down, or a run someone stopped). Two scheduled starts that look at once never both stand down:
    only an earlier run (lower id) or a hand start counts against a scheduled one.
+   Brief 061: a run that ended before its tests finished doesn't count either: its conclusion is cancelled or
+   timed_out, or one of its `full checks` parts ended cancelled or timed out (the 2-hour limit: 15 to 18 Dec). The next
+   backup start, or the board's night start, then runs the night checks. readRuns() fetches a run's jobs for that
+   (only for a run of the last day that ended failure: the other conclusions already say enough).
    missed(...) is the status board's side: from 03:00 UTC (MISSED_BY_UTC) with no run tonight, the board says so.
    CLI (in night-checks.yml):
      node sims/lab/night_once.js --event <event> --run <this run's id>
@@ -35,11 +39,36 @@ function missedDeadline(start) {
   return new Date(d);
 }
 
+/** Brief 061: true when a run ended before its tests finished: cancelled or timed out as a whole, or (r.jobs, from
+    readRuns) a `full checks` part that ended cancelled or timed out while the rest went on. A run still playing is
+    not unfinished: it counts. */
+const ENDED_EARLY = ["cancelled", "timed_out"];
+function unfinished(r) {
+  if (!r) return false;
+  if (ENDED_EARLY.includes(r.conclusion)) return true;
+  return Array.isArray(r.jobs) && r.jobs.some((j) => j && /^full checks\b/.test(String(j.name || "")) && ENDED_EARLY.includes(j.conclusion));
+}
+
 /** Runs that count as tonight's night checks (runs: GitHub's workflow_runs for night-checks.yml). */
 function tonights(runs, now, S) {
   const start = nightStart(now, S);
   return (runs || []).filter((r) => r && (r.event === "schedule" || r.event === "workflow_dispatch") && (r.head_branch || "main") === "main" &&
-    r.conclusion !== "cancelled" && new Date(r.created_at) >= start);
+    !unfinished(r) && new Date(r.created_at) >= start);
+}
+
+/** night-checks.yml's runs on main, read with `gh api`, each run of the last day that ended failure with its jobs
+    attached (r.jobs), so unfinished() can see a part that hit its time limit. null if the runs can't be read; a run
+    whose jobs can't be read keeps no jobs (it counts, as before). exec(args) → stdout, for the tests. */
+function readRuns(repo, exec, now) {
+  exec = exec || ((args) => require("child_process").execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }));
+  let runs;
+  try { runs = JSON.parse(exec(["api", `repos/${repo}/actions/workflows/night-checks.yml/runs?branch=main&per_page=50`])).workflow_runs || []; } catch (e) { return null; }
+  const since = new Date(now || Date.now()).getTime() - 864e5;
+  for (const r of runs) {
+    if (!r || r.conclusion !== "failure" || new Date(r.created_at).getTime() < since) continue;
+    try { r.jobs = JSON.parse(exec(["api", `repos/${repo}/actions/runs/${r.id}/jobs?per_page=100`])).jobs || undefined; } catch (e) { /* counts, as before */ }
+  }
+  return runs;
 }
 
 /** o = { event, runId, runs, now } → { go, why }. */
@@ -64,18 +93,12 @@ function main() {
   const args = process.argv.slice(2), opt = {};
   for (let i = 0; i < args.length; i++) if (args[i].startsWith("--")) opt[args[i].slice(2)] = args[i + 1] && !args[i + 1].startsWith("--") ? args[++i] : "true";
   let runs = null;
-  if (opt.event === "schedule") {
-    try {
-      const repo = process.env.GITHUB_REPOSITORY || "productofdefiance/Flagfall";
-      const out = require("child_process").execFileSync("gh", ["api", `repos/${repo}/actions/workflows/night-checks.yml/runs?branch=main&per_page=50`], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-      runs = JSON.parse(out).workflow_runs || [];
-    } catch (e) { runs = null; }
-  }
+  if (opt.event === "schedule") runs = readRuns(process.env.GITHUB_REPOSITORY || "productofdefiance/Flagfall", null, opt.now);
   const d = decide({ event: opt.event, runId: opt.run, runs, now: opt.now || new Date().toISOString() });
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `go=${d.go}\n`);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `**Once a night:** ${d.why}\n\n`);
   console.log(`go=${d.go}: ${d.why}`);
 }
 
-module.exports = { MISSED_BY_UTC, nightStart, missedDeadline, tonights, decide, missed };
+module.exports = { MISSED_BY_UTC, nightStart, missedDeadline, unfinished, tonights, readRuns, decide, missed };
 if (require.main === module) main();

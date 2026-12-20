@@ -322,11 +322,19 @@ check("044: a flag dated the ISO way (2026-12-11) reads 11 Dec in BOARD.md's FLA
   check("F044-4: with failing checks too → both, both reasons, the checks link first", both.kind === "both" && /checks fail/.test(both.reason) && /before filing/.test(both.reason) &&
     /checks and release run\)/.test(B.buildBoard(Object.assign({}, facts, { mainBroken: both })).text));
 
-  // Release cancelled before filing.
+  // Brief 061 (replaces 048's "cancelled before filing → broken"): a cancelled lab run didn't run. It never reads as
+  // failed checks, so it can't make main Broken; a skipped run (never started) isn't read either.
   const c = B.releaseRunFailed([labRun(10, "cancelled", "2026-12-13T13:00:00Z"), labRun(11, "skipped", "2026-12-13T14:00:00Z", { event: "workflow_run" })], hist, idx, all);
-  const bc = B.brokenState(null, B.releaseBroken(passed, c));
-  check("F044-4: cancelled before filing → broken, \"was cancelled\" (a skipped run, never started, is not read)", c && c.cancelled && /v4\.02\.00's release run was cancelled before filing its results\./.test(bc.reason) &&
-    /\(release run cancelled\)/.test(B.buildBoard(Object.assign({}, facts, { mainBroken: bc })).text), JSON.stringify(bc));
+  check("061: a lab run cancelled before it finished counts as didn't run: main is not Broken", c === null && B.brokenState(null, B.releaseBroken(passed, c)) === null, JSON.stringify(c));
+  // The 15 Dec case, from its run (49525931083): GitHub dropped it from the lab-main queue when a newer start arrived,
+  // so it ended cancelled with no job ever started, while the run before it was still playing.
+  const dropped = { id: 49525931083, status: "completed", conclusion: "cancelled", event: "push", head_sha: "s43", created_at: "2026-12-15T11:07:45Z", run_started_at: "2026-12-15T11:07:45Z",
+    updated_at: "2026-12-15T11:15:31Z", run_attempt: 1, html_url: "https://github.com/productofdefiance/Flagfall/actions/runs/49525931083" };
+  const playing = labRun(49505477978, null, "2026-12-15T09:14:12Z", { status: "in_progress" });
+  check("061: the 15 Dec dropped run (cancelled, no job started) is not Broken", B.releaseRunFailed([dropped, playing, labRun(49397067997, "success", "2026-12-14T21:27:25Z")], hist, idx, all) === null);
+  check("061: a cancelled run never hides an earlier real failure (that failure still reads Broken)", (() => { const x = B.releaseRunFailed([dropped].concat(failRuns), hist, idx, all); return x && x.version === "v4.02.00" && x.href === "https://github.com/x/actions/runs/8"; })());
+  check("061: a failing checks run on main still reads Broken", (() => { const x = B.brokenState({ since: "043", run: "https://x/runs/1" }, null); return x && x.kind === "checks" && /checks fail on main since 043/.test(x.reason) &&
+    B.buildBoard(Object.assign({}, facts, { mainBroken: x })).view.needsYou.rows[0].title === "Main is broken"; })());
 
   // A later pass clears it: a newer lab run succeeds, or the version's run reaches results/ and passed.
   const later = [labRun(12, "success", "2026-12-13T15:00:00Z"), ...failRuns];
@@ -425,35 +433,36 @@ check("044: a flag dated the ISO way (2026-12-11) reads 11 Dec in BOARD.md's FLA
   check("Chats: open ones only, closed ones behind a 'Closed chats · N' button", /<details class="closed" data-keep="closedChats"><summary class="cbtn">Closed chats · 1/.test(require("./page.js").renderApp(B.boardJson(b, {}), {})));
 }
 
-// ---------- Brief 044-3 (F048-2): a results delivery that never merges shows main as Broken ----------
+// ---------- Brief 044-3 (F048-2), Brief 061: a results delivery that never merges ----------
+// Brief 061: open past STUCK_HOURS it is its own Needs you row, "Results waiting to merge"; main is not Broken.
 {
   const now = "2026-12-14T12:00:00Z";
   const dl = (h, o) => Object.assign({ number: 148, state: "open", headRef: "lab/20261213-131615-49101182685", createdAt: new Date(Date.parse(now) - h * 3600e3).toISOString(), versions: ["v4.02.00"], checks: "fail" }, o);
-  check("044-3: a delivery open 5 h is not Broken", B.stuckDelivery([dl(5)], now) === null && B.brokenState(null, null, B.stuckDelivery([dl(5)], now)) === null);
-  const s7 = B.stuckDelivery([dl(7)], now), b7 = B.brokenState(null, null, s7);
-  check("044-3: a delivery open 7 h is Broken, the reason naming the pull request and its version", b7 && b7.kind === "stuck" && b7.since === "v4.02.00" &&
-    b7.reason === "v4.02.00's results are waiting to merge in #148 (open 7 h): their checks failed." && b7.href === "https://github.com/productofdefiance/Flagfall/pull/148" && b7.linkText === "Open the pull request", JSON.stringify(b7));
-  check("044-3: merged or closed, the reason goes", B.stuckDelivery([dl(23, { state: "merged" })], now) === null && B.stuckDelivery([dl(23, { state: "closed" })], now) === null);
+  check("044-3: a delivery open 5 h is not stuck", B.stuckDelivery([dl(5)], now) === null && B.stuckRow(B.stuckDelivery([dl(5)], now)) === null);
+  const s7 = B.stuckDelivery([dl(7)], now);
+  check("061: a delivery open 7 h is stuck, and is not a broken main (brokenState ignores it)", s7 && s7.number === 148 && B.brokenState(null, null, s7) === null, JSON.stringify(s7));
+  check("044-3: merged or closed, it goes", B.stuckDelivery([dl(23, { state: "merged" })], now) === null && B.stuckDelivery([dl(23, { state: "closed" })], now) === null);
   check("044-3: only lab/** deliveries count (a build's pull request open for days doesn't)", B.stuckDelivery([dl(50, { headRef: "claude/x" })], now) === null);
   check("044-3: the checks in words (failed, still running, passed but not merged); no version → the lab's results", B.stuckText(B.stuckDelivery([dl(9, { checks: "running" })], now)) === "v4.02.00's results are waiting to merge in #148 (open 9 h): their checks are still running." &&
     B.stuckText(B.stuckDelivery([dl(9, { checks: "pass", versions: [] })], now)) === "The lab's results are waiting to merge in #148 (open 9 h): their checks passed, but it hasn't merged.");
   check("044-3: two stuck: the oldest is named, the other counted", (() => { const st = B.stuckDelivery([dl(8, { number: 150 }), dl(30)], now); return st.number === 148 && st.hours === 30 && / 1 more delivery is waiting too\.$/.test(B.stuckText(st)); })());
   check("044-3: release versions from a delivery's files (release folders only)", B.deliveryVersions(["results/INDEX.md", "results/v4.02.00/2026-12-13_release_release-v4-02-00/run.json", "results/v4.02.00/2026-12-13_screen_x/run.json", "results/v4.01.01/2026-12-12_release_release-v4-01-01/SUMMARY.md"]).join() === "v4.01.01,v4.02.00");
-  // The other causes keep their wording and order; a stuck delivery comes after a failed release run.
+  // The other causes keep their wording; a stuck delivery adds nothing to them.
   const ck = { since: "043", run: "https://example.test/run" }, rel = { version: "v4.01.00", passed: false, failed: ["avg turn"], href: "h" };
-  check("044-3: without a stuck delivery, brokenState reads exactly as before (checks, release, both)", [[ck, null], [null, rel], [ck, rel]].every(([a, b]) => {
-    const x = B.brokenState(a, b, null), y = B.brokenState(a, b); return JSON.stringify(x) === JSON.stringify(y) && x.stuckNote === null; }));
-  const all = B.brokenState(ck, rel, s7);
-  check("044-3: all three causes: checks, then the release run, then the stuck delivery", all.kind === "both" && all.reason === "The checks fail on main since 043. v4.01.00's release run failed its release checks: avg turn. v4.02.00's results are waiting to merge in #148 (open 7 h): their checks failed." && all.href === ck.run, all.reason);
-  // Shown everywhere a broken main is: BOARD.md's VERSION line, the status line, Needs you row 1.
-  const sb = B.buildBoard(Object.assign({}, facts, { now, mainBroken: b7 }));
+  check("061: brokenState reads the same with or without a stuck delivery (checks, release, both)", [[ck, null], [null, rel], [ck, rel]].every(([a, b]) => JSON.stringify(B.brokenState(a, b, s7)) === JSON.stringify(B.brokenState(a, b))));
+  check("061: checks and release run read as before", B.brokenState(ck, rel).reason === "The checks fail on main since 043. v4.01.00's release run failed its release checks: avg turn.");
+  // Shown as its own row: BOARD.md's VERSION line, Needs you, the page. Never "main broken".
+  const sb = B.buildBoard(Object.assign({}, facts, { now, mainBroken: null, stuckDelivery: s7 }));
   const vl = sb.sections.find((x) => x.title.startsWith("VERSION")).lines.map((l) => l.text);
-  check("044-3: BOARD.md: '! main broken since v4.02.00 (results waiting to merge in #148)'", vl.includes("! main broken since v4.02.00 (results waiting to merge in #148)"), vl.join(" | "));
-  const vl2 = B.buildBoard(Object.assign({}, facts, { now, mainBroken: B.brokenState(null, rel, s7) })).sections.find((x) => x.title.startsWith("VERSION")).lines.map((l) => l.text);
-  check("044-3: BOARD.md beside a failed release run: its note first, then the delivery", vl2.includes("! main broken since v4.01.00 (release checks failed; results waiting to merge in #148)"), vl2.join(" | "));
+  check("061: BOARD.md: '! results waiting to merge: …', and no 'main broken'", vl.includes("! results waiting to merge: v4.02.00's results are waiting to merge in #148 (open 7 h): their checks failed.") && !/main broken/.test(sb.text), vl.join(" | "));
+  const r0 = sb.view.needsYou.rows[0];
+  check("061: Needs you: its own row 'Results waiting to merge', with the pull request's link; no 'Main is broken' row", r0.kind === "stuck" && r0.title === "Results waiting to merge" && r0.pill === "Heads up" &&
+    r0.action.href === "https://github.com/productofdefiance/Flagfall/pull/148" && /waiting to merge in #148/.test(r0.body) && !sb.view.needsYou.rows.some((r) => r.kind === "broken") && !sb.view.main.broken, JSON.stringify(r0));
   const sh = require("./page.js").renderApp(B.boardJson(sb, {}), {});
-  check("044-3: the page: Broken on the status line with the reason, and Needs you row 1 with the pull request's link", /class="sbroke">[^]*v4\.02\.00's results are waiting to merge in #148 \(open 7 h\): their checks failed\./.test(sh.replace(/&#39;|&apos;/g, "'")) &&
-    sb.view.needsYou.rows[0].kind === "broken" && sb.view.needsYou.rows[0].action.href === "https://github.com/productofdefiance/Flagfall/pull/148");
+  check("061: the page: the row with a Heads up pill, no Broken on the status line", /data-need="stuck"[^]*?p-heads[^]*?Results waiting to merge/.test(sh) && !/class="sbroke"/.test(sh));
+  const sb2 = B.buildBoard(Object.assign({}, facts, { now, mainBroken: B.brokenState(ck, null), stuckDelivery: s7 }));
+  check("061: beside a real broken main: Main is broken first, then Results waiting to merge", sb2.view.needsYou.rows[0].kind === "broken" && sb2.view.needsYou.rows[1].kind === "stuck" &&
+    sb2.sections.find((x) => x.title.startsWith("VERSION")).lines.some((l) => l.text === "! main broken since 043"), sb2.view.needsYou.rows.map((r) => r.kind).join());
 }
 
 pageChecks.catch((e) => check("page checks ran", false, e && e.stack)).then(() => {

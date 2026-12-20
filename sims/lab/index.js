@@ -97,7 +97,7 @@ function addLine(results, file, entry) {
   fs.writeFileSync(f, cols.join(",") + "\n" + list.map((r) => cols.map((c) => cell(r[c])).join(",")).join("\n") + "\n");
   return rebuild(results);
 }
-module.exports = { add, read, write, rebuild, collect, addNightly, addSame, COLS };
+module.exports = { add, read, write, rebuild, collect, addNightly, addSame, COLS, parseCsv, cell };   // Brief 061: parseCsv and cell for union_csv.js
 // node sims/lab/index.js --rebuild [results folder]: rebuild both files (the lab's refresh of a stuck results pull request).
 if (require.main === module && process.argv[2] === "--rebuild") {
   const results = path.resolve(process.argv[3] || path.join(__dirname, "..", "..", "results"));

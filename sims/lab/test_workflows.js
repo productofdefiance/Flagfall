@@ -60,7 +60,7 @@ ok(!/^concurrency:/m.test(playText) && /^    concurrency:\n      group: play-lin
 ok(/push:\n    branches: \[main\]\n    paths: \["board\/\*\*", "releases\/\*\*", "changelog\/\*\*"\]/.test(playText), "play-links: main republishes only when a push changes board/, releases/ or changelog/ (a merged results pull request doesn't; Brief 031: a new version does)");
 
 // 3. night-checks: never on a results pull request, even labelled; labelled build pull requests and nights unchanged.
-const night = jobIf(wf("night-checks.yml"), "full");
+const night = jobIf(wf("night-checks.yml"), "parts");   // Brief 061: the gate moved to the parts job; the parts follow it
 ok(!evaluate(night, results), "night-checks: skipped on a results pull request");
 ok(!evaluate(night, pr("lab/x", ["full checks"])), "night-checks: skipped on a results pull request even with the label");
 ok(evaluate(night, pr("claude/x", ["full checks"])), "night-checks: still runs on a build pull request with the label");
@@ -73,6 +73,11 @@ ok(evaluate(night, Object.assign(ev("schedule"), { needs: { once: { outputs: { g
 ok(!evaluate(night, Object.assign(ev("schedule"), { needs: { once: { outputs: { go: "false" } } } })), "night-checks: a later scheduled start that night doesn't");
 ok(evaluate(night, Object.assign(ev("workflow_dispatch"), { needs: { once: { outputs: {} } } })), "night-checks: a hand start runs (the question is skipped)");
 ok(!evaluate(night, Object.assign(ev("schedule"), { cancelled: true, needs: { once: { outputs: { go: "false" } } } })), "night-checks: nothing runs once the start has cancelled itself");
+const fullIf = jobIf(wf("night-checks.yml"), "full"), fileIf = jobIf(wf("night-checks.yml"), "file");
+ok(evaluate(fullIf, { needs: { parts: { result: "success" } } }) && !evaluate(fullIf, { needs: { parts: { result: "skipped" } } }) && !evaluate(fullIf, { cancelled: true, needs: { parts: { result: "success" } } }),
+  "night-checks (Brief 061): the parts run when the parts job did, never once the run is cancelled");
+ok(evaluate(fileIf, Object.assign(ev("schedule"), { needs: { parts: { result: "success" } } })) && !evaluate(fileIf, Object.assign(pr("claude/x", ["full checks"]), { needs: { parts: { result: "success" } } })) &&
+  !evaluate(fileIf, Object.assign(ev("schedule"), { cancelled: true, needs: { parts: { result: "success" } } })), "night-checks (Brief 061): the night is filed at night and by hand, not on a pull request or a stood-down start");
 
 // 3. lab: no run on a results pull request; build pull requests, the nightly chain, hand starts and pushes unchanged.
 // Brief 036: the condition moved to the `gate` job; the plan (and every job after it) needs the gate's go.
