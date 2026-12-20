@@ -1,14 +1,19 @@
 {
- "updated": "2026-12-20T23:49:38.579Z",
- "board": "STATUS · updated 20 Dec 2026, 6:49 pm ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.10.00 · Build 51 · Rules v3.15 · Brain 17\n  Building: none\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (19 Dec, 7:00 pm ET)\n  Queue: clear · lab using 1 of 20\n  study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec\n  release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec\n  nightly v4.09.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 19 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.09.00: stalls 8.1% In zone · fairness 33.1% Below · bot speed 0.84 s Under\n  7v7 v4.09.00: stalls 11.4% In zone · fairness 49.6% In zone · bot speed 1.3 s Under\n  9v9 v4.09.00: stalls 7.7% In zone · fairness 48.8% In zone · bot speed 2.5 s Under\n  13v13 v4.09.00: stalls 3.1% In zone · fairness 42.3% Below · bot speed 5.6 s Under\n\nFLAGS (open, newest first)\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    none\n  Ready to start\n    062 Replay hash parts\n  Waiting\n    055 Cavalry lab ← 062\n  Merged (last 3)\n    060 Breakaway weave · v4.10.00 · 20 Dec\n    061 Repairs · 20 Dec\n    059 Evade holding · v4.09.00 · 19 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec\n  Closed (last 5)\n    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n",
+ "updated": "2026-12-20T23:50:58.299Z",
+ "board": "STATUS · updated 20 Dec 2026, 6:50 pm ET\n\nNEEDS YOU · 2\n  1. F062-2 · 20 Dec · The brief and the code disagree on whether a hash difference fails the pull request check. · https://github.com/productofdefiance/Flagfall/blob/claude/friendly-ritchie-s8qtjc/flags/062.md#:~:text=F062%2D2\n  2. F062-1 · 20 Dec · The lab's own hash comparison can't finish in its job. release_files.js's hashes() (item 6: the plan's \"replay hashes… · https://github.com/productofdefiance/Flagfall/blob/claude/friendly-ritchie-s8qtjc/flags/062.md#:~:text=F062%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.10.00 · Build 51 · Rules v3.15 · Brain 17\n  Building: 062 → ZZ · would be v4.10.01 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (19 Dec, 7:00 pm ET)\n  Queue: 5 jobs waiting, oldest 0 min · lab using 1 of 20\n  study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec\n  release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec\n  nightly v4.09.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 19 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.09.00: stalls 8.1% In zone · fairness 33.1% Below · bot speed 0.84 s Under\n  7v7 v4.09.00: stalls 11.4% In zone · fairness 49.6% In zone · bot speed 1.3 s Under\n  9v9 v4.09.00: stalls 7.7% In zone · fairness 48.8% In zone · bot speed 2.5 s Under\n  13v13 v4.09.00: stalls 3.1% In zone · fairness 42.3% Below · bot speed 5.6 s Under\n\nFLAGS (open, newest first)\n  ! F062-2 · ASK · 20 Dec · The brief and the code disagree on whether a hash difference fails the pull request…\n  ! F062-1 · ASK · 20 Dec · The lab's own hash comparison can't finish in its job. release_files.js's hashes() (item…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    062 Replay hash parts · PR #191 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 062\n  Merged (last 3)\n    060 Breakaway weave · v4.10.00 · 20 Dec\n    061 Repairs · 20 Dec\n    059 Evade holding · v4.09.00 · 19 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec\n  Closed (last 5)\n    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 0",
+   "title": "NEEDS YOU · 2",
    "lines": [
     {
-     "text": "Nothing needs you.",
+     "text": "1. F062-2 · 20 Dec · The brief and the code disagree on whether a hash difference fails the pull request check. · https://github.com/productofdefiance/Flagfall/blob/claude/friendly-ritchie-s8qtjc/flags/062.md#:~:text=F062%2D2",
      "indent": 1,
-     "mark": null
+     "mark": "ask"
+    },
+    {
+     "text": "2. F062-1 · 20 Dec · The lab's own hash comparison can't finish in its job. release_files.js's hashes() (item 6: the plan's \"replay hashes… · https://github.com/productofdefiance/Flagfall/blob/claude/friendly-ritchie-s8qtjc/flags/062.md#:~:text=F062%2D1",
+     "indent": 1,
+     "mark": "ask"
     },
     {
      "text": "Also: questions waiting in the Dev Handover (Roadmap, Open questions)",
@@ -26,7 +31,7 @@
      "mark": null
     },
     {
-     "text": "Building: none",
+     "text": "Building: 062 → ZZ · would be v4.10.01 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -41,7 +46,7 @@
      "mark": null
     },
     {
-     "text": "Queue: clear · lab using 1 of 20",
+     "text": "Queue: 5 jobs waiting, oldest 0 min · lab using 1 of 20",
      "indent": 1,
      "mark": null
     },
@@ -91,6 +96,16 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
+     "text": "! F062-2 · ASK · 20 Dec · The brief and the code disagree on whether a hash difference fails the pull request…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F062-1 · ASK · 20 Dec · The lab's own hash comparison can't finish in its job. release_files.js's hashes() (item…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
      "text": "  F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…",
      "indent": 1,
      "mark": null
@@ -126,7 +141,7 @@
      "mark": null
     },
     {
-     "text": "none",
+     "text": "062 Replay hash parts · PR #191 · Draft · checks running · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -136,7 +151,7 @@
      "mark": null
     },
     {
-     "text": "062 Replay hash parts",
+     "text": "none",
      "indent": 2,
      "mark": null
     },
@@ -255,7 +270,7 @@
   }
  },
  "schema": 2,
- "updatedText": "20 Dec 2026, 6:49 pm ET",
+ "updatedText": "20 Dec 2026, 6:50 pm ET",
  "main": {
   "game": "v4.10.00",
   "build": 51,
@@ -269,9 +284,9 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear · lab using 1 of 20",
+  "text": "Queue: 5 jobs waiting, oldest 0 min · lab using 1 of 20",
   "mark": null,
-  "jobsWaiting": 0,
+  "jobsWaiting": 5,
   "oldestWaitMin": 0,
   "labUsing": 1
  },
@@ -281,7 +296,25 @@
   "timeText": "19 Dec, 7:00 pm ET"
  },
  "builds": {
-  "building": [],
+  "building": [
+   {
+    "brief": "062",
+    "name": "Replay hash parts",
+    "pr": 191,
+    "draft": true,
+    "checks": "running",
+    "review": null,
+    "sync": null,
+    "release": null,
+    "state": "running",
+    "version": null,
+    "next": "v4.10.01",
+    "waitsOn": null,
+    "size": "ZZ",
+    "play": "https://productofdefiance.github.io/Flagfall/pr/191/",
+    "inNeeds": false
+   }
+  ],
   "waiting": [
    {
     "brief": "055",
@@ -290,13 +323,6 @@
      "062"
     ],
     "ready": false,
-    "stated": true
-   },
-   {
-    "brief": "062",
-    "name": "Replay hash parts",
-    "waitsOn": null,
-    "ready": true,
     "stated": true
    }
   ],
@@ -359,6 +385,22 @@
  ],
  "resultsMore": 0,
  "flags": [
+  {
+   "name": "F062-2",
+   "status": "ASK",
+   "date": "2026-12-20",
+   "issue": "The brief and the code disagree on whether a hash difference fails the pull request check. \"Must not change\" says \"a real hash difference still fails the pull request check\". It never has: the pull request check's replay hashes are report only (Brief 057 kept them so), because a rule change is…",
+   "issueFull": "The brief and the code disagree on whether a hash difference fails the pull request check. \"Must not change\" says \"a real hash difference still fails the pull request check\". It never has: the pull request check's replay hashes are report only (Brief 057 kept them so), because a rule change is meant to change one rule set's hash. Built as the code is: a hash difference is shown, not failed; a part that timed out, failed or never ran now fails the check, naming the part.",
+   "next": "Recommendation: keep it report only and close this."
+  },
+  {
+   "name": "F062-1",
+   "status": "ASK",
+   "date": "2026-12-20",
+   "issue": "The lab's own hash comparison can't finish in its job. release_files.js's hashes() (item 6: the plan's \"replay hashes differ\" test) hashes both boards one after the other, about 68 minutes on GitHub today (the pull request check's two unsplit runs), inside the lab's plan job, whose limit is 10…",
+   "issueFull": "The lab's own hash comparison can't finish in its job. release_files.js's hashes() (item 6: the plan's \"replay hashes differ\" test) hashes both boards one after the other, about 68 minutes on GitHub today (the pull request check's two unsplit runs), inside the lab's plan job, whose limit is 10 minutes. It runs only when a pull request changes board/abilities.js or board/primer/ and no game file, and then the plan times out and the lab run fails. Splitting doesn't save it: its machine has 4 cores, so even in parts it needs about 17 minutes. Left unsplit and unchanged (a new rule isn't mine to make). Recommendation: drop that branch of the decision. Brief 057's check already proves the same thing in seconds: with the game key unchanged and the game files loading only game files (test_game_files.js, in every pull request's tests), no other file can change a game.",
+   "next": "Editor or design chat: drop hashes() from the plan (a small later build), or keep it and raise the plan's limit."
+  },
   {
    "name": "F060-5",
    "status": "OPEN",
@@ -19893,8 +19935,31 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 0,
-  "rows": [],
+  "count": 2,
+  "rows": [
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F062-2 · 20 Dec",
+    "body": "The brief and the code disagree on whether a hash difference fails the pull request check.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/friendly-ritchie-s8qtjc/flags/062.md#:~:text=F062%2D2"
+    },
+    "flag": "F062-2"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F062-1 · 20 Dec",
+    "body": "The lab's own hash comparison can't finish in its job. release_files.js's hashes() (item 6: the plan's \"replay hashes differ\" test) hashes both boards one…",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/friendly-ritchie-s8qtjc/flags/062.md#:~:text=F062%2D1"
+    },
+    "flag": "F062-1"
+   }
+  ],
   "last": {
    "kind": "questions",
    "pill": "Open questions",
@@ -20061,9 +20126,9 @@
  "openFlagsCount": 5,
  "openFlagsMore": 0,
  "tiles": {
-  "building": 0,
-  "flagsAsk": 0,
-  "flagsNewest": null,
+  "building": 1,
+  "flagsAsk": 2,
+  "flagsNewest": "F062-2",
   "flagsMoreAsk": 0,
   "flagsMoreOpen": 0
  }
