@@ -203,6 +203,9 @@ ok(/tools\/check-release\.js/.test(chk) && !fs.existsSync(path.join(ROOT, ".gith
   ok(/needs: \[changes, hashes\]/.test(cmp) && /if: needs\.changes\.outputs\.screen_only != 'true'/.test(rep) && !/continue-on-error/.test(rep) &&
     /join_hashes\.js parts\/earlier-\*\.txt > regress-base\.txt/.test(rep) && /join_hashes\.js parts\/this-\*\.txt > regress-head\.txt/.test(rep) && /\[ "\$PARTS" = success \] \|\| \{ ok=false/.test(rep),
     "checks (062): compare joins both boards' parts; a part missing, cut short or failed fails the check");
+  const chg = chk.slice(chk.indexOf("\n  changes:"), chk.indexOf("\n  tests:"));
+  ok(/\n      base: \$\{\{ steps\.base\.outputs\.sha \}\}\n/.test(chg) && /- name: Find the commit to compare against\n        id: base\n/.test(chg) && /sha="\$\{PR_BASE:-\$PUSH_BEFORE\}"/.test(chg),
+    "checks (062): the changes job works out the earlier commit and hands it on (an empty one would skip the earlier board unseen)");
   ok(/FAILED: the hashes are incomplete/.test(cmp) && /cat join-errors\.txt/.test(cmp), "checks (062): the summary names the part that did not finish");
   ok(!/regress_engine\.js/.test(cmp) && /timeout-minutes: 75/.test(cmp), "checks: compare itself replays nothing (the parts do) and keeps its 75-minute limit");
 }

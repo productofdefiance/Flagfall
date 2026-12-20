@@ -28,7 +28,7 @@ jobs:
     outputs:
       docs_only: ${{ steps.c.outputs.docs_only }}
       screen_only: ${{ steps.c.outputs.screen_only }}
-      base: ${{ needs.changes.outputs.base }}
+      base: ${{ steps.base.outputs.sha }}
     steps:
       - uses: actions/checkout@v5
         with:
