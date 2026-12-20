@@ -101,15 +101,41 @@ function matrixChecks(ymlText) {
   if (!m) return [];
   return m[1].split("\n").filter(Boolean).map((l) => {
     const name = /name:\s*"([^"]*)"/.exec(l), cmd = /cmd:\s*"([^"]*)"/.exec(l);
-    return { name: name ? name[1] : "", cmd: cmd ? cmd[1] : "" };
+    const board = /board:\s*"([^"]*)"/.exec(l), part = /part:\s*"([^"]*)"/.exec(l);
+    return Object.assign({ name: name ? name[1] : "", cmd: cmd ? cmd[1] : "" }, board ? { board: board[1] } : {}, part ? { part: part[1] } : {});
   });
+}
+/** Brief 062: what is wrong with the matrix's hash rows, as sentences (none: []). The hashes run in parts: every hash
+    row names a board (earlier or this) and a part K/N, all with one N, and each board has every part 1..N exactly
+    once. A single hash row with neither (the form before Brief 062) is accepted, so older commits still read. */
+function hashRowProblems(rows) {
+  const h = rows.filter((r) => r.cmd === "hashes");
+  if (!h.length) return ["no hash rows"];
+  if (h.length === 1 && !h[0].board && !h[0].part) return [];
+  const out = [], ns = new Set();
+  for (const r of h) {
+    const m = /^(\d+)\/(\d+)$/.exec(r.part || "");
+    if (!["earlier", "this"].includes(r.board) || !m || +m[1] < 1 || +m[1] > +m[2]) out.push(`hash row "${r.name}" needs board "earlier" or "this" and a part K/N`);
+    else ns.add(+m[2]);
+  }
+  if (out.length) return out;
+  if (ns.size !== 1) return [`the hash rows mix part counts (${[...ns].join(", ")}): list every K/N for one N`];
+  const n = [...ns][0];
+  for (const b of ["earlier", "this"]) for (let k = 1; k <= n; k++) {
+    const c = h.filter((r) => r.board === b && r.part === `${k}/${n}`).length;
+    if (c !== 1) out.push(`${b} board, part ${k}/${n}: ${c ? `${c} rows` : "no row"}`);
+  }
+  return out;
 }
 /** Brief 038: every check name a release run at `ref` should report, from the same sources that build its checks:
     the release-checks matrix in lab.yml and the test list of tools/run-tests.js (each test's release level), both read
     as they are at `ref` (the working tree when ref is omitted). The replay-hash row reports under its matrix name.
     Returns null when `ref` predates the generated test list (Brief 031): nothing to check against. Throws when a
-    matrix row is neither the hashes nor one of run-tests.js's jobs (the two would have drifted). */
-function expectedChecks(root, ref) {
+    matrix row is neither the hashes nor one of run-tests.js's jobs (the two would have drifted).
+    Brief 062: matrixRef, when given, is the commit whose lab.yml started the machines (the workflow that ran); the
+    rows are read from it instead, since an older commit played by main's backlog may list other rows (the hashes in
+    one row before Brief 062, in parts since). Each hash part row reports under its own name. */
+function expectedChecks(root, ref, matrixRef) {
   const RT = require(path.join(__dirname, "..", "..", "tools", "run-tests.js"));
   let dir = root, tmp = null;
   if (ref) {
@@ -122,8 +148,10 @@ function expectedChecks(root, ref) {
   }
   try {
     if (!fs.existsSync(path.join(dir, "tools", "run-tests.js"))) return null;
-    const rows = matrixChecks(fs.readFileSync(path.join(dir, ".github", "workflows", "lab.yml"), "utf8"));
+    const rows = matrixChecks(matrixRef ? git(root, ["show", `${matrixRef}:.github/workflows/lab.yml`]) : fs.readFileSync(path.join(dir, ".github", "workflows", "lab.yml"), "utf8"));
     if (!rows.length) throw new Error("lab.yml has no release-checks matrix");
+    const hp = hashRowProblems(rows);
+    if (hp.length) throw new Error(`release-checks matrix: ${hp.join("; ")}`);
     const out = [];
     for (const r of rows) {
       if (r.cmd === "hashes") out.push(r.name);
@@ -295,7 +323,7 @@ function backlog(root, results, ref, waiting) {
 }
 
 module.exports = { GAME, SCREEN, SCREEN_DIR, isScreen, KEYED, MAX_ATTEMPTS, classify, docsOnly, gameKey, keyedIds, keyedDiff, decidePr, backlog, filed, pending, hashes, boardAt,
-  checksVerdict, commentLines, postedRuns, latestRelease, planKeys, matrixChecks, expectedChecks, completeChecks, NO_RESULT };
+  checksVerdict, commentLines, postedRuns, latestRelease, planKeys, matrixChecks, hashRowProblems, expectedChecks, completeChecks, NO_RESULT };
 
 /** The lab's plan step: what this run plays, written to $GITHUB_OUTPUT.
     pr: { number, main, keysDone: [keys of runs posted on the pull request whose checks passed],
@@ -369,7 +397,8 @@ if (require.main === module) {
     console.log(commentLines(opt.key, v, typeof opt.failed === "string" && opt.failed ? opt.failed : null));
   } else if (opt.expected && !opt.checks) {
     // Brief 038: the release checks a run at --at <commit> (default: the working tree) should report, one per line.
-    const list = expectedChecks(root, typeof opt.at === "string" ? opt.at : null);
+    // Brief 062: --matrix-at <commit> reads the matrix rows from that commit's lab.yml (the workflow that ran).
+    const list = expectedChecks(root, typeof opt.at === "string" ? opt.at : null, typeof opt["matrix-at"] === "string" ? opt["matrix-at"] : null);
     if (!list) { console.error("No generated test list at that commit (before Brief 031): no expected list."); process.exit(1); }
     console.log(list.join("\n"));
   } else if (opt.complete) {

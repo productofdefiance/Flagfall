@@ -122,6 +122,8 @@ Simulations run on GitHub, not in a Claude session (Brief 008). Put a job order 
 
 `regress_engine.js` prints one hash per rule set, leaving out only the newest preset. Run it on the board before and after a change: every rule set the change was not meant to alter must print the same hash.
 
+On GitHub the hashes run in parts side by side (Brief 062): `node tests/regress_engine.js <board> 3 [all] --part 2/3` hashes only part 2 of 3 and starts with a `# part` line; `node sims/lab/join_hashes.js <part files>` puts the parts back into exactly what one whole run prints, and refuses, naming it, a part that is missing, cut short or given twice. The pull request check splits each board into the parts listed in `checks.yml` (`hashes` job); the release run into the hash rows of `lab.yml`'s `release-checks` matrix. `sims/lab/test_hash_parts.js` checks both scripts.
+
 `test_v32.js` ends with a double-knockout count over 400 bot games at 7v7 and 400 at 5v5, spread over the computer's processor cores (about 15 minutes on 4 cores; up to 35 on GitHub). Give it a smaller number to try it quickly, e.g. `node tests/test_v32.js 20`; the full check is the default.
 
 `test_stamina.js` checks the Stamina model (Brief 013): base Stamina per card, next-turn modifiers, and the floor check, which tries every combination of the shipped modifiers on every card of every preset (add `--worst` to print each card's worst case).
