@@ -38,7 +38,9 @@
     arrowStorm: { name: "Arrow Storm", line: (rs) => { const n = nums(rs, "arrowStorm"); return `${n.mult === 2 ? "Twice" : fmt(n.mult) + " times"} a normal shot. Dodge doesn't count.`; } },
     skewer: { name: "Skewer", line: (rs) => { const n = nums(rs, "skewer"); return n.first === 1 && n.behind === 1 ? "A full hit on the enemy next to it and on the enemy behind that one." : `${fmt(n.first)} times a hit on the enemy next to it and ${fmt(n.behind)} times a hit on the enemy behind that one.`; } },
     charge: { name: "Charge", line: (rs) => `Rides up to ${fmt(rs.game.chargeMaxHexes || 3)} hexes in a straight line, then strikes an enemy next to it: +${fmt(rs.game.chargePerHex || 0)} for each hex ridden, +${fmt(rs.game.chargeHeadOn || 0)} more head-on.` },
-    breakaway: { name: "Breakaway", line: (rs) => `Rides over up to ${fmt((rs.game.breakawayMaxTargets || 3) - 1)} enemies, hitting each once, then strikes a last one. A normal hit each.` },
+    breakaway: { name: "Breakaway", line: (rs) => (rs.switches && rs.switches.breakawayWeave   // Brief 060 (v3.15): the weave
+      ? `Rides past up to ${fmt((rs.game.breakawayMaxTargets || 3) - 1)} enemies, hitting each once as it goes, then strikes a last one. A normal hit each.`
+      : `Rides over up to ${fmt((rs.game.breakawayMaxTargets || 3) - 1)} enemies, hitting each once, then strikes a last one. A normal hit each.`) },
     javelin: { name: "Javelin", line: (rs) => { const n = nums(rs, "javelin"); return `Strikes ${fmt(n.minRange || 2)} or ${fmt(n.maxRange || 3)} hexes away in a straight line, ${n.mult === 2 ? "twice" : fmt(n.mult) + " times"} a normal hit. Over friends, never over enemies.`; } }
   };
 

@@ -1,0 +1,5 @@
+matchup,games,hs_a_join,hs_a_join_hit,hs_a_join_fell,hs_a_threat,hs_a_threat_hit,hs_a_threat_fell,hs_a_free,hs_a_free_hit,hs_a_free_fell,hs_b_join,hs_b_join_hit,hs_b_join_fell,hs_b_threat,hs_b_threat_hit,hs_b_threat_fell,hs_b_free,hs_b_free_hit,hs_b_free_fell
+base-h2h-9,1000,422,0,0,9,0,0,144,1,1,344,0,0,7,0,0,177,2,0
+bg25-h2h-9,1000,453,0,0,8,0,0,129,1,1,292,0,0,13,0,0,164,2,1
+base-h2h-13,1000,352,0,0,7,0,0,317,3,3,332,0,0,1,0,0,302,4,4
+bg25-h2h-13,1000,308,0,0,6,0,0,316,2,2,380,0,0,7,0,0,301,3,3

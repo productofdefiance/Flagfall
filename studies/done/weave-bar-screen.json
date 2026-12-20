@@ -1,0 +1,127 @@
+{
+ "id": "weave-bar-screen",
+ "seed_name": "weave-bar",
+ "kind": "study",
+ "brief": "060",
+ "question": "Brief 060 Stage A, the bar on v3.15: each brain against itself untaught (taught=0, riders played like foot) on the bar's own deals, 9v9 and 13v13 default lineups, 400 games a line (200 per side): Brain 16, Brain 17, and Brain 17 with cav.breakGuess 1.5, 2.5 and 3. The rule for the default needs Brain 17 better than Brain 16 on the 9v9 or 13v13 bar by more than 4 points.",
+ "tags": [
+  "brief060",
+  "brain17",
+  "brain16",
+  "cavalry",
+  "breakaway-weave",
+  "v3.15",
+  "stage-a",
+  "screen",
+  "brain-change",
+  "bar"
+ ],
+ "measures": [
+  "warmups",
+  "cavalry",
+  "riding",
+  "rideovers"
+ ],
+ "matchups": [
+  {
+   "name": "b16-bar-9",
+   "a": "brain16",
+   "b": "brain16:taught=0",
+   "rules": "v3.15",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "base-bar-9",
+   "a": "brain17",
+   "b": "brain17:taught=0",
+   "rules": "v3.15",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "bg15-bar-9",
+   "a": "brain17:breakGuess=1.5",
+   "b": "brain17:taught=0",
+   "rules": "v3.15",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "bg25-bar-9",
+   "a": "brain17:breakGuess=2.5",
+   "b": "brain17:taught=0",
+   "rules": "v3.15",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "bg3-bar-9",
+   "a": "brain17:breakGuess=3",
+   "b": "brain17:taught=0",
+   "rules": "v3.15",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-9"
+  },
+  {
+   "name": "b16-bar-13",
+   "a": "brain16",
+   "b": "brain16:taught=0",
+   "rules": "v3.15",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "base-bar-13",
+   "a": "brain17",
+   "b": "brain17:taught=0",
+   "rules": "v3.15",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "bg15-bar-13",
+   "a": "brain17:breakGuess=1.5",
+   "b": "brain17:taught=0",
+   "rules": "v3.15",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "bg25-bar-13",
+   "a": "brain17:breakGuess=2.5",
+   "b": "brain17:taught=0",
+   "rules": "v3.15",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-13"
+  },
+  {
+   "name": "bg3-bar-13",
+   "a": "brain17:breakGuess=3",
+   "b": "brain17:taught=0",
+   "rules": "v3.15",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "bar-13"
+  }
+ ]
+}

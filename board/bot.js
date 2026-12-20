@@ -604,7 +604,7 @@
     // stands, is worth at least warmRide x its guess. 0 (Brain 11) skips the check.
     if (best > 0 && cv && cv.warmRide) {
       const kind = E.specialOf(st, u), need = kind === "charge" ? cv.warmRide * (cv.chargeGuess || 1) : kind === "breakaway" ? cv.warmRide * (cv.breakGuess || 1) : 0;
-      if (need && rideNext5(st, u, need) < need - 1e-9) return 0;
+      if (need && rideNext5(st, u, need, cv) < need - 1e-9) return 0;
     }
     return best;
   }
@@ -621,10 +621,10 @@
     return { s, su };
   }
   const rideKey5 = (st, u) => E.specialOf(st, u) + "|" + u.uid + "|" + u.hex + "|" + E.nextStamina(st, u) + "|" + E.alive(st).map((x) => x.uid + ":" + x.hex + ":" + x.hp + (x.braced ? "b" : "")).join(",");
-  function rideNext5(st, u, need) {
-    const key = rideKey5(st, u);
+  function rideNext5(st, u, need, cv) {
+    const wv = weaveOn(st, cv), key = (wv ? "w" : "") + rideKey5(st, u);   // Brief 060: the weave pool is its own memo
     if (rideMemo.has(key)) return rideMemo.get(key);
-    const { s, su } = rideScratch5(st, u), best = rideCore5(s, su, need);
+    const { s, su } = rideScratch5(st, u), best = rideCore5(s, su, need, wv ? cv : null);
     if (rideMemo.size > 20000) rideMemo.clear();
     rideMemo.set(key, best);
     return best;
@@ -639,11 +639,11 @@
   function rideBest51(st, u, cv) {
     const G = E.fieldOf(st), n = cv.rideHexes || 0, cmd = E.commandFor(st, u.team, "full");
     const keep = (x) => x.team !== u.team || x.uid === u.uid || G.onFlag(x.hex);
-    const key = n + "#" + E.specialOf(st, u) + "|" + u.uid + "|" + u.hex + "|" + E.nextStamina(st, u) + "|" + cmd + "|" + E.alive(st).filter(keep).map((x) => x.uid + ":" + x.hex + ":" + x.hp + (x.braced ? "b" : "")).join(",");
+    const key = (weaveOn(st, cv) ? "w" : "") + n + "#" + E.specialOf(st, u) + "|" + u.uid + "|" + u.hex + "|" + E.nextStamina(st, u) + "|" + cmd + "|" + E.alive(st).filter(keep).map((x) => x.uid + ":" + x.hex + ":" + x.hp + (x.braced ? "b" : "")).join(",");
     if (rideMemo51.has(key)) return rideMemo51.get(key);
     const { s, su } = rideScratch5(st, u);
     s.units = s.units.filter((x) => x.hp <= 0 || keep(x));
-    let best = rideCore5(s, su, Infinity);
+    let best = rideCore5(s, su, Infinity, cv);
     if (n > 0) {
       const foes = E.alive(s).filter((e) => e.team !== su.team), off = foes.filter((e) => !G.onFlag(e.hex));
       const near = (h) => off.reduce((m, e) => Math.min(m, G.dist(h, e.hex)), Infinity);
@@ -652,7 +652,7 @@
       for (const x of hexes) {
         const s2 = tryAct(s, { type: "move", uid: su.uid, to: x.h }); if (!s2) continue;
         const su2 = E.unitByUid(s2, su.uid);
-        if (su2 && su2.hp > 0 && !su2.done) best = Math.max(best, rideCore5(s2, su2, Infinity));
+        if (su2 && su2.hp > 0 && !su2.done) best = Math.max(best, rideCore5(s2, su2, Infinity, cv));
       }
     }
     if (rideMemo51.size > 20000) rideMemo51.clear();
@@ -660,7 +660,7 @@
     return best;
   }
   /** The best ride of `su` on scratch `s` (rideNext5's sums; Brief 051: with the cap it has left after a move). */
-  function rideCore5(s, su, need) {
+  function rideCore5(s, su, need, cv) {
     const kind = E.specialOf(s, su), G = E.fieldOf(s), g = s.rs.game;
     let best = 0;
     if (kind === "charge") {
@@ -670,14 +670,15 @@
       const steps = Math.max(0, Math.min(E.capOf(s, su) - (su.moved || 0), Math.floor((Math.min(su.stam, s.cmd) - g.attackCost) / c.hexCost + 1e-9)));
       const foes = E.alive(s).filter((e) => e.team !== su.team && !G.onFlag(e.hex)), near = (x) => G.dist(su.hex, x.hex);
       const targets = foes.filter((t) => near(t) <= steps + 1).sort((a, b) => near(a) - near(b)).slice(0, 4);
-      const soft = foes.filter((e) => near(e) <= steps && !isMounted(E.card(s, e)) && E.card(s, e).trait !== "reach" && (E.card(s, e).range > 1 || classOf(E.card(s, e)) === "light"))
+      const soft = weavePool(s, su, foes, near, steps, cv) || foes.filter((e) => near(e) <= steps && !isMounted(E.card(s, e)) && E.card(s, e).trait !== "reach" && (E.card(s, e).range > 1 || classOf(E.card(s, e)) === "light"))
         .sort((a, b) => near(a) - near(b)).slice(0, 3);
+      const fits = weaveFits(s, G, near, steps, cv);
       const tries = (t) => {
         const out = [[]];
-        for (const a of soft) if (a !== t && near(a) + G.dist(a.hex, t.hex) - 1 <= steps) out.push([a.hex]);
+        for (const a of soft) if (a !== t && fits(a, null, t)) out.push([a.hex]);
         for (let i = 0; i < soft.length; i++) for (let j = 0; j < soft.length; j++) {
           const a = soft[i], b = soft[j];
-          if (i !== j && a !== t && b !== t && near(a) + G.dist(a.hex, b.hex) + G.dist(b.hex, t.hex) - 1 <= steps) out.push([a.hex, b.hex]);
+          if (i !== j && a !== t && b !== t && fits(a, b, t)) out.push([a.hex, b.hex]);
         }
         return out;
       };
@@ -863,6 +864,23 @@
     }
     return v;
   }
+  /** Brief 060 (Brain 17, cav.weaveTaps 1, on rule sets with the weave): Breakaway's tap pool is every enemy in reach
+      (off a flag), of any type, nearest first, at most 3 (the same cap): an enemy can be hit from the side from the hex
+      next to it, so its reach is the rider's steps plus one. Null otherwise (the old pool: Ranged or Light foot only). */
+  const weaveOn = (s, cv) => !!(cv && cv.weaveTaps && s.rs.switches.breakawayWeave);
+  function weavePool(s, u, foes, near, steps, cv) {
+    if (!weaveOn(s, cv)) return null;
+    return foes.filter((e) => near(e) <= steps + 1).sort((a, b) => near(a) - near(b) || (a.uid < b.uid ? -1 : a.uid > b.uid ? 1 : 0)).slice(0, 3);
+  }
+  /** Whether a tap list (a, then b or none, then the strike t) could fit the rider's steps: the old sum (each tap ridden
+      over, landing next to t) or, for the weave pool, the same with each tap passed one hex short (from the side). A
+      quick filter only: the engine's plan decides. */
+  function weaveFits(s, G, near, steps, cv) {
+    const old = (a, b, t) => (b ? near(a) + G.dist(a.hex, b.hex) + G.dist(b.hex, t.hex) : near(a) + G.dist(a.hex, t.hex)) - 1 <= steps;
+    if (!weaveOn(s, cv)) return old;
+    const leg = (d, slack) => Math.max(0, d - slack);
+    return (a, b, t) => (b ? leg(near(a), 1) + leg(G.dist(a.hex, b.hex), 2) + leg(G.dist(b.hex, t.hex), 2) : leg(near(a), 1) + leg(G.dist(a.hex, t.hex), 2)) <= steps;
+  }
   /** Brief 012: Charge and Breakaway candidates for `uid` from position `s0`, the best rideCands by the engine's exact
       damage (ridePreview). Charge: every ride end and target (chargeRides). Breakaway: each enemy in reach struck directly,
       through one or two soft enemies (Ranged or Light, never Cavalry or Anti-Cavalry) ridden over, and one landing of its
@@ -887,15 +905,16 @@
       const foes = E.alive(s0).filter((e) => e.team !== team && !G.onFlag(e.hex));
       const near = (x) => G.dist(u.hex, x.hex);
       const targets = foes.filter((t) => near(t) <= steps + 1).sort((a, b) => near(a) - near(b)).slice(0, 4);
-      const soft = foes.filter((e) => near(e) <= steps && !isMounted(E.card(s0, e)) && E.card(s0, e).trait !== "reach" && (E.card(s0, e).range > 1 || classOf(E.card(s0, e)) === "light"))
+      const soft = weavePool(s0, u, foes, near, steps, cv) || foes.filter((e) => near(e) <= steps && !isMounted(E.card(s0, e)) && E.card(s0, e).trait !== "reach" && (E.card(s0, e).range > 1 || classOf(E.card(s0, e)) === "light"))
         .sort((a, b) => near(a) - near(b)).slice(0, 3);
+      const fits = weaveFits(s0, G, near, steps, cv);
       const occ = new Set(E.alive(s0).map((x) => x.hex));
       for (const t of targets) {
         const taps = [[]];
-        for (const a of soft) if (a !== t && near(a) + G.dist(a.hex, t.hex) - 1 <= steps) taps.push([a.hex]);
+        for (const a of soft) if (a !== t && fits(a, null, t)) taps.push([a.hex]);
         for (let i = 0; i < soft.length; i++) for (let j = 0; j < soft.length; j++) {
           const a = soft[i], b = soft[j];
-          if (i === j || a === t || b === t || near(a) + G.dist(a.hex, b.hex) + G.dist(b.hex, t.hex) - 1 > steps) continue;
+          if (i === j || a === t || b === t || !fits(a, b, t)) continue;
           taps.push([a.hex, b.hex]);
         }
         const land = G.NBRS[t.hex].filter((h) => !occ.has(h) && !G.onFlag(h)).map((h) => ({ h, n: foes.filter((e) => e !== t && G.dist(e.hex, h) === 1).length }))

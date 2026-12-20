@@ -1,0 +1,21 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+m3-9-v314,400,28,N:15 S:13,64,166,8,S:7 N:1
+lineup-foot-v-rider1-9-v314,200,16,S:9 N:7,35,91,6,N:4 S:2
+lineup-foot-v-default-9-v314,200,10,N:7 S:3,23,63,2,N:2
+lineup-foot-v-cav-9-v314,200,0,,,,0,
+m3-9-v315,400,21,N:12 S:9,49,138,10,N:5 S:5
+lineup-foot-v-rider1-9-v315,200,4,N:4,9,44,10,N:5 S:5
+lineup-foot-v-default-9-v315,200,14,S:8 N:6,30,82,6,S:3 N:3
+lineup-foot-v-cav-9-v315,200,5,S:2 N:3,12,26,1,N:1
+m3-13-v314,400,30,N:14 S:16,74,206,16,S:10 N:6
+lineup-foot-v-rider1-13-v314,200,17,S:13 N:4,47,90,6,S:4 N:2
+lineup-foot-v-default-13-v314,200,17,S:10 N:7,39,114,3,S:2 N:1
+lineup-foot-v-cav-13-v314,200,5,S:4 N:1,15,23,0,
+m3-13-v315,400,31,N:13 S:18,75,210,11,S:5 N:6
+lineup-foot-v-rider1-13-v315,200,16,S:11 N:5,42,76,5,N:3 S:2
+lineup-foot-v-default-13-v315,200,12,N:6 S:6,30,65,7,S:4 N:3
+lineup-foot-v-cav-13-v315,200,26,S:13 N:13,89,96,3,S:3
+id-5-v314-brain16,200,9,N:5 S:4,17,75,12,N:5 S:7
+id-5-v315-brain17,200,9,N:5 S:4,17,75,12,N:5 S:7
+id-7-v314-brain16,200,12,S:6 N:6,23,88,12,N:7 S:5
+id-7-v315-brain17,200,12,S:6 N:6,23,88,12,N:7 S:5

@@ -234,7 +234,11 @@
     // A parry fires only if the parrying unit survives its hit (parryNeedsSurvivor); the engine reports who and how much.
     const parryBy = p.parry && E.unitByUid(st, p.parry.by), parryHit = p.parry && p.hits.find((h) => h.uid === p.parry.by);
     const parryFires = !!(p.parry && !(p.parry.ifSurvives && parryHit && parryHit.kills));
-    const hexC = !!(p.centre && !p.target), tramp = hexC && p.react && p.react.kind === "trample" ? p.react : null;   // Brief 041: a hex centre
+    const hexC = !!(p.centre && !p.target);
+    // Brief 041: a hex centre's reaction; Brief 060: a ride's strike (Charge, Breakaway) shows its target's Trample as an
+    // attack preview does. Units a Breakaway hits on the way never react (1.12), so only the strike's row can carry it.
+    const ride = !hexC && (p.kind === "charge" || p.kind === "breakaway") && p.trample ? { by: p.trample.by, amount: p.trample.amount, removes: p.trample.amount >= E.effHp(st, u) - 1e-9 } : null;
+    const tramp = hexC && p.react && p.react.kind === "trample" ? p.react : ride;
     const removesMe = (parryFires && p.parry.amount >= E.effHp(st, u) - 1e-9) || !!(tramp && tramp.removes);
     const rows = p.hits.map((h, i) => {
       const x = E.unitByUid(st, h.uid), d = h.detail, mods = [];

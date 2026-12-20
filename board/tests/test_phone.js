@@ -215,8 +215,10 @@ const labels = () => [...document.querySelectorAll("#actions .act")].filter((b) 
   const ord = await page.evaluate(rideOf);
   ok(JSON.stringify(ord.taps) === '["D12","D13"]' && ord.strike === "S-LA" && ord.sheet === "S-LA" && !ord.pill, `F2: enemy, empty hex beyond it, second enemy: taps kept in the order tapped (${JSON.stringify(ord)})`);
   await page.evaluate(() => document.querySelector('#sheet [data-act="special-confirm"], #actions [data-act="special-confirm"]').click());
-  const ordFired = await page.evaluate(() => { const st = window.GGShots.App.st, a = st.actions[st.actions.length - 1]; return a && a.type === "special" ? { taps: a.taps, target: a.target, log: st.log[st.log.length - 1].text } : null; });
-  ok(ordFired && JSON.stringify(ordFired.taps) === '["D12","D13"]' && ordFired.target === "S-LA" && /via D10 D11 D12 D13, riding over D12/.test(ordFired.log), `F2: the engine rides that route, in that order (${JSON.stringify(ordFired)})`);
+  const ordFired = await page.evaluate(() => { const st = window.GGShots.App.st, a = st.actions[st.actions.length - 1]; return a && a.type === "special" ? { taps: a.taps, target: a.target, log: st.log[st.log.length - 1].text, weave: !!(st.rs.switches || {}).breakawayWeave } : null; });
+  // Brief 060: under breakawayWeave the rider weaves past D12 and hits it from the side (from D13); before, it rides over D12.
+  const ordLog = ordFired && (ordFired.weave ? /hits LR from the side \(D12, from D13\)/ : /via D10 D11 D12 D13, riding over D12/).test(ordFired.log);
+  ok(ordFired && JSON.stringify(ordFired.taps) === '["D12","D13"]' && ordFired.target === "S-LA" && ordLog, `F2: the engine rides that route, in that order (${JSON.stringify(ordFired)})`);
   // F3 and L3: two enemy taps, one Undo: the first enemy is the strike again (not greyed as ridden over).
   await go(C9, new Function(`const G = window.GGShots; ${armLC} G.onBoardTap("D12"); G.onBoardTap("C13");`));
   const two2 = await page.evaluate(rideOf);
