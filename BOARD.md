@@ -1,16 +1,16 @@
-STATUS · updated 20 Dec 2026, 2:15 pm ET
+STATUS · updated 20 Dec 2026, 2:17 pm ET
 
-NEEDS YOU · 1
-  1. Hands-on check, then merge 060 Breakaway weave · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/186
+NEEDS YOU · 0
+  Nothing needs you.
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.09.00 · Build 50 · Rules v3.14 · Brain 16
-  Building: 060 → YY · would be v4.10.00 if merged next
+  On main: v4.10.00 · Build 51 · Rules v3.15 · Brain 17
+  Building: none
 
 RESULTS (last 24 hours)
   Nightly checks: pass (19 Dec, 7:00 pm ET)
-  Queue: clear
+  Queue: 8 jobs waiting, oldest 0 min
   study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec
   release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec
   nightly v4.09.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 19 Dec
@@ -30,16 +30,15 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    060 Breakaway weave · PR #186 · Ready · checks pass · reviewed: merge
-  Ready to start
     none
+  Ready to start
+    062 Replay hash parts
   Waiting
-    055 Cavalry lab ← 060, 062
-    062 Replay hash parts ← 060
+    055 Cavalry lab ← 062
   Merged (last 3)
+    060 Breakaway weave · v4.10.00 · 20 Dec
     061 Repairs · 20 Dec
     059 Evade holding · v4.09.00 · 19 Dec
-    058 Tests that age · v4.08.01 · 18 Dec
 
 CHATS
   Open
