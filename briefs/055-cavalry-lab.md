@@ -10,8 +10,8 @@
 | Goal | Measure four candidate Cavalry changes, each adding one step, against a rider being worth 1.5 foot units |
 | Branch | Any branch your session may push to, started from `brief/055-cavalry-lab` |
 | Flags | none |
-| Waits on | 051, 060 |
-| Order | After briefs 051 and 060 merge (060 itself waits on 059): the lab runs on the brain that rides and plans the weave (bot before rules), on the preset with the weave, so Light Cavalry is measured once with the Breakaway it keeps (the Editor, 18 Dec) |
+| Waits on | 051, 060, 062 |
+| Order | After briefs 051 and 060 merge (060 itself waits on 059): the lab runs on the brain that rides and plans the weave (bot before rules), on the preset with the weave, so Light Cavalry is measured once with the Breakaway it keeps (the Editor, 18 Dec); and after 062, the replay hashes in parts, because this build's five candidate presets would push both hash checks past GitHub's time limits (the Editor, 20 Dec, F060-6) |
 
 ## Context
 The riders do not earn their UC. Brief 043 and the format lab (docs pull request #143): all foot beats a squad with one rider 82% (9v9) and 73% (13v13), and Cavalry only loses to every type; Measurement 3 gives the riders' side 5.0% (9v9) and 13.0% (13v13). The Editor's games 10 to 17 (Dev Handover, Bot and evidence, running tally): the Cavalry-only squad won 0 of 8; Charge fired 5 times from 69 warm-ups, the nearest enemy sitting one hex outside its reach of 4 (Games 12 and 17); two Bullseyes (27) removed a full-health Heavy Cavalry (25 HP) in Game 17.
