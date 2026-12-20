@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T00:15:10.054Z",
- "board": "STATUS · updated 19 Dec 2026, 7:15 pm ET\n\nNEEDS YOU · 3\n  1. Review 061 Repairs · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/187/\n  2. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2\n  3. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.09.00 · Build 50 · Rules v3.14 · Brain 16\n  Building: 060 → YY · would be v4.10.00 if merged next; 061 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (18 Dec, 7:43 pm ET)\n  Queue: clear · lab using 4 of 20\n  study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec\n  release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.09.00: stalls 8.1% In zone · fairness 33.1% Below · bot speed 0.84 s Under\n  7v7 v4.09.00: stalls 11.4% In zone · fairness 49.6% In zone · bot speed 1.3 s Under\n  9v9 v4.09.00: stalls 7.7% In zone · fairness 48.8% In zone · bot speed 2.5 s Under\n  13v13 v4.09.00: stalls 3.1% In zone · fairness 42.3% Below · bot speed 5.6 s Under\n\nFLAGS (open, newest first)\n  ! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58…\n  ! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the step before a kill. Brain 16's value barely…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    060 Breakaway weave · PR #186 · Draft · checks pass · not reviewed\n    061 Repairs · PR #187 · Ready · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 060\n  Merged (last 3)\n    059 Evade holding · v4.09.00 · 19 Dec\n    058 Tests that age · v4.08.01 · 18 Dec\n    054 Primer 3 · v4.08.00 · 18 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec\n  Closed (last 5)\n    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n",
+ "updated": "2026-12-20T00:16:19.283Z",
+ "board": "STATUS · updated 19 Dec 2026, 7:16 pm ET\n\nNEEDS YOU · 3\n  1. Review 061 Repairs · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/187/\n  2. F059-2 · 19 Dec · Missing brain setting: Command kept for a held Evade. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D2\n  3. F059-1 · 19 Dec · Missing brain setting: who finishes, and the step before a kill. · https://github.com/productofdefiance/Flagfall/blob/main/flags/059.md#:~:text=F059%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.09.00 · Build 50 · Rules v3.14 · Brain 16\n  Building: 060 → YY · would be v4.10.00 if merged next; 061 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (18 Dec, 7:43 pm ET)\n  Queue: 1 job waiting, oldest 0 min · lab using 4 of 20\n  study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec\n  release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.09.00: stalls 8.1% In zone · fairness 33.1% Below · bot speed 0.84 s Under\n  7v7 v4.09.00: stalls 11.4% In zone · fairness 49.6% In zone · bot speed 1.3 s Under\n  9v9 v4.09.00: stalls 7.7% In zone · fairness 48.8% In zone · bot speed 2.5 s Under\n  13v13 v4.09.00: stalls 3.1% In zone · fairness 42.3% Below · bot speed 5.6 s Under\n\nFLAGS (open, newest first)\n  ! F059-2 · ASK · 19 Dec · Missing brain setting: Command kept for a held Evade. P6 (HUC9-39RH-RWC9 7v7, action 58…\n  ! F059-1 · ASK · 19 Dec · Missing brain setting: who finishes, and the step before a kill. Brain 16's value barely…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    060 Breakaway weave · PR #186 · Draft · checks pass · not reviewed\n    061 Repairs · PR #187 · Ready · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 060\n  Merged (last 3)\n    059 Evade holding · v4.09.00 · 19 Dec\n    058 Tests that age · v4.08.01 · 18 Dec\n    054 Primer 3 · v4.08.00 · 18 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec\n  Closed (last 5)\n    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 3",
@@ -51,7 +51,7 @@
      "mark": null
     },
     {
-     "text": "Queue: clear · lab using 4 of 20",
+     "text": "Queue: 1 job waiting, oldest 0 min · lab using 4 of 20",
      "indent": 1,
      "mark": null
     },
@@ -269,7 +269,7 @@
   }
  },
  "schema": 2,
- "updatedText": "19 Dec 2026, 7:15 pm ET",
+ "updatedText": "19 Dec 2026, 7:16 pm ET",
  "main": {
   "game": "v4.09.00",
   "build": 50,
@@ -283,9 +283,9 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: clear · lab using 4 of 20",
+  "text": "Queue: 1 job waiting, oldest 0 min · lab using 4 of 20",
   "mark": null,
-  "jobsWaiting": 0,
+  "jobsWaiting": 1,
   "oldestWaitMin": 0,
   "labUsing": 4
  },
