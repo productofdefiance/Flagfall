@@ -1,17 +1,16 @@
-STATUS · updated 20 Dec 2026, 1:37 am ET
+STATUS · updated 20 Dec 2026, 2:21 am ET
 
-NEEDS YOU · 2
-  1. Hands-on check, then merge 061 Repairs · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/187
-  2. F060-5 · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D5
+NEEDS YOU · 1
+  1. F060-5 · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D5
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.09.00 · Build 50 · Rules v3.14 · Brain 16
-  Building: 060 → YY · would be v4.10.00 if merged next; 061 → none · no version
+  Building: 060 → YY · would be v4.10.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (19 Dec, 7:00 pm ET)
-  Queue: 5 jobs waiting, oldest 0 min
+  Queue: clear
   study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec
   release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec
   nightly v4.09.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 19 Dec
@@ -32,15 +31,14 @@ FLAGS (open, newest first)
 BUILDS
   Building
     060 Breakaway weave · PR #186 · Draft · checks fail · not reviewed
-    061 Repairs · PR #187 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
     055 Cavalry lab ← 060
   Merged (last 3)
+    061 Repairs · 20 Dec
     059 Evade holding · v4.09.00 · 19 Dec
     058 Tests that age · v4.08.01 · 18 Dec
-    054 Primer 3 · v4.08.00 · 18 Dec
 
 CHATS
   Open
