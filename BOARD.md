@@ -1,4 +1,4 @@
-STATUS · updated 20 Dec 2026, 7:40 am ET
+STATUS · updated 20 Dec 2026, 7:41 am ET
 
 NEEDS YOU · 1
   1. F060-6 · 20 Dec · The release run's replay-hash check now takes 4 h 08 min of its 5 h limit (3 h 12 min before Brain 17 became the… · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D6
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (19 Dec, 7:00 pm ET)
-  Queue: clear
+  Queue: 1 job waiting, oldest 0 min
   study v4.08.01+059 · 5v5 9.5% · 7v7 9.1% on the turn limit · 19 Dec
   release v4.09.00 · 5v5 8.1% · 7v7 11.4% on the turn limit · 19 Dec
   nightly v4.09.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 19 Dec
