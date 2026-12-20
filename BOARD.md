@@ -1,4 +1,4 @@
-STATUS · updated 20 Dec 2026, 2:23 am ET
+STATUS · updated 20 Dec 2026, 2:30 am ET
 
 NEEDS YOU · 1
   1. F060-5 · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. · https://github.com/productofdefiance/Flagfall/blob/claude/zealous-davinci-lx7ybr/flags/060.md#:~:text=F060%2D5
@@ -30,7 +30,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    060 Breakaway weave · PR #186 · Draft · checks running · not reviewed
+    060 Breakaway weave · PR #186 · needs sync · checks running · not reviewed
   Ready to start
     none
   Waiting
