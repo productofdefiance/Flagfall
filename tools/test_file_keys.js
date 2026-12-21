@@ -71,7 +71,7 @@ ok(after.html.filter((x) => !FK.isLocal(x.url)).every((x) => !/[?&]v=/.test(x.ur
 ok(after.worker.length === 1 && keyed(after.worker[0].url, KEY), `(b) the worker's address carries the key (${after.worker.map((x) => x.url)})`);
 ok(after.imports.length >= 3 && after.imports.every((x) => keyed(x.url, KEY)), `(b) every importScripts name carries the key (${after.imports.map((x) => x.url).join(", ")})`);
 const V = fs.readFileSync(path.join(pub, "version.js"), "utf8");
-ok(new RegExp(`date: null, files: "${KEY}", preview: null`).test(V), "version.js carries files: \"<key>\" beside game, build and date");
+ok(new RegExp(`date: (null|"[^"]*"), files: "${KEY}", preview: `).test(V), "version.js carries files: \"<key>\" beside game, build and date");
 const Vm = {}; new Function("module", V)(Vm);
 ok(Vm.exports && Vm.exports.files === KEY && Vm.exports.line(null) === require(path.join(BOARD, "version.js")).line(null), "the published version.js still loads, and its version line reads as before");
 
@@ -139,7 +139,7 @@ const sub = (f, a, b) => (fx) => { const p = path.join(fx, f); fs.writeFileSync(
 ok(refusal(sub("app/botturn.js", 'url: "botworker.js"', 'url: "thinker.js"'), "app/botturn.js"), "(d) refuses when the worker's address is not found (renamed worker)");
 ok(refusal(sub("botworker.js", /importScripts\(/, "loadScripts("), "botworker.js"), "(d) refuses when botworker.js has no importScripts");
 ok(refusal((fx) => fs.rmSync(path.join(fx, "engine.js")), "engine.js"), "(d) refuses when a file the page loads is not in the folder");
-ok(refusal(sub("version.js", /date: null/, "when: null"), "version.js"), "(d) refuses when version.js has no date to put files beside");
+ok(refusal(sub("version.js", /date:/, "when:"), "version.js"), "(d) refuses when version.js has no date to put files beside");
 ok(refusal(() => {}, "") === false && cp.spawnSync("node", [path.join(__dirname, "file-keys.js"), pub, "abc"]).status === 1, "a key that isn't 12 hex characters is refused; a good folder is not");
 
 // ---- (e) the published page still starts ----

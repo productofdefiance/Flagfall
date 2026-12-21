@@ -56,13 +56,15 @@ The key's form and where it is written; every place rewritten (file and line); w
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
+- **What's in:** `tools/file-keys.js`, run by `play-links.yml` ("Copy the board") right after the copy. **The key:** the 12-character SHA of the commit published (`${GITHUB_SHA::12}` for main at `site/`; the pull request's head commit, `${HEAD_SHA::12}`, for `site/pr/$PR/`), written as `?v=<key>` on every local file address and as `files: "<key>"` after `date` in the published `version.js` (not shown on screen). **Places rewritten** (line numbers in `board/` today): `index.html` lines 772 to 801, all 30 local `<script src>` (no local `<link>` exists; the three font `<link>`s go to Google and are left alone); `app/botturn.js` line 16, the worker's address `url: "botworker.js"` (opened by `new Worker(Think.url)`, line 21); `botworker.js` line 18, `importScripts("fields.js", "engine.js", "bot.js")`. 34 addresses, 31 files: every `.js` file in `board/` outside `tests/` is loaded by one of these three ways. The tool refuses (exit 1, one line naming the file) if any place is missing or a file it keys isn't in the folder; a second run changes nothing, and a new key replaces the old one. `tools/test_file_keys.js` (job board, quick, browser) covers (a) to (e) of the brief.
+- **Anything beyond the brief, and why:** (1) In the preview branch, a pull request that hasn't synced since this merges has no `tools/file-keys.js`; GitHub runs main's workflow on it, so without a fallback its preview would fail to publish. It now uses main's copy of the tool (`git show origin/main:tools/file-keys.js`). Two lines; nothing else in the workflow changes. (2) The tool also refuses when a file it keys is missing from the folder, and the test checks `play-links.yml` still runs the tool for both main and previews, so removing the step fails a check.
+- **Status page:** `site/status/` is one self-contained `index.html` (its script and data are inline; the only `<link>` is Google Fonts). It loads no local scripts, so it needs nothing here.
+- **Checks run and results (paste regression hashes):** No `board/` file, game file or preset is touched, so replay hashes equal main's through the screen-only path (checked by GitHub; not rerun here). New test: 116/116 checks pass on this branch, including the browser part: the Home screen draws, a 5v5 bot turn completes with every action through the worker (0 direct), and every one of the scripts the browser asked for carried the key. On main it fails (the tool doesn't exist). `test_workflows_yaml.js` passes; `run-tests.js --check` passes (93 files). Quick `rules` and `board` jobs run in this session: all 73 pass on a stamped board (the first run of the new test failed on a stamped `version.js`: the test, not the tool, assumed an unstamped date; fixed). Slow, brains and invariants jobs and the lab were not run here: nothing they load changed.
 - **Baseline table (rule changes only):** n/a
 - **Bot minimum (met / not met, with numbers):** n/a
 - **Primer (lessons added or changed, or none):** none
 - **Settings review (brain builds only):** n/a
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+- **Known gaps:** (1) The preview check (view source, keys equal the head commit; push again, keys change) can only run once this pull request's preview publishes: see the line below. (2) "The next build that changes a rule opens on the new rules without a reload" can't be proven before that build merges. (3) `index.html` itself is still fetched by plain name, so a browser could show an old page for a while (with its own old, matching files: a consistent set, not a mixed one). GitHub Pages sets its caching (10 minutes) and we can't change it (out of scope).
+- **Preview check:** PREVIEW_PLACEHOLDER
+- **Flags closed / opened:** none.
+- **Pull request:** PR_PLACEHOLDER (branch `claude/vigilant-pascal-w4d1e1`, started from `brief/063-file-versions`).
