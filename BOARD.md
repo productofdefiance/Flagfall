@@ -1,9 +1,10 @@
-STATUS · updated 21 Dec 2026, 3:56 am ET
+STATUS · updated 21 Dec 2026, 4:24 am ET
 
-NEEDS YOU · 3
-  1. F055-3 · 21 Dec · Reading 2's mirrors and the Cavalry-only keeper. · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D3
-  2. F055-2 · 21 Dec · The Javelin check's 8.25 is dealt as 8.5. · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D2
-  3. F055-1 · 21 Dec · Reading 4 at 5v5 can't see the Javelin. · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D1
+NEEDS YOU · 4
+  1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201
+  2. F055-3 · 21 Dec · Reading 2's mirrors and the Cavalry-only keeper. · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D3
+  3. F055-2 · 21 Dec · The Javelin check's 8.25 is dealt as 8.5. · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D2
+  4. F055-1 · 21 Dec · Reading 4 at 5v5 can't see the Javelin. · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (20 Dec, 7:06 pm ET)
-  Queue: 21 jobs waiting, oldest 64 min · lab using 19 of 20
+  Queue: 17 jobs waiting, oldest 92 min · lab using 18 of 20
   same v4.11.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
   same v4.10.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
   release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec
@@ -25,19 +26,19 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under
 
 FLAGS (open, newest first)
-  ! F055-3 · ASK · 21 Dec · Reading 2's mirrors and the Cavalry-only keeper. "Each against each" built…
-  ! F055-2 · ASK · 21 Dec · The Javelin check's 8.25 is dealt as 8.5. The brief's position (a Javelin…
-  ! F055-1 · ASK · 21 Dec · Reading 4 at 5v5 can't see the Javelin. The 5v5 default lineup (HM HM LM…
-    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of…
-    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B…
-    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…
+  ! F055-3 · ASK · 21 Dec · Reading 2's mirrors and the Cavalry-only…
+  ! F055-2 · ASK · 21 Dec · The Javelin check's 8.25 is dealt as 8.5…
+  ! F055-1 · ASK · 21 Dec · Reading 4 at 5v5 can't see the Javelin. The…
+    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…
+    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…
 
 BUILDS
   Building
     055 Cavalry lab · PR #202 · Draft · checks running · not reviewed
-    064-2 Mirror bot lineup · PR #201 · Draft · checks running · not reviewed
+    064-2 Mirror bot lineup · PR #201 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
@@ -52,6 +53,7 @@ CHATS
     FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec
     FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec
     FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec
+    FF Levy v4.11.00 - · New game squad rules redesign (Units and Squads groups) and Levy, the drafted squad rule · opened 21 Dec
   Closed (last 5)
     FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…
     FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…
