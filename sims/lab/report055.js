@@ -5,8 +5,8 @@
 // tiebreak losses and losses apart. Reading 3 (every r1 and m3 game): Charge and Breakaway warmed, fired, fired per warm-up,
 // average multiplier, damage and kills per firing, both sides together; the six foot specials' damage and kills per firing
 // (the specials measure), and their average. Reading 2 (r2-<size>-<version>-<a>-v-<b>): the first-named type's share
-// (wins incl. tiebreak + half draws) and decisive share, with SE. Reading 4 (r4-<format>-<version>): turn-limit share,
-// first-mover share of decisive games, Light Anti-Cavalry's share of damage (card_damage). Bot speed: per format and
+// (wins incl. tiebreak + half draws) and decisive share, with SE. Reading 4 (r4-<format>-<version>): Light Anti-Cavalry's
+// share of damage (card_damage) first (F055-1), then the turn-limit share and the first-mover share of decisive games. Bot speed: per format and
 // version, the median and slowest side-turn in ms and positions (the timing measure's histograms; the slowest exact).
 "use strict";
 const fs = require("fs"), path = require("path"), zlib = require("zlib");
@@ -88,6 +88,7 @@ if (r4.size) {
   for (const [k, g] of r4) {
     const [f, v] = k.split("|"), n = g.length, tl = sumOf(g, "turn_limit") / n, dec = sumOf(g, "decisive"), fw = sumOf(g, "first_won");
     const la = sumOf(g, "cd_total") ? sumOf(g, "cd_LA") / sumOf(g, "cd_total") : null;
-    console.log(`- ${f}, ${v === "0" ? "version 0" : "Javelin x1.5"}: turn limit ${pct(tl)} ± ${pct(se(tl, n))}; first mover ${pct(dec ? fw / dec : null)} ± ${pct(se(dec ? fw / dec : 0, dec))} of ${dec} decisive; Light Anti-Cavalry ${pct(la)} of damage; Javelin fired ${sumOf(g, "sp_javelin_fired")}, ${per(sumOf(g, "sp_javelin_dmg"), sumOf(g, "sp_javelin_fired"))} damage a firing (${n} games)`);
+    // F055-1 (the Editor, 21 Dec): Light Anti-Cavalry's share of damage is read first, then the turn-limit and first-mover shares.
+    console.log(`- ${f}, ${v === "0" ? "version 0" : "Javelin x1.5"}: Light Anti-Cavalry ${pct(la)} of damage; turn limit ${pct(tl)} ± ${pct(se(tl, n))}; first mover ${pct(dec ? fw / dec : null)} ± ${pct(se(dec ? fw / dec : 0, dec))} of ${dec} decisive; Javelin fired ${sumOf(g, "sp_javelin_fired")}, ${per(sumOf(g, "sp_javelin_dmg"), sumOf(g, "sp_javelin_fired"))} damage a firing (${n} games)`);
   }
 }
