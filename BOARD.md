@@ -1,4 +1,4 @@
-STATUS · updated 21 Dec 2026, 12:13 am ET
+STATUS · updated 21 Dec 2026, 1:12 am ET
 
 NEEDS YOU · 2
   1. Review 062 Replay hash parts · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/191/
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (20 Dec, 7:06 pm ET)
-  Queue: clear
+  Queue: 2 jobs waiting, oldest 0 min · lab using 1 of 20
   release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec
   nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec
 
