@@ -205,6 +205,7 @@ jobs:
           node sims/lab/join_hashes.js parts/this-*.txt > regress-head.txt 2> join-this.txt || { ok=false; sed 's/^/This board: /' join-this.txt >> join-errors.txt; rm -f regress-head.txt; }
           [ "$PARTS" = success ] || { ok=false; echo "The hash parts ended: $PARTS." >> join-errors.txt; }
           cat parts/time-*.txt > part-times.txt 2>/dev/null || true
+          for f in regress-base.txt regress-head.txt; do [ -f "$f" ] && { echo "== $f"; cat "$f"; }; done   # in the log, as before
           cat join-errors.txt 2>/dev/null; $ok
       - name: Summary
         if: always()

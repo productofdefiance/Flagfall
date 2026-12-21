@@ -413,6 +413,7 @@ jobs:
             if node board/tests/regress_engine.js "$B" 3 all --part "$PART" > "out/hashes-$f.txt"; then r=success; else r=failure; fi
             echo "$NAME=$r" > "out/check-hashes-$f.txt"
             s=$(( $(date +%s) - start )); echo "$NAME: $((s / 60)) min $((s % 60)) s" > "out/time-hashes-$f.txt"
+            cat "out/hashes-$f.txt" "out/time-hashes-$f.txt"   # the part's lines and time, in the log too
           else
             node tools/run-tests.js --level release --job "$CMD" --out out || true   # each test writes its own name=outcome
             ls out/check-*.txt > /dev/null 2>&1 || echo "$NAME (no test ran)=failure" > out/check-none-$CMD.txt
@@ -502,6 +503,7 @@ jobs:
           # named in it instead; its own check line already says it failed). A branch from before 062: main's joiner.
           J=sims/lab/join_hashes.js; [ -f "$J" ] || { git show origin/main:sims/lab/join_hashes.js > /tmp/join_hashes.js; J=/tmp/join_hashes.js; }
           node "$J" --release release > release/hashes.txt || true
+          cat release/hashes.txt
           { echo "## Replay hash parts (Brief 062)"; echo '```'; cat release/time-hashes-*.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           cat release/checks.txt
       # Brief 036: did the run get cancelled (a newer push that changes what the lab plays, or by hand)?
