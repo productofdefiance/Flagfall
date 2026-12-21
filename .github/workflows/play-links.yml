@@ -67,14 +67,20 @@ jobs:
             git worktree add --orphan -b gh-pages site
           fi
           touch site/.nojekyll
+      # Brief 063: right after the copy, every file the page loads gets one key per publish (`engine.js?v=<key>`, the short
+      # SHA of the commit published: main's commit, or the pull request's head), so a browser can never mix files from
+      # two publishes. Only the published copy changes; board/ keeps plain names (tools/file-keys.js).
       - name: Copy the board
         if: steps.tip.outputs.skip != 'true'
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             # main lives at the root; keep the pull request previews under pr/ and the status page under status/ (Brief 021)
             rsync -a --delete --exclude 'tests/' --exclude 'pr/' --exclude 'status/' --exclude '.nojekyll' --exclude '.git' --exclude 'changelog.html' --exclude 'changelog.md' board/ site/
             # The assembled changelog: numbered headings, newest first, and the version table (Brief 031).
             node tools/changelog.js --md site/changelog.md --html site/changelog.html
+            node tools/file-keys.js site "${GITHUB_SHA::12}"
           elif [ "${{ github.event.action }}" = "closed" ]; then
             rm -rf "site/pr/$PR"
           else
@@ -83,6 +89,9 @@ jobs:
             # Mark the copy as a preview, so the Home line can't be mistaken for main.
             sed -i "s/preview: null/preview: \"PR #$PR\"/" "site/pr/$PR/version.js"
             grep -q "preview: \"PR #$PR\"" "site/pr/$PR/version.js" || { echo "Could not mark the preview in version.js"; exit 1; }
+            # A branch that hasn't synced since Brief 063 merged lacks the tool: use main's copy, so its preview still publishes.
+            fk=tools/file-keys.js; [ -f "$fk" ] || { fk="$RUNNER_TEMP/file-keys.js"; git show origin/main:tools/file-keys.js > "$fk"; }
+            node "$fk" "site/pr/$PR" "${HEAD_SHA::12}"
           fi
       - name: Publish
         if: steps.tip.outputs.skip != 'true'
