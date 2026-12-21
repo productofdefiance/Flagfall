@@ -1,16 +1,18 @@
-STATUS · updated 21 Dec 2026, 2:15 am ET
+STATUS · updated 21 Dec 2026, 2:17 am ET
 
-NEEDS YOU · 0
-  Nothing needs you.
+NEEDS YOU · 3
+  1. F055-3 · 21 Dec · Reading 2's mirrors and the Cavalry-only keeper. · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D3
+  2. F055-2 · 21 Dec · The Javelin check's 8.25 is dealt as 8.5. · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D2
+  3. F055-1 · 21 Dec · Reading 4 at 5v5 can't see the Javelin. · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.11.00 · Build 53 · Rules v3.15 · Brain 17
-  Building: 064-2 → ZZ · would be v4.11.01 if merged next
+  Building: 055 → YY · would be v4.12.00 if merged next; 064-2 → ZZ · would be v4.11.01 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (20 Dec, 7:06 pm ET)
-  Queue: 2 jobs waiting, oldest 16 min
+  Queue: 16 jobs waiting, oldest 18 min
   same v4.11.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
   same v4.10.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
   release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec
@@ -23,17 +25,21 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under
 
 FLAGS (open, newest first)
-    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
-    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
-    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
+  ! F055-3 · ASK · 21 Dec · Reading 2's mirrors and the Cavalry-only keeper. "Each against each" built…
+  ! F055-2 · ASK · 21 Dec · The Javelin check's 8.25 is dealt as 8.5. The brief's position (a Javelin…
+  ! F055-1 · ASK · 21 Dec · Reading 4 at 5v5 can't see the Javelin. The 5v5 default lineup (HM HM LM…
+    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B…
+    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…
 
 BUILDS
   Building
+    055 Cavalry lab · PR #202 · Draft · checks running · not reviewed
     064-2 Mirror bot lineup · PR #201 · Draft · checks running · not reviewed
   Ready to start
-    055 Cavalry lab
+    none
   Waiting
     none
   Merged (last 3)
