@@ -2,6 +2,7 @@
 
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
+- 2026-12-21 · same · v4.10.01 · [2026-12-21_same-v4.10.01](v4.10.00/2026-12-20_release_release-v4-10-00/SUMMARY.md): same games as v4.10.00 (same game key)
 - 2026-12-20 · nightly · v4.10.00 · [2026-12-20_nightly_health](v4.10.00/2026-12-20_nightly_health/SUMMARY.md): passed: all 24 night checks
 - 2026-12-20 · release · v4.10.00 · [2026-12-20_release_release-v4-10-00](v4.10.00/2026-12-20_release_release-v4-10-00/SUMMARY.md): 5v5: mirror, 9.9% ended on the turn limit, A/B 471–481; 7v7: mirror, 10.3% ended on the turn limit, A/B 476–501; 9v9: mirror, 7.5% ended on the turn limit, A/B 505–479; 13v13: mirror, 4.1% ended on the turn limit, A/B 497–494.
 - 2026-12-19 · study · v4.09.00+060 · brief 060 · [2026-12-19_study_weave-h2h-confirm](v4.09.00+060/2026-12-19_study_weave-h2h-confirm/SUMMARY.md): base-h2h-9: brain17 took 54.9% of games against brain16 (decisive 521–424, tiebreak 24–23, draws 8); bg25-h2h-9: brain17:breakGuess=2.5 took 60.2% of games against brain16 (decisive 567–364, tiebreak 31–31, draws 7); base-h2h-13: brain17 took 50.4% of games against brain16 (decisive 482–470, tiebreak 19–22, draws 7); bg25-h2h-13: brain17:breakGuess=2.5 took 45.1% of games against brain16 (decisive 433–522, tiebreak 12–20, draws 13).
