@@ -78,4 +78,4 @@ Screenshots at 393 × 665 of: the menu with Rematch (your turn and the bot's), t
 - **Settings review (brain builds only):** n/a
 - **Known gaps:** Units placed but not yet confirmed in deployment are lost when the player goes to the Lineup screen and back (the same as Continue after leaving a match). Opening Home while the sheet is up and then Continue brings the match back with the sheet still open (the bot keeps holding until Cancel).
 - **Flags closed / opened:** none.
-- **Pull request:** see the pull request on branch `claude/lucid-turing-m9baxl`.
+- **Pull request:** #197, branch `claude/lucid-turing-m9baxl`.
