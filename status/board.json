@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-21T06:41:47.883Z",
- "board": "STATUS · updated 21 Dec 2026, 1:41 am ET\n\nNEEDS YOU · 3\n  1. Review 062 Replay hash parts · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/191/\n  2. Review 063 File versions · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/196/\n  3. Review 064 Quick features · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/197/\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.10.00 · Build 51 · Rules v3.15 · Brain 17\n  Building: 062 → ZZ · would be v4.10.01 if merged next; 063 → none · no version; 064 → YY · would be v4.11.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (20 Dec, 7:06 pm ET)\n  Queue: clear\n  release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec\n  nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    062 Replay hash parts · PR #191 · Ready · checks pass · not reviewed\n    063 File versions · PR #196 · Ready · checks pass · not reviewed\n    064 Quick features · PR #197 · Ready · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 062\n  Merged (last 3)\n    060 Breakaway weave · v4.10.00 · 20 Dec\n    061 Repairs · 20 Dec\n    059 Evade holding · v4.09.00 · 19 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec\n    FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec\n    FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec\n  Closed (last 5)\n    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n",
+ "updated": "2026-12-21T06:42:49.827Z",
+ "board": "STATUS · updated 21 Dec 2026, 1:42 am ET\n\nNEEDS YOU · 3\n  1. Review 064 Quick features · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/197/\n  2. Hands-on check, then merge 062 Replay hash parts · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/191\n  3. Hands-on check, then merge 063 File versions · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/196\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.10.00 · Build 51 · Rules v3.15 · Brain 17\n  Building: 062 → ZZ · would be v4.10.01 if merged next; 063 → none · no version; 064 → YY · would be v4.11.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (20 Dec, 7:06 pm ET)\n  Queue: clear\n  release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec\n  nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    062 Replay hash parts · PR #191 · Ready · checks pass · reviewed: merge\n    063 File versions · PR #196 · Ready · checks pass · reviewed: merge\n    064 Quick features · PR #197 · Ready · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    055 Cavalry lab ← 062\n  Merged (last 3)\n    060 Breakaway weave · v4.10.00 · 20 Dec\n    061 Repairs · 20 Dec\n    059 Evade holding · v4.09.00 · 19 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec\n    FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec\n    FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec\n  Closed (last 5)\n    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 3",
    "lines": [
     {
-     "text": "1. Review 062 Replay hash parts · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/191/",
+     "text": "1. Review 064 Quick features · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/197/",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "2. Review 063 File versions · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/196/",
+     "text": "2. Hands-on check, then merge 062 Replay hash parts · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/191",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "3. Review 064 Quick features · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/197/",
+     "text": "3. Hands-on check, then merge 063 File versions · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/196",
      "indent": 1,
      "mark": "ask"
     },
@@ -131,12 +131,12 @@
      "mark": null
     },
     {
-     "text": "062 Replay hash parts · PR #191 · Ready · checks pass · not reviewed",
+     "text": "062 Replay hash parts · PR #191 · Ready · checks pass · reviewed: merge",
      "indent": 2,
      "mark": null
     },
     {
-     "text": "063 File versions · PR #196 · Ready · checks pass · not reviewed",
+     "text": "063 File versions · PR #196 · Ready · checks pass · reviewed: merge",
      "indent": 2,
      "mark": null
     },
@@ -280,7 +280,7 @@
   }
  },
  "schema": 2,
- "updatedText": "21 Dec 2026, 1:41 am ET",
+ "updatedText": "21 Dec 2026, 1:42 am ET",
  "main": {
   "game": "v4.10.00",
   "build": 51,
@@ -313,10 +313,10 @@
     "pr": 191,
     "draft": false,
     "checks": "pass",
-    "review": null,
+    "review": "merge",
     "sync": null,
     "release": "pass",
-    "state": "review",
+    "state": "merge",
     "version": null,
     "next": "v4.10.01",
     "waitsOn": null,
@@ -330,10 +330,10 @@
     "pr": 196,
     "draft": false,
     "checks": "pass",
-    "review": null,
+    "review": "merge",
     "sync": null,
     "release": null,
-    "state": "review",
+    "state": "merge",
     "version": null,
     "next": null,
     "waitsOn": null,
@@ -20919,28 +20919,6 @@
    {
     "kind": "review",
     "pill": "Review",
-    "title": "Review 062 Replay hash parts",
-    "body": "Your move: play it, then type “review” in a design chat.",
-    "action": {
-     "text": "Play this build",
-     "href": "https://productofdefiance.github.io/Flagfall/pr/191/"
-    },
-    "pr": 191
-   },
-   {
-    "kind": "review",
-    "pill": "Review",
-    "title": "Review 063 File versions",
-    "body": "Your move: play it, then type “review” in a design chat.",
-    "action": {
-     "text": "Play this build",
-     "href": "https://productofdefiance.github.io/Flagfall/pr/196/"
-    },
-    "pr": 196
-   },
-   {
-    "kind": "review",
-    "pill": "Review",
     "title": "Review 064 Quick features",
     "body": "Your move: play it, then type “review” in a design chat.",
     "action": {
@@ -20948,6 +20926,28 @@
      "href": "https://productofdefiance.github.io/Flagfall/pr/197/"
     },
     "pr": 197
+   },
+   {
+    "kind": "merge",
+    "pill": "Ready to merge",
+    "title": "Hands-on check, then merge 062 Replay hash parts",
+    "body": "Your move: do the hands-on check, then merge.",
+    "action": {
+     "text": "Open the pull request",
+     "href": "https://github.com/productofdefiance/Flagfall/pull/191"
+    },
+    "pr": 191
+   },
+   {
+    "kind": "merge",
+    "pill": "Ready to merge",
+    "title": "Hands-on check, then merge 063 File versions",
+    "body": "Your move: do the hands-on check, then merge.",
+    "action": {
+     "text": "Open the pull request",
+     "href": "https://github.com/productofdefiance/Flagfall/pull/196"
+    },
+    "pr": 196
    }
   ],
   "last": {
