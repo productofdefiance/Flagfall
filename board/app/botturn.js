@@ -50,7 +50,9 @@
     const m = App.match, st = App.st;
     return !!(t && m && st && m.id === t.id && st === t.st && st.actions.length === t.n && (m.draws || 0) === t.draws && st.phase === "play" && st.toMove === t.team && isBot(t.team));
   }
-  const canLand = () => App.view === "play" && !App.ui.cover;
+  /** Brief 064: the rematch sheet is open over the match: the bot starts nothing new until it closes. */
+  const held = () => !!(App.ui.sheet && App.ui.sheet.kind === "rematch");
+  const canLand = () => App.view === "play" && !App.ui.cover && !held();
   function onThought(ev) {
     const d = ev.data || {}, t = Think.pending;
     if (!t || d.seq !== t.seq) return;   // an answer nobody is waiting for any more
@@ -68,12 +70,12 @@
     const st = App.st;
     if (Think.pending && !ticketLive(Think.pending)) stopWorker();   // the match was left or changed: no old answer lands
     if (Think.ready && !ticketLive(Think.ready.t)) Think.ready = null;
-    if (App.view !== "play" || !st || st.phase !== "play" || !isBot(st.toMove) || App.bot.timer || App.ui.cover || Think.pending) return;
+    if (App.view !== "play" || !st || st.phase !== "play" || !isBot(st.toMove) || App.bot.timer || App.ui.cover || held() || Think.pending) return;
     if (Think.ready) { const r = Think.ready; Think.ready = null; holdOrLand(r.t, r.c, r.used); return; }
     const B = brainOf(st.toMove);
     App.bot.timer = setTimeout(() => {
       App.bot.timer = null;
-      if (App.view !== "play" || App.st !== st || st.phase !== "play" || !isBot(st.toMove)) { if (App.view === "play") botTick(); return; }   // the match changed during the pause: look again
+      if (App.view !== "play" || App.st !== st || st.phase !== "play" || !isBot(st.toMove) || held()) { if (App.view === "play") botTick(); return; }   // the match changed during the pause: look again
       const t = { seq: ++Think.seq, id: App.match.id, st, n: st.actions.length, draws: App.match.draws || 0, team: st.toMove, at: performance.now() };
       const w = Think.brokenFor === App.match.id ? null : thinkWorker();
       if (!w) { holdOrLand(t, chooseDirect(st, B), null); return; }

@@ -59,7 +59,7 @@
     document.body.addEventListener("click", (e) => {
       const s = e.target.closest("[data-seg]"); if (s && !s.disabled) { onSeg(s.dataset.seg, s.dataset.val); return; }
       const b = e.target.closest("[data-act]");
-      if (b && b.getAttribute("aria-disabled") === "true" && App.view === "lineup") { if (b.dataset.act === "lineup-next") lineupNext(); return; }   // Brief 030: the reason in the dark pill
+      if (b && b.getAttribute("aria-disabled") === "true" && App.view === "lineup") { if (b.dataset.act === "lineup-next") lineupNext(); else if (b.dataset.act === "lineup-mirror") GGApp.lineupMirror(); return; }   // Brief 030: the reason in the dark pill
       if (b && b.getAttribute("aria-disabled") === "true") { if (b.dataset.why === PICK) pickNote(); else if (b.dataset.why && b.dataset.pill) reasonPill(b.dataset.why); else if (b.dataset.why) toast(b.dataset.why); return; }   // Brief 005: say why
       if (b && !b.disabled) { onAction(b.dataset.act, b); return; }
       const row = e.target.closest("#roster tr[data-uid]");
@@ -94,7 +94,7 @@
       if (App.view === "play" && App.ui.menu) { closeMenu(); return; }
       if (App.view === "setup" && App.personaSide) { App.personaSide = null; renderPersona(); return; }
       if (App.view === "lineup" && App.lineupCard) { const code = App.lineupCard; App.lineupCard = null; renderLineupCard(); const b = document.querySelector(`[data-act="lineup-card"][data-card="${code}"]`); if (b) b.focus(); return; }
-      if (App.view === "play" && App.ui.sheet && App.ui.sheet.kind === "rematch") { App.ui.sheet = { kind: "over" }; render(); return; }   // Brief 029: Escape = Cancel
+      if (App.view === "play" && App.ui.sheet && App.ui.sheet.kind === "rematch") { App.ui.sheet = App.st && App.st.phase === "over" ? { kind: "over" } : null; render(); return; }   // Brief 029: Escape = Cancel (Brief 064: over a match in progress, back to the game)
       if (App.view === "play" && App.ui.sheet && App.ui.sheet.kind !== "over") { App.ui.sheet = null; App.ui.armed = null; App.ui.ghost = null; render(); return; }
       if (App.view === "play" && (App.ui.ghost || App.ui.armed)) { App.ui.ghost = null; App.ui.armed = null; render(); }   // Brief 017 §13: Escape cancels a hover preview
     });
