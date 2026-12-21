@@ -15,7 +15,7 @@
      the same, so caches keyed by the brain behave as on the board.
    No rule and no choice lives here. */
 /* global importScripts, self */
-importScripts("fields.js?v=0fd01c845607", "engine.js?v=0fd01c845607", "bot.js?v=0fd01c845607");
+importScripts("fields.js?v=49986877af8c", "engine.js?v=49986877af8c", "bot.js?v=49986877af8c");
 (function () {
   "use strict";
   const E = self.GGEngine, Bot = self.GGBot;
