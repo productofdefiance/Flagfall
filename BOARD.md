@@ -1,4 +1,4 @@
-STATUS · updated 20 Dec 2026, 10:32 pm ET
+STATUS · updated 20 Dec 2026, 10:39 pm ET
 
 NEEDS YOU · 2
   1. F062-2 · 20 Dec · The brief and the code disagree on whether a hash difference fails the pull request check. · https://github.com/productofdefiance/Flagfall/blob/claude/friendly-ritchie-s8qtjc/flags/062.md#:~:text=F062%2D2
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (20 Dec, 7:06 pm ET)
-  Queue: 3 jobs waiting, oldest 1 min
+  Queue: 1 job waiting, oldest 7 min
   release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec
   nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec
 
@@ -45,6 +45,7 @@ BUILDS
 CHATS
   Open
     FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec
+    FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec
   Closed (last 5)
     FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…
     FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…
