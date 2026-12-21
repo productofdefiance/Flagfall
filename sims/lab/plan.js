@@ -1,5 +1,4 @@
 // The lab's planner (Brief 008): which job orders to play and how to split them over machines.
-// Brief 062 (temporary, removed before the pull request is ready): changes the game key so this pull request gets a release run (2).
 // node sims/lab/plan.js [--orders "<paths>"] [--release 1 --release-key <key> --release-why <text>] [--out <folder>]
 // Writes GitHub outputs (orders, parts, matrix, has_work, release, why) to $GITHUB_OUTPUT when set, and prints them.
 // - orders: the given paths, or every *.json in studies/queue/ (sorted).
