@@ -1,0 +1,113 @@
+{
+ "id": "2026-12-20_study_opening-confirm-9v9-13v13",
+ "kind": "study",
+ "version": "v4.10.00+pr192",
+ "build": null,
+ "commit": "7e8bda89b0302c7eae9236c14c66902aa0ede5a1",
+ "brief": "none",
+ "question": "1,000-game confirm of the 9v9 and 13v13 opening grid (docs pull request #179, Brain 15, 200 a cell) on the default brain after brief 060 (Brain 17, v3.15), the Editor's plan of 19 Dec 2026 (chat FF Main v4.06.01) as amended 20 Dec (chat FF Main v4.09.00). Brain 17 mirrors, default lineups, one deal set per format. 9v9: the shipped cell only (tempoFirst 0 against tempoSecond 1). 13v13: tempoFirst -0.5, -0.25 and 0 against tempoSecond 0.5 and 1 (six cells): Brain 16 and 17's release runs put the 13v13 first mover at 38.1% and 43.5% (zone 45 to 55%), and on Brain 15 a patient first mover gained (-0.5: 50 to 71%) while tempoSecond 0.5 was the counter to the shipped opening (24.7%). Reads: first mover's share of decisive games (KO and TKO), turn-limit share, units lost per side, riders lost by turn 3. Question: is there a 13v13 pair inside the zone against both answers, or does every opening keep a counter (openings drawn per game, Ideas Log, Coaching kit, Opening book)? No default changes from this; one SE is about 1.6 points at 1,000 games.",
+ "tags": [
+  "opening",
+  "grid",
+  "confirm",
+  "brain17",
+  "v3.15",
+  "first-mover",
+  "9v9",
+  "13v13",
+  "cavalry"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-21T00:06:30.000Z",
+ "finished": "2026-12-21T02:31:36.182Z",
+ "games": 7000,
+ "seed_from": "tests/rng.js lab:opening-confirm-9v9-13v13:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "tf0-tsp100-9v9",
+    "a": "brain17:tempoFirst=0,tempoSecond=1",
+    "b": "brain17:tempoFirst=0,tempoSecond=1",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "confirm-9v9"
+   },
+   {
+    "name": "tfm50-tsp50-13v13",
+    "a": "brain17:tempoFirst=-0.5,tempoSecond=0.5",
+    "b": "brain17:tempoFirst=-0.5,tempoSecond=0.5",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "confirm-13v13"
+   },
+   {
+    "name": "tfm50-tsp100-13v13",
+    "a": "brain17:tempoFirst=-0.5,tempoSecond=1",
+    "b": "brain17:tempoFirst=-0.5,tempoSecond=1",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "confirm-13v13"
+   },
+   {
+    "name": "tfm25-tsp50-13v13",
+    "a": "brain17:tempoFirst=-0.25,tempoSecond=0.5",
+    "b": "brain17:tempoFirst=-0.25,tempoSecond=0.5",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "confirm-13v13"
+   },
+   {
+    "name": "tfm25-tsp100-13v13",
+    "a": "brain17:tempoFirst=-0.25,tempoSecond=1",
+    "b": "brain17:tempoFirst=-0.25,tempoSecond=1",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "confirm-13v13"
+   },
+   {
+    "name": "tf0-tsp50-13v13",
+    "a": "brain17:tempoFirst=0,tempoSecond=0.5",
+    "b": "brain17:tempoFirst=0,tempoSecond=0.5",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "confirm-13v13"
+   },
+   {
+    "name": "tf0-tsp100-13v13",
+    "a": "brain17:tempoFirst=0,tempoSecond=1",
+    "b": "brain17:tempoFirst=0,tempoSecond=1",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "confirm-13v13"
+   }
+  ],
+  "measures": [
+   "firstloss",
+   "clock",
+   "stall",
+   "specials",
+   "riding"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "7 matchups, 7000 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 4.6% of games."
+}
