@@ -1,0 +1,82 @@
+{
+ "id": "2026-12-20_release_release-v4-10-00",
+ "kind": "release",
+ "version": "v4.10.00",
+ "build": 51,
+ "commit": "6d2add690277b29b1333996aa7d81dae78ffc519",
+ "brief": null,
+ "question": "v4.10.00's final exam: how do games end with the default brain (Brain 17 (Breakaway weave)) against itself, newest rule set v3.15, 1,000 games per format?",
+ "tags": [
+  "release",
+  "brain17",
+  "v3.15"
+ ],
+ "trigger": "day",
+ "started": "2026-12-20T19:17:56.000Z",
+ "finished": "2026-12-21T01:17:47.586Z",
+ "games": 4000,
+ "seed_from": "tests/rng.js lab:release-v4-10-00:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "5v5",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "7v7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 1000
+   },
+   {
+    "name": "9v9",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000
+   },
+   {
+    "name": "13v13",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 1000
+   }
+  ],
+  "measures": [
+   "play",
+   "evade",
+   "light",
+   "clock",
+   "cavalry"
+  ]
+ },
+ "failed": null,
+ "extra": {
+  "extra": {
+   "previous_version": null,
+   "game_key": "a1a1f0d13f073fb6",
+   "why": "v4.10.00 has no release run yet"
+  },
+  "previous_version": null,
+  "game_key": "a1a1f0d13f073fb6",
+  "why": "v4.10.00 has no release run yet"
+ },
+ "answer": "5v5: mirror, 9.9% ended on the turn limit, A/B 471–481; 7v7: mirror, 10.3% ended on the turn limit, A/B 476–501; 9v9: mirror, 7.5% ended on the turn limit, A/B 505–479; 13v13: mirror, 4.1% ended on the turn limit, A/B 497–494."
+}
