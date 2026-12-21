@@ -59,4 +59,4 @@ New game against the bot, pick your squad, Pick North lineup, Mirror, Done, Star
 - **Settings review (brain builds only):** n/a
 - **Known gaps:** none found.
 - **Flags closed / opened:** none.
-- **Pull request:** PR_LINE
+- **Pull request:** #201, branch `claude/lucid-turing-m9baxl`.
