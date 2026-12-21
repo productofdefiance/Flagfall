@@ -1,8 +1,9 @@
-STATUS · updated 21 Dec 2026, 1:15 am ET
+STATUS · updated 21 Dec 2026, 1:41 am ET
 
-NEEDS YOU · 2
+NEEDS YOU · 3
   1. Review 062 Replay hash parts · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/191/
   2. Review 063 File versions · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/196/
+  3. Review 064 Quick features · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/197/
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -32,7 +33,7 @@ BUILDS
   Building
     062 Replay hash parts · PR #191 · Ready · checks pass · not reviewed
     063 File versions · PR #196 · Ready · checks pass · not reviewed
-    064 Quick features · PR #197 · Draft · checks pass · not reviewed
+    064 Quick features · PR #197 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
