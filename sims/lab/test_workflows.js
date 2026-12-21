@@ -122,11 +122,21 @@ ok(/schedule:\n\s+- cron: "41 \* \* \* \*"/.test(on) && /pull_request:/.test(on)
 // Release checks (Brief 031, amendment 9): one machine per test group from the generated list, plus the hashes.
 const labText = wf("lab.yml");
 const mat = labText.slice(labText.indexOf("  release-checks:"), labText.indexOf("    steps:", labText.indexOf("  release-checks:")));
-const jobs = [...mat.matchAll(/- \{ name: "([^"]+)", cmd: "([^"]+)" \}/g)].map((m) => m[2]);
+const jobs = [...mat.matchAll(/- \{ name: "([^"]+)", cmd: "([^"]+)"[^}\n]*\}/g)].map((m) => m[2]);
 const RT = require(path.join(ROOT, "tools", "run-tests.js"));
-ok(JSON.stringify(jobs) === JSON.stringify(RT.JOBS.concat(["hashes"])), `release checks: one job per test group plus the hashes (${jobs.join(", ")})`);
+const hashRows = jobs.filter((j) => j === "hashes").length;
+ok(JSON.stringify(jobs) === JSON.stringify(RT.JOBS.concat(new Array(hashRows).fill("hashes"))) && hashRows >= 2, `release checks: one job per test group, then the hash parts (${jobs.join(", ")})`);
 ok(/run-tests\.js --level release --job "\$CMD"/.test(labText) && !fs.existsSync(path.join(__dirname, "release_quick.txt")) && !fs.existsSync(path.join(__dirname, "release_tests.js")), "release checks: run from the generated list; no hand-kept list left");
-ok(/regress_engine\.js board 3 all/.test(labText), "release checks: the regression hashes cover every preset, the newest included");
+ok(/regress_engine\.js "\$B" 3 all --part "\$PART"/.test(labText) && /B=\/tmp\/base\/board/.test(labText), "release checks: the regression hashes cover every preset, the newest included, each row one part of one board (Brief 062)");
+{ // Brief 062: every hash part writes its own name=outcome line and its file; the merge job joins them into hashes.txt.
+  const RF = require(path.join(__dirname, "release_files.js"));
+  const rows = RF.matrixChecks(labText), parts = rows.filter((r) => r.cmd === "hashes");
+  ok(RF.hashRowProblems(rows).length === 0 && parts.every((r) => r.name === `regression hashes part ${r.part} (${r.board} board)`), `release checks (062): ${parts.length} hash rows, both boards, every part once, each named for its part`);
+  ok(/echo "\$NAME=\$r" > "out\/check-hashes-\$f\.txt"/.test(labText) && /> "out\/hashes-\$f\.txt"/.test(labText), "release checks (062): each part writes its own check line and its own hash file");
+  const gather = labText.slice(labText.indexOf("- name: Gather the release checks"), labText.indexOf("- name: Was the run cancelled?"));
+  ok(/node "\$J" --release release > release\/hashes\.txt/.test(gather) && gather.indexOf("--release release") > gather.indexOf("--complete"), "merge (062): the parts are joined into release/hashes.txt, as the unsplit job wrote it, after the checks are completed");
+  ok(/grep -q -- '--part' board\/tests\/regress_engine\.js \|\| git show origin\/main:board\/tests\/regress_engine\.js/.test(labText), "release checks (062): a commit from before 062 is hashed with main's script (it has --part)");
+}
 ok(/matrix\.check\.cmd == 'board'[\s\S]{0,200}playwright/.test(labText), "release checks: the board group gets a headless browser");
 ok(RT.missing().length === 0, `every test file declares how it runs, or is in the commented skip list (missing: ${RT.missing().join(", ") || "none"})`);
 const names = ["test_rules.js", "test_v1.js", "test_v3.js", "test_v31.js", "test_v33.js", "test_v34.js", "test_reasons.js", "test_kitd.js (30)", "test_brain5.js (30)", "test_watch.js",
@@ -163,7 +173,14 @@ ok(/git reset -q -- results\/INDEX\.md results\/index\.csv/.test(fs.readFileSync
 
 // checks.yml: the generated list, docs-only skips, the version check, the alarm.
 const chk = wf("checks.yml");
-for (const job of ["tests", "compare"]) ok(jobIf(chk, job) === "needs.changes.outputs.docs_only != 'true'", `checks: ${job} is skipped on a docs-only pull request`);
+ok(jobIf(chk, "tests") === "needs.changes.outputs.docs_only != 'true'", "checks: tests is skipped on a docs-only pull request");
+{ // Brief 062: compare waits for the hash parts; it runs unless docs-only, the changes job failed, or the run was cancelled.
+  const c = jobIf(chk, "compare"), h = jobIf(chk, "hashes");
+  const ctx = (docs, screen, extra) => Object.assign({ needs: { changes: { result: "success", outputs: { docs_only: docs, screen_only: screen } } } }, extra || {});
+  ok(!evaluate(c, ctx("true", "false")) && evaluate(c, ctx("false", "false")) && evaluate(c, ctx("false", "true")) && !evaluate(c, ctx("false", "false", { cancelled: true })),
+    "checks: compare is skipped on a docs-only pull request or after a cancel, and runs after the parts (or a screen-only build's skipped parts)");
+  ok(!evaluate(h, ctx("true", "false")) && !evaluate(h, ctx("false", "true")) && evaluate(h, ctx("false", "false")), "checks (062): the hash parts are skipped on a docs-only or screen-only pull request");
+}
 ok(/job: \[rules, slow, brains, invariants, board\]/.test(chk) && /run-tests\.js --level quick --job \$\{\{ matrix\.job \}\}/.test(chk) && !/test_v32\.js/.test(chk) && !/\bR: "/.test(chk), "checks: tests come from the generated list; no step or R: entry per test");
 ok(/needs: \[changes, tests, compare\]/.test(chk) && /Docs only: nothing to check\./.test(chk), "checks: the required job still runs and passes on a docs-only pull request");
 ok(/tools\/check-release\.js/.test(chk) && !fs.existsSync(path.join(ROOT, ".github", "check-build-number.sh")), "checks: the version check replaced check-build-number.sh");
@@ -172,12 +189,25 @@ ok(/tools\/check-release\.js/.test(chk) && !fs.existsSync(path.join(ROOT, ".gith
 {
   const cmp = chk.slice(chk.indexOf("\n  compare:"), chk.indexOf("\n  checks:"));
   const step = (name) => { const at = cmp.indexOf(`- name: ${name}`); return at < 0 ? "" : cmp.slice(at, cmp.indexOf("- name:", at + 10)); };
-  const fast = step("Screen-only fast checks"), rep = step("Replay regression hashes");
+  const fast = step("Screen-only fast checks"), rep = step("Join the replay hashes");
   ok(/if: needs\.changes\.outputs\.screen_only == 'true'/.test(fast) && /release_files\.js --keyed-same --base/.test(fast) && /test_game_files\.js --board board/.test(fast) && /shell: bash/.test(fast) && !/continue-on-error/.test(fast),
     "checks: a screen-only build must pass the fast checks (keyed files identical, game files load only game files)");
-  ok(/if: needs\.changes\.outputs\.screen_only != 'true'/.test(rep) && /continue-on-error: true/.test(rep) && /regress_engine\.js base-commit\/board 3 \|/.test(rep) && /regress_engine\.js board 3 \|/.test(rep),
-    "checks: a build that changes a game file replays 3 games, report only; a screen-only build skips the replay");
-  ok(!/regress_engine\.js[^\n]* all/.test(cmp) && /timeout-minutes: 75/.test(cmp), "checks: compare never replays every brain (the release run does) and keeps its 75-minute limit");
+  // Brief 062: the hashes run in parts (job `hashes`), 3 games, report only; compare joins them, and fails, naming the
+  // part, when one is missing or cut short.
+  const hj = chk.slice(chk.indexOf("\n  hashes:"), chk.indexOf("\n  compare:"));
+  const partList = (/part: \[([^\]]*)\]/.exec(hj) || [, ""])[1].split(",").map((x) => x.trim().replace(/"/g, "")).filter(Boolean);
+  const n = partList.length;
+  ok(n >= 2 && partList.every((p, i) => p === `${i + 1}/${n}`) && /board: \[earlier, this\]/.test(hj), `checks (062): both boards in ${n} parts, every K/N listed once (${partList.join(", ")})`);
+  ok(/regress_engine\.js "\$B" 3 --part "\$PART" > "parts\/\$f\.txt"/.test(hj) && /B=base-commit\/board/.test(hj) && !/regress_engine\.js[^\n]* all/.test(hj) && /timeout-minutes: 75/.test(hj) && /fail-fast: false/.test(hj),
+    "checks (062): each part replays 3 games of its share on its board, never every brain, within the 75-minute limit");
+  ok(/needs: \[changes, hashes\]/.test(cmp) && /if: needs\.changes\.outputs\.screen_only != 'true'/.test(rep) && !/continue-on-error/.test(rep) &&
+    /join_hashes\.js parts\/earlier-\*\.txt > regress-base\.txt/.test(rep) && /join_hashes\.js parts\/this-\*\.txt > regress-head\.txt/.test(rep) && /\[ "\$PARTS" = success \] \|\| \{ ok=false/.test(rep),
+    "checks (062): compare joins both boards' parts; a part missing, cut short or failed fails the check");
+  const chg = chk.slice(chk.indexOf("\n  changes:"), chk.indexOf("\n  tests:"));
+  ok(/\n      base: \$\{\{ steps\.base\.outputs\.sha \}\}\n/.test(chg) && /- name: Find the commit to compare against\n        id: base\n/.test(chg) && /sha="\$\{PR_BASE:-\$PUSH_BEFORE\}"/.test(chg),
+    "checks (062): the changes job works out the earlier commit and hands it on (an empty one would skip the earlier board unseen)");
+  ok(/FAILED: the hashes are incomplete/.test(cmp) && /cat join-errors\.txt/.test(cmp), "checks (062): the summary names the part that did not finish");
+  ok(!/regress_engine\.js/.test(cmp) && /timeout-minutes: 75/.test(cmp), "checks: compare itself replays nothing (the parts do) and keeps its 75-minute limit");
 }
 ok(/alarm:[\s\S]*Main broken/.test(chk) && /issues: write/.test(chk), "checks: a failing run on main opens the Main broken issue (and closes it when main passes)");
 
