@@ -1,7 +1,7 @@
-STATUS · updated 20 Dec 2026, 11:37 pm ET
+STATUS · updated 21 Dec 2026, 12:08 am ET
 
-NEEDS YOU · 0
-  Nothing needs you.
+NEEDS YOU · 1
+  1. Review 062 Replay hash parts · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/191/
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (20 Dec, 7:06 pm ET)
-  Queue: 13 jobs waiting, oldest 9 min
+  Queue: clear
   release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec
   nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec
 
@@ -29,9 +29,9 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    062 Replay hash parts · PR #191 · Draft · checks running · not reviewed
+    062 Replay hash parts · PR #191 · Ready · checks pass · not reviewed
     063 File versions · PR #196 · Draft · checks running · not reviewed
-    064 Quick features · PR #197 · Draft · checks running · not reviewed
+    064 Quick features · PR #197 · Draft · checks pass · not reviewed
   Ready to start
     none
   Waiting
