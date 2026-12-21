@@ -1,4 +1,4 @@
-STATUS · updated 20 Dec 2026, 8:27 pm ET
+STATUS · updated 20 Dec 2026, 9:12 pm ET
 
 NEEDS YOU · 2
   1. F062-2 · 20 Dec · The brief and the code disagree on whether a hash difference fails the pull request check. · https://github.com/productofdefiance/Flagfall/blob/claude/friendly-ritchie-s8qtjc/flags/062.md#:~:text=F062%2D2
@@ -11,15 +11,15 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (20 Dec, 7:06 pm ET)
-  Queue: 19 jobs waiting, oldest 10 min · lab using 14 of 20
+  Queue: 10 jobs waiting, oldest 41 min · lab using 14 of 20
   release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec
   nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
-  5v5 v4.09.00: stalls 8.1% In zone · fairness 33.1% Below · bot speed 0.84 s Under
-  7v7 v4.09.00: stalls 11.4% In zone · fairness 49.6% In zone · bot speed 1.3 s Under
-  9v9 v4.09.00: stalls 7.7% In zone · fairness 48.8% In zone · bot speed 2.5 s Under
-  13v13 v4.09.00: stalls 3.1% In zone · fairness 42.3% Below · bot speed 5.6 s Under
+  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under
+  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under
+  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under
+  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under
 
 FLAGS (open, newest first)
   ! F062-2 · ASK · 20 Dec · The brief and the code disagree on whether a hash difference fails the pull request…
@@ -32,7 +32,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    062 Replay hash parts · PR #191 · Draft · checks running · not reviewed
+    062 Replay hash parts · PR #191 · Draft · checks pass · not reviewed
   Ready to start
     none
   Waiting
