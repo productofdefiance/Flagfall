@@ -1,4 +1,4 @@
-STATUS · updated 20 Dec 2026, 7:06 pm ET
+STATUS · updated 20 Dec 2026, 8:17 pm ET
 
 NEEDS YOU · 2
   1. F062-2 · 20 Dec · The brief and the code disagree on whether a hash difference fails the pull request check. · https://github.com/productofdefiance/Flagfall/blob/claude/friendly-ritchie-s8qtjc/flags/062.md#:~:text=F062%2D2
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (19 Dec, 7:00 pm ET)
-  Queue: 25 jobs waiting, oldest 9 min · lab using 6 of 20
+  Queue: 14 jobs waiting, oldest 19 min · lab using 17 of 20
   none
 
 TRENDS (latest release run: stalls, fairness, bot speed)
