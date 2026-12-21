@@ -104,7 +104,89 @@ Play the leading version at 13v13 with the Cavalry-only squad against the comput
   - Ability text: the Charge line under D names the ride's cost and the 3 hexes counted; v3.15's line is unchanged. The Javelin line already read its multiplier from the rule set (no ×2 hard-coded anywhere, so no ASK).
   - **Lab**: new measure `card_damage` (damage dealt in each unit type's own actions, both sides; `cd_LA / cd_total` for Reading 4); `sims/lab/report055.js` (the reading tables from the run folders); three Stage A job orders (below).
 - **Anything beyond the brief, and why:** two extra 5v5 lines in Reading 4 (F055-1: the 5v5 default has no Light Anti-Cavalry); the `hash` measure on Reading 4 to prove the 5v5 default lines identical.
-- **Checks run and results (paste regression hashes):** HASHES_PENDING
+- **Checks run and results (paste regression hashes):**
+  - `regress_engine.js` (20 games a rule set, session run): all 74 lines (match3, v1 to v3.14, and the Brain 11 to 17 lines at 9v9 and 13v13) print exactly the hashes Brief 060's Report recorded, so no existing rule set or brain plays differently. v3.15 (left out by the script as the newest) checked separately: 12 Brain 17 mirrors (3 each at 5v5, 7v7, 9v9, 13v13, seeds from `tests/rng.js`) give the same action fingerprints on the board before and after this build (session run, script not in the repository). So version 0 is v3.15 game for game.
+  - GitHub checks on the first push: tests (board, rules, brains, invariants, slow) all pass. `test_cavlab.js` 84/84.
+  - Seven smoke games from the three job orders through `sims/lab/play.js` (session run) played and filled every reading's columns.
+  <details><summary>Replay hashes (this build)</summary>
+
+  ```
+  match3       ddf688a3163aa93b {"turn limit, more pull damage":7,"TKO":12,"KO":9,"turn limit, draw":5,"turn limit, fewer beings lost":7}
+  v1           08e9585a14023c3b {"turn limit, more pull damage":4,"TKO":9,"turn limit, fewer beings lost":4,"turn limit, draw":13,"KO":10}
+  v2           b31cd6031d13dc16 {"turn limit, more pull damage":4,"KO":8,"TKO":11,"turn limit, draw":15,"turn limit, fewer beings lost":2}
+  v3           d5fe2a214c035316 {"turn limit, fewer beings lost":10,"KO":11,"turn limit, draw":15,"turn limit, more pull damage":4}
+  v3.1         174bdb87819c7562 {"turn limit, draw":15,"turn limit, fewer beings lost":11,"turn limit, more pull damage":7,"KO":7}
+  v3.2         11397f5ba999c38e {"turn limit, fewer beings lost":14,"turn limit, draw":16,"turn limit, more pull damage":4,"KO":6}
+  v3.3         1aa4b2ac7b7420d3 {"turn limit, fewer beings lost":12,"KO":12,"turn limit, draw":14,"turn limit, more pull damage":2}
+  v3.4         07f7183a62431a7e {"turn limit, fewer beings lost":12,"turn limit, more pull damage":3,"turn limit, draw":14,"KO":11}
+  v3.5         5fbacd83f814140a {"turn limit, fewer beings lost":11,"turn limit, more pull damage":6,"turn limit, draw":14,"KO":9}
+  v3.6         58b6d960f8b1894f {"turn limit, fewer beings lost":8,"turn limit, more pull damage":7,"KO":17,"turn limit, draw":8}
+  v3.7         3bf4cfd680095034 {"turn limit, fewer beings lost":10,"turn limit, more pull damage":6,"turn limit, draw":8,"KO":16}
+  v3.8         1ee8d6ff90f6d44b {"turn limit, fewer beings lost":8,"turn limit, more pull damage":8,"KO":24}
+  v3.9         989439bfafde78e9 {"turn limit, more pull damage":14,"turn limit, fewer beings lost":6,"KO":16,"turn limit, draw":4}
+  v3.10        9cf1a4630697be16 {"turn limit, fewer beings lost":10,"KO":19,"turn limit, more pull damage":9,"turn limit, draw":2}
+  v3.11        85fed824151b56b8 {"turn limit, fewer beings lost":14,"turn limit, more pull damage":6,"KO":18,"turn limit, draw":2}
+  v3.12        4fdf5101382ff173 {"KO":15,"turn limit, more pull damage":9,"turn limit, fewer beings lost":15,"turn limit, draw":1}
+  v3.13        65302161dd8d0048 {"turn limit, draw":15,"turn limit, more pull damage":8,"KO":17}
+  v3.14        ca88f4ffe20f0a2a {"turn limit, draw":10,"KO":26,"turn limit, more pull damage":4}
+  v3.11 9v9 brain11    85ad3d7e7ec1c2ae {"KO":3}
+  v3.11 13v13 brain11  dc21fd7ecece7997 {"KO":2,"turn limit, more pull damage":1}
+  v3.12 9v9 brain11    f0cdbe07971aba2b {"KO":3}
+  v3.12 13v13 brain11  2b6e2cb3ce54e601 {"KO":3}
+  v3.13 9v9 brain11    96b76104e3d3bc02 {"KO":2,"TKO":1}
+  v3.13 13v13 brain11  e5c661145c5feb62 {"KO":3}
+  v3.14 9v9 brain11    79112d2829f23a0f {"KO":3}
+  v3.14 13v13 brain11  8f85f1fd5da48fb2 {"KO":3}
+  v3.11 9v9 brain12    5901725c37fb9839 {"KO":2,"turn limit, more pull damage":1}
+  v3.11 13v13 brain12  f8d014b884a03d21 {"KO":3}
+  v3.12 9v9 brain12    fddff0fcfaa86be3 {"KO":3}
+  v3.12 13v13 brain12  c3dc5092257b2135 {"turn limit, more pull damage":1,"turn limit, draw":1,"KO":1}
+  v3.13 9v9 brain12    abff2592cced08b4 {"KO":2,"TKO":1}
+  v3.13 13v13 brain12  840da267a4004391 {"KO":3}
+  v3.14 9v9 brain12    c147bacda901700f {"KO":3}
+  v3.14 13v13 brain12  6a728bed2b2395bf {"KO":3}
+  v3.11 9v9 brain13    5901725c37fb9839 {"KO":2,"turn limit, more pull damage":1}
+  v3.11 13v13 brain13  f8d014b884a03d21 {"KO":3}
+  v3.12 9v9 brain13    fddff0fcfaa86be3 {"KO":3}
+  v3.12 13v13 brain13  c54cf9489b1571bc {"KO":2,"turn limit, more pull damage":1}
+  v3.13 9v9 brain13    abff2592cced08b4 {"KO":2,"TKO":1}
+  v3.13 13v13 brain13  840da267a4004391 {"KO":3}
+  v3.14 9v9 brain13    c147bacda901700f {"KO":3}
+  v3.14 13v13 brain13  6a728bed2b2395bf {"KO":3}
+  v3.11 9v9 brain14    5901725c37fb9839 {"KO":2,"turn limit, more pull damage":1}
+  v3.11 13v13 brain14  f8d014b884a03d21 {"KO":3}
+  v3.12 9v9 brain14    fddff0fcfaa86be3 {"KO":3}
+  v3.12 13v13 brain14  c54cf9489b1571bc {"KO":2,"turn limit, more pull damage":1}
+  v3.13 9v9 brain14    abff2592cced08b4 {"KO":2,"TKO":1}
+  v3.13 13v13 brain14  840da267a4004391 {"KO":3}
+  v3.14 9v9 brain14    90b91171d48a31d7 {"KO":1,"turn limit, draw":1,"turn limit, more pull damage":1}
+  v3.14 13v13 brain14  bad1efd8cfb8ec39 {"turn limit, more pull damage":1,"KO":2}
+  v3.11 9v9 brain15    c95135f90335840a {"KO":3}
+  v3.11 13v13 brain15  392a6bfad231e578 {"KO":3}
+  v3.12 9v9 brain15    1ee8d82305ff05de {"KO":3}
+  v3.12 13v13 brain15  8868b5f498d1bf95 {"KO":3}
+  v3.13 9v9 brain15    405979bdff382c13 {"turn limit, more pull damage":1,"KO":2}
+  v3.13 13v13 brain15  9432bb0ceeed0355 {"KO":3}
+  v3.14 9v9 brain15    ab8c6f160575200b {"KO":3}
+  v3.14 13v13 brain15  6b53c937977f17f5 {"KO":3}
+  v3.11 9v9 brain16    c95135f90335840a {"KO":3}
+  v3.11 13v13 brain16  392a6bfad231e578 {"KO":3}
+  v3.12 9v9 brain16    1ee8d82305ff05de {"KO":3}
+  v3.12 13v13 brain16  8868b5f498d1bf95 {"KO":3}
+  v3.13 9v9 brain16    405979bdff382c13 {"turn limit, more pull damage":1,"KO":2}
+  v3.13 13v13 brain16  9432bb0ceeed0355 {"KO":3}
+  v3.14 9v9 brain16    3d869f74181d83f1 {"KO":3}
+  v3.14 13v13 brain16  d908c26f416fc649 {"KO":3}
+  v3.11 9v9 brain17    c95135f90335840a {"KO":3}
+  v3.11 13v13 brain17  392a6bfad231e578 {"KO":3}
+  v3.12 9v9 brain17    1ee8d82305ff05de {"KO":3}
+  v3.12 13v13 brain17  8868b5f498d1bf95 {"KO":3}
+  v3.13 9v9 brain17    405979bdff382c13 {"turn limit, more pull damage":1,"KO":2}
+  v3.13 13v13 brain17  9432bb0ceeed0355 {"KO":3}
+  v3.14 9v9 brain17    3d869f74181d83f1 {"KO":3}
+  v3.14 13v13 brain17  d908c26f416fc649 {"KO":3}
+  ```
+  </details>
 - **Baseline table (rule changes only):** no preset changed. Candidates only; their tables are the Stage A readings (pending).
 - **Bot minimum (met / not met, with numbers):** check (a) built and tested (`test_cavlab.js` §6: a warmed Charge reads 5 hexes of threat under D, 4 under C). Charge counts per version (warmed, fired, ×, damage, kills): pending Stage A (Reading 3).
 - **Primer (lessons added or changed, or none):** none. The primer reads ability lines from `abilities.js`; it is 5v5 and 7v7 foot only.
