@@ -1,4 +1,4 @@
-STATUS · updated 21 Dec 2026, 2:38 am ET
+STATUS · updated 21 Dec 2026, 2:45 am ET
 
 NEEDS YOU · 3
   1. F055-3 · 21 Dec · Reading 2's mirrors and the Cavalry-only keeper. · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D3
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (20 Dec, 7:06 pm ET)
-  Queue: 36 jobs waiting, oldest 22 min · lab using 15 of 20
+  Queue: 49 jobs waiting, oldest 25 min · lab using 11 of 20
   same v4.11.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
   same v4.10.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
   release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec
@@ -37,7 +37,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     055 Cavalry lab · PR #202 · Draft · checks running · not reviewed
-    064-2 Mirror bot lineup · PR #201 · Draft · checks pass · not reviewed
+    064-2 Mirror bot lineup · PR #201 · Draft · checks running · not reviewed
   Ready to start
     none
   Waiting
