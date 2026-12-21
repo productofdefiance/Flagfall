@@ -1,8 +1,7 @@
-STATUS · updated 20 Dec 2026, 11:33 pm ET
+STATUS · updated 20 Dec 2026, 11:37 pm ET
 
-NEEDS YOU · 2
-  1. F062-2 · 20 Dec · The brief and the code disagree on whether a hash difference fails the pull request check. · https://github.com/productofdefiance/Flagfall/blob/claude/friendly-ritchie-s8qtjc/flags/062.md#:~:text=F062%2D2
-  2. F062-1 · 20 Dec · The lab's own hash comparison can't finish in its job. release_files.js's hashes() (item 6: the plan's "replay hashes… · https://github.com/productofdefiance/Flagfall/blob/claude/friendly-ritchie-s8qtjc/flags/062.md#:~:text=F062%2D1
+NEEDS YOU · 0
+  Nothing needs you.
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -11,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (20 Dec, 7:06 pm ET)
-  Queue: 10 jobs waiting, oldest 5 min
+  Queue: 13 jobs waiting, oldest 9 min
   release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec
   nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec
 
@@ -22,8 +21,6 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under
 
 FLAGS (open, newest first)
-  ! F062-2 · ASK · 20 Dec · The brief and the code disagree on whether a hash difference fails the pull request…
-  ! F062-1 · ASK · 20 Dec · The lab's own hash comparison can't finish in its job. release_files.js's hashes() (item…
     F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
@@ -32,7 +29,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    062 Replay hash parts · PR #191 · Ready · checks running · not reviewed
+    062 Replay hash parts · PR #191 · Draft · checks running · not reviewed
     063 File versions · PR #196 · Draft · checks running · not reviewed
     064 Quick features · PR #197 · Draft · checks running · not reviewed
   Ready to start
