@@ -65,6 +65,6 @@ The key's form and where it is written; every place rewritten (file and line); w
 - **Primer (lessons added or changed, or none):** none
 - **Settings review (brain builds only):** n/a
 - **Known gaps:** (1) The preview check (view source, keys equal the head commit; push again, keys change) can only run once this pull request's preview publishes: see the line below. (2) "The next build that changes a rule opens on the new rules without a reload" can't be proven before that build merges. (3) `index.html` itself is still fetched by plain name, so a browser could show an old page for a while (with its own old, matching files: a consistent set, not a mixed one). GitHub Pages sets its caching (10 minutes) and we can't change it (out of scope).
-- **Preview check:** PREVIEW_PLACEHOLDER
+- **Preview check:** first push `8c406ed5e89e`: the published `pr/196/` copy on gh-pages has `engine.js?v=8c406ed5e89e`, `importScripts("fields.js?v=8c406ed5e89e", …)` and `files: "8c406ed5e89e"`. Second push (this Report): SECOND_PLACEHOLDER. Read from the gh-pages branch, not by opening the page: this session's network can't reach github.io.
 - **Flags closed / opened:** none.
-- **Pull request:** PR_PLACEHOLDER (branch `claude/vigilant-pascal-w4d1e1`, started from `brief/063-file-versions`).
+- **Pull request:** #196 (branch `claude/vigilant-pascal-w4d1e1`, started from `brief/063-file-versions`).
