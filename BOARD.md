@@ -1,17 +1,16 @@
-STATUS · updated 21 Dec 2026, 1:48 am ET
+STATUS · updated 21 Dec 2026, 1:49 am ET
 
-NEEDS YOU · 2
-  1. Review 064 Quick features · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/197/
-  2. Hands-on check, then merge 063 File versions · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/196
+NEEDS YOU · 0
+  Nothing needs you.
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.10.01 · Build 52 · Rules v3.15 · Brain 17
-  Building: 063 → none · no version; 064 → YY · would be v4.11.00 if merged next
+  On main: v4.11.00 · Build 53 · Rules v3.15 · Brain 17
+  Building: none
 
 RESULTS (last 24 hours)
   Nightly checks: pass (20 Dec, 7:06 pm ET)
-  Queue: 6 jobs waiting, oldest 2 min
+  Queue: 29 jobs waiting, oldest 4 min
   same v4.10.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
   release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec
   nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec
@@ -31,16 +30,15 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    063 File versions · PR #196 · Ready · checks pass · reviewed: merge
-    064 Quick features · PR #197 · Ready · checks pass · not reviewed
+    none
   Ready to start
     055 Cavalry lab
   Waiting
     none
   Merged (last 3)
+    063 File versions · 21 Dec
+    064 Quick features · v4.11.00 · 21 Dec
     062 Replay hash parts · v4.10.01 · 21 Dec
-    060 Breakaway weave · v4.10.00 · 20 Dec
-    061 Repairs · 20 Dec
 
 CHATS
   Open
