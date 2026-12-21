@@ -86,25 +86,33 @@ Every existing preset plays and replays identically: `regress_engine.js` hashes 
 ## The Editor's hands-on check
 Play the leading version at 13v13 with the Cavalry-only squad against the computer (the play link, the candidate picked on New game). Does a rider feel like about 1.5 foot units? Under D: do you get your Charges in?
 
-## Report back
-- Stage A and Stage B tables per reading, by format and version, with SE.
-- Every UC reader changed, by file and function.
-- Charge counts per version (warmed, fired, ×, damage, kills) and the bot check (a) result.
-- Bot speed per version (median and slowest 13v13 side-turn).
-- Anything a target needs that the lab could not measure.
-
----
-
 ## Report
-*Filled in by Claude Code.*
+*Filled in by Claude Code. Branch `claude/eager-ramanujan-x08c43`, started from `brief/055-cavalry-lab` with `main` merged in (051, 060 and 062 merged). Draft until the Editor locks a version.*
 
 - **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Primer (lessons added or changed, or none):**
+  - **Five candidate rule sets**, `v3.15-055A`, `-055B`, `-055C`, `-055Cplus` (C+) and `-055D`, each v3.15 plus the steps its letter names. They live in `CANDIDATES` in `data.js`, **not** in `PRESETS`, so v3.15 stays the newest preset and the new-game default (every reader that takes the last preset as the newest is untouched). The board lists them under Rules as "v3.15-055X candidate (Cavalry lab)"; watch links, the lab (`plan.js`) and the match log find them by id. Version 0 is v3.15 itself.
+  - **Settings** (each at a value that plays as today; no preset sets the new ones): `game.riderUC` (unset = the card's own count; 1.5 in A to D), `specials.javelin.mult` (1.5 from B), `cards.HC.hp` (28 in C and D, 30 in C+), `game.chargeRideCost` (unset = 1; 0.5 in D), `game.chargeMaxHexes` (4 in D), new `game.chargeCountHexes` (unset = all hexes ridden; 3 in D). Default lineups at 1.5 UC: 9v9 + Light Melee, 13v13 + Heavy Ranged.
+  - **Charge's ride under D**: the ride pays `chargeRideCost` × hex cost a hex in Stamina and Command (`walkPath` option, Charge only); the multiplier counts at most `chargeCountHexes`; the movement cap, tackle, Marks, set spears and Vault act exactly as today (same walk).
+  - **UC readers changed** (every one reads `ucOf`: `game.riderUC` for a mounted card when set, else `beings`):
+    - `board/engine.js`: new `ucOf`; `matchSize` (a match sized from its lineup), `beingsLost` (unit cap lost: scoreboard, result screens, match list, lab `units_lost_*`), `capOfLineup`.
+    - `board/squad.js`: `ucOf(card, rs)` (the same rule; squad.js loads without the engine) and through it `used`, `row` (Lineup + button), `check` (the squad check; "0.5 UC over the unit cap"), `legalise` (the bot's pick), `cavalryCounts` (Cavalry only).
+    - `board/watch.js`: `balancedCounts`, `mixCounts` (the fills and Random), `rulesById` (finds the candidates).
+    - `board/bot.js`: the value of a kill in the special scorer, `beingsOf` (material, Brain 7's lead), `squadCounts` (Pick lineup).
+    - Board: `app/core.js` `beingsOf` (the Lineup counter and the bot pick's line), `app/lineup.js` (the + button, the "1.5 UC" tag, "8.5/9" with half a pip), `ui.js` `cardTypeLine` (the unit card's "1.5 UC"; `app/sheets.js` passes the rule set), `app/datasheets.js` (the new numbers on the Rules screen, shown only where a rule set has them).
+    - Lab: `sims/lab/measures.js` `lead` and `alone` measures' UC sums.
+  - **Bot check (a)**: `bot.js` `chargeSteps` and `chargeMoveCost` (null on every rule set without `chargeRideCost`, so every brain counts as before there) feed `canThreaten` for a warmed Charge (the enemy's threat, also the specialsafety measure), `warmEdge` (its own warm-up reach) and the enemy-special cost in the threat sum. Everything else reads `chargeRides` (the engine), which already plays the ride. Nothing else in `bot.js` works out a Charge's steps; the other hex-cost readings are moves and pulls.
+  - Ability text: the Charge line under D names the ride's cost and the 3 hexes counted; v3.15's line is unchanged. The Javelin line already read its multiplier from the rule set (no ×2 hard-coded anywhere, so no ASK).
+  - **Lab**: new measure `card_damage` (damage dealt in each unit type's own actions, both sides; `cd_LA / cd_total` for Reading 4); `sims/lab/report055.js` (the reading tables from the run folders); three Stage A job orders (below).
+- **Anything beyond the brief, and why:** two extra 5v5 lines in Reading 4 (F055-1: the 5v5 default has no Light Anti-Cavalry); the `hash` measure on Reading 4 to prove the 5v5 default lines identical.
+- **Checks run and results (paste regression hashes):** HASHES_PENDING
+- **Baseline table (rule changes only):** no preset changed. Candidates only; their tables are the Stage A readings (pending).
+- **Bot minimum (met / not met, with numbers):** check (a) built and tested (`test_cavlab.js` §6: a warmed Charge reads 5 hexes of threat under D, 4 under C). Charge counts per version (warmed, fired, ×, damage, kills): pending Stage A (Reading 3).
+- **Primer (lessons added or changed, or none):** none. The primer reads ability lines from `abilities.js`; it is 5v5 and 7v7 foot only.
 - **Settings review (brain builds only):** n/a
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+- **Stage A job orders** (`studies/queue/`, 200-odd games a line, Brain 17 mirrors, same deals for every version):
+  - `cavlab-r1-screen`: Reading 1 and Reading 3; 9v9 and 13v13, versions 0, A, B, C, C+, D. The third foot unit runs in six blocks of 36 deals (HM, LM, HR, LR, HA, LA), 216 games a line. At version 0 riders still count 2 UC, so the swapped side is 1 UC smaller there. Plus Measurement 3 on version 0 (200 a format).
+  - `cavlab-r2-screen`: Reading 2, versions 0, C and D, the ten pairings of different types (F055-3), 200 a pairing.
+  - `cavlab-r4-screen`: Reading 4, 5v5 and 7v7, version 0 against Javelin ×1.5 alone (`set`), plus the two extra 5v5 lines.
+- **Known gaps:** Stage A and Stage B results, Charge counts and bot speed per version are pending the lab. Target 5's "eight riders" at 13v13 is read from Reading 2's Cavalry-only lines (4 HC + 4 LC at 1.5 UC).
+- **Flags closed / opened:** opened F055-1 to F055-3 (ASK) in `flags/055.md`.
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/202
