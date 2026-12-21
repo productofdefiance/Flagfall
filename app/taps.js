@@ -92,7 +92,7 @@
   // ---------- Taps on the field ----------
   function onBoardTap(hex) {
     const st = App.st, ui = App.ui;
-    if (!st || ui.cover) return;
+    if (!st || ui.cover || rematchHeld()) return;
     if (st.phase === "deploy") {
       const t = deployTeam(), zone = new Set(E.deployZone(st, t));
       const occupant = Object.keys(ui.placements).find((uid) => ui.placements[uid] === hex);
@@ -150,7 +150,7 @@
   // ---------- Drag one unit onto a friend to swap ----------
   function onPointerDown(e) {
     const g = e.target.closest(".unit"); const st = App.st;
-    if (!g || !st || st.phase !== "play" || isBot(st.toMove)) return;
+    if (!g || !st || st.phase !== "play" || isBot(st.toMove) || rematchHeld()) return;
     const u = E.unitByUid(st, g.dataset.uid);
     if (!u || u.team !== st.toMove || u.done) return;
     App.ui.drag = { uid: u.uid, x: e.clientX, y: e.clientY, active: false };
@@ -215,6 +215,8 @@
   const TRAIL = [];
   function trail(what) { TRAIL.push(new Date().toISOString().slice(11, 19) + " " + what); if (TRAIL.length > 40) TRAIL.shift(); }
   const BOT_TURN_LOCKED = new Set(["move-confirm", "attack-confirm", "pull-confirm", "special-confirm", "sp-big", "sp-warm", "brace", "done", "swap", "undo", "end", "menu-surrender"]);
+  /** Brief 064: the rematch sheet is open over a match still in progress (opened from the game menu). */
+  const rematchHeld = () => !!(App.view === "play" && App.st && App.st.phase !== "over" && App.ui.sheet && App.ui.sheet.kind === "rematch");
   /** A match in progress is abandoned before a new one starts, after asking (New game; Brief 054: Your first match too).
       Returns false when the player keeps it. */
   async function abandonCurrent() {
@@ -222,9 +224,7 @@
     if (!cur) return true;
     if (!(await confirmBox("Abandon the match in progress?", "It is saved under Matches as unfinished.", "Abandon and start new", "danger"))) return false;
     if (!App.match || App.match.id !== cur.id) { App.match = E.clone(cur); rebuild(); }
-    const kept = (Store.local("matches") || {})[cur.id] || App.matches.find((x) => x.id === cur.id);
-    if (!(kept && kept.how !== "abandoned") && App.st.phase !== "over") Store.saveAbandoned(App.match, App.st);   // Brief 029: never re-file a finished match
-    else Store.clearLive();
+    GGApp.fileAbandoned(App.match, App.st);   // Brief 029: never re-file a finished match
     App.match = null; App.st = null; Store.clearLive();
     return true;
   }
@@ -234,6 +234,8 @@
     if (a !== "end" && ui.confirmEnd) { ui.confirmEnd = false; if (App.view === "play") renderActions(); }
     // Brief 034 §1.5: the screen stays live while the bot thinks, but nobody acts for the bot's side or ends its turn.
     if (App.view === "play" && st && st.phase === "play" && isBot(st.toMove) && BOT_TURN_LOCKED.has(a)) return;
+    // Brief 064: while the rematch sheet is open over a match in progress, the match holds: nothing is played under it.
+    if (rematchHeld() && (BOT_TURN_LOCKED.has(a) || /^deploy-/.test(a))) return;
     if (GGApp.onPrimerAction(a, el)) return;   // Brief 046: the primer's buttons
     switch (a) {
       case "go": {
@@ -282,6 +284,7 @@
       case "pick-plus": { const p = curPick(); p.counts[el.dataset.card] = (p.counts[el.dataset.card] || 0) + 1; App.lineupShortAt = 0; renderLineup(); renderLineupCard(); break; }
       case "pick-minus": { const p = curPick(); p.counts[el.dataset.card] = Math.max(0, (p.counts[el.dataset.card] || 0) - 1); App.lineupShortAt = 0; renderLineup(); renderLineupCard(); break; }
       case "lineup-next": lineupNext(); break;
+      case "lineup-mirror": GGApp.lineupMirror(); break;   // Brief 064
       case "lineup-reset": {   // Brief 029 §5: every unit count to 0; an old preset's Flagkeeper stays; no confirm
         const p = curPick(); if (!p) break;
         for (const c in p.counts) p.counts[c] = 0;
@@ -293,11 +296,13 @@
       case "rematch-back": {   // Brief 029 §3: the Lineup screen's top arrow during a rematch: back to the sheet, choices as left
         const r = App.rematch; if (!r) { show("setup"); break; }
         App.rematch = null; $("cover").hidden = true;
-        App.match = r.from; rebuild(); resetUi(); App.ui.sheet = r.c; show("play"); break;
+        App.match = r.from; rebuild(); resetUi();
+        if (App.st.phase === "deploy") beginDeploy();   // Brief 064: a rematch asked for during deployment: the bench again, as Continue does
+        App.ui.sheet = r.c; show("play"); break;
       }
       case "rematch": ui.sheet = rematchSheet(); render(); break;
       case "rm-set": if (ui.sheet && ui.sheet.kind === "rematch") { ui.sheet[el.dataset.k] = el.dataset.v === "1"; renderSheet(); } break;
-      case "rm-cancel": ui.sheet = { kind: "over" }; render(); break;
+      case "rm-cancel": ui.sheet = st && st.phase === "over" ? { kind: "over" } : null; render(); break;   // Brief 064: over a match in progress, back to the game
       case "rm-go": rematchGo(); break;
       case "rm-seed-copy": {
         const sh = ui.sheet; if (!sh || sh.kind !== "rematch") break;
@@ -410,6 +415,10 @@
         if (App.bot.timer) { clearTimeout(App.bot.timer); App.bot.timer = null; }
         render(); break;
       case "menu-home": closeMenu(false); show("home"); break;
+      case "menu-rematch":   // Brief 064: the rematch sheet over the match in progress; the match holds while it is open
+        closeMenu(false);
+        if (GGApp.inProgress(App.match, st)) { Object.assign(ui, { sheet: rematchSheet(), sel: null, ghost: null, armed: null, spRow: false }); render(); }
+        break;
       case "menu-surrender": {
         closeMenu();
         if (st.phase === "play" && !isBot(st.toMove) && (await confirmBox(`${sideName(st.toMove)} surrenders?`, "The match ends and is saved.", "Surrender", "danger"))) act({ type: "surrender", team: st.toMove });
@@ -459,6 +468,6 @@
     }
   }
 
-  Object.assign(GGApp, { abandonCurrent, renderHint, showCover, render, onBoardTap, onPointerDown, onPointerMove, onPointerUp,
+  Object.assign(GGApp, { abandonCurrent, rematchHeld, renderHint, showCover, render, onBoardTap, onPointerDown, onPointerMove, onPointerUp,
     TRAIL, trail, onAction });
 })();

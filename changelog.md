@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.11.00 | v3.15 | brain17 | v15 | 53 |
 | v4.10.01 | v3.15 | brain17 | v15 | 52 |
 | v4.10.00 | v3.15 | brain17 | v15 | 51 |
 | v4.09.00 | v3.14 | brain16 | v14 | 50 |
@@ -54,6 +55,37 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## No game version · Build 53 — Brief 063 · File Versions (2026-12-21)
+
+Every file the published page loads now names the publish it belongs to, so a phone can't run a new page with an old rules file from its cache (Safari did this on 20 Dec: a legal Breakaway was refused until a reload). Nothing in the game changes.
+
+**What the Editor will notice**
+- After a merge, the page opens on the new files without a manual reload. The first proof comes with the next build that changes a rule.
+- Previews do the same: each push to a pull request gets fresh files.
+
+**Under the hood**
+- `tools/file-keys.js` rewrites the published copy only: every local `<script>`/`<link>` in `index.html`, the bot's worker address and its `importScripts` names get `?v=<key>`, the commit's 12-character SHA. It also writes `files: "<key>"` into the published `version.js` (not shown on screen). It refuses if a place it rewrites is missing.
+- `play-links.yml` runs it right after copying the board: main's commit at the root, the pull request's head commit on a preview (an unsynced branch uses main's copy of the tool).
+- `tools/test_file_keys.js` checks every load is keyed, that nothing in the board loads a file another way, and that the keyed page starts and plays a bot turn in a browser.
+
+## v4.11.00 · Build 53 — Brief 064 · Quick features (2026-12-21)
+
+Two shortcuts: start a rematch without finishing the game, and give the bot your exact squad in one tap. No rule or bot changes; every match plays and replays as before.
+
+**What the Editor will notice**
+- The Options menu has **Rematch** (looping arrow) whenever a match is being played, deploy or play, on your turn or the bot's, just above Surrender. It isn't there once the match is over or in a Learn to play lesson.
+- It opens the same rematch sheet as the end of a match. While the sheet is open the bot waits after the move it was playing, and the field takes no taps. Cancel (or Escape) goes back to the game.
+- Start rematch (or Next: Lineup) first asks **Abandon the match in progress?** with **Abandon and rematch**. The old match is filed under Matches as unfinished only when the rematch actually starts, so backing out of the Lineup screen leaves it live.
+- The Lineup screen has a **Mirror** button between Reset and Start match when you play one bot (any squad rule but Random). It copies your squad, keeper included, to the bot: "North lineup now matches yours." Clear in the bot box undoes it; later edits to your own squad don't carry over.
+- Mirror is greyed until you've picked a legal squad; tapping it then says why.
+
+**Under the hood**
+- `bars.js`: the `menu-rematch` item; `taps.js`: the menu action, `rm-cancel` back to the game over a match in progress, play and deploy actions and field taps held while the sheet is open (`rematchHeld`); `main.js`: Escape the same.
+- `matches.js`: `rematchGo` asks before leaving a match in progress; `startRematch` files it with `fileAbandoned`, which New game's `abandonCurrent` now shares (same record, same `how`); `replayState` builds a match's state from its record.
+- `botturn.js`: the bot neither starts a think nor lands a move while the rematch sheet is up.
+- `lineup.js`: Mirror (`lineup-mirror`), copying into `App.botPicks` as Pick lineup already does; nothing new is stored or recorded.
+- New test `test_quickfeatures.js` (67 checks).
 
 ## v4.10.01 · Build 52 — Brief 062 · Replay hashes in parts (2026-12-21)
 
