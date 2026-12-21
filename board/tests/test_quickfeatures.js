@@ -11,14 +11,14 @@
 //   rematch starts;
 // - a finished match's rematch asks nothing and its Cancel still returns to the end sheet;
 // - a rematch from Your first match leaves that row as it was.
-// B. Mirror on the Lineup screen:
-// - shows only with one bot side and a squad rule other than Random, on the human's last Lineup screen; never in hot
-//   seat, on a rematch's Lineup screen or on the bot's own Pick lineup screen;
-// - Reset · Mirror · main button at 1 : 1 : 2, no label wraps at 393 px;
-// - greyed with "Pick your units first." when empty, with the squad check's own reason when blocked;
-// - a tap copies the pick unit for unit and keeper; the bot box shows it; the pill names the bot side; later edits don't
-//   follow; Clear undoes it; the started match holds both lineups equal.
-// Fails on the board before Brief 064 (no Rematch item, no Mirror button).
+// B. Mirror on the bot's Pick lineup screen (Brief 064-2 moved it there from the human's Lineup footer):
+// - never on the human's own Lineup screen (vs a bot, hot seat, a rematch's): its footer is Reset and the main button;
+// - on the bot's Pick lineup screen: Reset · Mirror · Done at 1 : 1 : 2, no label wraps at 393 px;
+// - greyed with "Pick your own units first." when the human's pick is empty, with the squad check's own reason when
+//   blocked; a short squad may be mirrored;
+// - a tap sets the screen's pick to the human's, unit for unit and keeper, and stays; the pill names the bot side; Done
+//   keeps it (the bot box shows it), the back arrow doesn't; the started match holds both lineups equal.
+// Fails on main's board before Brief 064-2 (Mirror on the human's footer); on the board before Brief 064 (no Rematch item).
 // node tests/test_quickfeatures.js [board folder]   (needs Playwright with Chromium)
 const path = require("path");
 const { chromium } = require("playwright");
@@ -247,90 +247,108 @@ const saved = (page, id) => page.evaluate((i) => ((JSON.parse(localStorage.getIt
     await page.evaluate(() => { window.GGApp.leaveLesson && window.GGApp.leaveLesson(); const G = window.GGShots; G.App.lesson = null; G.App.match = null; G.App.st = null; G.show("home"); });
   }
 
-  // ================= B. Mirror on the Lineup screen =================
+  // ================= B. Mirror on the bot's Pick lineup screen =================
   const fresh = async () => { await page.evaluate(() => { const G = window.GGShots; G.App.match = null; G.App.st = null; G.App.lesson = null; G.Store.clearLive(); G.show("home"); }); await click(page, '[data-act="new"]'); await page.waitForTimeout(60); };
   const seg = (name, val) => click(page, `[data-seg="${name}"][data-val="${val}"]`);
   const pill = () => page.evaluate(() => { const p = document.getElementById("lpill"); return p && !p.hidden ? p.textContent : null; });
   const foot = () => page.evaluate(() => [...document.querySelectorAll("#view-lineup .footer .btn")].map((b) => b.dataset.act + ":" + b.style.flex.split(" ")[0] + (b.getAttribute("aria-disabled") === "true" ? ":dis" : "")).join(","));
-  const pickOf = () => page.evaluate(() => JSON.stringify(window.GGShots.App.picks.N));
-  const botPickOf = () => page.evaluate(() => JSON.stringify((window.GGShots.App.botPicks || {}).S || null));
+  const title = () => page.evaluate(() => document.querySelector("#view-lineup h2").textContent);
+  const human = (t) => page.evaluate((x) => JSON.stringify(window.GGShots.App.picks[x]), t);
+  const edit = () => page.evaluate(() => JSON.stringify(window.GGShots.App.botEdit || null));
+  const stored = (t) => page.evaluate((x) => JSON.stringify((window.GGShots.App.botPicks || {})[x] || null), t);
+  const newGame = async (N, S, squad) => {
+    await fresh(); await seg("format", "blitz5"); await seg("squad", squad || "open");
+    await page.evaluate(([n, s]) => { const st = window.GGShots.App.setup; st.players.N.type = n; st.players.S.type = s; }, [N, S]);
+    await click(page, '[data-act="setup-next"]'); await page.waitForTimeout(60);
+    await page.evaluate(() => { document.getElementById("cover").hidden = true; });
+  };
   {
     await page.evaluate(() => localStorage.removeItem("gg.picks"));
-    await fresh(); await seg("format", "blitz5"); await seg("squad", "open");
-    await page.evaluate(() => { const s = window.GGShots.App.setup; s.players.N.type = "human"; s.players.S.type = "bot"; });
-    await click(page, '[data-act="setup-next"]'); await page.waitForTimeout(60);
+    await newGame("human", "bot");
     await click(page, '[data-act="lineup-reset"]');
     let f = await foot();
-    ok(f === "lineup-reset:1,lineup-mirror:1:dis,lineup-next:2:dis", "B: the footer: Reset · Mirror (greyed when empty) · Start match at 1 : 1 : 2: " + f);
+    ok(f === "lineup-reset:1,lineup-next:2:dis" && !(await page.evaluate(() => document.querySelector('[data-act="lineup-mirror"]'))), "B: your own Lineup footer: Reset and Start match only: " + f);
+    // empty: greyed on the bot's screen, with its pill
+    await click(page, '[data-act="botpick-open"]'); await page.waitForTimeout(30);
+    f = await foot();
+    ok((await title()) === "South lineup" && f === "lineup-reset:1,lineup-mirror:1:dis,lineup-next:2", "B: the bot's Pick lineup: Reset · Mirror (greyed: your pick is empty) · Done at 1 : 1 : 2: " + f);
+    const e0 = await edit();
     await click(page, '[data-act="lineup-mirror"]'); await page.waitForTimeout(30);
-    ok((await pill()) === "Pick your units first." && (await botPickOf()) === "null", "B: empty: the pill says Pick your units first.; nothing copied");
+    ok((await pill()) === "Pick your own units first." && (await edit()) === e0, "B: empty: the pill says Pick your own units first.; nothing copied");
+    await click(page, '#view-lineup .backbar [data-act="botpick-back"]'); await page.waitForTimeout(30);
+    // a full pick, with the keeper changed where the rule set has one
     for (const c of ["HM", "LR", "LR", "LA", "LM"]) await click(page, `[data-act="pick-plus"][data-card="${c}"]`);
-    const keeperOn = await page.evaluate(() => !!document.getElementById("keeper-pick"));
-    if (keeperOn) await page.evaluate(() => { const s = document.getElementById("keeper-pick"); s.value = [...s.options].map((o) => o.value).find((v) => v !== s.value) || s.value; s.dispatchEvent(new Event("change", { bubbles: true })); });
+    if (await page.evaluate(() => !!document.getElementById("keeper-pick"))) await page.evaluate(() => { const s = document.getElementById("keeper-pick"); s.value = [...s.options].map((o) => o.value).find((v) => v !== s.value) || s.value; s.dispatchEvent(new Event("change", { bubbles: true })); });
+    ok((await foot()) === "lineup-reset:1,lineup-next:2", "B: your own footer stays two buttons with a pick");
+    await click(page, '[data-act="botpick-open"]'); await page.waitForTimeout(30);
     f = await foot();
-    ok(f === "lineup-reset:1,lineup-mirror:1,lineup-next:2", "B: Mirror live once there's a legal pick: " + f);
-    const wrap = await page.evaluate(() => [...document.querySelectorAll("#view-lineup .footer .btn")].every((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().height <= 56));
-    ok(wrap, "B: no footer label wraps or is cut at 393 px");
+    ok(f === "lineup-reset:1,lineup-mirror:1,lineup-next:2", "B: Mirror live once your pick is legal: " + f);
+    ok(await page.evaluate(() => [...document.querySelectorAll("#view-lineup .footer .btn")].every((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().height <= 56)), "B: no footer label wraps or is cut at 393 px");
     await click(page, '[data-act="lineup-mirror"]'); await page.waitForTimeout(30);
-    const mine = await pickOf();
-    ok((await botPickOf()) === mine, "B: Mirror: the bot's pick equals yours, unit for unit and keeper: " + mine);
+    const mine = await human("N");
+    const after = await page.evaluate(() => ({ title: document.querySelector("#view-lineup h2").textContent, uc: document.querySelector("#view-lineup .counter .num").textContent, mode: window.GGShots.App.lineupMode }));
+    ok((await edit()) === mine, "B: Mirror: the screen's pick equals yours, unit for unit and keeper: " + mine);
+    ok(after.title === "South lineup" && after.mode === "bot" && after.uc === "5/5", "B: the screen stays open and redraws (UC " + after.uc + ")");
     ok((await pill()) === "South lineup now matches yours.", "B: the pill names the bot side");
-    const blk = await page.evaluate(() => { const b = document.querySelector(".bp-blk"); return b && b.textContent.replace(/\s+/g, " "); });
-    ok(/South lineup: picked by you/.test(blk || "") && /5 of 5 UC/.test(blk) && /Edit/.test(blk) && /Clear/.test(blk), "B: the bot box shows it as a hand pick: " + blk);
-    // later edits don't follow; Mirror again copies again
-    await click(page, '[data-act="pick-minus"][data-card="LR"]'); await click(page, '[data-act="pick-plus"][data-card="LM"]');
-    ok((await botPickOf()) === mine && (await pickOf()) !== mine, "B: one copy per tap: editing your pick doesn't change the bot's");
-    await click(page, '[data-act="botpick-clear"]');
-    ok((await botPickOf()) === "null" && !!(await page.evaluate(() => document.querySelector('[data-act="botpick-open"]'))), "B: Clear undoes it");
+    ok((await stored("S")) === "null", "B: nothing stored before Done");
+    // the back arrow throws it away
+    await click(page, '#view-lineup .backbar [data-act="botpick-back"]'); await page.waitForTimeout(30);
+    ok((await title()) === "Your lineup" && (await stored("S")) === "null" && !!(await page.evaluate(() => document.querySelector('[data-act="botpick-open"]'))), "B: the back arrow throws the copy away");
+    // Mirror, then edit here, Mirror again copies again; Done keeps it
+    await click(page, '[data-act="botpick-open"]'); await page.waitForTimeout(30);
     await click(page, '[data-act="lineup-mirror"]');
-    ok((await botPickOf()) === (await pickOf()), "B: Mirror again copies again");
-    // the bot's own Pick lineup screen: no Mirror; Done keeps the copy
-    await click(page, '[data-act="botpick-edit"]'); await page.waitForTimeout(30);
-    f = await foot();
-    ok(f === "lineup-reset:1,lineup-next:2", "B: the bot's own Pick lineup screen: Reset and Done only: " + f);
+    await click(page, '[data-act="pick-minus"][data-card="LR"]');
+    ok((await edit()) !== mine && (await human("N")) === mine, "B: editing the bot's pick after Mirror leaves yours alone");
+    await click(page, '[data-act="lineup-mirror"]');
+    ok((await edit()) === mine, "B: Mirror again copies again");
     await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(30);
-    ok((await botPickOf()) === (await pickOf()), "B: Edit then Done: the copy kept");
+    const blk = await page.evaluate(() => { const b = document.querySelector(".bp-blk"); return b && b.textContent.replace(/\s+/g, " "); });
+    ok((await title()) === "Your lineup" && (await stored("S")) === mine, "B: Done stores the copy");
+    ok(/South lineup: picked by you/.test(blk || "") && /5 of 5 UC/.test(blk) && /Edit/.test(blk) && /Clear/.test(blk), "B: the bot box shows it with Edit and Clear: " + blk);
+    // later edits to your own pick don't follow
+    await click(page, '[data-act="pick-minus"][data-card="LR"]'); await click(page, '[data-act="pick-plus"][data-card="LM"]');
+    ok((await stored("S")) === mine && (await human("N")) !== mine, "B: one copy per tap: editing your pick afterwards doesn't change the bot's");
+    await click(page, '[data-act="pick-minus"][data-card="LM"]'); await click(page, '[data-act="pick-plus"][data-card="LR"]');
     await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(30);
-    if ((await page.evaluate(() => window.GGShots.App.view)) === "lineup") { await click(page, '[data-act="lineup-next"]'); }   // a short squad: the second tap
+    if ((await page.evaluate(() => window.GGShots.App.view)) === "lineup") await click(page, '[data-act="lineup-next"]');
     await page.waitForTimeout(200);
     const m = await page.evaluate(() => { const mm = window.GGShots.App.match; const k = (l) => JSON.stringify(l.map((u) => u.card + (u.fk ? "*" : "")).sort()); return mm && { view: window.GGShots.App.view, N: k(mm.opts.lineups.N), S: k(mm.opts.lineups.S) }; });
     ok(m && m.view === "play" && m.N === m.S, "B: the started match's record holds both lineups equal: " + (m && m.N + " / " + m.S));
   }
-  // blocked by the squad rule: greyed with the squad check's own reason
+  // blocked by the squad rule: greyed with the squad check's own reason; a short squad may be mirrored
   {
     await page.evaluate(() => localStorage.setItem("gg.picks", JSON.stringify({ "blitz5:N": { keeper: null, counts: { HM: 1, LM: 2, LR: 2 } } })));
-    await fresh(); await seg("format", "blitz5"); await seg("squad", "light");
-    await click(page, '[data-act="setup-next"]'); await page.waitForTimeout(60);
-    const f = await foot();
-    ok(f === "lineup-reset:1,lineup-mirror:1:dis,lineup-next:2:dis", "B: blocked by the squad rule: Mirror greyed: " + f);
+    await newGame("human", "bot", "light");
+    ok((await foot()) === "lineup-reset:1,lineup-next:2:dis", "B: blocked: your own footer still two buttons");
+    await click(page, '[data-act="botpick-open"]'); await page.waitForTimeout(30);
+    ok((await foot()) === "lineup-reset:1,lineup-mirror:1:dis,lineup-next:2", "B: your pick blocked by the squad rule: Mirror greyed");
+    const e0 = await edit();
     await click(page, '[data-act="lineup-mirror"]'); await page.waitForTimeout(30);
-    ok((await pill()) === "Heavy Melee is not allowed under Light only. Remove it to start." && (await botPickOf()) === "null", "B: tapping it shows the squad check's reason");
-    // a short squad may be mirrored; Start match's second tap unchanged
+    ok((await pill()) === "Heavy Melee is not allowed under Light only. Remove it to start." && (await edit()) === e0, "B: tapping it shows the squad check's reason");
+    await click(page, '#view-lineup .backbar [data-act="botpick-back"]'); await page.waitForTimeout(30);
     await click(page, '[data-act="pick-minus"][data-card="HM"]');
+    await click(page, '[data-act="botpick-open"]'); await page.waitForTimeout(30);
     await click(page, '[data-act="lineup-mirror"]');
-    ok((await botPickOf()) === (await pickOf()), "B: a short squad may be mirrored");
+    ok((await edit()) === (await human("N")), "B: a short squad may be mirrored");
     await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(30);
-    ok(/UC short/.test((await pill()) || "") && (await page.evaluate(() => window.GGShots.App.view)) === "lineup", "B: Start match's short-squad first tap still warns");
+    ok(/UC short/.test((await pill()) || "") && (await title()) === "South lineup", "B: Done's short-squad first tap still warns");
+    await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(30);
+    ok((await title()) === "Your lineup" && (await stored("S")) === (await human("N")), "B: the second tap keeps the short copy");
     await page.evaluate(() => localStorage.removeItem("gg.picks"));
   }
-  // hot seat: no Mirror; a bot on North: the pill names North
+  // hot seat: no Mirror; a bot on North: the pill names North; Random: no Lineup screen
   {
-    await fresh(); await seg("format", "blitz5"); await seg("squad", "open");
-    await page.evaluate(() => { const s = window.GGShots.App.setup; s.players.N.type = "human"; s.players.S.type = "human"; });
-    await click(page, '[data-act="setup-next"]'); await page.waitForTimeout(60);
-    await page.evaluate(() => { document.getElementById("cover").hidden = true; });
+    await newGame("human", "human");
     ok(!(await page.evaluate(() => document.querySelector('[data-act="lineup-mirror"]'))), "B: hot seat: no Mirror (first side)");
     await page.evaluate(() => { const G = window.GGShots; G.App.lineupSide = "S"; G.App.picks.S = G.App.picks.S || { keeper: null, counts: {} }; G.show("lineup"); document.getElementById("cover").hidden = true; });
     ok(!(await page.evaluate(() => document.querySelector('[data-act="lineup-mirror"]'))), "B: hot seat: no Mirror (last side)");
-    await fresh(); await seg("format", "blitz5"); await seg("squad", "open");
-    await page.evaluate(() => { const s = window.GGShots.App.setup; s.players.N.type = "bot"; s.players.S.type = "human"; });
-    await click(page, '[data-act="setup-next"]'); await page.waitForTimeout(60);
-    await page.evaluate(() => { document.getElementById("cover").hidden = true; });
+    await newGame("bot", "human");
     await click(page, '[data-act="lineup-reset"]');
-    for (const c of ["LM", "LM", "LR", "LA"]) await click(page, `[data-act="pick-plus"][data-card="${c}"]`);
+    for (const c of ["LM", "LM", "LR", "LA", "HM"]) await click(page, `[data-act="pick-plus"][data-card="${c}"]`);
+    ok(!(await page.evaluate(() => document.querySelector('[data-act="lineup-mirror"]'))), "B: a bot on North: no Mirror on your own screen");
+    await click(page, '[data-act="botpick-open"]'); await page.waitForTimeout(30);
     await click(page, '[data-act="lineup-mirror"]'); await page.waitForTimeout(30);
-    ok((await pill()) === "North lineup now matches yours." && (await page.evaluate(() => JSON.stringify(window.GGShots.App.botPicks.N) === JSON.stringify(window.GGShots.App.picks.S))), "B: a bot on North: North gets the copy, the pill names North");
-    // Random: no Lineup screen at all (straight to deployment), so no Mirror
+    ok((await title()) === "North lineup" && (await pill()) === "North lineup now matches yours." && (await edit()) === (await human("S")), "B: a bot on North: North's screen takes the copy, the pill names North");
     await fresh(); await seg("squad", "random");
     ok((await page.evaluate(() => document.querySelector('[data-act="setup-next"]').textContent)) === "Start match", "B: Random: no Lineup screen, so no Mirror");
   }

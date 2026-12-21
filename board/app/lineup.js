@@ -85,9 +85,12 @@
     const back = bot ? backbar(title).replace('data-act="go" data-to="home" aria-label="Back"', 'data-act="botpick-back" aria-label="Back to Your lineup"')
       : App.rematch ? backbar(title).replace('data-act="go" data-to="home"', 'data-act="rematch-back"') : backbar(title, "setup").replace('aria-label="Back"', 'aria-label="Back to New game"');
     const blocked = chk.status === "blocked";
-    // Brief 064: Mirror gives the bot side an exact copy of this pick; greyed (with its reason) while there's nothing legal to copy.
-    const mw = bs ? mirrorWhy(pick, chk) : null;
-    const mirror = bs ? `<button class="btn${mw ? " dis" : ""}" data-act="lineup-mirror" style="flex:1;min-width:0;white-space:nowrap" ${mw ? `aria-disabled="true" data-why="${esc(mw)}"` : ""}>Mirror</button>` : "";
+    // Brief 064-2: on the bot's Pick lineup screen, Mirror copies the human's pick it was opened from; greyed (with its
+    // reason) while there's nothing legal to copy.
+    const mirrorOn = bot && !!botSide();
+    const mw = mirrorOn ? mirrorWhy() : null;
+    const nw = mirrorOn ? ";min-width:0;white-space:nowrap" : "";
+    const mirror = mirrorOn ? `<button class="btn${mw ? " dis" : ""}" data-act="lineup-mirror" style="flex:1${nw}" ${mw ? `aria-disabled="true" data-why="${esc(mw)}"` : ""}>Mirror</button>` : "";
     paintView($("view-lineup"), `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
       ${back}
       <p class="note">${sideName(t)} · Squad rule: ${esc(Squad.label(rule))}.${bot ? " For this game only." : kept ? ` Kept from your last ${esc(sizeLabel(formatOf(format)))} game.` : ""}</p>
@@ -98,8 +101,8 @@
           <select class="inp" id="keeper-pick" data-keeper="1" style="height:40px;font-weight:600">${cards.map((c) => `<option value="${c}" ${c === pick.keeper ? "selected" : ""}>${esc(rs.cards[c].name)}</option>`).join("")}</select>
           <span class="hint">${statLine(kc)}. Moves ${E.capOf({ rs }, { card: pick.keeper, fk: true })} as keeper.</span></div></div></div>` : ""}
       <div class="urows">${rows}</div>${botBlock}
-    </div><div class="lpill" id="lpill" role="status" hidden></div><div class="footer"><button class="btn" data-act="lineup-reset" style="flex:1${bs ? ";min-width:0;white-space:nowrap" : ""}">Reset</button>${mirror}
-      <button class="btn primary${blocked ? " dis" : ""}" data-act="lineup-next" style="flex:2${bs ? ";min-width:0;white-space:nowrap" : ""}" ${blocked ? `aria-disabled="true" data-why="${esc(chk.reason)}"` : ""}>${label}</button></div></div>`);
+    </div><div class="lpill" id="lpill" role="status" hidden></div><div class="footer"><button class="btn" data-act="lineup-reset" style="flex:1${nw}">Reset</button>${mirror}
+      <button class="btn primary${blocked ? " dis" : ""}" data-act="lineup-next" style="flex:2${nw}" ${blocked ? `aria-disabled="true" data-why="${esc(chk.reason)}"` : ""}>${label}</button></div></div>`);
   }
   /** The board's dark pill above the Lineup footer, for 3 seconds. */
   function lineupPill(msg) {
@@ -129,21 +132,23 @@
     else if (App.rematch) startRematch(App.rematch.c, App.picks);
     else startMatch();
   }
-  /** Brief 064: why Mirror can't copy the pick (nothing picked, or the squad rule blocks it), or null when it can. */
-  function mirrorWhy(pick, chk) {
-    if (!pick || !Object.values(pick.counts || {}).some((n) => n > 0)) return "Pick your units first.";
+  /** Brief 064-2: why Mirror can't copy the human's pick (nothing picked, or the squad rule blocks it), or null. */
+  function mirrorWhy() {
+    const { rs, format, rule } = lineupCtx(), size = formatOf(format).size, pick = App.picks && App.picks[App.botReturn];
+    if (!pick || !Object.values(pick.counts || {}).some((n) => n > 0)) return "Pick your own units first.";
+    const chk = Squad.check(rs, size, pick, rule);
     return chk.status === "blocked" ? chk.reason : null;
   }
-  /** Mirror (Brief 064): the bot side's pick for this game becomes an exact copy of yours, unit for unit and keeper.
-      One copy per tap: later edits to your pick don't follow. Clear in the bot box undoes it. */
+  /** Mirror (Brief 064, moved by 064-2 to the bot's Pick lineup screen): the pick on this screen becomes an exact copy of
+      the human's, unit for unit and keeper. Done keeps it, the back arrow throws it away, as any pick here. One copy per tap. */
   function lineupMirror() {
-    const bs = botSide(); if (!bs || App.lineupMode === "bot") return;
-    const { rs, format, rule } = lineupCtx(), size = formatOf(format).size, pick = curPick();
-    const why = mirrorWhy(pick, Squad.check(rs, size, pick, rule));
+    const bs = botSide(); if (!bs || App.lineupMode !== "bot") return;
+    const why = mirrorWhy();
     if (why) { lineupPill(why); return; }
-    App.botPicks = App.botPicks || {};
-    App.botPicks[bs] = E.clone(pick);
+    App.botEdit = E.clone(App.picks[App.botReturn]);
+    App.lineupShortAt = 0;
     renderLineup();
+    if (App.lineupCard) renderLineupCard();
     lineupPill(`${sideName(bs)} lineup now matches yours.`);
   }
   /** Pick <Side> lineup: the bot side's lineup for this game, starting from a picked one or the bot's own choice. */

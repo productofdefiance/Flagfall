@@ -50,13 +50,13 @@ New game against the bot, pick your squad, Pick North lineup, Mirror, Done, Star
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
+- **What's in:** Items 1 to 5 as written. Your own Lineup screen's footer is Reset (flex 1) and the main button (flex 2), byte for byte as before Brief 064, in every case. The bot's Pick lineup screen reads Reset · Mirror · Done at 1 : 1 : 2, no wrap at 393 px. A tap sets `App.botEdit` to a copy of `App.picks[App.botReturn]` (counts and Flagkeeper), redraws the screen and keeps it open, with the pill *<Side> lineup now matches yours.*; Done stores it in `App.botPicks` (the bot box shows "picked by you", Edit, Clear); the back arrow drops it. Greyed with *Pick your own units first.* or the squad check's reason; a short squad may be mirrored and Done's second tap is unchanged. Screenshots at 393 × 665 in `briefs/img/064-2/build/` (01 your footer, 02 the bot's footer with Mirror, 03 after a tap), made by `sims/shots_064_2.js`.
+- **Anything beyond the brief, and why:** none. (A tap also clears a pending short-squad warning on that screen, as every other edit of the pick does, so Done's two-tap rule starts fresh on the copied squad.)
+- **Checks run and results (paste regression hashes):** Replay hashes: running, filled in before Ready. `test_quickfeatures.js` 74/74 on this board; on main's board it fails (Mirror on your own footer, none on the bot's). Board screen tests that touch the Lineup screen or its neighbours, run here: `test_gamestart.js` 64/64, `test_rematch.js` 49/49, `test_hotseat.js` 47/47, `test_hexsize.js` 93/93, `test_phone.js` 100/100, `test_keepscroll.js` 11/11. Skipped here: the rules, brains, slow and invariants jobs, since no rule, bot or game file changed (CLAUDE.md, Process); GitHub's checks run them all.
 - **Baseline table (rule changes only):** n/a
-- **Bot minimum (met / not met, with numbers):** n/a
+- **Bot minimum (met / not met, with numbers):** n/a (the test starts a match from a mirrored pick: both recorded lineups equal).
 - **Primer (lessons added or changed, or none):** none
 - **Settings review (brain builds only):** n/a
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+- **Known gaps:** none found.
+- **Flags closed / opened:** none.
+- **Pull request:** PR_LINE
