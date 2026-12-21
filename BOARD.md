@@ -1,4 +1,4 @@
-STATUS · updated 21 Dec 2026, 1:46 am ET
+STATUS · updated 21 Dec 2026, 1:47 am ET
 
 NEEDS YOU · 2
   1. Review 064 Quick features · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/197/
@@ -11,7 +11,8 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (20 Dec, 7:06 pm ET)
-  Queue: 5 jobs waiting, oldest 0 min
+  Queue: 8 jobs waiting, oldest 1 min
+  same v4.10.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
   release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec
   nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec
 

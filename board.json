@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T06:46:07.991Z",
- "board": "STATUS · updated 21 Dec 2026, 1:46 am ET\n\nNEEDS YOU · 2\n  1. Review 064 Quick features · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/197/\n  2. Hands-on check, then merge 063 File versions · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/196\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.10.01 · Build 52 · Rules v3.15 · Brain 17\n  Building: 063 → none · no version; 064 → YY · would be v4.11.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (20 Dec, 7:06 pm ET)\n  Queue: 5 jobs waiting, oldest 0 min\n  release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec\n  nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    063 File versions · PR #196 · Ready · checks pass · reviewed: merge\n    064 Quick features · PR #197 · Ready · checks pass · not reviewed\n  Ready to start\n    055 Cavalry lab\n  Waiting\n    none\n  Merged (last 3)\n    062 Replay hash parts · v4.10.01 · 21 Dec\n    060 Breakaway weave · v4.10.00 · 20 Dec\n    061 Repairs · 20 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec\n    FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec\n    FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec\n  Closed (last 5)\n    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n",
+ "updated": "2026-12-21T06:47:04.463Z",
+ "board": "STATUS · updated 21 Dec 2026, 1:47 am ET\n\nNEEDS YOU · 2\n  1. Review 064 Quick features · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/197/\n  2. Hands-on check, then merge 063 File versions · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/196\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.10.01 · Build 52 · Rules v3.15 · Brain 17\n  Building: 063 → none · no version; 064 → YY · would be v4.11.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (20 Dec, 7:06 pm ET)\n  Queue: 8 jobs waiting, oldest 1 min\n  same v4.10.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec\n  release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec\n  nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    063 File versions · PR #196 · Ready · checks pass · reviewed: merge\n    064 Quick features · PR #197 · Ready · checks pass · not reviewed\n  Ready to start\n    055 Cavalry lab\n  Waiting\n    none\n  Merged (last 3)\n    062 Replay hash parts · v4.10.01 · 21 Dec\n    060 Breakaway weave · v4.10.00 · 20 Dec\n    061 Repairs · 20 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec\n    FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec\n    FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec\n  Closed (last 5)\n    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n    FF Main v4.04.00 - v4.06.00 · closed 17 Dec · 047-3 and 047-4 reviewed after merge (047-4 proven by #161); F047-3-1 ruled…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 2",
@@ -46,7 +46,12 @@
      "mark": null
     },
     {
-     "text": "Queue: 5 jobs waiting, oldest 0 min",
+     "text": "Queue: 8 jobs waiting, oldest 1 min",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "same v4.10.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec",
      "indent": 1,
      "mark": null
     },
@@ -270,7 +275,7 @@
   }
  },
  "schema": 2,
- "updatedText": "21 Dec 2026, 1:46 am ET",
+ "updatedText": "21 Dec 2026, 1:47 am ET",
  "main": {
   "game": "v4.10.01",
   "build": 52,
@@ -284,10 +289,10 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 5 jobs waiting, oldest 0 min",
+  "text": "Queue: 8 jobs waiting, oldest 1 min",
   "mark": null,
-  "jobsWaiting": 5,
-  "oldestWaitMin": 0,
+  "jobsWaiting": 8,
+  "oldestWaitMin": 1,
   "labUsing": 0
  },
  "nightly": {
@@ -367,6 +372,16 @@
   "mergedLimit": 3
  },
  "results": [
+  {
+   "id": "2026-12-21_same-v4.10.01",
+   "kind": "same",
+   "version": "v4.10.01",
+   "date": "2026-12-21",
+   "dateText": "21 Dec",
+   "share5": 0.099,
+   "share7": 0.103,
+   "line": "4 matchups, 4,000 games"
+  },
   {
    "id": "2026-12-20_release_release-v4-10-00",
    "kind": "release",
@@ -21028,7 +21043,14 @@
    }
   ]
  },
- "otherRuns": [],
+ "otherRuns": [
+  {
+   "id": "2026-12-21_same-v4.10.01",
+   "title": "Same games as v4.10.00",
+   "dateText": "21 Dec",
+   "line": "v4.10.01 changed no game, so the lab reused v4.10.00’s release games."
+  }
+ ],
  "openFlags": [
   {
    "name": "F060-5",
