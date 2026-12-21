@@ -126,7 +126,7 @@
     App.ui.names = !!Store.local("names");
     App.brains = E.clone(BR.DEFAULT_BRAINS); App.brainId = "standard"; App.brainEdit = E.clone(App.brains.standard);
     App.rulesets = { [D.DEFAULT_RULESET.id]: E.clone(D.DEFAULT_RULESET) };
-    for (const p of D.PRESETS || []) App.rulesets[p.id] = E.clone(p);
+    for (const p of (D.PRESETS || []).concat(D.CANDIDATES || [])) App.rulesets[p.id] = E.clone(p);   // Brief 055: the lab's candidates too (named "candidate")
     App.editId = D.DEFAULT_RULESET.id; App.edit = E.clone(D.DEFAULT_RULESET);
     show("home");
     await Store.init();
@@ -136,7 +136,7 @@
     if (Object.keys(saved).length) {
       // A saved copy of the default set from before the 7v7 cards keeps its numbers but gains the missing cards.
       for (const id in saved) for (const code in D.DEFAULT_RULESET.cards) if (id === D.DEFAULT_RULESET.id && !saved[id].cards[code]) saved[id].cards[code] = E.clone(D.DEFAULT_RULESET.cards[code]);
-      const presets = {}; for (const p of D.PRESETS || []) presets[p.id] = E.clone(p);
+      const presets = {}; for (const p of (D.PRESETS || []).concat(D.CANDIDATES || [])) presets[p.id] = E.clone(p);
       App.rulesets = Object.assign({ [D.DEFAULT_RULESET.id]: E.clone(D.DEFAULT_RULESET) }, presets, saved);
       const want = Store.local("editId");
       App.editId = App.rulesets[want] ? want : D.DEFAULT_RULESET.id;

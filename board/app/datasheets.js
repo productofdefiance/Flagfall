@@ -30,8 +30,14 @@
     ["turnLimit5", "Turn limit, 5v5", "v3.4: turns per player at 5v5 (with the per-format switch on)."],
     ["turnLimit7", "Turn limit, 7v7", "v3.4: turns per player at 7v7 (with the per-format switch on)."],
     ["deployRadius", "Deployment radius", "Deploy within this many hexes of your own flag."],
-    ["deployRadius5", "Deployment radius, 5v5", "v3.8: deploy within this many hexes of your own flag at 5v5 (with the fields switch on)."]
+    ["deployRadius5", "Deployment radius, 5v5", "v3.8: deploy within this many hexes of your own flag at 5v5 (with the fields switch on)."],
+    // Brief 055 (the Cavalry lab's candidates): shown only on a rule set that sets them (ONLY_IF_SET).
+    ["riderUC", "Rider unit cap (UC)", "Brief 055: what a mounted unit counts towards the unit cap, in place of its card's count."],
+    ["chargeRideCost", "Charge: Stamina per hex ridden", "Brief 055: times the card's hex cost; Command is spent the same."],
+    ["chargeMaxHexes", "Charge: most hexes ridden", "Hexes a Charge may ride in its straight line."],
+    ["chargeCountHexes", "Charge: hexes the bonus counts", "Brief 055: the per-hex bonus counts at most this many of the hexes ridden."]
   ];
+  const ONLY_IF_SET = ["staminaAfterBrace", "braceTiredness", "riderUC", "chargeRideCost", "chargeMaxHexes", "chargeCountHexes"];
   const SWITCHES = [
     ["tkoNeedsKeeper", "TKO needs the Flagkeeper to fall", "Off: removing every other unit is enough for a TKO."],
     ["defenderSupport", "Defender Support", "A defender with a friend adjacent takes 1 less (does not stack with Brace). Dropped after match 2."],
@@ -128,7 +134,7 @@
     h += `<div class="formrow"><label>Set name<input type="text" data-top="name" value="${esc(rs.name)}" style="width:240px"></label><label>Note<input type="text" data-top="note" value="${esc(rs.note || "")}" style="width:min(520px,80vw)"></label></div>`;
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Number</th><th>Value</th><th>What it does</th></tr></thead><tbody>`;
     // Brief 013: v3.4 on stores "Brace tiredness"; older rule sets keep "Stamina after bracing". Show only the one a set has.
-    for (const [k, label, desc] of GAME_FIELDS.filter(([k]) => !(k === "staminaAfterBrace" || k === "braceTiredness") || rs.game[k] !== undefined)) h += `<tr><td>${label}</td><td><input type="number" min="0" step="1" data-game="${k}" value="${rs.game[k] === undefined ? "" : rs.game[k]}"></td><td class="desc">${orderText(rs, k, desc)}</td></tr>`;
+    for (const [k, label, desc] of GAME_FIELDS.filter(([k]) => !ONLY_IF_SET.includes(k) || rs.game[k] !== undefined)) h += `<tr><td>${label}</td><td><input type="number" min="0" step="${k === "riderUC" || k === "chargeRideCost" ? 0.5 : 1}" data-game="${k}" value="${rs.game[k] === undefined ? "" : rs.game[k]}"></td><td class="desc">${orderText(rs, k, desc)}</td></tr>`;
     h += `</tbody></table></div>`;
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Switch</th><th>On</th><th>What it does</th></tr></thead><tbody>`;
     for (const [k, label, desc] of SWITCHES) h += `<tr><td>${label}</td><td><input type="checkbox" data-switch="${k}" ${rs.switches[k] ? "checked" : ""} aria-label="${label}"></td><td class="desc">${orderText(rs, k, desc)}</td></tr>`;

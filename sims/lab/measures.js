@@ -480,7 +480,7 @@ MEASURES.stall = {
     const adjacent = (st) => E.alive(st).some((u) => E.alive(st).some((e) => e.team !== u.team && E.fieldOf(st).dist(u.hex, e.hex) === 1));
     const others = (st, t) => E.alive(st).filter((u) => u.team === t && !E.isHolder(st, u));
     const gap = (st) => { const a = others(st, "N"), b = others(st, "S"); if (!a.length || !b.length) return ""; let g = Infinity; for (const x of a) for (const y of b) g = Math.min(g, E.fieldOf(st).dist(x.hex, y.hex)); return g; };
-    const uc = (st, t) => E.alive(st).filter((u) => u.team === t).reduce((a, u) => a + (E.card(st, u).beings || 1), 0);
+    const uc = (st, t) => E.alive(st).filter((u) => u.team === t).reduce((a, u) => a + E.ucOf(st.rs, E.card(st, u)), 0);   // Brief 055: riderUC
     const snap = (st) => ({ units_n_l3: others(st, "N").length, units_s_l3: others(st, "S").length, uc_n_l3: uc(st, "N"), uc_s_l3: uc(st, "S"),
       holder_n_l3: E.holderOf(st, "N") ? 1 : 0, holder_s_l3: E.holderOf(st, "S") ? 1 : 0, flag_n_l3: +E.flagShown(st, "N").toFixed(2), flag_s_l3: +E.flagShown(st, "S").toFixed(2), gap_l3: gap(st) });
     return {
@@ -523,7 +523,7 @@ MEASURES.stall = {
 
 // Brief 019: leads. Lead here counts non-holder unit cap (UC, whole units), as brief 016's uc_* columns do; Brain 7's
 // own lead (HP-weighted) is separate. Read only.
-const sideUc = (E, st, t) => E.alive(st).filter((u) => u.team === t && !E.isHolder(st, u)).reduce((a, u) => a + (E.card(st, u).beings || 1), 0);
+const sideUc = (E, st, t) => E.alive(st).filter((u) => u.team === t && !E.isHolder(st, u)).reduce((a, u) => a + E.ucOf(st.rs, E.card(st, u)), 0);   // Brief 055: riderUC
 MEASURES.lead = {
   about: "Leads (Brief 019). lead_lost: 1 if a side led by 1+ non-holder UC at every side-turn start for at least two full rounds (five side-turn starts in a row, the game's end counting as the last) and the game ended with that side not ahead on non-holder UC and not the winner; lead_lost_side (N, S or both), its largest lead in the game (lead_lost_peak) and the turn that lead began (lead_lost_first_turn). lead_unused: 1 if the game ended on the turn limit with a side 1+ non-holder UC ahead at the first side-turn start of turn limit − 3; lead_unused_side.",
   columns: ["lead_lost", "lead_lost_side", "lead_lost_peak", "lead_lost_first_turn", "lead_unused", "lead_unused_side"],
@@ -1343,6 +1343,43 @@ MEASURES.rider_play = {
           for (const uid of turn.close) { const u = E.unitByUid(st, uid); if (u && u.hp >= u.maxHp - 1e-9 && !turn.attacked.has(uid) && !near2(st, u)) inc(turn.team, "leave_full"); }
           key = null; turn = null;
         }
+        pend = null;
+      },
+      end() { for (const k in o) o[k] = Math.round(o[k] * 100) / 100; return o; }
+    };
+  }
+};
+
+// Brief 055 (Cavalry lab, Reading 4): damage dealt by each unit type, both sides together. Every action's damage to the
+// other side's units (HP, flag holders included) and to the enemy flag is credited to the acting unit's card; damage the
+// acting side takes during its own action (parry, set spear, Trample, Pursuit) is cd_react. cd_total is the cards' sum
+// (cd_react left out): cd_LA / cd_total is Light Anti-Cavalry's share.
+const CD_CARDS = ["HM", "LM", "HR", "LR", "HA", "LA", "HC", "LC"];
+MEASURES.card_damage = {
+  about: "Brief 055 (Reading 4): damage dealt in each unit type's own actions (attacks, specials, pulls, rides), both sides together: HP taken off the other side's units plus damage to the enemy flag, by the acting unit's card (cd_<card>); cd_other for a card not listed; cd_total, the sum of those; cd_react, damage the acting side took in its own action (parry, set spear, Trample, Pursuit), not in cd_total. cd_LA / cd_total is Light Anti-Cavalry's share.",
+  columns: CD_CARDS.map((c) => `cd_${c}`).concat(["cd_other", "cd_total", "cd_react"]),
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(MEASURES.card_damage.columns.map((k) => [k, 0]));
+    let pend = null;
+    const hpOf = (st) => new Map(st.units.map((u) => [u.uid, Math.max(0, u.hp)]));
+    return {
+      before(st, c) {
+        pend = null;
+        const a = c.action, u = a && a.uid && E.unitByUid(st, a.uid);
+        if (!u || st.phase !== "play" || a.type === "end" || a.type === "brace" || a.type === "warmup") return;
+        pend = { team: u.team, card: u.card, hp: hpOf(st), pole: { N: st.pole.N, S: st.pole.S } };
+      },
+      after(st, c, r) {
+        if (!pend || !r || !r.ok) { pend = null; return; }
+        const foe = E.foeOf(pend.team);
+        let dealt = st.pole[foe] - pend.pole[foe], took = 0;
+        for (const u of st.units) {
+          const d = (pend.hp.get(u.uid) || 0) - Math.max(0, u.hp);
+          if (d <= 0) continue;
+          if (u.team === pend.team) took += d; else dealt += d;
+        }
+        if (dealt > 0) { const k = CD_CARDS.includes(pend.card) ? `cd_${pend.card}` : "cd_other"; o[k] += dealt; o.cd_total += dealt; }
+        o.cd_react += took;
         pend = null;
       },
       end() { for (const k in o) o[k] = Math.round(o[k] * 100) / 100; return o; }

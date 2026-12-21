@@ -27,7 +27,7 @@
     const c = rs.cards[code], n = pick.counts[code] || 0;
     return `<span class="stepper"><button type="button" class="step-btn" data-act="pick-minus" data-card="${code}" aria-label="One fewer ${esc(c.name)}" ${n ? "" : "disabled"}>−</button>
         <span class="cnt" aria-label="${n} ${esc(c.name)}">${n}</span>
-        <button type="button" class="step-btn" data-act="pick-plus" data-card="${code}" aria-label="One more ${esc(c.name)}" ${canAdd === undefined ? (used + (c.beings || 1) <= size ? "" : "disabled") : canAdd ? "" : "disabled"}>+</button></span>`;
+        <button type="button" class="step-btn" data-act="pick-plus" data-card="${code}" aria-label="One more ${esc(c.name)}" ${canAdd === undefined ? (used + E.ucOf(rs, c) <= size ? "" : "disabled") : canAdd ? "" : "disabled"}>+</button></span>`;
   }
   /** The unit card over the Lineup screen (Brief 009 §5): the card's base numbers, its abilities, and a pinned bar with a live stepper. */
   function renderLineupCard() {
@@ -50,7 +50,7 @@
   function unitNums(rs, c) {
     const kind = UI.typeOf(c), n = (icon, v, l) => `<span class="un" title="${l}">${ic(icon, 13)}<b>${fmt(v)}</b></span>`;
     return n("heart", c.hp, "HP") + n("maul", c.str, "Strength") + (kind === "Ranged" ? n("target", c.range, "Range") : kind === "Anti-Cavalry" ? n("reach", UI.rangeStat(c).val, "Reach") : "") + n("arrow", c.cap, "Move")
-      + ((c.beings || 1) > 1 ? `<span class="uc-tag">${c.beings} UC</span>` : "");
+      + (E.ucOf(rs, c) !== 1 ? `<span class="uc-tag">${fmt(E.ucOf(rs, c))} UC</span>` : "");   // Brief 055: 1.5 UC riders
   }
   function renderLineup() {
     const t = App.lineupSide, { rs, format, rule } = lineupCtx(), size = formatOf(format).size;
@@ -58,7 +58,9 @@
     const kc = pick.keeper ? rs.cards[pick.keeper] : null;
     // Brief 012: 5v5 and 7v7 stay foot only, so mounted rows aren't listed there (unless a kept lineup holds one: it shows, marked)
     const cards = Object.keys(rs.cards).filter((code) => Squad.cavalryFormat(size) || !Squad.isMounted(rs.cards[code]) || pick.counts[code]);
-    const pips = Array.from({ length: Math.max(size, used) }, (_, i) => `<span class="${i < used ? "on" : ""}" style="${i < used ? `background:${i < size ? col : "var(--attack)"}` : ""}"></span>`).join("");
+    // Brief 055: a half UC (a rider at 1.5) fills half a pip; with whole UC this is the old row exactly.
+    const pips = Array.from({ length: Math.max(size, Math.ceil(used)) }, (_, i) => { const fill = i < size ? col : "var(--attack)", half = used - i > 0 && used - i < 1;
+      return `<span class="${i < used ? "on" : ""}" style="${half ? `background:linear-gradient(90deg,${fill} 50%,transparent 50%)` : i < used ? `background:${fill}` : ""}"></span>`; }).join("");
     const rows = cards.map((code) => {
       const c = rs.cards[code], n = pick.counts[code] || 0, st = Squad.row(rs, code, rule, size, pick);
       const name = `<button type="button" class="un-name" data-act="lineup-card" data-card="${code}" aria-label="${esc(c.name)}: unit information">${esc(c.name)}${ic("info", 16, "var(--muted)")}</button>`;
@@ -77,7 +79,7 @@
     if (bs) {
       const bp = App.botPicks && App.botPicks[bs], bc = teamColor(bs);
       botBlock = `<div class="lu-rule"></div>` + (bp ? `<div class="bp-blk" style="border-color:${bc};background:var(--${bs === "N" ? "northArc" : "southArc"})"><div class="bp-1" style="color:${bc}">${ic("bot", 18, bc)}${sideName(bs)} lineup: picked by you</div>
-          <div class="hint">${beingsOf(rs, bp)} of ${size} UC · ${esc(Squad.label(rule))}</div>
+          <div class="hint">${fmt(beingsOf(rs, bp))} of ${size} UC · ${esc(Squad.label(rule))}</div>
           <div class="bp-chips">${cards.filter((c) => bp.counts[c]).map((c) => `<span class="bp-chip">${tokenInline(iconKey(rs, c), bs, 16)}${bp.counts[c]} ${esc(rs.cards[c].name)}</span>`).join("")}</div>
           <div class="bp-btns"><button class="btn" data-act="botpick-edit">Edit</button><button class="btn" data-act="botpick-clear">Clear</button></div></div>`
         : `<button type="button" class="bp-btn" data-act="botpick-open" style="border-color:${bc}">${ic("bot", 20, bc)}<span>Pick <b style="color:${bc}">${sideName(bs)}</b> lineup</span></button>`);
@@ -91,7 +93,7 @@
     paintView($("view-lineup"), `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
       ${back}
       <p class="note">${sideName(t)} · Squad rule: ${esc(Squad.label(rule))}.${bot ? " For this game only." : kept ? ` Kept from your last ${esc(sizeLabel(formatOf(format)))} game.` : ""}</p>
-      <div class="counter"><div class="row" style="justify-content:space-between"><span class="lab" style="font:600 13px/1 var(--body)">Unit cap (UC)</span><span class="num" style="font:600 15px/1 var(--num)">${used}/${size}</span></div><div class="pips">${pips}</div></div>
+      <div class="counter"><div class="row" style="justify-content:space-between"><span class="lab" style="font:600 13px/1 var(--body)">Unit cap (UC)</span><span class="num" style="font:600 15px/1 var(--num)">${fmt(used)}/${size}</span></div><div class="pips">${pips}</div></div>
       <div class="ikey">${[["heart", "HP"], ["maul", "Strength"], ["target", "Range"], ["reach", "Reach"], ["arrow", "Move"]].map(([i, l]) => `<span>${ic(i, 12)}${l}</span>`).join("")}</div>
       ${kc ? `<div class="field"><label for="keeper-pick">Flagkeeper</label>
         <div class="keeper">${tokenInline(iconKey(rs, pick.keeper), t, 34, true)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
