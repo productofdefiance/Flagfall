@@ -7,8 +7,10 @@
 //
 // A pull request: decided from the whole pull request against its merge-base with main, on every run (never from
 // the last push). A release run is needed when the game key differs from the merge-base's, when its releases file
-// names a new `rules` or `brain`, or when another board file (neither game nor screen) changed and the replay hashes
-// differ. It is skipped only when a finished run with the same key exists and its checks passed (the lab's comment on
+// names a new `rules` or `brain`. Another board file (neither game nor screen, e.g. abilities.js or primer/) needs none:
+// with the key unchanged, the game files are the same, and they load only game files (test_game_files.js, Brief 057),
+// so no other file can change a game (F062-1, the Editor, 21 Dec: the replay-hash comparison that stood here took
+// about 68 minutes inside the plan's 10-minute job). It is skipped only when a finished run with the same key exists and its checks passed (the lab's comment on
 // the pull request carries the key and a machine-readable checks line; Brief 031-2). A key whose runs all failed
 // their checks is planned again: the game key fingerprints the games, not the checks, so a later commit that fixes a
 // test keeps the same key.
@@ -70,17 +72,6 @@ function keyedIds(root, ref) {
 /** Brief 057: the keyed files whose ids differ between two { file: id } maps (same id, or both absent, is unchanged). */
 function keyedDiff(baseIds, headIds) {
   return KEYED.filter((f) => (baseIds[f] || "-") !== (headIds[f] || "-"));
-}
-/** The replay hashes (regress_engine.js) of a board folder. */
-function hashes(boardDir, games, all) {
-  const script = path.join(__dirname, "..", "..", "board", "tests", "regress_engine.js");
-  return cp.execFileSync("node", [script, boardDir, String(games || 3)].concat(all ? ["all"] : []), { encoding: "utf8", maxBuffer: 64 << 20 });
-}
-/** The board as it was at a commit, in a temporary folder. */
-function boardAt(root, commit) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ffboard-"));
-  cp.execSync(`git -C "${root}" archive "${commit}" board | tar -x -C "${dir}"`);
-  return path.join(dir, "board");
 }
 /** The releases file a range adds, parsed (null if none). */
 function releaseAdded(root, from, to) {
@@ -237,8 +228,11 @@ function decidePr(root, main, head, done, failed) {
   let why = null;
   if (key !== baseKey) why = `the game key changed (${KEYED.filter((f) => files.includes(f)).join(", ") || "keyed files"})`;
   else if (rel && (rel.rules || rel.brain)) why = `releases/${rel.id}.json names ${rel.rules ? `rules ${rel.rules}` : ""}${rel.rules && rel.brain ? " and " : ""}${rel.brain ? `brain ${rel.brain}` : ""}`;
-  else if (c.other.length && hashes(boardAt(root, from)) !== hashes(path.join(root, "board"))) why = `replay hashes differ (changed: ${c.other.join(", ")})`;
-  if (!why) return { release: false, why: c.screen.length ? `screen files only: ${c.screen.join(", ")}` : "the game is unchanged", key, baseKey, from };
+  if (!why) {
+    const whyNot = c.other.length ? `the game key is unchanged and the game files load only game files (Brief 057), so ${c.other.join(", ")} can't change a game`
+      : c.screen.length ? `screen files only: ${c.screen.join(", ")}` : "the game is unchanged";
+    return { release: false, why: whyNot, key, baseKey, from };
+  }
   if (done && done(key)) return { release: false, why: `${why}, but a finished release run with key ${key} exists`, key, baseKey, from };
   if (failed && failed(key)) return { release: true, why: `${why}; a release run with key ${key} exists but its checks failed: re-checking`, key, baseKey, from, recheck: true };
   return { release: true, why, key, baseKey, from };
@@ -322,7 +316,7 @@ function backlog(root, results, ref, waiting) {
   return { same, play, more, broken };
 }
 
-module.exports = { GAME, SCREEN, SCREEN_DIR, isScreen, KEYED, MAX_ATTEMPTS, classify, docsOnly, gameKey, keyedIds, keyedDiff, decidePr, backlog, filed, pending, hashes, boardAt,
+module.exports = { GAME, SCREEN, SCREEN_DIR, isScreen, KEYED, MAX_ATTEMPTS, classify, docsOnly, gameKey, keyedIds, keyedDiff, decidePr, backlog, filed, pending,
   checksVerdict, commentLines, postedRuns, latestRelease, planKeys, matrixChecks, hashRowProblems, expectedChecks, completeChecks, NO_RESULT };
 
 /** The lab's plan step: what this run plays, written to $GITHUB_OUTPUT.

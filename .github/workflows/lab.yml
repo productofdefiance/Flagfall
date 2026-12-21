@@ -3,7 +3,7 @@
 # - every night, after main's night checks: whatever is queued in studies/queue/;
 # - on demand: Actions tab → "lab" → "Run workflow" (optionally naming the job orders to play);
 # - on a pull request that adds a job order: plays it and commits the run folder to that pull request;
-# - on a pull request that changes a game file (sims/lab/release_files.js), or whose replay hashes differ from its base:
+# - on a pull request that changes a game file (sims/lab/release_files.js), or whose releases file names new rules or a brain:
 #   a `release` run (the version's final exam), posted as a comment; after the merge it runs again on main (same seeds,
 #   same games) and is filed under the version the build actually got (Brief 031). A screen-only build gets no release
 #   run; on main its version gets one index line, "same games as <last version with a release run>" (sims/lab/same.js).
