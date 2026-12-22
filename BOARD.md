@@ -1,4 +1,4 @@
-STATUS · updated 21 Dec 2026, 7:06 pm ET
+STATUS · updated 21 Dec 2026, 7:26 pm ET
 
 NEEDS YOU · 1
   1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (20 Dec, 7:06 pm ET)
-  Queue: clear
+  Queue: 4 jobs waiting, oldest 0 min
   same v4.11.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
   same v4.10.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
 
