@@ -1,7 +1,8 @@
-STATUS · updated 21 Dec 2026, 11:10 pm ET
+STATUS · updated 22 Dec 2026, 2:37 pm ET
 
-NEEDS YOU · 1
+NEEDS YOU · 2
   1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201
+  2. 1 chat looks stale · FF Main v4.09.00 (opened 19 Dec). Your move: say “end” in it, or carry on there.
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -43,7 +44,7 @@ BUILDS
 
 CHATS
   Open
-    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec
+    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec stale?
     FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec
     FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec
     FF Levy v4.11.00 - · New game squad rules redesign (Units and Squads groups) and Levy, the drafted squad rule · opened 21 Dec
