@@ -1,4 +1,4 @@
-STATUS · updated 21 Dec 2026, 6:15 pm ET
+STATUS · updated 21 Dec 2026, 7:06 pm ET
 
 NEEDS YOU · 1
   1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201
@@ -13,8 +13,6 @@ RESULTS (last 24 hours)
   Queue: clear
   same v4.11.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
   same v4.10.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 21 Dec
-  release v4.10.00 · 5v5 9.9% · 7v7 10.3% on the turn limit · 20 Dec
-  nightly v4.10.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 20 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under
@@ -31,7 +29,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    055 Cavalry lab · PR #202 · Draft · checks fail · not reviewed
+    055 Cavalry lab · PR #202 · Draft · checks running · not reviewed
     064-2 Mirror bot lineup · PR #201 · Ready · checks pass · reviewed: merge
   Ready to start
     none
