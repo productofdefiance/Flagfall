@@ -1,8 +1,8 @@
-STATUS · updated 23 Dec 2026, 9:03 pm ET
+STATUS · updated 24 Dec 2026, 2:51 am ET
 
 NEEDS YOU · 2
   1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201
-  2. 1 chat looks stale · FF Main v4.09.00 (opened 19 Dec). Your move: say “end” in it, or carry on there.
+  2. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick features (opened 20 Dec) and FF Games v4.10.00 - One-type…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (23 Dec, 7:46 pm ET)
-  Queue: 3 jobs waiting, oldest 1 min
+  Queue: clear
   nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 23 Dec
   nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 23 Dec
 
@@ -44,8 +44,8 @@ BUILDS
 CHATS
   Open
     FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec stale?
-    FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec
-    FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec
+    FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec stale?
+    FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?
     FF Levy v4.11.00 - · New game squad rules redesign (Units and Squads groups) and Levy, the drafted squad rule · opened 21 Dec
   Closed (last 5)
     FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…
