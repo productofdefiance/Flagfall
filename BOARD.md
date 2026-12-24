@@ -1,4 +1,4 @@
-STATUS · updated 24 Dec 2026, 10:55 am ET
+STATUS · updated 24 Dec 2026, 12:21 pm ET
 
 NEEDS YOU · 2
   1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (23 Dec, 7:46 pm ET)
-  Queue: 5 jobs waiting, oldest 27 min · lab using 5 of 20
+  Queue: 5 jobs waiting, oldest 113 min · lab using 5 of 20
   nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 23 Dec
   nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 23 Dec
 
@@ -48,6 +48,7 @@ CHATS
     FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?
     FF Levy v4.11.00 - · New game squad rules redesign (Units and Squads groups) and Levy, the drafted squad rule · opened 21 Dec stale?
     FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec
+    FF Games v4.11.00 - · game analysis: random squads at 13v13 · opened 24 Dec
   Closed (last 5)
     FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…
     FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…
