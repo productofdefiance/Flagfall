@@ -1,8 +1,8 @@
-STATUS · updated 24 Dec 2026, 2:51 am ET
+STATUS · updated 24 Dec 2026, 10:15 am ET
 
 NEEDS YOU · 2
   1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201
-  2. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick features (opened 20 Dec) and FF Games v4.10.00 - One-type…
+  2. 4 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick features (opened 20 Dec), FF Games v4.10.00 - One-type series…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -46,7 +46,8 @@ CHATS
     FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec stale?
     FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec stale?
     FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?
-    FF Levy v4.11.00 - · New game squad rules redesign (Units and Squads groups) and Levy, the drafted squad rule · opened 21 Dec
+    FF Levy v4.11.00 - · New game squad rules redesign (Units and Squads groups) and Levy, the drafted squad rule · opened 21 Dec stale?
+    FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec
   Closed (last 5)
     FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…
     FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…
