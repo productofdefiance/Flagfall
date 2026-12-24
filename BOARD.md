@@ -1,4 +1,4 @@
-STATUS · updated 24 Dec 2026, 10:15 am ET
+STATUS · updated 24 Dec 2026, 10:28 am ET
 
 NEEDS YOU · 2
   1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201
@@ -30,7 +30,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    055 Cavalry lab · PR #202 · Draft · checks fail · not reviewed
+    055 Cavalry lab · PR #202 · Draft · checks running · not reviewed
     064-2 Mirror bot lineup · PR #201 · Ready · checks pass · reviewed: merge
   Ready to start
     none
