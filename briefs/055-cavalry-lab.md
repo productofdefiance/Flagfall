@@ -34,6 +34,10 @@ Each setting sits in the rule set at a value that plays exactly as today.
 4. **Heavy Cavalry HP** (card `HC.hp`, today 25): 28, or 30 for version C+.
 5. **Charge's ride** (version D only). `game.chargeRideCost` (Stamina per hex ridden, today 1 × hexCost) = 0.5; `game.chargeMaxHexes` (hexes a ride may cover, today 3) = 4; new `game.chargeCountHexes` (hexes the multiplier counts, default = chargeMaxHexes) = 3, so the peak stays ×2.25. The turn's 4-hex movement cap still covers any step taken before the ride plus the hexes ridden. Command is spent as Stamina is. Tackle, Marks, set spears and Vault stop or cost a ride exactly as today. Worked numbers the tests must reproduce on open ground: full Stamina (4): ride 4 straight and strike a unit 5 hexes away; one step, then a 3-hex ride, strike 5 away at full multiplier; braced last turn (3 Stamina): ride 4 straight, strike 5 away; one step then ride 2, strike 4 away; one step then ride 4: refused (5 hexes of movement).
 
+6. **The short-squad warning** (added 24 Dec 2026, the Editor's yes, chat FF Main v4.11.00). With an odd number of riders a squad can stand half a UC under its cap with nothing that fits, and the Lineup screen says "You're 0.5 UC short. Tap Start match again to play short." every game. Warn only when at least one more unit the squad rule allows would still fit under the cap; otherwise the first tap starts the match (or Done, or Next). A squad with room for another unit warns as before. Same rule on the bot's lineup screen. Tests: 13v13 at 12.5 UC, no warning; 13v13 at 11.5 UC, warning; Cavalry only at 9v9 with 8.5 UC, no warning; a foot squad 1 UC short on v3.15, warning as before.
+
+**Locked while this brief is open: step 1.** Riders at 1.5 UC is law (the Editor, 24 Dec 2026; Game Laws 6.7 and 1.10). Whatever else the confirm run decides, the preset this pull request ships has it. Not locked: the default lineups in 2 (13v13's extra Heavy Ranged is to be looked at again), and steps 3 to 5.
+
 **Candidate presets** (each the newest preset plus the steps named; ids `v3.x-055A` and so on, marked as candidates on New game):
 
 | Version | Steps |
@@ -94,6 +98,9 @@ Play the leading version at 13v13 with the Cavalry-only squad against the comput
 - Anything a target needs that the lab could not measure.
 
 ---
+
+## Stage B as ordered (24 Dec 2026)
+The Editor chose three versions: C, D, and D with the Javelin left at ×2 (`set` `specials.javelin.mult` 2 on `v3.15-055D`), so the Javelin step is isolated. Job orders `cavlab-r1-confirm` (Reading 1 and 3, 1,008 games a line) and `cavlab-r2-confirm` (three of Reading 2's ten pairings, 1,000 games each), pushed to the build's branch by chat FF Main v4.11.00 on 24 Dec, about 10:27 am EST. **Push nothing to the build's branch until their results are committed there:** a push that touches `board/`, `sims/lab/`, `releases/` or `studies/queue/` cancels the run.
 
 ## Report
 *Filled in by Claude Code.*
