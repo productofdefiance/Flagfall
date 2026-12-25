@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Game version | YY if the Editor locks a version after the lab (it becomes the newest preset); none if he locks nothing (the pull request closes unmerged) |
+| Game version | YY (locked 25 Dec 2026: rule set v3.16) |
 | Chat name | FF Build 055 Cavalry Lab |
 | Lane | Lab (with Rules, Units and UI) |
 | Rule set | candidate presets on top of the newest preset on `main` when the build starts (v3.15, the Breakaway weave, once brief 060 merges); lab and hands-on only until the Editor locks one |
@@ -36,7 +36,7 @@ Each setting sits in the rule set at a value that plays exactly as today.
 
 6. **The short-squad warning** (added 24 Dec 2026, the Editor's yes, chat FF Main v4.11.00). With an odd number of riders a squad can stand half a UC under its cap with nothing that fits, and the Lineup screen says "You're 0.5 UC short. Tap Start match again to play short." every game. Warn only when at least one more unit the squad rule allows would still fit under the cap; otherwise the first tap starts the match (or Done, or Next). A squad with room for another unit warns as before. Same rule on the bot's lineup screen. Tests: 13v13 at 12.5 UC, no warning; 13v13 at 11.5 UC, warning; Cavalry only at 9v9 with 8.5 UC, no warning; a foot squad 1 UC short on v3.15, warning as before.
 
-**Locked while this brief is open: step 1.** Riders at 1.5 UC is law (the Editor, 24 Dec 2026; Game Laws 6.7 and 1.10). Whatever else the confirm run decides, the preset this pull request ships has it. Not locked: the default lineups in 2 (13v13's extra Heavy Ranged is to be looked at again), and steps 3 to 5.
+**Locked (the Editor, 24 and 25 Dec 2026):** step 1 (riders at 1.5 UC), step 4 at **28 HP**, step 5 (Charge's ride); step 6 is agreed. **Not taken: step 3; the Javelin stays at ×2.** See "What ships" near the end.
 
 **Candidate presets** (each the newest preset plus the steps named; ids `v3.x-055A` and so on, marked as candidates on New game):
 
@@ -101,6 +101,21 @@ Play the leading version at 13v13 with the Cavalry-only squad against the comput
 
 ## Stage B as ordered (24 Dec 2026)
 The Editor chose three versions: C, D, and D with the Javelin left at ×2 (`set` `specials.javelin.mult` 2 on `v3.15-055D`), so the Javelin step is isolated. Job orders `cavlab-r1-confirm` (Reading 1 and 3, 1,008 games a line) and `cavlab-r2-confirm` (three of Reading 2's ten pairings, 1,000 games each), pushed to the build's branch by chat FF Main v4.11.00 on 24 Dec, about 10:27 am EST. **Push nothing to the build's branch until their results are committed there:** a push that touches `board/`, `sims/lab/`, `releases/` or `studies/queue/` cancels the run.
+
+## What ships (the Editor's lock, 25 Dec 2026, chat FF Main v4.11.00)
+Stage B is read and closed; the hands-on is done (six games on `v3.15-055D`). Finish the build in this pull request.
+
+1. **New preset `v3.16`**, last in `PRESETS`: v3.15 plus candidate D's settings, with the Javelin left at ×2. That is `riderUC` 1.5, Heavy Cavalry 28 HP, `chargeRideCost` 0.5, `chargeMaxHexes` 4, `chargeCountHexes` 3. Not a candidate: no "candidate" in its name or note. v3.15 and older stay untouched.
+2. **Default lineups** as in What to build, 2: 9v9 gains a Light Melee, 13v13 a second Heavy Ranged. The 13v13 unit is still open: see 6.
+3. **The candidates** (`v3.15-055A` to `D`) leave the Rules list for new games. Their old watch links, saved matches and lab orders must still open and replay by id.
+4. **The short-squad warning** (What to build, 6), on every rule set.
+5. **Texts:** the ability cards, the key and anything else that states Charge's ride or cost, a rider's UC or Heavy Cavalry's HP reads it from the rule set, right on both v3.15 and v3.16. Check primer text too (it should need nothing).
+6. **One lab order, queued last,** once nothing more will be pushed to `board/`: which foot unit fills the 13v13 squad's extra slot. Reading 1 on v3.16 at 13v13, 1,000 games a line, same seeds, three lines: the extra unit as Heavy Ranged, Light Ranged, Light Anti-Cavalry. The riders' side was 60% (target 45 to 55%). Put the table on an `ASK` with your recommendation; the default lineup is settled **before** the merge, because a merged preset can't change.
+7. **Merge files:** `releases/055.json` (bump YY, rules `v3.16`, brain null, ui null unless the screens' version moved) and `changelog/055.md`. Close the flags this settles.
+
+**Tests to add:** v3.16 differs from v3.15 only by the settings in 1 and the lineups; a Javelin on v3.16 does what it does on v3.15; D's worked numbers (What to build, 5) hold on v3.16; a candidate's old link still replays; the two warning cases in What to build, 6. The newest-preset tripwire test moves to v3.16.
+
+**First step: sync.** The branch is behind `main`, and its `checks` run fails on "version check and replay hashes", probably for that reason (not proven). If it still fails after the sync, find the cause.
 
 ## Report
 *Filled in by Claude Code.*
