@@ -150,7 +150,13 @@ Nothing to play. The design chat runs the report and the exam on its private rec
   - `tools/run-tests.js` looks in `sims/moments/` too, or the new tests would never run.
   - `watch.js` refuses `brain17:model.unit=9` (it takes `brain17:unit=9`), and it is a game-key file, so the core reads the written-out form itself. Both forms work in the exam; a watch link still takes only the short one.
   - The README's `data/` line also named the removed summary, so it is corrected.
-- **Checks run and results (paste regression hashes):** in progress.
+- **Checks run and results (paste regression hashes):**
+  - No file in `board/` changed: the folder's git id is `0296b80038b7` on `main` and here, so every preset and brain plays the same games. The other game-key files are untouched too.
+  - GitHub's checks passed on the build commit, the six replay-hash parts included. **The hash lines aren't pasted here:** this session's network can't download them; they are in the summary of that run (Actions run 51835419143). With identical files they can't differ.
+  - Run in this session: the whole quick set (96 test files, 0 failed, the two new ones included), `self_test.js` (35 checks, 0 failures), `board_check.js 10` (11 games, 0 different).
+  - `record.js` gives the same row as before for all 72 bank matches (`measures.js` from `main` against this build).
+  - The two new tests take about 40 seconds together.
+  - Skipped: the full 400 + 400 double-knockout count (`test_v32.js`; its quick version passed), because no rule or brain changed.
 - **Baseline table (rule changes only):** n/a.
 - **Bot minimum (met / not met, with numbers):** n/a: no brain changes.
 - **Primer (lessons added or changed, or none):** none.
@@ -160,4 +166,4 @@ Nothing to play. The design chat runs the report and the exam on its private rec
   - The exam judges one side-turn. `idle` and `lone_holder` items failed on every seed for every brain tried, so those 8 items separate nothing yet.
   - Tested on computer-only matches only, as the brief says. The design chat's run on its private records is the first on a human's.
 - **Flags closed / opened:** none closed. Opened F065-1 to F065-4 (`flags/065.md`): three checks as defined are too noisy or miss a case, and `luck` can't be examined.
-- **Pull request:** to come.
+- **Pull request:** #208, https://github.com/productofdefiance/Flagfall/pull/208
