@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25T18:57:30.028Z",
- "board": "STATUS · updated 25 Dec 2026, 1:57 pm ET\n\nNEEDS YOU · 2\n  1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201\n  2. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick features (opened 20 Dec) and FF Games v4.10.00 - One-type…\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.11.00 · Build 53 · Rules v3.15 · Brain 17\n  Building: 055 → YY · would be v4.12.00 if merged next; 064-2 → ZZ · would be v4.11.01 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (24 Dec, 8:45 pm ET)\n  Queue: 10 jobs waiting, oldest 0 min · lab using 1 of 20\n  nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 24 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    055 Cavalry lab · PR #202 · Draft · checks fail · not reviewed\n    064-2 Mirror bot lineup · PR #201 · Ready · checks pass · reviewed: merge\n  Ready to start\n    065 Match moments\n  Waiting\n    none\n  Merged (last 3)\n    063 File versions · 21 Dec\n    064 Quick features · v4.11.00 · 21 Dec\n    062 Replay hash parts · v4.10.01 · 21 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec stale?\n    FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec stale?\n    FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?\n    FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec\n    FF Games v4.11.00 - · game analysis: random squads at 13v13 · opened 24 Dec\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF UI v4.11.00 - Reload badge · a badge for Heavy Ranged that cannot attack next turn · opened 25 Dec\n  Closed (last 5)\n    FF Levy v4.11.00 · closed 25 Dec · squad rules designed with the Editor (directions, nothing locked); next a UI…\n    FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…\n    FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…\n    FF Cavalry v4.06.01 · closed 18 Dec · Breakaway weave locked (Game Laws 6.17) and its look approved (Approved UI…\n    FF Main v4.06.00 - v4.06.01 · closed 18 Dec · hit lists; base unit names locked (Game Laws 1.3); brief 059 written; Breakaway…\n",
+ "updated": "2026-12-25T19:20:03.991Z",
+ "board": "STATUS · updated 25 Dec 2026, 2:20 pm ET\n\nNEEDS YOU · 6\n  1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201\n  2. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4\n  3. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3\n  4. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2\n  5. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1\n  6. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick…\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.11.00 · Build 53 · Rules v3.15 · Brain 17\n  Building: 055 → YY · would be v4.12.00 if merged next; 064-2 → ZZ · would be v4.11.01 if merged next; 065 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (24 Dec, 8:45 pm ET)\n  Queue: 12 jobs waiting, oldest 22 min · lab using 11 of 20\n  nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 24 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n  ! F065-4 · ASK · 25 Dec · luck can't be in the exam. It flags dice…\n  ! F065-3 · ASK · 25 Dec · missed_kill can't see a fair swap. 104…\n  ! F065-2 · ASK · 25 Dec · wounded_reach calls a hex safe without its…\n  ! F065-1 · ASK · 25 Dec · warm_reach is too noisy to read. 1,330…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    055 Cavalry lab · PR #202 · Draft · checks fail · not reviewed\n    064-2 Mirror bot lineup · PR #201 · Ready · checks pass · reviewed: merge\n    065 Match moments · PR #208 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    063 File versions · 21 Dec\n    064 Quick features · v4.11.00 · 21 Dec\n    062 Replay hash parts · v4.10.01 · 21 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec stale?\n    FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec stale?\n    FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?\n    FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec\n    FF Games v4.11.00 - · game analysis: random squads at 13v13 · opened 24 Dec\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF UI v4.11.00 - Reload badge · a badge for Heavy Ranged that cannot attack next turn · opened 25 Dec\n  Closed (last 5)\n    FF Levy v4.11.00 · closed 25 Dec · squad rules designed with the Editor (directions, nothing locked); next a UI…\n(cut to fit: the rest is on the status page)\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 2",
+   "title": "NEEDS YOU · 6",
    "lines": [
     {
      "text": "1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201",
@@ -11,7 +11,27 @@
      "mark": "ask"
     },
     {
-     "text": "2. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick features (opened 20 Dec) and FF Games v4.10.00 - One-type…",
+     "text": "2. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "3. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "4. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "5. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "6. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick…",
      "indent": 1,
      "mark": "ask"
     },
@@ -31,7 +51,7 @@
      "mark": null
     },
     {
-     "text": "Building: 055 → YY · would be v4.12.00 if merged next; 064-2 → ZZ · would be v4.11.01 if merged next",
+     "text": "Building: 055 → YY · would be v4.12.00 if merged next; 064-2 → ZZ · would be v4.11.01 if merged next; 065 → none · no version",
      "indent": 1,
      "mark": null
     }
@@ -46,7 +66,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 10 jobs waiting, oldest 0 min · lab using 1 of 20",
+     "text": "Queue: 12 jobs waiting, oldest 22 min · lab using 11 of 20",
      "indent": 1,
      "mark": null
     },
@@ -86,27 +106,47 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "  F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…",
+     "text": "! F065-4 · ASK · 25 Dec · luck can't be in the exam. It flags dice…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F065-3 · ASK · 25 Dec · missed_kill can't see a fair swap. 104…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F065-2 · ASK · 25 Dec · wounded_reach calls a hex safe without its…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F065-1 · ASK · 25 Dec · warm_reach is too noisy to read. 1,330…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "  F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…",
+     "text": "  F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…",
+     "text": "  F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…",
+     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…",
      "indent": 1,
      "mark": null
     }
@@ -131,12 +171,17 @@
      "mark": null
     },
     {
+     "text": "065 Match moments · PR #208 · Draft · checks running · not reviewed",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "Ready to start",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "065 Match moments",
+     "text": "none",
      "indent": 2,
      "mark": null
     },
@@ -285,7 +330,7 @@
   }
  },
  "schema": 2,
- "updatedText": "25 Dec 2026, 1:57 pm ET",
+ "updatedText": "25 Dec 2026, 2:20 pm ET",
  "main": {
   "game": "v4.11.00",
   "build": 53,
@@ -299,11 +344,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 10 jobs waiting, oldest 0 min · lab using 1 of 20",
-  "mark": null,
-  "jobsWaiting": 10,
-  "oldestWaitMin": 0,
-  "labUsing": 1
+  "text": "Queue: 12 jobs waiting, oldest 22 min · lab using 11 of 20",
+  "mark": "running",
+  "jobsWaiting": 12,
+  "oldestWaitMin": 22,
+  "labUsing": 11
  },
  "nightly": {
   "state": "pass",
@@ -345,17 +390,26 @@
     "size": "ZZ",
     "play": "https://productofdefiance.github.io/Flagfall/pr/201/",
     "inNeeds": true
-   }
-  ],
-  "waiting": [
+   },
    {
     "brief": "065",
     "name": "Match moments",
+    "pr": 208,
+    "draft": true,
+    "checks": "running",
+    "review": null,
+    "sync": null,
+    "release": null,
+    "state": "running",
+    "version": null,
+    "next": null,
     "waitsOn": null,
-    "ready": true,
-    "stated": true
+    "size": "none",
+    "play": "https://productofdefiance.github.io/Flagfall/pr/208/",
+    "inNeeds": false
    }
   ],
+  "waiting": [],
   "merged": [
    {
     "brief": "063",
@@ -396,6 +450,38 @@
  "resultsMore": 0,
  "flags": [
   {
+   "name": "F065-4",
+   "status": "ASK",
+   "date": "2026-12-25",
+   "issue": "luck can't be in the exam. It flags dice, not a decision, so a brain can't pass or fail it. Built that way: the exam refuses a luck item with that reason, and the public bank has none. Recommendation: keep it so.",
+   "issueFull": "luck can't be in the exam. It flags dice, not a decision, so a brain can't pass or fail it. Built that way: the exam refuses a luck item with that reason, and the public bank has none. Recommendation: keep it so.",
+   "next": ""
+  },
+  {
+   "name": "F065-3",
+   "status": "ASK",
+   "date": "2026-12-25",
+   "issue": "missed_kill can't see a fair swap. 104 moments, 81 of them certain. The commonest sensible ones: the unit removed someone else that turn, or it is the holder and stayed on its flag. In a random 20, I found 10 worth a person's time, and most of the other 10 were one of those two. The bank's script…",
+   "issueFull": "missed_kill can't see a fair swap. 104 moments, 81 of them certain. The commonest sensible ones: the unit removed someone else that turn, or it is the holder and stayed on its flag. In a random 20, I found 10 worth a person's time, and most of the other 10 were one of those two. The bank's script already leaves such certain items out. Recommendation: version 2 marks the two cases (\"removed another unit\", \"holder\") in the moment and counts them apart, rather than dropping them.",
+   "next": ""
+  },
+  {
+   "name": "F065-2",
+   "status": "ASK",
+   "date": "2026-12-25",
+   "issue": "wounded_reach calls a hex safe without its price. 430 moments, and in 407 the unit had already moved or acted elsewhere: taking the \"safe\" hex meant giving that up. Only 17 say \"still open\" (the unit could have gone there after everything else it did). It also flags a holder for not leaving its…",
+   "issueFull": "wounded_reach calls a hex safe without its price. 430 moments, and in 407 the unit had already moved or acted elsewhere: taking the \"safe\" hex meant giving that up. Only 17 say \"still open\" (the unit could have gone there after everything else it did). It also flags a holder for not leaving its flag (5), and units at full health (39). In a random 20, I found 4 worth a person's time. Recommendation: version 2 leaves out the holder and lists only the \"still open\" ones, with the rest behind an option.",
+   "next": ""
+  },
+  {
+   "name": "F065-1",
+   "status": "ASK",
+   "date": "2026-12-25",
+   "issue": "warm_reach is too noisy to read. 1,330 moments, 18 a match, more than the other five checks together. 1,066 are units that stayed where they were, and in 930 of the 1,330 (70%) nothing touched the unit next turn. On turns 2 to 4 most of both squads stand in some warm special's reach, with nowhere…",
+   "issueFull": "warm_reach is too noisy to read. 1,330 moments, 18 a match, more than the other five checks together. 1,066 are units that stayed where they were, and in 930 of the 1,330 (70%) nothing touched the unit next turn. On turns 2 to 4 most of both squads stand in some warm special's reach, with nowhere better to go. In a random 20, I found 4 worth a person's time. Recommendation: version 2 flags a unit only when the special could remove it (on an average roll) and it had a legal move out of that reach. The present count stays available in the lab's specialsafety.",
+   "next": ""
+  },
+  {
    "name": "F060-5",
    "status": "OPEN",
    "date": "2026-12-20",
@@ -426,14 +512,6 @@
    "issue": "How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3, applied to all lessons to come (chapters 2 and 3 included): (1) nothing written on the field, no \"Dummy\" or \"Go here\" (this overrides the v12 drawings); (2) no class names until a lesson has taught classes: \"your…",
    "issueFull": "How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3, applied to all lessons to come (chapters 2 and 3 included): (1) nothing written on the field, no \"Dummy\" or \"Go here\" (this overrides the v12 drawings); (2) no class names until a lesson has taught classes: \"your unit\", \"your other unit\", \"the opponent's unit\"; (3) the card's title is the goal in plain words, its line says how, the simplest way first (at most one more), with at most one rule and no jargon not yet met; (4) every done sheet is titled \"Lesson complete\", its line says what the player did and the rule shown; (5) a missed line says what happened and what to do, reacting to what the player did when it can; (6) lessons stack: each set-up makes the player use earlier lessons (move to attack, move to support); (7) the game's own words: a unit at 0 HP is \"removed\" (the match log's word), never \"knocked out\" (KO is a match result). Written at the top of board/primer/lessons.js. (8) The Editor, 14 Dec (chat FF UI v4.01.01 - Primer), confirming (1) to (7) and naming their point: the card's goal and instructions bring in one new concept at a time, so a new player is never overwhelmed. Next step: the design chat carries these into the chapter 2 and 3 briefs and the Game Laws' primer section.",
    "next": "Built for lessons 1 to 3 in this pull request."
-  },
-  {
-   "name": "F40",
-   "status": "TEST",
-   "date": "20 Nov",
-   "issue": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it…",
-   "issueFull": "Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before the bot fix, 0 after. Its second hit needs an enemy directly behind its target, which almost never happens; without one, Skewer is exactly a normal hit (no dice), so the bot rightly attacks normally and lets it lapse. A stricter line-up check still gave 0 in 60 local 7v7 games",
-   "next": "Has a home, no answer needed now (the Editor, 20 Nov): decide after Cavalry (brief 012), when Anti-Cavalry has its real targets. Count Skewer firings in brief 012's runs, then choose. Code's options: Not a bot problem. Recommended: in a later preset, give Skewer a reason to fire alone: for example ×1.5 on the first hit (as Bullseye), or a second hit on any enemy next to the first target, not only one directly behind. The Editor picks"
   }
  ],
  "chats": {
@@ -21448,7 +21526,7 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 2,
+  "count": 6,
   "rows": [
    {
     "kind": "merge",
@@ -21460,6 +21538,50 @@
      "href": "https://github.com/productofdefiance/Flagfall/pull/201"
     },
     "pr": 201
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F065-4 · 25 Dec",
+    "body": "luck can't be in the exam.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4"
+    },
+    "flag": "F065-4"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F065-3 · 25 Dec",
+    "body": "missed_kill can't see a fair swap.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3"
+    },
+    "flag": "F065-3"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F065-2 · 25 Dec",
+    "body": "wounded_reach calls a hex safe without its price.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2"
+    },
+    "flag": "F065-2"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F065-1 · 25 Dec",
+    "body": "warm_reach is too noisy to read.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1"
+    },
+    "flag": "F065-1"
    },
    {
     "kind": "stale",
@@ -21631,10 +21753,10 @@
  "openFlagsCount": 5,
  "openFlagsMore": 0,
  "tiles": {
-  "building": 2,
-  "flagsAsk": 0,
-  "flagsNewest": null,
+  "building": 3,
+  "flagsAsk": 4,
+  "flagsNewest": "F065-4",
   "flagsMoreAsk": 0,
-  "flagsMoreOpen": 0
+  "flagsMoreOpen": 1
  }
 }
