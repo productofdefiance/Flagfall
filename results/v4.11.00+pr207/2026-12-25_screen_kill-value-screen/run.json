@@ -1,0 +1,157 @@
+{
+ "id": "2026-12-25_screen_kill-value-screen",
+ "kind": "screen",
+ "version": "v4.11.00+pr207",
+ "build": null,
+ "commit": "5d07963671bccc9133133084993eca1cfe18e7fd",
+ "brief": null,
+ "question": "Does Brain 17 play better when it values removing a unit more? The kill value (model.unit, 6 today, for the units it removes and the units it may lose) at 8, 10 and 12, each against the unchanged Brain 17 on v3.15, in all four formats: 400 games a line (200 per side), the same deals for every value within a format. Reads: share of decisive games won by the changed brain, turn-limit share, and how the games end. A screen: one standard error is about 2.5 points, so it finds only a move of about 5 points or more; a promising value goes to a confirm at 1,000 or more games a side, on v3.16 at 9v9 and 13v13 once brief 055 has merged. No default changes from this.",
+ "tags": [
+  "brain17",
+  "v3.15",
+  "settings",
+  "kill-value",
+  "screen"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-25T18:57:27.000Z",
+ "finished": "2026-12-25T19:48:51.173Z",
+ "games": 4800,
+ "seed_from": "tests/rng.js lab:kill-value-screen:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "unit8-5v5",
+    "a": "brain17:unit=8",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "kill-value-5v5"
+   },
+   {
+    "name": "unit10-5v5",
+    "a": "brain17:unit=10",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "kill-value-5v5"
+   },
+   {
+    "name": "unit12-5v5",
+    "a": "brain17:unit=12",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "kill-value-5v5"
+   },
+   {
+    "name": "unit8-7v7",
+    "a": "brain17:unit=8",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "kill-value-7v7"
+   },
+   {
+    "name": "unit10-7v7",
+    "a": "brain17:unit=10",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "kill-value-7v7"
+   },
+   {
+    "name": "unit12-7v7",
+    "a": "brain17:unit=12",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "kill-value-7v7"
+   },
+   {
+    "name": "unit8-9v9",
+    "a": "brain17:unit=8",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "kill-value-9v9"
+   },
+   {
+    "name": "unit10-9v9",
+    "a": "brain17:unit=10",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "kill-value-9v9"
+   },
+   {
+    "name": "unit12-9v9",
+    "a": "brain17:unit=12",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "kill-value-9v9"
+   },
+   {
+    "name": "unit8-13v13",
+    "a": "brain17:unit=8",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "kill-value-13v13"
+   },
+   {
+    "name": "unit10-13v13",
+    "a": "brain17:unit=10",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "kill-value-13v13"
+   },
+   {
+    "name": "unit12-13v13",
+    "a": "brain17:unit=12",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "kill-value-13v13"
+   }
+  ],
+  "measures": [
+   "play",
+   "specials",
+   "clock"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 37.3% (unit8-5v5) to 56.3% (unit8-9v9)."
+}
