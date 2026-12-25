@@ -75,13 +75,23 @@ The dot's size in pixels at the whole-field zoom in each format, with one line o
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
+- **What's in:** Items 1 to 7, as written. Screenshots at 393 × 665 in `briefs/img/066/build/` (1 to 4 the pictured states, 5 both zooms at 5v5 and 13v13, 6 the desktop), made by `sims/shots_066.js`; positions are made up.
+- **Dot size at the whole-field zoom** (393 × 665; the red alone / with its white edge, in CSS pixels):
+
+  | Format | Dot | Token |
+  |---|---|---|
+  | 5v5 | 5.8 / 8.5 | 16.6 |
+  | 7v7 | 5.2 / 7.6 | 14.9 |
+  | 9v9 | 4.3 / 6.2 | 12.2 |
+  | 13v13 | 3.9 / 5.7 | 11.2 |
+
+  At 13v13 it still reads, but only just: clear on North's green tokens, weaker on South's red ones, where the white edge does most of the work.
+- **Anything beyond the brief, and why:** (1) The dot rides and fades with its token while an action plays; drawn above everything, it would otherwise wait at the end hex while the unit walks there. (2) On desktop the bar's words sit on two short lines ("Can't attack / next turn"): on one line they pushed "Heavy Ranged 4" onto two. The phone keeps one line.
+- **Checks run and results (paste regression hashes):** `test_reloaddot.js` 44/44 here; 28 of its 44 fail on main's board. `test_ui.js` 128/128. Every other board browser test passes: bankevade_ui, botworker, fxboard, gamestart, hexsize, hotseat, keepscroll, phone, primerboard, quickfeatures, rematch, scoreboard, spflow, turnview, weave_ui; also `board_check.js 10` (11 games, 0 different), the version, route, fx, tripwire, primer, tools and workflow tests. Replay: the board's game files (`engine.js`, `bot.js`, `brain.js`, `data.js`, `fields.js`, `watch.js`, `tests/rng.js`) are byte-identical to main's. A session run of `regress_engine.js <board> 1` on both boards, stopped early: all 42 lines both printed are identical, e.g. `v1 b85352ff37212a41 {"turn limit, more pull damage":1,"TKO":1}`, `v3.14 13v13 brain13 6a728bed2b2395bf {"KO":3}`. GitHub's checks compare the full set. Skipped here: the other rules tests and the brains, slow and invariants jobs, since no rule or bot file changed; GitHub's checks run them.
 - **Baseline table (rule changes only):** n/a
 - **Bot minimum (met / not met, with numbers):** n/a
 - **Primer (lessons added or changed, or none):** none
 - **Settings review (brain builds only):** n/a
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+- **Known gaps:** the 13v13 whole-field dot on South's tokens, above.
+- **Flags closed / opened:** none.
+- **Pull request:** @PR@, branch `claude/determined-darwin-my3af8`.
