@@ -262,16 +262,15 @@
      switch, `breakawayWeave`: Breakaway may tap any enemy not on a flag hex, of any type. Each enemy tapped before the strike
      is hit on the way, ridden over (Vault, as a move) or from the side (from an empty hex of the path next to it), each hit
      from its own hex and never from the landing. No unit hit on the way reacts (no parry, Trample or Pursuit against the
-     rider during the ride). Every number stays (at most 3 enemies, a normal hit each). It is the newest preset (the
-     new-game default). */
+     rider during the ride). Every number stays (at most 3 enemies, a normal hit each). */
   const V315 = JSON.parse(JSON.stringify(V314));
   V315.id = "v3.15"; V315.name = "v3.15 (2026-12-18)";
   V315.note = "v3.14 with the Breakaway weave (6.17): Light Cavalry's Breakaway hits every enemy it passes, of any type, riding over it or from the side, then strikes a last one. Each hit on the way comes from its own hex; none of them reacts.";
   V315.switches.breakawayWeave = true;
-  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312, V313, V314, V315];
 
   /* Brief 055 (Cavalry lab): candidate rule sets, for the lab and the Editor's hands-on only. Not presets: they are kept
-     out of PRESETS, so the newest preset (the new-game default) stays v3.15 until the Editor locks one. Each is v3.15 plus
+     out of PRESETS (D, with the Javelin left at x2, became v3.16). Since the lock they are off the Rules lists for new
+     games, but their watch links, saved matches and lab orders still open and replay by id. Each is v3.15 plus
      the steps its letter names; every setting sits in the rule set (none of them is read on a preset without it, so
      every preset plays as before):
        game.riderUC          a mounted unit's unit cap (UC) instead of its card's count (Game Laws 1.10); 1.5 here
@@ -306,6 +305,21 @@
     Object.assign(r.game, { chargeRideCost: 0.5, chargeMaxHexes: 4, chargeCountHexes: 3 });
   });
   const CANDIDATES = [C055A, C055B, C055C, C055Cp, C055D];
+
+  /* Rule set v3.16 (Brief 055, the Editor's lock 25 Dec 2026, Game Laws 1.10, 6.16): v3.15 plus candidate D's settings with
+     the Javelin left at x2. A rider counts 1.5 UC (game.riderUC); Heavy Cavalry 28 HP; Charge's ride costs half a move's
+     Stamina and Command a hex (game.chargeRideCost 0.5), rides up to 4 hexes (game.chargeMaxHexes) and its multiplier counts
+     3 of them (game.chargeCountHexes), so the peak stays x2.25. The default 9v9 lineup gains a Light Melee and the 13v13
+     one a second Heavy Ranged (each lost 1 UC when its two riders dropped to 1.5). It is the newest preset (the new-game
+     default). */
+  const V316 = JSON.parse(JSON.stringify(V315));
+  V316.id = "v3.16"; V316.name = "v3.16 (2026-12-25)";
+  V316.note = "v3.15 with riders worth 1.5 UC each (1.10), Heavy Cavalry 28 HP and a cheaper, longer Charge (6.16): it rides up to 4 hexes at half a move's Stamina and Command a hex, its bonus counting up to 3 hexes. The default 9v9 squad gains a Light Melee and the 13v13 squad a second Heavy Ranged.";
+  V316.game.riderUC = 1.5;
+  V316.cards.HC.hp = 28;
+  Object.assign(V316.game, { chargeRideCost: 0.5, chargeMaxHexes: 4, chargeCountHexes: 3 });
+  V316.lineups = { 9: V315.lineups[9].concat(["LM"]), 13: V315.lineups[13].concat(["HR"]) };
+  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312, V313, V314, V315, V316];
 
   const TRAITS = { tackle: "Tackle", reach: "Reach", ignoreArmor: "Ignores Armor", vault: "Vault", none: "None" };
   const BRACES = { parry: "Parry", dodgeDouble: "Dodge doubles", spike: "Set spear", zone: "Projects Zone of Control", fullStamina: "Full Stamina next turn", noSupport: "No Support against it", trample: "Trample", pursuit: "Pursuit", none: "None" };

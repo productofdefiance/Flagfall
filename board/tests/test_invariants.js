@@ -60,12 +60,17 @@ if (Object.values(rs.cards).some((c) => c.mounted)) {
   const SQ = require("../squad.js");
   const L9 = [rs.lineups[9], ["HC", "HC", "LC", "HM", "HA", "HR"], ["HC", "HC", "LC", "LC", "HA"], ["HM", "LM", "LM", "HR", "LR", "HA", "LA", "HC"]];
   const L13 = [rs.lineups[13], ["HC", "HC", "LC", "LC", "HM", "HM", "HA", "HR", "LR"], ["HC", "HC", "HC", "LC", "LC", "LC", "LA"]];
+  // Brief 055: with riders at 1.5 UC (game.riderUC) these leave room; top each up with Heavy Melee while a unit fits.
+  // On a rule set with 2-UC riders every lineup is already full and stays exactly as it was.
+  const topUp = (L, size) => { const out = L.slice(); while (SQ.checkLineup(rs, size, mk(out), "open").room) out.push("HM"); return out; };
+  for (let i = 0; i < L9.length; i++) L9[i] = topUp(L9[i], 9);
+  for (let i = 0; i < L13.length; i++) L13[i] = topUp(L13[i], 13);
   const brains = [DEFAULT_BRAINS.brain11, DEFAULT_BRAINS.kitB, DEFAULT_BRAINS.standard, DEFAULT_BRAINS.brain8].filter(Boolean);
   for (const size of [9, 13]) {
     const n = Math.max(size === 9 ? 4 : 2, Math.floor(games / (size === 9 ? 3 : 4))), pool = size === 9 ? L9 : L13;
     for (let g = 0; g < n; g++) {
       const lnN = mk(pool[g % pool.length]), lnS = mk(pool[(g + 1) % pool.length]);
-      for (const ln of [lnN, lnS]) { const c = SQ.checkLineup(rs, size, ln, "open"); if (c.status !== "ok") bad(`${size}v${size} ${g}`, "test lineup not legal: " + c.reason); }
+      for (const ln of [lnN, lnS]) { const c = SQ.checkLineup(rs, size, ln, "open"); if (!(c.status === "ok" || (c.status === "short" && !c.room))) bad(`${size}v${size} ${g}`, "test lineup not legal and full: " + (c.reason || c.used + " UC")); }
       const first = g % 2 ? "S" : "N", Bn = brains[g % brains.length], Bs = brains[(g + (g % 2)) % brains.length];
       const B = { N: Bn, S: g % 3 === 0 ? DEFAULT_BRAINS.brain11 || Bs : Bs };
       const st = E.newMatch(rs, { first, size, lineups: { N: lnN, S: lnS } }), G = E.fieldOf(st), tag = `${size}v${size} game ${g}`;

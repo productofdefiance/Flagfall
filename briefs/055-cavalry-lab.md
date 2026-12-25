@@ -118,10 +118,284 @@ Stage B is read and closed; the hands-on is done (six games on `v3.15-055D`). Fi
 **First step: sync.** The branch is behind `main`, and its `checks` run fails on "version check and replay hashes", probably for that reason (not proven). If it still fails after the sync, find the cause.
 
 ## Report
-*Filled in by Claude Code. Branch `claude/eager-ramanujan-x08c43`, started from `brief/055-cavalry-lab` with `main` merged in (051, 060 and 062 merged). Draft until the Editor locks a version.*
+*Filled in by Claude Code. Branch `claude/eager-ramanujan-x08c43`, started from `brief/055-cavalry-lab` with `main` merged in (051, 060 and 062 merged). The Editor locked v3.16 on 25 Dec; the sections below the lock are the lab build of 21 Dec, kept as the record. Draft until the Editor answers F055-4 (the 13v13 extra slot).*
+
+### The lock (25 Dec 2026): what ships
+- **Sync:** `main` and `brief/055-cavalry-lab` (6bc265d) merged in; the brief's conflict was only this Report's place (the brief's "Report back" heading is back above it).
+- **Why "version check and replay hashes" failed:** not the branch being behind. The lab's results commits on this branch (21 to 25 Dec) rewrote `results/INDEX.md` and `results/index.csv`, which a build may not commit (the log: "FAIL: results/INDEX.md changed"). The replay hashes in that job are report-only and were fine. Fixed by putting main's copies back (`git checkout origin/main -- results/INDEX.md results/index.csv`); the check now passes locally (`check-release.js`: "OK: releases/055.json (bump YY)"). The lab will rewrite them again with the next results commit: put them back at the final sync before merge.
+- **v3.16** (`data.js`, last in `PRESETS`, the new-game default): v3.15 plus `game.riderUC` 1.5, `cards.HC.hp` 28, `game.chargeRideCost` 0.5, `game.chargeMaxHexes` 4, `game.chargeCountHexes` 3, the Javelin left at ×2, and the lineups 9v9 + Light Melee, 13v13 + Heavy Ranged (pending F055-4). A test lists every field that differs from v3.15: exactly those, plus its id, name and note. Not a candidate (no flag, no word). v3.15 and older untouched.
+- **v3.16 plays Stage B's "D with the Javelin at ×2" game for game:** on the same deals, two 13v13 Reading 1 games give the same move fingerprints (`c7630b90:242`, `a7e37bea:242`) on both, so Stage B's djav2 lines are v3.16's numbers.
+- **The candidates** stay in `CANDIDATES` with their `candidate` flag; New game's Rule set list and the rule-set editor's list leave them out by that flag, and a set-up kept from a game on one plays the newest preset. The board, the watch link reader, the match log and the lab still find them by id, so old links, saved matches and lab orders open and replay: candidate D's link `?watch=CAVL-AB55-0D01&rules=v3.15-055D&format=s9…` plays `1054c0a8:153` on this build and on the code Stage B played (pinned in `test_cavlab.js`).
+- **The short-squad warning** (`squad.js` `check` gains `room`: one more unit the squad rule allows still fits, the Lineup + button's own test; `app/lineup.js` warns only with `room`). Every rule set, both Lineup screens (yours and the bot's: one function). The check's status and every other caller are unchanged.
+- **Texts:** the Charge line, the unit card's UC and Heavy Cavalry's HP already read the rule set (21 Dec build); right on both v3.15 and v3.16 (tested). The field key's Charge note names no numbers. The primer has no Cavalry text and needed nothing.
+- **Merge files:** `releases/055.json` now names `rules: "v3.16"` (bump YY, brain and ui null: no screen version moved); `changelog/055.md` rewritten for what ships.
+- **Tests:** `test_cavlab.js` (now 133 checks) adds §7 (v3.16 against v3.15 field by field, the Javelin on v3.16 = v3.15's 11, the Charge line, the 1.5 UC card, the candidate link replay) and §8 (the four warning cases, plus two); §5 and §6 (D's worked numbers, Command, Mark, spear, tackle, Vault, the bot's reach readings) run on both candidate D and v3.16. New `test_cavlab_ui.js` (browser): no candidate on either Rules list; 13v13 at 12.5 UC starts on the first tap; at 11.5 UC it warns "You're 1.5 UC short.". The tripwire `test_current.js` moves to v3.16. `test_format_size.js` §3 built its "2-UC riders" from the newest preset, whose `riderUC` now overrides them: it drops `riderUC` from its own copy (the test meant 2-UC cards). Three more old tests run on every preset with riders, now v3.16 too, and assumed 2-UC riders: `test_groundwork.js` (its over-cap lineup is 10 UC at 1.5, so it gained two Heavy Melee; "full" now also means "short with no unit that fits"), `test_invariants.js` (its fixed 9v9 and 13v13 lineups are topped up with Heavy Melee while a unit fits; on 2-UC rule sets they are already full and stay as they were; 30 games on v3.16: 0 problems, 0 bot errors), `test_phone.js` (on v3.16 the test position's Charge also reaches the Heavy Anti-Cavalry from F13, so two targets: the test arms it with the big special, as its Breakaway steps already do; the board behaves as designed).
+- **Checks run (session):** the quick level of the rules, board and invariants jobs (80 tests): 77 passed first time; the three above failed on their 2-UC assumptions and pass after the fixes (rerun one by one). `check-release.js` passes. The brains and slow jobs and the replay hashes run on GitHub with this push; the 2,000-game release run follows (new rules).
+- **The 13v13 extra slot (What ships 6):** job order `cavlab-r1-slot13`, Reading 1 on v3.16 at 13v13, three lines (the extra unit on both sides as Heavy Ranged, Light Ranged, Light Anti-Cavalry), 1,008 games a line in six blocks of 168 by the foot side's third unit, on Stage B's deals (so the Heavy Ranged line repeats Stage B's 60.4%, a check of the whole run). Queued last, with this push. Result and recommendation: F055-4.
+- **Half a UC short is now common:** Random and the bot's fills on v3.16 often leave a squad 0.5 UC under its cap (an odd number of riders and nothing that fits). Legal under 2.2, and the warning no longer fires for it; noted, not flagged.
+- **Known gap the extra slot doesn't touch:** at 9v9, v3.16's riders' side wins 40.2% ± 1.6% of decisive games (target 45 to 55%). The Editor's lock stands; noted only so it isn't lost.
+
+### Stage A and Stage B tables
+Riders' side shares count tiebreak wins inside "decisive" and list them apart; SE is one standard error.
+
+<details><summary>Stage A (screens, 21 Dec: about 200 games a line)</summary>
+
+## Reading 1: a rider against 1.5 foot units (the riders' side, brain A)
+
+- 9v9, version 0: 46.3% ± 3.5% of 205 decisive · overall 47.9% ± 3.4% · 95 KO/TKO, 8 tiebreak wins, 1 draws, 2 tiebreak losses, 110 losses (216 games)
+- 9v9, version A: 36.4% ± 3.4% of 198 decisive · overall 37.7% ± 3.3% · 72 KO/TKO, 7 tiebreak wins, 5 draws, 6 tiebreak losses, 126 losses (216 games)
+- 9v9, version B: 32.7% ± 3.3% of 202 decisive · overall 35.9% ± 3.3% · 66 KO/TKO, 10 tiebreak wins, 3 draws, 1 tiebreak losses, 136 losses (216 games)
+- 9v9, version C: 40.3% ± 3.5% of 201 decisive · overall 40.0% ± 3.3% · 81 KO/TKO, 5 tiebreak wins, 1 draws, 9 tiebreak losses, 120 losses (216 games)
+- 9v9, version C+: 39.5% ± 3.4% of 205 decisive · overall 39.8% ± 3.3% · 81 KO/TKO, 4 tiebreak wins, 2 draws, 5 tiebreak losses, 124 losses (216 games)
+- 9v9, version D: 43.3% ± 3.6% of 194 decisive · overall 44.2% ± 3.4% · 84 KO/TKO, 9 tiebreak wins, 5 draws, 8 tiebreak losses, 110 losses (216 games)
+- 13v13, version 0: 47.1% ± 3.5% of 206 decisive · overall 47.2% ± 3.4% · 97 KO/TKO, 5 tiebreak wins, 0 draws, 5 tiebreak losses, 109 losses (216 games)
+- 13v13, version A: 52.0% ± 3.5% of 202 decisive · overall 52.8% ± 3.4% · 105 KO/TKO, 8 tiebreak wins, 2 draws, 4 tiebreak losses, 97 losses (216 games)
+- 13v13, version B: 47.2% ± 3.4% of 212 decisive · overall 46.3% ± 3.4% · 100 KO/TKO, 0 tiebreak wins, 0 draws, 4 tiebreak losses, 112 losses (216 games)
+- 13v13, version C: 53.9% ± 3.5% of 206 decisive · overall 53.7% ± 3.4% · 111 KO/TKO, 4 tiebreak wins, 2 draws, 4 tiebreak losses, 95 losses (216 games)
+- 13v13, version C+: 56.4% ± 3.4% of 211 decisive · overall 56.0% ± 3.4% · 119 KO/TKO, 2 tiebreak wins, 0 draws, 3 tiebreak losses, 92 losses (216 games)
+- 13v13, version D: 57.6% ± 3.5% of 205 decisive · overall 57.6% ± 3.4% · 118 KO/TKO, 6 tiebreak wins, 1 draws, 4 tiebreak losses, 87 losses (216 games)
+- 9v9, version 0, Measurement 3 (2-for-1): 9.0% ± 2.1% of 188 decisive · overall 11.0% ± 2.2% · 17 KO/TKO, 4 tiebreak wins, 2 draws, 6 tiebreak losses, 171 losses (200 games)
+- 13v13, version 0, Measurement 3 (2-for-1): 21.9% ± 3.0% of 187 decisive · overall 23.3% ± 3.0% · 41 KO/TKO, 5 tiebreak wins, 1 draws, 7 tiebreak losses, 146 losses (200 games)
+
+## Reading 3: specials (both sides, every Reading 1 game)
+
+- 9v9, version 0:
+  - Charge: warmed 207, fired 134 (64.7% of warm-ups), × 1.60, head-on 58, damage 12.79 and kills 0.75 a firing
+  - Breakaway: warmed 202, fired 138 (68.3% of warm-ups), hits 2.30 a firing, damage 15.18 and kills 0.60 a firing
+  - Foot specials: arcHit 39 fired, 12.67 dmg / 0.54 kills a firing; pickOff 111 fired, 14.49 dmg / 0.63 kills a firing; bullseye 328 fired, 13.32 dmg / 0.41 kills a firing; arrowStorm 247 fired, 10.28 dmg / 0.47 kills a firing; skewer 0 fired, – dmg / – kills a firing; javelin 253 fired, 10.94 dmg / 0.26 kills a firing. All foot specials: 12.04 damage a firing.
+- 9v9, version A:
+  - Charge: warmed 208, fired 120 (57.7% of warm-ups), × 1.55, head-on 42, damage 13.23 and kills 0.82 a firing
+  - Breakaway: warmed 205, fired 129 (62.9% of warm-ups), hits 2.41 a firing, damage 16.50 and kills 0.48 a firing
+  - Foot specials: arcHit 29 fired, 12.33 dmg / 0.62 kills a firing; pickOff 176 fired, 14.31 dmg / 0.65 kills a firing; bullseye 320 fired, 12.94 dmg / 0.51 kills a firing; arrowStorm 316 fired, 10.70 dmg / 0.50 kills a firing; skewer 2 fired, 8.25 dmg / 1.00 kills a firing; javelin 350 fired, 11.54 dmg / 0.33 kills a firing. All foot specials: 12.12 damage a firing.
+- 9v9, version B:
+  - Charge: warmed 209, fired 130 (62.2% of warm-ups), × 1.57, head-on 46, damage 13.39 and kills 0.87 a firing
+  - Breakaway: warmed 221, fired 114 (51.6% of warm-ups), hits 2.46 a firing, damage 17.11 and kills 0.45 a firing
+  - Foot specials: arcHit 25 fired, 11.34 dmg / 0.68 kills a firing; pickOff 193 fired, 14.59 dmg / 0.69 kills a firing; bullseye 329 fired, 12.89 dmg / 0.51 kills a firing; arrowStorm 337 fired, 10.66 dmg / 0.52 kills a firing; skewer 0 fired, – dmg / – kills a firing; javelin 294 fired, 9.23 dmg / 0.37 kills a firing. All foot specials: 11.58 damage a firing.
+- 9v9, version C:
+  - Charge: warmed 212, fired 134 (63.2% of warm-ups), × 1.57, head-on 46, damage 13.48 and kills 0.83 a firing
+  - Breakaway: warmed 222, fired 109 (49.1% of warm-ups), hits 2.47 a firing, damage 17.28 and kills 0.44 a firing
+  - Foot specials: arcHit 25 fired, 12.50 dmg / 0.48 kills a firing; pickOff 200 fired, 14.69 dmg / 0.70 kills a firing; bullseye 334 fired, 12.86 dmg / 0.45 kills a firing; arrowStorm 338 fired, 10.65 dmg / 0.53 kills a firing; skewer 0 fired, – dmg / – kills a firing; javelin 295 fired, 9.25 dmg / 0.38 kills a firing. All foot specials: 11.64 damage a firing.
+- 9v9, version C+:
+  - Charge: warmed 217, fired 136 (62.7% of warm-ups), × 1.60, head-on 49, damage 13.77 and kills 0.85 a firing
+  - Breakaway: warmed 221, fired 112 (50.7% of warm-ups), hits 2.48 a firing, damage 17.30 and kills 0.43 a firing
+  - Foot specials: arcHit 22 fired, 11.57 dmg / 0.18 kills a firing; pickOff 202 fired, 14.70 dmg / 0.68 kills a firing; bullseye 336 fired, 12.95 dmg / 0.43 kills a firing; arrowStorm 339 fired, 10.66 dmg / 0.52 kills a firing; skewer 0 fired, – dmg / – kills a firing; javelin 292 fired, 9.25 dmg / 0.37 kills a firing. All foot specials: 11.66 damage a firing.
+- 9v9, version D:
+  - Charge: warmed 259, fired 182 (70.3% of warm-ups), × 1.65, head-on 67, damage 14.05 and kills 0.87 a firing
+  - Breakaway: warmed 220, fired 114 (51.8% of warm-ups), hits 2.47 a firing, damage 17.28 and kills 0.40 a firing
+  - Foot specials: arcHit 27 fired, 10.96 dmg / 0.41 kills a firing; pickOff 195 fired, 14.58 dmg / 0.68 kills a firing; bullseye 325 fired, 12.83 dmg / 0.50 kills a firing; arrowStorm 342 fired, 10.65 dmg / 0.55 kills a firing; skewer 1 fired, 7.50 dmg / 0.00 kills a firing; javelin 297 fired, 9.26 dmg / 0.38 kills a firing. All foot specials: 11.55 damage a firing.
+- 13v13, version 0:
+  - Charge: warmed 240, fired 150 (62.5% of warm-ups), × 1.58, head-on 58, damage 13.41 and kills 0.71 a firing
+  - Breakaway: warmed 290, fired 191 (65.9% of warm-ups), hits 2.45 a firing, damage 17.17 and kills 0.47 a firing
+  - Foot specials: arcHit 129 fired, 13.32 dmg / 0.40 kills a firing; pickOff 251 fired, 14.64 dmg / 0.72 kills a firing; bullseye 368 fired, 13.45 dmg / 0.54 kills a firing; arrowStorm 298 fired, 10.73 dmg / 0.60 kills a firing; skewer 4 fired, 8.75 dmg / 0.75 kills a firing; javelin 359 fired, 12.06 dmg / 0.43 kills a firing. All foot specials: 12.71 damage a firing.
+- 13v13, version A:
+  - Charge: warmed 259, fired 139 (53.7% of warm-ups), × 1.58, head-on 45, damage 13.31 and kills 0.73 a firing
+  - Breakaway: warmed 289, fired 189 (65.4% of warm-ups), hits 2.40 a firing, damage 16.67 and kills 0.42 a firing
+  - Foot specials: arcHit 85 fired, 13.30 dmg / 0.28 kills a firing; pickOff 286 fired, 14.53 dmg / 0.65 kills a firing; bullseye 708 fired, 13.34 dmg / 0.51 kills a firing; arrowStorm 276 fired, 10.49 dmg / 0.60 kills a firing; skewer 1 fired, 7.00 dmg / 1.00 kills a firing; javelin 354 fired, 12.16 dmg / 0.45 kills a firing. All foot specials: 12.83 damage a firing.
+- 13v13, version B:
+  - Charge: warmed 252, fired 145 (57.5% of warm-ups), × 1.57, head-on 57, damage 12.99 and kills 0.72 a firing
+  - Breakaway: warmed 268, fired 190 (70.9% of warm-ups), hits 2.47 a firing, damage 17.65 and kills 0.35 a firing
+  - Foot specials: arcHit 91 fired, 12.95 dmg / 0.34 kills a firing; pickOff 284 fired, 14.51 dmg / 0.66 kills a firing; bullseye 698 fired, 13.35 dmg / 0.54 kills a firing; arrowStorm 318 fired, 10.63 dmg / 0.57 kills a firing; skewer 1 fired, 6.00 dmg / 1.00 kills a firing; javelin 311 fired, 9.49 dmg / 0.50 kills a firing. All foot specials: 12.30 damage a firing.
+- 13v13, version C:
+  - Charge: warmed 259, fired 143 (55.2% of warm-ups), × 1.55, head-on 50, damage 12.99 and kills 0.76 a firing
+  - Breakaway: warmed 269, fired 193 (71.7% of warm-ups), hits 2.46 a firing, damage 17.62 and kills 0.34 a firing
+  - Foot specials: arcHit 106 fired, 12.70 dmg / 0.37 kills a firing; pickOff 289 fired, 14.52 dmg / 0.68 kills a firing; bullseye 712 fired, 13.36 dmg / 0.53 kills a firing; arrowStorm 309 fired, 10.72 dmg / 0.57 kills a firing; skewer 2 fired, 6.75 dmg / 0.00 kills a firing; javelin 312 fired, 9.47 dmg / 0.50 kills a firing. All foot specials: 12.33 damage a firing.
+- 13v13, version C+:
+  - Charge: warmed 274, fired 156 (56.9% of warm-ups), × 1.60, head-on 68, damage 13.44 and kills 0.74 a firing
+  - Breakaway: warmed 267, fired 191 (71.5% of warm-ups), hits 2.46 a firing, damage 17.60 and kills 0.33 a firing
+  - Foot specials: arcHit 99 fired, 13.04 dmg / 0.33 kills a firing; pickOff 273 fired, 14.59 dmg / 0.68 kills a firing; bullseye 683 fired, 13.30 dmg / 0.54 kills a firing; arrowStorm 309 fired, 10.74 dmg / 0.56 kills a firing; skewer 1 fired, 16.50 dmg / 1.00 kills a firing; javelin 313 fired, 9.43 dmg / 0.48 kills a firing. All foot specials: 12.30 damage a firing.
+- 13v13, version D:
+  - Charge: warmed 275, fired 196 (71.3% of warm-ups), × 1.68, head-on 80, damage 14.46 and kills 0.85 a firing
+  - Breakaway: warmed 266, fired 188 (70.7% of warm-ups), hits 2.46 a firing, damage 17.59 and kills 0.32 a firing
+  - Foot specials: arcHit 103 fired, 12.86 dmg / 0.36 kills a firing; pickOff 270 fired, 14.60 dmg / 0.67 kills a firing; bullseye 673 fired, 13.41 dmg / 0.52 kills a firing; arrowStorm 312 fired, 10.78 dmg / 0.56 kills a firing; skewer 3 fired, 9.67 dmg / 0.67 kills a firing; javelin 319 fired, 9.48 dmg / 0.52 kills a firing. All foot specials: 12.32 damage a firing.
+
+## Bot speed (Reading 1 games)
+
+- 9v9, version 0: median side-turn 27 ms / 403 positions; slowest 2040 ms / 7851 positions (7016 side-turns)
+- 9v9, version A: median side-turn 31 ms / 421 positions; slowest 2840 ms / 8946 positions (7584 side-turns)
+- 9v9, version B: median side-turn 36 ms / 480 positions; slowest 3331 ms / 8399 positions (7304 side-turns)
+- 9v9, version C: median side-turn 36 ms / 480 positions; slowest 3133 ms / 8399 positions (7302 side-turns)
+- 9v9, version C+: median side-turn 36 ms / 459 positions; slowest 2981 ms / 8406 positions (7284 side-turns)
+- 9v9, version D: median side-turn 25 ms / 354 positions; slowest 3101 ms / 9277 positions (7864 side-turns)
+- 13v13, version 0: median side-turn 81 ms / 807 positions; slowest 6594 ms / 11019 positions (7716 side-turns)
+- 13v13, version A: median side-turn 85 ms / 807 positions; slowest 6961 ms / 11258 positions (8416 side-turns)
+- 13v13, version B: median side-turn 110 ms / 1002 positions; slowest 6844 ms / 11577 positions (7829 side-turns)
+- 13v13, version C: median side-turn 89 ms / 843 positions; slowest 7238 ms / 11579 positions (8225 side-turns)
+- 13v13, version C+: median side-turn 131 ms / 1141 positions; slowest 7636 ms / 11579 positions (7538 side-turns)
+- 13v13, version D: median side-turn 92 ms / 880 positions; slowest 7025 ms / 11579 positions (8089 side-turns)
+
+## Reading 2: lineup screen (the first-named type's share)
+
+- 9v9, version 0, foot-v-rider1: overall 81.3% ± 2.8%; decisive 84.1% of 189; 159/2/3/6/30 (200 games)
+- 9v9, version 0, foot-v-default: overall 88.5% ± 2.3%; decisive 89.3% of 197; 176/1/0/2/21 (200 games)
+- 9v9, version 0, foot-v-cav: overall 99.0% ± 0.7%; decisive 99.0% of 199; 197/1/0/0/2 (200 games)
+- 9v9, version 0, foot-v-random: overall 79.8% ± 2.8%; decisive 83.5% of 182; 152/5/5/8/30 (200 games)
+- 9v9, version 0, rider1-v-default: overall 67.0% ± 3.3%; decisive 68.1% of 188; 128/5/2/5/60 (200 games)
+- 9v9, version 0, rider1-v-cav: overall 98.0% ± 1.0%; decisive 99.0% of 195; 193/3/0/2/2 (200 games)
+- 9v9, version 0, rider1-v-random: overall 50.2% ± 3.5%; decisive 53.1% of 177; 94/5/3/15/83 (200 games)
+- 9v9, version 0, default-v-cav: overall 87.5% ± 2.3%; decisive 88.6% of 193; 171/3/2/2/22 (200 games)
+- 9v9, version 0, default-v-random: overall 42.8% ± 3.5%; decisive 42.2% of 187; 79/5/3/5/108 (200 games)
+- 9v9, version 0, cav-v-random: overall 8.3% ± 1.9%; decisive 7.6% of 197; 15/1/1/1/182 (200 games)
+- 9v9, version C, foot-v-rider1: overall 81.3% ± 2.8%; decisive 82.6% of 195; 161/1/1/3/34 (200 games)
+- 9v9, version C, foot-v-default: overall 67.0% ± 3.3%; decisive 69.1% of 188; 130/2/4/6/58 (200 games)
+- 9v9, version C, foot-v-cav: overall 89.5% ± 2.2%; decisive 90.3% of 196; 177/1/2/1/19 (200 games)
+- 9v9, version C, foot-v-random: overall 74.0% ± 3.1%; decisive 76.1% of 188; 143/3/4/5/45 (200 games)
+- 9v9, version C, rider1-v-default: overall 41.5% ± 3.5%; decisive 40.6% of 187; 76/6/2/5/111 (200 games)
+- 9v9, version C, rider1-v-cav: overall 75.5% ± 3.0%; decisive 77.0% of 183; 141/7/6/4/42 (200 games)
+- 9v9, version C, rider1-v-random: overall 39.3% ± 3.5%; decisive 39.1% of 184; 72/6/1/9/112 (200 games)
+- 9v9, version C, default-v-cav: overall 87.0% ± 2.4%; decisive 89.8% of 187; 168/5/2/6/19 (200 games)
+- 9v9, version C, default-v-random: overall 54.3% ± 3.5%; decisive 54.8% of 188; 103/5/1/6/85 (200 games)
+- 9v9, version C, cav-v-random: overall 27.5% ± 3.2%; decisive 25.9% of 185; 48/4/6/5/137 (200 games)
+- 9v9, version D, foot-v-rider1: overall 81.3% ± 2.8%; decisive 82.6% of 195; 161/1/1/3/34 (200 games)
+- 9v9, version D, foot-v-default: overall 62.0% ± 3.4%; decisive 62.8% of 191; 120/4/0/5/71 (200 games)
+- 9v9, version D, foot-v-cav: overall 83.5% ± 2.6%; decisive 84.2% of 190; 160/6/2/2/30 (200 games)
+- 9v9, version D, foot-v-random: overall 64.8% ± 3.4%; decisive 65.3% of 190; 124/4/3/3/66 (200 games)
+- 9v9, version D, rider1-v-default: overall 30.3% ± 3.2%; decisive 28.1% of 185; 52/8/1/6/133 (200 games)
+- 9v9, version D, rider1-v-cav: overall 54.3% ± 3.5%; decisive 55.1% of 185; 102/5/3/7/83 (200 games)
+- 9v9, version D, rider1-v-random: overall 33.3% ± 3.3%; decisive 33.3% of 189; 63/3/1/7/126 (200 games)
+- 9v9, version D, default-v-cav: overall 78.5% ± 2.9%; decisive 81.4% of 188; 153/3/2/7/35 (200 games)
+- 9v9, version D, default-v-random: overall 57.5% ± 3.5%; decisive 58.2% of 182; 106/8/2/8/76 (200 games)
+- 9v9, version D, cav-v-random: overall 36.8% ± 3.4%; decisive 35.3% of 187; 66/7/1/5/121 (200 games)
+- 13v13, version 0, foot-v-rider1: overall 73.5% ± 3.1%; decisive 73.7% of 194; 143/3/2/1/51 (200 games)
+- 13v13, version 0, foot-v-default: overall 80.0% ± 2.8%; decisive 80.4% of 194; 156/4/0/2/38 (200 games)
+- 13v13, version 0, foot-v-cav: overall 98.0% ± 1.0%; decisive 98.5% of 199; 196/0/0/1/3 (200 games)
+- 13v13, version 0, foot-v-random: overall 77.0% ± 3.0%; decisive 77.3% of 194; 150/4/0/2/44 (200 games)
+- 13v13, version 0, rider1-v-default: overall 67.3% ± 3.3%; decisive 68.2% of 192; 131/2/3/3/61 (200 games)
+- 13v13, version 0, rider1-v-cav: overall 95.0% ± 1.5%; decisive 94.9% of 198; 188/2/0/0/10 (200 games)
+- 13v13, version 0, rider1-v-random: overall 55.8% ± 3.5%; decisive 57.0% of 193; 110/1/1/5/83 (200 games)
+- 13v13, version 0, default-v-cav: overall 96.8% ± 1.3%; decisive 96.9% of 195; 189/4/1/0/6 (200 games)
+- 13v13, version 0, default-v-random: overall 55.3% ± 3.5%; decisive 56.7% of 187; 106/3/3/7/81 (200 games)
+- 13v13, version 0, cav-v-random: overall 6.5% ± 1.7%; decisive 6.2% of 194; 12/1/0/5/182 (200 games)
+- 13v13, version C, foot-v-rider1: overall 66.5% ± 3.3%; decisive 67.2% of 192; 129/4/0/4/63 (200 games)
+- 13v13, version C, foot-v-default: overall 33.8% ± 3.3%; decisive 33.3% of 192; 64/1/5/2/128 (200 games)
+- 13v13, version C, foot-v-cav: overall 81.8% ± 2.7%; decisive 82.3% of 198; 163/0/1/1/35 (200 games)
+- 13v13, version C, foot-v-random: overall 51.5% ± 3.5%; decisive 52.6% of 190; 100/3/0/7/90 (200 games)
+- 13v13, version C, rider1-v-default: overall 23.3% ± 3.0%; decisive 22.5% of 191; 43/3/1/5/148 (200 games)
+- 13v13, version C, rider1-v-cav: overall 66.5% ± 3.3%; decisive 66.5% of 197; 131/2/0/1/66 (200 games)
+- 13v13, version C, rider1-v-random: overall 31.3% ± 3.3%; decisive 31.1% of 196; 61/1/1/2/135 (200 games)
+- 13v13, version C, default-v-cav: overall 91.5% ± 2.0%; decisive 91.5% of 200; 183/0/0/0/17 (200 games)
+- 13v13, version C, default-v-random: overall 52.0% ± 3.5%; decisive 54.3% of 188; 102/1/2/9/86 (200 games)
+- 13v13, version C, cav-v-random: overall 25.8% ± 3.1%; decisive 24.1% of 191; 46/3/5/1/145 (200 games)
+- 13v13, version D, foot-v-rider1: overall 66.5% ± 3.3%; decisive 67.2% of 192; 129/4/0/4/63 (200 games)
+- 13v13, version D, foot-v-default: overall 27.3% ± 3.1%; decisive 26.6% of 192; 51/2/3/3/141 (200 games)
+- 13v13, version D, foot-v-cav: overall 69.5% ± 3.3%; decisive 69.9% of 193; 135/3/2/2/58 (200 games)
+- 13v13, version D, foot-v-random: overall 46.5% ± 3.5%; decisive 45.2% of 188; 85/7/2/3/103 (200 games)
+- 13v13, version D, rider1-v-default: overall 24.3% ± 3.0%; decisive 23.0% of 191; 44/4/1/4/147 (200 games)
+- 13v13, version D, rider1-v-cav: overall 53.3% ± 3.5%; decisive 53.9% of 193; 104/2/1/4/89 (200 games)
+- 13v13, version D, rider1-v-random: overall 28.2% ± 3.2%; decisive 27.7% of 188; 52/3/3/6/136 (200 games)
+- 13v13, version D, default-v-cav: overall 86.5% ± 2.4%; decisive 87.2% of 195; 170/2/2/1/25 (200 games)
+- 13v13, version D, default-v-random: overall 58.5% ± 3.5%; decisive 58.9% of 192; 113/2/4/2/79 (200 games)
+- 13v13, version D, cav-v-random: overall 32.8% ± 3.3%; decisive 31.4% of 191; 60/4/3/2/131 (200 games)
+
+Bot speed with the Cavalry-only squad in play:
+- 9v9, version 0: median side-turn 36 ms / 459 positions; slowest 2555 ms / 10300 positions (23059 side-turns)
+- 9v9, version C: median side-turn 26 ms / 370 positions; slowest 2862 ms / 10880 positions (31730 side-turns)
+- 9v9, version D: median side-turn 21 ms / 311 positions; slowest 3096 ms / 11178 positions (33000 side-turns)
+- 13v13, version 0: median side-turn 63 ms / 622 positions; slowest 5153 ms / 12055 positions (25678 side-turns)
+- 13v13, version C: median side-turn 60 ms / 596 positions; slowest 7496 ms / 12035 positions (31775 side-turns)
+- 13v13, version D: median side-turn 39 ms / 459 positions; slowest 7638 ms / 11874 positions (35289 side-turns)
+
+## Reading 4: 5v5 and 7v7, version 0 against Javelin x1.5 alone
+
+- blitz5, version 0: Light Anti-Cavalry 0.0% of damage; turn limit 7.0% ± 1.8%; first mover 36.0% ± 3.5% of 186 decisive; Javelin fired 0, – damage a firing (200 games)
+- blitz5, Javelin x1.5: Light Anti-Cavalry 0.0% of damage; turn limit 7.0% ± 1.8%; first mover 36.0% ± 3.5% of 186 decisive; Javelin fired 0, – damage a firing (200 games)
+- std7, version 0: Light Anti-Cavalry 10.1% of damage; turn limit 8.5% ± 2.0%; first mover 55.7% ± 3.7% of 183 decisive; Javelin fired 284, 10.64 damage a firing (200 games)
+- std7, Javelin x1.5: Light Anti-Cavalry 12.7% of damage; turn limit 8.5% ± 2.0%; first mover 43.2% ± 3.7% of 183 decisive; Javelin fired 216, 8.24 damage a firing (200 games)
+- blitz5la, version 0: Light Anti-Cavalry 11.3% of damage; turn limit 20.5% ± 2.9%; first mover 53.5% ± 4.0% of 159 decisive; Javelin fired 267, 11.41 damage a firing (200 games)
+- blitz5la, Javelin x1.5: Light Anti-Cavalry 18.7% of damage; turn limit 15.5% ± 2.6%; first mover 49.1% ± 3.8% of 169 decisive; Javelin fired 277, 8.51 damage a firing (200 games)
+
+</details>
+
+<details><summary>Stage B (confirm, 24 Dec, and Reading 4 at night, 21 Dec: about 1,000 games a line)</summary>
+
+## Reading 1: a rider against 1.5 foot units (the riders' side, brain A)
+
+- 9v9, version C: 39.0% ± 1.6% of 939 decisive · overall 40.2% ± 1.5% · 366 KO/TKO, 34 tiebreak wins, 11 draws, 24 tiebreak losses, 573 losses (1008 games)
+- 9v9, version D: 43.0% ± 1.6% of 939 decisive · overall 43.5% ± 1.6% · 404 KO/TKO, 27 tiebreak wins, 15 draws, 27 tiebreak losses, 535 losses (1008 games)
+- 9v9, version D with the Javelin at x2: 40.2% ± 1.6% of 938 decisive · overall 41.3% ± 1.6% · 377 KO/TKO, 32 tiebreak wins, 15 draws, 23 tiebreak losses, 561 losses (1008 games)
+- 13v13, version C: 55.3% ± 1.6% of 951 decisive · overall 54.8% ± 1.6% · 526 KO/TKO, 23 tiebreak wins, 7 draws, 27 tiebreak losses, 425 losses (1008 games)
+- 13v13, version D: 61.1% ± 1.6% of 944 decisive · overall 61.2% ± 1.5% · 577 KO/TKO, 35 tiebreak wins, 9 draws, 20 tiebreak losses, 367 losses (1008 games)
+- 13v13, version D with the Javelin at x2: 60.4% ± 1.6% of 954 decisive · overall 60.0% ± 1.5% · 576 KO/TKO, 26 tiebreak wins, 5 draws, 23 tiebreak losses, 378 losses (1008 games)
+
+## Reading 3: specials (both sides, every Reading 1 game)
+
+- 9v9, version C:
+  - Charge: warmed 1012, fired 615 (60.8% of warm-ups), × 1.59, head-on 225, damage 13.53 and kills 0.82 a firing
+  - Breakaway: warmed 1023, fired 544 (53.2% of warm-ups), hits 2.47 a firing, damage 17.22 and kills 0.49 a firing
+  - Foot specials: arcHit 139 fired, 12.81 dmg / 0.51 kills a firing; pickOff 974 fired, 14.70 dmg / 0.68 kills a firing; bullseye 1549 fired, 12.86 dmg / 0.49 kills a firing; arrowStorm 1585 fired, 10.64 dmg / 0.53 kills a firing; skewer 2 fired, 8.25 dmg / 1.00 kills a firing; javelin 1321 fired, 9.13 dmg / 0.34 kills a firing. All foot specials: 11.66 damage a firing.
+- 9v9, version D:
+  - Charge: warmed 1291, fired 846 (65.5% of warm-ups), × 1.69, head-on 394, damage 14.39 and kills 0.83 a firing
+  - Breakaway: warmed 1030, fired 545 (52.9% of warm-ups), hits 2.45 a firing, damage 17.01 and kills 0.47 a firing
+  - Foot specials: arcHit 153 fired, 12.26 dmg / 0.58 kills a firing; pickOff 972 fired, 14.78 dmg / 0.67 kills a firing; bullseye 1504 fired, 12.89 dmg / 0.49 kills a firing; arrowStorm 1593 fired, 10.65 dmg / 0.54 kills a firing; skewer 4 fired, 10.50 dmg / 0.75 kills a firing; javelin 1316 fired, 9.11 dmg / 0.34 kills a firing. All foot specials: 11.66 damage a firing.
+- 9v9, version D with the Javelin at x2:
+  - Charge: warmed 1318, fired 841 (63.8% of warm-ups), × 1.70, head-on 391, damage 14.31 and kills 0.83 a firing
+  - Breakaway: warmed 929, fired 555 (59.7% of warm-ups), hits 2.48 a firing, damage 16.90 and kills 0.47 a firing
+  - Foot specials: arcHit 138 fired, 12.59 dmg / 0.41 kills a firing; pickOff 864 fired, 14.51 dmg / 0.64 kills a firing; bullseye 1510 fired, 13.01 dmg / 0.47 kills a firing; arrowStorm 1492 fired, 10.66 dmg / 0.53 kills a firing; skewer 3 fired, 6.83 dmg / 0.67 kills a firing; javelin 1588 fired, 11.53 dmg / 0.33 kills a firing. All foot specials: 12.18 damage a firing.
+- 13v13, version C:
+  - Charge: warmed 1216, fired 698 (57.4% of warm-ups), × 1.60, head-on 285, damage 13.45 and kills 0.77 a firing
+  - Breakaway: warmed 1256, fired 886 (70.5% of warm-ups), hits 2.49 a firing, damage 17.66 and kills 0.30 a firing
+  - Foot specials: arcHit 472 fired, 13.14 dmg / 0.35 kills a firing; pickOff 1252 fired, 14.53 dmg / 0.64 kills a firing; bullseye 3254 fired, 13.42 dmg / 0.49 kills a firing; arrowStorm 1448 fired, 10.82 dmg / 0.60 kills a firing; skewer 11 fired, 7.95 dmg / 0.27 kills a firing; javelin 1441 fired, 9.51 dmg / 0.51 kills a firing. All foot specials: 12.38 damage a firing.
+- 13v13, version D:
+  - Charge: warmed 1347, fired 872 (64.7% of warm-ups), × 1.74, head-on 409, damage 14.87 and kills 0.87 a firing
+  - Breakaway: warmed 1272, fired 875 (68.8% of warm-ups), hits 2.50 a firing, damage 17.66 and kills 0.31 a firing
+  - Foot specials: arcHit 473 fired, 12.91 dmg / 0.39 kills a firing; pickOff 1239 fired, 14.57 dmg / 0.65 kills a firing; bullseye 3256 fired, 13.44 dmg / 0.51 kills a firing; arrowStorm 1472 fired, 10.76 dmg / 0.59 kills a firing; skewer 11 fired, 9.41 dmg / 0.64 kills a firing; javelin 1454 fired, 9.52 dmg / 0.50 kills a firing. All foot specials: 12.36 damage a firing.
+- 13v13, version D with the Javelin at x2:
+  - Charge: warmed 1359, fired 901 (66.3% of warm-ups), × 1.70, head-on 387, damage 14.57 and kills 0.86 a firing
+  - Breakaway: warmed 1339, fired 878 (65.6% of warm-ups), hits 2.52 a firing, damage 17.52 and kills 0.42 a firing
+  - Foot specials: arcHit 506 fired, 13.11 dmg / 0.38 kills a firing; pickOff 1270 fired, 14.78 dmg / 0.67 kills a firing; bullseye 3198 fired, 13.49 dmg / 0.50 kills a firing; arrowStorm 1395 fired, 10.66 dmg / 0.62 kills a firing; skewer 8 fired, 9.38 dmg / 0.38 kills a firing; javelin 1605 fired, 12.18 dmg / 0.46 kills a firing. All foot specials: 12.91 damage a firing.
+
+## Bot speed (Reading 1 games)
+
+- 9v9, version C: median side-turn 37 ms / 480 positions; slowest 3183 ms / 10414 positions (34318 side-turns)
+- 9v9, version D: median side-turn 34 ms / 440 positions; slowest 3300 ms / 10021 positions (34537 side-turns)
+- 9v9, version D with the Javelin at x2: median side-turn 31 ms / 403 positions; slowest 3366 ms / 8872 positions (35334 side-turns)
+- 13v13, version C: median side-turn 89 ms / 843 positions; slowest 7667 ms / 11349 positions (38620 side-turns)
+- 13v13, version D: median side-turn 97 ms / 880 positions; slowest 7105 ms / 11349 positions (38021 side-turns)
+- 13v13, version D with the Javelin at x2: median side-turn 105 ms / 919 positions; slowest 6683 ms / 11341 positions (37263 side-turns)
+
+## Reading 2: lineup screen (the first-named type's share)
+
+- 9v9, version C, foot-v-default: overall 65.5% ± 1.5%; decisive 66.2% of 937; 620/29/11/23/317 (1000 games)
+- 9v9, version C, foot-v-cav: overall 89.6% ± 1.0%; decisive 90.8% of 970; 881/9/12/9/89 (1000 games)
+- 9v9, version C, default-v-cav: overall 84.9% ± 1.1%; decisive 86.0% of 942; 810/27/23/8/132 (1000 games)
+- 9v9, version D, foot-v-default: overall 57.7% ± 1.6%; decisive 58.9% of 939; 553/19/10/32/386 (1000 games)
+- 9v9, version D, foot-v-cav: overall 77.5% ± 1.3%; decisive 78.6% of 963; 757/13/9/15/206 (1000 games)
+- 9v9, version D, default-v-cav: overall 75.9% ± 1.4%; decisive 77.3% of 949; 734/19/13/19/215 (1000 games)
+- 9v9, version D with the Javelin at x2, foot-v-default: overall 61.5% ± 1.5%; decisive 62.1% of 937; 582/29/7/27/355 (1000 games)
+- 9v9, version D with the Javelin at x2, foot-v-cav: overall 79.0% ± 1.3%; decisive 80.2% of 951; 763/23/9/17/188 (1000 games)
+- 9v9, version D with the Javelin at x2, default-v-cav: overall 82.3% ± 1.2%; decisive 83.8% of 961; 805/14/8/17/156 (1000 games)
+- 13v13, version C, foot-v-default: overall 41.9% ± 1.6%; decisive 41.7% of 944; 394/22/7/27/550 (1000 games)
+- 13v13, version C, foot-v-cav: overall 78.6% ± 1.3%; decisive 79.4% of 980; 778/4/8/8/202 (1000 games)
+- 13v13, version C, default-v-cav: overall 90.6% ± 0.9%; decisive 90.7% of 997; 904/2/0/1/93 (1000 games)
+- 13v13, version D, foot-v-default: overall 38.3% ± 1.5%; decisive 38.1% of 959; 365/13/10/18/594 (1000 games)
+- 13v13, version D, foot-v-cav: overall 73.5% ± 1.4%; decisive 73.4% of 986; 724/8/6/0/262 (1000 games)
+- 13v13, version D, default-v-cav: overall 86.1% ± 1.1%; decisive 86.4% of 988; 854/5/4/3/134 (1000 games)
+- 13v13, version D with the Javelin at x2, foot-v-default: overall 36.7% ± 1.5%; decisive 36.3% of 951; 345/18/8/23/606 (1000 games)
+- 13v13, version D with the Javelin at x2, foot-v-cav: overall 73.4% ± 1.4%; decisive 73.4% of 983; 722/7/9/1/261 (1000 games)
+- 13v13, version D with the Javelin at x2, default-v-cav: overall 84.4% ± 1.1%; decisive 84.7% of 986; 835/7/3/4/151 (1000 games)
+
+Bot speed with the Cavalry-only squad in play:
+- 9v9, version C: median side-turn 29 ms / 386 positions; slowest 2744 ms / 10245 positions (76754 side-turns)
+- 9v9, version D: median side-turn 23 ms / 325 positions; slowest 3041 ms / 10628 positions (81026 side-turns)
+- 9v9, version D with the Javelin at x2: median side-turn 23 ms / 325 positions; slowest 2846 ms / 10190 positions (80362 side-turns)
+- 13v13, version C: median side-turn 85 ms / 709 positions; slowest 7591 ms / 11711 positions (72740 side-turns)
+- 13v13, version D: median side-turn 53 ms / 546 positions; slowest 8139 ms / 11601 positions (79989 side-turns)
+- 13v13, version D with the Javelin at x2: median side-turn 48 ms / 523 positions; slowest 7882 ms / 11643 positions (82265 side-turns)
+
+## Reading 4: 5v5 and 7v7, version 0 against Javelin x1.5 alone
+
+- blitz5, version 0: Light Anti-Cavalry 0.0% of damage; turn limit 8.8% ± 0.9%; first mover 32.3% ± 1.5% of 912 decisive; Javelin fired 0, – damage a firing (1000 games)
+- blitz5, Javelin x1.5: Light Anti-Cavalry 0.0% of damage; turn limit 8.8% ± 0.9%; first mover 32.3% ± 1.5% of 912 decisive; Javelin fired 0, – damage a firing (1000 games)
+- std7, version 0: Light Anti-Cavalry 10.7% of damage; turn limit 10.6% ± 1.0%; first mover 49.8% ± 1.7% of 894 decisive; Javelin fired 1475, 10.59 damage a firing (1000 games)
+- std7, Javelin x1.5: Light Anti-Cavalry 12.4% of damage; turn limit 9.5% ± 0.9%; first mover 45.5% ± 1.7% of 905 decisive; Javelin fired 1143, 8.27 damage a firing (1000 games)
+- blitz5la, version 0: Light Anti-Cavalry 10.8% of damage; turn limit 17.5% ± 1.2%; first mover 54.2% ± 1.7% of 825 decisive; Javelin fired 1284, 11.42 damage a firing (1000 games)
+- blitz5la, Javelin x1.5: Light Anti-Cavalry 18.0% of damage; turn limit 13.8% ± 1.1%; first mover 44.8% ± 1.7% of 862 decisive; Javelin fired 1227, 8.54 damage a firing (1000 games)
+
+</details>
+
+### The lab build (21 Dec 2026)
 
 - **What's in:**
-  - **Five candidate rule sets**, `v3.15-055A`, `-055B`, `-055C`, `-055Cplus` (C+) and `-055D`, each v3.15 plus the steps its letter names. They live in `CANDIDATES` in `data.js`, **not** in `PRESETS`, so v3.15 stays the newest preset and the new-game default (every reader that takes the last preset as the newest is untouched). The board lists them under Rules as "v3.15-055X candidate (Cavalry lab)"; watch links, the lab (`plan.js`) and the match log find them by id. Version 0 is v3.15 itself.
+  - **Five candidate rule sets**, `v3.15-055A`, `-055B`, `-055C`, `-055Cplus` (C+) and `-055D`, each v3.15 plus the steps its letter names. They live in `CANDIDATES` in `data.js`, **not** in `PRESETS`, so v3.15 stayed the newest preset until the lock (every reader that takes the last preset as the newest is untouched). The board listed them under Rules as "v3.15-055X candidate (Cavalry lab)" until the lock; watch links, the lab (`plan.js`) and the match log find them by id. Version 0 is v3.15 itself.
   - **Settings** (each at a value that plays as today; no preset sets the new ones): `game.riderUC` (unset = the card's own count; 1.5 in A to D), `specials.javelin.mult` (1.5 from B), `cards.HC.hp` (28 in C and D, 30 in C+), `game.chargeRideCost` (unset = 1; 0.5 in D), `game.chargeMaxHexes` (4 in D), new `game.chargeCountHexes` (unset = all hexes ridden; 3 in D). Default lineups at 1.5 UC: 9v9 + Light Melee, 13v13 + Heavy Ranged.
   - **Charge's ride under D**: the ride pays `chargeRideCost` × hex cost a hex in Stamina and Command (`walkPath` option, Charge only); the multiplier counts at most `chargeCountHexes`; the movement cap, tackle, Marks, set spears and Vault act exactly as today (same walk).
   - **UC readers changed** (every one reads `ucOf`: `game.riderUC` for a mounted card when set, else `beings`):
@@ -218,8 +492,8 @@ Stage B is read and closed; the hands-on is done (six games on `v3.15-055D`). Fi
   v3.14 13v13 brain17  d908c26f416fc649 {"KO":3}
   ```
   </details>
-- **Baseline table (rule changes only):** no preset changed. Candidates only; their tables are the Stage A readings (pending).
-- **Bot minimum (met / not met, with numbers):** check (a) built and tested (`test_cavlab.js` §6: a warmed Charge reads 5 hexes of threat under D, 4 under C). Charge counts per version (warmed, fired, ×, damage, kills): pending Stage A (Reading 3).
+- **Baseline table (rule changes only):** no preset changed. Candidates only; their tables are the readings above. v3.16's are Stage B's "D with the Javelin at x2" lines (same games).
+- **Bot minimum (met / not met, with numbers):** check (a) built and tested (`test_cavlab.js` §6: a warmed Charge reads 5 hexes of threat under D, 4 under C). Charge counts per version (warmed, fired, ×, damage, kills): Reading 3 in the tables above.
 - **Primer (lessons added or changed, or none):** none. The primer reads ability lines from `abilities.js`; it is 5v5 and 7v7 foot only.
 - **Settings review (brain builds only):** n/a
 - **Stage A job orders** (`studies/queue/`, 200-odd games a line, Brain 17 mirrors, same deals for every version):
@@ -227,6 +501,6 @@ Stage B is read and closed; the hands-on is done (six games on `v3.15-055D`). Fi
   - `cavlab-r2-screen`: Reading 2, versions 0, C and D, the ten pairings of different types (F055-3), 200 a pairing.
   - `cavlab-r4-screen`: Reading 4, 5v5 and 7v7, version 0 against Javelin ×1.5 alone (`set`), plus the two extra 5v5 lines.
 - **Reading 4 at 1,000 games (F055-1, the Editor 21 Dec):** `cavlab-r4-night`, all six Reading 4 lines at 1,000 games each on fresh deals, read Light Anti-Cavalry's damage share first, then the turn-limit and first-mover shares. A pull request's job order plays as soon as it is pushed (the lab has no hold-until-night), so it is pushed at the start of the night window (7 pm ET, 21 Dec), not with this Report. The 200-game `cavlab-r4-screen` stays as the daytime look.
-- **Known gaps:** Stage A and Stage B results, Charge counts and bot speed per version are pending the lab. Target 5's "eight riders" at 13v13 is read from Reading 2's Cavalry-only lines (4 HC + 4 LC at 1.5 UC).
+- **Known gaps:** (21 Dec; the tables are now above.) Target 5's "eight riders" at 13v13 is read from Reading 2's Cavalry-only lines (4 HC + 4 LC at 1.5 UC).
 - **Flags closed / opened:** opened and closed in `flags/055.md`: F055-1 (two extra 5v5 lines kept; Reading 4 at 1,000 a line at night), F055-2 (8.5 dealt, Game Laws 3.2), F055-3 (no mirrors, Heavy Anti-Cavalry keeper on every version), the Editor's rulings of 21 Dec.
 - **Pull request:** https://github.com/productofdefiance/Flagfall/pull/202

@@ -24,7 +24,9 @@ const se = (p, n) => (n ? Math.sqrt(p * (1 - p) / n) : NaN);
 const num = (r, k) => +r[k] || 0;
 const sumOf = (rows, k) => rows.reduce((s, r) => s + num(r, k), 0);
 const per = (a, b) => (b ? (a / b).toFixed(2) : "–");
-const VORDER = ["0", "a", "b", "c", "cplus", "d"], VNAME = { 0: "0", a: "A", b: "B", c: "C", cplus: "C+", d: "D" };
+// Stage B's djav2 (D with the Javelin left at x2, which became v3.16) and the 13v13 extra-slot order's v316<unit> lines.
+const VORDER = ["0", "a", "b", "c", "cplus", "d", "djav2", "v316hr", "v316lr", "v316la"];
+const VNAME = { 0: "0", a: "A", b: "B", c: "C", cplus: "C+", d: "D", djav2: "D with the Javelin at x2", v316hr: "v3.16, extra unit Heavy Ranged", v316lr: "v3.16, extra unit Light Ranged", v316la: "v3.16, extra unit Light Anti-Cavalry" };
 
 /** Brain A's results in a group of games. */
 function results(rows) {

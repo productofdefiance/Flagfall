@@ -93,6 +93,7 @@ for (const rs of D.PRESETS.concat([D.DEFAULT_RULESET])) for (const [size, codes]
 // ---- 3. Squads by UC ----
 const NEW = D.PRESETS[D.PRESETS.length - 1];
 const CAV = E.clone(NEW);
+delete CAV.game.riderUC;   // Brief 055: this section's riders are 2 UC by their cards (a rule set's riderUC would override them)
 CAV.cards.HC = Object.assign(E.clone(NEW.cards.HM), { icon: "heavyCav", name: "Heavy Cavalry", beings: 2, mounted: true });
 CAV.cards.LC = Object.assign(E.clone(NEW.cards.LM), { icon: "lightCav", name: "Light Cavalry", beings: 2, mounted: true });
 const pick = (counts) => ({ keeper: null, counts });
