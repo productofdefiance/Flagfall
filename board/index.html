@@ -165,6 +165,7 @@ body.turned { transform: rotate(180deg); }
 .hpbar i { display: block; height: 100%; }
 .ub-right { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; margin-right: 4px; }
 .ub-stat { display: inline-flex; align-items: center; gap: 4px; font: 600 13px/1 var(--num); }
+.ub-stat.two { display: block; max-width: 84px; text-align: right; line-height: 1.1; }   /* Brief 066, desktop: "Can't attack next turn" on two lines, so the name keeps its one */
 .sqs { display: inline-flex; gap: 2px; align-items: center; }
 .sq { display: inline-block; width: 11px; height: 11px; border-radius: 2px; border: 1px solid var(--ink); background: #fff; }
 .sq.on { background: var(--ink); } .sq.half { background: linear-gradient(to right, var(--ink) 50%, #fff 50%); } .sq.cost { background: var(--move); border-color: var(--move); } .sq.halfcost { background: linear-gradient(to right, var(--ink) 50%, var(--move) 50%); border-color: var(--move); }

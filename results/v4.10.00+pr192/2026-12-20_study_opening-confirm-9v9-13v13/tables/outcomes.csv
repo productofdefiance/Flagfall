@@ -1,0 +1,8 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+tf0-tsp100-9v9,"brain17:tempoFirst=0,tempoSecond=1","brain17:tempoFirst=0,tempoSecond=1",v3.15,s9,default,1000,467,458,25,31,19,0,0,898,2,25,56,19,75,2,17.35,925,0.4811,0.5015,0.0158
+tfm50-tsp50-13v13,"brain17:tempoFirst=-0.5,tempoSecond=0.5","brain17:tempoFirst=-0.5,tempoSecond=0.5",v3.15,s13,default,1000,502,444,21,25,8,0,0,930,2,14,46,8,54,2,18.5,946,0.6353,0.527,0.0158
+tfm50-tsp100-13v13,"brain17:tempoFirst=-0.5,tempoSecond=1","brain17:tempoFirst=-0.5,tempoSecond=1",v3.15,s13,default,1000,461,498,19,13,9,0,0,940,2,17,32,9,41,2,18.23,959,0.6017,0.4845,0.0158
+tfm25-tsp50-13v13,"brain17:tempoFirst=-0.25,tempoSecond=0.5","brain17:tempoFirst=-0.25,tempoSecond=0.5",v3.15,s13,default,1000,501,451,19,22,7,0,0,931,4,17,41,7,48,4,18.01,952,0.5368,0.5235,0.0158
+tfm25-tsp100-13v13,"brain17:tempoFirst=-0.25,tempoSecond=1","brain17:tempoFirst=-0.25,tempoSecond=1",v3.15,s13,default,1000,494,472,13,15,6,0,0,957,1,8,28,6,34,1,16.56,966,0.6615,0.51,0.0158
+tf0-tsp50-13v13,"brain17:tempoFirst=0,tempoSecond=0.5","brain17:tempoFirst=0,tempoSecond=0.5",v3.15,s13,default,1000,478,489,16,12,5,0,0,954,1,12,28,5,33,2,16.38,967,0.2368,0.4965,0.0158
+tf0-tsp100-13v13,"brain17:tempoFirst=0,tempoSecond=1","brain17:tempoFirst=0,tempoSecond=1",v3.15,s13,default,1000,509,453,17,12,9,0,0,943,3,16,29,9,38,3,17.26,962,0.4376,0.5305,0.0158
