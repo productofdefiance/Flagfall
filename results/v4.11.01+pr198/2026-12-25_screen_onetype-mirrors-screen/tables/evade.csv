@@ -1,0 +1,9 @@
+matchup,games,evade_chances,evade_taken,evade_safer_chances,evade_safer_taken,evade_no_step,no_step_cap,no_step_command,no_step_stamina,no_step_zone,no_step_tackle,no_step_blocked,no_step_other
+lm-7,200,1250,485,728,242,1105,539,36,216,0,313,1,0
+la-7,200,1683,877,908,449,467,326,34,107,0,0,0,0
+hr-7,200,0,0,0,0,0,0,0,0,0,0,0,0
+lr-7,200,549,80,80,36,198,197,1,0,0,0,0,0
+hm-7,200,0,0,0,0,0,0,0,0,0,0,0,0
+ha-7,200,0,0,0,0,0,0,0,0,0,0,0,0
+lc-13,200,2445,1051,1302,666,409,405,3,1,0,0,0,0
+hc-13,200,0,0,0,0,0,0,0,0,0,0,0,0
