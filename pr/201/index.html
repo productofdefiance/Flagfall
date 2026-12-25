@@ -617,6 +617,10 @@ table.data td.desc { white-space: normal; color: var(--muted); font-size: 13px; 
 .bp-blk { border: 2px solid; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .bp-1 { display: flex; align-items: center; gap: 6px; font: 700 15px/1.2 var(--body); }
 .bp-chips { display: flex; flex-wrap: wrap; gap: 6px; } .bp-chip { display: inline-flex; align-items: center; gap: 4px; background: #fff; border-radius: 12px; padding: 3px 8px 3px 4px; font: 500 12px/1 var(--body); }
+.bp-tap { cursor: pointer; }   /* Brief 064-2: the bot box opens the bot's lineup; one corner button is Mirror or Reset */
+.bp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; margin: -4px -4px 0 0; }
+.bp-corner { flex: none; min-width: 84px; min-height: 44px; height: 44px; padding: 0 16px; white-space: nowrap; }
+.bp-uc { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: -4px; }
 .bp-btns { display: flex; gap: 10px; } .bp-btns .btn { flex: 1; height: 40px; min-height: 40px; padding: 0 10px; }
 .btn.primary.dis { opacity: .4; }
 .lpill { position: sticky; bottom: 92px; align-self: center; margin: 0 auto; width: max-content; max-width: calc(100% - 32px); background: var(--ink); color: var(--card); font: 600 13px/1.3 var(--body); padding: 8px 12px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.2); z-index: 4; text-align: center; }
@@ -769,35 +773,35 @@ table.data td.desc { white-space: normal; color: var(--muted); font-size: 13px; 
 <section class="lsnsheet" id="fmsheet" role="dialog" aria-modal="true" aria-label="Your first match" hidden></section>
 <div class="lscrim" id="pscrim" hidden></div>
 <section class="lsheet psheet" id="psheet" role="dialog" aria-modal="true" aria-label="Personality" hidden></section>
-<script src="version.js?v=188bafa52fe8"></script>
-<script src="skin.js?v=188bafa52fe8"></script>
-<script src="data.js?v=188bafa52fe8"></script>
-<script src="fields.js?v=188bafa52fe8"></script>
-<script src="engine.js?v=188bafa52fe8"></script>
-<script src="abilities.js?v=188bafa52fe8"></script>
-<script src="primer/lessons.js?v=188bafa52fe8"></script>
-<script src="primer/primer.js?v=188bafa52fe8"></script>
-<script src="brain.js?v=188bafa52fe8"></script>
-<script src="bot.js?v=188bafa52fe8"></script>
-<script src="squad.js?v=188bafa52fe8"></script>
-<script src="watch.js?v=188bafa52fe8"></script>
-<script src="ui.js?v=188bafa52fe8"></script>
-<script src="fx.js?v=188bafa52fe8"></script>
-<script src="app/core.js?v=188bafa52fe8"></script>
-<script src="app/matches.js?v=188bafa52fe8"></script>
-<script src="app/field.js?v=188bafa52fe8"></script>
-<script src="app/ride.js?v=188bafa52fe8"></script>
-<script src="app/sheets.js?v=188bafa52fe8"></script>
-<script src="app/zoom.js?v=188bafa52fe8"></script>
-<script src="app/overlay.js?v=188bafa52fe8"></script>
-<script src="app/bars.js?v=188bafa52fe8"></script>
-<script src="app/newgame.js?v=188bafa52fe8"></script>
-<script src="app/lineup.js?v=188bafa52fe8"></script>
-<script src="app/botturn.js?v=188bafa52fe8"></script>
-<script src="app/datasheets.js?v=188bafa52fe8"></script>
-<script src="app/matchlog.js?v=188bafa52fe8"></script>
-<script src="app/taps.js?v=188bafa52fe8"></script>
-<script src="app/primer.js?v=188bafa52fe8"></script>
-<script src="app/main.js?v=188bafa52fe8"></script>
+<script src="version.js?v=490a434e0d9f"></script>
+<script src="skin.js?v=490a434e0d9f"></script>
+<script src="data.js?v=490a434e0d9f"></script>
+<script src="fields.js?v=490a434e0d9f"></script>
+<script src="engine.js?v=490a434e0d9f"></script>
+<script src="abilities.js?v=490a434e0d9f"></script>
+<script src="primer/lessons.js?v=490a434e0d9f"></script>
+<script src="primer/primer.js?v=490a434e0d9f"></script>
+<script src="brain.js?v=490a434e0d9f"></script>
+<script src="bot.js?v=490a434e0d9f"></script>
+<script src="squad.js?v=490a434e0d9f"></script>
+<script src="watch.js?v=490a434e0d9f"></script>
+<script src="ui.js?v=490a434e0d9f"></script>
+<script src="fx.js?v=490a434e0d9f"></script>
+<script src="app/core.js?v=490a434e0d9f"></script>
+<script src="app/matches.js?v=490a434e0d9f"></script>
+<script src="app/field.js?v=490a434e0d9f"></script>
+<script src="app/ride.js?v=490a434e0d9f"></script>
+<script src="app/sheets.js?v=490a434e0d9f"></script>
+<script src="app/zoom.js?v=490a434e0d9f"></script>
+<script src="app/overlay.js?v=490a434e0d9f"></script>
+<script src="app/bars.js?v=490a434e0d9f"></script>
+<script src="app/newgame.js?v=490a434e0d9f"></script>
+<script src="app/lineup.js?v=490a434e0d9f"></script>
+<script src="app/botturn.js?v=490a434e0d9f"></script>
+<script src="app/datasheets.js?v=490a434e0d9f"></script>
+<script src="app/matchlog.js?v=490a434e0d9f"></script>
+<script src="app/taps.js?v=490a434e0d9f"></script>
+<script src="app/primer.js?v=490a434e0d9f"></script>
+<script src="app/main.js?v=490a434e0d9f"></script>
 </body>
 </html>
