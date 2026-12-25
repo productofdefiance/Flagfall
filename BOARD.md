@@ -1,12 +1,13 @@
-STATUS · updated 25 Dec 2026, 2:20 pm ET
+STATUS · updated 25 Dec 2026, 2:41 pm ET
 
-NEEDS YOU · 6
+NEEDS YOU · 7
   1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201
   2. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4
   3. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3
   4. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2
   5. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1
-  6. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick…
+  6. F055-4 · 25 Dec · Which foot unit fills the 13v13 default squad's extra slot… · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D4
+  7. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -15,7 +16,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (24 Dec, 8:45 pm ET)
-  Queue: 12 jobs waiting, oldest 22 min · lab using 11 of 20
+  Queue: 6 jobs waiting, oldest 0 min · lab using 7 of 20
   nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 24 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -29,6 +30,7 @@ FLAGS (open, newest first)
   ! F065-3 · ASK · 25 Dec · missed_kill can't see a fair swap. 104…
   ! F065-2 · ASK · 25 Dec · wounded_reach calls a hex safe without its…
   ! F065-1 · ASK · 25 Dec · warm_reach is too noisy to read. 1,330…
+  ! F055-4 · ASK · 25 Dec · Which foot unit fills the 13v13 default…
     F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…
     F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…
@@ -37,7 +39,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    055 Cavalry lab · PR #202 · Draft · checks fail · not reviewed
+    055 Cavalry lab · PR #202 · Draft · checks running · not reviewed
     064-2 Mirror bot lineup · PR #201 · Ready · checks pass · reviewed: merge
     065 Match moments · PR #208 · Draft · checks running · not reviewed
   Ready to start
@@ -56,8 +58,4 @@ CHATS
     FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?
     FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec
     FF Games v4.11.00 - · game analysis: random squads at 13v13 · opened 24 Dec
-    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec
-    FF UI v4.11.00 - Reload badge · a badge for Heavy Ranged that cannot attack next turn · opened 25 Dec
-  Closed (last 5)
-    FF Levy v4.11.00 · closed 25 Dec · squad rules designed with the Editor (directions, nothing locked); next a UI…
 (cut to fit: the rest is on the status page)
