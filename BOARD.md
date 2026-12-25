@@ -1,4 +1,4 @@
-STATUS · updated 25 Dec 2026, 4:11 pm ET
+STATUS · updated 25 Dec 2026, 4:27 pm ET
 
 NEEDS YOU · 7
   1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/
@@ -12,11 +12,11 @@ NEEDS YOU · 7
 
 VERSION
   On main: v4.11.01 · Build 54 · Rules v3.15 · Brain 17
-  Building: 055 → YY · would be v4.12.00 if merged next; 065 → none · no version
+  Building: 055 → YY · would be v4.12.00 if merged next; 065 → none · no version; 066 → ZZ · would be v4.11.02 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (24 Dec, 8:45 pm ET)
-  Queue: 30 jobs waiting, oldest 89 min · lab using 5 of 20
+  Queue: 13 jobs waiting, oldest 106 min · lab using 5 of 20
   same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
   nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 24 Dec
 
@@ -42,8 +42,9 @@ BUILDS
   Building
     055 Cavalry lab · PR #202 · needs sync · checks pass · not reviewed
     065 Match moments · PR #208 · Ready · checks pass · not reviewed
+    066 Reload dot · PR #210 · Draft · checks running · not reviewed
   Ready to start
-    066 Reload dot
+    none
   Waiting
     none
   Merged (last 3)
@@ -58,5 +59,4 @@ CHATS
     FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?
     FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec
     FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec
-    FF UI v4.11.00 - Reload badge · a badge for Heavy Ranged that cannot attack next turn · opened 25 Dec
 (cut to fit: the rest is on the status page)
