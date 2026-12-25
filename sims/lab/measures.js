@@ -10,6 +10,27 @@
 const ST = require("./sideturn.js");   // Brief 037-2: every bot side-turn, as a histogram per game
 const isLight = (E, st, u) => /^light/.test(E.card(st, u).icon || "");
 
+/** Who of `team` (not flag holders) stands inside the reach of an enemy special warmed up the turn before: Map uid → the
+    warmed units' uids, in unit order; null when no enemy special is warm. The reach is the warmed unit's movement next
+    turn plus its special's (Bot.canThreaten). Used by `specialsafety` and by sims/moments' warm_reach (Brief 065). */
+function inWarmReach(E, Bot, st, team) {
+  const reachOf = (w) => {
+    const k = E.specialOf(st, w), n = (st.rs.specials && st.rs.specials[k]) || {}, c = E.card(st, w);
+    if (k === "javelin") return n.maxRange || 3;
+    if (k === "arcHit" || k === "pickOff" || k === "skewer") return 1;
+    return c.range > 1 ? c.range : 1;
+  };
+  const warm = E.alive(st).filter((w) => w.team !== team && w.sp === "warm");
+  if (!warm.length) return null;
+  const out = new Map();
+  for (const u of E.alive(st)) {
+    if (u.team !== team || E.isHolder(st, u)) continue;
+    const by = warm.filter((w) => Bot.canThreaten(st, w, u.hex, reachOf(w))).map((w) => w.uid);
+    if (by.length) out.set(u.uid, by);
+  }
+  return out;
+}
+
 const MEASURES = {
   outcome: {
     about: "How the game ended, in the baseline table's terms, and how it went for brain A.",
@@ -391,21 +412,9 @@ const MEASURES = {
     make(ctx) {
       const { E, Bot } = ctx, o = Object.fromEntries(MEASURES.specialsafety.columns.map((k) => [k, 0]));
       let key = "", start = null, watch = null, pend = null;   // watch: units that ended inside reach, waiting for the warmed side's next turn
-      const reachOf = (st, w) => {
-        const k = E.specialOf(st, w), n = (st.rs.specials && st.rs.specials[k]) || {}, c = E.card(st, w);
-        if (k === "javelin") return n.maxRange || 3;
-        if (k === "arcHit" || k === "pickOff" || k === "skewer") return 1;
-        return c.range > 1 ? c.range : 1;
-      };
       const warmers = (st, team) => E.alive(st).filter((w) => w.team !== team && w.sp === "warm").map((w) => w.uid);
       /** uids of `team`'s units (not holders) inside the reach of any warmed-up enemy special. */
-      const exposed = (st, team) => {
-        const warm = E.alive(st).filter((w) => w.team !== team && w.sp === "warm");
-        if (!warm.length) return null;
-        const out = new Set();
-        for (const u of E.alive(st)) if (u.team === team && !E.isHolder(st, u) && warm.some((w) => Bot.canThreaten(st, w, u.hex, reachOf(st, w)))) out.add(u.uid);
-        return out;
-      };
+      const exposed = (st, team) => { const x = inWarmReach(E, Bot, st, team); return x && new Set(x.keys()); };
       const close = (st) => {
         if (!start) return;
         const now = exposed(st, start.team) || new Set();
@@ -1351,4 +1360,4 @@ MEASURES.rider_play = {
 };
 
 const ALWAYS = ["outcome", "timing", "stall", "lead", "alone", "victory", "sideturn", "holder_sorties", "open_flag"];   // sideturn: Brief 033; holder_sorties: Brief 040; open_flag: Brief 049
-module.exports = { MEASURES, ALWAYS };
+module.exports = { inWarmReach, MEASURES, ALWAYS };

@@ -110,13 +110,54 @@ Nothing to play. The design chat runs the report and the exam on its private rec
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
+- **What's in:** all seven parts, in `sims/moments/` (`README.md` there says how to run it): the core, six checks, the report (`--json`, `--note`, `--compact`, `--deep`, folder mode), the exam, the 40-item public bank with its builder, two tests; the CLAUDE.md rule; the clean-up. Built on `claude/sharp-wright-l96ihy`, started from `brief/065-match-moments`.
+- **Time and moments per check, one match per format** (Brain 17 mirrors, one core; milliseconds, then moments):
+
+  | Check | 5v5 | 7v7 | 9v9 | 13v13 |
+  |---|---|---|---|---|
+  | `missed_kill` | 28 ms, 0 | 49 ms, 1 | 122 ms, 2 | 292 ms, 2 |
+  | `warm_reach` | under 1 ms, 10 | under 1 ms, 24 | under 1 ms, 17 | 1 ms, 19 |
+  | `wounded_reach` | 16 ms, 3 | 59 ms, 8 | 51 ms, 3 | 382 ms, 5 |
+  | `idle` | 1 ms, 0 | under 1 ms, 0 | under 1 ms, 0 | under 1 ms, 0 |
+  | `luck` | 5 ms, 1 | 4 ms, 0 | 4 ms, 0 | 7 ms, 2 |
+  | `lone_holder` | 1 ms, 0 | 1 ms, 2 | 1 ms, 1 | under 1 ms, 0 |
+
+  The whole report on the longest 13v13 match of the 18 in the bank's pool (268 steps, 50 turns) takes 0.8 seconds on two cores, against a limit of 60.
+- **Of 20 random moments per check, how many looked worth a person's time** (Claude Code's reading, drawn from the bank's 72 computer-only matches; one reader, one pass, so read it as rough):
+
+  | Check | Moments in 72 matches | Worth it, of 20 | What the rest were |
+  |---|---|---|---|
+  | `missed_kill` | 104 (81 `certain`) | 10 | the unit removed someone else, or is the holder and stayed on its flag (F065-3) |
+  | `idle` | 35 | 15 | the same standoff flagged twice, once per unit. Most are late standoffs where neither side comes out |
+  | `luck` | 30 | 0 as decisions; all 20 correct | it explains a result, it teaches nothing (F065-4) |
+  | `lone_holder` | 57 | 4 | the match was already lost, one unit against three or more |
+  | `wounded_reach` | 430 | 4 | the unit was there because it had just attacked (F065-2) |
+  | `warm_reach` | 1,330 | 4 | early turns, when half the board is in some special's reach (F065-1) |
+
+- **The exam on the public bank: a demonstration, not a recommendation.** 5 dice seeds an item; each cell is passed / failed / not reached.
+
+  | Check | Items | Brain 17 (`unit` 6) | `model.unit=9` | `model.unit=12` |
+  |---|---|---|---|---|
+  | `missed_kill` | 17 | 16 / 48 / 21 | 40 / 29 / 16 | 30 / 20 / 35 |
+  | `wounded_reach` | 11 | 5 / 50 / 0 | 12 / 43 / 0 | 25 / 30 / 0 |
+  | `idle`, `lone_holder`, `warm_reach` | 4 each | 0 / 20 / 0 each | the same | the same |
+  | All | 40 | 21 / 158 / 21 | 52 / 132 / 16 | 55 / 110 / 35 |
+
+  9 changed 8 items and 12 changed 12. Each run takes about 50 seconds on four cores. **Don't read it as "raise the setting":** the bank holds moments picked because a brain got them flagged, and 22 of the 40 are Brain 17's own, so nearly any change would score better than Brain 17 on it. It shows what a setting changes; only games show whether it wins more.
+- **The bank, read by hand.** 13 `certain` items, each read. Seven were dropped as sensible choices, listed with reasons in `bank.js` (`DROPPED`): five where the same unit helped remove or badly hurt a stronger one, one where the unit would have ended alone among five enemies for a 3 HP target, one on the last turn of a lost match. After the first reading the script also leaves out `certain` items whose attacker is the holder or removed someone itself that turn; the check itself is unchanged.
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Primer (lessons added or changed, or none):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
+  - `measures.js`: the part of `specialsafety` that finds who stands in a warm special's reach is now a function (`inWarmReach`) that `warm_reach` also calls, instead of a second version.
+  - `tools/run-tests.js` looks in `sims/moments/` too, or the new tests would never run.
+  - `watch.js` refuses `brain17:model.unit=9` (it takes `brain17:unit=9`), and it is a game-key file, so the core reads the written-out form itself. Both forms work in the exam; a watch link still takes only the short one.
+  - The README's `data/` line also named the removed summary, so it is corrected.
+- **Checks run and results (paste regression hashes):** in progress.
+- **Baseline table (rule changes only):** n/a.
+- **Bot minimum (met / not met, with numbers):** n/a: no brain changes.
+- **Primer (lessons added or changed, or none):** none.
+- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** n/a.
 - **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - `missed_kill` doesn't try two moves, a swap first or a Charge after a move, and ignores the hits a Breakaway takes on its way, so it can miss a kill.
+  - The exam judges one side-turn. `idle` and `lone_holder` items failed on every seed for every brain tried, so those 8 items separate nothing yet.
+  - Tested on computer-only matches only, as the brief says. The design chat's run on its private records is the first on a human's.
+- **Flags closed / opened:** none closed. Opened F065-1 to F065-4 (`flags/065.md`): three checks as defined are too noisy or miss a case, and `luck` can't be examined.
+- **Pull request:** to come.
