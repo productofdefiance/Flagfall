@@ -105,8 +105,8 @@
     const tok = {}, flags = {};
     let lines = "", ghosts = "";
     for (const r of Anim.plays) { const s = FXD.sample(r.play, now - r.t0); Object.assign(tok, s.tokens); Object.assign(flags, s.flags); lines += s.svg; }
-    for (const g of svg.querySelectorAll("g.unit[data-uid]")) {
-      const k = tok[g.dataset.uid], hp = g.querySelector("text.hp");
+    for (const g of svg.querySelectorAll("g.unit[data-uid], .reloaddot")) {   // Brief 066: a reload dot rides with its token
+      const k = tok[g.dataset.uid || g.dataset.dot], hp = g.querySelector("text.hp");
       if (k && !k.ghost) {
         const [x, y] = pos(g.dataset.hex);
         g.setAttribute("transform", `translate(${(k.p[0] - x).toFixed(1)} ${(k.p[1] - y).toFixed(1)})`);
