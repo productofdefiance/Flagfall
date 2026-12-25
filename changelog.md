@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.11.01 | v3.15 | brain17 | v15 | 54 |
 | v4.11.00 | v3.15 | brain17 | v15 | 53 |
 | v4.10.01 | v3.15 | brain17 | v15 | 52 |
 | v4.10.00 | v3.15 | brain17 | v15 | 51 |
@@ -55,6 +56,23 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.11.01 · Build 54 — Brief 064-2 · Mirror and the bot's lineup box (2026-12-26)
+
+Mirror moves to the bot's lineup, and the bot box on your Lineup screen now shows the squad the bot will field. No rule or bot changes; every match plays and replays as before.
+
+**What the Editor will notice**
+- Your own Lineup screen is back to two buttons: **Clear** (it was Reset; it still empties your squad) and Start match.
+- Below your units, the bot's box always shows the squad it will field: its own choice (now visible before the match) or the one you set.
+- Tap anywhere on the box to pick or edit North's squad (the › shows it opens).
+- One button at its top right: **Mirror** while the bot chooses its own (it copies your squad, Flagkeeper included: "North lineup now matches yours."), **Reset** once set (the bot's own squad comes back).
+- The bot's lineup screen reads **Clear · Mirror · Done**. Clear empties it; Reset (on the box) always means "back to the bot's own squad".
+- Mirror is greyed until your own squad is legal; tapping it says why ("Pick your own units first." or the squad rule's reason).
+
+**Under the hood**
+- `lineup.js`: the bot box draws the fielded squad from `App.botPicks` or `botOwnPick` (drawn exactly as Start match draws it, also used to open the bot's screen); the whole box is a button, › after the title, the corner button pinned top right beside the title and UC line; (`botpick-open` / `botpick-edit`, Enter and Space too) with one corner button; `boxMirror`, `boxReset` (a Reset within 0.6 s of a Mirror is ignored); the bot screen's Mirror copies `App.picks[App.botReturn]` into `App.botEdit`; `botScreenReset`.
+- `taps.js`: `botpick-mirror`, `botpick-reset`; `lineup-reset` on the bot's screen goes back to the bot's own squad.
+- `test_quickfeatures.js` (96 checks); `test_gamestart.js` and `test_rematch.js` updated for the tappable box and the Clear label.
 
 ## No game version · Build 53 — Brief 063 · File Versions (2026-12-21)
 
