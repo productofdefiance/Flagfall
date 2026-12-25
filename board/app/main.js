@@ -59,7 +59,7 @@
     document.body.addEventListener("click", (e) => {
       const s = e.target.closest("[data-seg]"); if (s && !s.disabled) { onSeg(s.dataset.seg, s.dataset.val); return; }
       const b = e.target.closest("[data-act]");
-      if (b && b.getAttribute("aria-disabled") === "true" && App.view === "lineup") { if (b.dataset.act === "lineup-next") lineupNext(); else if (b.dataset.act === "lineup-mirror") GGApp.lineupMirror(); return; }   // Brief 030: the reason in the dark pill
+      if (b && b.getAttribute("aria-disabled") === "true" && App.view === "lineup") { if (b.dataset.act === "lineup-next") lineupNext(); else if (b.dataset.act === "lineup-mirror") GGApp.lineupMirror(); else if (b.dataset.act === "botpick-mirror") GGApp.boxMirror(); return; }   // Brief 030: the reason in the dark pill
       if (b && b.getAttribute("aria-disabled") === "true") { if (b.dataset.why === PICK) pickNote(); else if (b.dataset.why && b.dataset.pill) reasonPill(b.dataset.why); else if (b.dataset.why) toast(b.dataset.why); return; }   // Brief 005: say why
       if (b && !b.disabled) { onAction(b.dataset.act, b); return; }
       const row = e.target.closest("#roster tr[data-uid]");

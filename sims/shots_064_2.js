@@ -1,10 +1,11 @@
-// Brief 064-2's screenshots at 393 × 665, 2× pixels: your Lineup footer (two buttons), the bot's Pick lineup footer
-// with Mirror, and the same screen after a tap.   node sims/shots_064_2.js   → briefs/img/064-2/build/
+// Brief 064-2's screenshots at 393 × 665, 2× pixels: your Lineup screen's bot box (the bot's own squad, Pick and
+// Mirror), the box after Mirror (Edit and Reset), and the bot's Pick lineup screen (Reset · Mirror · Done).
+// node sims/shots_064_2.js   → briefs/img/064-2/build/
 "use strict";
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const out = path.join(__dirname, "..", "briefs", "img", "064-2", "build");
-fs.mkdirSync(out, { recursive: true });
+fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
 const url = "file://" + path.join(__dirname, "..", "board", "index.html") + "?shots=1";
 
 (async () => {
@@ -13,6 +14,7 @@ const url = "file://" + path.join(__dirname, "..", "board", "index.html") + "?sh
   await page.emulateMedia({ reducedMotion: "reduce" });
   const click = (sel) => page.evaluate((s) => document.querySelector(s).click(), sel);
   const shoot = async (name) => { await page.waitForTimeout(200); await page.screenshot({ path: path.join(out, name + ".png") }); console.log(name); };
+  const toBox = () => page.evaluate(() => { const s = document.querySelector("#view-lineup .scroll"); s.scrollTop = s.scrollHeight; });
   const load = async () => { await page.goto(url); await page.waitForFunction(() => window.GGShots && document.querySelector('[data-act="new"]')); await page.waitForTimeout(150); };
   await load(); await page.evaluate(() => localStorage.clear()); await load();
   // 7v7, Open, you on South against the bot on North (the Editor's set-up)
@@ -21,10 +23,11 @@ const url = "file://" + path.join(__dirname, "..", "board", "index.html") + "?sh
   await page.evaluate(() => { const G = window.GGShots, s = G.App.setup; s.seed = "R28X-AJDH-DUP5"; s.first = "N"; s.players.N.type = "bot"; s.players.S.type = "human"; G.show("setup"); });
   await click('[data-act="setup-next"]');
   await page.evaluate(() => { document.getElementById("cover").hidden = true; });
-  await shoot("01-your-lineup-footer");
-  await click('[data-act="botpick-open"]');
-  await shoot("02-bot-lineup-mirror");
-  await click('[data-act="lineup-mirror"]');
-  await shoot("03-bot-lineup-after-mirror");
+  await toBox(); await shoot("01-box-bot-own-squad");
+  await page.evaluate(() => { const G = window.GGShots; G.App.mirrorAt = 0; });
+  await click('[data-act="botpick-mirror"]'); await toBox();
+  await shoot("02-box-after-mirror");
+  await click('[data-act="botpick-edit"]');
+  await shoot("03-bot-screen-reset-mirror-done");
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -137,11 +137,12 @@ const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelect
   await click(page, '[data-act="botpick-open"]'); await page.waitForTimeout(30);
   let bl = await page.evaluate(() => ({ title: document.querySelector("#view-lineup h2").textContent, note: document.querySelector("#view-lineup .note").textContent, back: document.querySelector("#view-lineup .backbar button").getAttribute("aria-label"), btn: document.querySelector('[data-act="lineup-next"]').textContent }));
   ok(bl.title === "South lineup" && bl.note === "South · Squad rule: Light only. For this game only." && bl.back === "Back to Your lineup" && bl.btn === "Done", "the bot lineup: SOUTH LINEUP, its note, back arrow and Done");
-  await click(page, '[data-act="lineup-reset"]');
+  // Brief 064-2: Reset on the bot's screen goes back to the bot's own squad, so the counts are emptied by hand here
+  await page.evaluate(() => { const G = window.GGShots; for (const c in G.App.botEdit.counts) G.App.botEdit.counts[c] = 0; G.show("lineup"); });
   for (const c of ["LR", "LR", "LR", "LA", "LM"]) await click(page, `[data-act="pick-plus"][data-card="${c}"]`);
   await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(30);
   bl = await page.evaluate(() => ({ title: document.querySelector("#view-lineup h2").textContent, blk: document.querySelector(".bp-blk") && document.querySelector(".bp-blk").textContent.replace(/\s+/g, " ") }));
-  ok(bl.title === "Your lineup" && /South lineup: picked by you/.test(bl.blk || "") && /5 of 5 UC · Light only/.test(bl.blk || "") && /Edit/.test(bl.blk) && /Clear/.test(bl.blk), "Done: back to Your lineup; the picked block " + bl.blk);
+  ok(bl.title === "Your lineup" && /South lineup/.test(bl.blk || "") && /5 of 5 UC · Light only/.test(bl.blk || "") && /Edit/.test(bl.blk) && /Reset/.test(bl.blk), "Done: back to Your lineup; the picked block " + bl.blk);
   // Start short: two taps within 4 s
   await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(30);
   await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(150);
