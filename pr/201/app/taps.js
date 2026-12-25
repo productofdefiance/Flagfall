@@ -287,8 +287,7 @@
       case "lineup-mirror": GGApp.lineupMirror(); break;   // Brief 064
       case "lineup-reset": {   // Brief 029 §5: every unit count to 0; an old preset's Flagkeeper stays; no confirm
         const p = curPick(); if (!p) break;
-        if (App.lineupMode === "bot") GGApp.botScreenReset();   // Brief 064-2: the bot's screen: back to the bot's own squad
-        else for (const c in p.counts) p.counts[c] = 0;
+        for (const c in p.counts) p.counts[c] = 0;   // Clear (Brief 064-2; Reset before): empties the squad on your screen and on the bot's
         App.lineupShortAt = 0; App.lineupCard = null; renderLineupCard(); renderLineup(); break;
       }
       case "botpick-open": case "botpick-edit": openBotPick(); break;

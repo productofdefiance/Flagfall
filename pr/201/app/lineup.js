@@ -82,8 +82,8 @@
         : `<button type="button" class="btn bp-corner${mw ? " dis" : ""}" data-act="botpick-mirror" ${mw ? `aria-disabled="true" data-why="${esc(mw)}"` : ""}>Mirror</button>`;
       botBlock = `<div class="lu-rule"></div><div class="bp-blk bp-tap" role="button" tabindex="0" data-act="${set ? "botpick-edit" : "botpick-open"}" data-set="${set ? "you" : "bot"}"
           aria-label="${esc(name)} lineup, ${uc}. Open to ${set ? "edit" : "pick"} it." style="border-color:${bc};background:var(--${bs === "N" ? "northArc" : "southArc"})">
-          <div class="bp-top"><div class="bp-1" style="color:${bc}">${ic("bot", 18, bc)}${name} lineup</div>${corner}</div>
-          <div class="hint bp-uc"><span>${uc} · ${esc(Squad.label(rule))}</span>${ic("fwd", 18, "var(--muted)")}</div>
+          <div class="bp-1" style="color:${bc}">${ic("bot", 18, bc)}${name} lineup${ic("fwd", 16, bc)}</div>${corner}
+          <div class="hint bp-uc">${uc} · ${esc(Squad.label(rule))}</div>
           <div class="bp-chips">${Object.keys(rs.cards).filter((c) => fp.counts[c]).map((c) => `<span class="bp-chip">${tokenInline(iconKey(rs, c), bs, 16)}${fp.counts[c]} ${esc(rs.cards[c].name)}</span>`).join("")}</div></div>`;
     }
     const back = bot ? backbar(title).replace('data-act="go" data-to="home" aria-label="Back"', 'data-act="botpick-back" aria-label="Back to Your lineup"')
@@ -105,7 +105,7 @@
           <select class="inp" id="keeper-pick" data-keeper="1" style="height:40px;font-weight:600">${cards.map((c) => `<option value="${c}" ${c === pick.keeper ? "selected" : ""}>${esc(rs.cards[c].name)}</option>`).join("")}</select>
           <span class="hint">${statLine(kc)}. Moves ${E.capOf({ rs }, { card: pick.keeper, fk: true })} as keeper.</span></div></div></div>` : ""}
       <div class="urows">${rows}</div>${botBlock}
-    </div><div class="lpill" id="lpill" role="status" hidden></div><div class="footer"><button class="btn" data-act="lineup-reset" style="flex:1${nw}">Reset</button>${mirror}
+    </div><div class="lpill" id="lpill" role="status" hidden></div><div class="footer"><button class="btn" data-act="lineup-reset" style="flex:1${nw}">Clear</button>${mirror}
       <button class="btn primary${blocked ? " dis" : ""}" data-act="lineup-next" style="flex:2${nw}" ${blocked ? `aria-disabled="true" data-why="${esc(chk.reason)}"` : ""}>${label}</button></div></div>`);
   }
   /** The board's dark pill above the Lineup footer, for 3 seconds. */
@@ -165,11 +165,6 @@
     renderLineup();
     lineupPill(`${sideName(bs)} picks its own lineup again.`);
   }
-  /** Reset on the bot's Pick lineup screen (Brief 064-2): back to the bot's own squad, as the screen opened on it. */
-  function botScreenReset() {
-    const bs = botSide(); if (!bs) return;
-    App.botEdit = E.clone(botOwnPick(bs)); App.lineupShortAt = 0;
-  }
   /** Mirror (Brief 064, moved by 064-2 to the bot's Pick lineup screen): the pick on this screen becomes an exact copy of
       the human's, unit for unit and keeper. Done keeps it, the back arrow throws it away, as any pick here. One copy per tap. */
   function lineupMirror() {
@@ -190,5 +185,5 @@
     App.lineupCard = null; show("lineup");
   }
 
-  Object.assign(GGApp, { curPick, botSide, openLineup, renderLineupCard, renderLineup, lineupNext, openBotPick, lineupMirror, boxMirror, boxReset, botScreenReset });
+  Object.assign(GGApp, { curPick, botSide, openLineup, renderLineupCard, renderLineup, lineupNext, openBotPick, lineupMirror, boxMirror, boxReset });
 })();
