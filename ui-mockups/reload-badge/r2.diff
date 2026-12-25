@@ -1,5 +1,5 @@
---- ../flagfall/board/app/field.js	2026-12-25 18:40:40.988701819 +0400
-+++ board/app/field.js	2026-12-26 00:43:10.677584426 +0400
+--- a/field.js
++++ b/field.js
 @@ -179,6 +179,7 @@
      const iconsOnly = ui.iconsOnly = GGApp.hexPx() < 50;   // Brief 018 §8: hexes narrower than 50 px show icons only
      const v = viewer(), mine = "var(--move)", theirs = "var(--threat)";
@@ -46,7 +46,7 @@
 +      }
 +      if (rel) {
 +        const own = u.team === st.toMove;
-+        keyNote("reload", own && s.reloading ? `${UI.unitName(st, u)} attacked last turn: it can't attack this turn.` : `${UI.unitName(st, u)} has just attacked: it can't attack on its next turn.`);
++        keyNote("reload", own && s.reloading ? `${UI.unitName(st, u)} attacked last turn: no attack this turn.` : `${sideName(u.team)}'s ${UI.unitName(st, u)} just attacked: no attack next turn.`);
 +        if (V.dot) {
 +          const br = iconsOnly ? (V.farR || 8) : (V.nearR || 5.5), d = iconsOnly ? tr : tr - 0.5, bx = x + d * 0.7071, by = y - d * 0.7071;
 +          tops += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br}" fill="${V.dotCol || "var(--attack)"}" stroke="#fff" stroke-width="${iconsOnly ? 3 : 1.6}" pointer-events="none" opacity="${s.done ? 0.5 : 1}"/>`;
@@ -66,8 +66,8 @@
      if (opts && ui.drag && ui.drag.active) for (const uid of opts.swaps) { const f = E.unitByUid(st, uid); const [x, y] = pos(f.hex); out += `<circle cx="${x}" cy="${y}" r="${tr + 6}" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-dasharray="5 3" pointer-events="none"/>`; }
      // Firing a special (5c): legal targets ringed as Attack's are; Arc Hit outlines its arc around the chosen target.
      if (opts && ui.armed === "special" && opts.special) {
---- ../flagfall/board/app/bars.js	2026-12-25 18:40:40.988583521 +0400
-+++ board/app/bars.js	2026-12-25 18:42:19.036824989 +0400
+--- a/bars.js
++++ b/bars.js
 @@ -197,7 +197,7 @@
        </div>
        <div class="ub-right">
@@ -86,8 +86,8 @@
          <span role="img" aria-label="Can move ${mv} hex${mv === 1 ? "" : "es"}">→ ${mv}</span>`;
      const pct = s.maxHp ? Math.max(0, Math.min(100, (100 * s.hp) / s.maxHp)) : 0;
      el.innerHTML = `<button type="button" class="ub-handle" data-act="key-open" aria-controls="fieldkey" aria-label="Show the key"><span></span></button>
---- ../flagfall/board/app/sheets.js	2026-12-25 18:40:40.988701819 +0400
-+++ board/app/sheets.js	2026-12-26 00:42:41.220770175 +0400
+--- a/sheets.js
++++ b/sheets.js
 @@ -178,7 +178,7 @@
      return `<div class="grab" aria-hidden="true"></div>${head}${opt.status || ""}<div class="uc-stats">${stats}</div>${secs}`;
    }

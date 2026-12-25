@@ -1,10 +1,10 @@
 import json
 from playwright.sync_api import sync_playwright
 L=lambda s:[{'id':c if i==0 else c+str(i+1),'card':c} for c,n in s for i in range(n)]
-SQ1={'N':L([('HM',5),('HR',4),('HA',4)]),'S':L([('HA',1),('HC',4),('LC',4)])}
-# Game 35, start of South's turn 8 positions (HP approximate)
-G35={'pos':{'N-HR':'G12','N-HR4':'G10','N-HR3':'F8','N-HM2':'G14','N-HM4':'F13','N-HM3':'H11','N-HA2':'F11','N-HA3':'D12','N-HA4':'G9','N-HM5':'G11','N-HA':'G8','N-HM':'G4','S-HC':'G15','S-HC3':'I13','S-HC4':'H13','S-HA':'G22'},
- 'set':{'N-HR':{'attackedThis':True,'sp':'used','hp':11},'N-HR4':{'attackedThis':True},'N-HM3':{'sp':'warm'},'N-HM2':{'hp':9},'N-HM4':{'hp':12},'S-HC':{'hp':16},'S-HC3':{'sp':'charged'},'S-HC4':{'sp':'charged'}}}
+SQ1={'N':L([('HM',3),('HR',4),('HA',3)]),'S':L([('HA',1),('HC',2),('LM',3)])}
+# A made-up position: two North Heavy Ranged reloading (N-HR, N-HR4), one ready (N-HR3)
+G35={'pos':{'N-HR':'G11','N-HR4':'F9','N-HR3':'H8','N-HM':'G4','N-HM2':'F12','N-HM3':'H12','N-HA':'E10','N-HA2':'I11','S-HC':'G15','S-HC2':'H14','S-LM':'E14','S-HA':'G22'},
+ 'set':{'N-HR':{'attackedThis':True,'sp':'used','hp':10},'N-HR4':{'attackedThis':True},'N-HM3':{'sp':'warm'},'S-HC2':{'sp':'charged'}}}
 SQ2={'N':L([('HC',1),('LC',1),('HM',2),('HA',2),('HR',2),('LR',1),('LA',1),('LM',2)]),'S':L([('HC',1),('HM',2),('HA',2),('HR',4),('LR',2),('LM',2)])}
 OWN={'pos':{'N-HM':'F10','N-HM2':'H10','N-HA':'G10','N-HR':'G8','N-HR2':'I9','N-LR':'E9','N-LM':'D11','N-HA2':'G4','S-HM':'G13','S-HM2':'E13','S-HA':'H14','S-HR':'G15','S-HR2':'F15','S-HR3':'I15','S-HR4':'E15','S-LR':'D14','S-LM':'J13','S-HA2':'G22','S-HC':'H16'},
  'set':{'N-HR':{'attackedThis':True,'hp':10},'S-HR':{'attackedLast':True},'S-HR2':{'attackedLast':True,'braced':True},'S-HR3':{'attackedLast':True,'sp':'warm'},'S-HR4':{'attackedThis':True,'done':True},'S-HM':{'hp':13},'N-HM':{'hp':15}}}
