@@ -2,6 +2,7 @@
 
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
+- 2026-12-24 · nightly · v4.11.00 · [2026-12-24_nightly_health](v4.11.00/2026-12-24_nightly_health/SUMMARY.md): passed: all 24 night checks
 - 2026-12-23 · nightly · v4.11.00 · [2026-12-23_nightly_health-2](v4.11.00/2026-12-23_nightly_health-2/SUMMARY.md): passed: all 24 night checks
 - 2026-12-23 · nightly · v4.11.00 · [2026-12-23_nightly_health](v4.11.00/2026-12-23_nightly_health/SUMMARY.md): passed: all 24 night checks
 - 2026-12-21 · nightly · v4.11.00 · [2026-12-21_nightly_health](v4.11.00/2026-12-21_nightly_health/SUMMARY.md): passed: all 24 night checks
