@@ -65,12 +65,17 @@
     return { locked: null, canAdd };
   }
 
-  /** The squad check (2.2, 2.16). Returns { status: "ok" | "short" | "blocked", reason, short, used, size }.
+  /** One more unit the squad rule allows still fits under the cap (a Lineup row that can take +). */
+  const hasRoom = (rs, size, pick, rule) => Object.keys(rs.cards).some((code) => row(rs, code, rule === "random" ? "open" : rule, size, pick).canAdd);
+
+  /** The squad check (2.2, 2.16). Returns { status: "ok" | "short" | "blocked", reason, short, room, used, size }.
       Blocked reasons, first that applies: a forbidden unit, over the cap, Cavalry only's foot count, no foot unit.
-      A legal lineup below its cap is "short" (it may start after a warning). */
+      A legal lineup below its cap is "short" (it may start). `room` says whether one more unit the squad rule allows
+      would still fit under the cap: only then does the Lineup screen warn (Brief 055, 6: with an odd number of 1.5-UC
+      riders a squad can stand half a UC short with nothing that fits). */
   function check(rs, size, pick, rule) {
     rule = isRule(rule) ? rule : "open";
-    const u = units(pick), n = used(rs, pick), out = { status: "ok", reason: null, short: 0, used: n, size };
+    const u = units(pick), n = used(rs, pick), out = { status: "ok", reason: null, short: 0, room: false, used: n, size };
     const block = (reason) => Object.assign(out, { status: "blocked", reason });
     if (rule === "cavalry" && !cavalryFormat(size)) return block("Cavalry only needs 9v9 or 13v13.");
     for (const code of Object.keys(rs.cards).concat(Object.keys(u).filter((c) => !rs.cards[c]))) {
@@ -82,7 +87,7 @@
     const foot = footCount(rs, pick);
     if (rule === "cavalry" && foot > 1) return block("Cavalry only allows exactly one foot unit. Remove one to start.");
     if (foot < 1) return block("Add one foot unit to hold your flag.");
-    if (n < size) Object.assign(out, { status: "short", short: size - n });
+    if (n < size) Object.assign(out, { status: "short", short: size - n, room: hasRoom(rs, size, pick, rule) });
     return out;
   }
   /** The same check on a lineup in the engine's form ([{ id, card, fk? }]). */

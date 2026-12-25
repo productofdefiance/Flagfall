@@ -79,7 +79,7 @@
     ["trait", "Trait", "trait"], ["brace", "When braced", "brace"], ["reload", "Reloads", "bool"], ["evade", "Evade", "bool"], ["beings", "Unit cap (UC)", "num", 1]
   ];
   function rsOptions(selected) {
-    return Object.values(App.rulesets).sort((a, b) => a.name.localeCompare(b.name)).map((r) => `<option value="${esc(r.id)}" ${r.id === selected ? "selected" : ""}>${esc(r.name)}</option>`).join("");
+    return Object.values(App.rulesets).filter((r) => !r.candidate || r.id === selected).sort((a, b) => a.name.localeCompare(b.name)).map((r) => `<option value="${esc(r.id)}" ${r.id === selected ? "selected" : ""}>${esc(r.name)}</option>`).join("");
   }
   function rsBar() {
     const inMatch = App.match && App.st && App.st.phase !== "over" ? `The match in progress uses its own copy of “${esc(App.match.rs.name)}”. Changes apply to the next match.` : "Changes apply to the next match you start.";

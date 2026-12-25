@@ -109,13 +109,13 @@
     el.textContent = msg; el.hidden = false;
     clearTimeout(lineupPill._t); lineupPill._t = setTimeout(() => { const x = $("lpill"); if (x) x.hidden = true; }, 3000);
   }
-  /** Start match (or Done, or Next) on the Lineup screen: the squad check first; a short squad needs a second tap
-      within 4 seconds. */
+  /** Start match (or Done, or Next) on the Lineup screen: the squad check first; a short squad with room for another
+      unit needs a second tap within 4 seconds. One with no unit that still fits starts on the first tap (Brief 055). */
   function lineupNext() {
     const t = App.lineupSide, { rs, format, rule } = lineupCtx(), size = formatOf(format).size, bot = App.lineupMode === "bot";
     const chk = Squad.check(rs, size, curPick(), rule);
     if (chk.status === "blocked") { lineupPill(chk.reason); return; }
-    if (chk.status === "short") {
+    if (chk.status === "short" && chk.room) {
       const now = Date.now();
       if (!App.lineupShortAt || now - App.lineupShortAt > 4000) {
         App.lineupShortAt = now;

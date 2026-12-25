@@ -63,7 +63,7 @@
   const DICE = [[0, "Zero"], [1, "One"], [2, "Two"]];
   const newestId = () => (D.PRESETS && D.PRESETS.length ? D.PRESETS[D.PRESETS.length - 1].id : D.DEFAULT_RULESET.id);
   /** The rule set a set-up plays: the newest preset while "Newest" is chosen (the default), else the one chosen. */
-  const rsIdOf = (s) => (!s.rulesetId || s.rulesetId === "newest" || !App.rulesets[s.rulesetId] ? newestId() : s.rulesetId);
+  const rsIdOf = (s) => (!s.rulesetId || s.rulesetId === "newest" || !App.rulesets[s.rulesetId] || App.rulesets[s.rulesetId].candidate ? newestId() : s.rulesetId);   // Brief 055: a lab candidate is no longer offered for new games
   /** A bot side's brain: the board's default opponent (brain.js) while "Default" is chosen, else the one chosen. */
   const brainIdOf = (p) => (!p.brainId || p.brainId === "default" || !App.brains[p.brainId] ? BR.DEFAULT_OPPONENT : p.brainId);
   const sizeLabel = (fm) => `${fm.size}v${fm.size}`;
@@ -228,7 +228,7 @@
   function renderSettings() {
     const s = App.setup, rs = App.rulesets[rsIdOf(s)] || D.DEFAULT_RULESET, fm = formatOf(s.format);
     const lab = (t, tag) => `<div class="pk-l set-l"><span>${t}</span>${tag ? notBuilt : ""}</div>`;
-    const rsOpts = `<option value="newest" ${!s.rulesetId || s.rulesetId === "newest" ? "selected" : ""}>Newest (Rules ${esc(newestId())})</option>` + Object.values(App.rulesets).sort((a, b) => a.name.localeCompare(b.name)).map((r) => `<option value="${esc(r.id)}" ${r.id === s.rulesetId ? "selected" : ""}>${esc(r.name)}</option>`).join("");
+    const rsOpts = `<option value="newest" ${!s.rulesetId || s.rulesetId === "newest" ? "selected" : ""}>Newest (Rules ${esc(newestId())})</option>` + Object.values(App.rulesets).filter((r) => !r.candidate).sort((a, b) => a.name.localeCompare(b.name)).map((r) => `<option value="${esc(r.id)}" ${r.id === s.rulesetId ? "selected" : ""}>${esc(r.name)}</option>`).join("");
     const brainOpts = (sel) => `<option value="default" ${!sel || sel === "default" ? "selected" : ""}>Default (${esc(App.brains[BR.DEFAULT_OPPONENT] ? App.brains[BR.DEFAULT_OPPONENT].name : BR.DEFAULT_OPPONENT)})</option>` + Object.values(App.brains).sort((a, b) => a.name.localeCompare(b.name)).map((b) => `<option value="${esc(b.id)}" ${b.id === sel ? "selected" : ""}>${esc(b.name)}</option>`).join("");
     const bots = ["N", "S"].filter((t) => s.players[t].type === "bot"), both = !bots.length;
     paintView($("view-settings"), `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
