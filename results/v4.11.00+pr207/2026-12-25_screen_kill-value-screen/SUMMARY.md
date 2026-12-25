@@ -1,0 +1,58 @@
+# kill-value-screen
+
+**Question:** Does Brain 17 play better when it values removing a unit more? The kill value (model.unit, 6 today, for the units it removes and the units it may lose) at 8, 10 and 12, each against the unchanged Brain 17 on v3.15, in all four formats: 400 games a line (200 per side), the same deals for every value within a format. Reads: share of decisive games won by the changed brain, turn-limit share, and how the games end. A screen: one standard error is about 2.5 points, so it finds only a move of about 5 points or more; a promising value goes to a confirm at 1,000 or more games a side, on v3.16 at 9v9 and 13v13 once brief 055 has merged. No default changes from this.
+
+**Answer:** 12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 37.3% (unit8-5v5) to 56.3% (unit8-9v9).
+
+**Key table** (v4.11.00+pr207, 4800 games; tiebreak wins counted apart from KOs and draws)
+
+| Matchup | Games | A wins (KO/TKO) | B wins (KO/TKO) | A tiebreak | B tiebreak | Draws | Holder KO | Pull KO | TKO | Ended on turn limit | Games with a pull | Avg turn | First mover's share of decisive |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| unit8-5v5: brain17:unit=8 v brain17, blitz5, mixed | 400 | 131 | 224 | 9 | 18 | 18 | 85.5% | 0.0% | 3.3% | 11.3% | 0.0% | 14.57 | 30.1% |
+| unit10-5v5: brain17:unit=10 v brain17, blitz5, mixed | 400 | 137 | 229 | 3 | 11 | 20 | 88.0% | 0.3% | 3.3% | 8.5% | 0.3% | 13.84 | 26.8% |
+| unit12-5v5: brain17:unit=12 v brain17, blitz5, mixed | 400 | 128 | 225 | 10 | 14 | 23 | 84.5% | 0.0% | 3.8% | 11.8% | 0.0% | 14.33 | 28.9% |
+| unit8-7v7: brain17:unit=8 v brain17, std7, mixed | 400 | 189 | 179 | 12 | 7 | 13 | 87.8% | 0.0% | 4.3% | 8.0% | 0.0% | 16.98 | 48.4% |
+| unit10-7v7: brain17:unit=10 v brain17, std7, mixed | 400 | 181 | 187 | 9 | 19 | 4 | 89.0% | 0.3% | 2.8% | 8.0% | 0.3% | 16.38 | 56.5% |
+| unit12-7v7: brain17:unit=12 v brain17, std7, mixed | 400 | 158 | 211 | 11 | 9 | 11 | 89.8% | 0.0% | 2.5% | 7.8% | 0.0% | 16.09 | 46.6% |
+| unit8-9v9: brain17:unit=8 v brain17, s9, default | 400 | 209 | 159 | 15 | 15 | 2 | 89.5% | 0.0% | 2.5% | 8.0% | 0.0% | 17.75 | 46.7% |
+| unit10-9v9: brain17:unit=10 v brain17, s9, default | 400 | 189 | 176 | 10 | 14 | 11 | 89.0% | 0.0% | 2.3% | 8.8% | 0.0% | 17.82 | 38.9% |
+| unit12-9v9: brain17:unit=12 v brain17, s9, default | 400 | 184 | 188 | 9 | 12 | 7 | 90.0% | 0.0% | 3.0% | 7.0% | 0.0% | 17.95 | 41.7% |
+| unit8-13v13: brain17:unit=8 v brain17, s13, default | 400 | 182 | 198 | 8 | 4 | 8 | 91.8% | 1.0% | 2.3% | 5.0% | 1.0% | 18.42 | 44.0% |
+| unit10-13v13: brain17:unit=10 v brain17, s13, default | 400 | 165 | 222 | 4 | 5 | 4 | 94.3% | 0.3% | 2.3% | 3.3% | 0.3% | 17.66 | 39.3% |
+| unit12-13v13: brain17:unit=12 v brain17, s13, default | 400 | 159 | 231 | 6 | 3 | 1 | 96.3% | 0.0% | 1.3% | 2.5% | 0.0% | 16.78 | 39.0% |
+
+**Stalls** (`tables/stall.csv`):
+- unit8-5v5: first attack on turn 1.4 and last damage on turn 14.1 on average (turn-limit games: 1.3 and 20.5). Turn-limit games end with 9.3 side-turns without an attack or pull on average. 57.8% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- unit10-5v5: first attack on turn 1.5 and last damage on turn 13.5 on average (turn-limit games: 1.4 and 21.6). Turn-limit games end with 7.1 side-turns without an attack or pull on average. 58.8% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- unit12-5v5: first attack on turn 1.5 and last damage on turn 13.8 on average (turn-limit games: 1.4 and 20.6). Turn-limit games end with 9.1 side-turns without an attack or pull on average. 57.4% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- unit8-7v7: first attack on turn 2.1 and last damage on turn 16.0 on average (turn-limit games: 2.2 and 23.3). Turn-limit games end with 23.8 side-turns without an attack or pull on average. 75.0% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- unit10-7v7: first attack on turn 2.2 and last damage on turn 15.6 on average (turn-limit games: 2.3 and 25.8). Turn-limit games end with 18.6 side-turns without an attack or pull on average. 53.1% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- unit12-7v7: first attack on turn 2.2 and last damage on turn 15.6 on average (turn-limit games: 2.2 and 28.3). Turn-limit games end with 13.8 side-turns without an attack or pull on average. 61.3% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- unit8-9v9: first attack on turn 2.4 and last damage on turn 16.8 on average (turn-limit games: 2.3 and 27.9). Turn-limit games end with 24.7 side-turns without an attack or pull on average. 59.4% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- unit10-9v9: first attack on turn 2.4 and last damage on turn 16.5 on average (turn-limit games: 2.5 and 24.7). Turn-limit games end with 30.9 side-turns without an attack or pull on average. 71.4% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- unit12-9v9: first attack on turn 2.4 and last damage on turn 17.1 on average (turn-limit games: 2.3 and 28.0). Turn-limit games end with 24.3 side-turns without an attack or pull on average. 53.6% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- unit8-13v13: first attack on turn 2.4 and last damage on turn 17.8 on average (turn-limit games: 2.5 and 38.5). Turn-limit games end with 23.3 side-turns without an attack or pull on average. 50.0% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- unit10-13v13: first attack on turn 2.5 and last damage on turn 17.2 on average (turn-limit games: 2.4 and 36.8). Turn-limit games end with 27.2 side-turns without an attack or pull on average. 53.8% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- unit12-13v13: first attack on turn 2.5 and last damage on turn 16.5 on average (turn-limit games: 2.8 and 37.0). Turn-limit games end with 26.5 side-turns without an attack or pull on average. 40.0% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+
+**Holder sorties** (the holder leaves its own flag: join = B4, threatened = an enemy could pull the empty flag next turn, free = none could; hit / fell = the flag lost HP / fell before a unit stood on it again):
+- unit8-5v5: A (brain17:unit=8): join 123 (hit 0, fell 0), threatened 4 (hit 0, fell 0), free 150 (hit 0, fell 0). B (brain17): join 212 (hit 0, fell 0), threatened 2 (hit 0, fell 0), free 128 (hit 0, fell 0).
+- unit10-5v5: A (brain17:unit=10): join 159 (hit 0, fell 0), threatened 3 (hit 0, fell 0), free 150 (hit 1, fell 1). B (brain17): join 199 (hit 0, fell 0), threatened 4 (hit 0, fell 0), free 107 (hit 0, fell 0).
+- unit12-5v5: A (brain17:unit=12): join 132 (hit 0, fell 0), threatened 2 (hit 0, fell 0), free 206 (hit 0, fell 0). B (brain17): join 205 (hit 0, fell 0), threatened 4 (hit 0, fell 0), free 124 (hit 0, fell 0).
+- unit8-7v7: A (brain17:unit=8): join 203 (hit 0, fell 0), threatened 6 (hit 0, fell 0), free 157 (hit 0, fell 0). B (brain17): join 176 (hit 0, fell 0), threatened 4 (hit 0, fell 0), free 144 (hit 0, fell 0).
+- unit10-7v7: A (brain17:unit=10): join 195 (hit 0, fell 0), threatened 7 (hit 1, fell 1), free 165 (hit 0, fell 0). B (brain17): join 182 (hit 0, fell 0), threatened 8 (hit 0, fell 0), free 137 (hit 0, fell 0).
+- unit12-7v7: A (brain17:unit=12): join 173 (hit 0, fell 0), threatened 7 (hit 0, fell 0), free 162 (hit 0, fell 0). B (brain17): join 190 (hit 0, fell 0), threatened 6 (hit 0, fell 0), free 169 (hit 0, fell 0).
+- unit8-9v9: A (brain17:unit=8): join 178 (hit 0, fell 0), threatened 3 (hit 0, fell 0), free 61 (hit 0, fell 0). B (brain17): join 115 (hit 0, fell 0), threatened 3 (hit 0, fell 0), free 71 (hit 0, fell 0).
+- unit10-9v9: A (brain17:unit=10): join 156 (hit 0, fell 0), threatened 3 (hit 0, fell 0), free 78 (hit 0, fell 0). B (brain17): join 131 (hit 0, fell 0), threatened 2 (hit 0, fell 0), free 83 (hit 0, fell 0).
+- unit12-9v9: A (brain17:unit=12): join 151 (hit 0, fell 0), threatened 2 (hit 0, fell 0), free 69 (hit 0, fell 0). B (brain17): join 118 (hit 0, fell 0), threatened 2 (hit 0, fell 0), free 74 (hit 0, fell 0).
+- unit8-13v13: A (brain17:unit=8): join 120 (hit 0, fell 0), threatened 1 (hit 0, fell 0), free 137 (hit 2, fell 2). B (brain17): join 137 (hit 0, fell 0), threatened 1 (hit 0, fell 0), free 131 (hit 2, fell 2).
+- unit10-13v13: A (brain17:unit=10): join 110 (hit 0, fell 0), threatened 4 (hit 0, fell 0), free 160 (hit 1, fell 1). B (brain17): join 145 (hit 0, fell 0), threatened 3 (hit 0, fell 0), free 122 (hit 0, fell 0).
+- unit12-13v13: A (brain17:unit=12): join 124 (hit 0, fell 0), threatened 0 (hit 0, fell 0), free 130 (hit 0, fell 0). B (brain17): join 144 (hit 0, fell 0), threatened 3 (hit 0, fell 0), free 115 (hit 0, fell 0).
+
+**Likely or proven:** unit8-5v5: a real difference at this sample, -5.1 standard errors from even. unit10-5v5: a real difference at this sample, -5.0 standard errors from even. unit12-5v5: a real difference at this sample, -5.0 standard errors from even. unit8-7v7: within noise (0.8 standard errors; F23 asks for 2+ at 1,000+ games before ruling). unit10-7v7: within noise (-0.8 standard errors; F23 asks for 2+ at 1,000+ games before ruling). unit12-7v7: a real difference at this sample, -2.5 standard errors from even. unit8-9v9: a real difference at this sample, 2.5 standard errors from even. unit10-9v9: within noise (0.4 standard errors; F23 asks for 2+ at 1,000+ games before ruling). unit12-9v9: within noise (-0.3 standard errors; F23 asks for 2+ at 1,000+ games before ruling). unit8-13v13: within noise (-0.6 standard errors; F23 asks for 2+ at 1,000+ games before ruling). unit10-13v13: a real difference at this sample, -2.9 standard errors from even. unit12-13v13: a real difference at this sample, -3.4 standard errors from even. Any cause behind a difference is likely, not isolated, unless a run was built to isolate it.
+
+**Flags raised:** none
+
+**Replay the odd games:** each row of `games.csv` has a `replay` link that opens that game on the board.
+- shortest game (7 turns, KO): seed ZYUB-YLXX-XBAM (unit8-5v5, game 140) [watch](https://productofdefiance.github.io/Flagfall/pr/207/?watch=ZYUB-YLXX-XBAM&v=v4.11.00%2Bpr207&rules=v3.15&format=blitz5&n=brain17%3Aunit%3D8&s=brain17&mixn=mixed&mixs=mixed&first=N)
+- longest game (50 turns, TKO): seed ZJ8S-J5LG-CN3M (unit8-13v13, game 60) [watch](https://productofdefiance.github.io/Flagfall/pr/207/?watch=ZJ8S-J5LG-CN3M&v=v4.11.00%2Bpr207&rules=v3.15&format=s13&n=brain17%3Aunit%3D8&s=brain17&mixn=default&mixs=default&first=N)
