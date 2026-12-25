@@ -2,6 +2,11 @@
 
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
+- 2026-12-24 · nightly · v4.11.00 · [2026-12-24_nightly_health](v4.11.00/2026-12-24_nightly_health/SUMMARY.md): passed: all 24 night checks
+- 2026-12-23 · nightly · v4.11.00 · [2026-12-23_nightly_health-2](v4.11.00/2026-12-23_nightly_health-2/SUMMARY.md): passed: all 24 night checks
+- 2026-12-23 · nightly · v4.11.00 · [2026-12-23_nightly_health](v4.11.00/2026-12-23_nightly_health/SUMMARY.md): passed: all 24 night checks
+- 2026-12-21 · nightly · v4.11.00 · [2026-12-21_nightly_health](v4.11.00/2026-12-21_nightly_health/SUMMARY.md): passed: all 24 night checks
+- 2026-12-21 · same · v4.11.00 · [2026-12-21_same-v4.11.00](v4.10.00/2026-12-20_release_release-v4-10-00/SUMMARY.md): same games as v4.10.00 (same game key)
 - 2026-12-21 · same · v4.10.01 · [2026-12-21_same-v4.10.01](v4.10.00/2026-12-20_release_release-v4-10-00/SUMMARY.md): same games as v4.10.00 (same game key)
 - 2026-12-20 · nightly · v4.10.00 · [2026-12-20_nightly_health](v4.10.00/2026-12-20_nightly_health/SUMMARY.md): passed: all 24 night checks
 - 2026-12-20 · release · v4.10.00 · [2026-12-20_release_release-v4-10-00](v4.10.00/2026-12-20_release_release-v4-10-00/SUMMARY.md): 5v5: mirror, 9.9% ended on the turn limit, A/B 471–481; 7v7: mirror, 10.3% ended on the turn limit, A/B 476–501; 9v9: mirror, 7.5% ended on the turn limit, A/B 505–479; 13v13: mirror, 4.1% ended on the turn limit, A/B 497–494.
