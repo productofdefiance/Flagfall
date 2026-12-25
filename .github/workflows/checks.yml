@@ -28,6 +28,7 @@ jobs:
     outputs:
       docs_only: ${{ steps.c.outputs.docs_only }}
       screen_only: ${{ steps.c.outputs.screen_only }}
+      base: ${{ steps.base.outputs.sha }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -42,6 +43,15 @@ jobs:
           node -e 'const R=require("./sims/lab/release_files.js"),f=require("fs").readFileSync("changed.txt","utf8").split("\n").filter(Boolean),c=R.classify(f);
             const docs=R.docsOnly(f), screen=c.screen.length>0&&!c.game.length&&!c.other.length;
             console.log(`docs_only=${docs}\nscreen_only=${screen}`)' | tee -a "$GITHUB_OUTPUT"
+      # The commit to compare against (the version check and the replay hashes' earlier board).
+      - name: Find the commit to compare against
+        id: base
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          sha="${PR_BASE:-$PUSH_BEFORE}"
+          if [ -z "$sha" ] || [ "$sha" = "0000000000000000000000000000000000000000" ]; then echo "sha=" >> "$GITHUB_OUTPUT"; else echo "sha=$sha" >> "$GITHUB_OUTPUT"; fi
 
   tests:
     name: tests (${{ matrix.job }})
@@ -80,13 +90,63 @@ jobs:
           NODE_PATH: /tmp/pw/node_modules
         run: node tools/run-tests.js --level quick --job ${{ matrix.job }}
 
+  # Brief 062: the replay hashes in parts. Each board (the earlier commit's and this one's) is hashed in parts
+  # (regress_engine.js --part K/N); `compare` joins them (sims/lab/join_hashes.js) and writes the summary as before.
+  # One place for the part count: the `part` list. To resize, list every K/N for the new N ("1/4", "2/4", …).
+  # 3 parts × 2 boards = 6 jobs, 3 at a time (max-parallel), so a pull request takes at most 8 machines at once with
+  # the 5 test jobs, of the account's 20 (Brief 024: the lab's daytime share leaves room for that).
+  hashes:
+    name: replay hashes (${{ matrix.board }} board, part ${{ matrix.part }})
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.screen_only != 'true'
+    runs-on: ubuntu-latest
+    # F052-1 (the Editor, 15 Dec): 75 minutes, now for each part.
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        board: [earlier, this]
+        part: ["1/3", "2/3", "3/3"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Check out the earlier commit
+        if: matrix.board == 'earlier' && needs.changes.outputs.base != ''
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.changes.outputs.base }}
+          path: base-commit
+      # This commit's script hashes both boards, as before. No earlier commit (a first push): the earlier parts do nothing.
+      - name: Replay regression hashes, ${{ matrix.board }} board, part ${{ matrix.part }}
+        env:
+          BOARD: ${{ matrix.board }}
+          PART: ${{ matrix.part }}
+          BASE: ${{ needs.changes.outputs.base }}
+        run: |
+          mkdir -p parts; f="$BOARD-${PART/\//of}"; start=$(date +%s)
+          if [ "$BOARD" = earlier ] && [ -z "$BASE" ]; then echo "No earlier commit: nothing to hash."; exit 0; fi
+          B=board; [ "$BOARD" = earlier ] && B=base-commit/board
+          node board/tests/regress_engine.js "$B" 3 --part "$PART" > "parts/$f.txt"
+          s=$(( $(date +%s) - start )); echo "$BOARD board, part $PART: $((s / 60)) min $((s % 60)) s" | tee "parts/time-$f.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hashes-${{ matrix.board }}-${{ strategy.job-index }}
+          path: parts/
+          if-no-files-found: ignore
+          retention-days: 7
+
   compare:
     name: version check and replay hashes
-    needs: changes
-    if: needs.changes.outputs.docs_only != 'true'
+    needs: [changes, hashes]
+    # Brief 062: runs once the hash parts are done (or skipped: docs-only, screen-only), never after a cancel.
+    if: ${{ !cancelled() && needs.changes.result == 'success' && needs.changes.outputs.docs_only != 'true' }}
     runs-on: ubuntu-latest
     # F052-1 (the Editor, 15 Dec): 75, not 45. Brief 057: a screen-only build no longer replays (it takes the fast checks
-    # below, in seconds); the limit stays for the report-only replay of a build that changes a game file.
+    # below, in seconds). Brief 062: the replay runs in the `hashes` parts; this job only joins them.
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
@@ -96,20 +156,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 20
-      - name: Find the commit to compare against
-        id: base
-        env:
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
-        run: |
-          sha="${PR_BASE:-$PUSH_BEFORE}"
-          if [ -z "$sha" ] || [ "$sha" = "0000000000000000000000000000000000000000" ]; then echo "sha=" >> "$GITHUB_OUTPUT"; else echo "sha=$sha" >> "$GITHUB_OUTPUT"; fi
-      - name: Check out the earlier commit
-        if: steps.base.outputs.sha != '' && needs.changes.outputs.screen_only != 'true'
-        uses: actions/checkout@v5
-        with:
-          ref: ${{ steps.base.outputs.sha }}
-          path: base-commit
       # Brief 031 (replaces check-build-number.sh): no number in the pull request; it adds releases/NNN.json matching its
       # brief, releases/ is append-only, and board/version.js stays null. The number is counted at merge.
       - name: Version check (releases/NNN.json, no number in version.js)
@@ -119,11 +165,11 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
-          if [ -z "${{ steps.base.outputs.sha }}" ]; then echo "No earlier commit to compare against." | tee build-number.txt; exit 0; fi
+          if [ -z "${{ needs.changes.outputs.base }}" ]; then echo "No earlier commit to compare against." | tee build-number.txt; exit 0; fi
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            node tools/check-release.js --base "${{ steps.base.outputs.sha }}" --title "$TITLE" --head-ref "$HEAD_REF" | tee build-number.txt
+            node tools/check-release.js --base "${{ needs.changes.outputs.base }}" --title "$TITLE" --head-ref "$HEAD_REF" | tee build-number.txt
           else
-            node tools/check-release.js --base "${{ steps.base.outputs.sha }}" --push | tee build-number.txt
+            node tools/check-release.js --base "${{ needs.changes.outputs.base }}" --push | tee build-number.txt
           fi
       # Brief 057 (F052-2): a screen-only build (board/app/, ui.js, skin.js, index.html) gets two fast checks instead of
       # replaying every preset with every brain on two boards (67 minutes on Brief 052). Identical game files play
@@ -134,16 +180,33 @@ jobs:
         if: needs.changes.outputs.screen_only == 'true'
         shell: bash   # bash with pipefail, so a failing check is not hidden by tee
         run: |
-          node sims/lab/release_files.js --keyed-same --base "${{ steps.base.outputs.sha }}" | tee fast-checks.txt
+          node sims/lab/release_files.js --keyed-same --base "${{ needs.changes.outputs.base }}" | tee fast-checks.txt
           node sims/lab/test_game_files.js --board board | tee -a fast-checks.txt
       # Report only for a build that changes a game file (a rule change is meant to change one rule set's hash).
-      - name: Replay regression hashes
+      # Brief 062: the parts joined back into one output per board, byte for byte as one run would print it. A part
+      # that timed out, failed or never ran fails this step, which names it: the check never reads as passed.
+      - name: Fetch the hash parts
+        uses: actions/download-artifact@v4
+        if: needs.changes.outputs.screen_only != 'true'
+        with:
+          pattern: hashes-*
+          path: parts/
+          merge-multiple: true
+        continue-on-error: true
+      - name: Join the replay hashes
         id: regress
         if: needs.changes.outputs.screen_only != 'true'
-        continue-on-error: true
+        env:
+          BASE: ${{ needs.changes.outputs.base }}
+          PARTS: ${{ needs.hashes.result }}
         run: |
-          if [ -f base-commit/board/engine.js ]; then node board/tests/regress_engine.js base-commit/board 3 | tee regress-base.txt; fi
-          node board/tests/regress_engine.js board 3 | tee regress-head.txt
+          ok=true; mkdir -p parts
+          if [ -n "$BASE" ]; then node sims/lab/join_hashes.js parts/earlier-*.txt > regress-base.txt 2> join-errors.txt || { ok=false; sed -i 's/^/Earlier board: /' join-errors.txt; rm -f regress-base.txt; }; fi
+          node sims/lab/join_hashes.js parts/this-*.txt > regress-head.txt 2> join-this.txt || { ok=false; sed 's/^/This board: /' join-this.txt >> join-errors.txt; rm -f regress-head.txt; }
+          [ "$PARTS" = success ] || { ok=false; echo "The hash parts ended: $PARTS." >> join-errors.txt; }
+          cat parts/time-*.txt > part-times.txt 2>/dev/null || true
+          for f in regress-base.txt regress-head.txt; do [ -f "$f" ] && { echo "== $f"; cat "$f"; }; done   # in the log, as before
+          cat join-errors.txt 2>/dev/null; $ok
       - name: Summary
         if: always()
         run: |
@@ -153,8 +216,10 @@ jobs:
             else
               echo "## Replay regression hashes (report only)"; echo
               echo "A rule change is meant to change one rule set's hash. Every other rule set should print the same hash."; echo
-              if [ -f regress-base.txt ]; then echo "**Earlier commit** \`${{ steps.base.outputs.sha }}\`"; echo '```'; cat regress-base.txt; echo '```'; else echo "No earlier board to compare against."; fi
+              if [ -s join-errors.txt ]; then echo "**FAILED: the hashes are incomplete.**"; echo '```'; cat join-errors.txt; echo '```'; fi
+              if [ -f regress-base.txt ]; then echo "**Earlier commit** \`${{ needs.changes.outputs.base }}\`"; echo '```'; cat regress-base.txt; echo '```'; elif [ -z "${{ needs.changes.outputs.base }}" ]; then echo "No earlier board to compare against."; fi
               if [ -f regress-head.txt ]; then echo "**This commit**"; echo '```'; cat regress-head.txt; echo '```'; fi
+              if [ -s part-times.txt ]; then echo "Time of each part (Brief 062):"; echo '```'; cat part-times.txt; echo '```'; fi
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 

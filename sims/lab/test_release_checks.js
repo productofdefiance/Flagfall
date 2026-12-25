@@ -29,7 +29,7 @@ ok(cli === fail, "release_files.js --comment-lines prints the same lines", cli);
 const wf = fs.readFileSync(path.join(__dirname, "..", "..", ".github", "workflows", "lab.yml"), "utf8");
 ok(/release_files\.js --comment-lines --key "\$KEY" --checks release\/checks\.txt/.test(wf) && !/if \[ "\$FAILED" != "true" \]; then echo; echo "<!-- release-key/.test(wf), "lab.yml posts both lines on every release comment, passed or failed");
 ok(/name: Fail if the release checks failed[\s\S]*release-checks: passed/.test(wf), "lab.yml turns a pull request's lab run red when its release checks failed");
-ok(/release_files\.js --expected --at "\$SHA" > release\/expected\.txt/.test(wf) && /release_files\.js --complete --checks release\/checks\.txt --expected release\/expected\.txt/.test(wf), "038: lab.yml works out the expected checks at the commit played and records each missing one before anything reads the checks");
+ok(/release_files\.js --expected --at "\$SHA" \$M > release\/expected\.txt/.test(wf) && /M="--matrix-at \$GITHUB_SHA"/.test(wf) && /release_files\.js --complete --checks release\/checks\.txt --expected release\/expected\.txt/.test(wf), "038, 062: lab.yml works out the expected checks (tests at the commit played, matrix rows from the workflow that ran) and records each missing one before anything reads the checks");
 ok(/--comment-lines --key "\$KEY" --checks release\/checks\.txt --expected release\/expected\.txt/.test(wf) && /--comment-lines --key x --checks release\/checks\.txt --expected release\/expected\.txt/.test(wf), "038: the comment and the red run both judge against the expected list");
 ok(/name: Fail if the release checks failed\n\s+if: needs\.plan\.outputs\.release == 'true' && steps/.test(wf), "038: a release run on main goes red too when its checks failed");
 
@@ -85,11 +85,27 @@ const lines = (names, outcome) => names.map((n) => `${n}=${outcome || "success"}
   const rows = RF.matrixChecks(fs.readFileSync(path.join(__dirname, "..", "..", ".github", "workflows", "lab.yml"), "utf8"));
   const cmds = rows.map((r) => r.cmd);
   ok(rows.length >= 2 && cmds.every((c) => c === "hashes" || RT.JOBS.includes(c)), `038: every release-check matrix row is the hashes or a run-tests.js job (${cmds.join(", ")})`);
-  ok(RT.JOBS.every((j) => cmds.includes(j)) && cmds.filter((c) => c === "hashes").length === 1, `038: every run-tests.js job (${RT.JOBS.join(", ")}) and the hashes have a machine in the matrix`);
+  ok(RT.JOBS.every((j) => cmds.includes(j)) && cmds.filter((c) => c === "hashes").length >= 1, `038: every run-tests.js job (${RT.JOBS.join(", ")}) and the hashes have a machine in the matrix`);
   const root = path.join(__dirname, "..", ".."), exp = RF.expectedChecks(root);
   const want = RT.select("release", RT.JOBS, root).map((t) => t.name).concat(rows.filter((r) => r.cmd === "hashes").map((r) => r.name));
-  ok(JSON.stringify([...exp].sort()) === JSON.stringify([...new Set(want)].sort()) && exp.includes("regression hashes"), `038: the expected list equals the matrix's checks (${exp.length} names, regression hashes included)`);
+  const hashNames = rows.filter((r) => r.cmd === "hashes").map((r) => r.name);
+  ok(JSON.stringify([...exp].sort()) === JSON.stringify([...new Set(want)].sort()) && hashNames.length > 1 && hashNames.every((n) => exp.includes(n)), `038, 062: the expected list equals the matrix's checks (${exp.length} names, every hash part included)`);
   ok(want.length === new Set(want).size, "038: no two release checks share a name (a shared name would hide a missing one)");
+  // Brief 062: the hash parts. Today's rows pass; both boards have every part once; a stray or missing part row is refused.
+  ok(RF.hashRowProblems(rows).length === 0, "062: the hash rows are both boards, every part K/N once", RF.hashRowProblems(rows).join("; "));
+  const H = (b, p) => ({ name: `regression hashes part ${p} (${b} board)`, cmd: "hashes", board: b, part: p });
+  const two = [H("earlier", "1/2"), H("earlier", "2/2"), H("this", "1/2"), H("this", "2/2")];
+  ok(RF.hashRowProblems(two).length === 0 && RF.hashRowProblems([{ name: "regression hashes", cmd: "hashes" }]).length === 0, "062: any part count is accepted, and so is the single row of a commit from before 062");
+  const bad = [
+    ["a part missing", two.slice(0, 3), /this board, part 2\/2: no row/],
+    ["a part twice", two.concat([H("this", "2/2")]), /this board, part 2\/2: 2 rows/],
+    ["mixed part counts", two.concat([H("this", "3/3")]), /mix part counts/],
+    ["a stray hash row with no part", two.concat([{ name: "regression hashes", cmd: "hashes" }]), /needs board/],
+    ["an unknown board", two.concat([H("other", "1/2")]), /needs board/]
+  ];
+  for (const [what, r, re] of bad) { const p = RF.hashRowProblems(r); ok(p.length > 0 && p.some((x) => re.test(x)), `062: ${what} is refused (${p.join("; ")})`); }
+  const yml = (r) => "\n  release-checks:\n    strategy:\n      matrix:\n        check:\n" + r.map((x) => `          - { name: "${x.name}", cmd: "${x.cmd}"${x.board ? `, board: "${x.board}"` : ""}${x.part ? `, part: "${x.part}"` : ""} }\n`).join("") + "    steps:\n";
+  ok(JSON.stringify(RF.matrixChecks(yml(two))) === JSON.stringify(two), "062: matrixChecks reads each row's board and part");
   let threw = false; try { RF.matrixChecks("x"); } catch (e) { threw = true; }
   ok(!threw && !RF.matrixChecks("x").length, "038: a workflow with no release-checks matrix gives no rows (expectedChecks then fails closed)");
 }

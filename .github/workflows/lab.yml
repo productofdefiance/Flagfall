@@ -3,7 +3,7 @@
 # - every night, after main's night checks: whatever is queued in studies/queue/;
 # - on demand: Actions tab → "lab" → "Run workflow" (optionally naming the job orders to play);
 # - on a pull request that adds a job order: plays it and commits the run folder to that pull request;
-# - on a pull request that changes a game file (sims/lab/release_files.js), or whose replay hashes differ from its base:
+# - on a pull request that changes a game file (sims/lab/release_files.js), or whose releases file names new rules or a brain:
 #   a `release` run (the version's final exam), posted as a comment; after the merge it runs again on main (same seeds,
 #   same games) and is filed under the version the build actually got (Brief 031). A screen-only build gets no release
 #   run; on main its version gets one index line, "same games as <last version with a release run>" (sims/lab/same.js).
@@ -353,6 +353,10 @@ jobs:
     timeout-minutes: 300
     # Brief 031 (amendment 9): the same generated test list as `checks` and night checks (tools/run-tests.js), at
     # each test's release count, one machine per group, plus the replay hashes of every preset, the newest included.
+    # Brief 062: the hashes in parts: each board (earlier, this) in 3 parts (regress_engine.js --part K/N), each part its
+    # own row and its own name=outcome line; the merge job joins them into hashes.txt as before (join_hashes.js). One
+    # place for the part count: the hash rows below. To resize, list every K/N for the new N, for both boards. The rows
+    # share max-parallel (release_parallel) with the test rows, so the release run takes no more machines than before.
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.plan.outputs.release_parallel) }}
@@ -363,7 +367,12 @@ jobs:
           - { name: "brains", cmd: "brains" }
           - { name: "invariants", cmd: "invariants" }
           - { name: "board", cmd: "board" }
-          - { name: "regression hashes", cmd: "hashes" }
+          - { name: "regression hashes part 1/3 (earlier board)", cmd: "hashes", board: "earlier", part: "1/3" }
+          - { name: "regression hashes part 2/3 (earlier board)", cmd: "hashes", board: "earlier", part: "2/3" }
+          - { name: "regression hashes part 3/3 (earlier board)", cmd: "hashes", board: "earlier", part: "3/3" }
+          - { name: "regression hashes part 1/3 (this board)", cmd: "hashes", board: "this", part: "1/3" }
+          - { name: "regression hashes part 2/3 (this board)", cmd: "hashes", board: "this", part: "2/3" }
+          - { name: "regression hashes part 3/3 (this board)", cmd: "hashes", board: "this", part: "3/3" }
     steps:
       - uses: actions/checkout@v5
         with:
@@ -385,6 +394,8 @@ jobs:
           NAME: ${{ matrix.check.name }}
           CMD: ${{ matrix.check.cmd }}
           EV: ${{ github.event_name }}
+          BOARD: ${{ matrix.check.board }}
+          PART: ${{ matrix.check.part }}
           NODE_PATH: /tmp/pw/node_modules
         run: |
           mkdir -p out
@@ -393,11 +404,16 @@ jobs:
             # before it (a version on main). Every preset, the newest included (regress_engine.js ... all).
             git fetch -q --filter=blob:none origin +refs/heads/main:refs/remotes/origin/main || true
             if [ "$EV" = "pull_request" ]; then BASE=$(git merge-base origin/main HEAD); else BASE=$(git rev-parse HEAD^1); fi
-            : > out/hashes.txt
-            mkdir -p /tmp/base && git archive "$BASE" board | tar -x -C /tmp/base
-            echo "Earlier board ($BASE):" >> out/hashes.txt; node board/tests/regress_engine.js /tmp/base/board 3 all >> out/hashes.txt
-            echo "This board:" >> out/hashes.txt
-            if node board/tests/regress_engine.js board 3 all >> out/hashes.txt; then echo "$NAME=success" > out/check-hashes.txt; else echo "$NAME=failure" > out/check-hashes.txt; fi
+            # Brief 062: one part of one board. A commit from before Brief 062 (main's backlog, or a branch not yet synced)
+            # has no --part: it is hashed with main's copy of the script, whose run list only adds lines for newer brains.
+            grep -q -- '--part' board/tests/regress_engine.js || git show origin/main:board/tests/regress_engine.js > board/tests/regress_engine.js
+            B=board
+            if [ "$BOARD" = earlier ]; then mkdir -p /tmp/base && git archive "$BASE" board | tar -x -C /tmp/base; B=/tmp/base/board; echo "$BASE" > out/hashes-base.txt; fi
+            f="$BOARD-${PART/\//of}"; start=$(date +%s)
+            if node board/tests/regress_engine.js "$B" 3 all --part "$PART" > "out/hashes-$f.txt"; then r=success; else r=failure; fi
+            echo "$NAME=$r" > "out/check-hashes-$f.txt"
+            s=$(( $(date +%s) - start )); echo "$NAME: $((s / 60)) min $((s % 60)) s" > "out/time-hashes-$f.txt"
+            cat "out/hashes-$f.txt" "out/time-hashes-$f.txt"   # the part's lines and time, in the log too
           else
             node tools/run-tests.js --level release --job "$CMD" --out out || true   # each test writes its own name=outcome
             ls out/check-*.txt > /dev/null 2>&1 || echo "$NAME (no test ran)=failure" > out/check-none-$CMD.txt
@@ -478,9 +494,17 @@ jobs:
           SHA: ${{ needs.plan.outputs.sha }}
         run: |
           mkdir -p release; cat release/check-*.txt > release/checks.txt 2>/dev/null || true
-          node sims/lab/release_files.js --expected --at "$SHA" > release/expected.txt || { echo "Could not work out the expected release checks: the run counts as failed."; : > release/expected.txt; }
+          # Brief 062: the machines this run started are this workflow's own matrix rows (the commit it runs from), the
+          # tests at the commit played; an older commit's lab.yml may list other rows.
+          M=""; git fetch -q --filter=blob:none origin "$GITHUB_SHA" 2>/dev/null; git cat-file -e "$GITHUB_SHA" 2>/dev/null && M="--matrix-at $GITHUB_SHA"
+          node sims/lab/release_files.js --expected --at "$SHA" $M > release/expected.txt || { echo "Could not work out the expected release checks: the run counts as failed."; : > release/expected.txt; }
           node sims/lab/release_files.js --complete --checks release/checks.txt --expected release/expected.txt
-          [ -f release/hashes.txt ] || : > release/hashes.txt
+          # Brief 062: the hash parts joined into hashes.txt as one run would print it (a part missing or cut short is
+          # named in it instead; its own check line already says it failed). A branch from before 062: main's joiner.
+          J=sims/lab/join_hashes.js; [ -f "$J" ] || { git show origin/main:sims/lab/join_hashes.js > /tmp/join_hashes.js; J=/tmp/join_hashes.js; }
+          node "$J" --release release > release/hashes.txt || true
+          cat release/hashes.txt
+          { echo "## Replay hash parts (Brief 062)"; echo '```'; cat release/time-hashes-*.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           cat release/checks.txt
       # Brief 036: did the run get cancelled (a newer push that changes what the lab plays, or by hand)?
       - name: Was the run cancelled?
