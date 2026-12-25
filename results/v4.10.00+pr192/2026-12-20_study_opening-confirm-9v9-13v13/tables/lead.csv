@@ -1,0 +1,8 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+tf0-tsp100-9v9,1000,77,S:42 N:35,176,589,55,S:28 N:27
+tfm50-tsp50-13v13,1000,86,S:57 N:29,237,526,34,N:12 S:22
+tfm50-tsp100-13v13,1000,105,N:36 S:69,297,615,29,N:11 S:18
+tfm25-tsp50-13v13,1000,91,S:61 N:30,267,569,36,S:12 N:24
+tfm25-tsp100-13v13,1000,55,S:33 N:22,142,317,26,N:15 S:11
+tf0-tsp50-13v13,1000,51,S:26 N:25,127,373,24,S:13 N:11
+tf0-tsp100-13v13,1000,78,S:42 N:36,199,513,29,S:16 N:13
