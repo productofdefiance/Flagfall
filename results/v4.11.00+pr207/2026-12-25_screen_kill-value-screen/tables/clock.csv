@@ -1,0 +1,13 @@
+matchup,games,late_behind_turns,late_behind_press,late_ahead_turns,late_ahead_press,lead_at_3,lead_at_3_end,trail_attackers_at_3
+unit8-5v5,400,204,18,211,167,ended_earlier:290 S:15 level:86 N:9,won_tiebreak:9 won_decisive:11 lost:4,25
+unit10-5v5,400,160,25,156,131,ended_earlier:307 level:71 S:10 N:12,won_decisive:13 lost:6 won_tiebreak:3,29
+unit12-5v5,400,175,21,165,124,N:11 ended_earlier:303 level:73 S:13,won_tiebreak:7 lost:7 won_decisive:10,27
+unit8-7v7,400,105,10,111,64,ended_earlier:340 S:16 level:37 N:7,won_tiebreak:13 lost:9 won_decisive:1,26
+unit10-7v7,400,109,16,107,42,ended_earlier:347 level:21 S:17 N:15,won_tiebreak:16 won_decisive:8 lost:8,31
+unit12-7v7,400,76,8,74,38,ended_earlier:353 S:12 level:30 N:5,won_tiebreak:8 lost:7 won_decisive:2,20
+unit8-9v9,400,90,4,92,26,ended_earlier:347 N:20 S:20 level:13,won_tiebreak:21 lost:16 won_decisive:3,56
+unit10-9v9,400,93,11,93,33,ended_earlier:340 S:25 level:18 N:17,lost:21 won_tiebreak:18 won_decisive:3,72
+unit12-9v9,400,85,13,78,37,ended_earlier:343 N:21 S:18 level:18,lost:22 won_decisive:7 won_tiebreak:10,75
+unit8-13v13,400,45,5,48,35,ended_earlier:364 N:7 level:24 S:5,won_decisive:3 won_tiebreak:3 lost:6,17
+unit10-13v13,400,51,7,47,26,ended_earlier:372 level:13 N:6 S:9,lost:7 won_tiebreak:5 won_decisive:3,20
+unit12-13v13,400,40,6,40,21,ended_earlier:380 N:6 level:5 S:9,lost:6 won_decisive:3 won_tiebreak:6,24

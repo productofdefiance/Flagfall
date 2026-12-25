@@ -20,14 +20,26 @@
   function rebuild() {
     const m = App.match;
     if (m.lesson) { App.st = GGApp.rebuildLesson(m); Anim.plays = []; Anim.last = null; return; }   // Brief 046: a lesson starts from its own set-up
+    App.st = replayState(m);
+    Anim.plays = []; Anim.last = null;   // Brief 039: another state: nothing from the old one keeps playing
+  }
+  /** A match's state from its record: its set-up, then every action with its recorded die. */
+  function replayState(m) {
     const st = E.newMatch(m.rs, m.opts);
     for (const a of m.actions) {
       const r = E.act(st, a, () => a.die);
       if (!r.ok) { console.error("Replay failed at", a, r.error); break; }
     }
-    App.st = st;
-    Anim.plays = []; Anim.last = null;   // Brief 039: another state: nothing from the old one keeps playing
+    return st;
   }
+  /** File a match that is being left unfinished under Matches as unfinished (New game's abandon, Brief 029; Brief 064:
+      a rematch from the game menu). A match already filed with a result is never re-filed. */
+  function fileAbandoned(m, st) {
+    const kept = (Store.local("matches") || {})[m.id] || (App.matches || []).find((x) => x.id === m.id);
+    if (!(kept && kept.how !== "abandoned") && st.phase !== "over") Store.saveAbandoned(m, st);
+  }
+  /** Brief 064: a match still being played (deploy or play), not a lesson: the game menu offers Rematch. */
+  const inProgress = (m, st) => !!(m && st && !m.lesson && !App.lesson && (st.phase === "deploy" || st.phase === "play"));
   function deployTeam() {
     const st = App.st;
     if (!st || st.phase !== "deploy") return null;
@@ -142,6 +154,10 @@
       const chk = Squad.checkLineup(next.rs, size, next.opts.lineups[t], rule);
       if (chk.status === "blocked") { toast(`${sideName(t)}: ${chk.reason}`); return false; }
     }
+    // Brief 064: a rematch from the game menu leaves the match in progress: it is filed as unfinished (as New game's
+    // abandon does) only now that the rematch really starts.
+    const leftSt = m === App.match && App.st ? App.st : replayState(m);
+    if (inProgress(m, leftSt)) { fileAbandoned(m, leftSt); Store.clearLive(); }
     App.rematch = null;
     App.match = next;
     // A coin-toss match tosses again whatever the dice: draw 0 is still taken (so every later roll keeps its draw
@@ -157,9 +173,12 @@
     return true;
   }
   /** The rematch sheet's go button: straight in, or through the Lineup screen for each human side. */
-  function rematchGo() {
+  async function rematchGo() {
     const c = App.ui.sheet, m = App.match;
     if (!c || c.kind !== "rematch" || !m) return;
+    // Brief 064: over a match in progress, ask first (New game's box); Cancel leaves the sheet open as set.
+    if (inProgress(m, App.st) && !(await confirmBox("Abandon the match in progress?", "It is saved under Matches as unfinished.", "Abandon and rematch", "danger"))) return;
+    if (App.match !== m || App.ui.sheet !== c) return;   // the screen moved on while the box was open
     const from = (t) => (c.sides ? t : E.foeOf(t));
     const humans = ["N", "S"].filter((t) => !(m.opts.players && m.opts.players[from(t)] && m.opts.players[from(t)].type === "bot"));   // the ends they will play
     if (c.lineups || !humans.length || m.opts.squadRule === "random") { startRematch(c); return; }   // Random: both lineups drawn again
@@ -232,6 +251,6 @@
   }
 
   Object.assign(GGApp, { isBot, brainOf, bothHuman, rand, roll, rebuild, deployTeam, nextUnplaced, beginDeploy,
-    startMatch, rematchSheet, rematchOf, startRematch, rematchGo, startWatch, recordText, replayResult,
+    startMatch, rematchSheet, rematchOf, startRematch, rematchGo, replayState, fileAbandoned, inProgress, startWatch, recordText, replayResult,
     loadMatches, renderMatchView });
 })();

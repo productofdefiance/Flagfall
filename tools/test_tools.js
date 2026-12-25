@@ -141,6 +141,10 @@ g("checkout", "-qb", "b034", main0); write("board/botworker.js", "// the bot's w
   ok(RF.classify(["board/botworker.js"]).screen.length === 1 && !w.release && /screen files only/.test(w.why), `Brief 034: board/botworker.js counts as a screen file: no release run and no replay hashes (${w.why})`); }
 write("releases/061.json", JSON.stringify({ brief: "061", bump: "YY", rules: null, brain: "brain9", ui: null })); g("add", "-A"); g("commit", "-qm", "names a brain");
 ok(RF.decidePr(tmp, "main", "HEAD", () => false).release, "H4: a releases file naming a brain (or rules) always gets a release run");
+g("checkout", "-qb", "b062o", main0); write("board/abilities.js", "// words\n"); write("board/primer/lessons.js", "// a lesson\n"); g("add", "-A"); g("commit", "-qm", "other board files");
+{ const t0 = Date.now(), o = RF.decidePr(tmp, "main", "HEAD", () => false);
+  ok(!o.release && /game files load only game files \(Brief 057\)/.test(o.why) && /board\/abilities\.js/.test(o.why) && Date.now() - t0 < 10000 && RF.hashes === undefined,
+    `F062-1: other board files (abilities.js, primer/) with the key unchanged need no release run and no replay hashes (${o.why})`); }
 g("checkout", "-qb", "b062", main0); write("sims/lab/play.js", "// play changed\n"); g("add", "-A"); g("commit", "-qm", "lab play");
 ok(RF.decidePr(tmp, "main", "HEAD", () => false).release, "B2: a change to the lab's play scripts (or rng.js) needs a release run");
 
