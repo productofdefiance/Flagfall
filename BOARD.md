@@ -17,7 +17,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (24 Dec, 8:45 pm ET)
-  Queue: 15 jobs waiting, oldest 46 min · lab using 6 of 20
+  Queue: 15 jobs waiting, oldest 47 min · lab using 5 of 20
   nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 24 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
