@@ -92,6 +92,7 @@
     const botPart = bots.length ? ` · ${bots.length > 1 ? "Bots" : "Bot"}: ${esc(brainNames.join(" vs "))}` : "";
     const ver = [V.game || "dev", V.build ? `Build ${V.build}` : null, V.preview ? `Preview of ${V.preview}` : null].filter(Boolean).join(" · ");
     const live = st.phase === "play" && !isBot(st.toMove);
+    const going = GGApp.inProgress(m, st);   // Brief 064: Rematch, whenever a match is in progress (either side's turn), never in a lesson
     const item = (act, icon, label, cls) => `<button type="button" role="menuitem" class="mi${cls ? " " + cls : ""}" data-act="${act}">${ic(icon, 20)}<span>${esc(label)}</span></button>`;
     el.innerHTML = `<div class="mh"><div class="mh-text">
         <div class="mh-1">${esc(fm.label)} · ${esc(nm("N"))} vs ${esc(nm("S"))}</div>
@@ -100,7 +101,7 @@
         ${ver ? `<div class="mh-3">${esc(ver)}${m.build && V.build && m.build !== V.build ? ` (started on Build ${esc(String(m.build))})` : ""}</div>` : ""}</div>
         <button type="button" class="iconbtn mh-close" data-act="menu-close" aria-label="Close options">${ic("close", 22)}</button></div>
       ${item("menu-match", "list", "Match log and record")}${item("menu-rules", "book", "Rules and unit data")}${item("menu-settings", "sliders", "Settings")}${item("menu-home", "home", "Home")}
-      ${live ? `<div class="msep" role="separator"></div>${item("menu-surrender", "lowflag", `${sideName(st.toMove)} surrenders`, "danger")}` : ""}`;
+      ${live || going ? `<div class="msep" role="separator"></div>` : ""}${going ? item("menu-rematch", "replay", "Rematch") : ""}${live ? item("menu-surrender", "lowflag", `${sideName(st.toMove)} surrenders`, "danger") : ""}`;
     el.hidden = false; dim.hidden = false;
     // Open over the Options button, so ✕ lands near where Options was (phone: the field's top left, Brief 025; desktop:
     // over the centred button in the title bar).
