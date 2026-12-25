@@ -1,0 +1,107 @@
+--- ../flagfall/board/app/field.js	2026-12-25 18:40:40.988701819 +0400
++++ board/app/field.js	2026-12-26 00:43:10.677584426 +0400
+@@ -179,6 +179,7 @@
+     const iconsOnly = ui.iconsOnly = GGApp.hexPx() < 50;   // Brief 018 §8: hexes narrower than 50 px show icons only
+     const v = viewer(), mine = "var(--move)", theirs = "var(--threat)";
+     const enemy = enemyTapped(), ep = enemy ? E.enemyPreview(st, enemy.uid) : null;
++    const epRel = !window.RBV?.today && !!(ep && E.card(st, enemy).reload && enemy.attackedThis); if (epRel) ep.canHit = [];
+     if (ep && ep.moves && ep.moves[enemy.hex]) { ep.moves = Object.assign({}, ep.moves); delete ep.moves[enemy.hex]; }   // Brief 012-2 (F6): never its own hex
+     const rt = previewRoute();
+     let out = "";
+@@ -277,9 +278,9 @@
+       if (rt) {
+         if (E.canAttackAfter(st, sel.uid, rt.end)) rangeOf(sel, rt.end, mine, "var(--specialRange)", ready);
+         else { badges += badge(rt.end, "noattack"); keyNote("noattack", `${UI.unitName(st, sel)} can't attack after moving to ${rt.end}.`); }
+-      } else rangeOf(sel, sel.hex, mine, "var(--specialRange)", ready);
++      } else if (window.RBV?.today || !E.status(st, sel).reloading) rangeOf(sel, sel.hex, mine, "var(--specialRange)", ready);
+     }
+-    if (ep) rangeOf(enemy, enemy.hex, theirs, "var(--plum)", ep.specialNext);
++    if (ep && !epRel) rangeOf(enemy, enemy.hex, theirs, "var(--plum)", ep.specialNext);
+     // The previewed move (section 4): route, arrow, stop short, badges for what happens on the way.
+     if (rt && sel) {
+       const pts = rt.path.map(pos), k = rt.path.indexOf(rt.end);
+@@ -322,6 +323,7 @@
+     const shown = st.phase === "deploy"
+       ? st.units.filter((u) => u.team === dTeam).map((u) => Object.assign({}, u, { hex: ui.placements[u.uid] })).filter((u) => u.hex)
+       : E.alive(st);
++    let tops = "";
+     for (const u of shown) {
+       const [x, y] = pos(u.hex);
+       const s = E.status(st, u), team = u.team === "N" ? "north" : "south";
+@@ -337,11 +339,25 @@
+         out += ready ? ring(x, y, out2, col, 4.2) : ring(x, y, s.braced ? tr + 7.5 : out2, col, 2.6, "4 3");
+         keyNote(u.team === v ? (ready ? "spReady" : "spWarm") : (ready ? "enemySpReady" : "enemySpWarm"), `${UI.unitName(st, u)}'s ${E.specialName(E.specialOf(st, u))} ${ready ? "is ready to fire this turn" : u.team === v ? "is warming up: it fires next turn" : "is warming up: it can fire on its next turn"}.`);
+       }
+-      out += `<circle cx="${x}" cy="${y}" r="${tr}" fill="var(--${team})" stroke="${u.fk ? "var(--keeper)" : `var(--${team}Dark)`}" stroke-width="${u.fk ? 3 : 1.2}"/>`;
+-      if (iconsOnly) out += iconShape(iconKey(st.rs, u.card), x, y, tr * 0.42, "#fff", 1.8);
++      const V = window.RBV || {}, rel = !V.today && st.phase === "play" && (s.reloading || (V.now && E.card(st, u).reload && u.attackedThis)), hol = rel && ((iconsOnly && V.far === "hollow") || V.hollow);
++      const fgc = hol ? `var(--${team}Dark)` : "#fff";
++      if (hol) out += `<circle cx="${x}" cy="${y}" r="${tr - 1}" fill="#f8f9f5" stroke="var(--${team})" stroke-width="${iconsOnly ? 3.6 : 3}"/>`; else out += `<circle cx="${x}" cy="${y}" r="${tr}" fill="var(--${team})" stroke="${u.fk ? "var(--keeper)" : `var(--${team}Dark)`}" stroke-width="${u.fk ? 3 : 1.2}"/>`;
++      if (iconsOnly) out += iconShape(iconKey(st.rs, u.card), x, y, tr * 0.42, fgc, 1.8);
+       else {
+-        out += iconShape(iconKey(st.rs, u.card), x, y - 3.5, tr * 0.33, "#fff", 1.6);
+-        out += `<text class="hp" data-hp="${fmt(s.hp)}" x="${x}" y="${(y + tr * 0.76).toFixed(1)}" text-anchor="middle" font-size="${(tr * 0.55).toFixed(1)}" font-weight="600" fill="#fff" font-family="var(--num)">${fmt(s.hp)}</text>`;
++        out += iconShape(iconKey(st.rs, u.card), x, y - 3.5, tr * 0.33, fgc, 1.6);
++        out += `<text class="hp" data-hp="${fmt(s.hp)}" x="${x}" y="${(y + tr * 0.76).toFixed(1)}" text-anchor="middle" font-size="${(tr * 0.55).toFixed(1)}" font-weight="600" fill="${fgc}" font-family="var(--num)">${fmt(s.hp)}</text>`;
++      }
++      if (rel) {
++        const own = u.team === st.toMove;
++        keyNote("reload", own && s.reloading ? `${UI.unitName(st, u)} attacked last turn: it can't attack this turn.` : `${UI.unitName(st, u)} has just attacked: it can't attack on its next turn.`);
++        if (V.dot) {
++          const br = iconsOnly ? (V.farR || 8) : (V.nearR || 5.5), d = iconsOnly ? tr : tr - 0.5, bx = x + d * 0.7071, by = y - d * 0.7071;
++          tops += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br}" fill="${V.dotCol || "var(--attack)"}" stroke="#fff" stroke-width="${iconsOnly ? 3 : 1.6}" pointer-events="none" opacity="${s.done ? 0.5 : 1}"/>`;
++        } else
++        if (!(iconsOnly && V.far === "hollow")) {
++          const br = iconsOnly ? (V.farR || 13) : (V.nearR || 9.5), d = iconsOnly ? (V.farD || tr + 4) : tr + 2, bx = x + d * 0.7071, by = y - d * 0.7071, k = br * 1.36 / 24;
++          const inv = V.dark; tops += `<g pointer-events="none" opacity="${s.done ? 0.5 : 1}"><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br}" fill="${inv ? "var(--ink)" : "#f8f9f5"}" stroke="${inv ? "#fff" : "var(--ink)"}" stroke-width="${iconsOnly ? 2 : 1.4}"/><g transform="translate(${(bx - 12 * k).toFixed(2)} ${(by - 12 * k).toFixed(2)}) scale(${k.toFixed(3)})" fill="none" stroke="${inv ? "#fff" : "var(--ink)"}" stroke-width="${iconsOnly ? 3.6 : 3}" stroke-linecap="round" stroke-linejoin="round">${P.reload}</g></g>`;
++        }
+       }
+       if (dupLabel(st, u)) out += `<text x="${x + tr - 1}" y="${y + tr + 3}" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink)" font-family="var(--num)">${esc(u.id.replace(/^[A-Z]+/, ""))}</text>`;
+       out += `</g>`;
+@@ -355,6 +371,7 @@
+       out += `<path d="${m}" stroke="#fff" stroke-width="6.1" stroke-linecap="round" pointer-events="none"/><path d="${m}" stroke="${theirs}" stroke-width="3.6" stroke-linecap="round" pointer-events="none"/>`;
+       keyNote("canHit", `${UI.unitName(st, enemy)} can hit ${UI.unitName(st, t)} from where it stands.`);
+     }
++    out += tops;
+     if (opts && ui.drag && ui.drag.active) for (const uid of opts.swaps) { const f = E.unitByUid(st, uid); const [x, y] = pos(f.hex); out += `<circle cx="${x}" cy="${y}" r="${tr + 6}" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-dasharray="5 3" pointer-events="none"/>`; }
+     // Firing a special (5c): legal targets ringed as Attack's are; Arc Hit outlines its arc around the chosen target.
+     if (opts && ui.armed === "special" && opts.special) {
+--- ../flagfall/board/app/bars.js	2026-12-25 18:40:40.988583521 +0400
++++ board/app/bars.js	2026-12-25 18:42:19.036824989 +0400
+@@ -197,7 +197,7 @@
+       </div>
+       <div class="ub-right">
+         <div style="display:flex;align-items:center;gap:10px">
+-          ${enemy ? `<span class="ub-stat muted">Next turn</span>` : `<span class="ub-stat" role="img" aria-label="At ${sel.hex}">${ic("hex", 14, "var(--muted)")}${sel.hex}</span>`}
++          ${enemy ? `<span class="ub-stat muted">${!window.RBV?.today && E.card(st, sel).reload && sel.attackedThis ? "Can't attack next turn" : "Next turn"}</span>` : `<span class="ub-stat" role="img" aria-label="At ${sel.hex}">${ic("hex", 14, "var(--muted)")}${sel.hex}</span>`}
+           <span class="ub-stat" role="img" aria-label="Can move ${mv} hex${mv === 1 ? "" : "es"}">→ ${mv}</span></div>
+         ${stamSquares(sel, now, cost)}
+       </div>
+@@ -241,7 +241,7 @@
+     let side;
+     if (note) side = null;
+     else if (rt) side = `<span class="rfrom">${sel.hex}</span>${ic("arrow", 13)}<span class="rto">${ui.ghost}</span>`;
+-    else side = `${enemy ? `<span class="muted">Next turn</span>` : `<span role="img" aria-label="At ${sel.hex}" style="display:inline-flex;align-items:center;gap:4px">${ic("hex", 14, "var(--muted)")}${sel.hex}</span>`}
++    else side = `${enemy ? `<span class="muted">${!window.RBV?.today && E.card(st, sel).reload && sel.attackedThis ? "Can't attack next turn" : "Next turn"}</span>` : `<span role="img" aria-label="At ${sel.hex}" style="display:inline-flex;align-items:center;gap:4px">${ic("hex", 14, "var(--muted)")}${sel.hex}</span>`}
+         <span role="img" aria-label="Can move ${mv} hex${mv === 1 ? "" : "es"}">→ ${mv}</span>`;
+     const pct = s.maxHp ? Math.max(0, Math.min(100, (100 * s.hp) / s.maxHp)) : 0;
+     el.innerHTML = `<button type="button" class="ub-handle" data-act="key-open" aria-controls="fieldkey" aria-label="Show the key"><span></span></button>
+--- ../flagfall/board/app/sheets.js	2026-12-25 18:40:40.988701819 +0400
++++ board/app/sheets.js	2026-12-26 00:42:41.220770175 +0400
+@@ -178,7 +178,7 @@
+     return `<div class="grab" aria-hidden="true"></div>${head}${opt.status || ""}<div class="uc-stats">${stats}</div>${secs}`;
+   }
+   /* The key (section 10): only what is on the field now, each row drawn like its mark, one line saying why it is there. */
+-  const KEY_NAMES = { moves: "Move hexes", evade: "Evade", enemyMoves: "Enemy moves", range: "Range", enemyRange: "Enemy range", special: "Special range",
++  const KEY_NAMES = { moves: "Move hexes", evade: "Evade", enemyMoves: "Enemy moves", reload: "Reloading", range: "Range", enemyRange: "Enemy range", special: "Special range",
+     enemySpecial: "Enemy special", route: "Route", short: "Stops short", mark: "Mark", spear: "Set spear", noattack: "No attack after", tackle: "Tackle",
+     hatch: "Set spear", braced: "Braced", bracedLast: "Braced last turn", spReady: "Special ready", spWarm: "Special warming up",
+     enemySpReady: "Enemy special ready", enemySpWarm: "Enemy special warming up", canHit: "It can hit you",
+@@ -197,6 +197,7 @@
+       case "short": g = `<path d="M3 14H25" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4"/>`; break;
+       case "hatch": g = hx(11, `fill="url(#keyhatch)" stroke="var(--attack)" stroke-opacity=".4" stroke-dasharray="3 3"`); break;
+       case "braced": g = tok + `<circle cx="14" cy="14" r="9.6" fill="none" stroke="var(--brace)" stroke-width="3.2"/>`; break;
++      case "reload": g = `<circle cx="13" cy="15" r="9" fill="var(--muted)"/><circle cx="19.4" cy="8.6" r="4.6" fill="var(--attack)" stroke="#fff" stroke-width="1.6"/>`; break;
+       case "bracedLast": g = tok + `<circle cx="14" cy="14" r="9.6" fill="none" stroke="var(--brace)" stroke-width="3.2" stroke-dasharray="4 3"/>`; break;
+       case "spReady": case "enemySpReady": g = tok + `<circle cx="14" cy="14" r="9.8" fill="none" stroke="var(--${kind === "spReady" ? "keeper" : "plum"})" stroke-width="4.2"/>`; break;
+       case "spWarm": case "enemySpWarm": g = tok + `<circle cx="14" cy="14" r="9.5" fill="none" stroke="var(--${kind === "spWarm" ? "keeper" : "plum"})" stroke-width="2.6" stroke-dasharray="4 3"/>`; break;
