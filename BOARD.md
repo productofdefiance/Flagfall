@@ -1,4 +1,4 @@
-STATUS · updated 25 Dec 2026, 3:48 am ET
+STATUS · updated 25 Dec 2026, 3:50 am ET
 
 NEEDS YOU · 2
   1. Hands-on check, then merge 064-2 Mirror bot lineup · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/201
@@ -47,6 +47,7 @@ CHATS
     FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?
     FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec
     FF Games v4.11.00 - · game analysis: random squads at 13v13 · opened 24 Dec
+    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec
   Closed (last 5)
     FF Levy v4.11.00 · closed 25 Dec · squad rules designed with the Editor (directions, nothing locked); next a UI…
     FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…
