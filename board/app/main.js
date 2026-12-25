@@ -90,6 +90,7 @@
         if (e.key === "+" || e.key === "=") { zoomStep(1); return; }
         if (e.key === "-" || e.key === "−" || e.key === "_") { zoomStep(-1); return; }
       }
+      if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("bp-tap")) { e.preventDefault(); e.target.click(); return; }   // Brief 064-2: the bot box is a button
       if (e.key !== "Escape") return;
       if (App.view === "play" && App.ui.menu) { closeMenu(); return; }
       if (App.view === "setup" && App.personaSide) { App.personaSide = null; renderPersona(); return; }

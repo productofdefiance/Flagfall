@@ -27,7 +27,15 @@ const url = "file://" + path.join(__dirname, "..", "board", "index.html") + "?sh
   await page.evaluate(() => { const G = window.GGShots; G.App.mirrorAt = 0; });
   await click('[data-act="botpick-mirror"]'); await toBox();
   await shoot("02-box-after-mirror");
-  await click('[data-act="botpick-edit"]');
+  await click('.bp-blk');
   await shoot("03-bot-screen-reset-mirror-done");
+  // 13v13, the Editor's own case (three rows of chips)
+  await page.evaluate(() => { const G = window.GGShots; G.App.match = null; G.App.st = null; G.Store.clearLive(); G.show("home"); });
+  await click('[data-act="new"]');
+  await page.evaluate(() => { const G = window.GGShots, s = G.App.setup; s.seed = "R28X-AJDH-DUP5"; s.first = "N"; s.format = "grand13"; s.players.N.type = "bot"; s.players.S.type = "human"; G.show("setup"); });
+  await page.evaluate(() => { const b = document.querySelector('[data-seg="format"][data-val$="13"]'); if (b) b.click(); });
+  await click('[data-act="setup-next"]');
+  await page.evaluate(() => { document.getElementById("cover").hidden = true; });
+  await toBox(); await shoot("04-box-13v13");
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });

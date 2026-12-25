@@ -74,17 +74,17 @@
     const label = bot ? "Done" : last ? "Start match" : "Next: " + sideName(E.foeOf(t)) + " lineup";
     const bs = !bot && last ? botSide() : null;
     let botBlock = "";
-    if (bs) {   // Brief 064-2: the squad the bot side will field (the bot's own, or the one you set), one button that is Mirror or Reset
-      const set = App.botPicks && App.botPicks[bs], fp = set || botOwnPick(bs), bc = teamColor(bs);
-      const mw = set ? null : mirrorWhy(pick);
-      const right = set ? `<button class="btn" data-act="botpick-reset" style="flex:2;min-width:0;white-space:nowrap">Reset</button>`
-        : `<button class="btn${mw ? " dis" : ""}" data-act="botpick-mirror" style="flex:2;min-width:0;white-space:nowrap" ${mw ? `aria-disabled="true" data-why="${esc(mw)}"` : ""}>Mirror</button>`;
-      const left = set ? `<button class="btn" data-act="botpick-edit" style="flex:3;min-width:0;white-space:nowrap">Edit</button>`
-        : `<button class="btn" data-act="botpick-open" style="flex:3;min-width:0;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px">${ic("bot", 18, bc)}<span>Pick <b style="color:${bc}">${sideName(bs)}</b> lineup</span></button>`;
-      botBlock = `<div class="lu-rule"></div><div class="bp-blk" data-set="${set ? "you" : "bot"}" style="border-color:${bc};background:var(--${bs === "N" ? "northArc" : "southArc"})"><div class="bp-1" style="color:${bc}">${ic("bot", 18, bc)}${sideName(bs)} lineup</div>
-          <div class="hint">${beingsOf(rs, fp)} of ${size} UC · ${esc(Squad.label(rule))}</div>
-          <div class="bp-chips">${Object.keys(rs.cards).filter((c) => fp.counts[c]).map((c) => `<span class="bp-chip">${tokenInline(iconKey(rs, c), bs, 16)}${fp.counts[c]} ${esc(rs.cards[c].name)}</span>`).join("")}</div>
-          <div class="bp-btns">${left}${right}</div></div>`;
+    if (bs) {   // Brief 064-2: the squad the bot side will field (its own, or the one you set). The whole box opens it (Pick
+      // or Edit); one button top right is Mirror (nothing set) or Reset (set), in the same spot.
+      const set = App.botPicks && App.botPicks[bs], fp = set || botOwnPick(bs), bc = teamColor(bs), name = sideName(bs);
+      const mw = set ? null : mirrorWhy(pick), uc = `${beingsOf(rs, fp)} of ${size} UC`;
+      const corner = set ? `<button type="button" class="btn bp-corner" data-act="botpick-reset">Reset</button>`
+        : `<button type="button" class="btn bp-corner${mw ? " dis" : ""}" data-act="botpick-mirror" ${mw ? `aria-disabled="true" data-why="${esc(mw)}"` : ""}>Mirror</button>`;
+      botBlock = `<div class="lu-rule"></div><div class="bp-blk bp-tap" role="button" tabindex="0" data-act="${set ? "botpick-edit" : "botpick-open"}" data-set="${set ? "you" : "bot"}"
+          aria-label="${esc(name)} lineup, ${uc}. Open to ${set ? "edit" : "pick"} it." style="border-color:${bc};background:var(--${bs === "N" ? "northArc" : "southArc"})">
+          <div class="bp-top"><div class="bp-1" style="color:${bc}">${ic("bot", 18, bc)}${name} lineup</div>${corner}</div>
+          <div class="hint bp-uc"><span>${uc} · ${esc(Squad.label(rule))}</span>${ic("fwd", 18, "var(--muted)")}</div>
+          <div class="bp-chips">${Object.keys(rs.cards).filter((c) => fp.counts[c]).map((c) => `<span class="bp-chip">${tokenInline(iconKey(rs, c), bs, 16)}${fp.counts[c]} ${esc(rs.cards[c].name)}</span>`).join("")}</div></div>`;
     }
     const back = bot ? backbar(title).replace('data-act="go" data-to="home" aria-label="Back"', 'data-act="botpick-back" aria-label="Back to Your lineup"')
       : App.rematch ? backbar(title).replace('data-act="go" data-to="home"', 'data-act="rematch-back"') : backbar(title, "setup").replace('aria-label="Back"', 'aria-label="Back to New game"');

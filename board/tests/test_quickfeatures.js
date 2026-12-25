@@ -20,8 +20,9 @@
 //   keeps it (the bot box shows it), the back arrow doesn't; the started match holds both lineups equal; Reset there goes
 //   back to the bot's own squad;
 // - the bot box on your Lineup screen shows the squad the bot side will field: its own (Pick <Side> lineup · Mirror) or
-//   the one set (Edit · Reset), the same 3 : 2 slots; Mirror there copies yours; Reset gives the bot its own back (a
-//   Reset straight after Mirror, a double tap, is ignored); the started match fields what the box showed.
+//   the one set; the whole box opens the bot's screen (tap or Enter), one corner button is Mirror or Reset and opens
+//   nothing; Mirror copies yours; Reset gives the bot its own back (a Reset straight after Mirror, a double tap, is
+//   ignored); the started match fields what the box showed.
 // Fails on main's board before Brief 064-2 (Mirror on the human's footer); on the board before Brief 064 (no Rematch item).
 // node tests/test_quickfeatures.js [board folder]   (needs Playwright with Chromium)
 const path = require("path");
@@ -308,7 +309,7 @@ const saved = (page, id) => page.evaluate((i) => ((JSON.parse(localStorage.getIt
     await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(30);
     const blk = await page.evaluate(() => { const b = document.querySelector(".bp-blk"); return b && b.textContent.replace(/\s+/g, " "); });
     ok((await title()) === "Your lineup" && (await stored("S")) === mine, "B: Done stores the copy");
-    ok(/South lineup/.test(blk || "") && !/picked by you/.test(blk) && /5 of 5 UC/.test(blk) && /Edit/.test(blk) && /Reset/.test(blk), "B: the bot box shows it with Edit and Reset: " + blk);
+    ok(/South lineup/.test(blk || "") && !/picked by you/.test(blk) && /5 of 5 UC/.test(blk) && /Reset/.test(blk) && !!(await page.evaluate(() => document.querySelector('.bp-blk[data-act="botpick-edit"]'))), "B: the bot box shows it, opens to edit, with Reset: " + blk);
     // later edits to your own pick don't follow
     await click(page, '[data-act="pick-minus"][data-card="LR"]'); await click(page, '[data-act="pick-plus"][data-card="LM"]');
     ok((await stored("S")) === mine && (await human("N")) !== mine, "B: one copy per tap: editing your pick afterwards doesn't change the bot's");
@@ -343,15 +344,16 @@ const saved = (page, id) => page.evaluate((i) => ((JSON.parse(localStorage.getIt
   // ---- The bot box on your Lineup screen (Brief 064-2, the Editor's ruling 25 Dec) ----
   {
     const box = () => page.evaluate(() => { const b = document.querySelector(".bp-blk"); if (!b) return null; return { set: b.dataset.set, head: b.querySelector(".bp-1").textContent.trim(), text: b.textContent.replace(/\s+/g, " "),
-      chips: [...b.querySelectorAll(".bp-chip")].map((c) => c.textContent.trim()).sort().join("|"), btns: [...b.querySelectorAll(".bp-btns .btn")].map((x) => x.dataset.act + ":" + x.style.flex.split(" ")[0] + (x.getAttribute("aria-disabled") === "true" ? ":dis" : "")).join(","),
-      fit: [...b.querySelectorAll(".bp-btns .btn")].every((x) => x.scrollWidth <= x.clientWidth + 1) }; });
+      chips: [...b.querySelectorAll(".bp-chip")].map((c) => c.textContent.trim()).sort().join("|"), btns: b.dataset.act + "," + [...b.querySelectorAll(".bp-corner")].map((x) => x.dataset.act + (x.getAttribute("aria-disabled") === "true" ? ":dis" : "")).join(","),
+      fit: [...b.querySelectorAll(".bp-corner")].every((x) => x.scrollWidth <= x.clientWidth + 1 && x.getBoundingClientRect().height >= 44), corner: (() => { const c = b.querySelector(".bp-corner").getBoundingClientRect(), r = b.getBoundingClientRect(); return c.right > r.right - 30 && c.top < r.top + 30; })() }; });
     const chipsOf = (counts) => page.evaluate((c) => { const rs = window.GGShots.App.rulesets[window.GGShots.D.PRESETS[window.GGShots.D.PRESETS.length - 1].id]; return Object.keys(c).filter((k) => c[k]).map((k) => `${c[k]} ${rs.cards[k].name}`).sort().join("|"); }, counts);
     await page.evaluate(() => localStorage.removeItem("gg.picks"));
     await newGame("human", "bot");
     await click(page, '[data-act="lineup-reset"]');
     let b = await box();
     ok(b && b.set === "bot" && b.head === "South lineup" && !/picked by you/.test(b.text) && /\d of 5 UC · Open/.test(b.text) && b.chips.length > 0, "B box: before anything is set it shows the bot's own squad: " + (b && b.text));
-    ok(b && b.btns === "botpick-open:3,botpick-mirror:2:dis" && /Pick South lineup/.test(b.text) && b.fit, "B box: Pick South lineup and Mirror (greyed: your pick is empty), 3 : 2, no wrap: " + (b && b.btns));
+    ok(b && b.btns === "botpick-open,botpick-mirror:dis" && b.fit && b.corner, "B box: the box opens Pick South lineup; one corner button, Mirror (greyed: your pick is empty), top right, 44 px tall, no wrap: " + (b && b.btns));
+    ok(await page.evaluate(() => { const x = document.querySelector(".bp-blk"); return x.getAttribute("role") === "button" && x.tabIndex === 0 && /^South lineup, \d of 5 UC\. Open to pick it\.$/.test(x.getAttribute("aria-label")); }), "B box: a button to screen readers, with its label");
     await click(page, '[data-act="botpick-mirror"]'); await page.waitForTimeout(30);
     ok((await pill()) === "Pick your own units first." && (await stored("S")) === "null", "B box: greyed Mirror says Pick your own units first.");
     const own = b.chips;
@@ -363,15 +365,23 @@ const saved = (page, id) => page.evaluate((i) => ((JSON.parse(localStorage.getIt
     await click(page, '[data-act="lineup-reset"]');
     ok((await chipsOf(JSON.parse(await edit()).counts)) === own && (await title()) === "South lineup", "B box: Reset on the bot's screen goes back to the bot's own squad (not empty)");
     await click(page, '#view-lineup .backbar [data-act="botpick-back"]'); await page.waitForTimeout(30);
+    // a tap anywhere in the box (here a chip) opens the bot's screen; so does Enter on the box
+    await click(page, ".bp-blk .bp-chip"); await page.waitForTimeout(30);
+    ok((await title()) === "South lineup", "B box: a tap on the box (a chip) opens the bot's screen");
+    await click(page, '#view-lineup .backbar [data-act="botpick-back"]'); await page.waitForTimeout(30);
+    await page.focus(".bp-blk"); await page.keyboard.press("Enter"); await page.waitForTimeout(30);
+    ok((await title()) === "South lineup", "B box: Enter on the box opens the bot's screen");
+    await click(page, '#view-lineup .backbar [data-act="botpick-back"]'); await page.waitForTimeout(30);
     // Mirror from the box
     for (const c of ["HM", "LR", "LR", "LA", "LM"]) await click(page, `[data-act="pick-plus"][data-card="${c}"]`);
     b = await box();
-    ok(b.btns === "botpick-open:3,botpick-mirror:2", "B box: Mirror live once your pick is legal");
+    ok(b.btns === "botpick-open,botpick-mirror", "B box: Mirror live once your pick is legal");
     await click(page, '[data-act="botpick-mirror"]'); await page.waitForTimeout(30);
     const mine = await human("N");
     b = await box();
     ok((await stored("S")) === mine && (await pill()) === "South lineup now matches yours.", "B box: Mirror sets South's squad to yours, unit for unit and keeper; the pill names South");
-    ok(b.set === "you" && b.btns === "botpick-edit:3,botpick-reset:2" && b.chips === (await chipsOf(JSON.parse(mine).counts)) && b.fit, "B box: it now shows your squad, with Edit and Reset in the same slots: " + b.btns);
+    ok(b.set === "you" && b.btns === "botpick-edit,botpick-reset" && b.chips === (await chipsOf(JSON.parse(mine).counts)) && b.fit && b.corner, "B box: it now shows your squad, opens to edit, with Reset in Mirror's corner: " + b.btns);
+    ok((await title()) === "Your lineup", "B box: tapping Mirror didn't open the bot's screen");
     // a Reset in the same spot straight after Mirror (a double tap) is ignored; a later one gives the bot its own back
     await click(page, '[data-act="botpick-reset"]');
     ok((await stored("S")) === mine, "B box: a Reset within 0.6 s of Mirror (double tap) is ignored");
@@ -383,7 +393,9 @@ const saved = (page, id) => page.evaluate((i) => ((JSON.parse(localStorage.getIt
     await page.evaluate(() => localStorage.setItem("gg.picks", JSON.stringify({ "blitz5:N": { keeper: null, counts: { HM: 1, LM: 2, LR: 2 } } })));
     await newGame("human", "bot", "light");
     b = await box();
-    ok(b.btns === "botpick-open:3,botpick-mirror:2:dis", "B box: your pick blocked by the squad rule: Mirror greyed");
+    ok(b.btns === "botpick-open,botpick-mirror:dis", "B box: your pick blocked by the squad rule: Mirror greyed");
+    await click(page, '[data-act="botpick-mirror"]'); await page.waitForTimeout(30);
+    ok((await title()) === "Your lineup", "B box: tapping the greyed Mirror doesn't open the bot's screen");
     await click(page, '[data-act="botpick-mirror"]'); await page.waitForTimeout(30);
     ok((await pill()) === "Heavy Melee is not allowed under Light only. Remove it to start.", "B box: tapping it shows the squad check's reason");
     await page.evaluate(() => localStorage.removeItem("gg.picks"));
