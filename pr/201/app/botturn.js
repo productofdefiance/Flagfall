@@ -13,7 +13,7 @@
      carries a ticket: the answer is played only if the match, its state object, its action count, its dice count and
      the side to move are still the ones asked about. If the worker can't start (a page opened straight from a folder,
      in some browsers) or fails, the bot thinks on the screen's thread as before, for the rest of that match. */
-  const Think = { url: "botworker.js?v=7c54642abfbf", worker: null, st: null, seq: 0, pending: null, ready: null, brokenFor: null, spinMs: 0, used: { worker: 0, direct: 0 }, ms: [] };
+  const Think = { url: "botworker.js?v=188bafa52fe8", worker: null, st: null, seq: 0, pending: null, ready: null, brokenFor: null, spinMs: 0, used: { worker: 0, direct: 0 }, ms: [] };
   function thinkWorker() {
     if (Think.worker) return Think.worker;
     try {

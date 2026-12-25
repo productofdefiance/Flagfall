@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const GGApp = window.GGApp;
-  const { E, D, Squad, $, esc, UI, sideName, fmt, ic, Store, WT, formatOf, beingsOf, App, iconKey, tokenInline,
+  const { E, D, BR, Squad, $, esc, UI, sideName, fmt, ic, Store, WT, formatOf, beingsOf, App, iconKey, tokenInline,
     teamColor, statLine, show, backbar, paintView } = GGApp;   // core.js
   const { startMatch, startRematch } = GGApp;   // matches.js
   const { unitCardHtml } = GGApp;   // sheets.js
@@ -74,13 +74,17 @@
     const label = bot ? "Done" : last ? "Start match" : "Next: " + sideName(E.foeOf(t)) + " lineup";
     const bs = !bot && last ? botSide() : null;
     let botBlock = "";
-    if (bs) {
-      const bp = App.botPicks && App.botPicks[bs], bc = teamColor(bs);
-      botBlock = `<div class="lu-rule"></div>` + (bp ? `<div class="bp-blk" style="border-color:${bc};background:var(--${bs === "N" ? "northArc" : "southArc"})"><div class="bp-1" style="color:${bc}">${ic("bot", 18, bc)}${sideName(bs)} lineup: picked by you</div>
-          <div class="hint">${beingsOf(rs, bp)} of ${size} UC · ${esc(Squad.label(rule))}</div>
-          <div class="bp-chips">${cards.filter((c) => bp.counts[c]).map((c) => `<span class="bp-chip">${tokenInline(iconKey(rs, c), bs, 16)}${bp.counts[c]} ${esc(rs.cards[c].name)}</span>`).join("")}</div>
-          <div class="bp-btns"><button class="btn" data-act="botpick-edit">Edit</button><button class="btn" data-act="botpick-clear">Clear</button></div></div>`
-        : `<button type="button" class="bp-btn" data-act="botpick-open" style="border-color:${bc}">${ic("bot", 20, bc)}<span>Pick <b style="color:${bc}">${sideName(bs)}</b> lineup</span></button>`);
+    if (bs) {   // Brief 064-2: the squad the bot side will field (the bot's own, or the one you set), one button that is Mirror or Reset
+      const set = App.botPicks && App.botPicks[bs], fp = set || botOwnPick(bs), bc = teamColor(bs);
+      const mw = set ? null : mirrorWhy(pick);
+      const right = set ? `<button class="btn" data-act="botpick-reset" style="flex:2;min-width:0;white-space:nowrap">Reset</button>`
+        : `<button class="btn${mw ? " dis" : ""}" data-act="botpick-mirror" style="flex:2;min-width:0;white-space:nowrap" ${mw ? `aria-disabled="true" data-why="${esc(mw)}"` : ""}>Mirror</button>`;
+      const left = set ? `<button class="btn" data-act="botpick-edit" style="flex:3;min-width:0;white-space:nowrap">Edit</button>`
+        : `<button class="btn" data-act="botpick-open" style="flex:3;min-width:0;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px">${ic("bot", 18, bc)}<span>Pick <b style="color:${bc}">${sideName(bs)}</b> lineup</span></button>`;
+      botBlock = `<div class="lu-rule"></div><div class="bp-blk" data-set="${set ? "you" : "bot"}" style="border-color:${bc};background:var(--${bs === "N" ? "northArc" : "southArc"})"><div class="bp-1" style="color:${bc}">${ic("bot", 18, bc)}${sideName(bs)} lineup</div>
+          <div class="hint">${beingsOf(rs, fp)} of ${size} UC · ${esc(Squad.label(rule))}</div>
+          <div class="bp-chips">${Object.keys(rs.cards).filter((c) => fp.counts[c]).map((c) => `<span class="bp-chip">${tokenInline(iconKey(rs, c), bs, 16)}${fp.counts[c]} ${esc(rs.cards[c].name)}</span>`).join("")}</div>
+          <div class="bp-btns">${left}${right}</div></div>`;
     }
     const back = bot ? backbar(title).replace('data-act="go" data-to="home" aria-label="Back"', 'data-act="botpick-back" aria-label="Back to Your lineup"')
       : App.rematch ? backbar(title).replace('data-act="go" data-to="home"', 'data-act="rematch-back"') : backbar(title, "setup").replace('aria-label="Back"', 'aria-label="Back to New game"');
@@ -133,11 +137,38 @@
     else startMatch();
   }
   /** Brief 064-2: why Mirror can't copy the human's pick (nothing picked, or the squad rule blocks it), or null. */
-  function mirrorWhy() {
-    const { rs, format, rule } = lineupCtx(), size = formatOf(format).size, pick = App.picks && App.picks[App.botReturn];
+  function mirrorWhy(humanPick) {
+    const { rs, format, rule } = lineupCtx(), size = formatOf(format).size, pick = humanPick || (App.picks && App.picks[App.botReturn]);
     if (!pick || !Object.values(pick.counts || {}).some((n) => n > 0)) return "Pick your own units first.";
     const chk = Squad.check(rs, size, pick, rule);
     return chk.status === "blocked" ? chk.reason : null;
+  }
+  /** The squad a bot side fields when nobody sets it: drawn from the seed exactly as startMatch draws it. */
+  function botOwnPick(bs) {
+    const s = App.setup, { rs, format, rule } = lineupCtx(), size = formatOf(format).size, p = s.players[bs];
+    const mix = rule === "open" ? (p.mix || "open") : rule;
+    return WT.squadCounts(rs, size, mix, s.seed, bs, App.brains[brainIdOf(p)] || BR.DEFAULT_BRAINS.standard);
+  }
+  /** Brief 064-2, the bot box on your Lineup screen: Mirror sets the bot side's squad to a copy of yours (one copy per
+      tap); Reset gives it back its own. A Reset tapped within 0.6 s of a Mirror (a double tap on the same spot) is ignored. */
+  function boxMirror() {
+    const bs = botSide(); if (!bs || App.lineupMode === "bot") return;
+    const pick = curPick(), why = mirrorWhy(pick);
+    if (why) { lineupPill(why); return; }
+    App.botPicks = App.botPicks || {}; App.botPicks[bs] = E.clone(pick); App.mirrorAt = Date.now();
+    renderLineup();
+    lineupPill(`${sideName(bs)} lineup now matches yours.`);
+  }
+  function boxReset() {
+    const bs = botSide(); if (!bs || App.lineupMode === "bot" || Date.now() - (App.mirrorAt || 0) < 600) return;
+    if (App.botPicks) delete App.botPicks[bs];
+    renderLineup();
+    lineupPill(`${sideName(bs)} picks its own lineup again.`);
+  }
+  /** Reset on the bot's Pick lineup screen (Brief 064-2): back to the bot's own squad, as the screen opened on it. */
+  function botScreenReset() {
+    const bs = botSide(); if (!bs) return;
+    App.botEdit = E.clone(botOwnPick(bs)); App.lineupShortAt = 0;
   }
   /** Mirror (Brief 064, moved by 064-2 to the bot's Pick lineup screen): the pick on this screen becomes an exact copy of
       the human's, unit for unit and keeper. Done keeps it, the back arrow throws it away, as any pick here. One copy per tap. */
@@ -153,12 +184,11 @@
   }
   /** Pick <Side> lineup: the bot side's lineup for this game, starting from a picked one or the bot's own choice. */
   function openBotPick() {
-    const s = App.setup, bs = botSide(); if (!bs) return;
-    const { rs, format, rule } = lineupCtx(), size = formatOf(format).size;
+    const bs = botSide(); if (!bs) return;
     App.botReturn = App.lineupSide; App.lineupMode = "bot"; App.lineupSide = bs; App.lineupShortAt = 0;
-    App.botEdit = E.clone(App.botPicks && App.botPicks[bs] ? App.botPicks[bs] : WT.squadCounts(rs, size, rule, s.seed, bs, App.brains[brainIdOf(s.players[bs])]));
+    App.botEdit = E.clone(App.botPicks && App.botPicks[bs] ? App.botPicks[bs] : botOwnPick(bs));
     App.lineupCard = null; show("lineup");
   }
 
-  Object.assign(GGApp, { curPick, botSide, openLineup, renderLineupCard, renderLineup, lineupNext, openBotPick, lineupMirror });
+  Object.assign(GGApp, { curPick, botSide, openLineup, renderLineupCard, renderLineup, lineupNext, openBotPick, lineupMirror, boxMirror, boxReset, botScreenReset });
 })();
