@@ -1,4 +1,4 @@
-STATUS · updated 25 Dec 2026, 4:43 pm ET
+STATUS · updated 25 Dec 2026, 4:48 pm ET
 
 NEEDS YOU · 8
   1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/
@@ -17,7 +17,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (24 Dec, 8:45 pm ET)
-  Queue: 10 jobs waiting, oldest 122 min · lab using 5 of 20
+  Queue: 17 jobs waiting, oldest 127 min · lab using 4 of 20
   same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
   nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 24 Dec
 
