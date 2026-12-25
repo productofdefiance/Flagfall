@@ -15,7 +15,7 @@
  ],
  "matchups": [
   {
-   "name": "LM-7",
+   "name": "lm-7",
    "a": "brain17",
    "b": "brain17",
    "rules": "v3.15",
@@ -25,7 +25,7 @@
    "games": 200
   },
   {
-   "name": "LA-7",
+   "name": "la-7",
    "a": "brain17",
    "b": "brain17",
    "rules": "v3.15",
@@ -35,7 +35,7 @@
    "games": 200
   },
   {
-   "name": "HR-7",
+   "name": "hr-7",
    "a": "brain17",
    "b": "brain17",
    "rules": "v3.15",
@@ -45,7 +45,7 @@
    "games": 200
   },
   {
-   "name": "LR-7",
+   "name": "lr-7",
    "a": "brain17",
    "b": "brain17",
    "rules": "v3.15",
@@ -55,7 +55,7 @@
    "games": 200
   },
   {
-   "name": "HM-7",
+   "name": "hm-7",
    "a": "brain17",
    "b": "brain17",
    "rules": "v3.15",
@@ -65,7 +65,7 @@
    "games": 200
   },
   {
-   "name": "HA-7",
+   "name": "ha-7",
    "a": "brain17",
    "b": "brain17",
    "rules": "v3.15",
@@ -75,7 +75,7 @@
    "games": 200
   },
   {
-   "name": "LC-13",
+   "name": "lc-13",
    "a": "brain17",
    "b": "brain17",
    "rules": "v3.15",
@@ -85,7 +85,7 @@
    "games": 200
   },
   {
-   "name": "HC-13",
+   "name": "hc-13",
    "a": "brain17",
    "b": "brain17",
    "rules": "v3.15",
