@@ -1,0 +1,5 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+5v5,20,ended_earlier:13 S:2 N:1 level:4,2,0,0,0,6,12,0,0,14,14,0,0,12,6,ended_earlier:13 N:2 S:1 level:4,7,14,finished:2 clock_win:1,12,22,2,15,17,85,198
+7v7,20,ended_earlier:16 level:2 N:2,0,1,0,0,8,1,0,0,10,10,0,0,1,8,ended_earlier:16 level:2 S:2,1,9,lost:1 clock_win:1,22,12,15,2,17,118,190
+9v9,20,level:1 ended_earlier:19,,,0,0,2,0,0,0,3,3,0,0,0,2,level:1 ended_earlier:19,0,0,,40,0,35,-15,20,138.5,223
+13v13,20,ended_earlier:19 S:1,0,0,0,0,0,5,0,0,0,0,0,0,5,0,ended_earlier:19 N:1,0,5,clock_win:1,30,8,23,-4,19,185,293.5
