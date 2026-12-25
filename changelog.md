@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.11.02 | v3.15 | brain17 | v16 | 55 |
 | v4.11.01 | v3.15 | brain17 | v15 | 54 |
 | v4.11.00 | v3.15 | brain17 | v15 | 53 |
 | v4.10.01 | v3.15 | brain17 | v15 | 52 |
@@ -57,6 +58,20 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## v4.11.02 · Build 55 — Brief 066 · Reload dot (2026-12-26)
+
+You can see at a glance which Heavy Ranged can't attack, and the board no longer draws a range it can't use. No rule or bot changes; every match plays and replays as before.
+
+**What the Editor will notice**
+- A red dot with a white edge at the top right of every unit that Reload is stopping, on both sides, at every zoom, with no tap needed. No dot: Reload isn't stopping it. A unit that has just attacked gets its dot when its side's turn ends.
+- Tap an enemy that has just attacked: its moves still show, but no range and no sight marks, and the unit bar says **Can't attack next turn**.
+- Tap your own reloading unit: its moves show, its range doesn't.
+- The key has a **Reloading** row for each unit with a dot, saying which turn it misses.
+
+**Under the hood**
+- `field.js`: the dots (`.reloaddot`) are drawn over tokens, rings and sight marks from `status().reloading`; `cantAttackNext` decides the tapped enemy's preview. `overlay.js`: a dot moves and fades with its token while an action plays. `bars.js`, `sheets.js`: the words and the key row.
+- New test `test_reloaddot.js` (44 checks); screenshots by `sims/shots_066.js`.
+
 ## v4.11.01 · Build 54 — Brief 064-2 · Mirror and the bot's lineup box (2026-12-26)
 
 Mirror moves to the bot's lineup, and the bot box on your Lineup screen now shows the squad the bot will field. No rule or bot changes; every match plays and replays as before.
@@ -70,8 +85,8 @@ Mirror moves to the bot's lineup, and the bot box on your Lineup screen now show
 - Mirror is greyed until your own squad is legal; tapping it says why ("Pick your own units first." or the squad rule's reason).
 
 **Under the hood**
-- `lineup.js`: the bot box draws the fielded squad from `App.botPicks` or `botOwnPick` (drawn exactly as Start match draws it, also used to open the bot's screen); the whole box is a button, › after the title, the corner button pinned top right beside the title and UC line; (`botpick-open` / `botpick-edit`, Enter and Space too) with one corner button; `boxMirror`, `boxReset` (a Reset within 0.6 s of a Mirror is ignored); the bot screen's Mirror copies `App.picks[App.botReturn]` into `App.botEdit`; `botScreenReset`.
-- `taps.js`: `botpick-mirror`, `botpick-reset`; `lineup-reset` on the bot's screen goes back to the bot's own squad.
+- `lineup.js`: the bot box draws the fielded squad from `App.botPicks` or `botOwnPick` (drawn exactly as Start match draws it, also used to open the bot's screen); the whole box is a button, › after the title, the corner button pinned top right beside the title and UC line; (`botpick-open` / `botpick-edit`, Enter and Space too) with one corner button; `boxMirror`, `boxReset` (a Reset within 0.6 s of a Mirror is ignored); the bot screen's Mirror copies `App.picks[App.botReturn]` into `App.botEdit`.
+- `taps.js`: `botpick-mirror`, `botpick-reset`; `lineup-reset` (the Clear button) empties the squad on your screen and on the bot's.
 - `test_quickfeatures.js` (96 checks); `test_gamestart.js` and `test_rematch.js` updated for the tappable box and the Clear label.
 
 ## No game version · Build 53 — Brief 063 · File Versions (2026-12-21)

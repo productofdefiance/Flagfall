@@ -64,6 +64,9 @@
     const v = viewer();
     return sel.team !== v && !(isBot(v) && isBot(E.foeOf(v))) ? sel : null;
   }
+  /** Brief 066: an enemy with Reload that has attacked this turn can't attack on its next one, which is the turn its
+      preview shows. Not status().reloading: during that enemy's own turn it speaks of the turn in play. */
+  const cantAttackNext = (st, u) => !!(E.card(st, u).reload && u.attackedThis);
   /** The move being previewed (first tap or hover): the engine's route, or null. */
   function previewRoute() {
     const st = App.st, ui = App.ui, o = selOptions();
@@ -180,6 +183,7 @@
     const v = viewer(), mine = "var(--move)", theirs = "var(--threat)";
     const enemy = enemyTapped(), ep = enemy ? E.enemyPreview(st, enemy.uid) : null;
     if (ep && ep.moves && ep.moves[enemy.hex]) { ep.moves = Object.assign({}, ep.moves); delete ep.moves[enemy.hex]; }   // Brief 012-2 (F6): never its own hex
+    const epIdle = !!enemy && cantAttackNext(st, enemy);   // Brief 066: it can't attack next turn, so no range and no sight marks
     const rt = previewRoute();
     let out = "";
     const G = E.fieldOf(st);
@@ -277,9 +281,9 @@
       if (rt) {
         if (E.canAttackAfter(st, sel.uid, rt.end)) rangeOf(sel, rt.end, mine, "var(--specialRange)", ready);
         else { badges += badge(rt.end, "noattack"); keyNote("noattack", `${UI.unitName(st, sel)} can't attack after moving to ${rt.end}.`); }
-      } else rangeOf(sel, sel.hex, mine, "var(--specialRange)", ready);
+      } else if (!E.status(st, sel).reloading) rangeOf(sel, sel.hex, mine, "var(--specialRange)", ready);   // Brief 066: no range on its reload turn
     }
-    if (ep) rangeOf(enemy, enemy.hex, theirs, "var(--plum)", ep.specialNext);
+    if (ep && !epIdle) rangeOf(enemy, enemy.hex, theirs, "var(--plum)", ep.specialNext);
     // The previewed move (section 4): route, arrow, stop short, badges for what happens on the way.
     if (rt && sel) {
       const pts = rt.path.map(pos), k = rt.path.indexOf(rt.end);
@@ -322,6 +326,7 @@
     const shown = st.phase === "deploy"
       ? st.units.filter((u) => u.team === dTeam).map((u) => Object.assign({}, u, { hex: ui.placements[u.uid] })).filter((u) => u.hex)
       : E.alive(st);
+    let dots = "";   // Brief 066: the reload dots, drawn over every token, ring and sight mark
     for (const u of shown) {
       const [x, y] = pos(u.hex);
       const s = E.status(st, u), team = u.team === "N" ? "north" : "south";
@@ -345,10 +350,15 @@
       }
       if (dupLabel(st, u)) out += `<text x="${x + tr - 1}" y="${y + tr + 3}" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink)" font-family="var(--num)">${esc(u.id.replace(/^[A-Z]+/, ""))}</text>`;
       out += `</g>`;
+      if (st.phase === "play" && s.reloading) {
+        const d = (iconsOnly ? tr : tr - 0.5) * Math.SQRT1_2, op = s.done ? 0.5 : 1;
+        dots += `<circle class="reloaddot" data-dot="${u.uid}" data-hex="${u.hex}" cx="${(x + d).toFixed(1)}" cy="${(y - d).toFixed(1)}" r="${iconsOnly ? 8 : 5.5}" fill="var(--attack)" stroke="#fff" stroke-width="${iconsOnly ? 3 : 1.6}" opacity="${op}" data-op="${op}" pointer-events="none"/>`;
+        keyNote("reload", u.team === st.toMove ? `${UI.unitName(st, u)} attacked last turn: no attack this turn.` : `${sideName(u.team)}'s ${UI.unitName(st, u)} just attacked: no attack next turn.`);
+      }
     }
     if (rt && sel) out += ghostToken(st, sel, rt.end);
     // It can hit you (section 9): four sight marks round each of your units the tapped enemy can hit now.
-    if (ep) for (const uid of ep.canHit) {
+    if (ep && !epIdle) for (const uid of ep.canHit) {
       const t = E.unitByUid(st, uid), [x, y] = pos(t.hex);
       let m = "";
       for (const deg of [45, 135, 225, 315]) { const a = (deg * Math.PI) / 180, c = Math.cos(a), s2 = Math.sin(a); m += `M${(x + c * (tr + 3)).toFixed(1)} ${(y + s2 * (tr + 3)).toFixed(1)}L${(x + c * (tr + 10)).toFixed(1)} ${(y + s2 * (tr + 10)).toFixed(1)}`; }
@@ -381,7 +391,7 @@
         out += ring(x, y, tr + 6, "var(--attack)", on ? 4.5 : 3);
       }
     }
-    out += flagPills + badges;   // the flag pills and badges sit over tokens
+    out += dots + flagPills + badges;   // the flag pills and badges sit over tokens
     // Brief 039 §3: while an attack, Reach, special or pull is previewed, the attacker's own line, complete and still.
     let aim = "";
     if (opts && sel && ui.sheet) {
@@ -487,6 +497,6 @@
   }
 
   Object.assign(GGApp, { R, H, PAD, fld, boardW, boardH, pos, hexPts, tr, selOptions, spearStopper, isReachShot,
-    targetsFor, viewer, enemyTapped, previewRoute, badge, pill, routeLine, keyNote, renderBoard, svgOff, ownHalf,
+    targetsFor, viewer, enemyTapped, cantAttackNext, previewRoute, badge, pill, routeLine, keyNote, renderBoard, svgOff, ownHalf,
     revealHex, revealAbove, updateEdges });
 })();
