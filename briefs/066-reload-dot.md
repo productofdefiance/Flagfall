@@ -94,4 +94,4 @@ The dot's size in pixels at the whole-field zoom in each format, with one line o
 - **Settings review (brain builds only):** n/a
 - **Known gaps:** the 13v13 whole-field dot on South's tokens, above.
 - **Flags closed / opened:** none.
-- **Pull request:** @PR@, branch `claude/determined-darwin-my3af8`.
+- **Pull request:** #210, branch `claude/determined-darwin-my3af8`.
