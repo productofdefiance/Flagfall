@@ -1,23 +1,22 @@
-STATUS · updated 25 Dec 2026, 4:48 pm ET
+STATUS · updated 25 Dec 2026, 5:02 pm ET
 
-NEEDS YOU · 8
+NEEDS YOU · 7
   1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/
-  2. Review 066 Reload dot · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/210/
-  3. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4
-  4. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3
-  5. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2
-  6. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1
-  7. F055-4 · 25 Dec · Which foot unit fills the 13v13 default squad's extra slot… · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D4
-  8. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick…
+  2. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4
+  3. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3
+  4. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2
+  5. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1
+  6. F055-4 · 25 Dec · Which foot unit fills the 13v13 default squad's extra slot… · https://github.com/productofdefiance/Flagfall/blob/claude/eager-ramanujan-x08c43/flags/055.md#:~:text=F055%2D4
+  7. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.11.01 · Build 54 · Rules v3.15 · Brain 17
-  Building: 055 → YY · would be v4.12.00 if merged next; 065 → none · no version; 066 → ZZ · would be v4.11.02 if merged next
+  On main: v4.11.02 · Build 55 · Rules v3.15 · Brain 17
+  Building: 055 → YY · would be v4.12.00 if merged next; 065 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (24 Dec, 8:45 pm ET)
-  Queue: 17 jobs waiting, oldest 127 min · lab using 4 of 20
+  Queue: 27 jobs waiting, oldest 141 min · lab using 13 of 20
   same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
   nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 24 Dec
 
@@ -43,19 +42,21 @@ BUILDS
   Building
     055 Cavalry lab · PR #202 · needs sync · checks pass · not reviewed
     065 Match moments · PR #208 · Ready · checks pass · not reviewed
-    066 Reload dot · PR #210 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
     none
   Merged (last 3)
+    066 Reload dot · v4.11.02 · 25 Dec
     064-2 Mirror bot lineup · v4.11.01 · 25 Dec
     063 File versions · 21 Dec
-    064 Quick features · v4.11.00 · 21 Dec
 
 CHATS
   Open
     FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec stale?
     FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec stale?
     FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?
+    FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec
+    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec
+    FF UI v4.11.00 - Reload badge · a badge for Heavy Ranged that cannot attack next turn · opened 25 Dec
 (cut to fit: the rest is on the status page)
