@@ -28,7 +28,7 @@ const url = "file://" + path.join(__dirname, "..", "board", "index.html") + "?sh
   await click('[data-act="botpick-mirror"]'); await toBox();
   await shoot("02-box-after-mirror");
   await click('.bp-blk');
-  await shoot("03-bot-screen-reset-mirror-done");
+  await shoot("03-bot-screen-clear-mirror-done");
   // 13v13, the Editor's own case (three rows of chips)
   await page.evaluate(() => { const G = window.GGShots; G.App.match = null; G.App.st = null; G.Store.clearLive(); G.show("home"); });
   await click('[data-act="new"]');

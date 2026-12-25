@@ -17,8 +17,8 @@
 // - greyed with "Pick your own units first." when the human's pick is empty, with the squad check's own reason when
 //   blocked; a short squad may be mirrored;
 // - a tap sets the screen's pick to the human's, unit for unit and keeper, and stays; the pill names the bot side; Done
-//   keeps it (the bot box shows it), the back arrow doesn't; the started match holds both lineups equal; Reset there goes
-//   back to the bot's own squad;
+//   keeps it (the bot box shows it), the back arrow doesn't; the started match holds both lineups equal; Clear there empties
+//   it (Clear on your screen too);
 // - the bot box on your Lineup screen shows the squad the bot side will field: its own (Pick <Side> lineup · Mirror) or
 //   the one set; the whole box opens the bot's screen (tap or Enter), one corner button is Mirror or Reset and opens
 //   nothing; Mirror copies yours; Reset gives the bot its own back (a Reset straight after Mirror, a double tap, is
@@ -345,14 +345,16 @@ const saved = (page, id) => page.evaluate((i) => ((JSON.parse(localStorage.getIt
   {
     const box = () => page.evaluate(() => { const b = document.querySelector(".bp-blk"); if (!b) return null; return { set: b.dataset.set, head: b.querySelector(".bp-1").textContent.trim(), text: b.textContent.replace(/\s+/g, " "),
       chips: [...b.querySelectorAll(".bp-chip")].map((c) => c.textContent.trim()).sort().join("|"), btns: b.dataset.act + "," + [...b.querySelectorAll(".bp-corner")].map((x) => x.dataset.act + (x.getAttribute("aria-disabled") === "true" ? ":dis" : "")).join(","),
-      fit: [...b.querySelectorAll(".bp-corner")].every((x) => x.scrollWidth <= x.clientWidth + 1 && x.getBoundingClientRect().height >= 44), corner: (() => { const c = b.querySelector(".bp-corner").getBoundingClientRect(), r = b.getBoundingClientRect(); return c.right > r.right - 30 && c.top < r.top + 30; })() }; });
+      fit: [...b.querySelectorAll(".bp-corner")].every((x) => x.scrollWidth <= x.clientWidth + 1 && x.getBoundingClientRect().height >= 44), corner: (() => { const c = b.querySelector(".bp-corner").getBoundingClientRect(), r = b.getBoundingClientRect(); const ch = b.querySelector(".bp-chip"), u = b.querySelector(".bp-uc").getBoundingClientRect(), h = b.querySelector(".bp-1").getBoundingClientRect();
+        return c.right > r.right - 30 && c.top < r.top + 30 && (!ch || ch.getBoundingClientRect().top >= c.bottom - 1) && u.top - h.bottom < 8 && [".bp-1", ".bp-uc"].every((q) => { const e = b.querySelector(q), x = e.getBoundingClientRect(); return x.right - parseFloat(getComputedStyle(e).paddingRight) <= c.left + 1; }); })(),
+      arrow: !!b.querySelector(".bp-1 svg:last-child") }; });
     const chipsOf = (counts) => page.evaluate((c) => { const rs = window.GGShots.App.rulesets[window.GGShots.D.PRESETS[window.GGShots.D.PRESETS.length - 1].id]; return Object.keys(c).filter((k) => c[k]).map((k) => `${c[k]} ${rs.cards[k].name}`).sort().join("|"); }, counts);
     await page.evaluate(() => localStorage.removeItem("gg.picks"));
     await newGame("human", "bot");
     await click(page, '[data-act="lineup-reset"]');
     let b = await box();
     ok(b && b.set === "bot" && b.head === "South lineup" && !/picked by you/.test(b.text) && /\d of 5 UC · Open/.test(b.text) && b.chips.length > 0, "B box: before anything is set it shows the bot's own squad: " + (b && b.text));
-    ok(b && b.btns === "botpick-open,botpick-mirror:dis" && b.fit && b.corner, "B box: the box opens Pick South lineup; one corner button, Mirror (greyed: your pick is empty), top right, 44 px tall, no wrap: " + (b && b.btns));
+    ok(b && b.btns === "botpick-open,botpick-mirror:dis" && b.fit && b.corner && b.arrow, "B box: the box opens Pick South lineup; one corner button, Mirror (greyed: your pick is empty), top right beside the title and UC line (no gap under the title, chips below it), 44 px tall, no wrap; › after the title: " + (b && b.btns));
     ok(await page.evaluate(() => { const x = document.querySelector(".bp-blk"); return x.getAttribute("role") === "button" && x.tabIndex === 0 && /^South lineup, \d of 5 UC\. Open to pick it\.$/.test(x.getAttribute("aria-label")); }), "B box: a button to screen readers, with its label");
     await click(page, '[data-act="botpick-mirror"]'); await page.waitForTimeout(30);
     ok((await pill()) === "Pick your own units first." && (await stored("S")) === "null", "B box: greyed Mirror says Pick your own units first.");
@@ -363,7 +365,7 @@ const saved = (page, id) => page.evaluate((i) => ((JSON.parse(localStorage.getIt
     await click(page, '[data-act="pick-minus"][data-card="' + (await page.evaluate(() => Object.keys(window.GGShots.App.botEdit.counts).find((k) => window.GGShots.App.botEdit.counts[k]))) + '"]');
     ok((await chipsOf(JSON.parse(await edit()).counts)) !== own, "B box: (a count changed on the bot's screen)");
     await click(page, '[data-act="lineup-reset"]');
-    ok((await chipsOf(JSON.parse(await edit()).counts)) === own && (await title()) === "South lineup", "B box: Reset on the bot's screen goes back to the bot's own squad (not empty)");
+    ok(Object.values(JSON.parse(await edit()).counts).every((n) => !n) && (await title()) === "South lineup", "B box: Clear on the bot's screen empties the squad");
     await click(page, '#view-lineup .backbar [data-act="botpick-back"]'); await page.waitForTimeout(30);
     // a tap anywhere in the box (here a chip) opens the bot's screen; so does Enter on the box
     await click(page, ".bp-blk .bp-chip"); await page.waitForTimeout(30);
@@ -408,6 +410,14 @@ const saved = (page, id) => page.evaluate((i) => ((JSON.parse(localStorage.getIt
     const fielded = await page.evaluate(() => { const m = window.GGShots.App.match, c = {}; for (const u of m.opts.lineups.S) if (!u.fk) c[u.card] = (c[u.card] || 0) + 1; return c; });
     ok((await chipsOf(fielded)) === shown, "B box: the started match fields exactly the squad the box showed: " + shown);
   }
+  // the footer button that empties a squad reads Clear, on your screen and on the bot's (the Editor, 25 Dec)
+  await newGame("human", "bot");
+  ok((await page.evaluate(() => document.querySelector('#view-lineup .footer [data-act="lineup-reset"]').textContent.trim())) === "Clear", "Your Lineup footer: Clear (it empties your squad)");
+  await click(page, '[data-act="pick-plus"][data-card="LM"]'); await click(page, '[data-act="lineup-reset"]');
+  ok(JSON.parse(await human("N")).counts.LM === 0, "Clear empties your squad, as Reset did");
+  await click(page, ".bp-blk"); await page.waitForTimeout(30);
+  ok((await page.evaluate(() => document.querySelector('#view-lineup .footer [data-act="lineup-reset"]').textContent.trim())) === "Clear", "the bot's Pick lineup footer reads Clear too");
+  await click(page, '#view-lineup .backbar [data-act="botpick-back"]'); await page.waitForTimeout(30);
   // hot seat: no Mirror; a bot on North: the pill names North; Random: no Lineup screen
   {
     await newGame("human", "human");
