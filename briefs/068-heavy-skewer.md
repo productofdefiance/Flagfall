@@ -24,7 +24,7 @@ Out: Quick Draw and Second Wind (069); every brain setting (067); every other nu
 
 ## What to build
 1. **Preset `v3.17`**, last in `PRESETS`: v3.16 with `specials.skewer.first` 1.5. `behind` stays 1 and `behindReach` stays false. The engine already reads these numbers, so no engine change is expected; if you need one, say why in the Report.
-2. **9v9 default squad: OPEN, waiting on the Editor.** Until this item says "ruled", ask him before you build it, because a merged preset can't change. The proposal: in `v3.17`'s `lineups[9]`, the extra foot unit becomes a second Light Anti-Cavalry instead of the Light Melee (`HC LC HM HA HR LR LA LA`). Why: on v3.16 the 9v9 first mover wins only 34.9% of decisive games; with that swap 46.8%, the only one of the six foot units that lands in the 45 to 55% zone (docs #215, 1,000 games a line). 13v13's squad stays as it is.
+2. **9v9 default squad: ruled (the Editor, 26 Dec 2026): it stays as in v3.16**, one of each foot unit (`HC LC HM HA HR LR LA LM`). On v3.16 the 9v9 first mover wins only 34.9% of decisive games (docs #215); the Editor wants the bot to learn to play the squad instead, so brief 067 takes it up. Change no lineup here.
 3. **The ability line** (`abilities.js`). At 1.5 and 1 it reads today "1.5 times a hit on the enemy next to it and 1 times a hit on the enemy behind that one." Make it: **"1.5 times a normal hit on the enemy next to it, and a normal hit on the enemy behind that one."** Numbers from the rule set. v3.7 to v3.16 keep their line word for word.
 4. **The special sheet** needs no new design. With two enemies it already shows Strength 8 and "×1.5 / ×1", in the order of the rows, and each row's exact damage. Add a test that it does.
 5. **`note` and the tripwire:** the preset's note says what changed; `test_current.js` moves to v3.17.
@@ -53,7 +53,7 @@ The design chat checked its warm-up guess (session probe, not a lab result: v3.1
 - What holds Skewer back is how the brain weighs **every** warm-up: `model.special` 0.5 and `model.warmSlack` 1. For Skewer alone, `special` 1 gave 90 warm-ups, 45 fired and 10 lapsed; `warmSlack` 0 gave 98, 35 and 50; as shipped, 9, 6 and 3.
 - None of them won more games (44 of 99, 48 of 100, as shipped 47 of 99). Brief 067 already screens both settings for every unit, so nothing is tuned here.
 
-**Proof.** One daytime job order, `skewer-v317-read`, queued once `board/` is final: default mirrors, Brain 17, 400 games a line, all four formats, v3.16 and v3.17 on the same deals, measures `specials`, `warmups`, `play` (3,200 games). If item 2 is ruled yes, give both 9v9 lines the new squad, so that only Skewer differs.
+**Proof.** One daytime job order, `skewer-v317-read`, queued once `board/` is final: default mirrors, Brain 17, 400 games a line, all four formats, v3.16 and v3.17 on the same deals, measures `specials`, `warmups`, `play` (3,200 games).
 - **Pass:** 50 or more Skewers fired over the four v3.17 lines (F40's bar), each worth at least 1.5 normal hits (`sp_skewer_dmg` ÷ `sp_skewer_normal`).
 - If the count falls short, that doesn't block the merge: report it, and leave F40 open for 067.
 
@@ -61,7 +61,7 @@ The design chat checked its warm-up guess (session probe, not a lab result: v3.1
 None. No lesson fires Skewer or names it, and lessons read numbers from the rule set. Run the check that every lesson can still be finished, and read the lesson text for a line v3.17 makes wrong.
 
 ## Must not change
-Every preset up to v3.16 and brief 055's candidates play and replay identically. Brains 5 to 17 are untouched. v3.17 differs from v3.16 only by the settings in items 1 and 2 (a test).
+Every preset up to v3.16 and brief 055's candidates play and replay identically. Brains 5 to 17 are untouched. v3.17 differs from v3.16 only by the setting in item 1 (a test).
 
 ## Checks before opening the pull request
 - Every check in `README.md` passes; `regress_engine.js` hashes for every older rule set match the previous board.
@@ -74,7 +74,7 @@ One 7v7 or 13v13 with a Heavy Anti-Cavalry. Warm Skewer up, then aim at an enemy
 ## Report back
 - The table for `skewer-v317-read`: Skewers warmed, fired and lapsed, removed before firing, kills, hits and worth a firing, by format and rule set.
 - The baseline table (rule change), from the release run, tiebreak wins and draws apart.
-- **First mover, all four formats, from the release run.** If 9v9 is outside 45 to 55%, raise an `ASK` with the number. The ninth-unit test was played on v3.16, before this Skewer.
+- **First mover, all four formats, from the release run.** 9v9 is known to sit near 35% (item 2) and belongs to brief 067: report the number, no `ASK`. If another format falls outside 45 to 55% where v3.16 was inside, raise an `ASK`.
 - F40: close it with the counts, or say what stays open.
 
 ---
