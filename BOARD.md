@@ -1,19 +1,16 @@
-STATUS · updated 26 Dec 2026, 3:05 am ET
+STATUS · updated 26 Dec 2026, 3:13 am ET
 
-NEEDS YOU · 4
-  1. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/main/flags/065.md#:~:text=F065%2D4
-  2. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/main/flags/065.md#:~:text=F065%2D3
-  3. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/main/flags/065.md#:~:text=F065%2D2
-  4. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/main/flags/065.md#:~:text=F065%2D1
+NEEDS YOU · 1
+  1. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17
-  Building: none
+  Building: 065-2 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 3 jobs waiting, oldest 5 min · lab using 4 of 20
+  Queue: 35 jobs waiting, oldest 13 min · lab using 1 of 20
   screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec
   screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec
   same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
@@ -27,21 +24,17 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under
 
 FLAGS (open, newest first)
-  ! F065-4 · ASK · 25 Dec · luck can't be in the exam. It flags dice, not a decision, so a brain can't…
-  ! F065-3 · ASK · 25 Dec · missed_kill can't see a fair swap. 104 moments, 81 of them certain. The…
-  ! F065-2 · ASK · 25 Dec · wounded_reach calls a hex safe without its price. 430 moments, and in 407…
-  ! F065-1 · ASK · 25 Dec · warm_reach is too noisy to read. 1,330 moments, 18 a match, more than the…
-    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of…
-    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B…
-    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…
+  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72…
+    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
+    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
 
 BUILDS
   Building
-    none
+    065-2 Match moments · PR #216 · Draft · checks running · not reviewed
   Ready to start
-    065-2 Match moments
     070 Night and publish
   Waiting
     067 Brain 18 ← 068, 069
