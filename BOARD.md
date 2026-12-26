@@ -1,17 +1,16 @@
-STATUS · updated 26 Dec 2026, 12:09 pm ET
+STATUS · updated 26 Dec 2026, 1:15 pm ET
 
-NEEDS YOU · 2
-  1. Hands-on check, then merge 068 Heavy skewer · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/219
-  2. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1
+NEEDS YOU · 1
+  1. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17
-  Building: 068 → YY · would be v4.13.00 if merged next
+  On main: v4.13.00 · Build 57 · Rules v3.17 · Brain 17
+  Building: none
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: clear
+  Queue: 4 jobs waiting, oldest 0 min · lab using 1 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
@@ -36,15 +35,15 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    068 Heavy skewer · PR #219 · Ready · checks pass · reviewed: merge
+    none
   Ready to start
     none
   Waiting
-    067 Brain 18 ← 068, 069
+    067 Brain 18 ← 069
   Merged (last 3)
+    068 Heavy skewer · v4.13.00 · 26 Dec
     065-3 Trades · 26 Dec
     065-4 Scorecard · 26 Dec
-    070-2 Lab queue · 26 Dec
 
 CHATS
   Open
