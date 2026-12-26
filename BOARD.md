@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 12:12 am ET
+STATUS · updated 26 Dec 2026, 12:57 am ET
 
 NEEDS YOU · 6
   1. Review 055 Cavalry lab · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/202/
@@ -46,7 +46,7 @@ BUILDS
   Ready to start
     none
   Waiting
-    none
+    067 Brain 18 ← 055
   Merged (last 3)
     066 Reload dot · v4.11.02 · 25 Dec
     064-2 Mirror bot lineup · v4.11.01 · 25 Dec
