@@ -1,9 +1,10 @@
-STATUS · updated 26 Dec 2026, 3:37 am ET
+STATUS · updated 26 Dec 2026, 3:49 am ET
 
-NEEDS YOU · 3
-  1. F070-2 · 26 Dec · The 2 free machines are counted per lab run, not across them. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2
-  2. F070-1 · 26 Dec · A merge can still push a waiting night out of the lab's queue. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D1
-  3. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1
+NEEDS YOU · 4
+  1. Review 065-2 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/216/
+  2. F070-2 · 26 Dec · The 2 free machines are counted per lab run, not across… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2
+  3. F070-1 · 26 Dec · A merge can still push a waiting night out of the lab's… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D1
+  4. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 18 jobs waiting, oldest 24 min
+  Queue: 3 jobs waiting, oldest 19 min
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
   screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec
@@ -29,17 +30,17 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under
 
 FLAGS (open, newest first)
-  ! F070-2 · ASK · 26 Dec · The 2 free machines are counted per lab run, not across…
-  ! F070-1 · ASK · 26 Dec · A merge can still push a waiting night out of the lab's…
-  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368…
-    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage…
-    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
+  ! F070-2 · ASK · 26 Dec · The 2 free machines are counted per lab run…
+  ! F070-1 · ASK · 26 Dec · A merge can still push a waiting night out…
+  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20…
+    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…
 
 BUILDS
   Building
-    065-2 Match moments · PR #216 · Draft · checks running · not reviewed
+    065-2 Match moments · PR #216 · Ready · checks pass · not reviewed
     070 Night and publish · PR #218 · Draft · checks running · not reviewed
   Ready to start
     068 Heavy skewer
