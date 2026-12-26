@@ -46,7 +46,6 @@ function evaluate(expr, ctx) {
 
 const pr = (head, labels = []) => ({ github: { event_name: "pull_request", repository: "o/r", event: { pull_request: { head: { ref: head, repo: { full_name: "o/r" } }, labels: labels.map((name) => ({ name })) } } } });
 const ev = (event_name, extra = {}) => ({ github: { event_name, event: extra } });
-const nightRun = ev("workflow_run", { workflow_run: { event: "schedule", head_branch: "main" } });
 const results = pr("lab/20261122-030000-123");
 const build = pr("claude/trusting-davinci-lufnu6");
 
@@ -56,7 +55,8 @@ ok(!evaluate(play, results), "play-links: skipped on a results pull request (lab
 ok(evaluate(play, build), "play-links: still runs on a build pull request");
 ok(evaluate(play, ev("push")), "play-links: still runs on a push to main");
 const playText = wf("play-links.yml");
-ok(!/^concurrency:/m.test(playText) && /^    concurrency:\n      group: play-links/m.test(playText), "play-links: the queue is on the job, so a skipped results run can't cancel a waiting publish");
+ok(!/^concurrency:/m.test(playText) && /^    concurrency:\n      group: \$\{\{ github\.event_name == 'push' && 'play-links-main' \|\| format\('play-links-pr-\{0\}', github\.event\.pull_request\.number\) \}\}\n      cancel-in-progress: false/m.test(playText),
+  "play-links: the queue is on the job, and main's publishes have one of their own, so no preview can push a waiting one out (Brief 070)");
 ok(/push:\n    branches: \[main\]\n    paths: \["board\/\*\*", "releases\/\*\*", "changelog\/\*\*"\]/.test(playText), "play-links: main republishes only when a push changes board/, releases/ or changelog/ (a merged results pull request doesn't; Brief 031: a new version does)");
 
 // 3. night-checks: never on a results pull request, even labelled; labelled build pull requests and nights unchanged.
@@ -85,10 +85,28 @@ const lab = jobIf(wf("lab.yml"), "gate");
 ok(jobIf(wf("lab.yml"), "plan") === "needs.gate.outputs.go == 'true'", "lab: the plan waits on the gate (Brief 036)");
 ok(!evaluate(lab, results), "lab: skipped on a results pull request");
 ok(evaluate(lab, build), "lab: still plans on a build pull request");
-ok(evaluate(lab, nightRun), "lab: still runs after main's night checks");
-ok(!evaluate(lab, ev("workflow_run", { workflow_run: { event: "pull_request", head_branch: "claude/x" } })), "lab: still ignores a pull request's night checks");
-ok(!evaluate(lab, ev("workflow_run", { workflow_run: { event: "schedule", head_branch: "main", conclusion: "cancelled" } })) && evaluate(lab, ev("workflow_run", { workflow_run: { event: "schedule", head_branch: "main", conclusion: "success" } })) &&
-   evaluate(lab, ev("workflow_run", { workflow_run: { event: "schedule", head_branch: "main", conclusion: "failure" } })), "lab (Brief 047-2): a cancelled night starts nothing; a passed or failed one plays as before");
+// Brief 070 (F047-3-1): the night checks start the lab themselves, at their end; the lab no longer listens for them.
+{
+  const nt = wf("night-checks.yml"), lt = wf("lab.yml"), start = jobIf(nt, "lab");
+  const on = lt.slice(lt.indexOf("\non:"), lt.indexOf("\npermissions:"));
+  const at = (event, go, extra) => Object.assign({ github: { event_name: event, ref: "refs/heads/main" }, needs: { once: { outputs: { go } }, full: { result: "success" }, file: { result: "success" } } }, extra || {});
+  ok(!/workflow_run/.test(on), "lab: no start when the night checks end, so a night can't start two lab runs");
+  ok(evaluate(start, at("schedule", "true")) && evaluate(start, at("workflow_dispatch", "")), "night-checks: the first scheduled start, the board's start and a hand start each start the lab");
+  ok(evaluate(start, at("schedule", "true", { needs: { once: { outputs: { go: "true" } }, full: { result: "failure" }, file: { result: "failure" } } })), "night-checks: a night that failed starts it too");
+  ok(!evaluate(start, at("schedule", "false")) && !evaluate(start, at("schedule", "true", { cancelled: true })), "night-checks: a backup that stood down, or a stopped night, starts no lab run");
+  const off = at("workflow_dispatch", ""); off.github.ref = "refs/heads/claude/x";
+  ok(!evaluate(start, off) && !evaluate(start, at("pull_request", "")), "night-checks: a run on another branch or a pull request starts no lab run");
+  ok(/\n  lab:\n    name: start the lab\n    needs: \[once, parts, full, file\]\n/.test(nt) && (nt.match(/gh workflow run/g) || []).length === 1 && /gh workflow run lab\.yml --repo "\$GITHUB_REPOSITORY" --ref main -f night=true/.test(nt),
+    "night-checks: it is the last job, and starts lab.yml on main as the night's run");
+  ok(/\n      night:\n[^\n]*\n        type: boolean/.test(on) && /github\.event\.inputs\.night == 'true' && 'main'/.test(lt) && (lt.match(/--night "\$\{NIGHT:-false\}"/g) || []).length === 2 && (lt.match(/          NIGHT: \$\{\{ github\.event\.inputs\.night \}\}/g) || []).length === 3,
+    "lab: the night's run plays main as it is when it starts, and both share steps and the results know it is the night's");
+}
+// Brief 070: a merge's release run waits for its version to go live; nothing about the wait can stop the run.
+{
+  const lt = wf("lab.yml"), at = lt.indexOf("- name: Wait until this version is on the live site"), step = lt.slice(at, lt.indexOf("\n  plan:", at));
+  ok(at > lt.indexOf("\n  gate:") && at < lt.indexOf("\n  plan:") && /if: github\.event_name == 'push'\n/.test(step) && /continue-on-error: true/.test(step) && /--wait-live [^\n]*--max-minutes 20/.test(step),
+    "lab: only a push to main waits, on the gate's one machine, before anything is planned or played, 20 minutes at most");
+}
 ok(evaluate(lab, ev("workflow_dispatch")) && evaluate(lab, ev("push")), "lab: still runs by hand and on a push to main");
 
 // 3. checks and the status board still run on a results pull request.
@@ -162,7 +180,8 @@ for (const [file, min] of [["lab.yml", 2], ["play-links.yml", 1], ["night-checks
   const t = wf(file), stamps = (t.match(/tools\/stamp-version\.js/g) || []).length;
   ok(stamps >= min && /filter: blob:none/.test(t), `${file}: stamps the version after a blobless checkout (${stamps} stamp steps)`);
 }
-ok(/Still main's newest commit\?[\s\S]{0,400}skip=true/.test(wf("play-links.yml")), "play-links: an overtaken publish of main skips itself");
+ok(/needs\.build\.outputs\.publish == 'true'/.test(jobIf(sbText, "publish")) && /publish: \$\{\{ steps\.board\.outputs\.changed == 'true' \|\| steps\.page\.outputs\.behind == 'true' \}\}/.test(sbText),
+  "status board (Brief 070): the page is published when the board changed, or when the published page is behind");
 // Brief 048: version tags, written by main's publish only, after the publish, never forced; a clash turns the step red.
 {
   const t = wf("play-links.yml"), at = t.indexOf("- name: Version tags (Brief 048)"), step = t.slice(at, t.indexOf("- name:", at + 10));

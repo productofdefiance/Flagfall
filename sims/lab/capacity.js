@@ -4,7 +4,7 @@
    and the time in US Eastern give a share of N (sims/lab/capacity.json) and one plain line saying why.
    gatherQueue(api) reads how busy the repository is through GitHub's API; the status board uses it for its Queue line.
    CLI (in lab.yml):
-     node sims/lab/capacity.js --event <event> --orders "<paths>" --parts <n> [--release true] [--rush true] [--labels "<a,b>"] [--wave 1|2]
+     node sims/lab/capacity.js --event <event> --orders "<paths>" --parts <n> [--night true] [--release true] [--rush true] [--labels "<a,b>"] [--wave 1|2]
    writes max_parallel, release_parallel, waves, matrix_w1, matrix_w2, has_w2, line, mode, checks_waiting to $GITHUB_OUTPUT
    and the line to $GITHUB_STEP_SUMMARY. Without a token (or if the API fails) it counts the repository as busy. */
 "use strict";
@@ -21,7 +21,7 @@ function isNight(now, S) {
 }
 
 /**
- * o = { event, now, rush, labels: [..], biggestMatchup (games), busy: { checksWaiting, othersRunning, labRuns, recentPushes } | null,
+ * o = { event, night (started by the night checks), now, rush, labels: [..], biggestMatchup (games), busy: { checksWaiting, othersRunning, labRuns, recentPushes } | null,
  *       parts, release }
  * busy null means "couldn't tell": counted as busy (the safe side in the daytime).
  */
@@ -32,7 +32,7 @@ function decide(o, S) {
   const isBusy = !b || b.checksWaiting > 0 || b.othersRunning > 0 || b.labRuns > 0 || b.recentPushes > 0;
   const big = (o.biggestMatchup || 0) >= S.bigGamesPerMatchup;
   const rush = !!o.rush || (o.labels || []).includes(S.rushLabel);
-  const nightChain = o.event === "workflow_run";
+  const nightChain = !!o.night;   // Brief 070: the night checks start the lab with its `night` input
   let share, mode, why;
   const busyWhy = !b ? "couldn't read the queue" : [
     b.checksWaiting ? `${b.checksWaiting} ${b.checksWaiting === 1 ? "check" : "checks"} waiting` : null,
@@ -40,12 +40,13 @@ function decide(o, S) {
     b.labRuns ? `${b.labRuns} other lab ${b.labRuns === 1 ? "run" : "runs"}` : null,
     b.recentPushes ? `${b.recentPushes} pull ${b.recentPushes === 1 ? "request" : "requests"} pushed in ${S.recentPushMinutes} min` : null
   ].filter(Boolean).join(", ");
-  // Brief 047-3 (F047-2-2): the nightly chain takes all of N only inside the window. GitHub often starts the night hours
+  // Brief 070: night and rush runs leave nightReserve machines free, so a merge's publish never waits for one.
+  // Brief 047-3 (F047-2-2): the nightly chain takes the night share only inside the window. GitHub often starts the night hours
   // late; a chain that arrives in the daytime takes the daytime share like any run. The share is chosen once, at the
   // start, so a run that started inside the window keeps it.
   const day = nightChain ? "Day (the nightly chain, started late)" : "Day";
-  if (rush) { share = N; mode = "rush"; why = "Rush"; }
-  else if (isNight(o.now, S)) { share = N; mode = "night"; why = nightChain ? "Night (the nightly chain)" : "Night"; }
+  if (rush) { share = N - S.nightReserve; mode = "rush"; why = "Rush"; }
+  else if (isNight(o.now, S)) { share = N - S.nightReserve; mode = "night"; why = nightChain ? "Night (the nightly chain)" : "Night"; }
   else if (!isBusy) { share = N - S.reserveForChecks; mode = "quiet"; why = `${day}, quiet`; }
   else if (big) { share = Math.floor(N * S.bigBusyShare); mode = "busy-big"; why = `${day}, busy, big run (${busyWhy})`; }
   else { share = Math.floor(N * S.busyShare); mode = "busy"; why = `${day}, busy (${busyWhy})`; }
@@ -142,7 +143,7 @@ function main() {
   try { busy = gatherQueue(api, { selfRun: process.env.GITHUB_RUN_ID, selfPr: opt.pr }); } catch (e) { busy = null; }
   const orders = String(opt.orders || "").split(/\s+/).filter(Boolean);
   const wave = Number(opt.wave || 1);
-  const d = decide({ event: opt.event, now: opt.now || new Date().toISOString(), rush: opt.rush === "true", labels: String(opt.labels || "").split(",").map((s) => s.trim()).filter(Boolean),
+  const d = decide({ event: opt.event, night: opt.night === "true", now: opt.now || new Date().toISOString(), rush: opt.rush === "true", labels: String(opt.labels || "").split(",").map((s) => s.trim()).filter(Boolean),
     biggestMatchup: biggestMatchup(orders), busy, parts: Number(opt.parts || 1), release: opt.release === "true", wave });
   const [w1, w2] = waveParts(Number(opt.parts || 1), d.waves);
   const out = {
