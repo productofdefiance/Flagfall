@@ -1,0 +1,13 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+duel-7v7-x1,400,30,N:14 S:16,57,263,13,N:4 S:9
+duel-9v9-x1,400,30,S:17 N:13,59,274,18,S:9 N:9
+mirror-7v7-x1,200,13,N:8 S:5,25,121,12,N:8 S:4
+mirror-13v13-x1,200,23,N:9 S:14,56,143,9,N:5 S:4
+duel-7v7-x1p5,400,29,N:14 S:15,57,256,12,N:4 S:8
+duel-9v9-x1p5,400,32,S:17 N:15,65,273,18,S:9 N:9
+mirror-7v7-x1p5,200,13,N:9 S:4,25,109,13,N:8 S:5
+mirror-13v13-x1p5,200,22,N:9 S:13,55,123,9,N:4 S:5
+duel-7v7-x2,400,25,N:12 S:13,47,208,21,N:10 S:11
+duel-9v9-x2,400,33,S:20 N:13,65,278,18,S:10 N:8
+mirror-7v7-x2,200,11,N:6 S:5,21,82,15,N:10 S:5
+mirror-13v13-x2,200,23,N:10 S:13,60,154,3,N:1 S:2

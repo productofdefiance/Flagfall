@@ -1,0 +1,181 @@
+{
+ "id": "skewer-size-screen",
+ "kind": "screen",
+ "brief": "none",
+ "question": "Is Skewer worth using if its first hit is bigger? The Editor, 25 Dec 2026: Skewer is really weak. The first enemy takes 1 (v3.15), 1.5 or 2 times a normal hit; the enemy behind stays at 1. Brain 17 on both sides, the same deals for every size. Duels: a squad with Heavy Anti-Cavalry (three at 7v7, two at 9v9) against the same squad with Heavy Melee in their place, so side A's share moves with Skewer's size alone. Mirrors: mixed squads at 7v7 and the default lineup at 13v13. Reads: Skewers warmed and fired, kills by Skewer, side A's share of decisive games by size, turn-limit share, first mover's share. A screen: one standard error is about 2.6 points in a duel, so only a move of about 5 points counts. No default change from this; a size is the Editor's to lock.",
+ "tags": [
+  "skewer",
+  "specials",
+  "brain17",
+  "v3.15",
+  "sim-only"
+ ],
+ "measures": [
+  "specials",
+  "play"
+ ],
+ "matchups": [
+  {
+   "name": "duel-7v7-x1",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 1
+   },
+   "format": "std7",
+   "lineup_a": "HA HA HA HR LM LR LA",
+   "lineup_b": "HM HM HM HR LM LR LA",
+   "games": 400,
+   "seed_as": "duel-7v7"
+  },
+  {
+   "name": "duel-9v9-x1",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 1
+   },
+   "format": "s9",
+   "lineup_a": "HC LC HA HA HR LR LA",
+   "lineup_b": "HC LC HM HM HR LR LA",
+   "games": 400,
+   "seed_as": "duel-9v9"
+  },
+  {
+   "name": "mirror-7v7-x1",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 1
+   },
+   "format": "std7",
+   "mix": "mixed",
+   "games": 200,
+   "seed_as": "mirror-7v7"
+  },
+  {
+   "name": "mirror-13v13-x1",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 1
+   },
+   "format": "s13",
+   "mix": "default",
+   "games": 200,
+   "seed_as": "mirror-13v13"
+  },
+  {
+   "name": "duel-7v7-x1p5",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 1.5
+   },
+   "format": "std7",
+   "lineup_a": "HA HA HA HR LM LR LA",
+   "lineup_b": "HM HM HM HR LM LR LA",
+   "games": 400,
+   "seed_as": "duel-7v7"
+  },
+  {
+   "name": "duel-9v9-x1p5",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 1.5
+   },
+   "format": "s9",
+   "lineup_a": "HC LC HA HA HR LR LA",
+   "lineup_b": "HC LC HM HM HR LR LA",
+   "games": 400,
+   "seed_as": "duel-9v9"
+  },
+  {
+   "name": "mirror-7v7-x1p5",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 1.5
+   },
+   "format": "std7",
+   "mix": "mixed",
+   "games": 200,
+   "seed_as": "mirror-7v7"
+  },
+  {
+   "name": "mirror-13v13-x1p5",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 1.5
+   },
+   "format": "s13",
+   "mix": "default",
+   "games": 200,
+   "seed_as": "mirror-13v13"
+  },
+  {
+   "name": "duel-7v7-x2",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 2
+   },
+   "format": "std7",
+   "lineup_a": "HA HA HA HR LM LR LA",
+   "lineup_b": "HM HM HM HR LM LR LA",
+   "games": 400,
+   "seed_as": "duel-7v7"
+  },
+  {
+   "name": "duel-9v9-x2",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 2
+   },
+   "format": "s9",
+   "lineup_a": "HC LC HA HA HR LR LA",
+   "lineup_b": "HC LC HM HM HR LR LA",
+   "games": 400,
+   "seed_as": "duel-9v9"
+  },
+  {
+   "name": "mirror-7v7-x2",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 2
+   },
+   "format": "std7",
+   "mix": "mixed",
+   "games": 200,
+   "seed_as": "mirror-7v7"
+  },
+  {
+   "name": "mirror-13v13-x2",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.15",
+   "set": {
+    "specials.skewer.first": 2
+   },
+   "format": "s13",
+   "mix": "default",
+   "games": 200,
+   "seed_as": "mirror-13v13"
+  }
+ ]
+}
