@@ -1,22 +1,17 @@
 {
- "updated": "2026-12-26T13:04:16.641Z",
- "board": "STATUS · updated 26 Dec 2026, 8:04 am ET\n\nNEEDS YOU · 3\n  1. Hands-on check, then merge 065-4 Scorecard · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/222\n  2. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1\n  3. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/main/flags/065-2.md#:~:text=F065%2D2%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17\n  Building: 065-4 → none · no version; 068 → YY · would be v4.13.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (26 Dec, 5:00 am ET)\n  Queue: 7 jobs waiting, oldest 231 min · lab using 2 of 20\n  release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec\n  nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec\n  study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec\n  screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec\n  screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec\n  screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec\n  same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  +1 more in results/INDEX.md\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.12.00: stalls 9.2% In zone · fairness 34.9% Below · bot speed 0.67 s Under\n  7v7 v4.12.00: stalls 10.3% In zone · fairness 47.8% In zone · bot speed 1.3 s Under\n  9v9 v4.12.00: stalls 7.6% In zone · fairness 34.4% Below · bot speed 3.2 s Under\n  13v13 v4.12.00: stalls 4.6% In zone · fairness 50.0% In zone · bot speed 7.2 s Under\n\nFLAGS (open, newest first)\n  ! F070-2-1 · ASK · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue…\n  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    065-4 Scorecard · PR #222 · Ready · checks pass · reviewed: merge\n    068 Heavy skewer · PR #219 · Draft · checks pass · not reviewed\n  Ready to start\n    065-3 Trades\n  Waiting\n    067 Brain 18 ← 068, 069\n  Merged (last 3)\n    070-2 Lab queue · 26 Dec\n    070 Night and publish · 26 Dec\n    065-2 Match moments · 26 Dec\n\nCHATS\n  Open\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF Main v4.11.02 - Open items · work through open pull requests, flags and build order (#202 first, then #208) · opened 26 Dec\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n  Closed (last 5)\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n    FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…\n    FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…\n",
+ "updated": "2026-12-26T14:54:47.410Z",
+ "board": "STATUS · updated 26 Dec 2026, 9:54 am ET\n\nNEEDS YOU · 2\n  1. Review 065-3 Trades · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/224/\n  2. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17\n  Building: 065-3 → none · no version; 068 → YY · would be v4.13.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (26 Dec, 5:00 am ET)\n  Queue: 1 job waiting, oldest 341 min · lab using 5 of 20\n  release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec\n  nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec\n  study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec\n  screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec\n  screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec\n  screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec\n  same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  +1 more in results/INDEX.md\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.12.00: stalls 9.2% In zone · fairness 34.9% Below · bot speed 0.67 s Under\n  7v7 v4.12.00: stalls 10.3% In zone · fairness 47.8% In zone · bot speed 1.3 s Under\n  9v9 v4.12.00: stalls 7.6% In zone · fairness 34.4% Below · bot speed 3.2 s Under\n  13v13 v4.12.00: stalls 4.6% In zone · fairness 50.0% In zone · bot speed 7.2 s Under\n\nFLAGS (open, newest first)\n  ! F070-2-1 · ASK · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    065-3 Trades · PR #224 · Ready · checks pass · not reviewed\n    068 Heavy skewer · PR #219 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    067 Brain 18 ← 068, 069\n  Merged (last 3)\n    065-4 Scorecard · 26 Dec\n    070-2 Lab queue · 26 Dec\n    070 Night and publish · 26 Dec\n\nCHATS\n  Open\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF Main v4.11.02 - Open items · work through open pull requests, flags and build order (#202 first, then #208) · opened 26 Dec\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n  Closed (last 5)\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n    FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…\n    FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 3",
+   "title": "NEEDS YOU · 2",
    "lines": [
     {
-     "text": "1. Hands-on check, then merge 065-4 Scorecard · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/222",
+     "text": "1. Review 065-3 Trades · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/224/",
      "indent": 1,
      "mark": "ask"
     },
     {
      "text": "2. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
-     "text": "3. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/main/flags/065-2.md#:~:text=F065%2D2%2D1",
      "indent": 1,
      "mark": "ask"
     },
@@ -36,7 +31,7 @@
      "mark": null
     },
     {
-     "text": "Building: 065-4 → none · no version; 068 → YY · would be v4.13.00 if merged next",
+     "text": "Building: 065-3 → none · no version; 068 → YY · would be v4.13.00 if merged next",
      "indent": 1,
      "mark": null
     }
@@ -51,7 +46,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 7 jobs waiting, oldest 231 min · lab using 2 of 20",
+     "text": "Queue: 1 job waiting, oldest 341 min · lab using 5 of 20",
      "indent": 1,
      "mark": null
     },
@@ -136,11 +131,6 @@
      "mark": "ask"
     },
     {
-     "text": "! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72…",
-     "indent": 1,
-     "mark": "ask"
-    },
-    {
      "text": "  F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…",
      "indent": 1,
      "mark": null
@@ -171,7 +161,7 @@
      "mark": null
     },
     {
-     "text": "065-4 Scorecard · PR #222 · Ready · checks pass · reviewed: merge",
+     "text": "065-3 Trades · PR #224 · Ready · checks pass · not reviewed",
      "indent": 2,
      "mark": null
     },
@@ -186,7 +176,7 @@
      "mark": null
     },
     {
-     "text": "065-3 Trades",
+     "text": "none",
      "indent": 2,
      "mark": null
     },
@@ -206,17 +196,17 @@
      "mark": null
     },
     {
+     "text": "065-4 Scorecard · 26 Dec",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "070-2 Lab queue · 26 Dec",
      "indent": 2,
      "mark": null
     },
     {
      "text": "070 Night and publish · 26 Dec",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "065-2 Match moments · 26 Dec",
      "indent": 2,
      "mark": null
     }
@@ -321,7 +311,7 @@
   }
  },
  "schema": 2,
- "updatedText": "26 Dec 2026, 8:04 am ET",
+ "updatedText": "26 Dec 2026, 9:54 am ET",
  "main": {
   "game": "v4.12.00",
   "build": 56,
@@ -335,11 +325,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 7 jobs waiting, oldest 231 min · lab using 2 of 20",
+  "text": "Queue: 1 job waiting, oldest 341 min · lab using 5 of 20",
   "mark": "heads",
-  "jobsWaiting": 7,
-  "oldestWaitMin": 231,
-  "labUsing": 2
+  "jobsWaiting": 1,
+  "oldestWaitMin": 341,
+  "labUsing": 5
  },
  "nightly": {
   "state": "pass",
@@ -349,20 +339,20 @@
  "builds": {
   "building": [
    {
-    "brief": "065-4",
-    "name": "Scorecard",
-    "pr": 222,
+    "brief": "065-3",
+    "name": "Trades",
+    "pr": 224,
     "draft": false,
     "checks": "pass",
-    "review": "merge",
+    "review": null,
     "sync": null,
     "release": null,
-    "state": "merge",
+    "state": "review",
     "version": null,
     "next": null,
     "waitsOn": null,
     "size": "none",
-    "play": "https://productofdefiance.github.io/Flagfall/pr/222/",
+    "play": "https://productofdefiance.github.io/Flagfall/pr/224/",
     "inNeeds": true
    },
    {
@@ -393,16 +383,16 @@
     ],
     "ready": false,
     "stated": true
-   },
-   {
-    "brief": "065-3",
-    "name": "Trades",
-    "waitsOn": null,
-    "ready": true,
-    "stated": true
    }
   ],
   "merged": [
+   {
+    "brief": "065-4",
+    "name": "Scorecard",
+    "pr": 222,
+    "version": null,
+    "date": "26 Dec"
+   },
    {
     "brief": "070-2",
     "name": "Lab queue",
@@ -414,13 +404,6 @@
     "brief": "070",
     "name": "Night and publish",
     "pr": 218,
-    "version": null,
-    "date": "26 Dec"
-   },
-   {
-    "brief": "065-2",
-    "name": "Match moments",
-    "pr": 216,
     "version": null,
     "date": "26 Dec"
    }
@@ -518,14 +501,6 @@
    "issue": "A preview that gives up waiting sends the live site's deploy to the back of the queue. Brief 070 has a preview hold its push for 10 minutes and then go ahead. Its own merge showed the cost: main's version was on gh-pages at 09:56 UTC and still waiting for a machine when #218's preview clean-up gave…",
    "issueFull": "A preview that gives up waiting sends the live site's deploy to the back of the queue. Brief 070 has a preview hold its push for 10 minutes and then go ahead. Its own merge showed the cost: main's version was on gh-pages at 09:56 UTC and still waiting for a machine when #218's preview clean-up gave up at 10:06, pushed, and cancelled that deploy; a new one joined the end of the queue. (A status page had done the same at 10:03, but that run started before Brief 070 merged and used the old workflow.)",
    "next": "Recommend: yes, previews hold for up to 30 minutes instead of 10. A late preview costs less than a late version. One number in play-links.yml, plus the job's time limit. Not done here: this brief leaves the publish steps out."
-  },
-  {
-   "name": "F065-2-1",
-   "status": "ASK",
-   "date": "2026-12-26",
-   "issue": "warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72 matches (5 a match, was 18) and catches 141 of the 165 units a warm special removed. But in a random 20 I found 7 worth a person's time (065: 4). Most of the rest are fair trades: in 251 of the 368 the unit had just…",
-   "issueFull": "warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72 matches (5 a match, was 18) and catches 141 of the 165 units a warm special removed. But in a random 20 I found 7 worth a person's time (065: 4). Most of the rest are fair trades: in 251 of the 368 the unit had just attacked or fired, and no hex out of reach was still open to it. \"Could have left\" doesn't separate them: it is true for 362 of 368, because at the start of a turn there is nearly always a way back. Recommendation: treat them as wounded_reach does, and put those 251 behind --all. That leaves 117 moments (1.6 a match). The price: they hold 110 of the 141 removed units, and 3 of my 7. In the same 20, 4 of the 7 left would be worth it.",
-   "next": ""
   },
   {
    "name": "F060-5",
@@ -23031,18 +23006,18 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 3,
+  "count": 2,
   "rows": [
    {
-    "kind": "merge",
-    "pill": "Ready to merge",
-    "title": "Hands-on check, then merge 065-4 Scorecard",
-    "body": "Your move: do the hands-on check, then merge.",
+    "kind": "review",
+    "pill": "Review",
+    "title": "Review 065-3 Trades",
+    "body": "Your move: play it, then type “review” in a design chat.",
     "action": {
-     "text": "Open the pull request",
-     "href": "https://github.com/productofdefiance/Flagfall/pull/222"
+     "text": "Play this build",
+     "href": "https://productofdefiance.github.io/Flagfall/pr/224/"
     },
-    "pr": 222
+    "pr": 224
    },
    {
     "kind": "ask",
@@ -23054,17 +23029,6 @@
      "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1"
     },
     "flag": "F070-2-1"
-   },
-   {
-    "kind": "ask",
-    "pill": "Needs an answer",
-    "title": "F065-2-1 · 26 Dec",
-    "body": "warm_reach still scores under 8 of 20.",
-    "action": {
-     "text": "Read the flag",
-     "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/065-2.md#:~:text=F065%2D2%2D1"
-    },
-    "flag": "F065-2-1"
    }
   ],
   "last": {
@@ -23257,7 +23221,7 @@
  "openFlagsMore": 0,
  "tiles": {
   "building": 2,
-  "flagsAsk": 2,
+  "flagsAsk": 1,
   "flagsNewest": "F070-2-1",
   "flagsMoreAsk": 0,
   "flagsMoreOpen": 0
