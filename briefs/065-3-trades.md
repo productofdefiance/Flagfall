@@ -32,7 +32,7 @@ F065-2-1 asked whether `warm_reach` should drop units that had just acted and ha
    - **Specials count one way, for both sides:** a unit removed before it fired takes its special with it. A special the enemy fired at this unit is not counted (the Editor, 26 Dec 2026): what it did is already in the HP lost.
    - If the match ended before the enemy's next side-turn, say so; don't print zeros.
 3. **The report.**
-   - `plain` moments first, then a section "Trades", then "Set-ups". One line each, for example: "Trade: LM dealt 9 HP; and removed LC, Breakaway unfired; then lost 16 HP and was removed, Pick Off unfired."
+   - `plain` moments first, then a section "Trades", then "Set-ups". One line each, for example: "Trade: LM dealt 9 HP and removed LC, Breakaway unfired; then lost 16 HP and was removed, Pick Off unfired."
    - One summary line a side: how many trades and set-ups, HP dealt and lost, units removed and lost, and specials lost unfired on each side. Count each unit and special once.
    - The words "mistake", "bad", "good", "worth it" and "fair" never appear in it. Say once, in the header, what the count can't see: position, cover for the flag, and what a teammate did with the opening.
    - A folder's report counts the three kinds apart. `--json` carries the kind and every count as fields.
