@@ -79,4 +79,4 @@ What a queued night does when a release run is playing and a build merges behind
   - A night run's second wave doesn't count its own release checks if they are still playing, so it can use a few machines too many until they end.
   - If GitHub can't list the open results pull requests, main alone decides, as before, and an order could be played twice.
 - **Flags closed / opened:** closed F070-1 and F070-2. Opened F070-2-1 (`ASK`).
-- **Pull request:** PRLINK, from `claude/sharp-carson-s67qyu`.
+- **Pull request:** #220, from `claude/sharp-carson-s67qyu`.
