@@ -1,0 +1,19 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+r1-13-v316hr-hm,168,ended_earlier:155 N:6 level:5 S:2,0,3,0,2,34,17,1,0,8,9,2,0,17,34,ended_earlier:155 S:6 level:5 N:2,8,40,clock_win:5 lost:3,134,186,49,111,160,1598,2604.5
+r1-13-v316hr-lm,168,ended_earlier:155 N:3 level:7 S:3,0,0,3,0,21,16,1,0,26,27,8,0,16,20,ended_earlier:155 S:3 level:7 N:3,4,30,clock_win:6,170,144,95,62,157,1611,2566
+r1-13-v316hr-hr,168,ended_earlier:152 level:7 S:4 N:5,2,1,0,0,29,22,0,0,23,25,0,0,22,27,ended_earlier:152 level:7 N:4 S:5,8,43,clock_win:6 lost:1 finished:2,152,162,73,84,157,1619,2617.5
+r1-13-v316hr-lr,168,ended_earlier:154 N:1 level:11 S:2,0,0,0,1,16,22,1,0,35,34,0,1,18,13,ended_earlier:154 S:1 level:11 N:2,0,15,clock_win:3,222,92,159,-2,157,1613,2595
+r1-13-v316hr-ha,168,ended_earlier:161 N:1 level:6,0,0,0,0,12,3,1,0,20,19,2,0,2,12,ended_earlier:161 S:1 level:6,0,5,clock_win:1,200,126,128,35,163,1595,2580
+r1-13-v316hr-la,168,ended_earlier:155 S:3 level:6 N:4,2,2,0,0,23,18,1,1,20,20,3,0,15,22,ended_earlier:155 N:3 level:6 S:4,12,28,lost:2 finished:2 clock_win:3,163,157,84,76,160,1612,2597.5
+r1-13-v316lr-hm,168,S:5 ended_earlier:147 N:5 level:11,2,2,0,2,31,33,0,0,30,32,0,0,31,29,N:5 ended_earlier:147 S:5 level:11,9,43,clock_win:6 finished:2 lost:2,246,64,191,-36,155,1669,2595.5
+r1-13-v316lr-lm,168,ended_earlier:157 level:7 S:2 N:2,1,2,1,0,16,17,2,0,15,14,3,0,15,16,ended_earlier:157 level:7 N:2 S:2,10,17,lost:2 finished:1 clock_win:1,169,157,89,74,163,1676,2621.5
+r1-13-v316lr-hr,168,ended_earlier:151 level:9 S:4 N:4,3,2,3,0,28,22,0,2,25,29,0,2,21,24,ended_earlier:151 level:9 N:4 S:4,14,33,finished:3 clock_win:3 lost:2,133,181,49,108,157,1664,2612
+r1-13-v316lr-lr,168,ended_earlier:153 level:10 N:3 S:2,1,1,0,3,14,30,0,9,29,26,0,2,26,14,ended_earlier:153 level:10 S:3 N:2,9,23,finished:1 lost:1 clock_win:3,173,143,97,61,158,1675,2620
+r1-13-v316lr-ha,168,ended_earlier:152 level:5 S:5 N:6,1,4,0,0,33,27,1,0,13,15,1,0,25,29,ended_earlier:152 level:5 N:5 S:6,17,50,lost:4 clock_win:6 finished:1,173,145,97,62,159,1673,2600.5
+r1-13-v316lr-la,168,ended_earlier:156 N:4 S:4 level:4,3,0,0,0,24,19,0,5,18,18,5,4,17,22,ended_earlier:156 S:4 N:4 level:4,10,39,finished:3 clock_win:5,166,152,88,71,159,1674,2612
+r1-13-v316la-hm,168,level:4 ended_earlier:159 N:4 S:1,1,1,0,2,19,10,0,0,15,13,0,0,8,17,level:4 ended_earlier:159 S:4 N:1,7,21,clock_win:3 lost:1 finished:1,177,145,101,60,161,1622,2585.5
+r1-13-v316la-lm,168,level:7 ended_earlier:156 S:4 N:1,1,3,0,0,12,22,2,6,23,22,0,0,20,10,level:7 ended_earlier:156 N:4 S:1,13,23,lost:3 finished:1 clock_win:1,225,99,160,2,162,1635,2577
+r1-13-v316la-hr,168,ended_earlier:161 level:5 S:1 N:1,0,1,0,1,9,9,0,0,14,14,0,0,8,7,ended_earlier:161 level:5 N:1 S:1,3,9,clock_win:1 lost:1,169,159,88,76,164,1627,2572
+r1-13-v316la-lr,168,ended_earlier:157 level:5 N:3 S:3,0,1,5,0,16,25,5,0,12,10,0,0,23,15,ended_earlier:157 level:5 S:3 N:3,2,30,clock_win:5 lost:1,165,157,85,76,161,1638,2594
+r1-13-v316la-ha,168,ended_earlier:152 level:9 N:4 S:3,2,2,0,0,18,21,0,0,22,19,2,7,21,19,ended_earlier:152 level:9 S:4 N:3,9,27,clock_win:3 finished:2 lost:2,191,133,117,45,162,1635,2584
+r1-13-v316la-la,168,ended_earlier:154 N:2 S:4 level:8,1,2,4,0,17,23,0,0,26,24,0,0,23,15,ended_earlier:154 S:2 N:4 level:8,12,28,clock_win:3 finished:1 lost:2,173,149,95,66,161,1634,2611
