@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 3:02 am ET
+STATUS · updated 26 Dec 2026, 3:03 am ET
 
 NEEDS YOU · 4
   1. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/main/flags/065.md#:~:text=F065%2D4
@@ -13,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 3 jobs waiting, oldest 2 min · lab using 4 of 20
+  Queue: 3 jobs waiting, oldest 3 min · lab using 4 of 20
   screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec
   screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec
   same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
@@ -42,10 +42,10 @@ BUILDS
     none
   Ready to start
     065-2 Match moments
-    068 Night and publish
     070 Night and publish
   Waiting
     067 Brain 18 ← 068, 069
+    068 Night and publish ← not stated
   Merged (last 3)
     065 Match moments · 26 Dec
     055 Cavalry lab · v4.12.00 · 26 Dec
