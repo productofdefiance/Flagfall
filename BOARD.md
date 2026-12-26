@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 3:21 am ET
+STATUS · updated 26 Dec 2026, 3:22 am ET
 
 NEEDS YOU · 1
   1. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 16 jobs waiting, oldest 9 min
+  Queue: 21 jobs waiting, oldest 10 min
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
   screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec
