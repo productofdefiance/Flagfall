@@ -125,4 +125,4 @@ South (brain10): lost by KO, 9 lost
   - A holder leaving a flag whose shared pool is down to its last half point is removed by nobody. Such a unit would show its turn with "–" under By. It never happened in the games above.
   - Rounding to the nearest half can show a barely standing holder as 20/20 taken; the "–" under Turn lost says it stands.
 - **Flags closed / opened:** none.
-- **Pull request:** PRLINK
+- **Pull request:** #222, https://github.com/productofdefiance/Flagfall/pull/222
