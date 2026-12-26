@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-26_study_first-mover-9v9-v316",
+ "kind": "study",
+ "version": "v4.12.00+pr215",
+ "build": null,
+ "commit": "3a4c95d3161a0ebf0f753f42d761e6b5b6b3bdc2",
+ "brief": "none",
+ "question": "Why did the 9v9 first mover fall on v3.16? Brief 055's release run gives the first mover 35.7% of decisive games in the 9v9 default mirror (1,000 games), against 46.0 to 48.1% in three runs on v3.15 (zone 45 to 55%). Brain 17 mirrors at 9v9, nine lines on one deal set, 1,000 games each: v3.15's default squad; v3.16 with each of the six foot units in the slot riders at 1.5 UC opened (Light Melee is the shipped default); and the shipped squad with Heavy Cavalry back at 25 HP, and with Charge's ride back at v3.15's cost and length. Reads: first mover's share of decisive games, turn-limit share, first unit lost. Question: does another ninth unit bring 9v9 back into the zone, and if none does, which rider change moved it? No default changes from this; one SE is about 1.6 points.",
+ "tags": [
+  "first-mover",
+  "9v9",
+  "lineup",
+  "brain17",
+  "v3.15",
+  "v3.16",
+  "cavalry"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-26T06:50:36.000Z",
+ "finished": "2026-12-26T08:12:10.395Z",
+ "games": 9000,
+ "seed_from": "tests/rng.js lab:first-mover-9v9-v316:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "v315-default",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "fm9"
+   },
+   {
+    "name": "v316-lm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.16",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "fm9",
+    "lineup_b": "HC LC HM HA HR LR LA LM",
+    "lineup_a": "HC LC HM HA HR LR LA LM"
+   },
+   {
+    "name": "v316-hm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.16",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "fm9",
+    "lineup_b": "HC LC HM HA HR LR LA HM",
+    "lineup_a": "HC LC HM HA HR LR LA HM"
+   },
+   {
+    "name": "v316-ha",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.16",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "fm9",
+    "lineup_b": "HC LC HM HA HR LR LA HA",
+    "lineup_a": "HC LC HM HA HR LR LA HA"
+   },
+   {
+    "name": "v316-hr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.16",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "fm9",
+    "lineup_b": "HC LC HM HA HR LR LA HR",
+    "lineup_a": "HC LC HM HA HR LR LA HR"
+   },
+   {
+    "name": "v316-lr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.16",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "fm9",
+    "lineup_b": "HC LC HM HA HR LR LA LR",
+    "lineup_a": "HC LC HM HA HR LR LA LR"
+   },
+   {
+    "name": "v316-la",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.16",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "fm9",
+    "lineup_b": "HC LC HM HA HR LR LA LA",
+    "lineup_a": "HC LC HM HA HR LR LA LA"
+   },
+   {
+    "name": "v316-lm-hp25",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.16",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "fm9",
+    "lineup_b": "HC LC HM HA HR LR LA LM",
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "set": {
+     "cards.HC.hp": 25
+    }
+   },
+   {
+    "name": "v316-lm-oldcharge",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.16",
+    "format": "s9",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "fm9",
+    "lineup_b": "HC LC HM HA HR LR LA LM",
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "set": {
+     "game.chargeRideCost": 1,
+     "game.chargeMaxHexes": 3
+    }
+   }
+  ],
+  "measures": [
+   "firstloss",
+   "clock",
+   "stall",
+   "specials",
+   "riding"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "9 matchups, 9000 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 7.4% of games."
+}
