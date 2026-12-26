@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.13.00 | v3.17 | brain17 | v16 | 57 |
 | v4.12.00 | v3.16 | brain17 | v16 | 56 |
 | v4.11.02 | v3.15 | brain17 | v16 | 55 |
 | v4.11.01 | v3.15 | brain17 | v15 | 54 |
@@ -58,6 +59,14 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.13.00 · Build 57 — Brief 068 · Skewer at 1.5 times (2026-12-26)
+
+**What the Editor will notice**
+- **New rule set v3.17, the new-game default.** Heavy Anti-Cavalry's **Skewer** now hits the enemy next to it for **1.5 times a normal hit** (was a normal hit). An enemy right behind that one still takes a normal hit. v3.16 and older play exactly as before.
+- **The unit card says so:** "1.5 times a normal hit on the enemy next to it, and a normal hit on the enemy behind that one."
+- With two enemies in line, the special's sheet reads "×1.5 / ×1" and shows each one's exact damage.
+- The computer opponent (Brain 17, unchanged) reads the new number for its own Skewers and for yours. The default squads are unchanged.
 
 ## No game version · Build 56 — Brief 065-3 · Trades (2026-12-26)
 
