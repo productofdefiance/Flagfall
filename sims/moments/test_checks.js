@@ -1,10 +1,10 @@
 // @test job=rules quick=yes release=yes night=no
-// The checks of sims/moments (Briefs 065 and 065-2) and its scorecard (065-4): each on a hand-built position where it must fire and a near miss where it must
+// The checks of sims/moments (Briefs 065 and 065-2) its scorecard (065-4) and its trades (065-3): each on a hand-built position where it must fire and a near miss where it must
 // stay silent; then the public bank: every item still raises its moment, and a certain removal works on all 11 rolls.
 // node sims/moments/test_checks.js
 "use strict";
 const path = require("path");
-const Core = require("./core.js"), { E } = Core, { byId, context, moments, hindsight } = require("./checks.js"), { rolls, after, specialDamage } = require("./chances.js"), { readBank } = require("./exam.js"), { scorecard, printScorecard } = require("./scorecard.js"), { counts } = require("./report.js");
+const Core = require("./core.js"), { E } = Core, { byId, context, moments, hindsight } = require("./checks.js"), { rolls, after, specialDamage } = require("./chances.js"), { readBank, verdict } = require("./exam.js"), { tally, scorecard, printScorecard } = require("./scorecard.js"), { find: findTrades, join, trades, printTrades } = require("./trades.js"), { counts } = require("./report.js");
 const D = require("../../board/data.js"), RULES = D.PRESETS.find((p) => p.id === "v3.15");
 let fails = 0;
 const ok = (c, m) => { console.log(c ? "  ok:" : "FAIL:", m); if (!c) fails++; };
@@ -163,6 +163,35 @@ const far = ["HM", "D3"], home = ["HM", "D15"];   // a holder on each flag, out 
   d.S.total.damage_taken.hp = 0.75; ok(/\*\*1\*\*/.test(printScorecard(d)), "scorecard: totals are rounded once, from the exact sum");
 }
 
+// The trades (065-3): Heavy Melee against Heavy Melee; 1 HP left makes a hit remove.
+{
+  const hit = (uid, target) => ({ type: "attack", uid, target, die: 7 }), low = { hp: 1 };
+  const see = (n, s, acts, change) => { const m = pose({ N: [far, ...n], S: [home, ...s] }, acts); if (change) change(m); const d = trades(m); d.m = m; return d; };
+  const lost = (d, i) => `${d.rows[i].S.lost.join(" ")}/${d.rows[i].N.lost.join(" ")}`, S1 = "S-HM1", N1 = "N-HM1", N2 = "N-HM2";
+  const front = (a, b) => [["HM", "D9", a], ["HM", "D8", b]], one = (x) => [["HM", "D10", x]];
+  let d = see(front(low), one(low), [hit(S1, N1), END, hit(N2, S1), END]);
+  ok(d.rows.length === 1 && lost(d, 0) === "S-HM1/N-HM1" && d.rows[0].N.hp === 1 && d.rows[0].S.hp === 1 && !d.outside.length, "trades: a kill for a kill, overkill not counted on either side");
+  ok(d.rows[0].trades.length === 1 && d.rows[0].trades[0].unit === S1 && d.rows[0].trades[0].turn === 5 && /South lost .*North lost/.test(printTrades(d)) && /Lost outside a trade: none/.test(printTrades(d)), "trades: the unit and the turn; South on the left when nobody or everybody is human");
+  d = see([["HM", "D9"]], one(low), [hit(S1, N1), END, hit(N1, S1), END]); ok(d.rows.length === 1 && lost(d, 0) === "S-HM1/" && d.rows[0].N.hp > 1 && /\n\| +\*\*HM1\*\* \| +1 \| +5 +\| \S+ +\| +\|\n/.test(printTrades(d)), "trades: damage for a kill; the side that lost nobody has an empty cell");
+  d = see(front(low), one(), [hit(S1, N1), END, hit(N2, S1), END]); ok(d.rows.length === 1 && lost(d, 0) === "/N-HM1" && d.rows[0].S.hp > 1, "trades: a kill for damage");
+  d = see([["HM", "D9"]], one(), [hit(S1, N1), END, hit(N1, S1), END]); ok(!d.rows.length && /^No trades/.test(printTrades(d)), "trades: damage both ways with nobody lost is none");
+  d = see(front(low), one(low), [hit(S1, N1), END, END, END, hit(N2, S1), END]); ok(!d.rows.length && /South: HM1 \(turn 6\) · North: HM1 \(turn 5\)/.test(printTrades(d)), "trades: a unit lost two turns after its kill is none; both are named under the table");
+  d = see(front(low), one(), [hit(S1, N1), END, END]); ok(!d.rows.length && d.outside.length === 1, "trades: a kill never answered is none");
+  d = see(front(low), [["HM", "D10"], ["LR", "C8"]], [hit(S1, N1), END, hit(N2, "S-LR2"), END]); ok(tally(d.m).hits.length === 2 && !d.rows.length, "trades: a teammate hit instead is none");
+  d = see([["LR", "C9", low], ["LM", "D9", low], ["LR", "E9", low], ["HM", "D11"]], one({ sp: "charged" }), [{ type: "special", uid: S1, target: "N-LM2" }, END, hit("N-HM4", S1), END]);
+  ok(d.rows.length === 1 && d.rows[0].N.lost.length === 3 && d.rows[0].N.lost[0] === "N-LM2" && d.rows[0].N.hp === 3 && d.rows[0].trades.length === 1, "trades: one special that removes three is one trade");
+  d = see([["HM", "D9", low], ["HM", "D8", low], ["HM", "D7"]], one(), [hit(S1, N1), END, hit(N2, S1), END, hit(S1, N2), END, hit("N-HM3", S1), END]);
+  { const h = tally(d.m).hits, all = (t) => h.filter((x) => x.side === t).reduce((a, x) => a + x.hp, 0); ok(h.length === 4 && d.rows.length === 1 && d.rows[0].trades.length === 3 && d.rows[0].hits === 4 && d.rows[0].S.hp === all("S") && d.rows[0].N.hp === all("N") && lost(d, 0) === "/N-HM1 N-HM2" && /5–6/.test(printTrades(d)), "trades: three in a chain are one row over both turns, each hit counted once"); }
+  d = see([["HM", "B9", low], ["HM", "B8"], ["HM", "F9", low], ["HM", "F8"]], [["HM", "B10"], ["HM", "F10"]], [hit(S1, N1), hit("S-HM2", "N-HM3"), END, hit("N-HM4", "S-HM2"), hit(N2, S1), END]);
+  ok(d.rows.length === 2 && lost(d, 0) === "/N-HM1" && lost(d, 1) === "/N-HM3", "trades: two in the same turns with no shared hit are two rows, by first hit");
+  d = trades(pose({ N: [["HM", "D9", low]], S: [home, ["HM", "D10"]] }, [hit(S1, "N-HM")])); ok(!d.rows.length && d.outside.length === 1, "trades: the match ending before the reply makes none");
+  const bot = (t) => (m) => { m.record = { opts: { players: { [t]: { type: "bot", brainId: "brain17" } } }, brains: {} }; }, acts = [hit(S1, N1), END, hit(N2, S1), END];
+  ok(/^\| +You lost .* Bot lost/.test(printTrades(see(front(low), one(), acts, bot("N")))) && see(front(low), one(), acts, bot("S")).left === "N", "trades: the human is on the left, on either side");
+  // The exam: a flagged unit that dealt damage is traded; one that only moved or warmed up still failed.
+  const say = (acts, hex) => { const m = pose({ N: [far, ["LR", "C6", { sp: "warm" }], ["LR", "E6", { sp: "warm" }], ["HM", "D13"]], S: [home, ["HM", hex || "D12", low]] }, acts.concat([END])); return verdict(byId("warm_reach"), context(m, [m.turns[0]]), m.turns[0], S1); };
+  ok(say([hit(S1, "N-HM3")]) === "traded" && say([{ type: "warmup", uid: S1 }]) === "failed" && say([]) === "failed" && say([{ type: "move", uid: S1, to: "D12" }], "D11") === "failed", "exam: flagged after dealing damage is traded; after only moving, warming up or nothing, failed");
+}
+
 // The bank: every item's moment is still found, and a certain removal really removes on every roll.
 {
   const bank = readBank(path.join(__dirname, "bank")), lost = [], unsure = [], per = {};
@@ -176,15 +205,19 @@ const far = ["HM", "D3"], home = ["HM", "D15"];   // a holder on each flag, out 
       if (!x.actions.every((a) => E.act(st, a, () => die).ok) || E.unitByUid(st, it.subject).hp > 0) unsure.push(`${it.id} on ${die}`);
     }
   }
-  const off = [];   // the scorecard: every point one side lost was dealt by a unit of the other, as COUNTS has it by type
+  const off = [], torn = [];   // the scorecard: every point one side lost was dealt by a unit of the other, as COUNTS has it by type
   for (const m of new Map(bank.map((it) => [JSON.stringify(it.record), it.record])).values()) {
     const l = Core.load(m), d = scorecard(l), c = counts(l), all = (x) => x.hp + x.flag;
+    const tr = trades(l), inRows = join(findTrades(l, tally(l).hits)).flatMap((g) => [...new Set(g.flatMap((x) => x.hits))]);
+    if (new Set(inRows).size !== inRows.length || inRows.length !== tr.rows.reduce((a, r) => a + r.hits, 0)) torn.push(l.hash);
     for (const [t, foe] of [["N", "S"], ["S", "N"]]) {
+      if (tr.total[t].lost + tr.outside.filter((x) => x.side === t).length !== d[t].total.lost) torn.push(l.hash);
       if (Math.abs(all(d[t].total.damage_taken) - all(d[foe].total.damage_dealt)) > 1e-6 || d[t].total.lost !== d[foe].total.kills || d[t].total.unattributed) off.push(l.hash);
       for (const k of new Set(d[t].rows.map((r) => r.card))) if (Math.abs(d[t].rows.filter((r) => r.card === k).reduce((a, r) => a + all(r.damage_dealt), 0) - (c[t].damage[k] || 0)) > 0.1) off.push(`${l.hash} ${k}`);
     }
   }
   ok(!off.length, `the scorecard balances in every match of the bank, both ways and by type${off.length ? `: not ${off.join(", ")}` : ""}`);
+  ok(!torn.length, `the trades of every match of the bank: no hit in two rows, and every unit lost is in a row or named under it${torn.length ? `: not ${torn.join(", ")}` : ""}`);
   const certain = bank.filter((x) => x.certain).length;
   ok(!lost.length, `every bank item's moment is found at its address${lost.length ? `: not ${lost.join(", ")}` : ""}`);
   ok(rolls(Core.load(bank[0].record).lite[0]).length === 11 && !unsure.length, `each of ${certain} certain removals works on all 11 rolls${unsure.length ? `: not ${unsure.join(", ")}` : ""}`);

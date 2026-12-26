@@ -77,3 +77,58 @@ None. The design chat shows him the table of his next game.
 
 ## Report
 *Filled in by Claude Code.*
+
+- **What's in:** the trades table under the scorecard; the same rows in `--json`; the exam's `traded`; the README; F065-2-1 closed. The code is a small file, `sims/moments/trades.js`, which reads the same hits as the scorecard. Built on `claude/zen-edison-82ecvp`, from `main` (065-4 merged) and `brief/065-3-trades`.
+- **Over the bank's 72 matches:**
+
+  | | |
+  |---|---|
+  | Trades | 853 |
+  | Rows after joining | 467 (6.5 a match) |
+  | Rows by turns spanned (1, 2, 3, 4, 5) | 163, 234, 55, 13, 2 |
+  | Longest row | 5 turns |
+  | Units lost outside a trade | 65 of 827 |
+
+  In every match the units in the Total row plus the line under the table equal the units lost, and no hit is in two rows.
+- **Is joining going too far?** Rarely: 2 rows of 467 span more than four turns. One of them, the first row here (`2c049e7a:130`), joins 11 trades and 18 hits, 7 units lost, so it says little about any one exchange:
+
+|     South lost |       HP |   Turn    | HP              | North lost          |
+|---------------:|---------:|:---------:|:----------------|:--------------------|
+| **LM, LR, LA** |       53 |    2–6    | 63              | **LA, LM, HM2, LR** |
+|                |        5 |     8     | 1.5             | **HA**              |
+|        **HM2** |      2.5 |   10–11   | 9.5 + flag 5    |                     |
+|    **4 units** | **60.5** | **Total** | **74 + flag 5** | **5 units**         |
+
+Lost outside a trade: North: HR (turn 3)
+
+- **The table of one computer-only 13v13 match** (Brain 10 South, Brain 13 North, v3.15, `d26034eb:181`, the match whose scorecard is in 065-4's Report):
+
+|     South lost |        HP |   Turn    | HP       | North lost  |
+|---------------:|----------:|:---------:|:---------|:------------|
+|         **LA** |        15 |     2     | 7        | **LM2**     |
+| **LM, LC, LR** |      42.5 |    2–4    | 18       | **LC**      |
+|         **HR** |        14 |    5–6    | 25       | **HC**      |
+|         **HC** |      37.5 |    6–7    | 24       | **LA**      |
+|        **HM2** |       7.5 |     8     | 8.5      |             |
+|    **7 units** | **116.5** | **Total** | **82.5** | **4 units** |
+
+Lost outside a trade: South: LM2 (turn 2), HA2 (turn 9)
+
+- **The exam on the public bank:** of the 30 `warm_reach` runs, all failed before; now 10 failed and 20 traded, for Brain 17 and for Brain 13. Every other check's results are the same as before.
+- **How I read the brief where it left room:**
+  - A match that ends during the enemy's reply still makes a trade, because the reply was made. Only a match that ends in the unit's own turn makes none.
+  - "Its own actions" leaves out parries and other answers in the enemy's turn. They still count as damage taken by a unit when they land in the enemy's next turn.
+  - Damage a unit takes on its own turn (a parry, for one) is not part of its trade. A unit lost that way is named under the table, unless the hit belongs to another trade.
+  - Pulls count as damage dealt.
+- **Anything beyond the brief, and why:** none.
+- **Checks run and results (paste regression hashes):**
+  - Nothing in `board/`, no lab file, no check and no bank item changed, so every game and moment is untouched and there are no hashes to compare. The scorecard and COUNTS are identical in all 72 matches, compared against the code before this build.
+  - `test_checks.js` gains every made-up position the brief lists, the headings with a human on either side, `traded` against `failed`, and the two 72-match rules on every match in the bank.
+  - In this session it passes, and so do `test_core.js`, `self_test.js`, `test_tools.js` and `test_game_files.js`. Skipped here: the rest of the quick set, because no game file changed. GitHub runs it on the pull request.
+- **Baseline table (rule changes only):** n/a.
+- **Bot minimum (met / not met, with numbers):** n/a.
+- **Primer (lessons added or changed, or none):** none.
+- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** n/a.
+- **Known gaps:** a long chain is one row, as above; `--json` keeps the single trades in it. Tested on computer-only matches only.
+- **Flags closed / opened:** closed F065-2-1 (`flags/065-2.md`). Opened none.
+- **Pull request:** PRLINK

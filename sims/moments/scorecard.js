@@ -26,9 +26,10 @@ function hitsOf(m, i) {
   return out;
 }
 
-/** What each unit did and suffered, from the first step to the last. */
+/** What each unit did and suffered, from the first step to the last. `hits`: every hit in order, { step, by, to (null: a flag
+    nobody held), side (whose damage it is), hp, flag, removed }, overkill left out. */
 function tally(m) {
-  const units = {}, team = {}, first = m.lite[0];
+  const units = {}, team = {}, landed = [], first = m.lite[0];
   for (const t of SIDES) team[t] = { flag: 0, unattributed: 0 };
   for (const u of first.units) units[u.uid] = { unit: u.uid, id: u.id, card: u.card, team: u.team, hp: u.maxHp, turn_lost: null, by: null, taken: { hp: 0, flag: 0 }, dealt: { hp: 0, flag: 0 }, kills: 0, special: E.specialOf(first, u) ? "unused" : "none", fell: null, held: 0, heldLast: -1 };
   let falls = 0;
@@ -50,25 +51,26 @@ function tally(m) {
     for (const t of SIDES) team[t].flag += flagLost[t];   // a flag nobody held: pulls
     for (const [n, h] of hits.entries()) {
       const me = units[h.by], foe = E.foeOf(me.team);
-      if (h.to === null) { const v = Math.min(h.amount, flagLost[foe]); me.dealt.flag += v; flagLost[foe] -= v; continue; }
+      if (h.to === null) { const v = Math.min(h.amount, flagLost[foe]); me.dealt.flag += v; flagLost[foe] -= v; if (v > EPS) landed.push({ step: i, by: h.by, to: null, side: foe, hp: 0, flag: v, removed: false }); continue; }
       const o = open[h.to], all = o ? o.hp + o.flag : 0;
       if (all <= EPS) continue;
       const share = Math.min(h.amount, all) / all;   // overkill isn't counted; a holder and its flag share each hit
-      me.dealt.hp += o.hp * share; me.dealt.flag += o.flag * share;
+      const rec = { step: i, by: h.by, to: h.to, side: units[h.to].team, hp: o.hp * share, flag: o.flag * share, removed: false };
+      landed.push(rec); me.dealt.hp += rec.hp; me.dealt.flag += rec.flag;
       o.hp -= o.hp * share; o.flag -= o.flag * share;
       const f = fell.find((x) => x.row.unit === h.to);
-      if (f) { f.by = h.by; f.order = n; }
+      if (f) { f.by = h.by; f.order = n; f.hit = rec; }
     }
     for (const t of SIDES) team[t].unattributed += flagLost[t];
     for (const id in open) team[units[id].team].unattributed += open[id].hp + open[id].flag;
     for (const f of fell.sort((x, y) => (x.order === y.order ? 0 : x.order - y.order))) {
       f.row.turn_lost = st.turn; f.row.by = f.by; f.row.fell = falls++;
-      if (f.by) units[f.by].kills++;
+      if (f.by) { units[f.by].kills++; f.hit.removed = true; }
     }
   }
   // Who stood on its own flag as each side-turn ended (the one the match ended in included).
   for (const t of m.turns) if (t.ended || m.result) for (const s of SIDES) { const u = E.holderOf(m.lite[t.end], s); if (u) { units[u.uid].held++; units[u.uid].heldLast = t.index; } }
-  return { units: Object.values(units), team };
+  return { units: Object.values(units), team, hits: landed };
 }
 
 /** How the match ended, for one side. */
@@ -80,9 +82,9 @@ function ending(r, t) {
   return limit ? `${v} at the turn limit (${rest})` : `${v} by ${how}`;
 }
 
-/** { order: the sides, winner first, N: card, S: card }, numbers exact. */
-function scorecard(m) {
-  const { units, team } = tally(m), keeper = m.lite[0].units.filter((u) => u.fk).map((u) => u.uid), won = m.result && m.result.winner;
+/** { order: the sides, winner first, N: card, S: card }, numbers exact. `t`: the match's tally, when already made. */
+function scorecard(m, t0) {
+  const { units, team } = t0 || tally(m), keeper = m.lite[0].units.filter((u) => u.fk).map((u) => u.uid), won = m.result && m.result.winner;
   const out = { order: won === "S" ? ["S", "N"] : ["N", "S"] };
   for (const t of SIDES) {
     const mine = units.filter((u) => u.team === t);
@@ -112,4 +114,4 @@ function printScorecard(d) {
   return out.join("\n");
 }
 
-module.exports = { scorecard, printScorecard };
+module.exports = { SIDE, SIDES, EPS, clean, halves, tally, scorecard, printScorecard };
