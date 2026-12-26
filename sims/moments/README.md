@@ -1,4 +1,4 @@
-# Match moments (Brief 065)
+# Match moments (Briefs 065 and 065-2)
 
 Finds the moments in a match that may deserve a look. The scripts find facts; whoever runs them judges. A flagged moment isn't always a mistake.
 
@@ -6,10 +6,12 @@ Finds the moments in a match that may deserve a look. The scripts find facts; wh
 
 ## One match, or a folder of them
 ```
-node sims/moments/report.js <record.json> [--note "what the player was trying"] [--deep 5S,7S [--games 40]] [--json <file>] [--compact <file>]
+node sims/moments/report.js <record.json> [--note "what the player was trying"] [--deep 5S,7S [--games 40]] [--json <file>] [--compact <file>] [--all]
 node sims/moments/report.js <folder>
 ```
 A record is what the board's Matches screen copies. The report prints the replay check, the squads, the story, the moments (each with its address) and the counts per side. `--deep` plays the match on from the start of the side-turns you name, bots on both sides: read the direction, not the odds. `--compact` writes a small copy that replays the same. A folder gives one row per match and totals per check.
+
+Two counts stand apart from the moments. **Left out of `wounded_reach`:** units that attacked, fired, warmed up or braced and had no safe hex left; `--all` lists them. **Lost to a warm special, not flagged:** units a warm special removed next turn though `warm_reach` said nothing, usually because something else hit them first. That is hindsight, so it never counts as a moment and is never in the exam.
 
 ## The exam
 ```
@@ -21,18 +23,18 @@ The brain plays each saved side-turn from its start on 5 fixed dice seeds. It re
 ## An address
 `<match>@<step>`: the match's `actionsHash`, and how many actions had been applied (0 = before deployment).
 
-## What each check can't see
-| Check | Can't see |
-| --- | --- |
-| `missed_kill` | Kills needing two attackers, two moves, a swap first or a Charge after a move; hits a Breakaway takes on its way. Whether the unit had something better to do: a holder guarding its flag, or a unit that removed someone else |
-| `warm_reach` | Whether the unit had anywhere else to go, or whether the special would hurt it much. The noisiest check |
-| `wounded_reach` | Danger from two enemies together; what the unit would give up by leaving (a flag, its attack). "still open" in the text means it could have gone without giving anything up |
-| `idle` | Why: waiting can be right |
-| `luck` | Decisions. It is about dice, so the exam can't use it |
-| `lone_holder` | Whether the match was already lost |
+## What each check flags, and what it can't see
+| Check | Flags | Can't see |
+| --- | --- | --- |
+| `missed_kill` | One unit could have removed an enemy (90% or more) and the enemy lived. Marked `swap` if that unit removed someone else, `holder` if it was holding its flag; plain ones are listed first | Kills needing two attackers, two moves, a swap first or a Charge after a move; hits a Breakaway takes on its way. It names one attacker: another unmarked one may have had the same chance |
+| `warm_reach` | The enemy specials already warm could together remove the unit next turn: each one's best damage by the engine, added up, against its HP. Says if the unit could have left | Whether they can all be fired: two may count the same hex, or more Command than the side has. Normal attacks on top. A hex an enemy unit would first have to clear. What the unit got for being there |
+| `wounded_reach` | One enemy could remove the unit on an average roll, and it could have been safe at no cost: a safe hex was still open at the turn's end, or it only moved (or did nothing). Never the holder | Danger from two enemies together; whether the Command for the safe move was better spent elsewhere |
+| `idle` | Three or more side-turns of nothing with 3 or more Command unused | Why: waiting can be right |
+| `luck` | A removal at 10% or less that landed, or at 90% or more that failed | Decisions. It is about dice, so the exam can't use it |
+| `lone_holder` | The last unit left its flag, or held it unbraced when it could have braced | Whether the match was already lost |
 
 ## Adding a check
-Put one file in `checks/`; it is picked up by itself. It exports `id`, `version`, `about` and `find(ctx)`, which returns moments (copy the shape of `idle.js`), and `arose(ctx, turn, subject)` if the exam may use it. Thresholds are named numbers at the top. Raise `version` whenever its meaning changes. Add a position where it fires and a near miss to `test_checks.js`.
+Put one file in `checks/`; it is picked up by itself. It exports `id`, `version`, `about` and `find(ctx)`, which returns moments (copy the shape of `idle.js`), and `arose(ctx, turn, subject)` if the exam may use it. Two extras: a moment marked `aside` (returned only when `ctx.all` is set) and `hindsight(ctx, found)`; both are counted apart. Thresholds are named numbers at the top. Raise `version` whenever its meaning changes. Add a position where it fires and a near miss to `test_checks.js`.
 
 ## What can plug in later
 `core.js` has no screen code and loads in a page after the board's own files (`GGMoments`). A replay walks `open(match, step)` from 0 to the end. A puzzle is an address plus `playOn(match, step, …)`; start bots from `turnStart`, because a brain opened mid-turn plans again and plays differently (`playOn` labels it `midTurn`).
