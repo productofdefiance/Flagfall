@@ -24,7 +24,7 @@ const fs = require("fs"), path = require("path"), cp = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
 // Where tests live: test_*.js in these folders, plus a few files with other names.
-const FOLDERS = ["board/tests", "sims/lab", "sims/status", "tools"];
+const FOLDERS = ["board/tests", "sims/lab", "sims/moments", "sims/status", "tools"];
 const EXTRA = ["sims/lab/self_test.js", "sims/lab/board_check.js", ".github/invariants-check.js", "board/tests/regress_engine.js"];
 // Test files deliberately left out of every level, each with its reason. Keep this short.
 const SKIP = {

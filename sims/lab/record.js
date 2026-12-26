@@ -4,6 +4,8 @@
 // brains, actions (with their dice) and result. Each record is replayed action by action through every lab measure
 // (timing left blank: human turns have no thinking time) and printed as one games.csv-shaped row. A record whose
 // actions don't replay, or replay to a different result than it saved, is reported and skipped, never guessed.
+// Human match records are private (Brief 065): read them from wherever they are kept, and never add one, or the csv made
+// from it, to this repository.
 "use strict";
 const fs = require("fs"), path = require("path");
 const args = process.argv.slice(2), opt = {}, files = [];

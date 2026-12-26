@@ -14,7 +14,8 @@ This repository holds the browser playtest board (rules engine and computer oppo
 | `results/` | Every simulation result, one folder per run (`results/README.md` says how). Start at `results/INDEX.md`. The studies from before the lab are in `results/pre-v3.05.00/`. |
 | `studies/` | Job orders for the lab: `queue/` waiting, `done/` played. |
 | `redteam/` | Probe scripts from the independent evaluation. They target rule set v3 on purpose, to show the bugs v3.1 fixed. |
-| `data/` | Records that aren't simulation results: Match 3's move log (used by the replay test) and a summary of recorded human-vs-bot matches. |
+| `sims/moments/` | Match moments (Brief 065): a match record as a turn-by-turn story with its flagged moments, and an exam that plays a brain through saved ones (`sims/moments/README.md`). |
+| `data/` | Match 3's move log, which the replay test uses. No other human match record belongs in this repository: they are private (Brief 065). |
 | `briefs/` | **Chat → Code.** One brief per build, numbered. Claude Code adds a `## Report` section to the brief it built. |
 | `FLAGS.md` | **Code → Chat.** Numbered open issues, including questions Claude Code needs answered (`ASK`). |
 | `flags/` | New flags since Brief 021: one file per brief (`flags/NNN.md`, names `FNNN-1`, …) so two builds can't clash on a name. `FLAGS.md` keeps F1 to F48. |
@@ -106,6 +107,8 @@ node sims/lab/test_lead.js
 node sims/lab/test_capacity.js
 node sims/lab/test_deliver.js
 node sims/lab/test_workflows.js
+node sims/moments/test_core.js
+node sims/moments/test_checks.js
 node sims/status/test_board.js
 node tools/test_tools.js
 node tools/test_tag_versions.js
