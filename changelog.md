@@ -59,6 +59,19 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 56 — Brief 065-4 · Unit scorecard (2026-12-26)
+
+A tooling build: every match report now opens with a cricket-style scorecard for each side. Nothing a player sees changes.
+
+**What the Editor will notice**
+- One table a side, the winner's first: when each unit fell and to whom, the damage it took, the damage it dealt and its kills.
+- A star marks a unit that fired its special; ⚑ marks the unit that held the flag longest.
+- One side's damage taken, flag included, always equals the other side's damage dealt.
+
+**Under the hood**
+- `sims/moments/scorecard.js`, printed by `report.js` and saved by `--json` with exact numbers.
+- `test_checks.js` checks it on made-up positions and on every match in the exam's bank.
+
 ## No game version · Build 56 — Brief 070-2 · Lab Queue (2026-12-26)
 
 A merge can no longer push a night's tests out of the lab's queue, and lab runs together leave 2 machines free. Nothing in the game changes.
