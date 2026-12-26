@@ -1,4 +1,4 @@
-STATUS · updated 25 Dec 2026, 11:58 pm ET
+STATUS · updated 25 Dec 2026, 11:59 pm ET
 
 NEEDS YOU · 6
   1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/
@@ -55,7 +55,6 @@ BUILDS
 CHATS
   Open
     FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec stale?
-    FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec
     FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec
     FF Main v4.11.00 - Open items · the work list, one item at a time: open pull requests, stale chats, flags · opened 25 Dec
     FF Bot v4.11.02 - · the next brain brief: warm specials, finishing, holding and spacing, all four formats · opened 25 Dec
