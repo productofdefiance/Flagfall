@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 7:11 am ET
+STATUS · updated 26 Dec 2026, 7:13 am ET
 
 NEEDS YOU · 2
   1. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1
@@ -7,11 +7,11 @@ NEEDS YOU · 2
 
 VERSION
   On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17
-  Building: 068 → YY · would be v4.13.00 if merged next
+  Building: 065-4 → none · no version; 068 → YY · would be v4.13.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 9 jobs waiting, oldest 178 min · lab using 6 of 20
+  Queue: 28 jobs waiting, oldest 179 min · lab using 6 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
@@ -38,10 +38,10 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
+    065-4 Scorecard · PR #222 · Draft · checks running · not reviewed
     068 Heavy skewer · PR #219 · Draft · checks pass · not reviewed
   Ready to start
     065-3 Trades
-    065-4 Scorecard
   Waiting
     067 Brain 18 ← 068, 069
   Merged (last 3)
