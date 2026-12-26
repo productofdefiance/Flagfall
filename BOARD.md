@@ -1,21 +1,20 @@
-STATUS · updated 26 Dec 2026, 1:16 am ET
+STATUS · updated 26 Dec 2026, 1:19 am ET
 
-NEEDS YOU · 6
+NEEDS YOU · 5
   1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/
-  2. Hands-on check, then merge 055 Cavalry lab · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/202
-  3. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4
-  4. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3
-  5. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2
-  6. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1
+  2. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4
+  3. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3
+  4. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2
+  5. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.11.02 · Build 55 · Rules v3.15 · Brain 17
-  Building: 055 → YY · would be v4.12.00 if merged next; 065 → none · no version
+  On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17
+  Building: 065 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: clear
+  Queue: 4 jobs waiting, oldest 0 min
   screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec
   screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec
   same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
@@ -41,16 +40,15 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    055 Cavalry lab · PR #202 · Ready · checks pass · reviewed: merge
     065 Match moments · PR #208 · Ready · checks pass · not reviewed
   Ready to start
-    none
+    067 Brain 18
   Waiting
-    067 Brain 18 ← 055
+    none
   Merged (last 3)
+    055 Cavalry lab · v4.12.00 · 26 Dec
     066 Reload dot · v4.11.02 · 25 Dec
     064-2 Mirror bot lineup · v4.11.01 · 25 Dec
-    063 File versions · 21 Dec
 
 CHATS
   Open
@@ -61,4 +59,5 @@ CHATS
     FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…
     FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…
     FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…
-(cut to fit: the rest is on the status page)
+    FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…
+    FF Main v4.11.00 - v4.11.02 · closed 25 Dec · #201, #207, #192, #198, #212 and #213 done; Skewer locked at 1.5; Quick Draw to…
