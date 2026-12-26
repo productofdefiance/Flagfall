@@ -136,6 +136,7 @@ Stage B is read and closed; the hands-on is done (six games on `v3.15-055D`). Fi
   - Light Ranged: 60.4% ± 1.6% of 951 decisive (574, 27, 8, 22, 377).
   - Light Anti-Cavalry: 58.4% ± 1.6% of 971 decisive (567, 16, 6, 15, 404).
   - No measurable difference (every gap under 2 points; F23); none reaches the 45 to 55% target. Charge 66 to 68% of warm-ups fired, ×1.70 to 1.72, 14.6 to 14.7 damage a firing; bot speed 74 to 89 ms median side-turn, slowest 5.7 to 6.6 s. **The Editor, 26 Dec (F055-4): a second Heavy Ranged, as built.** The 13v13 default stays as shipped.
+- **Sync, 26 Dec:** `main` merged in (064-2, Mirror, among others). `board/app/lineup.js` conflicted in the bot side's lineup box: kept 064-2's new box (Mirror / Reset, the bot's own pick shown) with this build's half-UC count (`fmt`, so "12.5 of 13 UC"); the short-squad warning (`chk.room`) merged cleanly. Main's results index put back. Quick level of the rules, board and invariants jobs after the sync (session run): 81 of 81 tests pass.
 - **Half a UC short is now common:** Random and the bot's fills on v3.16 often leave a squad 0.5 UC under its cap (an odd number of riders and nothing that fits). Legal under 2.2, and the warning no longer fires for it; noted, not flagged.
 - **Known gap the extra slot doesn't touch:** at 9v9, v3.16's riders' side wins 40.2% ± 1.6% of decisive games (target 45 to 55%). The Editor's lock stands; noted only so it isn't lost.
 
