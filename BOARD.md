@@ -1,12 +1,11 @@
-STATUS · updated 26 Dec 2026, 12:00 am ET
+STATUS · updated 26 Dec 2026, 12:04 am ET
 
-NEEDS YOU · 6
+NEEDS YOU · 5
   1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/
   2. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4
   3. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3
   4. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2
   5. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1
-  6. 1 chat looks stale · FF Main v4.09.00 (opened 19 Dec). Your move: say “end” in…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -54,11 +53,11 @@ BUILDS
 
 CHATS
   Open
-    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec stale?
     FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec
     FF Bot v4.11.02 - · the next brain brief: warm specials, finishing, holding and spacing, all four formats · opened 25 Dec
   Closed (last 5)
+    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…
     FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…
     FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…
+    FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…
     FF Main v4.11.00 - v4.11.02 · closed 25 Dec · #201, #207, #192, #198, #212 and #213 done; Skewer locked at 1.5; Quick Draw to…
-(cut to fit: the rest is on the status page)
