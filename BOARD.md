@@ -1,7 +1,8 @@
-STATUS · updated 26 Dec 2026, 8:35 am ET
+STATUS · updated 26 Dec 2026, 9:54 am ET
 
-NEEDS YOU · 1
-  1. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1
+NEEDS YOU · 2
+  1. Review 065-3 Trades · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/224/
+  2. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 41 jobs waiting, oldest 262 min · lab using 18 of 20
+  Queue: 1 job waiting, oldest 341 min · lab using 5 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
@@ -36,7 +37,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    065-3 Trades · PR #224 · Draft · checks running · not reviewed
+    065-3 Trades · PR #224 · Ready · checks pass · not reviewed
     068 Heavy skewer · PR #219 · Draft · checks pass · not reviewed
   Ready to start
     none
