@@ -1,5 +1,7 @@
 # Brief 065-3 — Trades
 
+**ON HOLD, don't build (the Editor, 26 Dec 2026).** The design below is out of date: he is rethinking what counts as a trade, including trades that play out over several turns. If this build was started, stop and say so.
+
 | | |
 |---|---|
 | Game version | none (tooling; no `board/` change) |
@@ -11,7 +13,7 @@
 | Branch | Any branch your session may push to, started from `brief/065-3-trades` |
 | Flags | F065-2-1 |
 | Waits on | 065 |
-| Order | Can start now; changes no game, so it can run beside any build |
+| Order | On hold: don't start |
 
 ## Context
 F065-2-1 asked whether `warm_reach` should drop units that had just acted and had no safe hex left. The Editor's answer, 26 Dec 2026 (chat FF Main v4.11.02 - Open items): neither drop them nor list them like mistakes. He often makes that trade on purpose, and whether it was worth it depends on the situation. So the report counts what each side got and gave, and the reader judges.
