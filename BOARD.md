@@ -1,8 +1,9 @@
-STATUS · updated 26 Dec 2026, 5:53 am ET
+STATUS · updated 26 Dec 2026, 6:00 am ET
 
-NEEDS YOU · 2
-  1. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070-2.md#:~:text=F070%2D2%2D1
-  2. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/main/flags/065-2.md#:~:text=F065%2D2%2D1
+NEEDS YOU · 3
+  1. Review 070-2 Lab queue · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/220/
+  2. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070-2.md#:~:text=F070%2D2%2D1
+  3. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/main/flags/065-2.md#:~:text=F065%2D2%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -11,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 13 jobs waiting, oldest 100 min · lab using 3 of 20
+  Queue: 10 jobs waiting, oldest 107 min · lab using 3 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
@@ -29,17 +30,17 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.12.00: stalls 4.6% In zone · fairness 50.0% In zone · bot speed 7.2 s Under
 
 FLAGS (open, newest first)
-  ! F070-2-1 · ASK · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue…
-  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72…
-    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
-    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
+  ! F070-2-1 · ASK · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back…
+  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the…
+    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200…
 
 BUILDS
   Building
     068 Heavy skewer · PR #219 · Draft · checks pass · not reviewed
-    070-2 Lab queue · PR #220 · Draft · checks running · not reviewed
+    070-2 Lab queue · PR #220 · Ready · checks pass · not reviewed
   Ready to start
     065-3 Trades
   Waiting
