@@ -1,6 +1,6 @@
 # The lab (Brief 008): plays simulation job orders on GitHub instead of in a Claude session, and files every result
 # in results/ (see results/README.md).
-# - every night, after main's night checks: whatever is queued in studies/queue/;
+# - every night, started by main's night checks at their end (Brief 070, the `night` input): whatever is queued in studies/queue/;
 # - on demand: Actions tab → "lab" → "Run workflow" (optionally naming the job orders to play);
 # - on a pull request that adds a job order: plays it and commits the run folder to that pull request;
 # - on a pull request that changes a game file (sims/lab/release_files.js), or whose releases file names new rules or a brain:
@@ -14,10 +14,6 @@
 name: lab
 
 on:
-  workflow_run:
-    workflows: [night-checks]
-    types: [completed]
-    branches: [main]   # only main's night checks: a pull request's night-checks run must not start (and queue-jump) a lab run
   workflow_dispatch:
     inputs:
       orders:
@@ -25,7 +21,12 @@ on:
         required: false
         default: ""
       rush:
-        description: "Take every machine now, even in the daytime (Brief 024)."
+        description: "Take the night's share of machines now, even in the daytime (Brief 024)."
+        type: boolean
+        required: false
+        default: false
+      night:
+        description: "Leave off. The night checks set it when they start the lab (Brief 070)."
         type: boolean
         required: false
         default: false
@@ -59,13 +60,11 @@ jobs:
   # runs are gated; main and hand starts always go, as before.
   gate:
     name: gate
-    # After night checks: only the scheduled (or hand-started) run on main, not a labelled pull request's.
     # Brief 027: never on a results-only pull request (head branch lab/**): its moved job orders touch studies/queue/,
     # but there is nothing to play. Every other job needs this one, so the whole run is skipped.
-    # Brief 047-2: never after a cancelled night (a backup start that stood down because tonight's checks already ran).
-    if: (github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion != 'cancelled')) && (github.event_name != 'pull_request' || !startsWith(github.event.pull_request.head.ref, 'lab/'))
+    if: github.event_name != 'pull_request' || !startsWith(github.event.pull_request.head.ref, 'lab/')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     outputs:
       go: ${{ steps.decide.outputs.go || 'true' }}
     steps:
@@ -112,6 +111,23 @@ jobs:
           for _ in $(seq 1 90); do [ -z "$(older)" ] && exit 0; sleep 10; done
           echo "::warning::An older lab run is still winding down after 15 minutes; this run goes ahead."
 
+      # Brief 070: a merge's release run lets the new version go live before it takes the machines (up to 20 minutes, on
+      # this one machine). Whatever goes wrong here, the run plays.
+      - uses: actions/checkout@v5
+        if: github.event_name == 'push'
+        continue-on-error: true
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - name: Wait until this version is on the live site
+        if: github.event_name == 'push'
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/pages-deploy.js --wait-live --sha "$GITHUB_SHA" --before "$BEFORE" --max-minutes 20 | tee -a "$GITHUB_STEP_SUMMARY"
+
   plan:
     name: plan
     needs: gate
@@ -149,7 +165,7 @@ jobs:
       # another sees the job orders that one already played (moved to studies/done) and doesn't play them again.
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.ref || (github.event_name == 'workflow_run' && 'main') || github.sha }}
+          ref: ${{ github.event.pull_request.head.ref || (github.event.inputs.night == 'true' && 'main') || github.sha }}
           fetch-depth: 0
           filter: blob:none
       - uses: actions/setup-node@v5
@@ -189,12 +205,13 @@ jobs:
         id: where
         env:
           EV: ${{ github.event_name }}
+          NIGHT: ${{ github.event.inputs.night }}
           PR: ${{ github.event.pull_request.number }}
         run: |
           echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
           # A pull request's replay links open its own preview board (the play-links workflow publishes it).
           if [ "$EV" = "pull_request" ]; then echo "site=${SITE}pr/$PR/" >> "$GITHUB_OUTPUT"; echo "trigger=pull request" >> "$GITHUB_OUTPUT";
-          elif [ "$EV" = "workflow_run" ]; then echo "site=$SITE" >> "$GITHUB_OUTPUT"; echo "trigger=night" >> "$GITHUB_OUTPUT";
+          elif [ "$NIGHT" = "true" ]; then echo "site=$SITE" >> "$GITHUB_OUTPUT"; echo "trigger=night" >> "$GITHUB_OUTPUT";
           else echo "site=$SITE" >> "$GITHUB_OUTPUT"; echo "trigger=day" >> "$GITHUB_OUTPUT"; fi
       - name: Plan
         id: plan
@@ -232,12 +249,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EV: ${{ github.event_name }}
           RUSH: ${{ github.event.inputs.rush }}
+          NIGHT: ${{ github.event.inputs.night }}
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
           PR: ${{ github.event.pull_request.number }}
           ORDERS: ${{ steps.plan.outputs.orders }}
           PARTS: ${{ steps.plan.outputs.parts }}
           RELEASE: ${{ steps.plan.outputs.release }}
-        run: node sims/lab/capacity.js --event "$EV" --orders "$ORDERS" --parts "$PARTS" --release "$RELEASE" --rush "${RUSH:-false}" --labels "$LABELS" --pr "$PR"
+        run: node sims/lab/capacity.js --event "$EV" --night "${NIGHT:-false}" --orders "$ORDERS" --parts "$PARTS" --release "$RELEASE" --rush "${RUSH:-false}" --labels "$LABELS" --pr "$PR"
       - uses: actions/upload-artifact@v4
         if: steps.plan.outputs.has_work == 'true'
         with:
@@ -302,11 +320,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EV: ${{ github.event_name }}
           RUSH: ${{ github.event.inputs.rush }}
+          NIGHT: ${{ github.event.inputs.night }}
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
           PR: ${{ github.event.pull_request.number }}
           ORDERS: ${{ needs.plan.outputs.orders }}
           PARTS: ${{ needs.plan.outputs.parts }}
-        run: node sims/lab/capacity.js --wave 2 --event "$EV" --orders "$ORDERS" --parts "$PARTS" --release false --rush "${RUSH:-false}" --labels "$LABELS" --pr "$PR"
+        run: node sims/lab/capacity.js --wave 2 --event "$EV" --night "${NIGHT:-false}" --orders "$ORDERS" --parts "$PARTS" --release false --rush "${RUSH:-false}" --labels "$LABELS" --pr "$PR"
 
   play2:
     name: play part ${{ matrix.part }}
@@ -604,7 +623,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-          EV: ${{ github.event_name }}
+          EV: ${{ github.event.inputs.night == 'true' && 'night' || github.event_name }}
           GAMES: ${{ needs.plan.outputs.games }}
           SHARE: ${{ needs.plan.outputs.share }}
           LINE: ${{ needs.plan.outputs.share_line }}

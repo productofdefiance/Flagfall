@@ -1,16 +1,17 @@
 # Full checks (Brief 003): the slow runs that are too long for every pull request.
-# - every evening at 00:07 UTC (7:07 PM New York in winter, 8:07 PM in summer: GitHub schedules in UTC only), so the
-#   queued lab runs start at the start of the lab's night window (Brief 047: 7 pm to 4 am ET, sims/lab/capacity.json).
+# - every night at 07:07 UTC (2:07 am New York in winter, 3:07 am in summer: GitHub schedules in UTC only), so the
+#   queued lab runs start early in the lab's night window (Brief 070: 2 am to 10 am ET, sims/lab/capacity.json).
 #   The window and this time are the Editor's schedule: change both together.
 #   Brief 047-2: GitHub starts scheduled runs late (often by hours) and can drop one, so two backup lines follow at
-#   00:37 and 01:37 UTC (off the busy top of the hour, inside the window). The `once` job lets only the first scheduled
-#   start of the night run (sims/lab/night_once.js); a later one cancels itself, and the lab ignores a cancelled night;
+#   07:37 and 08:37 UTC (off the busy top of the hour, inside the window). The `once` job lets only the first scheduled
+#   start of the night run (sims/lab/night_once.js); a later one cancels itself and starts no lab run;
 # - on demand: Actions tab → "night-checks" → "Run workflow";
 # - on a pull request that carries the label `full checks`.
 # A failing night or on-demand run opens (or adds to) a GitHub issue titled "Night checks failed".
 # Brief 008: a night or on-demand run also files its result in results/: one INDEX line ("no change, passed") when main
-# hasn't changed since the last passing night, otherwise a `nightly` run folder with a small health run. The lab
-# (lab.yml) then plays whatever job orders are queued.
+# hasn't changed since the last passing night, otherwise a `nightly` run folder with a small health run.
+# Brief 070 (F047-3-1): the last job starts the lab (lab.yml), which plays whatever job orders are queued. The lab used
+# to start itself when this workflow ended, but GitHub doesn't pass that on when the status board started the night.
 # Brief 061: the night's tests run as parallel parts (tools/run-tests.js --parts: one per test job, and one per slow
 # test), each with its own 2-hour limit. As one job they took 82 to 105 minutes when they finished, and hit the 2-hour
 # limit on 15, 16, 17 and 18 Dec (GitHub: "The job has exceeded the maximum execution time of 2h0m0s"), so those nights
@@ -21,9 +22,9 @@ name: night-checks
 
 on:
   schedule:
-    - cron: "7 0 * * *"
-    - cron: "37 0 * * *"   # backup (Brief 047-2)
-    - cron: "37 1 * * *"   # backup (Brief 047-2)
+    - cron: "7 7 * * *"
+    - cron: "37 7 * * *"   # backup (Brief 047-2)
+    - cron: "37 8 * * *"   # backup (Brief 047-2)
   workflow_dispatch:
   pull_request:
     types: [labeled, opened, synchronize, reopened]
@@ -32,7 +33,7 @@ permissions:
   contents: write        # Brief 008: the results pull request
   pull-requests: write
   issues: write
-  actions: write         # start the checks on the results pull request
+  actions: write         # start the checks on the results pull request, and the lab (Brief 070)
 
 jobs:
   # Brief 047-2: once a night. Only scheduled starts ask; a hand start and a pull request never do.
@@ -218,3 +219,36 @@ jobs:
       - name: Fail the run if a check failed or a part didn't finish
         if: steps.parts.outputs.failed == 'true' || steps.parts.outputs.unfinished != ''
         run: exit 1
+
+  # Brief 070: the night starts the lab itself, passed or failed. Never on a pull request, off main, or from a start
+  # that stood down (it is cancelled, and `once` said no). A night whose tests hit their limit is run again by the next
+  # start: the question below keeps that second one from starting the lab again. If this job is red, no lab run started.
+  lab:
+    name: start the lab
+    needs: [once, parts, full, file]
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.once.outputs.go != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: sims/lab
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Has the lab already been started tonight?
+        id: lab
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.triggering_actor }}
+        run: node sims/lab/night_once.js --lab --event "$GITHUB_EVENT_NAME" --actor "$ACTOR" --run "$GITHUB_RUN_ID"
+      - name: Start the lab
+        if: ${{ !cancelled() && steps.lab.outputs.lab != 'false' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do
+            gh workflow run lab.yml --repo "$GITHUB_REPOSITORY" --ref main -f night=true && exit 0
+            sleep $((i * 20))
+          done
+          echo "Could not start the lab after 3 tries."; exit 1

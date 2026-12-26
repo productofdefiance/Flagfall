@@ -9,6 +9,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), os = require("os"), cp = require("child_process");
 const C = require("./capacity.js");
+const { et } = require("./et_time.js");
 let fails = 0, n = 0;
 const ok = (c, m, extra) => { n++; console.log(`  ${c ? "ok" : "FAIL"}: ${m}${c || !extra ? "" : "  (" + extra + ")"}`); if (!c) fails++; };
 
@@ -17,21 +18,19 @@ const quiet = { checksWaiting: 0, othersRunning: 0, labRuns: 0, recentPushes: 0 
 const busy = { checksWaiting: 6, othersRunning: 0, labRuns: 0, recentPushes: 0 };
 const d = (o) => C.decide(Object.assign({ event: "pull_request", now: DAY, biggestMatchup: 200, busy: quiet }, o));
 
-// Brief 047-3 (F047-2-2): the nightly chain takes all of N only inside the window (7 pm to 4 am ET).
-const NIGHT = "2026-11-21T02:00:00Z";        // 9:00 pm ET
-ok(d({ event: "workflow_run", now: NIGHT }).share === 20 && d({ event: "workflow_run", now: NIGHT }).mode === "night", "night: the nightly chain at 9 pm ET takes all of N");
-ok(d({ event: "workflow_run", now: "2026-12-15T08:59:00Z", busy }).share === 20, "night: the nightly chain at 3:59 am ET takes all of N");
-ok(d({ event: "workflow_run", now: "2026-12-15T09:00:00Z", busy }).share === 10 && d({ event: "workflow_run", now: "2026-12-15T09:00:00Z", busy }).mode === "busy", "the nightly chain at 4:00 am ET takes the busy share, not all of N");
-const late = d({ event: "workflow_run", now: "2026-12-14T13:49:00Z", busy });   // 14 Dec: the night started at 8:49 am ET
-ok(late.share === 10 && late.mode === "busy" && /nightly chain, started late/.test(late.line), "the nightly chain at 8:49 am ET with a busy repository gets the busy share, not 20", late.line);
-ok(d({ event: "workflow_run", now: "2026-12-14T13:49:00Z" }).share === 15, "the nightly chain at 8:49 am ET, quiet: the quiet share");
-ok(d({ event: "workflow_run", now: "2026-12-14T13:49:00Z", busy, biggestMatchup: 1000 }).share === 5 && d({ event: "workflow_run", now: "2026-12-14T13:49:00Z", busy, biggestMatchup: 1000 }).waves === 2, "the nightly chain in the daytime, big and busy: the big-busy share, in waves");
-ok(d({ event: "workflow_run", now: "2026-07-02T03:30:00Z", busy }).share === 20 && d({ event: "workflow_run", now: "2026-07-02T08:00:00Z", busy }).share === 10, "summer time: 11:30 pm ET is night, 4:00 am ET is day");
-ok(["2026-12-14T13:49:00Z", NIGHT, "2026-12-15T09:00:00Z"].every((t) => d({ event: "workflow_run", rush: true, now: t, busy }).share === 20), "rush still takes all of N at any hour");
-ok(d({ now: "2026-11-21T00:30:00Z" }).share === 20, "night: a run starting at 7:30 pm ET takes all of N");
-ok(d({ now: "2026-11-20T08:30:00Z", busy }).share === 20, "night: a run starting at 3:30 am ET takes all of N, busy or not");
-ok(d({ now: "2026-11-20T09:30:00Z", busy }).share === 10, "4:30 am ET is day");
-ok(d({ now: "2026-11-20T23:59:00Z", busy }).share === 10, "6:59 pm ET is day");
+// The night (Brief 047-3, F047-2-2; Brief 070). The hours come from capacity.json, so a new schedule changes no test.
+const S = C.SETTINGS, FULL = S.N - S.nightReserve;
+const NIGHT = et("2026-12-15", S.nightStartHourET, 30), LAST = et("2026-12-15", S.nightEndHourET, -1), CLOSED = et("2026-12-15", S.nightEndHourET), BEFORE = et("2026-12-15", S.nightStartHourET, -1);
+ok(S.nightReserve === 2 && FULL === 18, "night and rush leave 2 of the 20 machines free (nightReserve)");
+ok(d({ night: true, now: NIGHT }).share === FULL && d({ night: true, now: NIGHT }).mode === "night" && d({ night: true, now: LAST, busy }).share === FULL, "the nightly chain takes the night share until the window's last minute");
+ok(d({ night: true, now: CLOSED, busy }).share === 10 && d({ night: true, now: CLOSED, busy }).mode === "busy", "the nightly chain when the window has closed takes the busy share");
+const late = d({ night: true, now: et("2026-12-15", S.nightEndHourET + 2), busy });
+ok(late.share === 10 && late.mode === "busy" && /nightly chain, started late/.test(late.line), "two hours late with a busy repository: the busy share, and the line says it started late", late.line);
+ok(d({ night: true, now: CLOSED }).share === 15, "late and quiet: the quiet share");
+ok(d({ night: true, now: CLOSED, busy, biggestMatchup: 1000 }).share === 5 && d({ night: true, now: CLOSED, busy, biggestMatchup: 1000 }).waves === 2, "late, big and busy: the big-busy share, in waves");
+ok([CLOSED, NIGHT, BEFORE].every((t) => d({ night: true, rush: true, now: t, busy }).share === FULL), "rush takes the night share at any hour");
+ok(d({ now: NIGHT, busy }).share === FULL && d({ now: LAST, busy }).share === FULL, "any run that starts inside the window takes the night share, busy or not");
+ok(d({ now: BEFORE, busy }).share === 10 && d({ now: CLOSED, busy }).share === 10, "a minute before it opens, and once it has closed, is day");
 ok(d({}).share === 15 && d({}).mode === "quiet", "day, quiet: N minus the reserve of 5 for checks");
 ok(d({ busy }).share === 10 && d({ busy }).mode === "busy", "day, busy: half of N");
 ok(d({ busy: { checksWaiting: 0, othersRunning: 0, labRuns: 1, recentPushes: 0 } }).share === 10, "another lab run counts as busy");
@@ -39,25 +38,22 @@ ok(d({ busy: { checksWaiting: 0, othersRunning: 0, labRuns: 0, recentPushes: 2 }
 ok(d({ busy: null }).share === 10, "couldn't read the queue: counted as busy in the daytime");
 ok(d({ busy, biggestMatchup: 1000 }).share === 5 && d({ busy, biggestMatchup: 1000 }).waves === 2, "day, busy, big run (1,000 games in a matchup): a quarter of N, in waves");
 ok(d({ busy, biggestMatchup: 999 }).share === 10, "999 games is not big");
-ok(d({ busy, rush: true, biggestMatchup: 1000 }).share === 20 && d({ busy, labels: ["lab: rush"] }).share === 20, "rush (manual input or the lab: rush label) wins: all of N");
+ok(d({ busy, rush: true, biggestMatchup: 1000 }).share === FULL && d({ busy, labels: ["lab: rush"] }).share === FULL, "rush (manual input or the lab: rush label) wins: the night share");
 ok(d({ busy, labels: ["review: hold"] }).share === 10, "other labels don't rush");
 ok(C.decide({ event: "pull_request", now: DAY, biggestMatchup: 1000, busy }, { N: 6 }).share === 2, "never fewer than 2 (a quarter of 6 is 1)");
 ok(C.decide({ event: "pull_request", now: DAY, busy: quiet }, { N: 6 }).share === 2, "never fewer than 2 (6 minus the reserve of 5 is 1)");
 const q = d({}); ok(q.N - q.share === 5, "the reserve is kept when quiet");
 ok(d({ busy }).line === "Day, busy (6 checks waiting): 10 of 20 machines", "the plan line, in plain words: " + d({ busy }).line);
-const rel = d({ release: true, event: "workflow_run", now: NIGHT });
-ok(rel.playParallel + rel.releaseParallel === 20 && rel.releaseParallel === 5, "a release run splits its share: 15 playing, 5 for the release checks");
-ok(d({ biggestMatchup: 200 }).waves === 1 && d({ event: "workflow_run", now: NIGHT, biggestMatchup: 1000 }).waves === 1 && d({ rush: true, biggestMatchup: 1000 }).waves === 1, "small runs, night runs and rush play in one go");
+const rel = d({ release: true, night: true, now: NIGHT });
+ok(rel.playParallel + rel.releaseParallel === FULL && rel.releaseParallel === 4, "a release run splits its share: 14 playing, 4 for the release checks");
+ok(d({ biggestMatchup: 200 }).waves === 1 && d({ night: true, now: NIGHT, biggestMatchup: 1000 }).waves === 1 && d({ rush: true, biggestMatchup: 1000 }).waves === 1, "small runs, night runs and rush play in one go");
 ok(d({ biggestMatchup: 1000 }).waves === 2, "a big daytime run plays in waves even when quiet (the next wave may give way)");
-// Night window in US Eastern across the daylight-saving change (it ended 1 Nov 2026).
-// Brief 047: the window is 7 pm to 4 am ET.
-ok(C.etHour("2026-10-31T08:30:00Z") === 4 && !C.isNight("2026-10-31T08:30:00Z", C.SETTINGS), "summer time: 08:30 UTC is 4:30 am ET (day)");
-ok(C.etHour("2026-11-03T08:30:00Z") === 3 && C.isNight("2026-11-03T08:30:00Z", C.SETTINGS), "winter time: 08:30 UTC is 3:30 am ET (night)");
-ok(C.etHour("2026-10-30T23:30:00Z") === 19 && C.isNight("2026-10-30T23:30:00Z", C.SETTINGS), "summer time: 23:30 UTC is 7:30 pm ET (night)");
-ok(C.etHour("2026-11-03T23:30:00Z") === 18 && !C.isNight("2026-11-03T23:30:00Z", C.SETTINGS), "winter time: 23:30 UTC is 6:30 pm ET (day)");
-ok(C.isNight("2026-11-04T00:30:00Z", C.SETTINGS) && C.isNight("2026-11-04T08:59:00Z", C.SETTINGS) && !C.isNight("2026-11-04T09:30:00Z", C.SETTINGS) && !C.isNight("2026-11-03T23:59:00Z", C.SETTINGS), "winter time: 7:30 pm and 3:59 am ET are night, 4:30 am and 6:59 pm are day");
-ok(C.isNight("2026-07-01T23:30:00Z", C.SETTINGS) && C.isNight("2026-07-01T07:59:00Z", C.SETTINGS) && !C.isNight("2026-07-01T08:30:00Z", C.SETTINGS) && !C.isNight("2026-07-01T22:59:00Z", C.SETTINGS), "summer time: 7:30 pm and 3:59 am ET are night, 4:30 am and 6:59 pm are day");
-ok(C.isNight("2026-11-04T00:07:00Z", C.SETTINGS) && C.isNight("2026-07-02T00:07:00Z", C.SETTINGS), "the night checks' start (00:07 UTC) falls inside the window, winter and summer");
+// Fixed windows, whatever capacity.json says: one that crosses midnight and one that doesn't, winter and summer time.
+for (const [a, b, name] of [[19, 4, "7 pm to 4 am"], [2, 10, "2 am to 10 am"]]) for (const day of ["2026-12-15", "2026-07-02"]) {
+  const w = { nightStartHourET: a, nightEndHourET: b }, got = [et(day, a, -1), et(day, a), et(day, b, -1), et(day, b)].map((t) => C.isNight(t, w));
+  ok(got.join() === "false,true,true,false", `${name} ET, ${day}: the opening minute is night, the closing one is day`, got.join());
+}
+ok(C.isNight("2026-12-15T07:00:00Z", { nightStartHourET: 2, nightEndHourET: 10 }) && !C.isNight("2026-12-15T06:59:00Z", { nightStartHourET: 2, nightEndHourET: 10 }) && C.isNight("2026-07-02T06:00:00Z", { nightStartHourET: 2, nightEndHourET: 10 }), "2:00 am ET is 07:00 UTC in winter and 06:00 UTC in summer");
 // Waves.
 const [a1, a2] = C.waveParts(20, 2);
 ok(a1.length === 10 && a2.length === 10 && a1.concat(a2).join() === Array.from({ length: 20 }, (_, i) => i).join(), "20 parts in two waves of 10, every part once");
