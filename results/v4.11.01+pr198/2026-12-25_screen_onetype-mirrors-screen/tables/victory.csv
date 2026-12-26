@@ -1,0 +1,9 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+lm-7,200,ended_earlier:176 S:4 level:17 N:3,0,0,0,1,16,24,10,40,78,77,1,1,22,16,ended_earlier:176 N:4 level:17 S:3,3,35,clock_win:7,180,178,90,89,179,1168.5,1552.5
+la-7,200,ended_earlier:77 level:99 N:11 S:13,2,8,5,0,123,125,7,13,215,214,1,1,113,118,ended_earlier:77 level:99 S:11 N:13,48,103,clock_win:14 lost:8 finished:2,139,207,44,129,173,1183,1977.5
+hr-7,200,N:3 level:144 ended_earlier:52 S:1,0,0,0,0,15,5,75,145,720,720,0,0,5,15,S:3 level:144 ended_earlier:52 N:1,0,20,clock_win:4,54,50,29,23,52,1200,2000
+lr-7,200,ended_earlier:88 level:112,,,0,0,2,0,255,322,558,558,0,0,0,2,ended_earlier:88 level:112,0,0,,94,82,52,36,88,1101,1926
+hm-7,200,level:197 N:1 ended_earlier:1 S:1,0,2,2,5,112,121,0,0,497,492,0,1,115,106,level:197 S:1 ended_earlier:1 N:1,3,5,lost:2,143,129,77,59,136,1200,1860
+ha-7,200,level:193 ended_earlier:4 N:2 S:1,0,3,5,9,124,137,5,25,492,479,0,0,118,113,level:193 ended_earlier:4 S:2 N:1,5,8,lost:3,115,143,46,83,129,1200,1846
+lc-13,200,ended_earlier:162 level:34 S:2 N:2,1,1,0,2,12,14,36,26,166,162,0,0,9,10,ended_earlier:162 level:34 N:2 S:2,1,17,finished:1 clock_win:2 lost:1,188,138,110,53,163,1980,2025.5
+hc-13,200,level:139 ended_earlier:59 N:1 S:1,0,2,13,30,109,156,8,17,264,237,7,9,116,68,level:139 ended_earlier:59 S:1 N:1,3,5,lost:2,307,51,251,-72,179,2000,3094

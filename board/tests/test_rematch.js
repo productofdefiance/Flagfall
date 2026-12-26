@@ -165,7 +165,7 @@ const click = (page, sel) => page.evaluate((s) => { const b = document.querySele
     const W = { counts: {} }; let keeper = null; for (const u of before.lineups.N) { if (u.fk) keeper = u.card; else W.counts[u.card] = (W.counts[u.card] || 0) + 1; }
     ok(lu.view === "lineup" && lu.side === "S", "Same lineups No + Same sides No: the human picks for South");
     ok(lu.pick.keeper === keeper && JSON.stringify(Object.entries(lu.pick.counts).filter(([, v]) => v).sort()) === JSON.stringify(Object.entries(W.counts).sort()), "Lineup screen starts from the lineup just played");
-    ok(lu.reset === "Reset", "Lineup footer: Reset in place of Back");
+    ok(lu.reset === "Clear", "Lineup footer: Clear (Reset before Brief 064-2) in place of Back");
     await click(page, '[data-act="lineup-reset"]');
     const rs1 = await page.evaluate(() => { const G = window.GGShots, p = G.App.picks[G.App.lineupSide]; return { sum: Object.values(p.counts).reduce((a, b) => a + b, 0), keeper: p.keeper, dis: document.querySelector('[data-act="lineup-next"]').getAttribute("aria-disabled") === "true" /* Brief 030: greyed, and a tap says why */ }; });
     ok(rs1.sum === 0 && rs1.keeper === keeper && rs1.dis, "Reset: every count 0, Flagkeeper kept, go greyed (no foot unit)");

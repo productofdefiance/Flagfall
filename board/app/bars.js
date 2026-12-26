@@ -5,7 +5,7 @@
   const { E, D, V, $, esc, UI, say, sideName, fmt, EPS, LIGHT, ic, toast, formatOf, App, iconKey, iconInline,
     tokenInline, teamColor } = GGApp;   // core.js
   const { isBot, brainOf, deployTeam } = GGApp;   // matches.js
-  const { selOptions, spearStopper, isReachShot, targetsFor, enemyTapped, previewRoute } = GGApp;   // field.js
+  const { selOptions, spearStopper, isReachShot, targetsFor, enemyTapped, cantAttackNext, previewRoute } = GGApp;   // field.js
   const { spKey, spChoices, spPick, attackSheet } = GGApp;   // ride.js
   const { wide } = GGApp;   // sheets.js
   const { undoWhy, canUndo } = GGApp;   // overlay.js
@@ -148,6 +148,8 @@
     const pct = max ? Math.max(0, Math.min(100, (100 * hp) / max)) : 0;
     return `<div style="display:flex;align-items:center;gap:7px" role="img" aria-label="HP ${fmt(hp)} of ${fmt(max)}"><div class="hpbar" style="width:${w || 70}px"><i style="width:${pct.toFixed(0)}%;background:${teamColor(team)}"></i></div><span class="num" style="font:600 13px/1 var(--num)">${fmt(hp)}/${fmt(max)}</span></div>`;
   }
+  /** What the bar says of a tapped enemy, whose next turn is shown (Brief 066: it may be a reload turn). */
+  const nextWords = (st, u) => (cantAttackNext(st, u) ? "Can't attack next turn" : "Next turn");
   function renderUnitbar() {
     const st = App.st, ui = App.ui, el = $("unitbar");
     el.className = "";
@@ -197,7 +199,7 @@
       </div>
       <div class="ub-right">
         <div style="display:flex;align-items:center;gap:10px">
-          ${enemy ? `<span class="ub-stat muted">Next turn</span>` : `<span class="ub-stat" role="img" aria-label="At ${sel.hex}">${ic("hex", 14, "var(--muted)")}${sel.hex}</span>`}
+          ${enemy ? `<span class="ub-stat muted${cantAttackNext(st, sel) ? " two" : ""}">${nextWords(st, sel)}</span>` : `<span class="ub-stat" role="img" aria-label="At ${sel.hex}">${ic("hex", 14, "var(--muted)")}${sel.hex}</span>`}
           <span class="ub-stat" role="img" aria-label="Can move ${mv} hex${mv === 1 ? "" : "es"}">→ ${mv}</span></div>
         ${stamSquares(sel, now, cost)}
       </div>
@@ -241,7 +243,7 @@
     let side;
     if (note) side = null;
     else if (rt) side = `<span class="rfrom">${sel.hex}</span>${ic("arrow", 13)}<span class="rto">${ui.ghost}</span>`;
-    else side = `${enemy ? `<span class="muted">Next turn</span>` : `<span role="img" aria-label="At ${sel.hex}" style="display:inline-flex;align-items:center;gap:4px">${ic("hex", 14, "var(--muted)")}${sel.hex}</span>`}
+    else side = `${enemy ? `<span class="muted">${nextWords(st, sel)}</span>` : `<span role="img" aria-label="At ${sel.hex}" style="display:inline-flex;align-items:center;gap:4px">${ic("hex", 14, "var(--muted)")}${sel.hex}</span>`}
         <span role="img" aria-label="Can move ${mv} hex${mv === 1 ? "" : "es"}">→ ${mv}</span>`;
     const pct = s.maxHp ? Math.max(0, Math.min(100, (100 * s.hp) / s.maxHp)) : 0;
     el.innerHTML = `<button type="button" class="ub-handle" data-act="key-open" aria-controls="fieldkey" aria-label="Show the key"><span></span></button>

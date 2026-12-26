@@ -1,0 +1,116 @@
+{
+ "id": "2026-12-25_screen_onetype-mirrors-screen",
+ "kind": "screen",
+ "version": "v4.11.01+pr198",
+ "build": null,
+ "commit": "08079d546399c8a87c296aa144db8a6b479fb39d",
+ "brief": null,
+ "question": "The Editor's one-type series (Games 18 to 25, Bot and evidence): does Brain 17 play each unit type in a one-type mirror the way it played against the Editor? Brain 17 against itself on v3.15, one-type squads on both sides: the six foot types at 7v7 (7 of one type) and the two Cavalry types at 13v13 (6 riders and a Heavy Anti-Cavalry keeper), 200 games each, each side and each move order equally. Readings: how games end and the turn-limit share by type, first-mover share, specials warmed, fired and lapsed by type, braces and braces with no threat, attacks per game. A screen: no pass mark; gaps under about 4 points are noise (F23).",
+ "tags": [
+  "one-type",
+  "brain17",
+  "v3.15",
+  "analysis"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-25T21:49:40.000Z",
+ "finished": "2026-12-25T22:17:59.830Z",
+ "games": 1600,
+ "seed_from": "tests/rng.js lab:onetype-mirrors-screen:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "lm-7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "lineup_a": "LM LM LM LM LM LM LM",
+    "lineup_b": "LM LM LM LM LM LM LM",
+    "games": 200
+   },
+   {
+    "name": "la-7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "lineup_a": "LA LA LA LA LA LA LA",
+    "lineup_b": "LA LA LA LA LA LA LA",
+    "games": 200
+   },
+   {
+    "name": "hr-7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "lineup_a": "HR HR HR HR HR HR HR",
+    "lineup_b": "HR HR HR HR HR HR HR",
+    "games": 200
+   },
+   {
+    "name": "lr-7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "lineup_a": "LR LR LR LR LR LR LR",
+    "lineup_b": "LR LR LR LR LR LR LR",
+    "games": 200
+   },
+   {
+    "name": "hm-7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "lineup_a": "HM HM HM HM HM HM HM",
+    "lineup_b": "HM HM HM HM HM HM HM",
+    "games": 200
+   },
+   {
+    "name": "ha-7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "lineup_a": "HA HA HA HA HA HA HA",
+    "lineup_b": "HA HA HA HA HA HA HA",
+    "games": 200
+   },
+   {
+    "name": "lc-13",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s13",
+    "lineup_a": "HA LC LC LC LC LC LC",
+    "lineup_b": "HA LC LC LC LC LC LC",
+    "games": 200
+   },
+   {
+    "name": "hc-13",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "s13",
+    "lineup_a": "HA HC HC HC HC HC HC",
+    "lineup_b": "HA HC HC HC HC HC HC",
+    "games": 200
+   }
+  ],
+  "measures": [
+   "specials",
+   "play",
+   "evade"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "8 matchups, 1600 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 31.3% of games."
+}

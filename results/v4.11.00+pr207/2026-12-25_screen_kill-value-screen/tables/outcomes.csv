@@ -1,0 +1,13 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+unit8-5v5,brain17:unit=8,brain17,v3.15,blitz5,mixed,400,131,224,9,18,18,0,0,342,0,13,27,18,45,0,14.57,355,0.3014,0.3725,0.025
+unit10-5v5,brain17:unit=10,brain17,v3.15,blitz5,mixed,400,137,229,3,11,20,0,0,352,1,13,14,20,34,1,13.84,366,0.2678,0.375,0.025
+unit12-5v5,brain17:unit=12,brain17,v3.15,blitz5,mixed,400,128,225,10,14,23,0,0,338,0,15,24,23,47,0,14.33,353,0.289,0.3738,0.025
+unit8-7v7,brain17:unit=8,brain17,v3.15,std7,mixed,400,189,179,12,7,13,0,0,351,0,17,19,13,32,0,16.98,368,0.4837,0.5188,0.025
+unit10-7v7,brain17:unit=10,brain17,v3.15,std7,mixed,400,181,187,9,19,4,0,0,356,1,11,28,4,32,1,16.38,368,0.5652,0.48,0.025
+unit12-7v7,brain17:unit=12,brain17,v3.15,std7,mixed,400,158,211,11,9,11,0,0,359,0,10,20,11,31,0,16.09,369,0.4661,0.4363,0.025
+unit8-9v9,brain17:unit=8,brain17,v3.15,s9,default,400,209,159,15,15,2,0,0,358,0,10,30,2,32,0,17.75,368,0.4674,0.5625,0.025
+unit10-9v9,brain17:unit=10,brain17,v3.15,s9,default,400,189,176,10,14,11,0,0,356,0,9,24,11,35,0,17.82,365,0.389,0.5112,0.025
+unit12-9v9,brain17:unit=12,brain17,v3.15,s9,default,400,184,188,9,12,7,0,0,360,0,12,21,7,28,0,17.95,372,0.4167,0.4913,0.025
+unit8-13v13,brain17:unit=8,brain17,v3.15,s13,default,400,182,198,8,4,8,0,0,367,4,9,12,8,20,4,18.42,380,0.4395,0.485,0.025
+unit10-13v13,brain17:unit=10,brain17,v3.15,s13,default,400,165,222,4,5,4,0,0,377,1,9,9,4,13,1,17.66,387,0.3928,0.4275,0.025
+unit12-13v13,brain17:unit=12,brain17,v3.15,s13,default,400,159,231,6,3,1,0,0,385,0,5,9,1,10,0,16.78,390,0.3897,0.4138,0.025

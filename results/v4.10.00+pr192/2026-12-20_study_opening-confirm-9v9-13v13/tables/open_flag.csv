@@ -1,0 +1,8 @@
+matchup,games,of_a_turns,of_a_fell,of_a_lone,of_a_lone_fell,of_b_turns,of_b_fell,of_b_lone,of_b_lone_fell
+tf0-tsp100-9v9,1000,2,1,1,0,4,1,4,1
+tfm50-tsp50-13v13,1000,3,1,3,1,2,1,2,1
+tfm50-tsp100-13v13,1000,3,2,2,1,0,0,0,0
+tfm25-tsp50-13v13,1000,3,1,1,0,7,3,7,3
+tfm25-tsp100-13v13,1000,0,0,0,0,2,1,0,0
+tf0-tsp50-13v13,1000,0,0,0,0,3,1,1,0
+tf0-tsp100-13v13,1000,2,2,2,2,3,1,3,1

@@ -1,0 +1,8 @@
+matchup,games,late_behind_turns,late_behind_press,late_ahead_turns,late_ahead_press,lead_at_3,lead_at_3_end,trail_attackers_at_3
+tf0-tsp100-9v9,1000,199,21,195,45,ended_earlier:881 N:51 level:32 S:36,won_tiebreak:45 lost:34 won_decisive:7 draw:1,121
+tfm50-tsp50-13v13,1000,171,25,166,68,S:23 ended_earlier:912 level:40 N:25,won_tiebreak:26 won_decisive:9 lost:13,49
+tfm50-tsp100-13v13,1000,141,21,144,72,ended_earlier:920 N:20 level:38 S:22,lost:16 won_tiebreak:16 won_decisive:10,53
+tfm25-tsp50-13v13,1000,133,11,130,46,ended_earlier:931 S:24 level:29 N:16,lost:8 won_tiebreak:26 won_decisive:6,38
+tfm25-tsp100-13v13,1000,100,10,100,41,ended_earlier:944 N:13 level:25 S:18,won_tiebreak:18 won_decisive:7 lost:6,34
+tf0-tsp50-13v13,1000,98,5,95,41,ended_earlier:950 level:22 N:13 S:15,won_tiebreak:15 lost:8 won_decisive:5,35
+tf0-tsp100-13v13,1000,114,14,111,54,level:32 ended_earlier:940 S:17 N:11,won_tiebreak:14 won_decisive:8 lost:6,29

@@ -108,13 +108,13 @@ const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelect
   await click(page, '[data-act="setup-next"]'); await page.waitForTimeout(60);
   let lu = await page.evaluate(() => ({ view: window.GGShots.App.view, title: document.querySelector("#view-lineup h2").textContent, note: document.querySelector("#view-lineup .note").textContent,
     locked: [...document.querySelectorAll("#view-lineup .urow.locked .un-name")].map((e) => e.textContent.trim()), bad: [...document.querySelectorAll("#view-lineup .urow.bad .un-name")].map((e) => e.textContent.trim()),
-    btn: document.querySelector('[data-act="lineup-next"]').getAttribute("aria-disabled"), pickBot: document.querySelector('[data-act="botpick-open"]') && document.querySelector('[data-act="botpick-open"]').textContent.trim(),
+    btn: document.querySelector('[data-act="lineup-next"]').getAttribute("aria-disabled"), pickBot: document.querySelector('.bp-blk[data-act="botpick-open"]') && document.querySelector('.bp-blk[data-act="botpick-open"]').getAttribute("aria-label").replace(/,.*/, ""),
     nums: [...document.querySelectorAll("#view-lineup .urow")].map((r) => r.querySelectorAll(".un").length), ikey: document.querySelector("#view-lineup .ikey").textContent, noUnits: !/Units/.test(document.querySelector("#view-lineup .wrap").textContent.replace(/Unit cap/g, "")) }));
   ok(lu.view === "lineup" && lu.title === "Your lineup", "Lineup: YOUR LINEUP");
   ok(lu.note === "North · Squad rule: Light only. Kept from your last 5v5 game.", "the note: " + lu.note);
   ok(lu.locked.join(",") === "Heavy Ranged,Heavy Anti-Cavalry" && lu.bad.join(",") === "Heavy Melee", `Heavy rows locked; the kept Heavy Melee is kept, marked, not removed (${lu.locked} / ${lu.bad})`);
   ok(lu.btn === "true", "a kept lineup the rule now forbids: Start match greyed");
-  ok(lu.pickBot === "Pick South lineup", "Pick South lineup below the rows");
+  ok(lu.pickBot === "South lineup", "the South lineup box (it opens Pick South lineup) below the rows");   // Brief 064-2
   ok(lu.ikey.replace(/\s+/g, "") === "HPStrengthRangeReachMove" && lu.noUnits, "the icon key; no Units heading");
   await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(40);
   ok((await pill()) === "Heavy Melee is not allowed under Light only. Remove it to start.", "tapping the greyed button names the unit and the rule");
@@ -137,11 +137,12 @@ const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelect
   await click(page, '[data-act="botpick-open"]'); await page.waitForTimeout(30);
   let bl = await page.evaluate(() => ({ title: document.querySelector("#view-lineup h2").textContent, note: document.querySelector("#view-lineup .note").textContent, back: document.querySelector("#view-lineup .backbar button").getAttribute("aria-label"), btn: document.querySelector('[data-act="lineup-next"]').textContent }));
   ok(bl.title === "South lineup" && bl.note === "South · Squad rule: Light only. For this game only." && bl.back === "Back to Your lineup" && bl.btn === "Done", "the bot lineup: SOUTH LINEUP, its note, back arrow and Done");
-  await click(page, '[data-act="lineup-reset"]');
+  // Brief 064-2: Reset on the bot's screen goes back to the bot's own squad, so the counts are emptied by hand here
+  await page.evaluate(() => { const G = window.GGShots; for (const c in G.App.botEdit.counts) G.App.botEdit.counts[c] = 0; G.show("lineup"); });
   for (const c of ["LR", "LR", "LR", "LA", "LM"]) await click(page, `[data-act="pick-plus"][data-card="${c}"]`);
   await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(30);
-  bl = await page.evaluate(() => ({ title: document.querySelector("#view-lineup h2").textContent, blk: document.querySelector(".bp-blk") && document.querySelector(".bp-blk").textContent.replace(/\s+/g, " ") }));
-  ok(bl.title === "Your lineup" && /South lineup: picked by you/.test(bl.blk || "") && /5 of 5 UC · Light only/.test(bl.blk || "") && /Edit/.test(bl.blk) && /Clear/.test(bl.blk), "Done: back to Your lineup; the picked block " + bl.blk);
+  bl = await page.evaluate(() => ({ title: document.querySelector("#view-lineup h2").textContent, blk: document.querySelector(".bp-blk") && document.querySelector(".bp-blk").textContent.replace(/\s+/g, " "), edit: !!document.querySelector('.bp-blk[data-act="botpick-edit"]') }));
+  ok(bl.title === "Your lineup" && /South lineup/.test(bl.blk || "") && /5 of 5 UC · Light only/.test(bl.blk || "") && /Reset/.test(bl.blk) && bl.edit, "Done: back to Your lineup; the picked block " + bl.blk);
   // Start short: two taps within 4 s
   await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(30);
   await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(150);

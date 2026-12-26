@@ -2,12 +2,18 @@
 
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
+- 2026-12-25 · nightly · v4.11.02 · [2026-12-25_nightly_health](v4.11.02/2026-12-25_nightly_health/SUMMARY.md): passed: all 24 night checks
+- 2026-12-25 · screen · v4.11.01+pr198 · [2026-12-25_screen_onetype-mirrors-screen](v4.11.01+pr198/2026-12-25_screen_onetype-mirrors-screen/SUMMARY.md): 8 matchups, 1600 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 31.3% of games.
+- 2026-12-25 · same · v4.11.02 · [2026-12-25_same-v4.11.02](v4.10.00/2026-12-20_release_release-v4-10-00/SUMMARY.md): same games as v4.10.00 (same game key)
+- 2026-12-25 · same · v4.11.01 · [2026-12-25_same-v4.11.01](v4.10.00/2026-12-20_release_release-v4-10-00/SUMMARY.md): same games as v4.10.00 (same game key)
+- 2026-12-25 · screen · v4.11.00+pr207 · [2026-12-25_screen_kill-value-screen](v4.11.00+pr207/2026-12-25_screen_kill-value-screen/SUMMARY.md): 12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 37.3% (unit8-5v5) to 56.3% (unit8-9v9).
 - 2026-12-24 · nightly · v4.11.00 · [2026-12-24_nightly_health](v4.11.00/2026-12-24_nightly_health/SUMMARY.md): passed: all 24 night checks
 - 2026-12-23 · nightly · v4.11.00 · [2026-12-23_nightly_health-2](v4.11.00/2026-12-23_nightly_health-2/SUMMARY.md): passed: all 24 night checks
 - 2026-12-23 · nightly · v4.11.00 · [2026-12-23_nightly_health](v4.11.00/2026-12-23_nightly_health/SUMMARY.md): passed: all 24 night checks
 - 2026-12-21 · nightly · v4.11.00 · [2026-12-21_nightly_health](v4.11.00/2026-12-21_nightly_health/SUMMARY.md): passed: all 24 night checks
 - 2026-12-21 · same · v4.11.00 · [2026-12-21_same-v4.11.00](v4.10.00/2026-12-20_release_release-v4-10-00/SUMMARY.md): same games as v4.10.00 (same game key)
 - 2026-12-21 · same · v4.10.01 · [2026-12-21_same-v4.10.01](v4.10.00/2026-12-20_release_release-v4-10-00/SUMMARY.md): same games as v4.10.00 (same game key)
+- 2026-12-20 · study · v4.10.00+pr192 · brief none · [2026-12-20_study_opening-confirm-9v9-13v13](v4.10.00+pr192/2026-12-20_study_opening-confirm-9v9-13v13/SUMMARY.md): 7 matchups, 7000 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 4.6% of games.
 - 2026-12-20 · nightly · v4.10.00 · [2026-12-20_nightly_health](v4.10.00/2026-12-20_nightly_health/SUMMARY.md): passed: all 24 night checks
 - 2026-12-20 · release · v4.10.00 · [2026-12-20_release_release-v4-10-00](v4.10.00/2026-12-20_release_release-v4-10-00/SUMMARY.md): 5v5: mirror, 9.9% ended on the turn limit, A/B 471–481; 7v7: mirror, 10.3% ended on the turn limit, A/B 476–501; 9v9: mirror, 7.5% ended on the turn limit, A/B 505–479; 13v13: mirror, 4.1% ended on the turn limit, A/B 497–494.
 - 2026-12-19 · study · v4.09.00+060 · brief 060 · [2026-12-19_study_weave-h2h-confirm](v4.09.00+060/2026-12-19_study_weave-h2h-confirm/SUMMARY.md): base-h2h-9: brain17 took 54.9% of games against brain16 (decisive 521–424, tiebreak 24–23, draws 8); bg25-h2h-9: brain17:breakGuess=2.5 took 60.2% of games against brain16 (decisive 567–364, tiebreak 31–31, draws 7); base-h2h-13: brain17 took 50.4% of games against brain16 (decisive 482–470, tiebreak 19–22, draws 7); bg25-h2h-13: brain17:breakGuess=2.5 took 45.1% of games against brain16 (decisive 433–522, tiebreak 12–20, draws 13).
