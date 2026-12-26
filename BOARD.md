@@ -1,18 +1,16 @@
-STATUS · updated 26 Dec 2026, 8:05 am ET
+STATUS · updated 26 Dec 2026, 8:22 am ET
 
-NEEDS YOU · 3
-  1. Hands-on check, then merge 065-4 Scorecard · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/222
-  2. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1
-  3. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/main/flags/065-2.md#:~:text=F065%2D2%2D1
+NEEDS YOU · 1
+  1. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17
-  Building: 065-4 → none · no version; 068 → YY · would be v4.13.00 if merged next
+  Building: 065-3 → none · no version; 068 → YY · would be v4.13.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 18 jobs waiting, oldest 231 min · lab using 10 of 20
+  Queue: 36 jobs waiting, oldest 248 min · lab using 15 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
@@ -31,7 +29,6 @@ TRENDS (latest release run: stalls, fairness, bot speed)
 
 FLAGS (open, newest first)
   ! F070-2-1 · ASK · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue…
-  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72…
     F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
@@ -39,16 +36,16 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    065-4 Scorecard · PR #222 · Ready · checks pass · reviewed: merge
+    065-3 Trades · PR #224 · Draft · checks running · not reviewed
     068 Heavy skewer · PR #219 · Draft · checks pass · not reviewed
   Ready to start
-    065-3 Trades
+    none
   Waiting
     067 Brain 18 ← 068, 069
   Merged (last 3)
+    065-4 Scorecard · 26 Dec
     070-2 Lab queue · 26 Dec
     070 Night and publish · 26 Dec
-    065-2 Match moments · 26 Dec
 
 CHATS
   Open
