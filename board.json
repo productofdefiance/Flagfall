@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T04:40:51.016Z",
- "board": "STATUS · updated 25 Dec 2026, 11:40 pm ET\n\nNEEDS YOU · 6\n  1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/\n  2. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4\n  3. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3\n  4. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2\n  5. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1\n  6. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick…\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.11.02 · Build 55 · Rules v3.15 · Brain 17\n  Building: 055 → YY · would be v4.12.00 if merged next; 065 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (25 Dec, 9:37 pm ET)\n  Queue: 11 jobs waiting, oldest 0 min\n  screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec\n  screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec\n  same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  nightly v4.11.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 25 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n  ! F065-4 · ASK · 25 Dec · luck can't be in the exam. It flags dice…\n  ! F065-3 · ASK · 25 Dec · missed_kill can't see a fair swap. 104…\n  ! F065-2 · ASK · 25 Dec · wounded_reach calls a hex safe without its…\n  ! F065-1 · ASK · 25 Dec · warm_reach is too noisy to read. 1,330…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    055 Cavalry lab · PR #202 · Draft · checks running · not reviewed\n    065 Match moments · PR #208 · Ready · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    066 Reload dot · v4.11.02 · 25 Dec\n    064-2 Mirror bot lineup · v4.11.01 · 25 Dec\n    063 File versions · 21 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec stale?\n    FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec stale?\n    FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?\n    FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF Main v4.11.00 - Open items · the work list, one item at a time: open pull requests, stale chats, flags · opened 25 Dec\n  Closed (last 5)\n(cut to fit: the rest is on the status page)\n",
+ "updated": "2026-12-26T04:43:03.673Z",
+ "board": "STATUS · updated 25 Dec 2026, 11:43 pm ET\n\nNEEDS YOU · 6\n  1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/\n  2. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4\n  3. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3\n  4. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2\n  5. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1\n  6. 1 chat looks stale · FF Main v4.09.00 (opened 19 Dec). Your move: say “end” in…\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.11.02 · Build 55 · Rules v3.15 · Brain 17\n  Building: 055 → YY · would be v4.12.00 if merged next; 065 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (25 Dec, 9:37 pm ET)\n  Queue: 3 jobs waiting, oldest 2 min\n  screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec\n  screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec\n  same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  nightly v4.11.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 25 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n  ! F065-4 · ASK · 25 Dec · luck can't be in the exam. It flags dice…\n  ! F065-3 · ASK · 25 Dec · missed_kill can't see a fair swap. 104…\n  ! F065-2 · ASK · 25 Dec · wounded_reach calls a hex safe without its…\n  ! F065-1 · ASK · 25 Dec · warm_reach is too noisy to read. 1,330…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    055 Cavalry lab · PR #202 · Draft · checks running · not reviewed\n    065 Match moments · PR #208 · Ready · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    none\n  Merged (last 3)\n    066 Reload dot · v4.11.02 · 25 Dec\n    064-2 Mirror bot lineup · v4.11.01 · 25 Dec\n    063 File versions · 21 Dec\n\nCHATS\n  Open\n    FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec stale?\n    FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF Main v4.11.00 - Open items · the work list, one item at a time: open pull requests, stale chats, flags · opened 25 Dec\n  Closed (last 5)\n    FF Games v4.10.00 - One-type series · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n    FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…\n(cut to fit: the rest is on the status page)\n",
  "sections": [
   {
    "title": "NEEDS YOU · 6",
@@ -31,7 +31,7 @@
      "mark": "ask"
     },
     {
-     "text": "6. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick…",
+     "text": "6. 1 chat looks stale · FF Main v4.09.00 (opened 19 Dec). Your move: say “end” in…",
      "indent": 1,
      "mark": "ask"
     },
@@ -66,7 +66,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 11 jobs waiting, oldest 0 min",
+     "text": "Queue: 3 jobs waiting, oldest 2 min",
      "indent": 1,
      "mark": null
     },
@@ -246,16 +246,6 @@
      "mark": null
     },
     {
-     "text": "FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec stale?",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?",
-     "indent": 2,
-     "mark": null
-    },
-    {
      "text": "FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec",
      "indent": 2,
      "mark": null
@@ -276,6 +266,16 @@
      "mark": null
     },
     {
+     "text": "FF Games v4.10.00 - One-type series · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…",
+     "indent": 2,
+     "mark": null
+    },
+    {
+     "text": "FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "FF UI v4.11.00 - v4.11.02 - Reload badge · closed 25 Dec · reload dot approved (Approved UI v16); brief 066 written, built and merged as…",
      "indent": 2,
      "mark": null
@@ -287,16 +287,6 @@
     },
     {
      "text": "FF Levy v4.11.00 · closed 25 Dec · squad rules designed with the Editor (directions, nothing locked); next a UI…",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "FF Main v4.06.01 - v4.09.00 · closed 19 Dec · 051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13…",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "FF Cavalry v4.04.01 · closed 18 Dec · Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy…",
      "indent": 2,
      "mark": null
     }
@@ -345,7 +335,7 @@
   }
  },
  "schema": 2,
- "updatedText": "25 Dec 2026, 11:40 pm ET",
+ "updatedText": "25 Dec 2026, 11:43 pm ET",
  "main": {
   "game": "v4.11.02",
   "build": 55,
@@ -359,10 +349,10 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 11 jobs waiting, oldest 0 min",
+  "text": "Queue: 3 jobs waiting, oldest 2 min",
   "mark": null,
-  "jobsWaiting": 11,
-  "oldestWaitMin": 0,
+  "jobsWaiting": 3,
+  "oldestWaitMin": 2,
   "labUsing": 0
  },
  "nightly": {
@@ -561,18 +551,6 @@
     "stale": true
    },
    {
-    "name": "FF UI v4.10.00 - Quick features",
-    "subject": "small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question",
-    "opened": "20 Dec",
-    "stale": true
-   },
-   {
-    "name": "FF Games v4.10.00 - One-type series",
-    "subject": "game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad",
-    "opened": "20 Dec",
-    "stale": true
-   },
-   {
     "name": "FF Main v4.11.00 -",
     "subject": "full status check and the agenda for the next few days",
     "opened": "24 Dec",
@@ -593,6 +571,16 @@
   ],
   "closed": [
    {
+    "name": "FF Games v4.10.00 - One-type series",
+    "closed": "26 Dec",
+    "outcome": "one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot and evidence; tuning candidates T1-T6; lab…"
+   },
+   {
+    "name": "FF Main v4.10.00 - v4.11.02",
+    "closed": "25 Dec",
+    "outcome": "briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the squad rules redesign handed to chat FF…"
+   },
+   {
     "name": "FF UI v4.11.00 - v4.11.02 - Reload badge",
     "closed": "25 Dec",
     "outcome": "reload dot approved (Approved UI v16); brief 066 written, built and merged as v4.11.02"
@@ -606,16 +594,6 @@
     "name": "FF Levy v4.11.00",
     "closed": "25 Dec",
     "outcome": "squad rules designed with the Editor (directions, nothing locked); next a UI chat draws the menu, pre-match setup…"
-   },
-   {
-    "name": "FF Main v4.06.01 - v4.09.00",
-    "closed": "19 Dec",
-    "outcome": "051, 054, 058, 059 reviewed and merged (Brain 16 default); 9v9 and 13v13 opening grid run (#179); look-ahead brain on…"
-   },
-   {
-    "name": "FF Cavalry v4.04.01",
-    "closed": "18 Dec",
-    "outcome": "Anti-Cavalry kept; candidate set agreed (riders 1.5 UC, Javelin x1.5, Heavy Cavalry HP, Charge ride); brief 055 written"
    }
   ],
   "closedLimit": 5
@@ -22152,8 +22130,8 @@
    {
     "kind": "stale",
     "pill": "Stale?",
-    "title": "3 chats look stale",
-    "body": "FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick features (opened 20 Dec) and FF Games v4.10.00 - One-type series (opened 20 Dec). Your move: say “end” in each, or carry on there.",
+    "title": "1 chat looks stale",
+    "body": "FF Main v4.09.00 (opened 19 Dec). Your move: say “end” in it, or carry on there.",
     "action": {
      "text": "See chats",
      "href": "#chats"

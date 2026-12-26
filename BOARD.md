@@ -1,4 +1,4 @@
-STATUS · updated 25 Dec 2026, 11:40 pm ET
+STATUS · updated 25 Dec 2026, 11:43 pm ET
 
 NEEDS YOU · 6
   1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/
@@ -6,7 +6,7 @@ NEEDS YOU · 6
   3. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3
   4. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2
   5. F065-1 · 25 Dec · warm_reach is too noisy to read. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D1
-  6. 3 chats look stale · FF Main v4.09.00 (opened 19 Dec), FF UI v4.10.00 - Quick…
+  6. 1 chat looks stale · FF Main v4.09.00 (opened 19 Dec). Your move: say “end” in…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -15,7 +15,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 11 jobs waiting, oldest 0 min
+  Queue: 3 jobs waiting, oldest 2 min
   screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec
   screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec
   same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
@@ -55,10 +55,10 @@ BUILDS
 CHATS
   Open
     FF Main v4.09.00 - · #184 check, F059 rulings, 060 and 061 reviews, 055 paste-in, opening grid confirm · opened 19 Dec stale?
-    FF UI v4.10.00 - Quick features · small screen features in batches (rematch in game menu, Match on Lineup); brief 063 question · opened 20 Dec stale?
-    FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?
     FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec
     FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec
     FF Main v4.11.00 - Open items · the work list, one item at a time: open pull requests, stale chats, flags · opened 25 Dec
   Closed (last 5)
+    FF Games v4.10.00 - One-type series · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…
+    FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…
 (cut to fit: the rest is on the status page)
