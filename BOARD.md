@@ -1,4 +1,4 @@
-STATUS · updated 25 Dec 2026, 6:54 pm ET
+STATUS · updated 25 Dec 2026, 9:37 pm ET
 
 NEEDS YOU · 7
   1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/
@@ -16,11 +16,10 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (24 Dec, 8:45 pm ET)
-  Queue: 8 jobs waiting, oldest 253 min · lab using 6 of 20
+  Queue: clear
   screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec
   same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
   same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
-  nightly v4.11.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 24 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under
@@ -42,7 +41,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    055 Cavalry lab · PR #202 · needs sync · checks pass · not reviewed
+    055 Cavalry lab · PR #202 · needs sync · no checks yet · not reviewed
     065 Match moments · PR #208 · Ready · checks pass · not reviewed
   Ready to start
     none
@@ -60,4 +59,5 @@ CHATS
     FF Games v4.10.00 - One-type series · game analysis: one game per unit type, the Editor and the bot each fielding a one-type squad · opened 20 Dec stale?
     FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec
     FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec
+    FF Main v4.11.00 - Open items · the work list, one item at a time: open pull requests, stale chats, flags · opened 25 Dec
 (cut to fit: the rest is on the status page)
