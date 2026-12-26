@@ -92,4 +92,6 @@ Extend, never rename:
 `INDEX.md` and `index.csv` are rebuilt from every run folder's `run.json` (and `nightly.csv`) each time the lab files a run: newest date first, then the run that finished last. Two results pull requests can then never leave a conflict that stays: when one falls behind `main`, the `results refresh` workflow (hourly, and on pushes to `main`) merges `main` into it and rebuilds both files (`node sims/lab/index.js --rebuild`). Don't edit either file by hand.
 
 ## The Editor's own games (Brief 016)
-`node sims/lab/record.js data/human_records/*.json --out <file.csv>` runs copied match records through the same measures as lab games (see `data/human_records/README.md`).
+`node sims/lab/record.js <record.json> [more.json ...] --out <file.csv>` runs copied match records (Matches → **Copy match record for Claude**) through the same measures as lab games: one row per match, the same columns, stall columns included. A record whose moves don't replay to the result it saved is skipped and named, never guessed. `sims/moments/` reads one match closely (Brief 065).
+
+Human match records are private (Brief 065): keep them, and the csv made from them, outside this repository.
