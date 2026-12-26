@@ -223,7 +223,7 @@
   const balancedCounts = WT.balancedCounts;
   /** Lineup in the engine's form: FK first, then each card; repeats get a number (HM, HM2). */
   const toLineup = WT.toLineup;
-  const beingsOf = (rs, pick) => (noKeeper(rs) || !pick.keeper ? 0 : rs.cards[pick.keeper] ? rs.cards[pick.keeper].beings : 1) + Object.keys(pick.counts).reduce((s, c) => s + (pick.counts[c] || 0) * (rs.cards[c] ? rs.cards[c].beings : 1), 0);
+  const beingsOf = (rs, pick) => (noKeeper(rs) || !pick.keeper ? 0 : rs.cards[pick.keeper] ? E.ucOf(rs, rs.cards[pick.keeper]) : 1) + Object.keys(pick.counts).reduce((s, c) => s + (pick.counts[c] || 0) * (rs.cards[c] ? E.ucOf(rs, rs.cards[c]) : 1), 0);   // Brief 055: UC through ucOf
 
   // ---------- App state ----------
   const App = {

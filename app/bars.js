@@ -86,7 +86,7 @@
     if (!App.ui.menu || App.view !== "play" || !st || !m) { el.hidden = true; dim.hidden = true; return; }
     const fm = formatOf(m.opts.format), bots = ["N", "S"].filter(isBot);
     const nm = (t) => (isBot(t) ? "Bot" : st.names[t]);
-    const preset = (D.PRESETS || []).some((p) => p.id === m.rs.id) || m.rs.id === D.DEFAULT_RULESET.id;
+    const preset = (D.PRESETS || []).concat(D.CANDIDATES || []).some((p) => p.id === m.rs.id) || m.rs.id === D.DEFAULT_RULESET.id;
     const rsName = preset ? m.rs.id : m.rs.name;
     const brainNames = [...new Set(bots.map((t) => shortBrain(brainOf(t))))];
     const botPart = bots.length ? ` · ${bots.length > 1 ? "Bots" : "Bot"}: ${esc(brainNames.join(" vs "))}` : "";

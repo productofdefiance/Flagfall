@@ -348,7 +348,7 @@
     ].filter((s) => s.items.length);
   }
   /** "Ranged · Heavy · 1 UC" */
-  const cardTypeLine = (c) => `${typeOf(c)} · ${classOf(c)} · ${fmt(c.beings || 1)} UC`;
+  const cardTypeLine = (c, rs) => `${typeOf(c)} · ${classOf(c)} · ${fmt(E.ucOf(rs, c))} UC`;   // Brief 055: riderUC (rs optional: without it, the card's own count)
   /** The Lineup row's numbers: "HP 20 · Str 10 · Range 1 · Move 3" (Anti-Cavalry: "Reach 2"). */
   const lineupStats = (c) => { const r = rangeStat(c); return `HP ${fmt(c.hp)} · Str ${fmt(c.str)} · ${r.label} ${fmt(r.val)} · Move ${fmt(c.cap)}`; };
 

@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.12.00 | v3.16 | brain17 | v16 | 56 |
 | v4.11.02 | v3.15 | brain17 | v16 | 55 |
 | v4.11.01 | v3.15 | brain17 | v15 | 54 |
 | v4.11.00 | v3.15 | brain17 | v15 | 53 |
@@ -57,6 +58,16 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.12.00 · Build 56 — Brief 055 · Cavalry lab (2026-12-26)
+
+**What the Editor will notice**
+- **New rule set v3.16, the new-game default.** Riders count **1.5 UC** each (was 2), so a squad fits more of them: the default 9v9 squad gains a Light Melee and the 13v13 squad a second Heavy Ranged. **Heavy Cavalry has 28 HP** (was 25), so two Bullseyes no longer remove a full-health one. **Charge rides further and cheaper:** up to 4 hexes in a straight line at half a move's Stamina and Command a hex, its bonus counting up to 3 of them (the top multiplier stays ×2.25). The Javelin is unchanged (twice a normal hit). v3.15 and older play exactly as before.
+- **Half UC on screen:** a rider's card shows "1.5 UC", the Lineup counter reads e.g. "8.5/9" with half a pip filled, and a squad may stand half a UC under its cap.
+- **No more needless short-squad warning.** When a squad is under its cap but no unit the squad rule allows still fits (an odd number of riders, half a UC short), Start match (or Done, or Next) starts on the first tap. A squad with room for another unit still warns, on every rule set.
+- The Charge ability line on v3.16 names the ride's cost and the 3 hexes counted.
+- The computer opponent reads riders at 1.5 UC when it picks a squad and values a kill, and reads a warmed Charge's longer reach (its own and the enemy's).
+- The lab's five trial rule sets (v3.15-055A to D) are off the Rules lists; their watch links and saved matches still open and replay. The lab gains a damage-by-unit-type measure (`card_damage`).
 
 ## v4.11.02 · Build 55 — Brief 066 · Reload dot (2026-12-26)
 
