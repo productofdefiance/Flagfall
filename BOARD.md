@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 3:33 am ET
+STATUS · updated 26 Dec 2026, 3:37 am ET
 
 NEEDS YOU · 3
   1. F070-2 · 26 Dec · The 2 free machines are counted per lab run, not across them. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 23 jobs waiting, oldest 21 min
+  Queue: 18 jobs waiting, oldest 24 min
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
   screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec
