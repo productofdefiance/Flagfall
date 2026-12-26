@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 4:54 am ET
+STATUS · updated 26 Dec 2026, 4:55 am ET
 
 NEEDS YOU · 5
   1. Hands-on check, then merge 065-2 Match moments · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/216
@@ -14,7 +14,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 17 jobs waiting, oldest 40 min · lab using 5 of 20
+  Queue: 17 jobs waiting, oldest 41 min · lab using 5 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
   screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec
