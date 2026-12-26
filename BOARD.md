@@ -1,8 +1,8 @@
-STATUS · updated 26 Dec 2026, 4:13 am ET
+STATUS · updated 26 Dec 2026, 4:54 am ET
 
 NEEDS YOU · 5
-  1. Review 065-2 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/216/
-  2. Review 070 Night and publish · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/218/
+  1. Hands-on check, then merge 065-2 Match moments · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/216
+  2. Hands-on check, then merge 070 Night and publish · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/218
   3. F070-2 · 26 Dec · The 2 free machines are counted per lab run, not across… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2
   4. F070-1 · 26 Dec · A merge can still push a waiting night out of the lab's… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D1
   5. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1
@@ -14,7 +14,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 3 jobs waiting, oldest 0 min · lab using 1 of 20
+  Queue: 17 jobs waiting, oldest 40 min · lab using 5 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
   screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec
@@ -41,9 +41,9 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    065-2 Match moments · PR #216 · Ready · checks pass · not reviewed
-    068 Heavy skewer · PR #219 · Draft · checks running · not reviewed
-    070 Night and publish · PR #218 · Ready · checks pass · not reviewed
+    065-2 Match moments · PR #216 · Ready · checks pass · reviewed: merge
+    068 Heavy skewer · PR #219 · Draft · checks pass · not reviewed
+    070 Night and publish · PR #218 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
