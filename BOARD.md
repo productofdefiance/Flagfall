@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 11:36 am ET
+STATUS · updated 26 Dec 2026, 12:09 pm ET
 
 NEEDS YOU · 2
   1. Hands-on check, then merge 068 Heavy skewer · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/219
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 6 jobs waiting, oldest 8 min
+  Queue: clear
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
@@ -36,7 +36,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    068 Heavy skewer · PR #219 · Draft · checks running · reviewed: merge
+    068 Heavy skewer · PR #219 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
