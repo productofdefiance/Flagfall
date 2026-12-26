@@ -1,0 +1,103 @@
+{
+  "id": "skewer-v317-read",
+  "kind": "screen",
+  "brief": "068",
+  "question": "Brief 068's bot minimum: does the unchanged Brain 17 fire Skewer now that the enemy next to it takes 1.5 times a normal hit (v3.17)? Default mirrors, 400 games a line, all four formats, v3.16 and v3.17 on the same deals. Pass: 50 or more Skewers fired over the four v3.17 lines (F40's bar), each worth at least 1.5 normal hits (sp_skewer_dmg / sp_skewer_normal). A shortfall doesn't block the merge: F40 then stays open for brief 067.",
+  "tags": [
+    "brief068",
+    "skewer",
+    "brain17",
+    "v3.17",
+    "screen"
+  ],
+  "flags": [
+    "F40"
+  ],
+  "measures": [
+    "specials",
+    "warmups",
+    "play"
+  ],
+  "matchups": [
+    {
+      "name": "v316-5v5",
+      "a": "brain17",
+      "b": "brain17",
+      "rules": "v3.16",
+      "format": "blitz5",
+      "mix": "mixed",
+      "games": 400,
+      "seed_as": "skewer-5v5"
+    },
+    {
+      "name": "v317-5v5",
+      "a": "brain17",
+      "b": "brain17",
+      "rules": "v3.17",
+      "format": "blitz5",
+      "mix": "mixed",
+      "games": 400,
+      "seed_as": "skewer-5v5"
+    },
+    {
+      "name": "v316-7v7",
+      "a": "brain17",
+      "b": "brain17",
+      "rules": "v3.16",
+      "format": "std7",
+      "mix": "mixed",
+      "games": 400,
+      "seed_as": "skewer-7v7"
+    },
+    {
+      "name": "v317-7v7",
+      "a": "brain17",
+      "b": "brain17",
+      "rules": "v3.17",
+      "format": "std7",
+      "mix": "mixed",
+      "games": 400,
+      "seed_as": "skewer-7v7"
+    },
+    {
+      "name": "v316-9v9",
+      "a": "brain17",
+      "b": "brain17",
+      "rules": "v3.16",
+      "format": "s9",
+      "mix": "default",
+      "games": 400,
+      "seed_as": "skewer-9v9"
+    },
+    {
+      "name": "v317-9v9",
+      "a": "brain17",
+      "b": "brain17",
+      "rules": "v3.17",
+      "format": "s9",
+      "mix": "default",
+      "games": 400,
+      "seed_as": "skewer-9v9"
+    },
+    {
+      "name": "v316-13v13",
+      "a": "brain17",
+      "b": "brain17",
+      "rules": "v3.16",
+      "format": "s13",
+      "mix": "default",
+      "games": 400,
+      "seed_as": "skewer-13v13"
+    },
+    {
+      "name": "v317-13v13",
+      "a": "brain17",
+      "b": "brain17",
+      "rules": "v3.17",
+      "format": "s13",
+      "mix": "default",
+      "games": 400,
+      "seed_as": "skewer-13v13"
+    }
+  ]
+}

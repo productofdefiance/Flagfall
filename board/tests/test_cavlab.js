@@ -58,7 +58,7 @@ ok(CANDIDATES.every((c) => W.rulesById(c.id) === c), "a watch link and a lab ord
   ok(CC.specials.javelin.mult === 1.5 && CC.cards.HC.hp === 28 && CCp.cards.HC.hp === 30 && CCp.specials.javelin.mult === 1.5, "C: B + Heavy Cavalry 28 HP; C+: 30 HP");
   ok(CD.cards.HC.hp === 28 && CD.game.chargeRideCost === 0.5 && CD.game.chargeMaxHexes === 4 && CD.game.chargeCountHexes === 3, "D: C + Charge's ride (0.5 a hex, 4 hexes, the bonus counts 3)");
   ok(V315.game.riderUC === undefined && V315.game.chargeRideCost === undefined && V315.game.chargeCountHexes === undefined && V315.game.chargeMaxHexes === 3 && V315.specials.javelin.mult === 2 && V315.cards.HC.hp === 25, "v3.15 itself keeps every value (version 0)");
-  ok(PRESETS.filter((p) => p.id !== "v3.16").every((p) => p.game.riderUC === undefined && p.game.chargeRideCost === undefined && p.game.chargeCountHexes === undefined), "no preset but v3.16 sets a new setting, so every older preset plays as before");
+  ok(PRESETS.slice(0, PRESETS.indexOf(V316)).every((p) => p.game.riderUC === undefined && p.game.chargeRideCost === undefined && p.game.chargeCountHexes === undefined), "no preset older than v3.16 sets a new setting, so every older preset plays as before");
 }
 { // Default lineups at 1.5 UC: each gains one foot unit (2).
   ok(JSON.stringify(CA.lineups[9]) === JSON.stringify(["HC", "LC", "HM", "HA", "HR", "LR", "LA", "LM"]), "9v9 default: v3.15's plus one Light Melee");

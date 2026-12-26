@@ -29,12 +29,12 @@ const click = (page, sel) => page.evaluate((s) => { const b = document.querySele
     const ng = [...document.querySelectorAll("#setup-rs option")].map((o) => o.value);
     G.show("rules");
     const ed = [...document.querySelectorAll("#rs-pick option")].map((o) => o.value);
-    return { ng, ed, inApp: Object.keys(A.rulesets).filter((id) => /-055/.test(id)).length, kept: window.GGApp.rsIdOf({ rulesetId: "v3.15-055D" }), v315: window.GGApp.rsIdOf({ rulesetId: "v3.15" }) };
+    return { ng, ed, inApp: Object.keys(A.rulesets).filter((id) => /-055/.test(id)).length, newest: G.D.PRESETS[G.D.PRESETS.length - 1].id, kept: window.GGApp.rsIdOf({ rulesetId: "v3.15-055D" }), v315: window.GGApp.rsIdOf({ rulesetId: "v3.15" }) };
   });
   ok(lists.ng.length > 5 && lists.ng.includes("v3.16") && !lists.ng.some((id) => /-055/.test(id)), `New game's Rule set lists no candidate (${lists.ng.filter((id) => /^v3\.1[56]/.test(id)).join(", ")})`);
   ok(lists.ed.length > 5 && !lists.ed.some((id) => /-055/.test(id)), "the rule-set editor's list has no candidate");
   ok(lists.inApp === 5, "the board still knows all five candidates by id (old matches and links open)");
-  ok(lists.kept === "v3.16" && lists.v315 === "v3.15", `a set-up kept from a game on candidate D plays the newest preset (${lists.kept}); one on v3.15 stays (${lists.v315})`);
+  ok(lists.kept === lists.newest && lists.v315 === "v3.15", `a set-up kept from a game on candidate D plays the newest preset (${lists.kept}); one on v3.15 stays (${lists.v315})`);
 
   // ---- The short-squad warning, 13v13 on v3.16 ----
   const lineup = async (counts) => {
