@@ -3,15 +3,21 @@
 // A bank item is { id, check, version, step, subject, units, text, record (compact) }. The brain plays the item's whole
 // side-turn from its start, on each of the dice seeds below, and the same check looks at what it did:
 //   failed       it raises a moment for the same unit
+//   traded       warm_reach only: it raises one, but the unit dealt damage that turn (Brief 065-3)
 //   passed       it raises none, and the situation came up
 //   not reached  the situation never came up (never a pass)
 "use strict";
 const fs = require("fs"), path = require("path");
-const Core = require("./core.js"), { byId, context } = require("./checks.js");
+const Core = require("./core.js"), { byId, context } = require("./checks.js"), { dealtIn } = require("./trades.js");
 const SEEDS = ["EXAM-0001", "EXAM-0002", "EXAM-0003", "EXAM-0004", "EXAM-0005"];
 const NOTE = "This reports and never gates: a flagged moment isn't always a mistake.";
 
-/** One item, one brain: [ "passed" | "failed" | "not reached" ] in the seeds' order. */
+/** What the check says of `subject` in one side-turn just played. */
+function verdict(check, ctx, turn, subject) {
+  if (check.find(ctx).some((x) => x.subject === subject)) return check.id === "warm_reach" && dealtIn(ctx.m, turn, subject) ? "traded" : "failed";
+  return check.arose(ctx, turn, subject) ? "passed" : "not reached";
+}
+/** One item, one brain: [ "passed" | "failed" | "traded" | "not reached" ] in the seeds' order. */
 function sit(item, spec) {
   const check = byId(item.check);
   if (!check.arose) throw new Error(`${item.id}: ${item.check} is about dice, not a decision, so there is nothing to examine`);
@@ -20,7 +26,7 @@ function sit(item, spec) {
   const start = Core.turnStart(m, item.step);
   for (const seed of SEEDS) {
     const p = Core.playOn(m, start, { dice: "fresh", seed, brains: spec, turns: 1 }), turn = p.turns.find((t) => t.start === start), ctx = context(p, [turn]);
-    out.push(check.find(ctx).some((x) => x.subject === item.subject) ? "failed" : check.arose(ctx, turn, item.subject) ? "passed" : "not reached");
+    out.push(verdict(check, ctx, turn, item.subject));
     if (!p.drawsUsed) { while (out.length < SEEDS.length) out.push(out[0]); break; }   // no dice rolled: every seed plays the same
   }
   return out;
@@ -31,7 +37,7 @@ function readBank(dir) {
   if (!items.length) throw new Error(`${dir} has no items`);
   return items;
 }
-const tally = (list) => ({ passed: list.filter((x) => x === "passed").length, failed: list.filter((x) => x === "failed").length, not_reached: list.filter((x) => x === "not reached").length });
+const tally = (list) => ({ passed: list.filter((x) => x === "passed").length, failed: list.filter((x) => x === "failed").length, traded: list.filter((x) => x === "traded").length, not_reached: list.filter((x) => x === "not reached").length });
 async function exam(items, specs, cores) {
   const res = await require("./pool.js").run(__filename, specs.flatMap((spec) => items.map((item) => ({ item, spec }))), cores);
   const rows = items.map((item, i) => ({ id: item.id, check: item.check, text: item.text, old_check: item.version !== byId(item.check).version, results: specs.map((_, k) => res[k * items.length + i]) }));
@@ -40,8 +46,8 @@ async function exam(items, specs, cores) {
   return { kind: "moments-exam", brains: specs, seeds: SEEDS, rows, by_check: Object.fromEntries([...new Set(rows.map((r) => r.check))].sort().map((c) => [c, { items: rows.filter((r) => r.check === c).length, totals: total(rows.filter((r) => r.check === c)) }])), totals: total(rows), note: NOTE };
 }
 function print(d) {
-  const t = (x) => `${x.passed} / ${x.failed} / ${x.not_reached}`, w = Math.max(...d.brains.map((b) => b.length), 14), pad = (x) => String(x).padEnd(w + 2), out = [];
-  out.push(`${d.rows.length} items, ${d.seeds.length} dice seeds each. Every cell: passed / failed / not reached.`, "");
+  const t = (x) => `${x.passed} / ${x.failed} / ${x.traded} / ${x.not_reached}`, w = Math.max(...d.brains.map((b) => b.length), 20), pad = (x) => String(x).padEnd(w + 2), out = [];
+  out.push(`${d.rows.length} items, ${d.seeds.length} dice seeds each. Every cell: passed / failed / traded / not reached.`, "");
   out.push("check".padEnd(16) + "items  " + d.brains.map(pad).join(""));
   for (const [c, x] of Object.entries(d.by_check)) out.push(c.padEnd(16) + String(x.items).padEnd(7) + x.totals.map((y) => pad(t(y))).join(""));
   out.push("all".padEnd(16) + String(d.rows.length).padEnd(7) + d.totals.map((y) => pad(t(y))).join(""), "", d.note, "", "Item by item");
@@ -53,7 +59,7 @@ function print(d) {
   }
   return out.join("\n");
 }
-module.exports = { SEEDS, sit, exam, print, readBank, job };
+module.exports = { SEEDS, verdict, sit, exam, print, readBank, job };
 
 if (require.main === module) (async () => {
   const args = process.argv.slice(2), opt = {};
