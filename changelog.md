@@ -59,6 +59,20 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 56 — Brief 070-2 · Lab Queue (2026-12-26)
+
+A merge can no longer push a night's tests out of the lab's queue, and lab runs together leave 2 machines free. Nothing in the game changes.
+
+**What the Editor will notice**
+- A build that merges while the night is waiting doesn't cost the night: both run, in order.
+- With two lab runs going at night, a merge still finds a free machine. The later run starts smaller and speeds up after its first part.
+
+**Under the hood**
+- `lab.yml`: `queue: max` on the lab's queue; every run on main now works from main as it is when the run starts.
+- `sims/lab/queue_now.js` works out what is left to play: main's queue, less what open results pull requests have already played. A run with nothing left ends without taking playing machines.
+- `capacity.js`: a night or rush share also leaves out the machines other lab runs use, never going below 2; if that made it smaller, the run plays in two waves and the second chooses its share afresh.
+- `release_files.js`: a failed release run that is both on main and in a results pull request read a moment earlier counts as one attempt.
+
 ## No game version · Build 56 — Brief 070 · Night Publish (2026-12-26)
 
 The night moves to 2 am to 10 am ET and starts the lab every time, and a merged version goes live within minutes. Nothing in the game changes.
