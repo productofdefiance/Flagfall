@@ -1,10 +1,11 @@
-STATUS · updated 26 Dec 2026, 4:02 am ET
+STATUS · updated 26 Dec 2026, 4:09 am ET
 
-NEEDS YOU · 4
+NEEDS YOU · 5
   1. Review 065-2 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/216/
-  2. F070-2 · 26 Dec · The 2 free machines are counted per lab run, not across… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2
-  3. F070-1 · 26 Dec · A merge can still push a waiting night out of the lab's… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D1
-  4. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1
+  2. Review 070 Night and publish · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/218/
+  3. F070-2 · 26 Dec · The 2 free machines are counted per lab run, not across… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2
+  4. F070-1 · 26 Dec · A merge can still push a waiting night out of the lab's… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D1
+  5. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -13,7 +14,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 3 jobs waiting, oldest 6 min
+  Queue: clear
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
   screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec
@@ -41,7 +42,7 @@ FLAGS (open, newest first)
 BUILDS
   Building
     065-2 Match moments · PR #216 · Ready · checks pass · not reviewed
-    070 Night and publish · PR #218 · Draft · checks running · not reviewed
+    070 Night and publish · PR #218 · Ready · checks pass · not reviewed
   Ready to start
     068 Heavy skewer
   Waiting
@@ -61,4 +62,4 @@ CHATS
     FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…
     FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…
     FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…
-    FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…
+(cut to fit: the rest is on the status page)
