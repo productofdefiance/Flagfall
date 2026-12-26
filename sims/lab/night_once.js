@@ -11,32 +11,39 @@
    timed_out, or one of its `full checks` parts ended cancelled or timed out (the 2-hour limit: 15 to 18 Dec). The next
    backup start, or the board's night start, then runs the night checks. readRuns() fetches a run's jobs for that
    (only for a run of the last day that ended failure: the other conclusions already say enough).
-   missed(...) is the status board's side: from 03:00 UTC (MISSED_BY_UTC) with no run tonight, the board says so.
+   missed(...) is the status board's side: nightMissedAfterHours (capacity.json) after the window opened with no run
+   tonight, the board says so.
+   Brief 070: labStarted(...) is the night checks' last question before they start the lab: did an earlier run of
+   tonight start it already? That happens when a run whose tests hit their time limit is followed by a second start.
+   A run a person started by hand always starts the lab.
    CLI (in night-checks.yml):
      node sims/lab/night_once.js --event <event> --run <this run's id>
    writes go=true|false and a one-line why to $GITHUB_OUTPUT and $GITHUB_STEP_SUMMARY. If GitHub's API can't be read,
-   go=true: two night runs are better than none. */
+   go=true: two night runs are better than none.
+     node sims/lab/night_once.js --lab --run <this run's id> --event <event> --actor <who started it>
+   writes lab=true|false the same way; if GitHub's API can't be read, lab=true. */
 "use strict";
 const fs = require("fs");
 const C = require("./capacity.js");
 
-const MISSED_BY_UTC = 3;   // the hour (UTC) after the window opens by which the board expects a night run (Brief 047-2)
+const LAB_JOB = "start the lab";       // night-checks.yml's job name (Brief 070)
+const BOT = "github-actions[bot]";     // the status board starts the night as this; anyone else is a person
 
-/** The start of tonight's window: the latest whole hour at or before `now` whose US Eastern hour is nightStartHourET. */
+/** The start of tonight's window: the latest whole hour at or before `now` at which the night begins (this hour is
+    night, the one before isn't). Not "whose hour is nightStartHourET": on the night the clocks go forward there is no
+    2 am, and that night starts at 3 am (Brief 070). */
 function nightStart(now, S) {
   S = Object.assign({}, C.SETTINGS, S || {});
   const t = new Date(now);
   let h = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), t.getUTCHours());
-  for (let i = 0; i < 26; i++, h -= 3600e3) if (C.etHour(h) === S.nightStartHourET) return new Date(h);
+  for (let i = 0; i < 27; i++, h -= 3600e3) if (C.isNight(h, S) && !C.isNight(h - 3600e3, S)) return new Date(h);
   return null;
 }
 
-/** The first MISSED_BY_UTC:00 UTC after tonight's window opened. */
-function missedDeadline(start) {
-  const s = new Date(start);
-  let d = Date.UTC(s.getUTCFullYear(), s.getUTCMonth(), s.getUTCDate(), MISSED_BY_UTC);
-  if (d <= s.getTime()) d += 864e5;
-  return new Date(d);
+/** When the board starts to warn: nightMissedAfterHours after tonight's window opened. */
+function missedDeadline(start, S) {
+  S = Object.assign({}, C.SETTINGS, S || {});
+  return new Date(new Date(start).getTime() + S.nightMissedAfterHours * 3600e3);
 }
 
 /** Brief 061: true when a run ended before its tests finished: cancelled or timed out as a whole, or (r.jobs, from
@@ -82,16 +89,37 @@ function decide(o, S) {
   return { go: false, why: `Tonight's night checks already ran (run ${r.id}, ${r.event === "workflow_dispatch" ? "by hand" : "scheduled"}, started ${r.created_at}): this start stands down.` };
 }
 
-/** The board's side: true from MISSED_BY_UTC:00 UTC until the next window opens, while no run counts for tonight. */
+/** The board's side: true from nightMissedAfterHours after the window opened until the next window opens, while no run counts for tonight. */
 function missed(runs, now, S) {
   const start = nightStart(now, S);
-  if (!start || new Date(now) < missedDeadline(start)) return false;
+  if (!start || new Date(now) < missedDeadline(start, S)) return false;
   return tonights(runs, now, S).length === 0;
+}
+
+/** Brief 070. o = { event, actor, runId, runs (the night-checks runs, tonight's with their jobs), now } → { lab, why }. */
+function labStarted(o, S) {
+  if (o.event === "workflow_dispatch" && o.actor !== BOT) return { lab: true, why: "Started by hand: the lab starts." };
+  if (!o.runs) return { lab: true, why: "Couldn't read tonight's runs: the lab starts anyway (better twice than never)." };
+  const start = nightStart(o.now, S);
+  const r = o.runs.find((x) => x && Number(x.id) < Number(o.runId) && new Date(x.created_at) >= start &&
+    (x.jobs || []).some((j) => j && j.name === LAB_JOB && j.conclusion === "success"));
+  if (r) return { lab: false, why: `Run ${r.id} already started the lab tonight: not a second time.` };
+  return { lab: true, why: "The night's checks are done: the lab starts." };
 }
 
 function main() {
   const args = process.argv.slice(2), opt = {};
   for (let i = 0; i < args.length; i++) if (args[i].startsWith("--")) opt[args[i].slice(2)] = args[i + 1] && !args[i + 1].startsWith("--") ? args[++i] : "true";
+  if (opt.lab) {
+    const now = opt.now || new Date().toISOString();
+    let d;
+    try { d = labStarted({ event: opt.event, actor: opt.actor, runId: opt.run, runs: readRuns(process.env.GITHUB_REPOSITORY || "productofdefiance/Flagfall", null, now), now }); }
+    catch (e) { d = { lab: true, why: `The question failed (${e.message}): the lab starts anyway.` }; }
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `lab=${d.lab}\n`);
+    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `**The lab:** ${d.why}\n\n`);
+    console.log(`lab=${d.lab}: ${d.why}`);
+    return;
+  }
   let runs = null;
   if (opt.event === "schedule") runs = readRuns(process.env.GITHUB_REPOSITORY || "productofdefiance/Flagfall", null, opt.now);
   const d = decide({ event: opt.event, runId: opt.run, runs, now: opt.now || new Date().toISOString() });
@@ -100,5 +128,5 @@ function main() {
   console.log(`go=${d.go}: ${d.why}`);
 }
 
-module.exports = { MISSED_BY_UTC, nightStart, missedDeadline, unfinished, tonights, readRuns, decide, missed };
+module.exports = { LAB_JOB, BOT, labStarted, nightStart, missedDeadline, unfinished, tonights, readRuns, decide, missed };
 if (require.main === module) main();

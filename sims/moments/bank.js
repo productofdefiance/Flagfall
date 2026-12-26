@@ -25,15 +25,9 @@ const DROPPED = {
   "328600d3:186@85": "the same Bullseye did 15 to a full-strength Heavy Cavalry instead"
 };
 
-/** A certain removal is worth asking about only if its attacker isn't the flag holder (it is often right to stay) and
-    removed nobody itself that turn (one removal swapped for another). Any other is left out before the hand reading. */
-function worthAsking(m, x) {
-  if (!x.certain) return true;
-  const { E } = Core, t = Core.turnAt(m, x.step), by = x.units[0], foes = (st) => E.alive(st).filter((u) => u.team !== x.side).length;
-  if (E.isHolder(m.lite[x.step], E.unitByUid(m.lite[x.step], by))) return false;
-  for (let i = t.start; i < t.end; i++) if (m.actions[i].uid === by && foes(m.lite[i + 1]) < foes(m.lite[i])) return false;
-  return true;
-}
+/** A missed removal is worth asking about only if its attacker wasn't holding its flag (it is often right to stay) and
+    removed nobody else that turn. Any other is left out before the hand reading. */
+const worthAsking = (x) => !(x.swap || x.holder);
 const kindOf = (x) => (x.check === "missed_kill" ? (x.certain ? "certain" : "likely") : x.check);
 /** Plays one computer-only match: its compact record. */
 function job(spec) {
@@ -48,7 +42,7 @@ const specs = () => FORMATS.flatMap((format) => Array.from({ length: MATCHES }, 
 function pick(records) {
   const items = [];
   for (const format of FORMATS) {
-    const pool = records.filter((r) => r.opts.format === format).map((r) => { const m = Core.load(r); return { r, used: 0, list: moments(m).filter((x) => !(x.address in DROPPED) && worthAsking(m, x)) }; }), mine = [];
+    const pool = records.filter((r) => r.opts.format === format).map((r) => { const m = Core.load(r); return { r, used: 0, list: moments(m).filter((x) => !(x.address in DROPPED) && worthAsking(x)) }; }), mine = [];
     const take = (kind, most) => {
       let n = 0;
       for (const p of pool) {   // one a match at a time, so a kind is spread over matches

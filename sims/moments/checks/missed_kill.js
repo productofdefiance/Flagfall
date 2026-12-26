@@ -1,4 +1,4 @@
-// missed_kill (Brief 065): one unit could have removed an enemy this side-turn, and the enemy was alive at its end.
+// missed_kill (Briefs 065 and 065-2): one unit could have removed an enemy this side-turn, and the enemy was alive at its end.
 "use strict";
 const MIN_CHANCE = 0.9;   // a removal at least this likely counts
 const { bestRemoval, strikeHexes, canStrike } = require("../chances.js");
@@ -27,19 +27,26 @@ function chancesIn(ctx, turn, foes) {
   return best;
 }
 
+/** Did `uid` remove an enemy itself in this side-turn? */
+function removedSomeone(ctx, turn, uid) {
+  const { E, m } = ctx, foes = (st) => E.alive(st).filter((u) => u.team !== turn.side).length;
+  for (let i = turn.start; i < turn.end; i++) if (m.actions[i].uid === uid && foes(m.lite[i + 1]) < foes(m.lite[i])) return true;
+  return false;
+}
+
 module.exports = {
-  id: "missed_kill", version: 1,
-  about: "One unit that could still act had a legal move and attack, or a charged special, that removes an enemy with a chance of 90% or more within the Command left, and that enemy was alive when the turn ended.",
+  id: "missed_kill", version: 2,
+  about: "One unit that could still act had a legal move and attack, or a charged special, that removes an enemy with a chance of 90% or more within the Command left, and that enemy was alive when the turn ended. Marked `swap` when the same unit removed another enemy that turn, `holder` when it was holding its flag.",
   find(ctx) {
     const { E, m } = ctx, out = [];
     for (const turn of ctx.turns) {
       if (!turn.ended) continue;
       const end = m.lite[turn.end], foes = E.alive(end).filter((x) => x.team !== turn.side).map((x) => x.uid);
       for (const [id, r] of chancesIn(ctx, turn, foes)) {
-        const st = m.lite[r.step], u = E.unitByUid(st, r.unit), t = E.unitByUid(st, id), certain = r.chance === 1;
+        const st = m.lite[r.step], u = E.unitByUid(st, r.unit), t = E.unitByUid(st, id), certain = r.chance === 1, swap = removedSomeone(ctx, turn, r.unit), holder = E.isHolder(st, u);
         const next = m.turns[turn.index + 1], later = next && next.ended ? E.unitByUid(m.lite[next.end], id).hp > 0 : null;
-        out.push(ctx.moment(this, turn, r.step, id, { units: [u.uid, id], hexes: [u.hex, r.from, t.hex], chance: r.chance, certain, actions: r.actions, command: r.cost + st.rs.game.attackCost, alive_next: later,
-          text: `${u.id} (${u.hex}) could remove ${t.id} (${t.hex}, HP ${E.fmt(E.effHp(st, t))}${E.isHolder(st, t) ? " with its flag" : ""}) ${certain ? "for certain" : `at ${Math.round(r.chance * 100)}%`}${r.special ? ` with ${E.specialName(r.special)}` : ""}${r.from !== u.hex ? ` from ${r.from}` : ""}; it lived` }));
+        out.push(ctx.moment(this, turn, r.step, id, { units: [u.uid, id], hexes: [u.hex, r.from, t.hex], chance: r.chance, certain, swap, holder, actions: r.actions, command: r.cost + st.rs.game.attackCost, alive_next: later,
+          text: `${u.id} (${u.hex}) could remove ${t.id} (${t.hex}, HP ${E.fmt(E.effHp(st, t))}${E.isHolder(st, t) ? " with its flag" : ""}) ${certain ? "for certain" : `at ${Math.round(r.chance * 100)}%`}${r.special ? ` with ${E.specialName(r.special)}` : ""}${r.from !== u.hex ? ` from ${r.from}` : ""}; it lived${swap ? " (swap: the same unit removed another)" : ""}${holder ? " (holder: it was holding its flag)" : ""}` }));
       }
     }
     return out;

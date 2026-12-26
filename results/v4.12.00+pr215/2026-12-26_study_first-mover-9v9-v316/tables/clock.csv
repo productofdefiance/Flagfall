@@ -1,0 +1,10 @@
+matchup,games,late_behind_turns,late_behind_press,late_ahead_turns,late_ahead_press,lead_at_3,lead_at_3_end,trail_attackers_at_3
+v315-default,1000,232,9,228,46,ended_earlier:884 S:46 level:29 N:41,won_tiebreak:58 lost:21 won_decisive:8,85
+v316-lm,1000,207,13,211,56,ended_earlier:880 N:37 S:52 level:31,won_tiebreak:49 lost:32 won_decisive:7 draw:1,114
+v316-hm,1000,224,27,216,67,N:32 ended_earlier:885 S:38 level:45,lost:17 won_tiebreak:41 won_decisive:12,72
+v316-ha,1000,247,12,254,66,ended_earlier:852 S:62 N:44 level:42,won_decisive:9 won_tiebreak:60 lost:37,155
+v316-hr,1000,164,12,160,41,ended_earlier:912 S:33 N:40 level:15,won_tiebreak:37 won_decisive:8 lost:28,102
+v316-lr,1000,149,11,150,47,ended_earlier:906 S:42 N:34 level:18,won_tiebreak:33 won_decisive:6 lost:37,127
+v316-la,1000,247,15,239,64,ended_earlier:873 level:29 S:43 N:55,won_tiebreak:54 lost:36 won_decisive:8,118
+v316-lm-hp25,1000,208,8,209,18,ended_earlier:903 S:40 level:19 N:38,won_tiebreak:61 lost:11 won_decisive:5 draw:1,68
+v316-lm-oldcharge,1000,191,13,195,52,ended_earlier:891 level:24 S:41 N:44,won_tiebreak:44 lost:34 won_decisive:7,109

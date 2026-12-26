@@ -1,0 +1,5 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+5v5,20,2,S:1 N:1,4,19,3,N:2 S:1
+7v7,20,0,,,,3,S:3
+9v9,20,2,N:2,4,16,3,S:3
+13v13,20,3,N:1 S:2,9.5,13,1,N:1

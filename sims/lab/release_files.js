@@ -283,6 +283,14 @@ function pending(root, refs, main) {
   }
   return out;
 }
+/** The open results pull requests' heads, fetched to refs/labpending/<number>. Returns every such ref in this clone: one
+    fetched earlier in the same run stays, though it may have merged since (Brief 070-2). Throws if GitHub can't say. */
+function fetchPending(root) {
+  const labs = JSON.parse(cp.execFileSync("gh", ["pr", "list", "--repo", process.env.GITHUB_REPOSITORY, "--state", "open", "--limit", "100", "--json", "number,headRefName"], { encoding: "utf8" })).filter((x) => /^lab\//.test(x.headRefName));
+  if (labs.length) git(root, ["fetch", "-q", "--filter=blob:none", "origin", ...labs.map((x) => `+refs/pull/${x.number}/head:refs/labpending/${x.number}`)]);
+  return pendingRefs(root);
+}
+const pendingRefs = (root) => git(root, ["for-each-ref", "--format=%(refname)", "refs/labpending/"]).split("\n").filter(Boolean);
 /** main's backlog: versions since the baseline with neither a filed release run nor a same line, oldest first.
     `waiting`: what open results pull requests already carry (pending()). Returns { same: [{ version, sha, to }],
     play: { version, build, date, sha, key, attempt } | null, more: bool, broken: [{ version, failed }] }.
@@ -291,7 +299,8 @@ function backlog(root, results, ref, waiting) {
   const SV = require(path.resolve(root, "tools", "stamp-version.js"));
   const c = SV.countAt(root, ref || "HEAD");
   const f = filed(root, results);
-  if (waiting) { f.runs.push(...waiting.runs); for (const v of waiting.same) f.same.add(v); }
+  // Brief 070-2: one already on main (its pull request merged a moment ago) is one attempt, not two.
+  if (waiting) { f.runs.push(...waiting.runs.filter((w) => !f.runs.some((r) => r.path === w.path))); for (const v of waiting.same) f.same.add(v); }
   const versions = [], seenV = new Set();
   for (const h of c.history) {
     if (!h.brief || h.bump === "none" || seenV.has(h.game)) continue;
@@ -316,7 +325,7 @@ function backlog(root, results, ref, waiting) {
   return { same, play, more, broken };
 }
 
-module.exports = { GAME, SCREEN, SCREEN_DIR, isScreen, KEYED, MAX_ATTEMPTS, classify, docsOnly, gameKey, keyedIds, keyedDiff, decidePr, backlog, filed, pending,
+module.exports = { GAME, SCREEN, SCREEN_DIR, isScreen, KEYED, MAX_ATTEMPTS, classify, docsOnly, gameKey, keyedIds, keyedDiff, decidePr, backlog, filed, pending, fetchPending,
   checksVerdict, commentLines, postedRuns, latestRelease, planKeys, matrixChecks, hashRowProblems, expectedChecks, completeChecks, NO_RESULT };
 
 /** The lab's plan step: what this run plays, written to $GITHUB_OUTPUT.
@@ -369,12 +378,13 @@ if (require.main === module) {
     // main: release runs already waiting in open results pull requests count as filed (review F1).
     let waiting = null;
     if (!pr) {
-      try {
-        const labs = JSON.parse(cp.execFileSync("gh", ["pr", "list", "--repo", process.env.GITHUB_REPOSITORY, "--state", "open", "--limit", "100", "--json", "number,headRefName"], { encoding: "utf8" })).filter((x) => /^lab\//.test(x.headRefName));
-        if (labs.length) git(root, ["fetch", "-q", "--filter=blob:none", "origin", ...labs.map((x) => `+refs/pull/${x.number}/head:refs/labpending/${x.number}`)]);
-        waiting = pending(root, labs.map((x) => `refs/labpending/${x.number}`), "origin/main");
-        if (labs.length) console.log(`Waiting in open results pull requests: ${waiting.runs.map((r) => r.version).concat(waiting.same).join(", ") || "no release runs"}`);
-      } catch (e) { console.log(`Could not read the open results pull requests (${e.message.split("\n")[0]}); planning from main alone.`); }
+      let refs = [];
+      try { refs = fetchPending(root); } catch (e) {
+        refs = pendingRefs(root);
+        console.log(`Could not read the open results pull requests (${e.message.split("\n")[0]}); planning from main${refs.length ? " and the ones read a moment ago" : " alone"}.`);
+      }
+      waiting = pending(root, refs, "origin/main");
+      if (refs.length) console.log(`Waiting in open results pull requests: ${waiting.runs.map((r) => r.version).concat(waiting.same).join(", ") || "no release runs"}`);
     }
     const p = plan(root, path.join(root, "results"), pr, waiting);
     const out = { release: String(p.release), why: p.why, key: p.key, sha: p.sha, same: JSON.stringify(p.same), more: String(p.more),
