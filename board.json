@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T08:49:09.944Z",
- "board": "STATUS · updated 26 Dec 2026, 3:49 am ET\n\nNEEDS YOU · 4\n  1. Review 065-2 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/216/\n  2. F070-2 · 26 Dec · The 2 free machines are counted per lab run, not across… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2\n  3. F070-1 · 26 Dec · A merge can still push a waiting night out of the lab's… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D1\n  4. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17\n  Building: 065-2 → none · no version; 070 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (25 Dec, 9:37 pm ET)\n  Queue: 3 jobs waiting, oldest 19 min\n  release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec\n  study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec\n  screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec\n  screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec\n  screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec\n  same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  nightly v4.11.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 25 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n  ! F070-2 · ASK · 26 Dec · The 2 free machines are counted per lab run…\n  ! F070-1 · ASK · 26 Dec · A merge can still push a waiting night out…\n  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    065-2 Match moments · PR #216 · Ready · checks pass · not reviewed\n    070 Night and publish · PR #218 · Draft · checks running · not reviewed\n  Ready to start\n    068 Heavy skewer\n  Waiting\n    067 Brain 18 ← 068, 069\n  Merged (last 3)\n    065 Match moments · 26 Dec\n    055 Cavalry lab · v4.12.00 · 26 Dec\n    066 Reload dot · v4.11.02 · 25 Dec\n\nCHATS\n  Open\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF Main v4.11.02 - Open items · work through open pull requests, flags and build order (#202 first, then #208) · opened 26 Dec\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n  Closed (last 5)\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n    FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…\n    FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…\n",
+ "updated": "2026-12-26T08:56:49.168Z",
+ "board": "STATUS · updated 26 Dec 2026, 3:56 am ET\n\nNEEDS YOU · 4\n  1. Review 065-2 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/216/\n  2. F070-2 · 26 Dec · The 2 free machines are counted per lab run, not across… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2\n  3. F070-1 · 26 Dec · A merge can still push a waiting night out of the lab's… · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D1\n  4. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17\n  Building: 065-2 → none · no version; 070 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (25 Dec, 9:37 pm ET)\n  Queue: 5 jobs waiting, oldest 0 min\n  release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec\n  study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec\n  screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec\n  screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec\n  screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec\n  same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  nightly v4.11.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 25 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.12.00: stalls 9.2% In zone · fairness 34.9% Below · bot speed 0.67 s Under\n  7v7 v4.12.00: stalls 10.3% In zone · fairness 47.8% In zone · bot speed 1.3 s Under\n  9v9 v4.12.00: stalls 7.6% In zone · fairness 34.4% Below · bot speed 3.2 s Under\n  13v13 v4.12.00: stalls 4.6% In zone · fairness 50.0% In zone · bot speed 7.2 s Under\n\nFLAGS (open, newest first)\n  ! F070-2 · ASK · 26 Dec · The 2 free machines are counted per lab run…\n  ! F070-1 · ASK · 26 Dec · A merge can still push a waiting night out…\n  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot…\n\nBUILDS\n  Building\n    065-2 Match moments · PR #216 · Ready · checks pass · not reviewed\n    070 Night and publish · PR #218 · Draft · checks running · not reviewed\n  Ready to start\n    068 Heavy skewer\n  Waiting\n    067 Brain 18 ← 068, 069\n  Merged (last 3)\n    065 Match moments · 26 Dec\n    055 Cavalry lab · v4.12.00 · 26 Dec\n    066 Reload dot · v4.11.02 · 25 Dec\n\nCHATS\n  Open\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF Main v4.11.02 - Open items · work through open pull requests, flags and build order (#202 first, then #208) · opened 26 Dec\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n  Closed (last 5)\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n    FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…\n    FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 4",
@@ -56,7 +56,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 3 jobs waiting, oldest 19 min",
+     "text": "Queue: 5 jobs waiting, oldest 0 min",
      "indent": 1,
      "mark": null
     },
@@ -106,22 +106,22 @@
    "title": "TRENDS (latest release run: stalls, fairness, bot speed)",
    "lines": [
     {
-     "text": "5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under",
+     "text": "5v5 v4.12.00: stalls 9.2% In zone · fairness 34.9% Below · bot speed 0.67 s Under",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under",
+     "text": "7v7 v4.12.00: stalls 10.3% In zone · fairness 47.8% In zone · bot speed 1.3 s Under",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under",
+     "text": "9v9 v4.12.00: stalls 7.6% In zone · fairness 34.4% Below · bot speed 3.2 s Under",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under",
+     "text": "13v13 v4.12.00: stalls 4.6% In zone · fairness 50.0% In zone · bot speed 7.2 s Under",
      "indent": 1,
      "mark": null
     }
@@ -325,7 +325,7 @@
   }
  },
  "schema": 2,
- "updatedText": "26 Dec 2026, 3:49 am ET",
+ "updatedText": "26 Dec 2026, 3:56 am ET",
  "main": {
   "game": "v4.12.00",
   "build": 56,
@@ -339,10 +339,10 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 3 jobs waiting, oldest 19 min",
-  "mark": "running",
-  "jobsWaiting": 3,
-  "oldestWaitMin": 19,
+  "text": "Queue: 5 jobs waiting, oldest 0 min",
+  "mark": null,
+  "jobsWaiting": 5,
+  "oldestWaitMin": 0,
   "labUsing": 0
  },
  "nightly": {
@@ -18945,6 +18945,707 @@
       }
      }
     }
+   },
+   {
+    "version": "v4.12.00",
+    "id": "2026-12-26_release_release-v4-12-00",
+    "path": "v4.12.00/2026-12-26_release_release-v4-12-00",
+    "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v4.12.00/2026-12-26_release_release-v4-12-00",
+    "rules": "v3.16",
+    "brain": "Brain 17",
+    "same": null,
+    "formats": {
+     "5v5": {
+      "games": 1000,
+      "ko": 0.908,
+      "tiebreak": 0.06,
+      "draw": 0.032,
+      "holder_ko": 0.867,
+      "pull_ko": 0,
+      "tko": 0.041,
+      "turn_limit": 0.092,
+      "pull": 0.001,
+      "avg_turn": 13.95,
+      "avg_turn_sd": 6.32,
+      "decisive": 908,
+      "first_mover": 0.3491,
+      "first_contact": 2.03,
+      "first_contact_sd": 0.23,
+      "first_contact_n": 1000,
+      "pos_median": 220,
+      "pos_p95": 1685,
+      "pos_median_se": 5.1,
+      "pos_p95_se": 13.15,
+      "pos_worst": 3191,
+      "ms_median": 10.15,
+      "ms_p95": 162.44,
+      "ms_worst": 672,
+      "holder_left": 0.6475,
+      "holder_lost_after": 0.4,
+      "holder_fell_off": 0,
+      "turn_cap": 25
+     },
+     "7v7": {
+      "games": 1000,
+      "ko": 0.897,
+      "tiebreak": 0.073,
+      "draw": 0.03,
+      "holder_ko": 0.86,
+      "pull_ko": 0.003,
+      "tko": 0.034,
+      "turn_limit": 0.103,
+      "pull": 0.005,
+      "avg_turn": 17.23,
+      "avg_turn_sd": 8.5,
+      "decisive": 897,
+      "first_mover": 0.4783,
+      "first_contact": 2.12,
+      "first_contact_sd": 0.35,
+      "first_contact_n": 1000,
+      "pos_median": 273,
+      "pos_p95": 2714,
+      "pos_median_se": 8.02,
+      "pos_p95_se": 17.09,
+      "pos_worst": 6305,
+      "ms_median": 16.35,
+      "ms_p95": 403.45,
+      "ms_worst": 1294,
+      "holder_left": 0.7175,
+      "holder_lost_after": 0.35122,
+      "holder_fell_off": 0.002091,
+      "turn_cap": 35
+     },
+     "9v9": {
+      "games": 1000,
+      "ko": 0.924,
+      "tiebreak": 0.063,
+      "draw": 0.013,
+      "holder_ko": 0.906,
+      "pull_ko": 0.001,
+      "tko": 0.017,
+      "turn_limit": 0.076,
+      "pull": 0.001,
+      "avg_turn": 17.23,
+      "avg_turn_sd": 8.38,
+      "decisive": 924,
+      "first_mover": 0.3442,
+      "first_contact": 2.08,
+      "first_contact_sd": 0.27,
+      "first_contact_n": 1000,
+      "pos_median": 421,
+      "pos_p95": 4186,
+      "pos_median_se": 13.11,
+      "pos_p95_se": 30.75,
+      "pos_worst": 8821,
+      "ms_median": 32.7,
+      "ms_p95": 918.89,
+      "ms_worst": 3249,
+      "holder_left": 0.535,
+      "holder_lost_after": 0.241121,
+      "holder_fell_off": 0.000935,
+      "turn_cap": 40
+     },
+     "13v13": {
+      "games": 1000,
+      "ko": 0.954,
+      "tiebreak": 0.042,
+      "draw": 0.004,
+      "holder_ko": 0.941,
+      "pull_ko": 0.002,
+      "tko": 0.011,
+      "turn_limit": 0.046,
+      "pull": 0.003,
+      "avg_turn": 17.87,
+      "avg_turn_sd": 9.05,
+      "decisive": 954,
+      "first_mover": 0.5,
+      "first_contact": 2.2,
+      "first_contact_sd": 0.4,
+      "first_contact_n": 1000,
+      "pos_median": 1002,
+      "pos_p95": 6455,
+      "pos_median_se": 49.48,
+      "pos_p95_se": 43.88,
+      "pos_worst": 11553,
+      "ms_median": 109.99,
+      "ms_p95": 2282.26,
+      "ms_worst": 7226,
+      "holder_left": 0.6185,
+      "holder_lost_after": 0.362975,
+      "holder_fell_off": 0.001617,
+      "turn_cap": 50
+     }
+    },
+    "build": 56,
+    "date": "2026-12-26",
+    "brief": "055",
+    "name": "Cavalry lab",
+    "change": {
+     "rules": "v3.16",
+     "brain": null
+    },
+    "j": {
+     "5v5": {
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null,
+      "first_contact": null,
+      "pos_median": null,
+      "pos_p95": null
+     },
+     "7v7": {
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null,
+      "first_contact": null,
+      "pos_median": null,
+      "pos_p95": null
+     },
+     "9v9": {
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null,
+      "first_contact": null,
+      "pos_median": null,
+      "pos_p95": null
+     },
+     "13v13": {
+      "ko": null,
+      "tiebreak": null,
+      "draw": null,
+      "holder_ko": null,
+      "pull_ko": null,
+      "tko": null,
+      "turn_limit": null,
+      "pull": null,
+      "avg_turn": null,
+      "first_mover": null,
+      "first_contact": null,
+      "pos_median": null,
+      "pos_p95": null
+     }
+    },
+    "step": {
+     "5v5": {
+      "ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.007,
+       "z": 0.53,
+       "real": false,
+       "single": true
+      },
+      "tiebreak": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.009,
+       "z": 0.88,
+       "real": false,
+       "single": true
+      },
+      "draw": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.016,
+       "z": -1.83,
+       "real": false,
+       "single": true
+      },
+      "holder_ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.005,
+       "z": 0.33,
+       "real": false,
+       "single": true
+      },
+      "pull_ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0,
+       "z": 0,
+       "real": false,
+       "single": true
+      },
+      "tko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.002,
+       "z": 0.23,
+       "real": false,
+       "single": true
+      },
+      "turn_limit": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.007,
+       "z": -0.53,
+       "real": false,
+       "single": true
+      },
+      "pull": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.001,
+       "z": 1,
+       "real": false,
+       "single": true
+      },
+      "avg_turn": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.26,
+       "z": -0.91,
+       "real": false,
+       "single": true
+      },
+      "first_mover": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.0094,
+       "z": -0.42,
+       "real": false,
+       "single": true
+      },
+      "first_contact": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.01,
+       "z": -0.87,
+       "real": false,
+       "single": true
+      },
+      "pos_median": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 9.33,
+       "z": 1.31,
+       "real": false,
+       "single": true
+      },
+      "pos_p95": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0,
+       "z": 0,
+       "real": false,
+       "single": true
+      }
+     },
+     "7v7": {
+      "ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0,
+       "z": 0,
+       "real": false,
+       "single": true
+      },
+      "tiebreak": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.007,
+       "z": -0.59,
+       "real": false,
+       "single": true
+      },
+      "draw": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.007,
+       "z": 0.97,
+       "real": false,
+       "single": true
+      },
+      "holder_ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.002,
+       "z": 0.13,
+       "real": false,
+       "single": true
+      },
+      "pull_ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.001,
+       "z": 0.45,
+       "real": false,
+       "single": true
+      },
+      "tko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.003,
+       "z": -0.36,
+       "real": false,
+       "single": true
+      },
+      "turn_limit": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0,
+       "z": 0,
+       "real": false,
+       "single": true
+      },
+      "pull": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.002,
+       "z": 0.71,
+       "real": false,
+       "single": true
+      },
+      "avg_turn": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.37,
+       "z": 0.98,
+       "real": false,
+       "single": true
+      },
+      "first_mover": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.0256,
+       "z": -1.08,
+       "real": false,
+       "single": true
+      },
+      "first_contact": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0,
+       "z": 0,
+       "real": false,
+       "single": true
+      },
+      "pos_median": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -12.1,
+       "z": -0.97,
+       "real": false,
+       "single": true
+      },
+      "pos_p95": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0,
+       "z": 0,
+       "real": false,
+       "single": true
+      }
+     },
+     "9v9": {
+      "ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.001,
+       "z": -0.08,
+       "real": false,
+       "single": true
+      },
+      "tiebreak": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.004,
+       "z": 0.37,
+       "real": false,
+       "single": true
+      },
+      "draw": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.003,
+       "z": -0.56,
+       "real": false,
+       "single": true
+      },
+      "holder_ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.017,
+       "z": 1.25,
+       "real": false,
+       "single": true
+      },
+      "pull_ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.002,
+       "z": -1,
+       "real": false,
+       "single": true
+      },
+      "tko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.016,
+       "z": -2.29,
+       "real": false,
+       "single": true
+      },
+      "turn_limit": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.001,
+       "z": 0.08,
+       "real": false,
+       "single": true
+      },
+      "pull": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.002,
+       "z": -1,
+       "real": false,
+       "single": true
+      },
+      "avg_turn": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.22,
+       "z": 0.59,
+       "real": false,
+       "single": true
+      },
+      "first_mover": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.1282,
+       "z": -5.61,
+       "real": true,
+       "single": true
+      },
+      "first_contact": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.34,
+       "z": -16.57,
+       "real": true,
+       "single": true
+      },
+      "pos_median": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 34.97,
+       "z": 2.09,
+       "real": false,
+       "single": true
+      },
+      "pos_p95": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 665.96,
+       "z": 16.56,
+       "real": true,
+       "single": true
+      }
+     },
+     "13v13": {
+      "ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.005,
+       "z": -0.55,
+       "real": false,
+       "single": true
+      },
+      "tiebreak": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.01,
+       "z": 1.18,
+       "real": false,
+       "single": true
+      },
+      "draw": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.005,
+       "z": -1.39,
+       "real": false,
+       "single": true
+      },
+      "holder_ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.001,
+       "z": -0.1,
+       "real": false,
+       "single": true
+      },
+      "pull_ko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.001,
+       "z": -0.45,
+       "real": false,
+       "single": true
+      },
+      "tko": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": -0.003,
+       "z": -0.6,
+       "real": false,
+       "single": true
+      },
+      "turn_limit": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.005,
+       "z": 0.55,
+       "real": false,
+       "single": true
+      },
+      "pull": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0,
+       "z": 0,
+       "real": false,
+       "single": true
+      },
+      "avg_turn": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 1.16,
+       "z": 2.96,
+       "real": false,
+       "single": true
+      },
+      "first_mover": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.0547,
+       "z": 2.4,
+       "real": false,
+       "single": true
+      },
+      "first_contact": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 0.15,
+       "z": 10.5,
+       "real": true,
+       "single": true
+      },
+      "pos_median": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 122.12,
+       "z": 1.83,
+       "real": false,
+       "single": true
+      },
+      "pos_p95": {
+       "from": "v4.10.00–v4.11.02",
+       "diff": 273.68,
+       "z": 4.67,
+       "real": true,
+       "single": true
+      }
+     }
+    },
+    "ind": {
+     "5v5": {
+      "stalls": {
+       "value": 0.092,
+       "pooled": 0.092,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3491,
+       "pooled": 0.3491,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 672,
+       "median": 10.15,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "7v7": {
+      "stalls": {
+       "value": 0.103,
+       "pooled": 0.103,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.4783,
+       "pooled": 0.4783,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 1294,
+       "median": 16.35,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "9v9": {
+      "stalls": {
+       "value": 0.076,
+       "pooled": 0.076,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.3442,
+       "pooled": 0.3442,
+       "runs": 1,
+       "verdict": {
+        "state": "below",
+        "word": "Below",
+        "full": "Below the good zone"
+       }
+      },
+      "speed": {
+       "value": 3249,
+       "median": 32.7,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     },
+     "13v13": {
+      "stalls": {
+       "value": 0.046,
+       "pooled": 0.046,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "fairness": {
+       "value": 0.5,
+       "pooled": 0.5,
+       "runs": 1,
+       "verdict": {
+        "state": "in",
+        "word": "In zone",
+        "full": "In the good zone"
+       }
+      },
+      "speed": {
+       "value": 7226,
+       "median": 109.99,
+       "verdict": {
+        "state": "under",
+        "word": "Under",
+        "full": "Under the ceiling"
+       }
+      }
+     }
+    }
    }
   ],
   "stretches": {
@@ -19985,6 +20686,68 @@
       },
       "pos_median": {
        "value": 210.66,
+       "band": null
+      },
+      "pos_p95": {
+       "value": 1685.25,
+       "band": null
+      }
+     }
+    },
+    {
+     "from": "v4.12.00",
+     "to": "v4.12.00",
+     "rules": "v3.16",
+     "brain": "Brain 17",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.908,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.06,
+       "band": null
+      },
+      "draw": {
+       "value": 0.032,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.867,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0,
+       "band": null
+      },
+      "tko": {
+       "value": 0.041,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.092,
+       "band": null
+      },
+      "pull": {
+       "value": 0.001,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 13.95,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.3491,
+       "band": null
+      },
+      "first_contact": {
+       "value": 2.03,
+       "band": null
+      },
+      "pos_median": {
+       "value": 219.98,
        "band": null
       },
       "pos_p95": {
@@ -21038,6 +21801,68 @@
        "band": null
       }
      }
+    },
+    {
+     "from": "v4.12.00",
+     "to": "v4.12.00",
+     "rules": "v3.16",
+     "brain": "Brain 17",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.897,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.073,
+       "band": null
+      },
+      "draw": {
+       "value": 0.03,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.86,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0.003,
+       "band": null
+      },
+      "tko": {
+       "value": 0.034,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.103,
+       "band": null
+      },
+      "pull": {
+       "value": 0.005,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 17.23,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.4783,
+       "band": null
+      },
+      "first_contact": {
+       "value": 2.12,
+       "band": null
+      },
+      "pos_median": {
+       "value": 273.19,
+       "band": null
+      },
+      "pos_p95": {
+       "value": 2714.08,
+       "band": null
+      }
+     }
     }
    ],
    "9v9": [
@@ -21533,6 +22358,68 @@
       },
       "pos_p95": {
        "value": 3519.73,
+       "band": null
+      }
+     }
+    },
+    {
+     "from": "v4.12.00",
+     "to": "v4.12.00",
+     "rules": "v3.16",
+     "brain": "Brain 17",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.924,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.063,
+       "band": null
+      },
+      "draw": {
+       "value": 0.013,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.906,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0.001,
+       "band": null
+      },
+      "tko": {
+       "value": 0.017,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.076,
+       "band": null
+      },
+      "pull": {
+       "value": 0.001,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 17.23,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.3442,
+       "band": null
+      },
+      "first_contact": {
+       "value": 2.08,
+       "band": null
+      },
+      "pos_median": {
+       "value": 421.31,
+       "band": null
+      },
+      "pos_p95": {
+       "value": 4185.69,
        "band": null
       }
      }
@@ -22034,6 +22921,68 @@
        "band": null
       }
      }
+    },
+    {
+     "from": "v4.12.00",
+     "to": "v4.12.00",
+     "rules": "v3.16",
+     "brain": "Brain 17",
+     "versions": 1,
+     "runs": 1,
+     "pooled": {
+      "ko": {
+       "value": 0.954,
+       "band": null
+      },
+      "tiebreak": {
+       "value": 0.042,
+       "band": null
+      },
+      "draw": {
+       "value": 0.004,
+       "band": null
+      },
+      "holder_ko": {
+       "value": 0.941,
+       "band": null
+      },
+      "pull_ko": {
+       "value": 0.002,
+       "band": null
+      },
+      "tko": {
+       "value": 0.011,
+       "band": null
+      },
+      "turn_limit": {
+       "value": 0.046,
+       "band": null
+      },
+      "pull": {
+       "value": 0.003,
+       "band": null
+      },
+      "avg_turn": {
+       "value": 17.87,
+       "band": null
+      },
+      "first_mover": {
+       "value": 0.5,
+       "band": null
+      },
+      "first_contact": {
+       "value": 2.2,
+       "band": null
+      },
+      "pos_median": {
+       "value": 1002.06,
+       "band": null
+      },
+      "pos_p95": {
+       "value": 6455.22,
+       "band": null
+      }
+     }
     }
    ]
   },
@@ -22090,7 +23039,7 @@
     "median_ceiling_ms": 3000
    }
   },
-  "latest": "v4.10.00",
+  "latest": "v4.12.00",
   "latestStretchRuns": 1
  },
  "needsYou": {
@@ -22153,12 +23102,12 @@
   }
  },
  "release": {
-  "version": "v4.10.00",
-  "id": "2026-12-20_release_release-v4-10-00",
-  "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v4.10.00/2026-12-20_release_release-v4-10-00",
-  "date": "2026-12-20",
-  "dateText": "20 Dec",
-  "recent": false,
+  "version": "v4.12.00",
+  "id": "2026-12-26_release_release-v4-12-00",
+  "url": "https://github.com/productofdefiance/Flagfall/tree/main/results/v4.12.00/2026-12-26_release_release-v4-12-00",
+  "date": "2026-12-26",
+  "dateText": "26 Dec",
+  "recent": true,
   "gamesText": "1,000 games per format",
   "formats": [
    "5v5",
@@ -22173,7 +23122,7 @@
     "cells": [
      {
       "f": "5v5",
-      "text": "9.9%",
+      "text": "9.2%",
       "state": "in",
       "full": "In the good zone"
      },
@@ -22185,13 +23134,13 @@
      },
      {
       "f": "9v9",
-      "text": "7.5%",
+      "text": "7.6%",
       "state": "in",
       "full": "In the good zone"
      },
      {
       "f": "13v13",
-      "text": "4.1%",
+      "text": "4.6%",
       "state": "in",
       "full": "In the good zone"
      }
@@ -22203,27 +23152,27 @@
     "cells": [
      {
       "f": "5v5",
-      "text": "35.9%",
+      "text": "34.9%",
       "state": "below",
       "full": "Below the good zone"
      },
      {
       "f": "7v7",
-      "text": "50.4%",
+      "text": "47.8%",
       "state": "in",
       "full": "In the good zone"
      },
      {
       "f": "9v9",
-      "text": "47.2%",
-      "state": "in",
-      "full": "In the good zone"
+      "text": "34.4%",
+      "state": "below",
+      "full": "Below the good zone"
      },
      {
       "f": "13v13",
-      "text": "44.5%",
-      "state": "below",
-      "full": "Below the good zone"
+      "text": "50.0%",
+      "state": "in",
+      "full": "In the good zone"
      }
     ]
    },
@@ -22233,7 +23182,7 @@
     "cells": [
      {
       "f": "5v5",
-      "text": "0.66 s",
+      "text": "0.67 s",
       "state": "under",
       "full": "Under the ceiling"
      },
@@ -22245,13 +23194,13 @@
      },
      {
       "f": "9v9",
-      "text": "2.1 s",
+      "text": "3.2 s",
       "state": "under",
       "full": "Under the ceiling"
      },
      {
       "f": "13v13",
-      "text": "5.2 s",
+      "text": "7.2 s",
       "state": "under",
       "full": "Under the ceiling"
      }
@@ -22295,12 +23244,6 @@
    "title": "Same games as v4.10.00",
    "dateText": "25 Dec",
    "line": "v4.11.01 changed no game, so the lab reused v4.10.00’s release games."
-  },
-  {
-   "id": "earlier-releases",
-   "title": "Earlier release runs",
-   "dateText": "26 Dec",
-   "line": "v4.12.00, on Trends."
   }
  ],
  "openFlags": [

@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 3:49 am ET
+STATUS · updated 26 Dec 2026, 3:56 am ET
 
 NEEDS YOU · 4
   1. Review 065-2 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/216/
@@ -13,7 +13,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 3 jobs waiting, oldest 19 min
+  Queue: 5 jobs waiting, oldest 0 min
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
   screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec
@@ -24,10 +24,10 @@ RESULTS (last 24 hours)
   nightly v4.11.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 25 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
-  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under
-  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under
-  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under
-  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under
+  5v5 v4.12.00: stalls 9.2% In zone · fairness 34.9% Below · bot speed 0.67 s Under
+  7v7 v4.12.00: stalls 10.3% In zone · fairness 47.8% In zone · bot speed 1.3 s Under
+  9v9 v4.12.00: stalls 7.6% In zone · fairness 34.4% Below · bot speed 3.2 s Under
+  13v13 v4.12.00: stalls 4.6% In zone · fairness 50.0% In zone · bot speed 7.2 s Under
 
 FLAGS (open, newest first)
   ! F070-2 · ASK · 26 Dec · The 2 free machines are counted per lab run…
