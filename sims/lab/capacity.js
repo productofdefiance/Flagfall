@@ -21,9 +21,9 @@ function isNight(now, S) {
 }
 
 /**
- * o = { event, night (started by the night checks), now, rush, labels: [..], biggestMatchup (games), busy: { checksWaiting, othersRunning, labRuns, recentPushes } | null,
+ * o = { event, night (started by the night checks), now, rush, labels: [..], biggestMatchup (games), busy: { checksWaiting, othersRunning, labRuns, labUsing, recentPushes } | null,
  *       parts, release }
- * busy null means "couldn't tell": counted as busy (the safe side in the daytime).
+ * busy null means "couldn't tell": counted as busy (the safe side in the daytime); a night or rush run then takes its full share.
  */
 function decide(o, S) {
   S = Object.assign({}, SETTINGS, S || {});
@@ -33,6 +33,10 @@ function decide(o, S) {
   const big = (o.biggestMatchup || 0) >= S.bigGamesPerMatchup;
   const rush = !!o.rush || (o.labels || []).includes(S.rushLabel);
   const nightChain = !!o.night;   // Brief 070: the night checks start the lab with its `night` input
+  // Brief 070-2 (F070-2): a night or rush run also leaves out the machines other lab runs use as it starts.
+  const others = b ? b.labUsing || 0 : 0;
+  const full = N - S.nightReserve - others;
+  const left = others ? `, ${others} left to other lab runs` : "";
   let share, mode, why;
   const busyWhy = !b ? "couldn't read the queue" : [
     b.checksWaiting ? `${b.checksWaiting} ${b.checksWaiting === 1 ? "check" : "checks"} waiting` : null,
@@ -45,26 +49,31 @@ function decide(o, S) {
   // late; a chain that arrives in the daytime takes the daytime share like any run. The share is chosen once, at the
   // start, so a run that started inside the window keeps it.
   const day = nightChain ? "Day (the nightly chain, started late)" : "Day";
-  if (rush) { share = N - S.nightReserve; mode = "rush"; why = "Rush"; }
-  else if (isNight(o.now, S)) { share = N - S.nightReserve; mode = "night"; why = nightChain ? "Night (the nightly chain)" : "Night"; }
+  if (rush) { share = full; mode = "rush"; why = `Rush${left}`; }
+  else if (isNight(o.now, S)) { share = full; mode = "night"; why = (nightChain ? "Night (the nightly chain)" : "Night") + left; }
   else if (!isBusy) { share = N - S.reserveForChecks; mode = "quiet"; why = `${day}, quiet`; }
   else if (big) { share = Math.floor(N * S.bigBusyShare); mode = "busy-big"; why = `${day}, busy, big run (${busyWhy})`; }
   else { share = Math.floor(N * S.busyShare); mode = "busy"; why = `${day}, busy (${busyWhy})`; }
   share = Math.max(S.minimum, Math.min(N, share));
-  // Big daytime runs play in waves, so the next wave's share is chosen afresh. Night, rush and small runs: one go.
-  const waves = big && (mode === "quiet" || mode === "busy-big" || mode === "busy") ? 2 : 1;
+  // Big daytime runs play in waves, so the next wave's share is chosen afresh. Night, rush and small runs: one go,
+  // unless other lab runs made a night or rush share smaller (Brief 070-2): then a short first wave, so one busy moment
+  // doesn't shrink the whole night.
+  const shrunk = (mode === "night" || mode === "rush") && others > 0;
+  const waves = shrunk || (big && (mode === "quiet" || mode === "busy-big" || mode === "busy")) ? 2 : 1;
   // Release checks run beside the play parts: they take a slice of the share.
   const releaseParallel = o.release ? Math.max(1, Math.floor(share * S.releaseShare)) : 0;
   const playParallel = Math.max(S.minimum, share - releaseParallel);
   const line = `${why}: ${share} of ${N} machines` + (o.release ? ` (${playParallel} playing, ${releaseParallel} for the release checks)` : "") +
     (waves > 1 && o.wave !== 2 ? ", in waves" : "") + (o.wave === 2 ? " (second wave)" : "");
-  return { share, mode, why, line, waves, playParallel, releaseParallel, N };
+  return { share, mode, why, line, waves, firstWave: shrunk ? 2 * playParallel : null, playParallel, releaseParallel, N };
 }
 
-/** Which parts each wave plays: one wave of every part, or two waves of at most max(waveParts, half) parts. */
-function waveParts(parts, waves, S) {
+/** Which parts each wave plays: one wave of every part, or two waves of at most max(waveParts, half) parts. With
+    `first` (a night or rush run beside other lab runs), the first wave is at most that many and the second the rest. */
+function waveParts(parts, waves, S, first) {
   S = Object.assign({}, SETTINGS, S || {});
   const all = Array.from({ length: parts }, (_, i) => i);
+  if (waves > 1 && first) return [all.slice(0, first), all.slice(first)];
   if (waves < 2 || parts <= S.waveParts) return [all, []];
   const size = Math.max(S.waveParts, Math.ceil(parts / 2));
   return [all.slice(0, size), all.slice(size)];
@@ -145,7 +154,7 @@ function main() {
   const wave = Number(opt.wave || 1);
   const d = decide({ event: opt.event, night: opt.night === "true", now: opt.now || new Date().toISOString(), rush: opt.rush === "true", labels: String(opt.labels || "").split(",").map((s) => s.trim()).filter(Boolean),
     biggestMatchup: biggestMatchup(orders), busy, parts: Number(opt.parts || 1), release: opt.release === "true", wave });
-  const [w1, w2] = waveParts(Number(opt.parts || 1), d.waves);
+  const [w1, w2] = waveParts(Number(opt.parts || 1), d.waves, null, d.firstWave);
   const out = {
     max_parallel: d.playParallel, release_parallel: Math.max(1, d.releaseParallel), share: d.share, mode: d.mode, line: d.line,
     waves: w2.length ? 2 : 1, matrix_w1: JSON.stringify({ part: w1 }), matrix_w2: JSON.stringify({ part: w2.length ? w2 : [-1] }), has_w2: w2.length ? "true" : "false",

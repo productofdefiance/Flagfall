@@ -107,6 +107,7 @@ node sims/lab/test_lead.js
 node sims/lab/test_capacity.js
 node sims/lab/test_deliver.js
 node sims/lab/test_workflows.js
+node sims/lab/test_queue_now.js
 node sims/lab/test_night_once.js
 node sims/lab/test_night_start.js
 node tools/test_pages_deploy.js
@@ -125,6 +126,8 @@ node sims/lab/board_check.js 10
 ## The lab
 
 Simulations run on GitHub, not in a Claude session (Brief 008). Put a job order in `studies/queue/` (the format is in `results/README.md`) and the lab plays it: every night after the night checks, on demand (Actions tab → lab → Run workflow), or in a pull request that adds it. It splits the games over up to 18 machines, writes a run folder in `results/` and a line in `results/INDEX.md`, and gets them to `main` through a pull request that merges itself once the checks pass. Every game in a run's `games.csv` has a `replay` link that opens it on the board. A pull request whose game key changes (the six game files, `board/tests/rng.js` and the lab's play scripts) or whose releases file names new rules or a new brain also gets a `release` run: the baseline table at 1,000 games per format, posted as a comment with its game key, and filed after the merge under the version the build got. A screen-only build gets none; on `main` every version gets its release run or a `same games as` line (Brief 031).
+
+Lab runs on `main` wait in line, up to 100 of them (Brief 070-2). When its turn comes, a run asks what is left to play: a job order or release run that an earlier run played is skipped, even while that run's results pull request is still open. A night or rush run takes 18 of the 20 machines, less those other lab runs are using as it starts; if that made its share smaller, it plays a short first wave and then chooses again. Known limit: a share is chosen only at the start of a wave, so a run that starts small and grows, or two that start in the same minute, can still overlap and fill all 20.
 
 `regress_engine.js` prints one hash per rule set, leaving out only the newest preset. Run it on the board before and after a change: every rule set the change was not meant to alter must print the same hash.
 

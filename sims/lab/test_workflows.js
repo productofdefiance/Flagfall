@@ -98,8 +98,8 @@ ok(evaluate(lab, build), "lab: still plans on a build pull request");
   ok(!evaluate(start, off) && !evaluate(start, at("pull_request", "")), "night-checks: a run on another branch or a pull request starts no lab run");
   ok(/\n  lab:\n    name: start the lab\n    needs: \[once, parts, full, file\]\n/.test(nt) && (nt.match(/gh workflow run/g) || []).length === 1 && /gh workflow run lab\.yml --repo "\$GITHUB_REPOSITORY" --ref main -f night=true/.test(nt),
     "night-checks: it is the last job, and starts lab.yml on main as the night's run");
-  ok(/\n      night:\n[^\n]*\n        type: boolean/.test(on) && /github\.event\.inputs\.night == 'true' && 'main'/.test(lt) && (lt.match(/--night "\$\{NIGHT:-false\}"/g) || []).length === 2 && (lt.match(/          NIGHT: \$\{\{ github\.event\.inputs\.night \}\}/g) || []).length === 3,
-    "lab: the night's run plays main as it is when it starts, and both share steps and the results know it is the night's");
+  ok(/\n      night:\n[^\n]*\n        type: boolean/.test(on) && /ref: \$\{\{ github\.event\.pull_request\.head\.ref \|\| github\.ref_name \}\}/.test(lt) && (lt.match(/--night "\$\{NIGHT:-false\}"/g) || []).length === 2 && (lt.match(/          NIGHT: \$\{\{ github\.event\.inputs\.night \}\}/g) || []).length === 4,
+    "lab: a run on main plays main as it is when it starts; both share steps, the results and a restart know when it is the night's");
 }
 // Brief 070: a merge's release run waits for its version to go live; nothing about the wait can stop the run.
 {
@@ -173,7 +173,14 @@ ok(/release_files\.js --plan --pr "\$PR"/.test(labText) && /release_files\.js --
 ok((labText.match(/stamp-version\.js --set "\$\{\{ needs\.plan\.outputs\.game \}\}"/g) || []).length >= 4, "lab: every job after the plan uses the plan's stamp (one stamp per version played)");
 ok(/release_files\.js --comment-lines --key "\$KEY"/.test(labText) && /FAILED/.test(labText), "lab: a finished release run on a pull request posts its game key and checks verdict (Brief 031-2)");
 ok(/needs\.plan\.outputs\.more == 'true' \|\| needs\.plan\.outputs\.deferred == 'true'[\s\S]{0,200}gh workflow run lab\.yml/.test(labText), "lab: if more versions miss a release run, or job orders were set aside, the lab starts itself again");
-ok(/deferred=true/.test(labText) && /git ls-tree --name-only origin\/main studies\/queue\//.test(labText), "lab (review F4): job orders set aside to play an older version mark the run as deferred (main's queue)");
+ok(/if \[ -n "\$LEFT" \] \|\| \[ -n "\$ORDERS" \]; then echo "deferred=true"/.test(labText) && /LEFT: \$\{\{ steps\.queue\.outputs\.left \}\}/.test(labText), "lab (review F4): job orders set aside to play an older version mark the run as deferred (what is left of main's queue)");
+{ // Brief 070-2 (F070-1): runs on main wait in line; pull request runs keep a group each.
+  const c = require(path.join(ROOT, "tools", "vendor", "js-yaml.min.js")).load(labText).concurrency;
+  ok(c.queue === "max" && c["cancel-in-progress"] === false, "lab: runs on main wait in line (queue: max), and none is cancelled while it plays");
+  ok(c.group === "${{ github.event_name == 'pull_request' && format('lab-pr-{0}-{1}', github.event.pull_request.number, github.run_id) || 'lab-main' }}", "lab: one queue for main, and a group of its own for each pull request run, as before");
+  const at = labText.indexOf("- name: What is still left to play?");
+  ok(at > labText.indexOf("\n  plan:") && at < labText.indexOf("- name: Release decision") && /ORDERS: \$\{\{ steps\.queue\.outputs\.orders \}\}/.test(labText), "lab: a run on main asks what is left before it decides on a release run or plans");
+}
 ok(/matrix\.job == 'rules'\n        run: node tools\/run-tests\.js --check/.test(wf("checks.yml")), "checks (review F2): the test list is checked once per run");
 ok(/same:\n    name: same games as a filed release/.test(labText), "lab: versions with the same games get a same-games line");
 for (const [file, min] of [["lab.yml", 2], ["play-links.yml", 1], ["night-checks.yml", 1], ["checks.yml", 1]]) {

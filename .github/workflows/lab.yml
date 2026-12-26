@@ -48,9 +48,13 @@ permissions:
 # changes studies/queue/, board/, sims/lab/ or releases/ (or a force push) cancels the older lab runs of that pull
 # request and plays; any other push starts nothing and leaves a playing run alone (sims/lab/cancel.js).
 # Runs on main (the nightly chain, releases after a merge, hand starts) keep one shared queue and are never cancelled.
+# Brief 070-2 (F070-1): `queue: max` lets up to 100 of them wait, in order; GitHub otherwise keeps one waiting run and a
+# newer one replaces it, so a merge could drop the night. A run that waited asks what is left to play when it starts
+# (sims/lab/queue_now.js). A pull request run's group is its own, so for those it changes nothing.
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('lab-pr-{0}-{1}', github.event.pull_request.number, github.run_id) || 'lab-main' }}
   cancel-in-progress: false
+  queue: max
 
 env:
   SITE: https://productofdefiance.github.io/Flagfall/
@@ -163,14 +167,24 @@ jobs:
     steps:
       # A pull request's branch as it is when this run starts, not the commit that queued it: a run that waited behind
       # another sees the job orders that one already played (moved to studies/done) and doesn't play them again.
+      # Brief 070-2: the same for every run on main, whatever started it.
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.ref || (github.event.inputs.night == 'true' && 'main') || github.sha }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
           fetch-depth: 0
           filter: blob:none
       - uses: actions/setup-node@v5
         with:
           node-version: 20
+      # Brief 070-2: also what an earlier run has played but not delivered yet (its results pull request is still open).
+      - name: What is still left to play?
+        id: queue
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          NAMED: ${{ github.event.inputs.orders }}
+        run: node sims/lab/queue_now.js --event "$GITHUB_EVENT_NAME" --branch "$GITHUB_REF_NAME" --before "$BEFORE" --sha "$GITHUB_SHA" --named "$NAMED"
       # Brief 031 (amendment 2, B2): what this run must play. A pull request: from the whole pull request against its
       # merge-base, every run, by the game key (skipped only when a finished run with that key was posted here). main:
       # every version since the baseline with neither a release run nor a "same games as" line; the oldest that needs
@@ -217,16 +231,17 @@ jobs:
         id: plan
         env:
           EV: ${{ github.event_name }}
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-          ORDERS: ${{ github.event.inputs.orders }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          ORDERS: ${{ steps.queue.outputs.orders }}
+          LEFT: ${{ steps.queue.outputs.left }}
           RELEASE: ${{ steps.rel.outputs.release }}
           KEY: ${{ steps.rel.outputs.key }}
           WHY: ${{ steps.rel.outputs.why }}
           TGAME: ${{ steps.rel.outputs.target_game }}
         run: |
           rel=""; [ "$RELEASE" = "true" ] && rel="--release 1 --release-key $KEY"
-          if [ "$EV" = "pull_request" ] || [ "$EV" = "push" ]; then
-            # only the job orders this pull request (or push) adds or changes
+          if [ "$EV" = "pull_request" ]; then
+            # only the job orders this pull request adds or changes (on main: the step "What is still left to play?")
             ORDERS=""
             if [ -n "$BASE" ] && git cat-file -e "$BASE" 2>/dev/null; then ORDERS=$(git diff --name-only --diff-filter=AM "$BASE" HEAD -- 'studies/queue/*.json' | tr '\n' ' '); fi
           fi
@@ -235,10 +250,11 @@ jobs:
           if [ -n "$TGAME" ] && [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
             # review F4: queued job orders set aside for this run must get a run of their own, so the lab starts again
             # (main's queue, not the older commit's)
-            if git ls-tree --name-only origin/main studies/queue/ | grep -q '\.json$' || [ -n "$ORDERS" ]; then echo "deferred=true" >> "$GITHUB_OUTPUT"; fi
+            if [ -n "$LEFT" ] || [ -n "$ORDERS" ]; then echo "deferred=true" >> "$GITHUB_OUTPUT"; fi
             ORDERS=""; only="--release-only 1"
           fi
-          if { [ "$EV" = "pull_request" ] || [ "$EV" = "push" ]; } && [ -z "$ORDERS" ]; then only="--release-only 1"; fi
+          # No order left: say so, or the planner would play everything in the folder.
+          if [ -z "$ORDERS" ]; then only="--release-only 1"; fi
           node sims/lab/plan.js --orders "$ORDERS" $rel --release-why "$WHY" $only
       # Brief 024: how many machines this run takes, from what started it, how big it is and how busy the repository
       # is (numbers in sims/lab/capacity.json). Big daytime runs play in two waves; the second wave chooses again.
@@ -609,13 +625,14 @@ jobs:
           GH_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
         run: |
           bash sims/lab/deliver.sh main "Lab results, $(date -u +%Y-%m-%d) (${{ needs.plan.outputs.trigger }})"
-      # Brief 031 (B2): more versions on main still lack a release run: start the lab again (one waiting run per group
-      # means a merge's own run can be dropped; this catches up).
+      # Brief 031 (B2): more versions on main still lack a release run: start the lab again (one run
+      # plays one version). Brief 070-2: a night's run hands its name on, so its job orders are still filed as the night's.
       - name: Start the lab again (the next missed version, or job orders set aside)
         if: github.event_name != 'pull_request' && (needs.plan.outputs.more == 'true' || needs.plan.outputs.deferred == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run lab.yml --repo "$GITHUB_REPOSITORY" --ref main
+          NIGHT: ${{ github.event.inputs.night }}
+        run: gh workflow run lab.yml --repo "$GITHUB_REPOSITORY" --ref main -f night="${NIGHT:-false}"
       # Brief 024: one line per run in the queue log, on the status branch (not the results pull request, where two
       # runs appending to one file would conflict): the data for tuning the share rules.
       - name: Queue log

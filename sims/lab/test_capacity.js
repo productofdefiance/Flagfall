@@ -31,6 +31,21 @@ ok(d({ night: true, now: CLOSED, busy, biggestMatchup: 1000 }).share === 5 && d(
 ok([CLOSED, NIGHT, BEFORE].every((t) => d({ night: true, rush: true, now: t, busy }).share === FULL), "rush takes the night share at any hour");
 ok(d({ now: NIGHT, busy }).share === FULL && d({ now: LAST, busy }).share === FULL, "any run that starts inside the window takes the night share, busy or not");
 ok(d({ now: BEFORE, busy }).share === 10 && d({ now: CLOSED, busy }).share === 10, "a minute before it opens, and once it has closed, is day");
+// Brief 070-2 (F070-2): the free machines are counted across lab runs, for the night and for rush.
+for (const [o, name] of [[{ night: true, now: NIGHT }, "night"], [{ rush: true }, "rush"]]) {
+  const beside = (labUsing, extra) => d(Object.assign({}, o, { busy: { checksWaiting: 0, othersRunning: 0, labRuns: labUsing ? 1 : 0, labUsing, recentPushes: 0 } }, extra));
+  ok(beside(0).share === FULL && beside(0).waves === 1 && beside(0, { biggestMatchup: 1000 }).waves === 1, `${name}, no other lab run: 18 in one go, big or not`);
+  const x = beside(12);
+  ok(x.share === 6 && x.waves === 2 && x.firstWave === 12 && /, 12 left to other lab runs: 6 of 20 machines, in waves$/.test(x.line), `${name} beside a run using 12: 6 in two waves, and the line says so`, x.line);
+  const [w1, w2] = C.waveParts(20, x.waves, null, x.firstWave);
+  ok(w1.length === 12 && w2.length === 8 && w1.concat(w2).join() === Array.from({ length: 20 }, (_, i) => i).join(), `${name}: the first wave is twice the share in parts, the second everything left`);
+  ok(beside(18).share === S.minimum && beside(30).share === S.minimum && beside(18).firstWave === 2 * S.minimum, `${name}, 18 or more in use: the minimum`);
+  ok(C.waveParts(10, x.waves, null, x.firstWave)[1].length === 0 && C.waveParts(10, 2, null, 4)[1].length === 6, `${name}: a run that fits in the first wave has no second; a small one that doesn't, has`);
+  ok(d(Object.assign({}, o, { busy: null })).share === FULL && d(Object.assign({}, o, { busy: null })).waves === 1, `${name}, queue unreadable: 18 in one go`);
+  const rel = beside(12, { release: true });
+  ok(rel.playParallel + rel.releaseParallel === 6 && rel.firstWave === 2 * rel.playParallel, `${name} with release checks: the first wave follows the playing share (${rel.playParallel})`);
+}
+ok(d({ busy: { checksWaiting: 0, othersRunning: 0, labRuns: 1, labUsing: 12, recentPushes: 0 } }).share === 10 && d({ busy: { checksWaiting: 0, othersRunning: 0, labRuns: 1, labUsing: 12, recentPushes: 0 } }).firstWave === null, "daytime shares don't change with it");
 ok(d({}).share === 15 && d({}).mode === "quiet", "day, quiet: N minus the reserve of 5 for checks");
 ok(d({ busy }).share === 10 && d({ busy }).mode === "busy", "day, busy: half of N");
 ok(d({ busy: { checksWaiting: 0, othersRunning: 0, labRuns: 1, recentPushes: 0 } }).share === 10, "another lab run counts as busy");

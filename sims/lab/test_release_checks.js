@@ -202,6 +202,11 @@ const labPr = (name, outcome) => {
   const w = labPr("lab/failed", "failure");
   const b = RF.backlog(tmp, fresh("r5"), "main", w);
   ok(w.runs.length === 1 && !w.runs[0].passed && b.play && b.play.version === v1 && b.play.attempt === 2, "main: an open results pull request carrying a failed run does not count as filed (played again, attempt 2)");
+  // Brief 070-2: the pull request merged between the two reads, so the same run is on main and in the list: one attempt.
+  const r5 = fresh("r5b"), fd = path.join(r5, v1, "2026-11-28_release_x"); fs.mkdirSync(path.join(fd, "tables"), { recursive: true });
+  fs.writeFileSync(path.join(fd, "run.json"), JSON.stringify({ id: "2026-11-28_release_x", kind: "release", version: v1, extra: { game_key: k1 } })); fs.writeFileSync(path.join(fd, "tables", "checks.csv"), "check,outcome\nrules,failure\n");
+  const b5 = RF.backlog(tmp, r5, "main", w);
+  ok(b5.play && b5.play.version === v1 && b5.play.attempt === 2, "070-2: a run both on main and in a results pull request read a moment earlier counts as one attempt");
   const w2 = labPr("lab/passed", "success");
   const b2 = RF.backlog(tmp, fresh("r6"), "main", w2);
   ok(w2.runs[0].passed && !b2.play && b2.same.length === 1, "main: one carrying a passed run counts as filed, as before");
