@@ -93,4 +93,4 @@ None before the merge. After it, the next game merge should be on the live site 
   - The two free machines are per lab run (F070-2), and a merge can still replace a waiting night in the lab's queue (F070-1).
   - A pull request that conflicts with main keeps its old workflow until it syncs, so its previews don't hold. They can't push out main's publish.
 - **Flags closed / opened:** closed F047-3-1. Opened F070-1 and F070-2 (both `ASK`).
-- **Pull request:** PRLINK, from `claude/sharp-carson-s67qyu`.
+- **Pull request:** #218, from `claude/sharp-carson-s67qyu`.
