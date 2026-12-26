@@ -1,0 +1,75 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+r1-9-0-hm,36,ended_earlier:31 S:2 level:3,1,1,0,0,6,12,0,0,9,8,0,0,9,4,ended_earlier:31 N:2 level:3,6,9,finished:1 lost:1,10,58,-13,47,34,240,410.5
+r1-9-0-lm,36,ended_earlier:32 S:3 N:1,1,1,0,0,7,13,0,0,0,0,0,0,12,7,ended_earlier:32 N:3 S:1,9,19,lost:1 finished:1 clock_win:2,26,42,7,27,34,247,418
+r1-9-0-hr,36,ended_earlier:33 S:3,0,0,0,0,0,15,0,0,0,0,0,0,15,0,ended_earlier:33 N:3,0,15,clock_win:3,42,24,27,6,33,242.5,411
+r1-9-0-lr,36,ended_earlier:34 N:1 level:1,0,0,0,0,5,2,0,0,1,0,0,0,2,5,ended_earlier:34 S:1 level:1,0,5,clock_win:1,36,34,19,16,35,244,406
+r1-9-0-ha,36,ended_earlier:35 S:1,0,1,0,0,0,4,0,0,0,0,0,0,4,0,ended_earlier:35 N:1,2,4,lost:1,36,36,18,18,36,242,419
+r1-9-0-la,36,level:2 ended_earlier:29 S:3 N:2,1,2,0,0,9,14,5,0,7,7,0,0,14,8,level:2 ended_earlier:29 N:3 S:2,7,20,finished:1 lost:2 clock_win:2,51,15,39,-6,33,246.5,417
+r1-9-a-hm,36,ended_earlier:29 N:4 S:1 level:2,0,3,0,0,15,7,0,0,7,7,0,0,6,15,ended_earlier:29 S:4 N:1 level:2,3,18,clock_win:2 lost:3,50,16,38,-5,33,232.5,420.5
+r1-9-a-lm,36,ended_earlier:31 N:3 S:2,0,1,0,0,17,7,0,0,0,0,0,0,7,17,ended_earlier:31 S:3 N:2,1,24,clock_win:4 lost:1,26,38,9,23,32,240,412
+r1-9-a-hr,36,ended_earlier:31 N:2 level:2 S:1,1,1,0,1,7,11,0,1,4,3,0,1,9,7,ended_earlier:31 S:2 level:2 N:1,2,11,lost:1 finished:1 clock_win:1,38,30,22,12,34,237,417.5
+r1-9-a-lr,36,ended_earlier:30 N:1 S:2 level:3,0,2,0,0,6,15,0,0,8,7,0,0,14,6,ended_earlier:30 S:1 N:2 level:3,7,15,lost:2 clock_win:1,37,29,21,12,33,238.5,410
+r1-9-a-ha,36,S:1 ended_earlier:31 N:2 level:2,0,2,0,0,13,2,0,5,10,9,0,0,1,12,N:1 ended_earlier:31 S:2 level:2,5,13,lost:2 clock_win:1,34,30,19,13,32,235,418
+r1-9-a-la,36,ended_earlier:33 level:3,,,0,0,0,2,15,0,11,11,0,0,2,0,ended_earlier:33 level:3,0,0,,18,50,-3,37,34,240,416.5
+r1-9-b-hm,36,ended_earlier:31 level:3 S:2,0,2,0,0,5,8,0,0,6,7,0,0,7,4,ended_earlier:31 level:3 N:2,2,5,lost:2,46,24,31,4,35,230,415.5
+r1-9-b-lm,36,ended_earlier:32 N:3 level:1,0,2,0,0,13,2,0,0,1,2,0,0,2,12,ended_earlier:32 S:3 level:1,4,12,lost:2 clock_win:1,28,42,9,26,35,233.5,405
+r1-9-b-hr,36,ended_earlier:30 N:2 level:3 S:1,1,0,0,0,11,5,0,6,15,15,0,0,4,10,ended_earlier:30 S:2 level:3 N:1,4,15,clock_win:2 finished:1,26,36,10,21,31,233,415
+r1-9-b-lr,36,ended_earlier:35 S:1,0,0,0,0,0,5,0,0,0,0,0,0,5,0,ended_earlier:35 N:1,0,5,clock_win:1,38,32,21,14,35,236.5,418
+r1-9-b-ha,36,ended_earlier:31 level:2 S:1 N:2,0,1,0,0,12,7,0,0,7,6,0,0,5,12,ended_earlier:31 level:2 N:1 S:2,3,14,lost:1 clock_win:2,36,28,21,11,32,234,418.5
+r1-9-b-la,36,ended_earlier:32 level:3 N:1,0,0,0,0,7,3,0,0,8,8,0,0,3,7,ended_earlier:32 level:3 S:1,0,5,clock_win:1,9,59,-14,48,34,232.5,411.5
+r1-9-c-hm,36,ended_earlier:33 level:1 N:2,0,1,0,0,7,4,0,0,1,1,0,0,4,6,ended_earlier:33 level:1 S:2,2,8,clock_win:1 lost:1,44,26,29,6,35,230,415.5
+r1-9-c-lm,36,ended_earlier:31 level:1 N:1 S:3,0,0,0,0,5,17,0,0,2,1,0,0,17,5,ended_earlier:31 level:1 S:1 N:3,0,20,clock_win:4,46,18,33,-1,32,233.5,405
+r1-9-c-hr,36,ended_earlier:30 S:3 level:2 N:1,2,1,0,2,6,15,0,0,7,6,0,0,13,5,ended_earlier:30 N:3 level:2 S:1,9,16,clock_win:1 finished:2 lost:1,22,44,2,31,33,233,415
+r1-9-c-lr,36,ended_earlier:34 S:2,0,0,0,0,0,10,0,0,0,0,0,0,10,0,ended_earlier:34 N:2,0,10,clock_win:2,36,32,19,15,34,236.5,418.5
+r1-9-c-ha,36,ended_earlier:35 level:1,,,0,0,0,0,0,0,5,5,0,0,0,0,ended_earlier:35 level:1,0,0,,53,17,40,-5,35,234,418.5
+r1-9-c-la,36,ended_earlier:29 N:2 level:3 S:2,0,1,0,0,9,17,0,0,9,8,0,0,16,8,ended_earlier:29 S:2 level:3 N:2,2,18,lost:1 clock_win:3,14,50,-7,39,32,232.5,411.5
+r1-9-cplus-hm,36,S:3 ended_earlier:30 level:2 N:1,0,4,0,0,7,9,0,10,6,6,0,0,8,6,N:3 ended_earlier:30 level:2 S:1,6,12,lost:4,33,37,15,20,35,230,415.5
+r1-9-cplus-lm,36,ended_earlier:31 S:3 level:2,0,0,0,0,0,17,0,0,7,6,0,0,17,0,ended_earlier:31 N:3 level:2,1,15,clock_win:3,39,25,24,8,32,233.5,405
+r1-9-cplus-hr,36,ended_earlier:32 level:3 N:1,1,0,0,0,5,5,0,0,10,9,0,0,5,5,ended_earlier:32 level:3 S:1,4,5,finished:1,34,36,16,19,35,233,415
+r1-9-cplus-lr,36,ended_earlier:33 N:1 S:2,0,1,0,0,3,12,0,0,0,0,0,0,12,3,ended_earlier:33 S:1 N:2,3,15,lost:1 clock_win:2,48,20,34,0,34,236.5,418.5
+r1-9-cplus-ha,36,ended_earlier:36,,,0,0,0,0,0,0,0,0,0,0,0,0,ended_earlier:36,0,0,,60,12,48,-12,36,234,419.5
+r1-9-cplus-la,36,ended_earlier:31 level:3 N:1 S:1,0,0,0,0,7,8,0,0,8,9,0,0,8,7,ended_earlier:31 level:3 S:1 N:1,0,10,clock_win:2,20,46,0,33,33,232.5,411.5
+r1-9-d-hm,36,ended_earlier:28 level:4 S:3 N:1,0,3,0,0,12,10,0,0,7,8,0,0,9,12,ended_earlier:28 level:4 N:3 S:1,5,14,lost:3 clock_win:1,32,38,14,21,35,230,415.5
+r1-9-d-lm,36,ended_earlier:32 level:2 S:2,0,0,0,0,3,11,0,0,3,3,0,0,11,3,ended_earlier:32 level:2 N:2,0,10,clock_win:2,24,42,5,28,33,233.5,405
+r1-9-d-hr,36,ended_earlier:33 level:1 N:2,0,0,0,0,10,0,0,0,5,5,0,0,0,10,ended_earlier:33 level:1 S:2,3,10,clock_win:2,21,45,2,31,33,233,415
+r1-9-d-lr,36,ended_earlier:30 S:3 level:1 N:2,0,2,2,0,9,15,5,0,5,5,2,0,15,9,ended_earlier:30 N:3 level:1 S:2,8,24,lost:2 clock_win:3,39,23,25,6,31,236.5,418.5
+r1-9-d-ha,36,ended_earlier:31 level:3 N:2,0,0,0,0,11,0,0,0,14,15,0,0,0,10,ended_earlier:31 level:3 S:2,0,10,clock_win:2,32,30,17,14,31,234,418.5
+r1-9-d-la,36,ended_earlier:27 level:4 S:3 N:2,1,1,0,0,8,21,0,0,14,13,0,0,21,8,ended_earlier:27 level:4 N:3 S:2,6,23,clock_win:3 lost:1 finished:1,15,47,-5,36,31,232.5,411.5
+m3-9-0,200,ended_earlier:179 level:8 S:6 N:7,2,3,0,5,35,44,0,1,21,21,0,0,40,32,ended_earlier:179 level:8 N:6 S:7,16,59,clock_win:8 finished:2 lost:3,178,198,81,107,188,1383.5,2307
+r1-13-0-hm,36,ended_earlier:34 level:1 S:1,0,0,0,0,0,7,0,0,3,3,4,0,7,0,ended_earlier:34 level:1 N:1,0,5,clock_win:1,34,36,16,19,35,347,537
+r1-13-0-lm,36,ended_earlier:35 level:1,,,0,2,0,4,0,0,2,1,0,0,3,0,ended_earlier:35 level:1,0,0,,54,16,41,-6,35,346,539.5
+r1-13-0-hr,36,ended_earlier:34 level:1 S:1,0,0,0,0,4,5,0,0,1,1,2,1,5,4,ended_earlier:34 level:1 N:1,2,5,clock_win:1,30,38,12,22,34,347,531
+r1-13-0-lr,36,ended_earlier:33 S:1 N:1 level:1,0,1,1,0,5,5,1,0,4,3,1,0,4,5,ended_earlier:33 N:1 S:1 level:1,5,8,clock_win:1 lost:1,42,26,27,7,34,348,547
+r1-13-0-ha,36,ended_earlier:32 N:4,2,1,0,0,13,3,0,0,0,0,1,0,2,13,ended_earlier:32 S:4,9,16,lost:1 clock_win:1 finished:2,30,38,12,22,34,348,537.5
+r1-13-0-la,36,ended_earlier:34 N:1 level:1,0,1,0,0,5,3,0,0,3,2,0,0,2,5,ended_earlier:34 S:1 level:1,0,5,lost:1,60,8,49,-15,34,348,542.5
+r1-13-a-hm,36,ended_earlier:32 S:2 level:2,0,0,0,0,0,13,0,0,7,7,2,0,13,0,ended_earlier:32 N:2 level:2,3,10,clock_win:2,53,13,41,-8,33,345,549
+r1-13-a-lm,36,ended_earlier:33 N:1 S:2,1,1,0,0,3,9,0,0,1,1,0,0,9,2,ended_earlier:33 S:1 N:2,7,12,lost:1 finished:1 clock_win:1,34,36,16,19,35,345,543
+r1-13-a-hr,36,ended_earlier:34 level:1 N:1,0,0,0,0,5,0,0,0,5,5,0,0,0,5,ended_earlier:34 level:1 S:1,0,5,clock_win:1,44,24,30,4,34,346,560
+r1-13-a-lr,36,ended_earlier:31 level:3 S:1 N:1,0,1,0,0,3,10,0,0,8,7,0,0,9,2,ended_earlier:31 level:3 N:1 S:1,1,7,clock_win:1 lost:1,45,21,31,2,33,345,556.5
+r1-13-a-ha,36,ended_earlier:34 S:1 N:1,0,1,0,0,7,3,0,0,0,0,0,5,3,7,ended_earlier:34 N:1 S:1,3,10,lost:1 clock_win:1,36,34,19,16,35,346,540
+r1-13-a-la,36,ended_earlier:29 level:4 N:1 S:2,2,0,0,0,10,8,1,0,17,17,0,0,6,8,ended_earlier:29 level:4 S:1 N:2,8,13,clock_win:1 finished:2,40,24,26,6,32,345,552.5
+r1-13-b-hm,36,ended_earlier:35 level:1,,,0,0,3,0,0,0,2,2,0,0,0,3,ended_earlier:35 level:1,0,0,,28,44,8,28,36,345,548
+r1-13-b-lm,36,ended_earlier:34 level:2,,,0,0,0,5,0,0,4,4,0,0,5,0,ended_earlier:34 level:2,0,0,,60,12,48,-12,36,345,542.5
+r1-13-b-hr,36,level:3 ended_earlier:32 S:1,0,1,0,1,2,6,0,3,9,8,0,0,4,2,level:3 ended_earlier:32 N:1,1,2,lost:1,30,38,12,22,34,346,560.5
+r1-13-b-lr,36,ended_earlier:36,,,0,0,0,0,0,0,0,0,0,0,0,0,ended_earlier:36,0,0,,40,32,23,13,36,345,555.5
+r1-13-b-ha,36,ended_earlier:34 S:1 N:1,1,1,0,0,3,3,0,0,0,0,0,0,3,3,ended_earlier:34 N:1 S:1,4,6,lost:1 finished:1,44,28,28,8,36,346,542.5
+r1-13-b-la,36,ended_earlier:33 level:1 N:1 S:1,1,0,0,0,4,10,0,0,1,0,0,0,9,5,ended_earlier:33 level:1 S:1 N:1,3,10,finished:1 clock_win:1,24,44,4,30,34,345,554
+r1-13-c-hm,36,ended_earlier:35 S:1,0,0,0,0,0,5,0,0,0,0,0,0,5,0,ended_earlier:35 N:1,0,5,clock_win:1,22,48,1,34,35,345,548
+r1-13-c-lm,36,ended_earlier:32 level:3 N:1,0,0,0,0,5,3,0,0,12,11,0,0,2,5,ended_earlier:32 level:3 S:1,0,5,clock_win:1,27,39,9,24,33,345,542.5
+r1-13-c-hr,36,ended_earlier:34 S:1 N:1,1,0,0,0,5,4,0,0,0,0,0,0,5,5,ended_earlier:34 N:1 S:1,3,10,finished:1 clock_win:1,44,26,29,6,35,346,560.5
+r1-13-c-lr,36,ended_earlier:34 N:1 S:1,1,1,0,0,3,3,0,0,0,0,0,0,4,3,ended_earlier:34 S:1 N:1,5,7,lost:1 finished:1,36,36,18,18,36,345,555
+r1-13-c-ha,36,ended_earlier:32 S:3 level:1,1,0,0,0,0,14,0,0,5,5,0,0,14,0,ended_earlier:32 N:3 level:1,4,14,finished:1 clock_win:2,45,21,31,2,33,346,542.5
+r1-13-c-la,36,ended_earlier:32 S:2 N:1 level:1,0,1,0,0,9,8,0,0,1,2,0,0,8,9,ended_earlier:32 N:2 S:1 level:1,2,14,clock_win:2 lost:1,26,42,7,27,34,345,554
+r1-13-cplus-hm,36,ended_earlier:36,,,0,0,0,0,0,0,0,0,0,0,0,0,ended_earlier:36,0,0,,28,44,8,28,36,345,548
+r1-13-cplus-lm,36,ended_earlier:33 level:3,,,0,0,1,4,0,0,9,8,0,0,3,1,ended_earlier:33 level:3,0,0,,28,40,9,25,34,345,543.5
+r1-13-cplus-hr,36,ended_earlier:36,,,0,0,0,0,0,0,0,0,0,0,0,0,ended_earlier:36,0,0,,52,20,38,-2,36,346,560.5
+r1-13-cplus-lr,36,ended_earlier:34 N:1 S:1,1,0,0,0,3,5,0,0,0,0,0,0,5,4,ended_earlier:34 S:1 N:1,4,9,finished:1 clock_win:1,22,48,1,34,35,345,555
+r1-13-cplus-ha,36,ended_earlier:36,,,0,0,0,0,0,0,0,0,0,0,0,0,ended_earlier:36,0,0,,40,32,23,13,36,346,542.5
+r1-13-cplus-la,36,ended_earlier:33 level:2 N:1,0,0,0,0,5,3,1,0,6,5,0,2,2,5,ended_earlier:33 level:2 S:1,2,5,clock_win:1,26,42,7,27,34,345,554
+r1-13-d-hm,36,ended_earlier:33 N:2 level:1,0,0,0,0,10,2,0,0,2,2,0,0,2,10,ended_earlier:33 S:2 level:1,1,10,clock_win:2,28,40,10,24,34,345,548
+r1-13-d-lm,36,ended_earlier:33 S:2 level:1,0,0,0,0,0,10,0,0,5,5,0,0,10,0,ended_earlier:33 N:2 level:1,1,10,clock_win:2,17,49,-4,37,33,345,542.5
+r1-13-d-hr,36,ended_earlier:34 level:2,,,2,0,2,2,2,0,6,5,1,0,1,2,ended_earlier:34 level:2,0,0,,40,30,24,11,35,346,560.5
+r1-13-d-lr,36,ended_earlier:33 S:1 N:1 level:1,0,0,0,0,5,5,0,0,5,5,5,0,5,5,ended_earlier:33 N:1 S:1 level:1,3,10,clock_win:2,20,46,0,33,33,345,555
+r1-13-d-ha,36,ended_earlier:35 level:1,,,0,0,0,5,0,0,1,0,0,0,4,0,ended_earlier:35 level:1,0,0,,38,32,21,14,35,346,542.5
+r1-13-d-la,36,ended_earlier:33 level:1 N:2,0,2,0,0,8,6,0,0,2,1,0,0,4,7,ended_earlier:33 level:1 S:2,4,9,lost:2,34,36,16,19,35,345,554
+m3-13-0,200,ended_earlier:181 N:6 S:6 level:7,2,4,1,3,35,39,0,1,16,14,2,0,34,32,ended_earlier:181 S:6 N:6 level:7,19,54,finished:2 clock_win:6 draw:1 lost:3,205,169,116,71,187,1934,3070

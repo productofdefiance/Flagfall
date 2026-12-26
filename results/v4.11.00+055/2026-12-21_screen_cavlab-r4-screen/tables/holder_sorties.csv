@@ -1,0 +1,7 @@
+matchup,games,hs_a_join,hs_a_join_hit,hs_a_join_fell,hs_a_threat,hs_a_threat_hit,hs_a_threat_fell,hs_a_free,hs_a_free_hit,hs_a_free_fell,hs_b_join,hs_b_join_hit,hs_b_join_fell,hs_b_threat,hs_b_threat_hit,hs_b_threat_fell,hs_b_free,hs_b_free_hit,hs_b_free_fell
+r4-blitz5-0,200,67,0,0,1,0,0,64,0,0,89,0,0,1,0,0,65,0,0
+r4-blitz5-jav15,200,67,0,0,1,0,0,64,0,0,89,0,0,1,0,0,65,0,0
+r4-std7-0,200,79,0,0,2,0,0,75,0,0,96,0,0,2,0,0,51,0,0
+r4-std7-jav15,200,117,0,0,2,0,0,77,0,0,89,0,0,3,0,0,82,0,0
+r4-blitz5la-0,200,82,0,0,2,0,0,83,0,0,93,0,0,1,0,0,82,0,0
+r4-blitz5la-jav15,200,98,0,0,0,0,0,92,0,0,91,0,0,0,0,0,105,0,0

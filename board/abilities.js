@@ -37,7 +37,16 @@
     bullseye: { name: "Bullseye", line: (rs) => `${fmt(nums(rs, "bullseye").mult)} times a normal shot, ignoring Armor.` },
     arrowStorm: { name: "Arrow Storm", line: (rs) => { const n = nums(rs, "arrowStorm"); return `${n.mult === 2 ? "Twice" : fmt(n.mult) + " times"} a normal shot. Dodge doesn't count.`; } },
     skewer: { name: "Skewer", line: (rs) => { const n = nums(rs, "skewer"); return n.first === 1 && n.behind === 1 ? "A full hit on the enemy next to it and on the enemy behind that one." : `${fmt(n.first)} times a hit on the enemy next to it and ${fmt(n.behind)} times a hit on the enemy behind that one.`; } },
-    charge: { name: "Charge", line: (rs) => `Rides up to ${fmt(rs.game.chargeMaxHexes || 3)} hexes in a straight line, then strikes an enemy next to it: +${fmt(rs.game.chargePerHex || 0)} for each hex ridden, +${fmt(rs.game.chargeHeadOn || 0)} more head-on.` },
+    charge: { name: "Charge", line: (rs) => {
+      const g = rs.game;
+      // Brief 055 (candidate D): the ride's own cost and the hexes the bonus counts, worded only on a rule set that sets them
+      if (g.chargeRideCost != null || g.chargeCountHexes != null) {
+        const cost = g.chargeRideCost != null && g.chargeRideCost !== 1 ? ` at ${g.chargeRideCost === 0.5 ? "half" : fmt(g.chargeRideCost) + " times"} a move's Stamina and Command` : "";
+        const count = g.chargeCountHexes != null && g.chargeCountHexes < (g.chargeMaxHexes || 3) ? ` (up to ${fmt(g.chargeCountHexes)} hexes)` : "";
+        return `Rides up to ${fmt(g.chargeMaxHexes || 3)} hexes in a straight line${cost}, then strikes an enemy next to it: +${fmt(g.chargePerHex || 0)} for each hex ridden${count}, +${fmt(g.chargeHeadOn || 0)} more head-on.`;
+      }
+      return `Rides up to ${fmt(g.chargeMaxHexes || 3)} hexes in a straight line, then strikes an enemy next to it: +${fmt(g.chargePerHex || 0)} for each hex ridden, +${fmt(g.chargeHeadOn || 0)} more head-on.`;
+    } },
     breakaway: { name: "Breakaway", line: (rs) => (rs.switches && rs.switches.breakawayWeave   // Brief 060 (v3.15): the weave
       ? `Rides past up to ${fmt((rs.game.breakawayMaxTargets || 3) - 1)} enemies, hitting each once as it goes, then strikes a last one. A normal hit each.`
       : `Rides over up to ${fmt((rs.game.breakawayMaxTargets || 3) - 1)} enemies, hitting each once, then strikes a last one. A normal hit each.`) },

@@ -126,7 +126,7 @@
   /** The settings bar: the match's real settings, never changing during a match. */
   function logBar(st) {
     const m = App.match, fm = formatOf(m.opts.format);
-    const preset = (D.PRESETS || []).some((p) => p.id === m.rs.id) || m.rs.id === D.DEFAULT_RULESET.id;
+    const preset = (D.PRESETS || []).concat(D.CANDIDATES || []).some((p) => p.id === m.rs.id) || m.rs.id === D.DEFAULT_RULESET.id;
     const bots = ["N", "S"].filter(isBot);
     const opp = bots.length ? `${ic("bot", 13)}${esc(bots.length === 2 ? [...new Set(bots.map((t) => shortBrain(brainOf(t))))].join(" vs ") : "vs " + shortBrain(brainOf(bots[0])))}` : `${ic("person", 13)}Hot seat`;
     return `<div class="lg-bar"><div class="lg-b1"><b>${esc(fm.label)}</b><span>FOOT ONLY · RULES ${esc(preset ? m.rs.id : m.rs.name)}</span></div>

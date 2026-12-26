@@ -97,7 +97,7 @@
   /** Unit cap per side of this match: the format chosen (st.size, Brief 035) when the match was started with one, else
       North's lineup (both sides field the same size). Matches started before Brief 035 have no st.size, so they replay
       exactly as they were played, even one played short on the wrong field. */
-  const matchSize = (st) => (st.size ? st.size : st.units.filter((u) => u.team === "N").reduce((s, u) => s + (st.rs.cards[u.card].beings || 1), 0));
+  const matchSize = (st) => (st.size ? st.size : st.units.filter((u) => u.team === "N").reduce((s, u) => s + ucOf(st.rs, st.rs.cards[u.card]), 0));
   /** Deploy radius for a format. v3.8 (fields): 5v5 has its own (game.deployRadius5, Game Laws 2.5); anything else, and
       every older rule set, uses deployRadius. */
   function deployRadiusFor(rs, size) {
@@ -118,6 +118,11 @@
   const foeOf = (t) => (t === "N" ? "S" : "N");
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const card = (st, u) => st.rs.cards[u.card];
+  /** Brief 055: a card's unit cap (UC, Game Laws 1.10) on rule set `rs`: a mounted card counts game.riderUC when the rule set
+      sets it (the Cavalry lab's candidates: 1.5), else the card's own count (`beings`, 1 when missing). Every UC count reads
+      this (the squad check, the Lineup screen, Random, the bots, the scoreboard, capOfLineup, beingsLost). No preset sets
+      riderUC, so every preset counts as before. board/squad.js ucOf repeats this one rule (it loads without the engine). */
+  const ucOf = (rs, c) => (c && c.mounted === true && rs && rs.game && rs.game.riderUC != null ? rs.game.riderUC : (c && c.beings) || 1);
   const alive = (st) => st.units.filter((u) => u.hp > 0);
   const unitByUid = (st, uid) => st.units.find((u) => u.uid === uid);
   const capOf = (st, u) => card(st, u).cap - (u.fk ? st.rs.game.keeperCapPenalty : 0);
@@ -549,7 +554,10 @@
       events.unshift({ type: "tackle", hex: src, by: by ? by.uid : null, amount: tackleCostFor(st, u) });
     }
     if (steps + (tk ? tackleHexes(st) : 0) > capOf(st, u) - u.moved) fail(`${u.id} has no movement left for that.`);
-    const cost = steps * c.hexCost + (tk ? tackleCostFor(st, u) : 0);
+    // Brief 055 (candidate D): a Charge's ride pays opt.perHex x the hex cost a hex (game.chargeRideCost); every other walk,
+    // and every Charge on a rule set without it, pays the hex cost as before.
+    const hexPay = opt && opt.perHex != null ? c.hexCost * opt.perHex : c.hexCost;
+    const cost = steps * hexPay + (tk ? tackleCostFor(st, u) : 0);
     spend(st, u, cost);
     u.moved += steps + (tk ? tackleHexes(st) : 0); u.zmode = m;
     if (tk) u.tackled = true;
@@ -1365,6 +1373,9 @@
     if (su.speared) { const e = unitByUid(s, su.speared); return e && isHolder(s, e) ? `Stopped by ${e.id}'s set spear: the only strike would be the flag holder` : `Stopped by a set spear: it may strike only ${e ? e.id : "the spearman"}`; }
     return "No enemy next to it";
   }
+  /** Brief 055 (candidate D): the options a Charge's ride walks with: what it pays a hex ridden (game.chargeRideCost x the
+      hex cost). Empty on every rule set without chargeRideCost, so the ride walks exactly as a move. */
+  const chargeOpt = (st) => (st.rs.game.chargeRideCost != null ? { perHex: st.rs.game.chargeRideCost } : {});
   /** The six straight lines out of u's hex, each up to chargeMaxHexes hexes on the field. */
   function chargeLines(st, u) {
     const G = fieldOf(st), max = st.rs.game.chargeMaxHexes || 3, out = [];
@@ -1380,14 +1391,16 @@
          targets: [{ target, headOn, mult }], why }]. A hex the HC can't reach or afford with the strike kept back isn't
       listed; a hex it reaches with no legal strike is listed with no targets and why (the board leaves it unlit). */
   function chargeRides(st, u) {
-    const g = st.rs.game, G = fieldOf(st), out = [];
+    const g = st.rs.game, G = fieldOf(st), out = [], ropt = chargeOpt(st);
+    // Brief 055 (candidate D): the multiplier counts at most chargeCountHexes of the hexes ridden (default: all of them)
+    const counted = (k) => (g.chargeCountHexes != null ? Math.min(k, g.chargeCountHexes) : k);
     if (u.hp <= 0) return out;
     const add = (k, path, prev, scr) => {
       const { s, su, r } = scr;
       const stop = r.stopped ? "spear" : k > 0 && r.mark ? "mark" : null;
       const targets = su.hp > 0 ? rideTargets(s, su).map((t) => {
         const headOn = k > 0 && G.hexBehind(prev, su.hex) === t.hex;
-        return { target: t.uid, headOn, mult: 1 + (g.chargePerHex || 0) * k + (headOn ? g.chargeHeadOn || 0 : 0) };
+        return { target: t.uid, headOn, mult: 1 + (g.chargePerHex || 0) * counted(k) + (headOn ? g.chargeHeadOn || 0 : 0) };
       }) : [];
       out.push({ from: su.hex, hexes: k, path: [u.hex].concat(path), prev, stop, removed: su.hp <= 0, cost: r.cost, tackle: !!r.tackle, targets, why: targets.length ? null : noStrikeWhy(s, su), events: r.events });   // events: Brief 060 (the set spear badge)
     };
@@ -1399,7 +1412,7 @@
         const h = line[k - 1];
         if (V.over(h)) continue;   // ridden over (Vault): never an end
         if (!V.stand(h)) break;    // Anti-Cavalry, Cavalry, a flag or a closed ring hex ends the line
-        const scr = rideScratch(st, u, line.slice(0, k), h);
+        const scr = rideScratch(st, u, line.slice(0, k), h, ropt);
         if (!scr || scr.r.end !== h || !keepsStrike(scr.s, scr.su)) break;   // beyond a stop, or not affordable with the strike
         add(k, line.slice(0, k), k > 1 ? line[k - 2] : u.hex, scr);
         if (scr.r.removed || scr.r.stopped || scr.r.mark) break;   // a Mark or a spear stops the ride (§9)
@@ -1849,7 +1862,7 @@
       mult = tg.mult;
       strikeWhy = `${r.hexes} hex${r.hexes === 1 ? "" : "es"} ridden${tg.headOn ? ", head-on" : ""}: ×${fmt(mult)}`;
       u.sp = "used";
-      const w = r.hexes ? walkPath(st, u, r.path.slice(1), from, { ride: true }) : null;
+      const w = r.hexes ? walkPath(st, u, r.path.slice(1), from, Object.assign({ ride: true }, chargeOpt(st))) : null;
       ride = { kind, path: r.path.slice(), from, hexes: r.hexes, headOn: tg.headOn, mult, stop: r.stop, tackle: r.tackle };
       msg = `${u.id} (${src}) fires Charge` + (w ? `: rides ${w.msg.slice(u.id.length + 1)}` : " from where it stands");
     } else {
@@ -1887,7 +1900,7 @@
       // a.ride: one entry of chargeRides(st, u) the caller already holds (the bots), so the rides aren't worked out again
       const r = a && a.ride && a.ride.from === from ? a.ride : chargeRides(st, u).find((x) => x.from === from), tg = r && r.targets.find((x) => x.target === t.uid);
       if (!tg) return null;
-      const scr = rideScratch(st, u, r.path.slice(1), from); s = scr.s; su = scr.su; mult = tg.mult;
+      const scr = rideScratch(st, u, r.path.slice(1), from, chargeOpt(st)); s = scr.s; su = scr.su; mult = tg.mult;
       base = { from, hexes: r.hexes, headOn: tg.headOn, path: r.path, stop: r.stop, tackle: r.tackle, cost: r.cost, rideHits: [], events: r.events || [] };
     } else {
       const plan = a && a.plan ? a.plan : breakawayPlan(st, u, (a && a.taps) || [], t);   // a.plan: one the caller already made
@@ -1928,7 +1941,7 @@
   }
 
   function beingsLost(st, team) {
-    return st.units.filter((u) => u.team === team && u.hp <= 0).reduce((s, u) => s + (card(st, u).beings || 1), 0);
+    return st.units.filter((u) => u.team === team && u.hp <= 0).reduce((s, u) => s + ucOf(st.rs, card(st, u)), 0);
   }
 
   function checkResult(st, actor) {
@@ -1958,8 +1971,8 @@
     if (st.result) { st.phase = "over"; log(st, `${st.result.winner === "N" ? "North" : "South"} wins by ${st.result.how}`, "result"); }
   }
 
-  /** Unit cap per side for a rule set and lineup: the sum of the cards' unit cap (the "beings" field). */
-  function capOfLineup(rs, lineup) { return (lineup || []).reduce((s, l) => s + ((rs.cards[l.card] && rs.cards[l.card].beings) || 1), 0); }
+  /** Unit cap per side for a rule set and lineup: the sum of the cards' unit cap (ucOf; Brief 055: riderUC). */
+  function capOfLineup(rs, lineup) { return (lineup || []).reduce((s, l) => s + ucOf(rs, rs.cards[l.card]), 0); }
   /** Turns per player for a format. v3.4 (turnLimitByFormat): 5v5 and 7v7 have their own limits; anything else, and
       every older rule set, uses turnLimit. */
   function turnLimitFor(rs, size) {
@@ -2362,6 +2375,6 @@
      saved matches. Code that works on a match reads the match's field instead: fieldOf(st). */
   const { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, flagBetween, arcOf, hexBehind, lineBetween } = LEGACY;
   const api = { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, deployZone, FIELDS, fieldOf, fieldFor, deployRadiusFor, matchSize, foeOf, clone, card, alive, unitByUid,
-    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, arcCentres, arcCentreWhy, arcCentrePreview, arcReactReady, reactSort, chargeRides, breakawayPlan, breakawayReach, ridePreview, rideTargetsNow, closedToVault, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, tramplePreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, staminaStack, nextStamina, breakdown, applyDie, beingsLost, capOf, fmt, d6 };
+    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, arcCentres, arcCentreWhy, arcCentrePreview, arcReactReady, reactSort, chargeRides, breakawayPlan, breakawayReach, ridePreview, rideTargetsNow, closedToVault, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, tramplePreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, staminaStack, nextStamina, breakdown, applyDie, beingsLost, capOf, ucOf, fmt, d6 };
   if (typeof module !== "undefined") module.exports = api; else root.GGEngine = api;
 })(this);

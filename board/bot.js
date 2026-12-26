@@ -55,12 +55,35 @@
   function canThreaten(st, e, hex, reachOver) {
     const c = E.card(st, e), g = st.rs.game;
     const stam = E.nextStamina(st, e);
-    const steps = Math.max(0, Math.min(E.capOf(st, e), Math.floor((stam - g.attackCost) / c.hexCost + 1e-9)));
+    // Brief 055 (candidate D): a warmed Charge (reachOver given) rides cheaper than a move; chargeSteps is null elsewhere
+    const cs = reachOver ? chargeSteps(st, e, stam, E.capOf(st, e)) : null;
+    const steps = cs !== null ? cs : Math.max(0, Math.min(E.capOf(st, e), Math.floor((stam - g.attackCost) / c.hexCost + 1e-9)));
     const reach = reachOver || (c.range > 1 ? c.range : (c.trait === "reach" ? 2 : 1));   // reachOver: v3.7, a warmed Javelin
     const d = E.fieldOf(st).dist(e.hex, hex);
     if (d > steps + reach) return false;
     if (steps === 0 && d >= 2 && st.rs.switches.flagBlocksLine && E.fieldOf(st).flagBetween(e.hex, hex)) return false;
     return true;
+  }
+  /** Brief 055 (candidate D, bot check a): the hexes a Heavy Cavalry can cover on the turn it fires Charge, from `stam`
+      Stamina (or Command) and `capLeft` hexes of movement, and still strike, when its ride is cheaper than a move
+      (game.chargeRideCost): up to chargeMaxHexes ridden at chargeRideCost x the hex cost, then steps walked before the ride at
+      the hex cost, within the cap. Blockers, zones and the straight line are left out, as in the callers. Null on every rule
+      set without chargeRideCost and for any other unit, so every caller counts as before there. */
+  function chargeSteps(st, u, stam, capLeft) {
+    const g = st.rs.game;
+    if (g.chargeRideCost == null || E.specialOf(st, u) !== "charge") return null;
+    const c = E.card(st, u), budget = stam - g.attackCost, rc = c.hexCost * g.chargeRideCost;
+    if (budget < -1e-9 || capLeft <= 0) return 0;
+    const r = Math.max(0, Math.min(g.chargeMaxHexes || 3, capLeft, Math.floor(budget / rc + 1e-9)));
+    return r + Math.max(0, Math.min(capLeft - r, Math.floor((budget - r * rc) / c.hexCost + 1e-9)));
+  }
+  /** Brief 055 (candidate D): the Stamina and Command a Charge needs to cover `steps` hexes before its strike (the ride
+      first, at chargeRideCost x the hex cost), or null where chargeSteps is null. */
+  function chargeMoveCost(st, u, steps) {
+    const g = st.rs.game;
+    if (g.chargeRideCost == null || E.specialOf(st, u) !== "charge") return null;
+    const c = E.card(st, u), r = Math.min(steps, g.chargeMaxHexes || 3);
+    return r * c.hexCost * g.chargeRideCost + (steps - r) * c.hexCost;
   }
   /** v3.6 rules for a unit's pull next turn: its Strength before Support (full under pullFullStrength), and whether it
       can pull at all (not while reloading under pullCountsForReload: it acted this turn, so next turn it reloads). */
@@ -592,7 +615,8 @@
     for (const e of E.alive(st)) {
       if (e.team === u.team || E.isHolder(st, e)) continue;   // no special on a flag hex
       // in reach next turn (its movement plus the special's reach), with `warmSlack` hexes to spare: the target moves too
-      const c = E.card(st, u), steps = Math.max(0, Math.min(E.capOf(st, u), Math.floor((E.nextStamina(st, u) - st.rs.game.attackCost) / c.hexCost + 1e-9)));
+      const c = E.card(st, u), cs = chargeSteps(st, u, E.nextStamina(st, u), E.capOf(st, u));   // Brief 055: Charge's ride under D
+      const steps = cs !== null ? cs : Math.max(0, Math.min(E.capOf(st, u), Math.floor((E.nextStamina(st, u) - st.rs.game.attackCost) / c.hexCost + 1e-9)));
       const d0 = E.fieldOf(st).dist(u.hex, e.hex), kind = E.specialOf(st, u);
       if (d0 > steps + reachNext(st, u) - (W.warmSlack || 0)) continue;
       if (kind === "javelin" && steps === 0 && d0 < 2) continue;
@@ -770,7 +794,8 @@
         if (!canThreaten(st, e, u.hex, sp ? reach : undefined)) continue;
         const steps = Math.max(0, E.fieldOf(st).dist(e.hex, u.hex) - reach);
         // v3.7: a warmed-up enemy special fires next turn as the engine deals it (not on a holder: no special on a flag hex)
-        opts.push({ e, u, d: sp && !E.isHolder(st, u) ? specHit(st, e, u, cavOf(st, B), arcPairOn(st, B)) : expectedHit(st, e, u), cost: g.attackCost + steps * ce.hexCost });
+        const rideCost = sp ? chargeMoveCost(st, e, steps) : null;   // Brief 055: a warmed Charge's ride under D
+        opts.push({ e, u, d: sp && !E.isHolder(st, u) ? specHit(st, e, u, cavOf(st, B), arcPairOn(st, B)) : expectedHit(st, e, u), cost: g.attackCost + (rideCost !== null ? rideCost : steps * ce.hexCost) });
       }
     }
     // greedy: the enemy's most valuable hit first, as long as its Command lasts
@@ -889,7 +914,7 @@
     const u = E.unitByUid(s0, uid), kind = E.specialOf(s0, u), G = E.fieldOf(s0), W = B.model, out = [];
     const score = (p) => {
       let q = 0;
-      for (const h of p.hits) { const x = E.unitByUid(s0, h.uid); q += Math.min(h.dmg, h.hpBefore) * W.hp + (h.kills ? W.unit + (E.card(s0, x).beings || 1) : 0); }
+      for (const h of p.hits) { const x = E.unitByUid(s0, h.uid); q += Math.min(h.dmg, h.hpBefore) * W.hp + (h.kills ? W.unit + E.ucOf(s0.rs, E.card(s0, x)) : 0); }
       if (p.parry) q -= p.parry.amount * W.hp;
       if (p.trample) q -= p.trample.amount * W.hp;
       return q;
@@ -1009,7 +1034,7 @@
   // A copy of Brain 5 plus five behaviours, each behind a switch in B.lead. All of them read the board as it stands when
   // the plan is made (lead7Context, at the start of the turn and after each roll), so nothing is carried between turns.
   // With all five off, lead7Context returns null and every Brain 5 sum runs exactly as before.
-  const beingsOf = (st, u) => E.card(st, u).beings || 1;
+  const beingsOf = (st, u) => E.ucOf(st.rs, E.card(st, u));   // Brief 055: riderUC
   /** B1: material, the sum over a side's units other than its holder (the designated keeper, stable while the bot looks
       ahead) of unit cap × share of HP left. */
   function material7(st, team) {
@@ -1718,11 +1743,11 @@
     const want = B && B.squad && B.squad[size];
     if (!want || !(rs.switches && rs.switches.noKeeper)) return null;
     let beings = 0;
-    for (const c in want) { if (!rs.cards[c]) return null; beings += want[c] * (rs.cards[c].beings || 1); }
+    for (const c in want) { if (!rs.cards[c]) return null; beings += want[c] * E.ucOf(rs, rs.cards[c]); }
     return beings === size ? Object.assign({}, want) : null;
   }
 
   const api = { specMult, arcPairs, warmEdge, rideNext5, fortDefence, arcPairOn, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, bestPull13, race13, lone13Context, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
-    risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, context5, cav5, rideBest51, riderCare51, kills51, markKill51 };
+    risk5, risk5Detail, chargeSteps, chargeMoveCost, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, context5, cav5, rideBest51, riderCare51, kills51, markKill51 };
   if (typeof module !== "undefined") module.exports = api; else root.GGBot = api;
 })(this);

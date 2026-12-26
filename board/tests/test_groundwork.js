@@ -106,7 +106,7 @@ for (const RS of SETS) {
     // checked by squad.js: a lineup with no foot unit, one over the cap, a rider at 7v7, two foot units under Cavalry only
     const bad = [
       [{ format: "s9", lineup_a: ["HC", "HC", "LC", "LC"] }, /Add one foot unit/],
-      [{ format: "s9", lineup_a: ["HC", "HC", "LC", "LC", "HM", "HM"] }, /over the unit cap/],
+      [{ format: "s9", lineup_a: ["HC", "HC", "LC", "LC", "HM", "HM", "HM", "HM"] }, /over the unit cap/],   // 12 UC at 2 a rider, 10 at 1.5 (Brief 055)
       [{ format: "std7", lineup_b: ["HC", "HM", "HM", "HM", "HM", "HM"] }, /not allowed at 7v7/],
       [{ format: "s9", squad: "cavalry", lineup_a: ["HC", "HC", "LC", "HM", "HA"] }, /exactly one foot unit/]
     ];
@@ -133,7 +133,8 @@ for (const RS of SETS) {
     }
     for (const size of [9, 13]) for (const via of ["mix", "squad"]) {
       const a = via === "mix" ? W.mixCounts(RS, size, "random", sd, t) : W.squadCounts(RS, size, "random", sd, t);
-      if (SQ.check(RS, size, a, "random").status !== "ok") illegal++;
+      // Full: at the cap, or (riders at 1.5 UC, Brief 055) under it with no unit that still fits.
+      { const k = SQ.check(RS, size, a, "random"); if (!(k.status === "ok" || (k.status === "short" && !k.room))) illegal++; }
       if (SQ.footCount(RS, a) < 1) noFoot++;
       if (a.counts.HC || a.counts.LC) riders913++;
     }

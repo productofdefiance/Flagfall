@@ -1,0 +1,7 @@
+matchup,games,lost_alone_n,lost_alone_s,lost_together_n,lost_together_s,holder_strikes_solo_n,holder_strikes_solo_s,holder_strikes_group_n,holder_strikes_group_s
+r4-blitz5-0,1000,1913,1570,1925,1993,733,830,752,970
+r4-blitz5-jav15,1000,1913,1570,1925,1993,733,830,752,970
+r4-std7-0,1000,2286,2354,3278,3284,835,851,830,781
+r4-std7-jav15,1000,2378,2367,3088,3095,758,742,875,846
+r4-blitz5la-0,1000,2197,2285,1763,1774,1288,1255,574,486
+r4-blitz5la-jav15,1000,2136,1672,1998,2150,1114,1113,517,700
