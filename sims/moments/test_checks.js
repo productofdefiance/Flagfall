@@ -1,10 +1,10 @@
 // @test job=rules quick=yes release=yes night=no
-// The checks of sims/moments (Brief 065): each on a hand-built position where it must fire and a near miss where it must
+// The checks of sims/moments (Briefs 065 and 065-2): each on a hand-built position where it must fire and a near miss where it must
 // stay silent; then the public bank: every item still raises its moment, and a certain removal works on all 11 rolls.
 // node sims/moments/test_checks.js
 "use strict";
 const path = require("path");
-const Core = require("./core.js"), { E } = Core, { byId, context, moments } = require("./checks.js"), { rolls } = require("./chances.js"), { readBank } = require("./exam.js");
+const Core = require("./core.js"), { E } = Core, { byId, context, moments, hindsight } = require("./checks.js"), { rolls, after, specialDamage } = require("./chances.js"), { readBank } = require("./exam.js");
 const D = require("../../board/data.js"), RULES = D.PRESETS.find((p) => p.id === "v3.15");
 let fails = 0;
 const ok = (c, m) => { console.log(c ? "  ok:" : "FAIL:", m); if (!c) fails++; };
@@ -28,7 +28,7 @@ function pose(units, actions) {
   m.result = st.result;
   return m;
 }
-const END = { type: "end" }, find = (id, units, actions) => byId(id).find(context(pose(units, actions)));
+const END = { type: "end" }, find = (id, units, actions, all) => byId(id).find(context(pose(units, actions), null, all));
 const far = ["HM", "D3"], home = ["HM", "D15"];   // a holder on each flag, out of everyone's way
 
 // missed_kill: a Heavy Melee's 10 less 3 Armor is 7; every roll of 4 or more does at least 6.5.
@@ -45,23 +45,55 @@ const far = ["HM", "D3"], home = ["HM", "D15"];   // a holder on each flag, out 
   ok(!find("missed_kill", { N: [far, ["HA", "D9", { hp: 3.5 }]], S: [home, ["HM", "D13"]] }, [END]).length, "missed_kill, near miss: three hexes away leaves no Stamina to attack, silent");
   r = find("missed_kill", { N: [far, ["HM", "D9", { hp: 10 }]], S: [home, ["HR", "D12", { sp: "charged" }]] }, [END]); ok(r.length === 1 && r[0].special === undefined && r[0].actions[r[0].actions.length - 1].type === "special" && r[0].certain, "missed_kill: a charged Bullseye counts, and is certain");
   ok(!find("missed_kill", { N: [far, ["HM", "D9", { hp: 10 }]], S: [home, ["HR", "D12"]] }, [END]).length, "missed_kill, near miss: the same special not warmed, silent");
+  // The marks (065-2): beside a plain one, the same unit removes another; and the holder on its flag.
+  const two = { N: [far, ["HA", "D9", { hp: 3.5 }], ["LR", "E10", { hp: 1 }]], S: [home, ["HM", "D10"]] }, hit = { type: "attack", uid: "S-HM1", target: "N-LR2", die: 7 };
+  r = find("missed_kill", two, [END]); ok(r.length === 2 && r.every((x) => !x.swap && !x.holder), "missed_kill: two plain ones when it struck nobody");
+  r = find("missed_kill", two, [hit, END]); ok(r.length === 1 && r[0].subject === "N-HA1" && r[0].swap && !r[0].holder, "missed_kill: marked swap when the same unit removed the other");
+  r = find("missed_kill", { N: [far, ["HA", "D14", { hp: 3.5 }], ["HA", "D9", { hp: 3.5 }]], S: [home, ["HM", "D10"]] }, [END]);
+  const of = (id) => r.find((x) => x.subject === id); ok(r.length === 2 && of("N-HA1").holder && !of("N-HA1").swap && !of("N-HA2").holder, "missed_kill: marked holder beside a plain one");
 }
-// warm_reach: a Light Ranged moves 4 hexes and shoots 3.
+// warm_reach (065-2): two Light Ranged with a warm Arrow Storm each, on a Heavy Melee; every number is asked of the engine.
 {
-  const at = (hex, acts, more) => find("warm_reach", { N: [far, ["LR", "D5", Object.assign({ sp: "warm" }, more)]], S: [home, ["HM", hex]] }, acts);
-  let r = at("D12", [END]); ok(r.length === 1 && r[0].how === "stayed" && r[0].specials[0].special === "arrowStorm", "warm_reach: 7 hexes away is in reach");
-  ok(!at("D13", [END]).length, "warm_reach, near miss: 8 hexes away, silent");
-  r = at("D13", [{ type: "move", uid: "S-HM1", to: "D12" }, END]); ok(r.length === 1 && r[0].how === "entered", "warm_reach: says it entered");
-  ok(!at("D12", [END], { sp: "unused" }).length, "warm_reach, near miss: not warm, silent");
-  r = at("D8", [END, { type: "special", uid: "N-LR1", target: "S-HM1" }, END]); ok(r[0].result === "hit", "warm_reach: says the special hit next turn");
-  ok(!find("warm_reach", { N: [far, ["LR", "D12", { sp: "warm" }]], S: [home] }, [END]).length, "warm_reach, near miss: a flag holder is left out");
+  const pair = [["LR", "C6", { sp: "warm" }], ["LR", "E6", { sp: "warm" }]], units = (hp, more) => ({ N: [far, ...pair], S: [home, ["HM", "D12", Object.assign({ hp }, more)]] });
+  const at = (hp, acts, more) => find("warm_reach", units(hp, more), acts || [END]);
+  const m = pose(units(20), [END]), one = specialDamage(m.lite[1], E.unitByUid(m.lite[1], "N-LR1")).get("S-HM1"), sum = 2 * one.damage;
+  { const s = after(m.lite[1], one.actions, 0); ok(20 - E.unitByUid(s, "S-HM1").hp === one.damage && one.damage < 20, `warm_reach: one Arrow Storm does the ${one.damage} it says when fired`); }
+  let r = at(sum); ok(r.length === 1 && r[0].specials.length === 2 && r[0].total === sum && r[0].specials.every((x) => x.damage < r[0].hp), `warm_reach: two specials that remove it only together (${sum} against ${sum} HP)`);
+  ok(r[0].could_leave && r[0].how === "stayed", "warm_reach: says it stayed and could have left");
+  ok(!at(sum + 1).length, "warm_reach, near miss: the same pair 1 HP short, silent");
+  r = find("warm_reach", { N: [far, pair[0]], S: [home, ["HM", "D12", { hp: sum }]] }, [END]); ok(!r.length, "warm_reach, near miss: one of the two alone, silent");
+  ok(!find("warm_reach", { N: [far, ["LR", "C6"], ["LR", "E6"]], S: [home, ["HM", "D12", { hp: 1 }]] }, [END]).length, "warm_reach, near miss: not warm, silent");
+  r = at(sum, null, { done: true }); ok(r.length === 1 && !r[0].could_leave, "warm_reach: with no legal move it had no way out, and is still flagged");
+  r = find("warm_reach", { N: [far, ...pair], S: [home, ["HM", "D14", { hp: sum }]] }, [{ type: "move", uid: "S-HM1", to: "D12" }, END]);
+  ok(r.length === 1 && r[0].how === "entered", "warm_reach: says it entered");
+  ok(!find("warm_reach", { N: [far, ["LR", "D12", { sp: "warm" }]], S: [["HM", "D15", { hp: 1 }]] }, [END]).length, "warm_reach, near miss: a flag holder is left out");
+  // A Breakaway that can only hit it on its way: the riders' friends stand on every hex next to it, so there is nowhere to
+  // strike it from, but the ride passes over it to strike the Heavy Melee behind.
+  const ring = E.fieldOf(m.lite[0]).NBRS.D9.map((h) => ["LM", h]), boxed = (over) => pose({ N: [far, ["LC", "D7", { sp: "warm" }], ...ring], S: [home, ["LR", "D9", { hp: 3 }], ["HM", over]] }, [END]);
+  r = byId("warm_reach").find(context(boxed("D12"))); ok(r.length === 1 && r[0].subject === "S-LR1" && r[0].specials[0].actions[0].target === "S-HM2", "warm_reach: a Breakaway that can only hit it on the way to another still counts");
+  ok(!byId("warm_reach").find(context(boxed("D14"))).length, "warm_reach, near miss: with nobody behind it to strike, silent");
+  // Hindsight: a normal hit first, then the special finishes it. The sum was short, so only the second list has it.
+  const shot = (uid) => ({ type: "special", uid, target: "S-HM1" }), late = pose({ N: [far, pair[0], ["HM", "D10"]], S: [home, ["HM", "D12", { hp: one.damage + 4 }]] }, [END, { type: "move", uid: "N-HM2", to: "D11" }, { type: "attack", uid: "N-HM2", target: "S-HM1", die: 7 }, ...(one.actions.length > 1 ? [one.actions[0]] : []), shot("N-LR1"), END]);
+  const found = moments(late), h = hindsight(late, found);
+  ok(!found.some((x) => x.check === "warm_reach") && h.length === 1 && h[0].subject === "S-HM1" && h[0].step === 0, "warm_reach: removed next turn though the sum fell short: in the second list only");
+  const flagged = pose(units(one.damage), [END, ...one.actions, END]), f2 = moments(flagged);
+  ok(f2.some((x) => x.check === "warm_reach" && x.result === "removed") && !hindsight(flagged, f2).length, "warm_reach: one that was flagged is never in the second list");
 }
 // wounded_reach: a Heavy Melee does 7 to Heavy Anti-Cavalry on an average roll.
 {
-  const at = (hp, extra) => find("wounded_reach", { N: [far, ["HM", "D7"]], S: [home, ["HA", "D9", Object.assign({ hp }, extra)]] }, [END, { type: "move", uid: "N-HM1", to: "D8" }, { type: "attack", uid: "N-HM1", target: "S-HA1", die: 7 }, END]);
-  const r = at(7); ok(r.length === 1 && r[0].subject === "S-HA1" && r[0].safe.still && r[0].result === "removed", "wounded_reach: 7 HP in reach with a safe hex open, and it was removed");
+  const reply = [{ type: "move", uid: "N-HM1", to: "D8" }, { type: "attack", uid: "N-HM1", target: "S-HA1", die: 7 }, END];
+  const at = (hp, extra) => find("wounded_reach", { N: [far, ["HM", "D7"]], S: [home, ["HA", "D9", Object.assign({ hp }, extra)]] }, [END, ...reply]);
+  let r = at(7); ok(r.length === 1 && r[0].subject === "S-HA1" && r[0].why === "open" && r[0].result === "removed", "wounded_reach: 7 HP in reach with a safe hex still open, and it was removed");
   ok(!at(7.5).length, "wounded_reach, near miss: 7.5 HP survives an average roll, silent");
   ok(!at(7, { done: true }).length, "wounded_reach, near miss: no legal move was left, silent");
+  // It walked in with its last Stamina: no safe hex is open at the end, but all it did was move.
+  const walk = { N: [far, ["HM", "D7"]], S: [home, ["HA", "D12", { hp: 7 }]] }, step = (to) => ({ type: "move", uid: "S-HA1", to });
+  r = find("wounded_reach", walk, [step("D11"), step("D10"), step("D9"), END]); ok(r.length === 1 && r[0].why === "moved" && !r[0].safe.still, "wounded_reach: it only moved, with no safe hex left at the end");
+  // It attacked first and has no way back: only with --all.
+  const fight = { N: [far, ["HM", "D8"]], S: [home, ["HA", "D11", { hp: 7 }]] }, hit = [step("D9"), { type: "attack", uid: "S-HA1", target: "N-HM1", die: 7 }, END];
+  ok(!find("wounded_reach", fight, hit).length, "wounded_reach, near miss: it attacked first and had no safe hex left, silent");
+  r = find("wounded_reach", fight, hit, true); ok(r.length === 1 && r[0].aside && r[0].why === "acted", "wounded_reach: the same with --all is listed, marked aside");
+  ok(!find("wounded_reach", { N: [far, ["HM", "D13"]], S: [["HM", "D15", { hp: 1 }]].map((x) => x), }, [END], true).length, "wounded_reach, near miss: the flag holder is left out, with --all too");
 }
 // idle
 {
@@ -108,6 +140,8 @@ const far = ["HM", "D3"], home = ["HM", "D15"];   // a holder on each flag, out 
   ok(!lost.length, `every bank item's moment is found at its address${lost.length ? `: not ${lost.join(", ")}` : ""}`);
   ok(rolls(Core.load(bank[0].record).lite[0]).length === 11 && !unsure.length, `each of ${certain} certain removals works on all 11 rolls${unsure.length ? `: not ${unsure.join(", ")}` : ""}`);
   ok(bank.length === 40 && certain >= 12 && new Set(bank.map((x) => x.record.opts.format)).size === 4 && Math.max(...Object.values(per)) <= 2, `the bank: ${bank.length} items, ${certain} certain, four formats, at most 2 from a match`);
+  ok(bank.every((x) => x.version === byId(x.check).version), "every bank item was picked with today's version of its check");
+  ok(!bank.some((x) => { const y = moments(Core.load(x.record), [x.check]).find((z) => z.step === x.step && z.subject === x.subject); return y && (y.swap || y.holder); }), "no swap or holder item in the bank");
 }
 
 console.log(fails ? `${fails} FAILED` : "all passed");

@@ -1,9 +1,9 @@
 // A match record as a story and a list of flagged moments (Brief 065).
-// node sims/moments/report.js <record.json | folder> [--json <file>] [--note "<text>"] [--compact <file>] [--deep 5S,7S] [--games <n>] [--cores <n>]
+// node sims/moments/report.js <record.json | folder> [--json <file>] [--note "<text>"] [--compact <file>] [--deep 5S,7S] [--games <n>] [--cores <n>] [--all]
 // The report finds facts; whoever reads it judges them. Human records are private: this only writes where it is told to.
 "use strict";
 const fs = require("fs"), path = require("path");
-const Core = require("./core.js"), { CHECKS, versions, context, moments, byId } = require("./checks.js"), { sideTotal } = require("./chances.js");
+const Core = require("./core.js"), { CHECKS, versions, context, moments, hindsight, byId } = require("./checks.js"), { sideTotal } = require("./chances.js");
 const { E, W } = Core;
 const SIDE = { N: "North", S: "South" }, SIDES = ["N", "S"], f = (x) => E.fmt(x);
 const DEEP_GAMES = 40;
@@ -71,18 +71,25 @@ function counts(m) {
   return out;
 }
 
+/** missed_kill's marks: plain, swap (one that is a holder too counts here) or holder. */
+const markOf = (x) => (x.swap ? "swap" : x.holder ? "holder" : "plain");
+/** The moments in the order the report lists them: by side-turn, the marked missed kills last in each, then by step. */
+const listed = (m, list) => list.map((x) => [Core.turnAt(m, x.step).index, x.swap || x.holder ? 1 : 0, x]).sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]) || (a[2].step - b[2].step)).map((x) => x[2]);
+/** What the checks count apart from their moments. */
+const apart = (d) => ({ missed_kill_swap: d.moments.filter((x) => x.check === "missed_kill" && markOf(x) === "swap").length, missed_kill_holder: d.moments.filter((x) => x.check === "missed_kill" && markOf(x) === "holder").length, wounded_reach_acted: d.aside.length, warm_not_flagged: d.hindsight.length });
+
 const boardVersion = () => { try { return require("../../board/version.js").game || null; } catch (e) { return null; } };
 /** Everything the report prints, as data. */
 function analyse(m, note) {
-  const rec = m.record, times = {};
+  const rec = m.record, times = {}, every = moments(m, null, times, true), main = every.filter((x) => !x.aside);
   const squads = Object.fromEntries(SIDES.map((t) => [t, m.lite[0].units.filter((u) => u.team === t).map((u) => u.card)])), dice = Core.draws(m);
   return { kind: "moments-report", match: m.hash, game: rec.game || null, tools: boardVersion(), rules: rec.ruleset.id, format: rec.opts.format || null, brains: { N: Core.who(m, "N"), S: Core.who(m, "S") }, checks: versions(),
     note: note || rec.note || null, replay: { ok: true, steps: m.length, result: m.result, unfinished: m.unfinished, dice: dice.ok ? "follow the seed" : `can't be given again: ${dice.why}` },
-    first: rec.opts.first || "N", squads, story: story(m), moments: moments(m, null, times), counts: counts(m), times };
+    first: rec.opts.first || "N", squads, story: story(m), moments: listed(m, main), aside: every.filter((x) => x.aside), hindsight: hindsight(m, main), counts: counts(m), times };
 }
 const resultText = (r) => (!r ? "unfinished" : r.winner ? `${SIDE[r.winner]} wins, ${r.how}` : `draw, ${r.how}`);
 const table = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${f(v)}`).join(", ") || "none";
-function print(d) {
+function print(d, all) {
   const out = [], say = (x) => out.push(x === undefined ? "" : x);
   if (d.note) say(`Note: ${d.note}\n`);
   say(`Replay: ${d.replay.ok ? `OK, ${d.replay.steps} steps, ${resultText(d.replay.result)}` : d.replay.error}. Dice: ${d.replay.dice}.`);
@@ -97,6 +104,12 @@ function print(d) {
   say(`\nMOMENTS (${d.moments.length}; a flagged moment isn't always a mistake)`);
   let key = "";
   for (const x of d.moments) { const k = `${x.turn}${x.side}`; if (k !== key) { key = k; say(`${k} (${d.brains[x.side]})`); } say(`    ${x.address}  ${x.check}: ${x.text}`); }
+  const per = CHECKS.map((c) => [c.id, d.moments.filter((x) => x.check === c.id)]), marks = (l) => ["plain", "swap", "holder"].map((k) => `${l.filter((x) => markOf(x) === k).length} ${k}`).join(", ");
+  say(`\nPer check: ${per.map(([id, l]) => `${id} ${l.length}${id === "missed_kill" && l.length ? ` (${marks(l)})` : ""}`).join(" · ")}`);
+  say(`Left out of wounded_reach: ${d.aside.length} that attacked, fired, warmed up or braced and had no safe hex left${!d.aside.length ? "" : all ? ":" : " (--all lists them)"}`);
+  if (all) for (const x of d.aside) say(`    ${x.address}  ${x.turn}${x.side} ${x.text}`);
+  say(`Lost to a warm special, not flagged: ${d.hindsight.length} (hindsight; never counted as moments)`);
+  for (const x of d.hindsight) say(`    ${x.address}  ${x.turn}${x.side} ${x.text}`);
   say("\nCOUNTS");
   for (const t of SIDES) {
     const c = d.counts[t];
@@ -142,33 +155,35 @@ function folder(dir) {
     if (JSON.stringify(d.checks) === now) { if (!ready.has(d.match)) ready.set(d.match, { name, d }); continue; }
     notes.push(`${name}: made with other check versions, never added to today's: ${seen.has(d.match) ? "recomputed from the record" : "left out (its record isn't here)"}`);
   }
-  const row = (name, d) => ({ name, match: d.match, format: d.format || "none", rules: d.rules, brains: d.brains, result: d.replay.result, turns: d.story.length ? d.story[d.story.length - 1].turn : 0, sideTurns: { N: d.counts.N.turns, S: d.counts.S.turns }, moments: d.moments });
+  const row = (name, d) => ({ name, match: d.match, format: d.format || "none", rules: d.rules, brains: d.brains, result: d.replay.result, turns: d.story.length ? d.story[d.story.length - 1].turn : 0, sideTurns: { N: d.counts.N.turns, S: d.counts.S.turns }, moments: d.moments, apart: apart(d) });
   for (const [hash, { name, m }] of seen) rows.push(row(name, ready.has(hash) ? ready.get(hash).d : analyse(m)));
   for (const [hash, { name, d }] of ready) if (!seen.has(hash)) rows.push(row(name, d));
-  const totals = {}, add = (group, check, n) => { (totals[group] = totals[group] || {})[check] = (totals[group][check] || 0) + n; };
+  const totals = {}, also = {}, add = (group, check, n) => { (totals[group] = totals[group] || {})[check] = (totals[group][check] || 0) + n; };
   for (const r of rows) for (const t of SIDES) {
     const who = r.brains[t], groups = ["all", who === "human" ? "human" : "bot"].concat(who === "human" ? [] : [`brain ${who}`], [`format ${r.format}`]);
     for (const g of groups) { add(g, "side_turns", r.sideTurns[t]); for (const c of CHECKS) add(g, c.id, r.moments.filter((x) => x.side === t && x.check === c.id).length); }
   }
-  return { kind: "moments-folder", checks: versions(), notes, rows: rows.map((r) => Object.assign({}, r, { moments: Object.fromEntries(CHECKS.map((c) => [c.id, r.moments.filter((x) => x.check === c.id).length])) })), totals };
+  for (const r of rows) for (const [k, n] of Object.entries(r.apart)) also[k] = (also[k] || 0) + n;
+  return { kind: "moments-folder", checks: versions(), notes, rows: rows.map((r) => Object.assign({}, r, { moments: Object.fromEntries(CHECKS.map((c) => [c.id, r.moments.filter((x) => x.check === c.id).length])) })), totals, apart: also };
 }
 function printFolder(d) {
   const ids = CHECKS.map((c) => c.id), grid = (head, rows) => { const w = head.map((h, i) => Math.max(h.length, ...rows.map((r) => String(r[i]).length))); return [head].concat(rows).map((r) => r.map((x, i) => String(x).padEnd(w[i])).join("  ").trimEnd()).join("\n"); };
   const groups = Object.keys(d.totals).sort((a, b) => { const o = ["all", "human", "bot"], k = (x) => (o.includes(x) ? o.indexOf(x) : 3); return (k(a) - k(b)) || (a < b ? -1 : 1); });
   return [`Checks: ${Object.entries(d.checks).map(([k, v]) => `${k} v${v}`).join(", ")}`, ...d.notes, "", grid(["record", "match", "format", "rules", "north", "south", "result", "turns", ...ids], d.rows.map((r) => [r.name, r.match, r.format, r.rules, r.brains.N, r.brains.S, resultText(r.result), r.turns, ...ids.map((i) => r.moments[i])])),
-    "", `Totals over ${d.rows.length} match${d.rows.length === 1 ? "" : "es"} (each moment counts for the side whose turn it was)`, grid(["who", "side-turns", ...ids], groups.map((g) => [g, d.totals[g].side_turns, ...ids.map((i) => d.totals[g][i])]))].join("\n");
+    "", `Totals over ${d.rows.length} match${d.rows.length === 1 ? "" : "es"} (each moment counts for the side whose turn it was)`, grid(["who", "side-turns", ...ids], groups.map((g) => [g, d.totals[g].side_turns, ...ids.map((i) => d.totals[g][i])])),
+    "", `Of missed_kill: ${d.apart.missed_kill_swap || 0} swap, ${d.apart.missed_kill_holder || 0} holder, the rest plain. Counted apart: ${d.apart.wounded_reach_acted || 0} left out of wounded_reach (--all, one record at a time), ${d.apart.warm_not_flagged || 0} lost to a warm special, not flagged.`].join("\n");
 }
 
-module.exports = { analyse, print, deep, folder, printFolder, story, counts, job };
+module.exports = { analyse, print, markOf, deep, folder, printFolder, story, counts, job };
 
 if (require.main === module) (async () => {
   const args = process.argv.slice(2), opt = {}, files = [];
-  for (let i = 0; i < args.length; i++) { if (args[i].startsWith("--")) opt[args[i].slice(2)] = args[++i]; else files.push(args[i]); }
-  const unknown = Object.keys(opt).filter((k) => !["json", "note", "compact", "deep", "games", "cores"].includes(k) || opt[k] === undefined);
-  if (files.length !== 1 || unknown.length) { console.error(`${unknown.length ? `Not understood: --${unknown.join(", --")}\n` : ""}node sims/moments/report.js <record.json | folder> [--json <file>] [--note "<text>"] [--compact <file>] [--deep 5S,7S] [--games <n>] [--cores <n>]`); process.exit(2); }
+  for (let i = 0; i < args.length; i++) { if (args[i] === "--all") opt.all = true; else if (args[i].startsWith("--")) opt[args[i].slice(2)] = args[++i]; else files.push(args[i]); }
+  const unknown = Object.keys(opt).filter((k) => !["json", "note", "compact", "deep", "games", "cores", "all"].includes(k) || opt[k] === undefined);
+  if (files.length !== 1 || unknown.length) { console.error(`${unknown.length ? `Not understood: --${unknown.join(", --")}\n` : ""}node sims/moments/report.js <record.json | folder> [--json <file>] [--note "<text>"] [--compact <file>] [--deep 5S,7S] [--games <n>] [--cores <n>] [--all]`); process.exit(2); }
   const save = (file, x, indent) => { fs.writeFileSync(file, JSON.stringify(x, null, indent) + "\n"); console.error(`written: ${file}`); };
   if (fs.statSync(files[0]).isDirectory()) {
-    if (opt.compact || opt.deep || opt.note) throw new Error("--compact, --deep and --note take one record, not a folder");
+    if (opt.compact || opt.deep || opt.note || opt.all) throw new Error("--compact, --deep, --note and --all take one record, not a folder");
     const d = folder(files[0]);
     console.log(printFolder(d));
     if (opt.json) save(opt.json, d, 1);
@@ -177,7 +192,7 @@ if (require.main === module) (async () => {
   const m = Core.load(JSON.parse(fs.readFileSync(files[0], "utf8")));
   if (!m.ok) { console.error(`Replay: REFUSED. ${m.error}`); process.exit(1); }
   const d = analyse(m, opt.note);
-  console.log(print(d));
+  console.log(print(d, opt.all));
   if (opt.compact) {
     const c = Core.compact(Object.assign({}, m.record, { note: d.note }));
     const back = Core.load(c);
