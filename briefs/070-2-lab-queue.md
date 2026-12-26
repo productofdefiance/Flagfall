@@ -53,3 +53,30 @@ What a queued night does when a release run is playing and a build merges behind
 
 ## Report
 *Filled in by Claude Code.*
+
+- **What's in:** both parts. Runs on main wait in line, and a run asks what is left to play when it starts. Night and rush runs leave out the machines other lab runs are using, and play in two waves when that made their share smaller.
+- **Anything beyond the brief, and why:**
+  - **Reading main at the start isn't enough.** A run's results reach main through a pull request that lately took 14 minutes to 15 hours to merge, and the next run in line starts as soon as the first ends. It would have found the same job orders still queued and played them again. So a run also reads the open results pull requests: an order one of them moves out of the queue has been played. Release runs already had this guard (review F1).
+  - **It covers every run on main,** also a push and job orders named by hand, not only runs with none named.
+  - **A restart keeps the night's name,** so job orders set aside for a release run are still filed as the night's.
+- **What a queued night does when a release run is playing and a build merges behind it, step by step:**
+  1. Release run R (version A) is playing. The night checks end and start the lab: night run N waits. Build B merges: its run P waits behind N. Before, P would have replaced N.
+  2. R ends and opens its results pull request. N starts at once, takes main as it is now (B included), and sees R's results in the open pull request, so A isn't played again.
+  3. B needs a release run and none is filed, so N plays B's first. If B is main's newest commit, N plays the night's job orders with it. If something merged after B, N plays B alone, sets the job orders aside and queues a new night run, N2.
+  4. P starts. B's release run is in N's results pull request, so P has nothing to play and ends without playing machines.
+  5. N2, if there is one, plays the job orders. If B changed no game, N gives it a "same games as" line instead of a release run and plays the job orders straight away.
+- **Checks run and results (paste regression hashes):**
+  - In this session, all passed: `test_queue_now.js` (new, 13: the plan job's own steps on a made-up repository), `test_capacity.js` (55), `test_workflows.js`, `test_release_checks.js`, `test_cancel.js`, `test_night_once.js`, `test_tools.js`.
+  - The brief's cases: alone 18 in one go; beside a run using 12, 6 in two waves (12 parts, then 8); 18 in use, the minimum of 2; queue unreadable, 18. Rush the same.
+  - Skipped here: the other tests, the replay hashes and all simulations. No file in `board/` and no game-key file changed (`plan.js` is untouched). GitHub runs the full quick set on the pull request.
+- **Baseline table (rule changes only):** n/a.
+- **Bot minimum (met / not met, with numbers):** n/a.
+- **Primer (lessons added or changed, or none):** none.
+- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** n/a.
+- **What can only be proven on main:** that GitHub keeps several runs waiting in order. To see it: two `lab` runs on main "pending" at once in the Actions tab, and neither cancelled.
+- **Known gaps:**
+  - The overlap the brief accepts (README, The lab).
+  - A night run's second wave doesn't count its own release checks if they are still playing, so it can use a few machines too many until they end.
+  - If GitHub can't list the open results pull requests, main alone decides, as before, and an order could be played twice.
+- **Flags closed / opened:** closed F070-1 and F070-2. Opened F070-2-1 (`ASK`).
+- **Pull request:** PRLINK, from `claude/sharp-carson-s67qyu`.
