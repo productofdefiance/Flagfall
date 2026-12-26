@@ -1,7 +1,7 @@
-STATUS · updated 26 Dec 2026, 6:19 am ET
+STATUS · updated 26 Dec 2026, 6:31 am ET
 
 NEEDS YOU · 3
-  1. Review 070-2 Lab queue · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/220/
+  1. Hands-on check, then merge 070-2 Lab queue · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/220
   2. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070-2.md#:~:text=F070%2D2%2D1
   3. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/main/flags/065-2.md#:~:text=F065%2D2%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 17 jobs waiting, oldest 126 min · lab using 6 of 20
+  Queue: 14 jobs waiting, oldest 137 min · lab using 6 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
@@ -40,9 +40,10 @@ FLAGS (open, newest first)
 BUILDS
   Building
     068 Heavy skewer · PR #219 · Draft · checks pass · not reviewed
-    070-2 Lab queue · PR #220 · Ready · checks pass · not reviewed
+    070-2 Lab queue · PR #220 · Ready · checks pass · reviewed: merge
   Ready to start
     065-3 Trades
+    065-4 Scorecard
   Waiting
     067 Brain 18 ← 068, 069
   Merged (last 3)
