@@ -1,0 +1,10 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+v315-default,brain17,brain17,v3.15,s9,default,1000,421,492,37,35,15,0,0,897,2,14,72,15,87,2,17.47,913,0.4556,0.4655,0.0158
+v316-lm,brain17,brain17,v3.16,s9,default,1000,463,456,35,29,17,0,0,886,2,31,64,17,81,2,17.73,919,0.3493,0.5065,0.0158
+v316-hm,brain17,brain17,v3.16,s9,default,1000,440,482,40,25,13,0,0,895,3,24,65,13,78,3,17.28,922,0.4143,0.4865,0.0158
+v316-ha,brain17,brain17,v3.16,s9,default,1000,441,465,40,37,17,0,0,886,2,18,77,17,94,2,19.09,906,0.3653,0.4895,0.0158
+v316-hr,brain17,brain17,v3.16,s9,default,1000,482,467,24,21,6,0,0,917,4,28,45,6,51,5,17.18,949,0.3309,0.509,0.0158
+v316-lr,brain17,brain17,v3.16,s9,default,1000,489,463,20,24,4,0,0,922,1,29,44,4,48,1,17.02,952,0.3162,0.511,0.0158
+v316-la,brain17,brain17,v3.16,s9,default,1000,482,435,46,26,11,0,0,869,2,46,72,11,83,3,18.29,917,0.4678,0.5335,0.0158
+v316-lm-hp25,brain17,brain17,v3.16,s9,default,1000,462,459,29,38,12,0,0,900,1,20,67,12,79,1,16.83,921,0.3029,0.497,0.0158
+v316-lm-oldcharge,brain17,brain17,v3.16,s9,default,1000,503,431,29,27,10,0,0,906,1,27,56,10,66,1,17.2,934,0.2987,0.537,0.0158
