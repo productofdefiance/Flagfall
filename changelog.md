@@ -59,6 +59,40 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 56 — Brief 070 · Night Publish (2026-12-26)
+
+The night moves to 2 am to 10 am ET and starts the lab every time, and a merged version goes live within minutes. Nothing in the game changes.
+
+**What the Editor will notice**
+- The lab plays its queue between 2 am and 10 am ET. Until now it only did when GitHub's own late schedule started the night, never when the status board did.
+- A merge followed closely by a docs or tooling merge still goes live (on 25 Dec one waited hours).
+- A new version reaches the live site before the lab takes the machines and before the status page or a preview updates (on 26 Dec one took 29 minutes).
+- The board says "didn't start tonight" from 5 am ET, 3 hours after the window opens.
+
+**Under the hood**
+- `capacity.json`: the new hours, `nightReserve` (night and rush runs leave 2 of 20 machines free) and `nightMissedAfterHours`. The tests read the hours from it.
+- `night-checks.yml`: starts at 07:07, 07:37 and 08:37 UTC; a last job, `start the lab`, starts `lab.yml` with its new `night` input. The lab no longer listens for the night checks. A night run again because its tests hit their limit doesn't start the lab twice (`night_once.js --lab`).
+- `night_once.js`: the night the clocks go forward has no 2 am; it now begins at 3 am instead of being taken for the night before.
+- `play-links.yml`: main's publish stops only when a newer merge gets a publish of its own; main has its own queue, and each pull request has one.
+- `tools/pages-deploy.js` asks GitHub whether main's newest version is live. Previews and the status page hold their push for up to 10 minutes; a merge's lab run waits up to 20. If GitHub can't say, everything goes ahead.
+- `status-board.yml`: a page that couldn't be published is published by the next run, even if the board says the same.
+
+## No game version · Build 56 — Brief 065-2 · Match moments, less noise (2026-12-26)
+
+A tooling build: three of the match checks now flag far fewer moments, and lose few of the real ones. Nothing a player sees changes.
+
+**What the Editor will notice**
+- "In a warm special's reach" now means the warm specials could remove the unit together, by the game's own damage. It flags about 5 moments a match instead of 18.
+- "Wounded and in reach" now means the unit could have been safe at no cost. It flags about one every two matches instead of six a match.
+- "Missed kill" flags the same moments, but marks two that are often right: the unit removed someone else, or it was holding its flag.
+- The report counts apart what it leaves out, and lists the units a warm special removed without a warning.
+
+**Under the hood**
+- `chances.js`: `specialDamage` asks the engine for the most a charged special could do to each enemy, from every hex it can move to.
+- `warm_reach`, `wounded_reach` and `missed_kill` are version 2; `idle`, `luck` and `lone_holder` find what they found.
+- The exam's 40 positions are picked again with the new versions; the 13 certain missed kills are the same ones.
+- `report.js --all` lists what `wounded_reach` leaves out.
+
 ## No game version · Build 56 — Brief 065 · Match moments (2026-12-26)
 
 A tooling build: one command turns a match record into a turn-by-turn story and a list of flagged moments, and an exam plays a brain through saved ones. Nothing a player sees changes.
