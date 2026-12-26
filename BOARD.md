@@ -1,4 +1,4 @@
-STATUS · updated 25 Dec 2026, 11:43 pm ET
+STATUS · updated 25 Dec 2026, 11:58 pm ET
 
 NEEDS YOU · 6
   1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/
@@ -15,7 +15,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 3 jobs waiting, oldest 2 min
+  Queue: clear
   screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec
   screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec
   same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
@@ -58,7 +58,8 @@ CHATS
     FF Main v4.11.00 - · full status check and the agenda for the next few days · opened 24 Dec
     FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec
     FF Main v4.11.00 - Open items · the work list, one item at a time: open pull requests, stale chats, flags · opened 25 Dec
+    FF Bot v4.11.02 - · the next brain brief: warm specials, finishing, holding and spacing, all four formats · opened 25 Dec
   Closed (last 5)
-    FF Games v4.10.00 - One-type series · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…
+    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…
     FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…
 (cut to fit: the rest is on the status page)
