@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 6:00 am ET
+STATUS · updated 26 Dec 2026, 6:18 am ET
 
 NEEDS YOU · 3
   1. Review 070-2 Lab queue · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/220/
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 10 jobs waiting, oldest 107 min · lab using 3 of 20
+  Queue: 16 jobs waiting, oldest 125 min · lab using 6 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
