@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T08:13:09.870Z",
- "board": "STATUS · updated 26 Dec 2026, 3:13 am ET\n\nNEEDS YOU · 1\n  1. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17\n  Building: 065-2 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (25 Dec, 9:37 pm ET)\n  Queue: 35 jobs waiting, oldest 13 min · lab using 1 of 20\n  screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec\n  screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec\n  same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  nightly v4.11.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 25 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    065-2 Match moments · PR #216 · Draft · checks running · not reviewed\n  Ready to start\n    070 Night and publish\n  Waiting\n    067 Brain 18 ← 068, 069\n    068 Night and publish ← not stated\n  Merged (last 3)\n    065 Match moments · 26 Dec\n    055 Cavalry lab · v4.12.00 · 26 Dec\n    066 Reload dot · v4.11.02 · 25 Dec\n\nCHATS\n  Open\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF Main v4.11.02 - Open items · work through open pull requests, flags and build order (#202 first, then #208) · opened 26 Dec\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n  Closed (last 5)\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n    FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…\n    FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…\n",
+ "updated": "2026-12-26T08:21:44.087Z",
+ "board": "STATUS · updated 26 Dec 2026, 3:21 am ET\n\nNEEDS YOU · 1\n  1. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17\n  Building: 065-2 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (25 Dec, 9:37 pm ET)\n  Queue: 16 jobs waiting, oldest 9 min\n  release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec\n  study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec\n  screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec\n  screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec\n  screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec\n  same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  nightly v4.11.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 25 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    065-2 Match moments · PR #216 · Draft · checks running · not reviewed\n  Ready to start\n    070 Night and publish\n  Waiting\n    067 Brain 18 ← 068, 069\n    068 Night and publish ← not stated\n  Merged (last 3)\n    065 Match moments · 26 Dec\n    055 Cavalry lab · v4.12.00 · 26 Dec\n    066 Reload dot · v4.11.02 · 25 Dec\n\nCHATS\n  Open\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF Main v4.11.02 - Open items · work through open pull requests, flags and build order (#202 first, then #208) · opened 26 Dec\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n  Closed (last 5)\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n    FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…\n    FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 1",
@@ -41,7 +41,22 @@
      "mark": null
     },
     {
-     "text": "Queue: 35 jobs waiting, oldest 13 min · lab using 1 of 20",
+     "text": "Queue: 16 jobs waiting, oldest 9 min",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec",
+     "indent": 1,
+     "mark": null
+    },
+    {
+     "text": "screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec",
      "indent": 1,
      "mark": null
     },
@@ -290,7 +305,7 @@
   }
  },
  "schema": 2,
- "updatedText": "26 Dec 2026, 3:13 am ET",
+ "updatedText": "26 Dec 2026, 3:21 am ET",
  "main": {
   "game": "v4.12.00",
   "build": 56,
@@ -304,11 +319,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 35 jobs waiting, oldest 13 min · lab using 1 of 20",
+  "text": "Queue: 16 jobs waiting, oldest 9 min",
   "mark": null,
-  "jobsWaiting": 35,
-  "oldestWaitMin": 13,
-  "labUsing": 1
+  "jobsWaiting": 16,
+  "oldestWaitMin": 9,
+  "labUsing": 0
  },
  "nightly": {
   "state": "pass",
@@ -387,6 +402,36 @@
   "mergedLimit": 3
  },
  "results": [
+  {
+   "id": "2026-12-26_release_release-v4-12-00",
+   "kind": "release",
+   "version": "v4.12.00",
+   "date": "2026-12-26",
+   "dateText": "26 Dec",
+   "share5": 0.092,
+   "share7": 0.103,
+   "line": "4 matchups, 4,000 games"
+  },
+  {
+   "id": "2026-12-25_study_cavlab-r1-slot13",
+   "kind": "study",
+   "version": "v4.11.00+055",
+   "date": "2026-12-25",
+   "dateText": "25 Dec",
+   "share5": null,
+   "share7": null,
+   "line": "18 matchups, 3,024 games"
+  },
+  {
+   "id": "2026-12-25_screen_skewer-size-screen",
+   "kind": "screen",
+   "version": "v4.11.02+pr213",
+   "date": "2026-12-25",
+   "dateText": "25 Dec",
+   "share5": null,
+   "share7": 0.04,
+   "line": "12 matchups, 3,600 games"
+  },
   {
    "id": "2026-12-25_screen_onetype-mirrors-screen",
    "kind": "screen",
@@ -22145,6 +22190,18 @@
  },
  "otherRuns": [
   {
+   "id": "2026-12-25_study_cavlab-r1-slot13",
+   "title": "Brief 055, What ships 6 (the Editor, 25 Dec 2026): which foot unit…",
+   "dateText": "25 Dec",
+   "line": "18 matchups, 3024 games (per-matchup numbers in tables/outcomes.csv)."
+  },
+  {
+   "id": "2026-12-25_screen_skewer-size-screen",
+   "title": "none test screen",
+   "dateText": "25 Dec",
+   "line": "12 matchups, 3600 games (per-matchup numbers in tables/outcomes.csv)."
+  },
+  {
    "id": "2026-12-25_screen_onetype-mirrors-screen",
    "title": "Test screen",
    "dateText": "25 Dec",
@@ -22167,6 +22224,12 @@
    "title": "Same games as v4.10.00",
    "dateText": "25 Dec",
    "line": "v4.11.01 changed no game, so the lab reused v4.10.00’s release games."
+  },
+  {
+   "id": "earlier-releases",
+   "title": "Earlier release runs",
+   "dateText": "26 Dec",
+   "line": "v4.12.00, on Trends."
   }
  ],
  "openFlags": [
