@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 12:04 am ET
+STATUS · updated 26 Dec 2026, 12:09 am ET
 
 NEEDS YOU · 5
   1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/
@@ -55,9 +55,10 @@ CHATS
   Open
     FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec
     FF Bot v4.11.02 - · the next brain brief: warm specials, finishing, holding and spacing, all four formats · opened 25 Dec
+    FF Main v4.11.02 - Open items · work through open pull requests, flags and build order (#202 first, then #208) · opened 26 Dec
   Closed (last 5)
     FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…
     FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…
     FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…
     FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…
-    FF Main v4.11.00 - v4.11.02 · closed 25 Dec · #201, #207, #192, #198, #212 and #213 done; Skewer locked at 1.5; Quick Draw to…
+(cut to fit: the rest is on the status page)
