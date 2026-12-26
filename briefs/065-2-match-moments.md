@@ -118,4 +118,4 @@ None. A design chat runs it on its own records before the merge.
   - `missed_kill` names one attacker. If that one is marked, an unmarked unit with the same chance isn't mentioned.
   - Tested on computer-only matches only.
 - **Flags closed / opened:** closed F065-1 to F065-4 (`flags/065.md`). Opened F065-2-1 (`flags/065-2.md`): `warm_reach` is still under 8 of 20.
-- **Pull request:** PR_LINK
+- **Pull request:** #216, https://github.com/productofdefiance/Flagfall/pull/216
