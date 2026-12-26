@@ -1,16 +1,18 @@
-STATUS · updated 26 Dec 2026, 3:22 am ET
+STATUS · updated 26 Dec 2026, 3:29 am ET
 
-NEEDS YOU · 1
-  1. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1
+NEEDS YOU · 3
+  1. F070-2 · 26 Dec · The 2 free machines are counted per lab run, not across them. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2
+  2. F070-1 · 26 Dec · A merge can still push a waiting night out of the lab's queue. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D1
+  3. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17
-  Building: 065-2 → none · no version
+  Building: 065-2 → none · no version; 070 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 21 jobs waiting, oldest 10 min
+  Queue: 23 jobs waiting, oldest 16 min · lab using 1 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
   screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec
@@ -27,18 +29,20 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under
 
 FLAGS (open, newest first)
-  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72…
-    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
-    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
-    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
-    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…
+  ! F070-2 · ASK · 26 Dec · The 2 free machines are counted per lab run, not across…
+  ! F070-1 · ASK · 26 Dec · A merge can still push a waiting night out of the lab's…
+  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368…
+    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
+    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…
 
 BUILDS
   Building
     065-2 Match moments · PR #216 · Draft · checks running · not reviewed
+    070 Night and publish · PR #218 · Draft · checks running · not reviewed
   Ready to start
-    070 Night and publish
+    none
   Waiting
     067 Brain 18 ← 068, 069
     068 Night and publish ← not stated
