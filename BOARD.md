@@ -1,7 +1,7 @@
-STATUS · updated 26 Dec 2026, 1:20 am ET
+STATUS · updated 26 Dec 2026, 1:26 am ET
 
 NEEDS YOU · 5
-  1. Review 065 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/208/
+  1. Hands-on check, then merge 065 Match moments · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/208
   2. F065-4 · 25 Dec · luck can't be in the exam. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D4
   3. F065-3 · 25 Dec · missed_kill can't see a fair swap. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D3
   4. F065-2 · 25 Dec · wounded_reach calls a hex safe without its price. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065.md#:~:text=F065%2D2
@@ -14,7 +14,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: 24 jobs waiting, oldest 1 min · lab using 11 of 20
+  Queue: 27 jobs waiting, oldest 8 min · lab using 13 of 20
   screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec
   screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec
   same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
@@ -40,7 +40,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    065 Match moments · PR #208 · Ready · checks pass · not reviewed
+    065 Match moments · PR #208 · Ready · checks pass · reviewed: merge
   Ready to start
     067 Brain 18
   Waiting
