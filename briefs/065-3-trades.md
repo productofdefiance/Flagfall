@@ -1,7 +1,5 @@
 # Brief 065-3 — Trades
 
-**ON HOLD, don't build (the Editor, 26 Dec 2026).** The design below is out of date: he is rethinking what counts as a trade, including trades that play out over several turns. If this build was started, stop and say so.
-
 | | |
 |---|---|
 | Game version | none (tooling; no `board/` change) |
@@ -9,40 +7,48 @@
 | Lane | Lab |
 | Rule set | none |
 | Date | 26 Dec 2026 |
-| Goal | The match report shows a trade as a trade, with counts for both sides and no verdict |
+| Goal | The match report shows every trade in one table, under the unit scorecard |
 | Branch | Any branch your session may push to, started from `brief/065-3-trades` |
 | Flags | F065-2-1 |
 | Waits on | 065 |
-| Order | On hold: don't start |
+| Order | Start after 065-4 (the scorecard) merges: both change `sims/moments/report.js`, and this table sits under the scorecard. It changes no game, so it can run beside any other build |
 
 ## Context
-F065-2-1 asked whether `warm_reach` should drop units that had just acted and had no safe hex left. The Editor's answer, 26 Dec 2026 (chat FF Main v4.11.02 - Open items): neither drop them nor list them like mistakes. He often makes that trade on purpose, and whether it was worth it depends on the situation. So the report counts what each side got and gave, and the reader judges.
+F065-2-1 asked whether `warm_reach` should drop units that had just acted. The Editor's answer, 26 Dec 2026 (chat FF Main v4.11.02 - Open items): whether such a move was worth it depends on the situation, so the report should show the trade and let the reader judge. He then defined a trade and set the table's layout. This replaces every earlier version of this brief.
 
-**Counts only.** No points for a kill or a special, no total score, no "good" or "bad". What a unit is worth is the bot's own setting and may change; a report must stay comparable when it does.
+**The Editor's definition.** A trade is one unit over two turns: what it deals on its own turn, and what it takes on the enemy's next turn. It must deal damage and take damage, and at least one unit must be lost.
 
 ## Scope
-**In:** `warm_reach` (version 3), the report, the exam, the README, the public bank if an item changes. **Out:** which units `warm_reach` flags (the same as version 2); `wounded_reach` and its `--all` list; any other check; any screen, brain, rule or lab job; any value for a kill or a special.
+**In:** the trade table in `sims/moments/report.js` (one record), `--json`, the exam's `traded` column, the README. **Out:** which units any check flags; the public bank; the after-match screen; a value for a kill, a special or a unit; any verdict.
 
 ## What to build
-1. **Kinds.** Every `warm_reach` moment gets one of three kinds:
-   - `trade`: no safe hex was still open at the turn's end, and the unit attacked, pulled or fired that turn.
-   - `setup`: no safe hex was still open, and it only warmed up or braced (with or without moving).
-   - `plain`: everything else (a safe hex was still open, or it only moved or did nothing).
-2. **The count**, on each `trade` and `setup`. All of it from the engine's own events:
-   - **Got**, by this unit in this side-turn: HP removed (never more than the target had left), units removed, and for each one whether its special was still unfired; damage to the enemy flag. For a `setup`, also whether the special it warmed was fired later, and what that did, or that it lapsed or was lost.
-   - **Gave**, in the enemy's next side-turn: HP this unit lost, whether it was removed, and, if it was, whether its own special was still unfired. A special fires once a match, so an unfired one is lost with the unit.
-   - **Specials count one way, for both sides:** a unit removed before it fired takes its special with it. A special the enemy fired at this unit is not counted (the Editor, 26 Dec 2026): what it did is already in the HP lost.
-   - If the match ended before the enemy's next side-turn, say so; don't print zeros.
-3. **The report.**
-   - `plain` moments first, then a section "Trades", then "Set-ups". One line each, for example: "Trade: LM dealt 9 HP and removed LC, Breakaway unfired; then lost 16 HP and was removed, Pick Off unfired."
-   - One summary line a side: how many trades and set-ups, HP dealt and lost, units removed and lost, and specials lost unfired on each side. Count each unit and special once.
-   - The words "mistake", "bad", "good", "worth it" and "fair" never appear in it. Say once, in the header, what the count can't see: position, cover for the flag, and what a teammate did with the opening.
-   - A folder's report counts the three kinds apart. `--json` carries the kind and every count as fields.
-4. **The exam.** A run that ends in a `trade` or `setup` for the item's unit is counted as `trade` or `setup`, in columns of their own, never as `failed`. `plain` stays `failed`. In the public bank, `warm_reach` items are `plain` ones only; replace any that aren't.
-5. Close F065-2-1.
+1. **Find the trades.** For each unit and each of its side's turns:
+   - **Dealt:** the damage it dealt by its own actions in that turn, to any enemy.
+   - **Took:** the damage it took in the enemy's next turn, from any enemy.
+   - It is a trade if both are above 0 and at least one unit was removed by those hits: an enemy it hit, or the unit itself.
+   - A loss two or more turns later is not part of it. A teammate hit instead is not part of it. A turn the match ended in, or that was never answered, makes no trade.
+2. **Join trades that share a hit.** Two trades that contain the same hit become one row, and so on through the chain. Each hit then counts once, so nobody's loss appears twice.
+3. **The table**, one for the match. Made-up example:
+
+   | You lost | HP | Turn | HP | Bot lost |
+   |---:|---:|:---:|:---|:---|
+   | | 5.5 | 2 | 16 | **LM** |
+   | **LC2** | 18 | 2–3 | 4 | **LM2, LA** |
+   | **LC** | 13 | 6–7 | 18.5 | **LR2** |
+   | **2 units** | **36.5** | **Total** | **38.5** | **4 units** |
+
+   - The turn is the middle column. HP is on the inside, the units removed on the outside, each in the order they fell. A side that lost no unit gets an empty cell.
+   - Left is the human, right the opponent. With two bots or two humans, South is left and North right, and the headings say so.
+   - Rows are ordered by first turn, then by first hit. A row that spans turns shows both ends.
+   - HP is damage taken in that row by that side: overkill not counted, shown to the nearest half. Damage to a side's flag is added as `9 + flag 3`. Totals are rounded from the exact sum.
+   - One line under the table names every unit lost outside a trade, with its turn. The units in the Total row plus that line equal the units lost in the scorecard.
+   - It never says who started a trade, and never "good", "bad", "mistake", "worth it" or "fair".
+4. **`--json`:** each row with its trades (unit, side, turn, dealt, took), exact numbers.
+5. **The exam.** In a `warm_reach` item, when the brain's unit is flagged but dealt damage in that turn, count the run as `traded`, in a column of its own, not as `failed`. Whether the enemy's reply would have made it a full trade isn't known at that point, and the README says so. The other checks' results don't change.
+6. Close F065-2-1 with the Editor's answer.
 
 ## Rules it touches
-None. It reads specials (6.16, 6.17), Brace, pulls and flag damage from the engine.
+None. It reads hits, specials (6.16, 6.17), pulls and flag damage from the engine.
 
 ## Bot minimum
 n/a
@@ -51,20 +57,21 @@ n/a
 None: no rule, unit or screen changes.
 
 ## Must not change
-Every game, preset and replay hash. The number of `warm_reach` moments over the bank's matches (368) and the units removed that they catch (141 of 165). The other five checks' moments.
+Every game, preset and replay hash; every check's moments and counts; the scorecard and the COUNTS lines.
 
 ## Checks before opening the pull request
-- `test_checks.js`, a made-up position for each: attacked with no way back (`trade`); warmed up with no way back (`setup`); attacked with a safe hex still open (`plain`); only moved (`plain`); an overkill hit counts only the HP the target had; a unit lost with its special unfired, and one lost after firing; an enemy removed with its special unfired, and one removed after firing; a unit removed by two trading units' hits counts once in the summary; the match ends first.
-- An exam run that ends in a trade isn't `failed`.
+- Made-up positions: a kill for a kill; damage for a kill, and the reverse; damage both ways with nobody lost (no trade); a unit lost two turns after its kill (no trade); a kill never answered; a teammate hit instead; an overkill hit; one special that removes three units; three trades in a chain (one row, each hit once); two trades in the same turns with no shared hit (two rows); the match ending before the reply.
+- In every one of the bank's 72 matches: no hit is in two rows; units in the Total row plus the line under the table equal the units lost.
+- An exam run whose flagged unit dealt damage is `traded`; one that only moved or warmed up is still `failed`.
 - `test_core.js`, `self_test.js`, `test_tools.js` and `test_game_files.js` pass.
-- Human match records are private: every test and example uses made-up or computer-only positions.
+- Human match records are private: tests and examples use made-up or computer-only positions.
 
 ## The Editor's hands-on check
-None. The design chat runs the report on its own records and shows him the Trades section.
+None. The design chat shows him the table of his next game.
 
 ## Report back
-- Over the bank's 72 matches: how many of each kind, and how many of each were removed next turn.
-- The summary line of three computer-only matches, as printed.
+- Over the bank's 72 matches: trades, rows after joining, the longest row in turns, and units lost outside a trade. If any row spans more than four turns, print one: joining may be going too far.
+- The table of one computer-only 13v13 match, as printed.
 
 ---
 
