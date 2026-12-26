@@ -59,6 +59,19 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 56 — Brief 065-3 · Trades (2026-12-26)
+
+A tooling build: every match report now shows the trades in one table, under the scorecard. Nothing a player sees changes.
+
+**What the Editor will notice**
+- One row a trade: the units and HP each side lost, with the turn in the middle. You are on the left, the bot on the right.
+- Trades that share a hit are one row, so nobody's loss appears twice.
+- A line under the table names every unit lost outside a trade.
+- The exam counts a unit left in a warm special's reach after dealing damage as `traded`, not as failed.
+
+**Under the hood**
+- `sims/moments/trades.js`, printed by `report.js` and saved by `--json`; it reads the same hits as the scorecard.
+
 ## No game version · Build 56 — Brief 065-4 · Unit scorecard (2026-12-26)
 
 A tooling build: every match report now opens with a cricket-style scorecard for each side. Nothing a player sees changes.
