@@ -123,7 +123,7 @@ Lost outside a trade: South: LM2 (turn 2), HA2 (turn 9)
 - **Anything beyond the brief, and why:** none.
 - **Checks run and results (paste regression hashes):**
   - Nothing in `board/`, no lab file, no check and no bank item changed, so every game and moment is untouched and there are no hashes to compare. The scorecard and COUNTS are identical in all 72 matches, compared against the code before this build.
-  - `test_checks.js` gains every made-up position the brief lists, the headings with a human on either side, `traded` against `failed`, and the two 72-match rules on every match in the bank.
+  - `test_checks.js` gains every made-up position the brief lists, the headings with a human on either side, `traded` against `failed`, and the two balance rules on every match in the bank.
   - In this session it passes, and so do `test_core.js`, `self_test.js`, `test_tools.js` and `test_game_files.js`. Skipped here: the rest of the quick set, because no game file changed. GitHub runs it on the pull request.
 - **Baseline table (rule changes only):** n/a.
 - **Bot minimum (met / not met, with numbers):** n/a.
