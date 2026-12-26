@@ -59,6 +59,22 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
 
+## No game version · Build 56 — Brief 065 · Match moments (2026-12-26)
+
+A tooling build: one command turns a match record into a turn-by-turn story and a list of flagged moments, and an exam plays a brain through saved ones. Nothing a player sees changes.
+
+**What the Editor will notice**
+- A copied match record can be read by a script instead of by hand: every side-turn's actions, damage, removals and unused Command, then the moments worth a look.
+- Six checks flag moments: a missed kill, a unit left in a warm special's reach, a wounded unit left where it could be removed, a unit doing nothing, unlikely dice, and a last unit's care of its flag.
+- Every moment has an address that opens the match at that exact point, ready for later work such as replays and puzzles.
+- The exam gives a new brain 40 saved positions and says which it now handles differently. It reports, it never blocks a build.
+- Human match records are private from now on: none is kept in this repository. The old summary of recorded matches is gone from it (Match 3's move log stays; a test uses it).
+
+**Under the hood**
+- `sims/moments/`: `core.js` (replay, addresses, playing on), `checks/`, `report.js`, `exam.js`, `bank.js` and 40 positions from computer-only matches. `sims/moments/README.md` says how to use them.
+- `measures.js`: the "who stands in reach of a warm special" part of `specialsafety` is now a function both tools call; its numbers are the same.
+- `tools/run-tests.js` also finds tests in `sims/moments/`.
+
 ## v4.12.00 · Build 56 — Brief 055 · Cavalry lab (2026-12-26)
 
 **What the Editor will notice**
