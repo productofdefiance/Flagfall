@@ -131,4 +131,4 @@ Lost outside a trade: South: LM2 (turn 2), HA2 (turn 9)
 - **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** n/a.
 - **Known gaps:** a long chain is one row, as above; `--json` keeps the single trades in it. Tested on computer-only matches only.
 - **Flags closed / opened:** closed F065-2-1 (`flags/065-2.md`). Opened none.
-- **Pull request:** PRLINK
+- **Pull request:** #224, https://github.com/productofdefiance/Flagfall/pull/224
