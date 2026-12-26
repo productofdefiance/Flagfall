@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 4:09 am ET
+STATUS · updated 26 Dec 2026, 4:13 am ET
 
 NEEDS YOU · 5
   1. Review 065-2 Match moments · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/216/
@@ -10,11 +10,11 @@ NEEDS YOU · 5
 
 VERSION
   On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17
-  Building: 065-2 → none · no version; 070 → none · no version
+  Building: 065-2 → none · no version; 068 → YY · would be v4.13.00 if merged next; 070 → none · no version
 
 RESULTS (last 24 hours)
   Nightly checks: pass (25 Dec, 9:37 pm ET)
-  Queue: clear
+  Queue: 3 jobs waiting, oldest 0 min · lab using 1 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
   screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec
@@ -42,9 +42,10 @@ FLAGS (open, newest first)
 BUILDS
   Building
     065-2 Match moments · PR #216 · Ready · checks pass · not reviewed
+    068 Heavy skewer · PR #219 · Draft · checks running · not reviewed
     070 Night and publish · PR #218 · Ready · checks pass · not reviewed
   Ready to start
-    068 Heavy skewer
+    none
   Waiting
     067 Brain 18 ← 068, 069
   Merged (last 3)
@@ -60,6 +61,4 @@ CHATS
   Closed (last 5)
     FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…
     FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…
-    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…
-    FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…
 (cut to fit: the rest is on the status page)
