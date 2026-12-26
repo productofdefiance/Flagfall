@@ -1,12 +1,22 @@
 {
- "updated": "2026-12-26T08:22:51.327Z",
- "board": "STATUS · updated 26 Dec 2026, 3:22 am ET\n\nNEEDS YOU · 1\n  1. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17\n  Building: 065-2 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (25 Dec, 9:37 pm ET)\n  Queue: 21 jobs waiting, oldest 10 min\n  release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec\n  study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec\n  screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec\n  screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec\n  screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec\n  same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  nightly v4.11.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 25 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…\n\nBUILDS\n  Building\n    065-2 Match moments · PR #216 · Draft · checks running · not reviewed\n  Ready to start\n    070 Night and publish\n  Waiting\n    067 Brain 18 ← 068, 069\n    068 Night and publish ← not stated\n  Merged (last 3)\n    065 Match moments · 26 Dec\n    055 Cavalry lab · v4.12.00 · 26 Dec\n    066 Reload dot · v4.11.02 · 25 Dec\n\nCHATS\n  Open\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF Main v4.11.02 - Open items · work through open pull requests, flags and build order (#202 first, then #208) · opened 26 Dec\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n  Closed (last 5)\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n    FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…\n    FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…\n",
+ "updated": "2026-12-26T08:29:44.298Z",
+ "board": "STATUS · updated 26 Dec 2026, 3:29 am ET\n\nNEEDS YOU · 3\n  1. F070-2 · 26 Dec · The 2 free machines are counted per lab run, not across them. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2\n  2. F070-1 · 26 Dec · A merge can still push a waiting night out of the lab's queue. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D1\n  3. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.12.00 · Build 56 · Rules v3.16 · Brain 17\n  Building: 065-2 → none · no version; 070 → none · no version\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (25 Dec, 9:37 pm ET)\n  Queue: 23 jobs waiting, oldest 16 min · lab using 1 of 20\n  release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec\n  study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec\n  screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec\n  screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec\n  screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec\n  same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec\n  nightly v4.11.02 · 5v5 15.0% · 7v7 15.0% on the turn limit · 25 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.10.00: stalls 9.9% In zone · fairness 35.9% Below · bot speed 0.66 s Under\n  7v7 v4.10.00: stalls 10.3% In zone · fairness 50.4% In zone · bot speed 1.3 s Under\n  9v9 v4.10.00: stalls 7.5% In zone · fairness 47.2% In zone · bot speed 2.1 s Under\n  13v13 v4.10.00: stalls 4.1% In zone · fairness 44.5% Below · bot speed 5.2 s Under\n\nFLAGS (open, newest first)\n  ! F070-2 · ASK · 26 Dec · The 2 free machines are counted per lab run, not across…\n  ! F070-1 · ASK · 26 Dec · A merge can still push a waiting night out of the lab's…\n  ! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…\n    F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…\n\nBUILDS\n  Building\n    065-2 Match moments · PR #216 · Draft · checks running · not reviewed\n    070 Night and publish · PR #218 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    067 Brain 18 ← 068, 069\n    068 Night and publish ← not stated\n  Merged (last 3)\n    065 Match moments · 26 Dec\n    055 Cavalry lab · v4.12.00 · 26 Dec\n    066 Reload dot · v4.11.02 · 25 Dec\n\nCHATS\n  Open\n    FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec\n    FF Main v4.11.02 - Open items · work through open pull requests, flags and build order (#202 first, then #208) · opened 26 Dec\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n  Closed (last 5)\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n    FF Main v4.10.00 - v4.11.02 · closed 25 Dec · briefs 063, 064, 064-2 written and merged; 062 and 063 reviewed; Levy and the…\n    FF Widget v4.11.01 - v4.11.02 · closed 26 Dec · widget built and restyled for the Editor; nothing in the game, rules or board…\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 1",
+   "title": "NEEDS YOU · 3",
    "lines": [
     {
-     "text": "1. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1",
+     "text": "1. F070-2 · 26 Dec · The 2 free machines are counted per lab run, not across them. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "2. F070-1 · 26 Dec · A merge can still push a waiting night out of the lab's queue. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D1",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "3. F065-2-1 · 26 Dec · warm_reach still scores under 8 of 20. · https://github.com/productofdefiance/Flagfall/blob/claude/sharp-wright-l96ihy/flags/065-2.md#:~:text=F065%2D2%2D1",
      "indent": 1,
      "mark": "ask"
     },
@@ -26,7 +36,7 @@
      "mark": null
     },
     {
-     "text": "Building: 065-2 → none · no version",
+     "text": "Building: 065-2 → none · no version; 070 → none · no version",
      "indent": 1,
      "mark": null
     }
@@ -41,7 +51,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 21 jobs waiting, oldest 10 min",
+     "text": "Queue: 23 jobs waiting, oldest 16 min · lab using 1 of 20",
      "indent": 1,
      "mark": null
     },
@@ -116,32 +126,37 @@
    "title": "FLAGS (open, newest first)",
    "lines": [
     {
-     "text": "! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368 moments in the bank's 72…",
+     "text": "! F070-2 · ASK · 26 Dec · The 2 free machines are counted per lab run, not across…",
      "indent": 1,
      "mark": "ask"
     },
     {
-     "text": "  F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…",
+     "text": "! F070-1 · ASK · 26 Dec · A merge can still push a waiting night out of the lab's…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "! F065-2-1 · ASK · 26 Dec · warm_reach still scores under 8 of 20. Version 2 flags 368…",
+     "indent": 1,
+     "mark": "ask"
+    },
+    {
+     "text": "  F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…",
+     "text": "  F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F047-3-1 · TEST · 15 Dec · Not yet proven: does the lab follow a night started by the board? The board starts the…",
+     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "  F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+ firings). 2 in 1,200 games before…",
+     "text": "  F40 · TEST · 20 Nov · Skewer almost never fires (brief 011 bot minimum: 50+…",
      "indent": 1,
      "mark": null
     }
@@ -161,12 +176,17 @@
      "mark": null
     },
     {
+     "text": "070 Night and publish · PR #218 · Draft · checks running · not reviewed",
+     "indent": 2,
+     "mark": null
+    },
+    {
      "text": "Ready to start",
      "indent": 1,
      "mark": null
     },
     {
-     "text": "070 Night and publish",
+     "text": "none",
      "indent": 2,
      "mark": null
     },
@@ -305,7 +325,7 @@
   }
  },
  "schema": 2,
- "updatedText": "26 Dec 2026, 3:22 am ET",
+ "updatedText": "26 Dec 2026, 3:29 am ET",
  "main": {
   "game": "v4.12.00",
   "build": 56,
@@ -319,11 +339,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 21 jobs waiting, oldest 10 min",
-  "mark": null,
-  "jobsWaiting": 21,
-  "oldestWaitMin": 10,
-  "labUsing": 0
+  "text": "Queue: 23 jobs waiting, oldest 16 min · lab using 1 of 20",
+  "mark": "running",
+  "jobsWaiting": 23,
+  "oldestWaitMin": 16,
+  "labUsing": 1
  },
  "nightly": {
   "state": "pass",
@@ -348,6 +368,23 @@
     "size": "none",
     "play": "https://productofdefiance.github.io/Flagfall/pr/216/",
     "inNeeds": false
+   },
+   {
+    "brief": "070",
+    "name": "Night and publish",
+    "pr": 218,
+    "draft": true,
+    "checks": "running",
+    "review": null,
+    "sync": null,
+    "release": null,
+    "state": "running",
+    "version": null,
+    "next": null,
+    "waitsOn": null,
+    "size": "none",
+    "play": "https://productofdefiance.github.io/Flagfall/pr/218/",
+    "inNeeds": false
    }
   ],
   "waiting": [
@@ -367,13 +404,6 @@
     "waitsOn": null,
     "ready": false,
     "stated": false
-   },
-   {
-    "brief": "070",
-    "name": "Night and publish",
-    "waitsOn": null,
-    "ready": true,
-    "stated": true
    }
   ],
   "merged": [
@@ -486,6 +516,22 @@
  "resultsMore": 0,
  "flags": [
   {
+   "name": "F070-2",
+   "status": "ASK",
+   "date": "26 Dec",
+   "issue": "The 2 free machines are counted per lab run, not across them. Each night or rush run now takes at most 18 of 20. Two at once (the night's run on main and a pull request's) can still ask for 36 and fill all 20, and a merge's publish then waits as before.",
+   "issueFull": "The 2 free machines are counted per lab run, not across them. Each night or rush run now takes at most 18 of 20. Two at once (the night's run on main and a pull request's) can still ask for 36 and fill all 20, and a merge's publish then waits as before.",
+   "next": "Recommend: yes, a follow-up has a night or rush run also leave out the machines other lab runs are using when it starts (capacity.js already counts them for the board's Queue line)."
+  },
+  {
+   "name": "F070-1",
+   "status": "ASK",
+   "date": "26 Dec",
+   "issue": "A merge can still push a waiting night out of the lab's queue. All lab runs on main share one queue, and GitHub keeps only one run waiting in it: a newer one replaces it. It happened on 26 Dec: two lab runs waiting behind a release run were replaced (06:41 and 07:44 UTC, cancelled at 07:44 and…",
+   "issueFull": "A merge can still push a waiting night out of the lab's queue. All lab runs on main share one queue, and GitHub keeps only one run waiting in it: a newer one replaces it. It happened on 26 Dec: two lab runs waiting behind a release run were replaced (06:41 and 07:44 UTC, cancelled at 07:44 and 07:59; those two had nothing to play). If a release run is playing when the night starts the lab, and a build merges before it ends, the night's job orders wait a day.",
+   "next": "Recommend: yes, a small follow-up gives that queue queue: max (GitHub, May 2026: up to 100 runs wait in order instead of one). Not done here: the brief covers the publish queue, and this one decides what the lab plays next."
+  },
+  {
    "name": "F065-2-1",
    "status": "ASK",
    "date": "2026-12-26",
@@ -508,14 +554,6 @@
    "issue": "Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a) 13v13, Light side's share, holdEvade 1 vs 0 on the same deals 17.2 vs 26.4 (−9.2, about 5 SE), while Brain 14 beats Brain 13 head to head at 7v7 (55.2) and 13v13 (57.1). Stage A: (a) Light against Heavy, Light…",
    "issueFull": "Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a) 13v13, Light side's share, holdEvade 1 vs 0 on the same deals 17.2 vs 26.4 (−9.2, about 5 SE), while Brain 14 beats Brain 13 head to head at 7v7 (55.2) and 13v13 (57.1). Stage A: (a) Light against Heavy, Light side's share of decisive games, holdEvade 0 vs 1: 13v13 32.5 vs 14.7 (−17.8, about 4 SE); 5v5 57.2 vs 65.4 (+8.2 for holding); 7v7 and 9v9 within noise. Under 1 it takes far fewer Evades (13v13: 7.0 a game vs 11.4) and loses 3.8 a game to a friend's kill (ruling 1). Under the brake, where waiting gives no Support, it still holds 6 to 10 a game and loses 1.4 to 3.1 to kills. Yet in the default mirror Brain 14 beats Brain 13 at 7v7 (58.6 ± 3.7) and is level elsewhere. Likely cause, not isolated: with many evaders (all-Light 13v13), not forcing them first gives the beam far more orders to try than the work cap lets it search, so it settles on holding without a planned attack to support. Harder to prove than a useless setting. Suggested setting: hold an Evade only when the plan has a friend's attack this turn that will count its Support (and never when the brake is on); else step first, as today.",
    "next": "The Editor, 17 Dec: add the setting. Built in the follow-up 050-2 (ZZ) once this merges: holdEvade 3, then a screen of (a) against 1 and 0. The Editor, 19 Dec: F059-1 (who finishes a kill, stepping a waiting Light unit first) folded in: the same brief measures it (after brief 055), or the look-ahead brain's threat map covers it if that comes first."
-  },
-  {
-   "name": "F047-3-1",
-   "status": "TEST",
-   "date": "15 Dec",
-   "issue": "Not yet proven: does the lab follow a night started by the board? The board starts the night checks with the workflow's own token (as the brief asks: only actions: write grows). GitHub lets that token start a workflow by hand (workflow_dispatch is the exception to \"the workflow's token starts no…",
-   "issueFull": "Not yet proven: does the lab follow a night started by the board? The board starts the night checks with the workflow's own token (as the brief asks: only actions: write grows). GitHub lets that token start a workflow by hand (workflow_dispatch is the exception to \"the workflow's token starts no workflows\"), but this build couldn't confirm that the lab's \"after night checks\" start (workflow_run) then fires as well: GitHub's docs site is blocked from this session, and this repository has never started the night checks that way. If it doesn't fire, a board-started night runs the night checks but not the queued lab runs, and the scheduled starts stand down, so the lab waits a day. Likely fine, not proven.",
-   "next": "Ruled (the Editor, 15 Dec, chat FF Main v4.04.00, as recommended): keep boardStartsNight on. A design chat checks on the morning of 16 Dec, from GitHub's API, whether a lab run started right after the night checks the board started. If it didn't: boardStartsNight to false the same day, and a short follow-up has the night checks start the lab themselves at their end (gh workflow run lab.yml with the workflow's own token, as the lab already restarts itself), not the lab key in the status board. If it did: CLOSED."
   },
   {
    "name": "F046-6",
@@ -22056,8 +22094,30 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 1,
+  "count": 3,
   "rows": [
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F070-2 · 26 Dec",
+    "body": "The 2 free machines are counted per lab run, not across them.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D2"
+    },
+    "flag": "F070-2"
+   },
+   {
+    "kind": "ask",
+    "pill": "Needs an answer",
+    "title": "F070-1 · 26 Dec",
+    "body": "A merge can still push a waiting night out of the lab's queue.",
+    "action": {
+     "text": "Read the flag",
+     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/sharp-carson-s67qyu/flags/070.md#:~:text=F070%2D1"
+    },
+    "flag": "F070-1"
+   },
    {
     "kind": "ask",
     "pill": "Needs an answer",
@@ -22248,13 +22308,6 @@
    "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/050.md#:~:text=F050%2D2"
   },
   {
-   "name": "F047-3-1",
-   "status": "TEST",
-   "date": "15 Dec",
-   "issue": "Not yet proven: does the lab follow a night started by the board?",
-   "href": "https://github.com/productofdefiance/Flagfall/blob/main/flags/047-3.md#:~:text=F047%2D3%2D1"
-  },
-  {
    "name": "F046-6",
    "status": "OPEN",
    "date": "14 Dec",
@@ -22269,12 +22322,12 @@
    "href": "https://github.com/productofdefiance/Flagfall/blob/main/FLAGS.md#:~:text=F40"
   }
  ],
- "openFlagsCount": 5,
+ "openFlagsCount": 4,
  "openFlagsMore": 0,
  "tiles": {
-  "building": 1,
-  "flagsAsk": 1,
-  "flagsNewest": "F065-2-1",
+  "building": 2,
+  "flagsAsk": 3,
+  "flagsNewest": "F070-2",
   "flagsMoreAsk": 0,
   "flagsMoreOpen": 0
  }
