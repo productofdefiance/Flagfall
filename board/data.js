@@ -319,7 +319,14 @@
   V316.cards.HC.hp = 28;
   Object.assign(V316.game, { chargeRideCost: 0.5, chargeMaxHexes: 4, chargeCountHexes: 3 });
   V316.lineups = { 9: V315.lineups[9].concat(["LM"]), 13: V315.lineups[13].concat(["HR"]) };
-  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312, V313, V314, V315, V316];
+  /* Rule set v3.17 (Brief 068, the Editor's lock 25 Dec 2026, Game Laws 6.17): v3.16 with one number changed: Skewer's
+     hit on the enemy next to it is 1.5 times a normal hit (was 1). The one behind stays at a normal hit, without Reach's
+     1 less. A number the engine already reads; the lineups are v3.16's (the Editor, 26 Dec). */
+  const V317 = JSON.parse(JSON.stringify(V316));
+  V317.id = "v3.17"; V317.name = "v3.17 (2026-12-26)";
+  V317.note = "v3.16 with Skewer (6.17) at 1.5 times a normal hit on the enemy next to it (was a normal hit); the enemy behind that one still takes a normal hit.";
+  V317.specials.skewer.first = 1.5;
+  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312, V313, V314, V315, V316, V317];
 
   const TRAITS = { tackle: "Tackle", reach: "Reach", ignoreArmor: "Ignores Armor", vault: "Vault", none: "None" };
   const BRACES = { parry: "Parry", dodgeDouble: "Dodge doubles", spike: "Set spear", zone: "Projects Zone of Control", fullStamina: "Full Stamina next turn", noSupport: "No Support against it", trample: "Trample", pursuit: "Pursuit", none: "None" };

@@ -36,7 +36,12 @@
     pickOff: { name: "Pick Off", line: (rs) => { const n = nums(rs, "pickOff"); return `${times(n.mult)} a normal hit, ${fmt((n.lessPerFriend || 0) * 100)}% less for each friend next to the target (never below ${n.floor === 1 ? "a normal hit" : `${fmt(n.floor)} times a normal hit`}).`; } },
     bullseye: { name: "Bullseye", line: (rs) => `${fmt(nums(rs, "bullseye").mult)} times a normal shot, ignoring Armor.` },
     arrowStorm: { name: "Arrow Storm", line: (rs) => { const n = nums(rs, "arrowStorm"); return `${n.mult === 2 ? "Twice" : fmt(n.mult) + " times"} a normal shot. Dodge doesn't count.`; } },
-    skewer: { name: "Skewer", line: (rs) => { const n = nums(rs, "skewer"); return n.first === 1 && n.behind === 1 ? "A full hit on the enemy next to it and on the enemy behind that one." : `${fmt(n.first)} times a hit on the enemy next to it and ${fmt(n.behind)} times a hit on the enemy behind that one.`; } },
+    skewer: { name: "Skewer", line: (rs) => {
+      const n = nums(rs, "skewer"), hit = (m) => (m === 1 ? "a normal hit" : `${fmt(m)} times a normal hit`);
+      if (n.first === 1 && n.behind === 1) return "A full hit on the enemy next to it and on the enemy behind that one.";
+      const first = hit(n.first);   // Brief 068 (v3.17): 1.5 on the first, a normal hit behind
+      return `${first.charAt(0).toUpperCase() + first.slice(1)} on the enemy next to it, and ${hit(n.behind)} on the enemy behind that one.`;
+    } },
     charge: { name: "Charge", line: (rs) => {
       const g = rs.game;
       // Brief 055 (candidate D): the ride's own cost and the hexes the bonus counts, worded only on a rule set that sets them

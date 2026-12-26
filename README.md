@@ -62,6 +62,7 @@ node tests/test_v35.js
 node tests/test_v36.js
 node tests/test_v37.js
 node tests/test_v313.js
+node tests/test_v317.js
 node tests/test_current.js
 node tests/test_fields.js
 node tests/test_route.js
@@ -142,6 +143,8 @@ For a build that must not change play at all, `node tests/regress_engine.js <boa
 `test_brain12.js` checks Brief 043's Cavalry tuning round: the four settings added to Brain 11 at values that play as before (`cav.warmRide`, `model.arcPair`, `model.fortBrace`, `model.fortGuard`), each one's test position (a rider with and without a ride next turn, the hex-centre pair at 0 and 0.5, the fort position from seed 9XUU-W3YG-CHDB turn 12), and the sim-only Pursuit probe (`game.pursuitDamagePct` 0 through a lab order's `set`: Pursuit still fires and costs 1 Stamina, with no damage; no engine change), and Brain 12 (Brain 11 with `arcPair` 0 and `trampleBrace` 0, nothing else; with Brain 11's two values written out it plays Brain 11's games). The lab's `warmups`, `fort_deaths` and `rideovers` measures count warm-ups per special, holders finished on their flag and units ridden over.
 
 `test_v313.js` checks rule set v3.13 (Brief 049, Game Laws 2.7 and 2.8): at the turn limit more flag damage wins and level on the flag is a draw (fewer units lost no longer counts), the double knockout the same, the "Draw at the turn limit" wording, and F012-2-1: no unit is offered a move onto its own hex (every rule set), while two moves out and back, an Evade back to where the unit began its turn and a Breakaway through its own start hex stay legal.
+
+`test_v317.js` checks rule set v3.17 (Brief 068, Game Laws 6.17): Skewer at 1.5 times a normal hit on the enemy next to it and a normal hit on the one behind, each position on v3.16 too with its old number (Armor, Brace, Dodge and Support count first, a unit on a flag is never hit, only the first enemy reacts and only if it survives, Skewer never takes the hex), the ability line, the special sheet, and Brain 17 reading the multiplier.
 
 `test_brain13.js` checks Brain 13 (Brief 049): Brain 12 plus Brain 9's victory values, an empty per-format block and two holder settings (`model.fortPull`, `model.loneHold`); with the victory values and both settings off it plays Brain 12 game for game; Game 4's position (13v13, turn 13: Brain 12 walks its lone holder off its flag, Brain 13 doesn't); the settings staying silent where they shouldn't fire; the fort flag and the victory term together near the limit. The lab's `open_flag` measure counts side-turns ending with a side's flag empty while an enemy could pull it next turn, and how often it then fell.
 

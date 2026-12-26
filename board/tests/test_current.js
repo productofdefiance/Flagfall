@@ -7,7 +7,7 @@ const { PRESETS } = require("../data.js"), BR = require("../brain.js");
 
 // ---- Update these two lines when the Editor agrees a new default opponent or a new rule set (and say so in the Report)
 const DEFAULT_OPPONENT = "brain17";   // Brief 060 (Stage B passed the rule for the default; was brain16, Brief 059; brain15, Brief 051)
-const NEWEST_PRESET = "v3.16";        // Brief 055 (Cavalry at 1.5 UC, locked by the Editor 25 Dec; was v3.15, Brief 060; v3.14, Brief 050)
+const NEWEST_PRESET = "v3.17";        // Brief 068 (Skewer at 1.5 times, locked by the Editor 25 Dec; was v3.16, Brief 055; v3.15, Brief 060)
 
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL:", m); } };
