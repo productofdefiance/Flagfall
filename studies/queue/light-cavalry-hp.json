@@ -1,0 +1,416 @@
+{
+ "id": "light-cavalry-hp",
+ "kind": "study",
+ "brief": "none",
+ "seed_name": "cavlab-confirm",
+ "question": "Light Cavalry at 18 HP (today) or 22 (the Editor, 26 Dec 2026)? 22 is the first HP at which two specials of about 10.5 (Javelin, Arrow Storm) no longer remove a full-health one. v3.16, Brain 17 on both sides, the same deals for both HP values, 9v9 and 13v13. (1) A rider against 1.5 foot units (brief 055's Reading 1; brain A is always the riders' side; 1,008 games a line in six blocks of 168 by the foot side's third unit): riders' share of decisive games, target 45 to 55%. At 18 HP the riders' side was at about 40% at 9v9 and 60% at 13v13. (2) Default mirrors, 1,000 games a line: first mover's share, turn-limit share, first unit lost, damage by type. Question: does 22 HP bring 9v9 closer to the target without pushing 13v13 further over it? No rule changes from this.",
+ "tags": [
+  "cavalry",
+  "light-cavalry",
+  "brain17",
+  "v3.16"
+ ],
+ "measures": [
+  "specials",
+  "warmups",
+  "cavalry",
+  "card_damage",
+  "firstloss"
+ ],
+ "matchups": [
+  {
+   "name": "r1-13-lc18-hm",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 0,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM HM HM HM HA HA HR LR LA LM LM HR"
+  },
+  {
+   "name": "r1-13-lc18-lm",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 168,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM LM HM HM HA HA HR LR LA LM LM HR"
+  },
+  {
+   "name": "r1-13-lc18-hr",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 336,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM HR HM HM HA HA HR LR LA LM LM HR"
+  },
+  {
+   "name": "r1-13-lc18-lr",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 504,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM LR HM HM HA HA HR LR LA LM LM HR"
+  },
+  {
+   "name": "r1-13-lc18-ha",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 672,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM HA HM HM HA HA HR LR LA LM LM HR"
+  },
+  {
+   "name": "r1-13-lc18-la",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 840,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM LA HM HM HA HA HR LR LA LM LM HR"
+  },
+  {
+   "name": "mirror-13-lc18",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "lchp-13"
+  },
+  {
+   "name": "r1-9-lc18-hm",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 0,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM HM HM HA HR LR LA LM"
+  },
+  {
+   "name": "r1-9-lc18-lm",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 168,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM LM HM HA HR LR LA LM"
+  },
+  {
+   "name": "r1-9-lc18-hr",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 336,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM HR HM HA HR LR LA LM"
+  },
+  {
+   "name": "r1-9-lc18-lr",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 504,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM LR HM HA HR LR LA LM"
+  },
+  {
+   "name": "r1-9-lc18-ha",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 672,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM HA HM HA HR LR LA LM"
+  },
+  {
+   "name": "r1-9-lc18-la",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 840,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM LA HM HA HR LR LA LM"
+  },
+  {
+   "name": "mirror-9-lc18",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "lchp-9"
+  },
+  {
+   "name": "r1-13-lc22-hm",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 0,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM HM HM HM HA HA HR LR LA LM LM HR",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "r1-13-lc22-lm",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 168,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM LM HM HM HA HA HR LR LA LM LM HR",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "r1-13-lc22-hr",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 336,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM HR HM HM HA HA HR LR LA LM LM HR",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "r1-13-lc22-lr",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 504,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM LR HM HM HA HA HR LR LA LM LM HR",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "r1-13-lc22-ha",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 672,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM HA HM HM HA HA HR LR LA LM LM HR",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "r1-13-lc22-la",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-13",
+   "seed_from": 840,
+   "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+   "lineup_b": "HM LM LA HM HM HA HA HR LR LA LM LM HR",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "mirror-13-lc22",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s13",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "lchp-13",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "r1-9-lc22-hm",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 0,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM HM HM HA HR LR LA LM",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "r1-9-lc22-lm",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 168,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM LM HM HA HR LR LA LM",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "r1-9-lc22-hr",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 336,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM HR HM HA HR LR LA LM",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "r1-9-lc22-lr",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 504,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM LR HM HA HR LR LA LM",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "r1-9-lc22-ha",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 672,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM HA HM HA HR LR LA LM",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "r1-9-lc22-la",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 168,
+   "seed_as": "r1-9",
+   "seed_from": 840,
+   "lineup_a": "HC LC HM HA HR LR LA LM",
+   "lineup_b": "HM LM LA HM HA HR LR LA LM",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  },
+  {
+   "name": "mirror-9-lc22",
+   "a": "brain17",
+   "b": "brain17",
+   "rules": "v3.16",
+   "format": "s9",
+   "mix": "default",
+   "games": 1000,
+   "seed_as": "lchp-9",
+   "set": {
+    "cards.LC.hp": 22
+   }
+  }
+ ]
+}
