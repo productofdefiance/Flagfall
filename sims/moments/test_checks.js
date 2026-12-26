@@ -1,10 +1,10 @@
 // @test job=rules quick=yes release=yes night=no
-// The checks of sims/moments (Briefs 065 and 065-2): each on a hand-built position where it must fire and a near miss where it must
+// The checks of sims/moments (Briefs 065 and 065-2) and its scorecard (065-4): each on a hand-built position where it must fire and a near miss where it must
 // stay silent; then the public bank: every item still raises its moment, and a certain removal works on all 11 rolls.
 // node sims/moments/test_checks.js
 "use strict";
 const path = require("path");
-const Core = require("./core.js"), { E } = Core, { byId, context, moments, hindsight } = require("./checks.js"), { rolls, after, specialDamage } = require("./chances.js"), { readBank } = require("./exam.js");
+const Core = require("./core.js"), { E } = Core, { byId, context, moments, hindsight } = require("./checks.js"), { rolls, after, specialDamage } = require("./chances.js"), { readBank } = require("./exam.js"), { scorecard, printScorecard } = require("./scorecard.js"), { counts } = require("./report.js");
 const D = require("../../board/data.js"), RULES = D.PRESETS.find((p) => p.id === "v3.15");
 let fails = 0;
 const ok = (c, m) => { console.log(c ? "  ok:" : "FAIL:", m); if (!c) fails++; };
@@ -123,6 +123,46 @@ const far = ["HM", "D3"], home = ["HM", "D15"];   // a holder on each flag, out 
   ok(!find("lone_holder", { N: [far, ["HM", "D13"]], S: [home, ["LM", "A12"]] }, [END]).length, "lone_holder, near miss: another unit stands, silent");
 }
 
+// The scorecard (065-4): numbers asked of the engine's own states, attribution read off the card.
+{
+  const card = (units, acts, change) => { const m = pose(units, acts); if (change) change(m); const d = scorecard(m); d.m = m; d.of = (uid) => d[uid[0]].rows.find((r) => r.unit === uid); return d; };
+  const lostHp = (d, uid) => E.unitByUid(d.m.lite[0], uid).hp - Math.max(E.unitByUid(d.m.lite[d.m.length], uid).hp, 0), sum = (x) => x.hp + x.flag;
+  const attack = (uid, target, die) => ({ type: "attack", uid, target, die });
+  const balanced = (d) => [["N", "S"], ["S", "N"]].every(([a, b]) => Math.abs(sum(d[a].total.damage_taken) - sum(d[b].total.damage_dealt)) < 1e-9 && d[a].total.lost === d[b].total.kills && !d[a].total.unattributed);
+  // Overkill: a 7 on a unit with 3.5 HP left counts 3.5.
+  let d = card({ N: [far, ["HA", "D9", { hp: 3.5 }]], S: [home, ["HM", "D10"]] }, [attack("S-HM1", "N-HA1", 7), END]);
+  ok(d.of("S-HM1").damage_dealt.hp === 3.5 && d.of("S-HM1").kills === 1 && d.of("N-HA1").turn_lost === 5 && d.of("N-HA1").by === "S-HM1" && balanced(d), "scorecard: overkill isn't counted; the turn and the unit that removed it");
+  ok(d.of("S-HM1").special === "unused" && d.N.rows[0].unit === "N-HA1" && d.N.rows[1].turn_lost === null && /\| HM ⚑ +\| – +\| – /.test(printScorecard(d)), "scorecard: the unit that fell comes first, one never lost shows two dashes");
+  // One Arc Hit removes two: the aimed unit's hit lands first, though it stands later in its squad.
+  d = card({ N: [far, ["LR", "C9", { hp: 1 }], ["LM", "D9", { hp: 2 }]], S: [home, ["HM", "D10", { sp: "charged" }]] }, [{ type: "special", uid: "S-HM1", target: "N-LM2" }, END]);
+  ok(d.of("S-HM1").kills === 2 && d.of("S-HM1").damage_dealt.hp === 3 && d.of("S-HM1").special === "fired" && d.N.rows.map((r) => r.unit).join(" ") === "N-LM2 N-LR1 N-HM" && balanced(d) && /3 \(2\)\* /.test(printScorecard(d)), "scorecard: one special removes two: both kills, in the order the hits landed, and a star");
+  // A hit on a holder is shared with its flag, for the one hit and the one hitting.
+  d = card({ N: [far], S: [home, ["HM", "D4"]] }, [attack("S-HM1", "N-HM", 7), END]);
+  { const h = d.of("N-HM").damage_taken, hit = d.of("S-HM1").damage_dealt; ok(h.hp > 0 && h.flag > 0 && Math.abs(h.hp - lostHp(d, "N-HM")) < 1e-9 && Math.abs(sum(h) - E.act(E.cloneLite(d.m.lite[0]), attack("S-HM1", "N-HM"), () => 7).dmg) < 1e-9 && h.hp === hit.hp && h.flag === hit.flag && balanced(d) && /\/\d+ \+ flag /.test(printScorecard(d)), "scorecard: a hit on a holder is split between its HP and its flag"); }
+  // A pull on a flag nobody holds: the puller's damage, in the side's total, in no unit's row.
+  d = card({ N: [["HM", "A9"]], S: [home, ["LR", "D4"]] }, [{ type: "pull", uid: "S-LR1", die: 2 }, END]);
+  ok(d.of("S-LR1").damage_dealt.flag > 0 && d.of("S-LR1").damage_dealt.hp === 0 && d.N.total.damage_taken.flag === d.of("S-LR1").damage_dealt.flag && sum(d.of("N-HM").damage_taken) === 0 && balanced(d) && !d.N.rows.some((r) => r.held_flag), "scorecard: a pull counts for the puller; no mark when nobody held the flag");
+  // Warmed, never fired.
+  d = card({ N: [far], S: [home, ["HM", "D10"]] }, [{ type: "warmup", uid: "S-HM1" }, END]);
+  ok(d.of("S-HM1").special === "warmed only" && !/\(\d+\)\* /.test(printScorecard(d)), "scorecard: warming up alone earns no star");
+  // The answer in the enemy's turn: a parry removes the attacker.
+  d = card({ N: [far, ["HM", "D9", { braced: true }]], S: [home, ["HM", "D10", { hp: 1 }]] }, [attack("S-HM1", "N-HM1", 7), END]);
+  ok(d.of("N-HM1").kills === 1 && d.of("N-HM1").damage_dealt.hp === 1 && d.of("S-HM1").by === "N-HM1" && balanced(d), "scorecard: a parry counts for the unit that parried");
+  // A holder that changes: one turn each is a tie, so the later one; then the one with more turns.
+  const move = (uid, to) => ({ type: "move", uid, to }), two = { N: [far], S: [["HM", "D15"], ["LM", "D13"]] }, swap = [END, END, move("S-HM", "C15"), move("S-LM1", "D15"), END];
+  const mark = (x) => x.S.rows.filter((r) => r.held_flag).map((r) => r.unit).join();
+  d = card(two, swap); ok(d.of("S-HM").turns_held === 2 && d.of("S-LM1").turns_held === 1 && mark(d) === "S-HM", "scorecard: the mark goes to the unit that held the flag at the end of the most side-turns");
+  d = card(two, [...swap, END]); ok(d.of("S-LM1").turns_held === 2 && mark(d) === "S-LM1", "scorecard: on a tie, to the later holder");
+  d = card(two, swap, (m) => { E.unitByUid(m.lite[0], "S-LM1").fk = true; }); ok(mark(d) === "S-LM1", "scorecard: a designated Flagkeeper has the mark instead");
+  // A hurt holder swaps off its flag: the pool is rounded then, which is nobody's damage and stays with the one leaving.
+  d = card({ N: [far, ["LM", "D14"]], S: [home, ["LM", "C15"]] }, [END, attack("N-LM1", "S-HM", 5), END, { type: "swap", uid: "S-LM1", with: "S-HM" }, END]);
+  { const raw = E.unitByUid(d.m.lite[3], "S-HM").hp; ok(raw * 2 % 1 !== 0 && Math.abs(d.of("S-HM").damage_taken.hp - lostHp(d, "S-HM")) < 1e-9 && d.of("S-HM").damage_taken.flag > 0 && sum(d.of("S-LM1").damage_taken) === 0 && balanced(d), "scorecard: a hurt holder swapped off its flag keeps its damage; the one stepping on took none"); }
+  // Totals come from the exact sum: three quarters of a point are 1 (0.75 rounds up), never three rounded halves.
+  d = scorecard(pose({ N: [far], S: [home] }, [END]));
+  for (const r of [0, 1, 2]) d.S.rows[r] = Object.assign({}, d.S.rows[0], { damage_taken: { hp: 0.25, flag: 0 } });
+  d.S.total.damage_taken.hp = 0.75; ok(/\*\*1\*\*/.test(printScorecard(d)), "scorecard: totals are rounded once, from the exact sum");
+}
+
 // The bank: every item's moment is still found, and a certain removal really removes on every roll.
 {
   const bank = readBank(path.join(__dirname, "bank")), lost = [], unsure = [], per = {};
@@ -136,6 +176,15 @@ const far = ["HM", "D3"], home = ["HM", "D15"];   // a holder on each flag, out 
       if (!x.actions.every((a) => E.act(st, a, () => die).ok) || E.unitByUid(st, it.subject).hp > 0) unsure.push(`${it.id} on ${die}`);
     }
   }
+  const off = [];   // the scorecard: every point one side lost was dealt by a unit of the other, as COUNTS has it by type
+  for (const m of new Map(bank.map((it) => [JSON.stringify(it.record), it.record])).values()) {
+    const l = Core.load(m), d = scorecard(l), c = counts(l), all = (x) => x.hp + x.flag;
+    for (const [t, foe] of [["N", "S"], ["S", "N"]]) {
+      if (Math.abs(all(d[t].total.damage_taken) - all(d[foe].total.damage_dealt)) > 1e-6 || d[t].total.lost !== d[foe].total.kills || d[t].total.unattributed) off.push(l.hash);
+      for (const k of new Set(d[t].rows.map((r) => r.card))) if (Math.abs(d[t].rows.filter((r) => r.card === k).reduce((a, r) => a + all(r.damage_dealt), 0) - (c[t].damage[k] || 0)) > 0.1) off.push(`${l.hash} ${k}`);
+    }
+  }
+  ok(!off.length, `the scorecard balances in every match of the bank, both ways and by type${off.length ? `: not ${off.join(", ")}` : ""}`);
   const certain = bank.filter((x) => x.certain).length;
   ok(!lost.length, `every bank item's moment is found at its address${lost.length ? `: not ${lost.join(", ")}` : ""}`);
   ok(rolls(Core.load(bank[0].record).lite[0]).length === 11 && !unsure.length, `each of ${certain} certain removals works on all 11 rolls${unsure.length ? `: not ${unsure.join(", ")}` : ""}`);

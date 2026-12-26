@@ -1,9 +1,9 @@
-// A match record as a story and a list of flagged moments (Brief 065).
+// A match record as a scorecard (Brief 065-4), a story and a list of flagged moments (Brief 065).
 // node sims/moments/report.js <record.json | folder> [--json <file>] [--note "<text>"] [--compact <file>] [--deep 5S,7S] [--games <n>] [--cores <n>] [--all]
 // The report finds facts; whoever reads it judges them. Human records are private: this only writes where it is told to.
 "use strict";
 const fs = require("fs"), path = require("path");
-const Core = require("./core.js"), { CHECKS, versions, context, moments, hindsight, byId } = require("./checks.js"), { sideTotal } = require("./chances.js");
+const Core = require("./core.js"), { CHECKS, versions, context, moments, hindsight, byId } = require("./checks.js"), { sideTotal } = require("./chances.js"), { scorecard, printScorecard } = require("./scorecard.js");
 const { E, W } = Core;
 const SIDE = { N: "North", S: "South" }, SIDES = ["N", "S"], f = (x) => E.fmt(x);
 const DEEP_GAMES = 40;
@@ -85,7 +85,7 @@ function analyse(m, note) {
   const squads = Object.fromEntries(SIDES.map((t) => [t, m.lite[0].units.filter((u) => u.team === t).map((u) => u.card)])), dice = Core.draws(m);
   return { kind: "moments-report", match: m.hash, game: rec.game || null, tools: boardVersion(), rules: rec.ruleset.id, format: rec.opts.format || null, brains: { N: Core.who(m, "N"), S: Core.who(m, "S") }, checks: versions(),
     note: note || rec.note || null, replay: { ok: true, steps: m.length, result: m.result, unfinished: m.unfinished, dice: dice.ok ? "follow the seed" : `can't be given again: ${dice.why}` },
-    first: rec.opts.first || "N", squads, story: story(m), moments: listed(m, main), aside: every.filter((x) => x.aside), hindsight: hindsight(m, main), counts: counts(m), times };
+    first: rec.opts.first || "N", squads, scorecard: scorecard(m), story: story(m), moments: listed(m, main), aside: every.filter((x) => x.aside), hindsight: hindsight(m, main), counts: counts(m), times };
 }
 const resultText = (r) => (!r ? "unfinished" : r.winner ? `${SIDE[r.winner]} wins, ${r.how}` : `draw, ${r.how}`);
 const table = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${f(v)}`).join(", ") || "none";
@@ -96,6 +96,8 @@ function print(d, all) {
   say(`Match ${d.match} · rules ${d.rules} · ${d.format || "no format"} · played on ${d.game || "an unnamed version"} · ${SIDE[d.first]} first`);
   for (const t of SIDES) say(`${SIDE[t]}: ${d.brains[t]} · ${d.squads[t].join(" ")}`);
   say(`Checks: ${Object.entries(d.checks).map(([k, v]) => `${k} v${v}`).join(", ")}`);
+  say("\nSCORECARD");
+  say(printScorecard(d.scorecard));
   say("\nSTORY");
   for (const s of d.story) {
     say(`${s.turn}${s.side} @${s.step}  dealt ${f(s.damage)}, took ${f(s.took)}${s.removed.length ? `, removed ${s.removed.join(" ")}` : ""} · Command ${f(s.command_left)} of ${f(s.command)} left · HP N ${f(s.left.N.units)}+${f(s.left.N.flag)} flag (${s.left.N.standing}), S ${f(s.left.S.units)}+${f(s.left.S.flag)} flag (${s.left.S.standing})`);

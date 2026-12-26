@@ -66,3 +66,63 @@ The scorecard of one computer-only 13v13 match, as printed, and the result of th
 
 ## Report
 *Filled in by Claude Code.*
+
+- **What's in:** the scorecard, printed after the replay check and squads and before the story; the same rows in `--json`; the README. The code is its own small file, `sims/moments/scorecard.js`, which `report.js` prints. Built on `claude/zen-edison-82ecvp`, started from `brief/065-4-scorecard`.
+- **The 72-match check: all 72 balance, on both sides.** Damage taken plus flag damage equals the other side's damage dealt (largest gap: 0), kills equal the units the other side lost, and damage and kills by type equal the report's COUNTS lines. No damage belonged to no unit.
+- **The scorecard of one computer-only 13v13 match** (Brain 13 against Brain 10, v3.15, from the bank's pool, `d26034eb:181`):
+
+North (brain13): won by KO, 4 lost
+
+| Unit      | Turn lost  | By  | Damage taken | Damage dealt (kills) |
+|-----------|------------|-----|--------------|----------------------|
+| LM2       | 2          | LA  | 16/16        | 0 (0)                |
+| LC        | 4          | HC  | 18/18        | 23 (1)*              |
+| HC        | 6          | HA2 | 25/25        | 21 (2)               |
+| LA        | 7          | HA2 | 15/15        | 21.5 (2)*            |
+| LM        | –          | –   | 9/16         | 43 (1)               |
+| LR        | –          | –   | 8.5/12       | 18.5 (1)*            |
+| HM ⚑      | –          | –   | 0/20         | 0 (0)                |
+| HM2       | –          | –   | 0/20         | 6 (0)                |
+| HR        | –          | –   | 0/14         | 14.5 (1)             |
+| HA        | –          | –   | 0/18         | 21.5 (1)             |
+| HA2       | –          | –   | 0/18         | 0 (0)                |
+| **Total** | **4 lost** |     | **91.5**     | **169 (9)**          |
+
+South (brain10): lost by KO, 9 lost
+
+| Unit      | Turn lost  | By | Damage taken      | Damage dealt (kills) |
+|-----------|------------|----|-------------------|----------------------|
+| LM        | 2          | LC | 16/16             | 0 (0)                |
+| LM2       | 2          | LM | 16/16             | 0 (0)                |
+| LA        | 2          | HA | 15/15             | 7 (1)                |
+| LC        | 3          | HC | 18/18             | 15.5 (0)             |
+| LR        | 3          | LA | 12/12             | 7 (0)                |
+| HR        | 5          | HC | 14/14             | 9 (0)                |
+| HC        | 6          | LA | 25/25             | 13.5 (1)             |
+| HM2       | 8          | LR | 20/20             | 25 (0)               |
+| HA2       | 9          | HR | 18/18             | 7.5 (2)              |
+| HA        | –          | –  | 5/18              | 7 (0)                |
+| HM ⚑      | –          | –  | 0/20              | 0 (0)                |
+| **Total** | **9 lost** |    | **159 + flag 10** | **91.5 (4)**         |
+
+* special fired · ⚑ held the flag · damage dealt includes the flag
+
+- **Anything beyond the brief, and why:**
+  - **The total's flag figure is all the flag lost.** Above, "159 + flag 10" has no flag figure in any row, because the flag was pulled while nobody held it. Counting only held-flag damage would have left the two cards 10 apart.
+  - "Side-turns" for the ⚑ counts both sides' turns, and the one the match ended in.
+  - Units never lost with equal damage keep their squad order. If nobody won, North's table comes first.
+  - The tiebreak "fewer beings lost" in old rule sets prints as "fewer units lost".
+  - Beyond the 72 matches, I played 381 games of random legal moves over all 19 rule sets (v1 to v3.16): every one balanced. That script isn't kept.
+- **Checks run and results (paste regression hashes):**
+  - Nothing in `board/` changed, nor any lab file, check or bank item, so every game and moment is untouched and there are no hashes to compare.
+  - `test_checks.js` gains the brief's six cases (overkill, one special removing two, a split hit on a holder, a pull, warmed but never fired, a holder that changes), plus a parry, the Flagkeeper, a holder swapped off its flag, rounding, and the balance over every match in the bank.
+  - In this session it passes, and so do `test_core.js`, `self_test.js`, `test_tools.js` and `test_game_files.js`. Skipped here: the rest of the quick set, because no game file changed. GitHub runs it on the pull request.
+- **Baseline table (rule changes only):** n/a.
+- **Bot minimum (met / not met, with numbers):** n/a.
+- **Primer (lessons added or changed, or none):** none.
+- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** n/a.
+- **Known gaps:**
+  - A holder leaving a flag whose shared pool is down to its last half point is removed by nobody. Such a unit would show its turn with "–" under By. It never happened in the games above.
+  - Rounding to the nearest half can show a barely standing holder as 20/20 taken; the "–" under Turn lost says it stands.
+- **Flags closed / opened:** none.
+- **Pull request:** PRLINK
