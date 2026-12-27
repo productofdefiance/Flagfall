@@ -49,6 +49,26 @@
     const u = App.st.units.find((x) => x.team === team && !App.ui.placements[x.uid]);
     return u ? u.uid : null;
   }
+  /** Brief 071: units placed but not yet confirmed (Ready) are kept on this device only, with the match and the side they
+      belong to, so a trip to another screen or a reload loses nothing. Never in the match, its record or a link; never
+      for a lesson or a watched game. Store.clearLive drops them when the match is left for good. */
+  const keepsPlaced = () => !!(App.match && !App.match.lesson && !App.match.watch);
+  function savePlaced() {
+    const team = deployTeam();
+    if (team && keepsPlaced()) Store.local("placed", { id: App.match.id, team, at: App.ui.placements });
+  }
+  function dropPlaced() { if (keepsPlaced()) Store.local("placed", null); }
+  /** The kept placements for `team` in this match that are still legal: its own units, in its zone, one to a hex. */
+  function keptPlaced(team) {
+    const k = keepsPlaced() && Store.local("placed"), out = {};
+    if (!k || k.id !== App.match.id || k.team !== team || !k.at) return out;
+    const zone = new Set(E.deployZone(App.st, team)), used = new Set();
+    for (const u of App.st.units) {
+      const h = u.team === team && k.at[u.uid];
+      if (h && zone.has(h) && !used.has(h)) { out[u.uid] = h; used.add(h); }
+    }
+    return out;
+  }
   /** Bot sides deploy at once, hidden. A human side gets the bench; a cover goes up only when both sides are human. */
   function beginDeploy() {
     let t;
@@ -58,7 +78,7 @@
       App.match.actions = E.clone(App.st.actions);
     }
     if (t) {
-      App.ui.placements = {}; App.ui.deploySel = nextUnplaced(t);
+      App.ui.placements = keptPlaced(t); App.ui.deploySel = nextUnplaced(t);
       App.ui.cover = bothHuman() ? { kind: "deploy", team: t } : null;
       App.ui.deployView = t;   // drawn by render(): the deploying side's half, phone and desktop alike
     } else {
@@ -250,7 +270,7 @@
     paintView(el, h);
   }
 
-  Object.assign(GGApp, { isBot, brainOf, bothHuman, rand, roll, rebuild, deployTeam, nextUnplaced, beginDeploy,
+  Object.assign(GGApp, { isBot, brainOf, bothHuman, rand, roll, rebuild, deployTeam, nextUnplaced, savePlaced, dropPlaced, beginDeploy,
     startMatch, rematchSheet, rematchOf, startRematch, rematchGo, replayState, fileAbandoned, inProgress, startWatch, recordText, replayResult,
     loadMatches, renderMatchView });
 })();

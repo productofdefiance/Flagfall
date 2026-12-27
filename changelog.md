@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.13.01 | v3.17 | brain17 | v16 | 58 |
 | v4.13.00 | v3.17 | brain17 | v16 | 57 |
 | v4.12.00 | v3.16 | brain17 | v16 | 56 |
 | v4.11.02 | v3.15 | brain17 | v16 | 55 |
@@ -59,6 +60,19 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.13.01 · Build 58 — Brief 071 · Small UI batch (2026-12-27)
+
+**What the Editor will notice**
+- **Breakaway takes its targets in any order** (rule sets v3.15 on). Tap the enemies you want hit; the board finds a ride that hits them all. It keeps your order when that works, then keeps your last tap as the strike, and only then strikes another of them. The red ring, the lance, the numbers and the sheet follow the ride it found, so check the ring: the strike isn't always the last enemy you tapped.
+- A hex you tap keeps its place in the ride, and one tapped right after an enemy still chooses the side that enemy is hit from. Undo takes off your last tap and works the ride out again.
+- **A squad set for the bot goes when you change the format or the squad rule.** Mirror, then Random, no longer leaves the bot with your squad.
+- **Units you have placed but not confirmed are kept** through the rematch's Lineup screen and a reload, on this phone only.
+- **The rematch sheet closes when you leave the match screen.** Rematch, Home, Continue: no sheet, and the bot plays on.
+
+**Under the hood**
+- Screen only: no rule, unit or bot changed, and every match replays as before.
+- `test_weave_fuzz.js` now taps through the board's own code instead of a copy of it.
 
 ## v4.13.00 · Build 57 — Brief 068 · Skewer at 1.5 times (2026-12-26)
 
