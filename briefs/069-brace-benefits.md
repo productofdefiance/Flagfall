@@ -1,0 +1,145 @@
+# Brief 069 — Four brace benefits
+
+| | |
+|---|---|
+| Game version | YY |
+| Chat name | FF Build 069 Brace Benefits |
+| Lane | Rules (with Bot and UI) |
+| Rule set | v3.18: a copy of v3.17 with the changes below |
+| Date | 27 Dec 2026 |
+| Goal | Each brace benefit has its own flavour, and the ones that deal damage are about even |
+| Branch | Any branch your session may push to, started from `brief/069-brace-benefits` |
+| Flags | none |
+| Waits on | 068 |
+| Order | Can start now (068 is merged). Before 067 (Brain 18), which tunes the bot on these rules |
+
+## Context
+The Editor locked four changes on 27 Dec 2026 (Game Laws 3.14, 3.8, 5.2, 6.4, 6.11, 6.12). Cover Fire only gave a braced Heavy Ranged the Mark every other Heavy has for free, and Second Wind was weak. Side by side, the benefits after this build:
+
+| Unit | Braced benefit | Size |
+|---|---|---|
+| Heavy Melee | Parry (unchanged) | 20% of the attacker's Strength: 1.5 to 2 |
+| Heavy Anti-Cavalry | Set Spear (unchanged) | 2 |
+| Heavy Ranged | **Hunker Down**, replaces Cover Fire | takes 4 less from each hit, not 2 |
+| Heavy Cavalry | **Trample**, changed | 15% of its HP after the hit: 0.5 to 4 |
+| Light Melee | Weave (unchanged) | Dodge doubles |
+| Light Anti-Cavalry | Fend (unchanged) | no Support against it |
+| Light Ranged | **Quick Draw**, replaces Second Wind | 25% of its own Strength: 2 |
+| Light Cavalry | **Pursuit**, changed | 1 Stamina down next turn, no damage |
+
+## Scope
+In: preset v3.18, the engine, the bot's use of Quick Draw, the words and numbers on screen, two lab readings.
+Out: Pierce (it still ignores Armor in full; its own test later); every unit number; Light Cavalry's HP; Brain 18 (067); any new screen element or picture.
+
+## What to build
+1. **Preset `v3.18`**, last in `PRESETS`, a copy of v3.17:
+   - Heavy Ranged `brace: "hunker"`, Light Ranged `brace: "quickDraw"`.
+   - `game.hunkerReduction` 4, `game.quickDrawPct` 25, `game.trampleHpPct` 15, `game.pursuitDamagePct` 0.
+   - The numbers can be changed by a lab order's `set` and travel in the watch link, so each change can be switched off alone (see Lab).
+2. **Hunker Down.** A braced Heavy Ranged takes `hunkerReduction` off a hit **in place of** `braceReduction`, never both. It is not Armor: Pierce doesn't ignore it. It works on every hit, specials and side hits included, with no limit per turn. It no longer projects a Mark, braced or not.
+3. **Quick Draw.** When a hit **aimed at** a braced Light Ranged comes from **2 or 3 hexes** away and it survives, the attacker takes `quickDrawPct` of the Light Ranged's own Strength (7 × 25% = 1.75, which rounds to **2** in half points).
+   - Set off by a normal shot, a Reach attack, Javelin, Arrow Storm, and Bullseye from 3 hexes or fewer.
+   - The upper limit is the Light Ranged's own range, read from the card.
+   - Once each enemy turn. A hit from an adjacent hex, or from 4 hexes, neither sets it off nor uses it up. A new brace makes it ready again, as for Parry.
+   - Flat: no dice, Armor, Dodge, Support or multiplier, and not halved by an enemy next to the archer.
+   - The brace costs 1 Stamina next turn, like any other. Second Wind's exemption goes with it.
+4. **Trample.** The attacker takes `trampleHpPct` of the HP the Heavy Cavalry has **after the hit has landed**, rounded to half points, **at least 0.5**. The swap and everything else stay.
+   - **Also in v3.18: any attack from an adjacent hex sets it off, a Ranged unit's shot included** (Game Laws 6.11, locked 14 Dec, awaiting build). Until v3.17 only attackers with range 1 do.
+   - Put the amount in one engine function that the action, the previews and the bot all call. `trampleDamagePct` stays for the older rule sets.
+5. **Pursuit.** Damage 0; still 1 Stamina down next turn, once per unit. With no damage it can't remove a rider, so no Charge or Breakaway is refused for it. Nothing on screen or in the match log may read "for 0".
+6. **Words and numbers on screen.** Text comes from `abilities.js`, with numbers from the rule set. Older rule sets keep their lines word for word.
+   - Hunker Down: "When braced, takes 4 less from each hit instead of 2."
+   - Quick Draw: "When braced, shoots back at the first enemy each turn that hits it from 2 or 3 hexes away: 25% of its own Strength."
+   - Trample: "When braced, the first enemy to hit it from next to it each turn takes 15% of the HP it has left, then they swap hexes."
+   - Pursuit: "When braced, an enemy stepping away from it is Pursued: 1 Stamina down next turn."
+   - **Attack sheet.** Quick Draw uses Parry's row, icon and red number, named Quick Draw. Trample on a normal attack depends on the dice: show the range over the dice where the rider survives ("2 to 2.5"), and one number when the ends are equal. Specials don't roll, so they show one number. If a reaction might remove the attacker, say so as the sheet does for Parry today.
+   - **Move preview, unit bar and match log.** Pursuit shows its Stamina loss where it showed damage. Quick Draw appears in the match log as Parry does.
+   - **Played.** Quick Draw replays as the archer's normal shot at the attacker, then the number, in Parry's place in the order.
+   - No Mark is drawn round a braced Heavy Ranged. The rule set page lists the new numbers.
+
+## Rules it touches
+Each becomes a test on v3.18, and the same position on v3.17 gives its old result. Average dice, no Support:
+
+| Hit on a braced Heavy Ranged | v3.17 | v3.18 |
+|---|---|---|
+| Heavy Melee | 6 | 4 |
+| Light Melee | 5 | 3 |
+| Light Ranged | 3 | 1 |
+| Heavy Ranged (Pierce) | 7 | 5 |
+
+- **Trample:** 28 HP hit for 5 deals 3.5; 28 hit for 10 deals 2.5; 14 hit for 5 deals 1.5; 3 HP left deals 0.5. An adjacent Light Ranged's shot sets it off.
+- **Order (1.12):** the hit, then the one reaction, and only if the braced unit survives. Only the aimed unit reacts: a Light Ranged behind a skewered enemy, or in an Arc Hit's arc, never draws.
+- **The fort (4.5):** against a holder attacking from its own flag there is no Quick Draw or Trample (and neither is used up), and Hunker Down takes only the shared 2.
+- **Marks (3.8):** an enemy walks past a braced Heavy Ranged without stopping.
+- **Ends of a match:** Quick Draw or Trample can remove the last enemy; the match ends as it does with Parry.
+- **Evade (6.5):** an attacker that survives Quick Draw or Trample evades as today.
+- **Breakaway (6.17):** a unit hit on the way never reacts, but Hunker Down still takes 4 off.
+- **Stamina (2.12):** Pursued and brace tiredness still stack to 2, and the floor of 1 holds on every card.
+
+## Bot minimum
+**Brain 17 stays the default and plays every older rule set game for game.** On v3.18 it learns one thing: a braced archer is worth something.
+
+- Today it almost never braces a Light Ranged, so Quick Draw would sit unused. In a session probe (scratch copy, 7v7 mixed mirrors, not a lab result) an untaught Brain 17 braced one 3 times in 1,124 archer turns.
+- Add a setting, **`model.quickDrawBrace`**: a braced Light Ranged with Quick Draw ready is worth this many times its damage (× `model.hp`) while an enemy that can hit from 2 or 3 hexes could reach it next turn. It is read only where a card has Quick Draw, so older rule sets don't change. Label it on the Opponent tab and carry it in links and lab orders.
+- **Don't judge it by how often Quick Draw fires.** At a value of 3 the probe braced 612 times in 1,218 archer turns, was hit 217 times, and fired 4 times in 120 games. The attacking bot sees the cost: it shoots from a distance when that removes the archer, and walks next to it otherwise. That is the deterrent working.
+- The engine already gives the bot everything else: Hunker Down through the expected hit, Trample and Quick Draw through the played-out attack.
+
+**Screen,** job order `quickdraw-weight`: Brain 17 with `quickDrawBrace` 1, 1.5 and 3 against 0, on v3.18, 200 games a side, four formats, default lineups (4,800 games).
+- Ship the value with the best pooled KO/TKO share, if no format is below 50% by 2 SE.
+- If none is above 50%, ship the largest value that is not below 50% by 2 SE, pooled or in any format.
+- **Pass:** at the shipped value a Light Ranged ends at least 5% of its turns braced. If no value passes both, raise an `ASK`.
+
+## Lab
+One job order, `brace-benefits-read`, overnight, once the bot's value is set. Brain 17 mirrors, the same deals within a format, 400 games a line:
+
+| Lines | Formats |
+|---|---|
+| v3.17 and v3.18, default lineups | all four |
+| v3.18 with `quickDrawPct` 0; v3.18 with `hunkerReduction` 2 | 7v7, 13v13 |
+| v3.17 and v3.18, all Light Ranged; the same, all Heavy Ranged | 7v7 |
+
+6,400 games. Add one measure, `braces_by_unit`, per side and card: turns ended braced, hits taken while braced (adjacent, 2 or 3 hexes, further), and how many of those removed it; Parry, Set Spear, Trample, Quick Draw and Pursuit fired, damage dealt, and attackers removed.
+
+**Read it for stalls.** All-Light-Ranged mirrors ended on the turn limit 56% of the time and all-Heavy-Ranged 74% (docs #198, v3.15), and a stronger brace could make both sides wait. If any v3.18 line's turn-limit share is above its v3.17 line by more than 2 SE of the difference, raise an `ASK` and say which switch brings it back. Fallbacks the Editor has heard, never applied without him: Hunker Down at 3 less, Trample at 10%.
+
+Trample and Pursuit fire too rarely in bot games to be read (4 and 0 in 230 games). Say so; don't call them balanced.
+
+## Primer
+None. No lesson names these four benefits, and lessons read numbers from the rule set. Run the check that every lesson can still be finished, and read the lesson text for a line v3.18 makes wrong.
+
+## Must not change
+Every preset up to v3.17 and brief 055's candidates play and replay identically. Brains 5 to 17 play them game for game.
+
+## Checks before opening the pull request
+- Every check in `README.md` passes; `regress_engine.js` hashes for every older rule set match the previous board.
+- The tests above, and v3.18 against v3.17 setting by setting.
+- What the attack sheet says each reaction will deal is what the engine deals, over every dice result.
+- `sims/lab/board_check.js` passes.
+
+## The Editor's hands-on check
+One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
+1. Shoot a braced Light Ranged from 3 hexes: the sheet shows Quick Draw 2, and you take it.
+2. Hit a braced Heavy Ranged: the sheet shows −4 Brace.
+3. Hit a braced Heavy Cavalry: Trample shows a range, and it is smaller on a wounded one.
+4. Step away from a braced Light Cavalry: Stamina down, no damage.
+
+## Report back
+- The baseline table (rule change), from the release run, tiebreak wins and draws apart, with the first mover's share in all four formats. 5v5 and 9v9 are known to be low and belong to brief 067: report them, no `ASK`.
+- `quickdraw-weight` against its rule, and `brace-benefits-read` line by line.
+- `braces_by_unit` for v3.17 and v3.18: which braces get used and which don't.
+
+---
+
+## Report
+*Filled in by Claude Code.*
+
+- **What's in:**
+- **Anything beyond the brief, and why:**
+- **Checks run and results (paste regression hashes):**
+- **Baseline table (rule changes only):**
+- **Bot minimum (met / not met, with numbers):**
+- **Primer (lessons added or changed, or none):**
+- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
+- **Known gaps:**
+- **Flags closed / opened:**
+- **Pull request:**
