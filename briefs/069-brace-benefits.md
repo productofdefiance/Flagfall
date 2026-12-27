@@ -142,13 +142,27 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
+- **What's in:** rule set v3.18, the new-game default: Hunker Down, Quick Draw, Trample from the HP left, Pursuit without damage, each behind its own number (`hunkerReduction`, `quickDrawPct`, `trampleHpPct`, `pursuitDamagePct`), so a watch link or lab order can switch each off alone. The sheets, key, unit bar, match log and replay follow. Brain 17's `quickDrawBrace`. The lab measure `braces_by_unit`. `test_v318.js`, and Quick Draw's replay in `test_fx.js`.
 - **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Primer (lessons added or changed, or none):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+  - One switch, `trampleAnyAdjacent`: "any attack from an adjacent hex sets Trample off" needed a switch of its own, since the older rule sets keep "melee only".
+  - A special aimed at a braced Heavy Cavalry now names Trample in its sheet on v3.18. Older rule sets never showed it there, and still don't.
+  - Trample's range is written "−3 to −4" in the row's title and "takes 3 to 4" in its sentence: "−3 to 4" read as minus to plus.
+  - Old tests changed: `test_current.js` (newest preset), `test_brain17.js` (one more setting allowed; v3.17 plays the same at 0 and 3), `test_stamina.js` (reads each preset's own Light Ranged brace; its Second Wind check now runs on v3.17 by name), `test_invariants.js` (accepts a Pursuit line without a damage number).
+- **Screen lines changed** (on v3.18 only; older rule sets read as before, unless marked *all*):
+  - `abilities.js`: Hunker Down and Quick Draw (new), Trample, Pursuit.
+  - `ui.js`: attack sheet: the Brace row for a Heavy Ranged; Quick Draw's red number, row and "No Quick Draw" (fort); Trample's row, "No Trample" (fort), "could remove it"; the evade line ("only if it survives the Trample"). Special's sheet: the same Quick Draw and Trample notes, the fort notes, and the hex-centred Arc Hit's Trample row.
+  - `app/field.js`: the key's Pursuit line; the key's Trample line (its range).
+  - `app/bars.js`: the unit bar's chip, "Pursued −1", now the Stamina.
+  - `app/matchlog.js`: Quick Draw's number, as Parry's; Pursuit's "−1 Stamina next turn".
+  - `app/datasheets.js`: "Brace damage reduction" (not Heavy Ranged), "Brace tiredness" (no Second Wind); new rows for the numbers and the switch. "Stamina after bracing" only shows on rule sets before v3.4, where it is still right.
+  - `brain.js` (*all*, the Opponent tab has no rule set of its own): "Trample worth", "Pursuit worth", "Pursuit set-up" say what v3.18 changes; "Quick Draw worth" is new.
+  - `primer/lessons.js` (*all*): the Brace lesson, "every hit on it loses 2".
+  - Searched and left: Parry's "first melee attacker" and "% of the attacker's Strength", Armor's "every hit", "Every hit and pull does at least this": all still true.
+- **Checks run and results (paste regression hashes):** *(GitHub's run pending)* In the session: Brains 5 to 16 at 7v7 and Brain 17 at 13v13 on v3.17, and Brain 17 at 9v9 on v3.11 and v3.13 to v3.17, one game each: the same actions and log on the previous board and this one.
+- **Baseline table (rule changes only):** *(waits for the release run)*
+- **Bot minimum (met / not met, with numbers):** *(waits for `quickdraw-weight`)*
+- **Primer (lessons added or changed, or none):** one line, the Brace lesson. Every lesson can be finished on v3.18 (`test_primer.js`, 612 checks).
+- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** `cav.pursuitBrace` does nothing on v3.18: it multiplies Pursuit's damage, which is 0. `cav.trampleBrace` still counts only melee enemies in reach, though a shot from next to the rider now sets Trample off too. Neither was tuned: brief 067's job.
+- **Known gaps:** Trample and Pursuit fire too rarely in bot games to be read (4 and 0 in 230 games), so nothing here says they are balanced.
+- **Flags closed / opened:** F069-1 opened (`flags/069.md`).
+- **Pull request:** https://github.com/productofdefiance/Flagfall/pull/227 (branch `claude/youthful-keller-sj0xv7`).
