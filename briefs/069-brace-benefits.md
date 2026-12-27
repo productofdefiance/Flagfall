@@ -93,7 +93,14 @@ Each becomes a test on v3.18, and the same position on v3.17 gives its old resul
 **Screen,** job order `quickdraw-weight`: Brain 17 with `quickDrawBrace` 1, 1.5 and 3 against 0, on v3.18, 200 games a side, four formats, default lineups (4,800 games).
 - Ship the value with the best pooled KO/TKO share, if no format is below 50% by 2 SE.
 - If none is above 50%, ship the largest value that is not below 50% by 2 SE, pooled or in any format.
-- **Pass:** at the shipped value a Light Ranged ends at least 5% of its turns braced. If no value passes both, raise an `ASK`.
+- ~~**Pass:** at the shipped value a Light Ranged ends at least 5% of its turns braced.~~ Dropped by the Editor, 27 Dec. If no value passes, raise an `ASK`.
+
+**The Editor's answer (F069-2, 27 Dec).** Bracing a Light Ranged is situational. `quickDrawBrace` is 1.5, and 0 at 5v5, counted only when all three hold at the end of the bot's turn:
+1. an enemy could hit the archer from 2 or 3 hexes next turn (Reach, a Ranged unit not reloading, a warmed Arrow Storm or Javelin), and the braced archer would survive that hit;
+2. no enemy that attacks only from next to it could get next to it next turn (a warmed Javelin counts as ranged);
+3. no enemy is within the archer's own range, so it isn't giving up a shot.
+
+The normal brace protection stays as it is. Screen `quickdraw-weight-2`: 1.5 against 0 at 7v7, 9v9 and 13v13, 400 games each, on `quickdraw-weight`'s deals. Keep it in each format not below 50% by 2 SE; 0 in any that is.
 
 ## Lab
 One job order, `brace-benefits-read`, overnight, once the bot's value is set. Brain 17 mirrors, the same deals within a format, 400 games a line:
@@ -144,6 +151,7 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
 
 - **What's in:** rule set v3.18, the new-game default: Hunker Down, Quick Draw, Trample from the HP left, Pursuit without damage, each behind its own number (`hunkerReduction`, `quickDrawPct`, `trampleHpPct`, `pursuitDamagePct`), so a watch link or lab order can switch each off alone. The sheets, key, unit bar, match log and replay follow. Brain 17's `quickDrawBrace`. The lab measure `braces_by_unit`. `test_v318.js`, and Quick Draw's replay in `test_fx.js`.
 - **Anything beyond the brief, and why:**
+  - Trample's number, in red, on the closed attack sheet where Parry's goes, on every rule set with Trample (F069-1, the Editor). Checked at 393 px and 1280 px: beside Armor and Brace on one line; for an Anti-Cavalry attacker, whose Armor shows twice, it takes a second line and nothing is cut.
   - One switch, `trampleAnyAdjacent`: "any attack from an adjacent hex sets Trample off" needed a switch of its own, since the older rule sets keep "melee only".
   - A special aimed at a braced Heavy Cavalry now names Trample in its sheet on v3.18. Older rule sets never showed it there, and still don't.
   - Trample's range is written "−3 to −4" in the row's title and "takes 3 to 4" in its sentence: "−3 to 4" read as minus to plus.
@@ -285,21 +293,21 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
   </details>
 
   In the session: Brains 5 to 16 at 7v7 and Brain 17 at 13v13 on v3.17, and Brain 17 at 9v9 on v3.11 and v3.13 to v3.17, one game each: the same actions and log on the previous board and this one.
-- **Baseline table (rule changes only):** release runs, Brain 17 mirrors, 1,000 games a format, v3.17 → v3.18 (v4.13.00+069), with `quickDrawBrace` at the provisional 1.5 (F069-2). The two runs may deal different games.
+- **Baseline table (rule changes only):** release runs, Brain 17 mirrors, 1,000 games a format, v3.17 (main's filed v4.13.00 run) → v3.18 (v4.13.00+069).
 
   | | 5v5 | 7v7 | 9v9 | 13v13 |
   |---|---|---|---|---|
-  | Holder KO | 88.5% → 84.7% | 87.4% → 87.0% | 90.4% → 90.7% | 92.8% → 94.5% |
-  | Pull KO | 0.1% → 0.0% | 0.3% → 0.0% | 0.0% → 0.1% | 0.4% → 0.3% |
-  | TKO | 3.1% → 2.6% | 2.9% → 3.7% | 2.7% → 1.6% | 1.5% → 1.0% |
-  | Tiebreak wins | 4.3% → 7.6% | 6.9% → 5.9% | 5.4% → 5.8% | 4.7% → 3.1% |
-  | Draws | 4.0% → 5.1% | 2.5% → 3.4% | 1.5% → 1.8% | 0.6% → 1.1% |
-  | Ended on turn limit | 8.3% → 12.7% | 9.4% → 9.3% | 6.9% → 7.6% | 5.3% → 4.2% |
-  | Games with a pull | 0.2% → 0.0% | 0.5% → 0.0% | 0.0% → 0.1% | 0.6% → 0.4% |
-  | First mover, of decisive games | 31.3% → 38.5% | 47.5% → 49.4% | 35.9% → 34.5% | 47.6% → 51.2% |
+  | Holder KO | 85.9% → 84.7% | 85.7% → 87.0% | 88.6% → 90.7% | 92.6% → 94.5% |
+  | Pull KO | 0.1% → 0.0% | 0.0% → 0.0% | 0.1% → 0.1% | 0.8% → 0.3% |
+  | TKO | 4.1% → 2.6% | 3.4% → 3.7% | 3.1% → 1.6% | 2.1% → 1.0% |
+  | Tiebreak wins | 6.2% → 7.6% | 7.3% → 5.9% | 7.1% → 5.8% | 3.9% → 3.1% |
+  | Draws | 3.7% → 5.1% | 3.6% → 3.4% | 1.1% → 1.8% | 0.6% → 1.1% |
+  | Ended on turn limit | 9.9% → 12.7% | 10.9% → 9.3% | 8.2% → 7.6% | 4.5% → 4.2% |
+  | Games with a pull | 0.1% → 0.0% | 0.0% → 0.0% | 0.2% → 0.1% | 0.8% → 0.4% |
+  | First mover, of decisive games | 34.5% → 38.5% | 49.4% → 49.4% | 34.6% → 34.5% | 51.0% → 51.2% |
 
-  **5v5 is the one to watch:** 4.4 points more games end on the turn limit, about 3 standard errors, though not on the same deals. `brace-benefits-read` settles it on the same deals. The other formats moved less than the noise.
-- **Bot minimum (met / not met, with numbers):** **not met yet: no value passes the brief's rule (F069-2).** `quickdraw-weight`, 4,800 games, share of KO/TKO wins against `quickDrawBrace` 0 (in brackets, standard errors from 50%), and how often a Light Ranged ends its turn braced:
+  *(v3.18's side is from before the bot's new rule; it is replaced when the release run has played again.)*
+- **Bot minimum (met / not met, with numbers):** *(waits for `quickdraw-weight-2`.)* First screen, before the Editor's rule: no value passed (F069-2). `quickdraw-weight`, 4,800 games, share of KO/TKO wins against `quickDrawBrace` 0 (in brackets, standard errors from 50%), and how often a Light Ranged ends its turn braced:
 
   | Value | 5v5 | 7v7 | 9v9 | 13v13 | Pooled | Pooled without 5v5 | Braced, all four |
   |---|---|---|---|---|---|---|---|
@@ -312,6 +320,6 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
   - At 1.5, a braced Light Ranged was hit from next to it 144 times, from 2 or 3 hexes 93 times and from further 20 times in 1,600 games, and Quick Draw fired 51 times. It never removed an attacker.
 - **Primer (lessons added or changed, or none):** one line, the Brace lesson. Every lesson can be finished on v3.18 (`test_primer.js`, 612 checks).
 - **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** `cav.pursuitBrace` does nothing on v3.18: it multiplies Pursuit's damage, which is 0. `cav.trampleBrace` still counts only melee enemies in reach, though a shot from next to the rider now sets Trample off too. Neither was tuned: brief 067's job.
-- **Known gaps:** `brace-benefits-read` waits for the bot's value (F069-2). Trample and Pursuit fire too rarely in bot games to be read (4 and 0 in 230 games), so nothing here says they are balanced.
-- **Flags closed / opened:** F069-1 and F069-2 opened (`flags/069.md`).
+- **Known gaps:** The bot's condition 1 looks at one enemy at a time, by its average hit: two shooters who together would remove the archer don't stop it bracing. `canThreaten` ignores blockers, so condition 2 errs towards not bracing. Trample and Pursuit fire too rarely in bot games to be read (4 and 0 in 230 games), so nothing here says they are balanced.
+- **Flags closed / opened:** F069-1 opened and closed; F069-2 opened, answered, closes with the screen (`flags/069.md`).
 - **Pull request:** https://github.com/productofdefiance/Flagfall/pull/227 (branch `claude/youthful-keller-sj0xv7`).

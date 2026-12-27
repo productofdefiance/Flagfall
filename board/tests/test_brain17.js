@@ -15,8 +15,8 @@ const clone = (b) => JSON.parse(JSON.stringify(b));
 // ---- 1. What Brain 17 is
 ok(B17 && B17.id === "brain17" && B17.name === "Brain 17 (Breakaway weave)" && B17.note, "Brain 17 exists with its name and note");
 ok(B17.cav.weaveTaps === 1, "Brain 17 ships with weaveTaps 1");
-{ const back = clone(B17); back.id = B16.id; back.name = B16.name; back.note = B16.note; delete back.cav.weaveTaps; delete back.model.quickDrawBrace;   // quickDrawBrace: Brief 069, read only on rule sets with Quick Draw (test_v318.js)
-  ok(JSON.stringify(back) === JSON.stringify(B16), "Brain 17 differs from Brain 16 only in id, name, note, weaveTaps and quickDrawBrace"); }
+{ const back = clone(B17); back.id = B16.id; back.name = B16.name; back.note = B16.note; delete back.cav.weaveTaps; delete back.model.quickDrawBrace; delete back.perFormat[5].quickDrawBrace;   // quickDrawBrace: Brief 069, read only on rule sets with Quick Draw (test_v318.js)
+  ok(JSON.stringify(back) === JSON.stringify(B16), "Brain 17 differs from Brain 16 only in id, name, note, weaveTaps and quickDrawBrace (its 5v5 value included)"); }
 ok(!("weaveTaps" in B16.cav), "Brain 16 has no weaveTaps (frozen)");
 ok(B17.cav.breakGuess === B16.cav.breakGuess, `breakGuess keeps Brain 16's value until a screen moves it (${B17.cav.breakGuess})`);
 ok(BRAIN_LABELS["cav.weaveTaps"] && BRAIN_LABELS["cav.weaveTaps"][0] && BRAIN_LABELS["cav.weaveTaps"][1], "weaveTaps has its settings line");

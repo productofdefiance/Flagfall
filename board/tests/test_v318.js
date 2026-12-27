@@ -190,6 +190,15 @@ for (const rs of BOTH) {
   ok(E.nextStamina(st, U(st, "N-A")) === Math.max(1, (V318.cards.LM.stamina || base) - 2), `${rs.id}: with brace tiredness, 2 down (never under 1)`);
 }
 
+// ---------------------------------------------------------------- 8b. Trample's number on the closed attack sheet (F069-1)
+for (const [rs, a, hp] of [[V318, "HM", 28], [V318, "LM", 28], [V318, "HR", 9], [V317, "HM", 28]]) {
+  const st = setup(rs, a, [["T", "HC"]], { "N-A": H0, "S-T": H1 }, { hp: { "S-T": hp } }), o = at(st), pv = UI.attackPreview(st, U(st, "N-A"), U(st, "S-T"), o), t = pv.target.stats.find((x) => x.label === "Trample");
+  ok(t && t.red && t.key === "swap" && t.val === UI.trampleNum(o.trample) && pv.target.stats.indexOf(t) > pv.target.stats.findIndex((x) => x.key === "brace"), `${rs.id}: ${a} at a braced Heavy Cavalry sees Trample in red after Armor and Brace (${t && t.val})`);
+  U(st, "S-T").trampleUsed = true; const o2 = at(st);
+  ok(!UI.attackPreview(st, U(st, "N-A"), U(st, "S-T"), o2).target.stats.some((x) => x.label === "Trample"), `${rs.id}: ... and not once it is used up`);
+}
+{ const st = setup(V318, "HR", [["T", "HC"]], { "N-A": H0, "S-T": H3 }); ok(!UI.attackPreview(st, U(st, "N-A"), U(st, "S-T"), at(st)).target.stats.some((x) => x.label === "Trample"), "no Trample number on a shot from further away"); }
+
 // ---------------------------------------------------------------- 9. The bot (model.quickDrawBrace) and the lab
 const B17 = DEFAULT_BRAINS.brain17;
 ok(typeof B17.model.quickDrawBrace === "number" && BRAIN_LABELS["model.quickDrawBrace"], "Brain 17 has quickDrawBrace, with its line on the Opponent tab");
@@ -199,6 +208,21 @@ ok(!("quickDrawBrace" in DEFAULT_BRAINS.brain16.model), "Brain 16 doesn't (froze
   const one = 2 * B17.model.hp;
   ok(worth(V318, "HR") === one && worth(V318, "LA") === one, `a braced archer in reach of a shot or a Reach attack is worth its Quick Draw (${worth(V318, "HR")})`);
   ok(worth(V318, "HM") === 0, "... of melee only, nothing");
+  // The Editor's three conditions (F069-2), each on its own: a second enemy, or a change to the first, switches the value off
+  const worth2 = (foe2, hex2, foe1, tweak) => { const st = setup(V318, "LR", [["T", foe1 || "HR"], ["Z", foe2]], { "N-A": H0, "S-T": H4, "S-Z": hex2 }, { braced: ["N-A"] }); if (tweak) tweak(st); const v = (q) => { const B = clone(B17); B.model.quickDrawBrace = q; return Bot.value5(st, "N", B); }; return Math.round((v(1) - v(0)) * 100) / 100; };
+  const ring = (d) => Object.keys(F.NBRS).filter((h) => F.dist(h, H0) === d && h !== H4), farOff = Object.keys(F.NBRS).sort((a, b) => F.dist(b, H0) - F.dist(a, H0))[0];
+  ok(worth2("HM", farOff) === one, `baseline: a far-off Heavy Melee changes nothing (${worth2("HM", farOff)})`);
+  ok(worth(V318, "HR", (st) => { U(st, "N-A").hp = 1; }) === 0, "condition 1: an archer the hit would remove is worth nothing braced");
+  ok(worth(V318, "HR", (st) => { U(st, "S-T").hex = farOff; }) === 0, "condition 1: no enemy that could hit it next turn, nothing");
+  ok(worth2("LM", ring(4)[0]) === 0 && worth2("LC", ring(4)[0]) === 0, "condition 2: a Light Melee or Light Cavalry that could get next to it, nothing, whoever else could shoot");
+  ok(worth2("HM", ring(4)[0]) === one, "condition 2: ... a Heavy Melee the same 4 hexes away can't get there, so it doesn't matter");
+  { const slow = clone(V318), melee = clone(V318), warm = (st) => { U(st, "S-T").sp = "warm"; }; slow.cards.LA.cap = 1; melee.cards.LA.trait = "none";
+    ok(worth(slow, "LA") === 0 && worth(slow, "LA", warm) === one, "condition 1: a warmed Javelin counts from 3 hexes, where Reach alone falls short");
+    ok(worth(melee, "LA") === 0 && worth(melee, "LA", warm) === one, "condition 2: a melee unit with its Javelin warmed counts as ranged, without it as melee"); }
+  ok(worth(V318, "HR", (st) => { U(st, "S-T").hex = H3; }) === 0 && worth2("HR", ring(3)[0]) === 0 && worth2("LA", ring(2)[0]) === 0, "condition 3: an enemy within the archer's own range, nothing (it gives up a shot)");
+  { const storm = (hp) => worth(V318, "LR", (st) => { U(st, "S-T").sp = "warm"; U(st, "N-A").hp = hp; }), plain = (hp) => worth(V318, "LR", (st) => { U(st, "N-A").hp = hp; }), hps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+    ok(storm(12) === one && hps.some((x) => plain(x) === one && storm(x) === 0), "condition 1: a warmed Arrow Storm counts, at its own harder hit"); }
+  ok(B17.perFormat[5].quickDrawBrace === 0 && Object.keys(B17.perFormat[5]).length === 1, "0 at 5v5");
   ok(worth(V318, "HR", (st) => { U(st, "S-T").attackedThis = true; }) === 0, "... of a reloading Heavy Ranged, nothing");
   ok(worth(V318, "HR", (st) => { U(st, "N-A").quickDrawUsed = true; }) === 0 && worth(V318, "HR", (st) => { U(st, "N-A").braced = false; }) === 0, "... used up or not braced, nothing");
   ok(worth(V317, "HR") === 0, "... and nothing on v3.17"); }

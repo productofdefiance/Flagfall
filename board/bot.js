@@ -856,23 +856,43 @@
     return v;
   }
 
-  /** Brief 069 (v3.18, model.quickDrawBrace): each braced Light Ranged of `team` with its Quick Draw ready is worth
-      quickDrawBrace x Quick Draw's damage x model.hp while an enemy that can hit from 2 hexes or more (a Ranged unit not
-      reloading, Reach, or a warmed Javelin) could reach it next turn. 0 on every rule set without Quick Draw. */
+  /** Brief 069 (v3.18, model.quickDrawBrace; the Editor's rule, F069-2): each braced Light Ranged of `team` with its
+      Quick Draw ready is worth quickDrawBrace x Quick Draw's damage x model.hp, only when bracing pays: all three of
+      1. an enemy could hit it from 2 or 3 hexes next turn, and it would survive that hit (quickDrawFoe5);
+      2. no enemy that attacks only from next to it could get next to it next turn (a warmed Javelin counts as ranged);
+      3. no enemy is within its own range, so it gives up no shot. 0 on every rule set without Quick Draw. */
   function quickDraw5(st, team, W) {
     let v = 0;
     for (const u of E.alive(st)) {
       if (u.team !== team || !u.braced || u.quickDrawUsed || E.card(st, u).brace !== "quickDraw") continue;
       const amount = E.quickDrawAmount(st, u);
-      if (amount > 0 && E.alive(st).some((e) => {
-        if (e.team === team) return false;
-        const c = E.card(st, e), far = (c.range > 1 && !(c.reload && e.attackedThis)) || c.trait === "reach";
-        if (far && canThreaten(st, e, u.hex)) return true;
-        return e.sp === "warm" && reachNext(st, e) > 1 && canThreaten(st, e, u.hex, reachNext(st, e));
-      })) v += W.quickDrawBrace * amount * W.hp;
+      if (!(amount > 0)) continue;
+      const foes = E.alive(st).filter((e) => e.team !== team), range = E.card(st, u).range, F = E.fieldOf(st);
+      if (foes.some((e) => F.dist(e.hex, u.hex) <= range)) continue;
+      if (foes.some((e) => meleeOnly5(st, e) && canThreaten(st, e, u.hex, e.sp === "warm" ? 1 : undefined))) continue;
+      if (foes.some((e) => quickDrawFoe5(st, e, u))) v += W.quickDrawBrace * amount * W.hp;
     }
     return v;
   }
+  /** An enemy that can attack only from next to its target next turn: not Ranged, no Reach, no warmed Javelin. */
+  function meleeOnly5(st, e) {
+    const c = E.card(st, e);
+    return !(c.range > 1) && c.trait !== "reach" && !(e.sp === "warm" && reachNext(st, e) > 1);
+  }
+  /** Could `e` hit the braced `u` from 2 or 3 hexes next turn (a Ranged unit not reloading, Reach, a warmed Arrow Storm or
+      Javelin), and would `u` survive it? The hit is the bot's usual average, its warmed special's where that is harder;
+      Reach and Javelin are worked out from 2 hexes away, so their Reach penalty counts. */
+  function quickDrawFoe5(st, e, u) {
+    const c = E.card(st, e), ranged = c.range > 1, warm = e.sp === "warm" && reachNext(st, e) > 1;
+    if (c.reload && e.attackedThis) return false;
+    const F = E.fieldOf(st), near = ranged ? e.hex : F.NBRS[u.hex].flatMap((h) => F.NBRS[h]).find((h) => F.dist(h, u.hex) === 2);
+    const b = E.breakdown(st, e, u, near);
+    let hit = 0;
+    if ((ranged || c.trait === "reach") && canThreaten(st, e, u.hex, Math.min(3, reachNormal5(c)))) hit = avgDamage(st, b.value, b.dodge);
+    if (warm && canThreaten(st, e, u.hex, Math.min(3, reachNext(st, e)))) hit = Math.max(hit, st.rs.game.minDamage, b.value * (1 - (E.specialOf(st, e) === "arrowStorm" ? 0 : b.dodge) / 100) * specMult(st, e, u));
+    return hit > 0 && hit < E.effHp(st, u) - 1e-9;
+  }
+  const reachNormal5 = (c) => (c.range > 1 ? c.range : c.trait === "reach" ? 2 : 1);
   /** Brief 012 (Cavalry, Brain 11's cav settings): what value5 adds on a rule set with the Cavalry rules.
       Trample: a braced HC with its Trample ready is worth trampleBrace times Trample's damage while an enemy melee unit
       could reach it next turn. Pursuit: a braced LC with its Pursuit ready, pursuitBrace times Pursuit's damage for each

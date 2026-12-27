@@ -111,6 +111,8 @@
     if (d.home && d.home.amount) tStats.push({ key: "hex", label: d.home.keeper ? "Keeper at home" : "Goal zone", val: minus(d.home.amount) });
     if (a.pooled) tStats.push({ key: "flag", label: "Flag", val: "+" + fmt(E.flagShown(st, t.team)) });
     if (pv && !pv.used) tStats.push({ key: "parry", label: "Parry", val: fmt(pv.amount), red: true });
+    const tq = a.trample;   // Brief 069 (F069-1): Trample's number in Parry's place, a range when it depends on the dice
+    if (tq && !tq.fort) tStats.push({ key: "swap", label: "Trample", val: trampleNum(tq), red: true });
     const qd = a.quickDraw;   // Brief 069 (6.4): Parry's place, icon and red number
     if (qd && !qd.fort) tStats.push({ key: "parry", label: "Quick Draw", val: fmt(qd.amount), red: true });
 
