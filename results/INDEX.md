@@ -2,8 +2,12 @@
 
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
+- 2026-12-26 · release · v4.13.00 · [2026-12-26_release_release-v4-13-00](v4.13.00/2026-12-26_release_release-v4-13-00/SUMMARY.md): 5v5: mirror, 9.9% ended on the turn limit, A/B 480–483; 7v7: mirror, 10.9% ended on the turn limit, A/B 502–462; 9v9: mirror, 8.2% ended on the turn limit, A/B 489–500; 13v13: mirror, 4.5% ended on the turn limit, A/B 460–534.
+- 2026-12-26 · screen · v4.12.00+068 · brief 068 · [2026-12-26_screen_skewer-v317-read](v4.12.00+068/2026-12-26_screen_skewer-v317-read/SUMMARY.md): 8 matchups, 3200 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 7.2% of games.
+- 2026-12-26 · study · v4.12.00+pr223 · brief none · [2026-12-26_study_light-cavalry-hp](v4.12.00+pr223/2026-12-26_study_light-cavalry-hp/SUMMARY.md): 28 matchups, 8032 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 5.6% of games.
 - 2026-12-26 · nightly · v4.12.00 · [2026-12-26_nightly_health](v4.12.00/2026-12-26_nightly_health/SUMMARY.md): passed: all 24 night checks
 - 2026-12-26 · release · v4.12.00 · [2026-12-26_release_release-v4-12-00](v4.12.00/2026-12-26_release_release-v4-12-00/SUMMARY.md): 5v5: mirror, 9.2% ended on the turn limit, A/B 480–488; 7v7: mirror, 10.3% ended on the turn limit, A/B 469–501; 9v9: mirror, 7.6% ended on the turn limit, A/B 501–486; 13v13: mirror, 4.6% ended on the turn limit, A/B 496–500.
+- 2026-12-26 · study · v4.12.00+pr215 · brief none · [2026-12-26_study_first-mover-9v9-v316](v4.12.00+pr215/2026-12-26_study_first-mover-9v9-v316/SUMMARY.md): 9 matchups, 9000 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 7.4% of games.
 - 2026-12-25 · nightly · v4.11.02 · [2026-12-25_nightly_health](v4.11.02/2026-12-25_nightly_health/SUMMARY.md): passed: all 24 night checks
 - 2026-12-25 · study · v4.11.00+055 · brief 055 · [2026-12-25_study_cavlab-r1-slot13](v4.11.00+055/2026-12-25_study_cavlab-r1-slot13/SUMMARY.md): 18 matchups, 3024 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 4.9% of games.
 - 2026-12-25 · screen · v4.11.02+pr213 · brief none · [2026-12-25_screen_skewer-size-screen](v4.11.02+pr213/2026-12-25_screen_skewer-size-screen/SUMMARY.md): 12 matchups, 3600 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 6.2% of games.
