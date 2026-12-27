@@ -1,4 +1,4 @@
-STATUS · updated 27 Dec 2026, 8:04 am ET
+STATUS · updated 27 Dec 2026, 8:17 am ET
 
 NEEDS YOU · 3
   1. Hands-on check, then merge 071 Small ui batch · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/228
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (27 Dec, 4:39 am ET)
-  Queue: 1 job waiting, oldest 0 min · lab using 2 of 20
+  Queue: 5 jobs waiting, oldest 0 min · lab using 1 of 20
   nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
   study v4.12.00+pr223 · 28 matchups, 8,032 games · 26 Dec
   study v4.12.00+pr215 · 9 matchups, 9,000 games · 26 Dec
@@ -36,7 +36,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    069 Brace benefits · PR #227 · Draft · checks pass · not reviewed
+    069 Brace benefits · PR #227 · Draft · checks running · not reviewed
     071 Small ui batch · PR #228 · Ready · checks pass · reviewed: merge
   Ready to start
     none
