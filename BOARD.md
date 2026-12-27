@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 4:13 pm ET
+STATUS · updated 26 Dec 2026, 6:59 pm ET
 
 NEEDS YOU · 1
   1. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 7 jobs waiting, oldest 177 min · lab using 1 of 20
+  Queue: 2 jobs waiting, oldest 343 min · lab using 1 of 20
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec
   study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
