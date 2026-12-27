@@ -285,7 +285,7 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
   </details>
 
   In the session: Brains 5 to 16 at 7v7 and Brain 17 at 13v13 on v3.17, and Brain 17 at 9v9 on v3.11 and v3.13 to v3.17, one game each: the same actions and log on the previous board and this one.
-- **Baseline table (rule changes only):** release runs, Brain 17 mirrors, 1,000 games a format, v3.17 (v4.13.00's base) → v3.18, with `quickDrawBrace` at the provisional 1.5 (F069-2). The two runs may deal different games.
+- **Baseline table (rule changes only):** release runs, Brain 17 mirrors, 1,000 games a format, v3.17 → v3.18 (v4.13.00+069), with `quickDrawBrace` at the provisional 1.5 (F069-2). The two runs may deal different games.
 
   | | 5v5 | 7v7 | 9v9 | 13v13 |
   |---|---|---|---|---|
