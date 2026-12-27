@@ -178,6 +178,7 @@
     clearLive() {
       App.live = null;
       this.local("live", null);
+      this.local("placed", null);   // Brief 071: its unconfirmed placements go with it
       return this.write("live/current", { match: null }).catch(() => {});
     },
     summary(match, st, how, winner) {
@@ -266,6 +267,7 @@
   function show(v) {
     if (v !== "play" && App.lesson) GGApp.leaveLesson();   // Brief 046: leaving a lesson discards it
     if (v === "play" && !App.st) v = "home";   // nothing to play (a lesson left from a data screen)
+    if (v !== "play" && GGApp.rematchHeld()) App.ui.sheet = null;   // Brief 071: leaving the match closes the rematch sheet over it (the Lineup screen's back arrow brings its own copy back)
     if (GGApp.Think.pending && !GGApp.ticketLive(GGApp.Think.pending)) GGApp.stopWorker();   // Brief 034: leaving a match stops the bot's thinking
     if (App.view === "setup" && v !== "setup") { const sc = $("view-setup").querySelector(".scroll"); App.setupScroll = sc ? sc.scrollTop : 0; }   // Brief 030: kept when you come back
     if (v !== "setup" && App.personaSide) { App.personaSide = null; GGApp.renderPersona(); }

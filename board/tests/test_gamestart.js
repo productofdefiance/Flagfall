@@ -9,6 +9,9 @@
 //   and a watch link;
 // - Hot seat: each side's Lineup behind its cover; Random: straight to deployment;
 // - the record, Matches and the rematch carry the squad rule; a record without one reads as Open.
+// - a squad set for the bot goes when the format or the squad rule changes value, however it changes (Brief 071): a tap,
+//   Game settings' Reset, a rule set without Cavalry, leaving 13v13 with Cavalry only; the value already chosen, tapped
+//   again, keeps it; Random after a Mirror fields the drawn squad. Fails on the board before Brief 071.
 // node tests/test_gamestart.js [board folder]   (needs Playwright with Chromium)
 const path = require("path");
 const { chromium } = require("playwright");
@@ -206,6 +209,44 @@ const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelect
   await page.waitForTimeout(300);
   ok(await page.evaluate(() => !document.getElementById("dialog").hidden && /Cavalry only needs 9v9/.test(document.getElementById("dialogbox").textContent) && !window.GGShots.App.match), "a watch link that breaks the squad rule doesn't start");
   await load(); await page.evaluate(() => localStorage.clear()); await load();
+
+  // ---- Brief 071: the bot's set squad goes with the format or squad rule it was made for ----
+  {
+    const setSquad = () => page.evaluate(() => { const A = window.GGShots.App; A.botPicks = { S: { keeper: null, counts: { HM: 5 } }, N: { keeper: null, counts: { LM: 5 } } }; });
+    const left = () => page.evaluate(() => Object.keys(window.GGShots.App.botPicks || {}).length);
+    const is = (f, q) => page.evaluate(([f, q]) => { const s = window.GGShots.App.setup; return s.format === f && s.squad === q; }, [f, q]);
+    const rsPick = (id) => page.evaluate((id) => { const e = document.getElementById("setup-rs"); if (![...e.options].some((o) => o.value === id)) throw new Error("no rule set " + id); e.value = id; e.dispatchEvent(new Event("change", { bubbles: true })); }, id);
+    await fresh(); await seg("format", "std7"); await seg("squad", "open");
+    await setSquad(); await seg("format", "std7"); await seg("squad", "open");
+    ok((await left()) === 2, "071: tapping the format and squad rule already chosen keeps the set squad");
+    await seg("format", "blitz5"); ok((await left()) === 0, "071: another format clears it");
+    await seg("format", "std7"); ok((await left()) === 0, "071: going back doesn't bring it back");
+    await setSquad(); await seg("squad", "heavy"); ok((await left()) === 0, "071: another squad rule clears it");
+    await seg("squad", "open"); await seg("format", "s13"); await setSquad();
+    await page.evaluate(() => window.GGShots.show("settings")); await click(page, '[data-act="settings-reset"]');
+    ok((await is("std7", "open")) && (await left()) === 0, "071: Reset puts the format back to 7v7 and clears it");
+    await setSquad(); await click(page, '[data-act="settings-reset"]'); ok((await left()) === 2, "071: Reset with the format already 7v7 keeps it");
+    await page.evaluate(() => window.GGShots.show("setup")); await seg("format", "s13"); await setSquad(); await page.evaluate(() => window.GGShots.show("settings"));
+    await rsPick("v3.15"); ok((await is("s13", "open")) && (await left()) === 2, "071: another rule set with Cavalry keeps it");
+    await rsPick("v3.4"); ok((await is("std7", "open")) && (await left()) === 0, "071: a rule set without Cavalry moves 13v13 to 7v7 and clears it");
+    await click(page, '[data-act="settings-reset"]'); await page.evaluate(() => window.GGShots.show("setup"));
+    await seg("format", "s13"); await seg("squad", "cavalry"); await setSquad(); await seg("format", "std7");
+    ok((await is("std7", "open")) && (await left()) === 0, "071: leaving 13v13 with Cavalry only moves the rule to Open and clears it");
+    // On the screens: Mirror, back, Random: the bot fields the drawn squad; the player's kept lineup is untouched
+    await seg("format", "blitz5"); await page.evaluate(() => { window.GGShots.App.botPicks = {}; }); await click(page, '[data-act="setup-next"]'); await page.waitForTimeout(60);
+    await click(page, '[data-act="lineup-reset"]');
+    for (const c of ["LM", "LM", "LR", "LA", "HM"]) await click(page, `[data-act="pick-plus"][data-card="${c}"]`);
+    await click(page, '[data-act="botpick-mirror"]');
+    ok((await left()) === 1, "071: Mirror sets the bot's squad");
+    const keptBefore = await page.evaluate(() => localStorage.getItem("gg.picks"));
+    await page.evaluate(() => window.GGShots.show("setup")); await seg("squad", "random");
+    const want = await page.evaluate(() => { const { App, WT } = window.GGShots, D = window.GGShots.D, s = App.setup, rs = D.PRESETS[D.PRESETS.length - 1]; return JSON.stringify(WT.toLineup(rs, WT.squadCounts(rs, 5, "random", s.seed, "S", null)).map((u) => u.card).sort()); });
+    ok((await page.evaluate(() => localStorage.getItem("gg.picks"))) === keptBefore, "071: the player's kept lineups don't change");
+    await click(page, '[data-act="setup-next"]'); await page.waitForTimeout(100);
+    const got = await page.evaluate(() => JSON.stringify(window.GGShots.App.match.opts.lineups.S.map((u) => u.card).sort()));
+    ok(got === want, `071: Random after a Mirror fields the drawn squad (${got} / ${want})`);
+    await fresh(); await seg("squad", "open"); await seg("format", "std7");   // the set-up is kept for the next game: put it back
+  }
 
   // ---- Hot seat: covers, North then South ----
   await fresh(); await seg("player-S", "human");
