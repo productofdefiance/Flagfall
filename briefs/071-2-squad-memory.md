@@ -65,13 +65,13 @@ Nothing beyond the standard items.
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Primer (lessons added or changed, or none):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+- **What's in:** Items 1 to 8 as written.
+- **Anything beyond the brief, and why:** (1) The squad is saved after every change, not on leaving, because a phone can close the app without warning; what is saved is always what leaving at that moment would keep. (2) A default you never touched isn't kept until you start with it, so the note stays honest. In a hot-seat game, North tapping Next no longer keeps North's untouched squad if the match is then never started. (3) Three older checks put a forbidden squad in storage and expected the Lineup screen to open on it; they now put it on the screen directly, since the screen no longer does that. The greyed button and its reasons are still tested.
+- **Checks run and results (paste regression hashes):** Screen-only build, so no replay run: the game files are identical to the base (`release_files.js --keyed-same`), and `test_game_files.js` passes. `test_squadmemory.js` (new) 74/74; 34 of the 74 fail on 071's board. `test_gamestart.js` 77/77, `test_quickfeatures.js` 119/119, `test_rematch.js` 49/49. @@
+- **Baseline table (rule changes only):** n/a
+- **Bot minimum (met / not met, with numbers):** n/a
+- **Primer (lessons added or changed, or none):** none. A lesson, and a match started as Your first match starts one, write nothing to the kept squads (tested).
+- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** n/a
+- **Known gaps:** none found.
+- **Flags closed / opened:** closed F071-1; none opened.
+- **Pull request:** @PR, branch `claude/jolly-meitner-cwe8hk`.

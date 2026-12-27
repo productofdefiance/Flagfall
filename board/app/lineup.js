@@ -6,7 +6,7 @@
     teamColor, statLine, show, backbar, paintView } = GGApp;   // core.js
   const { startMatch, startRematch } = GGApp;   // matches.js
   const { unitCardHtml } = GGApp;   // sheets.js
-  const { rsIdOf, brainIdOf, sizeLabel } = GGApp;   // newgame.js
+  const { rsIdOf, brainIdOf, keptKey, keepSquad, tidyPick } = GGApp;   // newgame.js
   // ---------- Lineup (Brief 030 §4–5) ----------
   /** The rule set, format and squad rule the Lineup screen picks for: the finished match's during a rematch (Brief
       029), else the New game screen's. */
@@ -14,6 +14,18 @@
     : { rs: App.rulesets[rsIdOf(App.setup)] || D.DEFAULT_RULESET, format: App.setup.format, rule: App.setup.squad || "open" });
   /** The pick on screen: a human side's, or the bot lineup being picked for this game. */
   const curPick = () => (App.lineupMode === "bot" ? App.botEdit : App.picks[App.lineupSide]);
+  /** Brief 071-2: after every change to your units, keep the squad as leaving now would, so the back arrow, Home and the
+      app closing all keep it: a squad that may start is kept; an empty one forgets what was kept (the default next time);
+      a blocked one, or the squad as the screen opened on it, leaves what was kept before. Never during a rematch (it
+      keeps its squads once it starts) and never for the bot's squad. */
+  function keepEdit() {
+    const t = App.lineupSide, was = App.lineupOpened && App.lineupOpened[t], pick = App.picks[t];
+    if (App.rematch || App.lineupMode === "bot" || !was || !pick) return;
+    const { rs, format, rule } = lineupCtx(), same = (p) => { const x = tidyPick(p); return x.keeper + JSON.stringify(Object.entries(x.counts).sort()); };
+    const empty = !Object.values(pick.counts).some((n) => n > 0);
+    const back = same(pick) === same(was.pick) || Squad.check(rs, formatOf(format).size, pick, rule).status === "blocked";
+    keepSquad(keptKey(format, rule, t), empty ? null : back ? was.kept : pick);
+  }
   const botSide = () => { if (App.rematch || !App.setup) return null; const b = ["N", "S"].filter((t) => App.setup.players[t].type === "bot"); return b.length === 1 && App.setup.squad !== "random" ? b[0] : null; };
   function openLineup(t) {
     App.lineupSide = t; App.lineupShortAt = 0;
@@ -99,7 +111,7 @@
     const mirror = mirrorOn ? `<button class="btn${mw ? " dis" : ""}" data-act="lineup-mirror" style="flex:1${nw}" ${mw ? `aria-disabled="true" data-why="${esc(mw)}"` : ""}>Mirror</button>` : "";
     paintView($("view-lineup"), `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
       ${back}
-      <p class="note">${sideName(t)} · Squad rule: ${esc(Squad.label(rule))}.${bot ? " For this game only." : kept ? ` Kept from your last ${esc(sizeLabel(formatOf(format)))} game.` : ""}</p>
+      <p class="note">${sideName(t)} · Squad rule: ${esc(Squad.label(rule))}.${bot ? " For this game only." : kept ? " Kept from last time." : ""}</p>
       <div class="counter"><div class="row" style="justify-content:space-between"><span class="lab" style="font:600 13px/1 var(--body)">Unit cap (UC)</span><span class="num" style="font:600 15px/1 var(--num)">${fmt(used)}/${size}</span></div><div class="pips">${pips}</div></div>
       <div class="ikey">${[["heart", "HP"], ["maul", "Strength"], ["target", "Range"], ["reach", "Reach"], ["arrow", "Move"]].map(([i, l]) => `<span>${ic(i, 12)}${l}</span>`).join("")}</div>
       ${kc ? `<div class="field"><label for="keeper-pick">Flagkeeper</label>
@@ -132,11 +144,11 @@
     }
     App.lineupShortAt = 0;
     if (bot) { App.botPicks = App.botPicks || {}; App.botPicks[t] = E.clone(App.botEdit); App.lineupMode = "human"; App.botEdit = null; App.lineupSide = App.botReturn; App.lineupCard = null; show("lineup"); return; }
-    const saved = Store.local("picks") || {}; saved[format + ":" + t] = App.picks[t]; Store.local("picks", saved);
     const i = App.lineupQueue.indexOf(t);
-    if (i < App.lineupQueue.length - 1) openLineup(App.lineupQueue[i + 1]);
-    else if (App.rematch) startRematch(App.rematch.c, App.picks);
-    else startMatch();
+    if (i < App.lineupQueue.length - 1) { openLineup(App.lineupQueue[i + 1]); return; }
+    // Brief 071-2: the squads that start are kept, each under its own format, squad rule and side
+    const picks = App.picks, sides = App.lineupQueue.slice();
+    if (App.rematch ? startRematch(App.rematch.c, picks) : startMatch()) for (const s of sides) keepSquad(keptKey(format, rule, s), picks[s]);
   }
   /** Brief 064-2: why Mirror can't copy the human's pick (nothing picked, or the squad rule blocks it), or null. */
   function mirrorWhy(humanPick) {
@@ -187,5 +199,5 @@
     App.lineupCard = null; show("lineup");
   }
 
-  Object.assign(GGApp, { curPick, botSide, openLineup, renderLineupCard, renderLineup, lineupNext, openBotPick, lineupMirror, boxMirror, boxReset });
+  Object.assign(GGApp, { curPick, keepEdit, botSide, openLineup, renderLineupCard, renderLineup, lineupNext, openBotPick, lineupMirror, boxMirror, boxReset });
 })();

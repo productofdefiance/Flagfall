@@ -3,7 +3,7 @@
 // - New game: the blocks, the squad rules (Cavalry only greyed at 5v5 and 7v7), the settings line and its bold items,
 //   the seed box with copy and New seed, Swap ends, the personality sheet (slider and box together, clamped, Custom)
 //   and the discard prompt; Game settings and its Reset; choices kept for the next game, the seed new each game;
-// - Lineup: locked rows, the one line of numbers, Reset, a kept lineup a changed rule forbids (named, nothing removed),
+// - Lineup: locked rows, the one line of numbers, Reset, a squad the rule forbids (named, nothing removed),
 //   no foot unit, a short squad (first tap warns, second tap within 4 s starts), Pick South lineup (used exactly);
 // - Start match can never start an illegal lineup: from the Lineup screen, startMatch itself, Random, the rematch
 //   and a watch link;
@@ -109,14 +109,16 @@ const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelect
   await seg("squad", "light");
   await page.evaluate(() => localStorage.setItem("gg.picks", JSON.stringify({ "blitz5:N": { keeper: null, counts: { HM: 1, LM: 2, LR: 2 } } })));   // a kept lineup with a Heavy unit
   await click(page, '[data-act="setup-next"]'); await page.waitForTimeout(60);
+  ok(await page.evaluate(() => !document.querySelector("#view-lineup .urow.bad") && document.querySelector('[data-act="lineup-next"]').getAttribute("aria-disabled") !== "true"), "071-2: a kept lineup the rule forbids isn't loaded: the screen opens on one that can start");
+  await page.evaluate(() => { window.GGShots.App.picks.N = { keeper: null, counts: { HM: 1, LM: 2, LR: 2 } }; window.GGShots.show("lineup"); });   // put on the screen by hand: a blocked squad still says why
   let lu = await page.evaluate(() => ({ view: window.GGShots.App.view, title: document.querySelector("#view-lineup h2").textContent, note: document.querySelector("#view-lineup .note").textContent,
     locked: [...document.querySelectorAll("#view-lineup .urow.locked .un-name")].map((e) => e.textContent.trim()), bad: [...document.querySelectorAll("#view-lineup .urow.bad .un-name")].map((e) => e.textContent.trim()),
     btn: document.querySelector('[data-act="lineup-next"]').getAttribute("aria-disabled"), pickBot: document.querySelector('.bp-blk[data-act="botpick-open"]') && document.querySelector('.bp-blk[data-act="botpick-open"]').getAttribute("aria-label").replace(/,.*/, ""),
     nums: [...document.querySelectorAll("#view-lineup .urow")].map((r) => r.querySelectorAll(".un").length), ikey: document.querySelector("#view-lineup .ikey").textContent, noUnits: !/Units/.test(document.querySelector("#view-lineup .wrap").textContent.replace(/Unit cap/g, "")) }));
   ok(lu.view === "lineup" && lu.title === "Your lineup", "Lineup: YOUR LINEUP");
-  ok(lu.note === "North · Squad rule: Light only. Kept from your last 5v5 game.", "the note: " + lu.note);
-  ok(lu.locked.join(",") === "Heavy Ranged,Heavy Anti-Cavalry" && lu.bad.join(",") === "Heavy Melee", `Heavy rows locked; the kept Heavy Melee is kept, marked, not removed (${lu.locked} / ${lu.bad})`);
-  ok(lu.btn === "true", "a kept lineup the rule now forbids: Start match greyed");
+  ok(lu.note === "North · Squad rule: Light only.", "the note: " + lu.note);
+  ok(lu.locked.join(",") === "Heavy Ranged,Heavy Anti-Cavalry" && lu.bad.join(",") === "Heavy Melee", `Heavy rows locked; a Heavy Melee in the squad is marked, not removed (${lu.locked} / ${lu.bad})`);
+  ok(lu.btn === "true", "a squad the rule forbids: Start match greyed");
   ok(lu.pickBot === "South lineup", "the South lineup box (it opens Pick South lineup) below the rows");   // Brief 064-2
   ok(lu.ikey.replace(/\s+/g, "") === "HPStrengthRangeReachMove" && lu.noUnits, "the icon key; no Units heading");
   await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(40);
