@@ -107,13 +107,26 @@ The fuzz counts and the slowest tap (part B), and any file shared with 069.
 ## Report
 *Filled in by Claude Code.*
 
-- **What's in:**
-- **Anything beyond the brief, and why:**
-- **Checks run and results (paste regression hashes):**
-- **Baseline table (rule changes only):**
-- **Bot minimum (met / not met, with numbers):**
-- **Primer (lessons added or changed, or none):**
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):**
-- **Known gaps:**
-- **Flags closed / opened:**
-- **Pull request:**
+- **What's in:** Parts A, B and C as written.
+- **Breakaway counts** (`test_weave_fuzz.js`, 1,100 made-up crowded positions, half 9v9 and half 13v13, half on v3.15 and half on v3.17; a session run, not a lab result):
+
+  | | Two targets | Three targets |
+  |---|---|---|
+  | Groups some order can hit | 2,544 | 1,106 |
+  | Tap orders tried | 5,088 | 6,636 |
+  | Work as tapped (before this build) | 85% | 51% |
+  | Give a ride now | 100% | all but 4 |
+
+  Of the three-target orders, about 16% are saved with the last tap still the strike and 33% only by striking another target. The 4 stuck ones are the kind the brief allows: the first enemy needs two more targets before any ride is legal. All 2,320 Breakaways the board built by random taps were accepted by the engine.
+- **Slowest tap:** 72 ms on this machine (5 ms on average), the rings after it included. A phone is slower; not measured on one.
+- **Files shared with 069:** none. This build changes `app/ride.js`, `app/taps.js`, `app/matches.js`, `app/newgame.js` and `app/core.js`. `app/overlay.js` needed no change: Undo already takes off the last tap, and the ride is worked out again from the taps.
+- **Anything beyond the brief, and why:** (1) The fuzz test no longer copies the tap rules: it loads `app/ride.js` and taps through it, so test and board can't drift apart. (2) The brief's item B3 pulls two ways when two enemies are tapped and then a hex next to the second one: "targets in a row may swap", and "a hex tapped right after an enemy still chooses the side". The second wins: that enemy stays just before the hex. If the hex isn't next to it, the two may swap. (3) The shaded hexes after a tap show where the next tap can reach in any order the ride may still take.
+- **Checks run and results (paste regression hashes):** Screen-only build, so no replay run: `release_files.js --keyed-same` reports the 11 game files identical to the base, and `test_game_files.js` passes. I started the hashes on both boards and stopped them part-way as redundant; the 14 rule sets reached (match3, v1, v2, v3 to v3.10) were equal. Run in the session at the quick level: rules 62 of 62, brains 13 of 13, slow 3 of 3, and all 21 board tests, among them `test_weave_ui.js` 35/35, `test_gamestart.js` 76/76, `test_quickfeatures.js` 119/119, `test_rematch.js` and `board_check.js 10`. The impossible-state games (`invariants`) were left to GitHub: they play only the unchanged game files.
+- **New cases on the board from before this build:** they fail where they should: `test_gamestart.js` 7, `test_weave_ui.js` 10, `test_quickfeatures.js` 12 before it stops with the bot stuck, `test_weave_fuzz.js` 432 of 1,551 at 40 positions.
+- **Baseline table (rule changes only):** n/a
+- **Bot minimum (met / not met, with numbers):** n/a
+- **Primer (lessons added or changed, or none):** none. A lesson started during deployment leaves the match's placements alone (tested).
+- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** n/a
+- **Known gaps:** When the ride found strikes an enemy tapped earlier, and the field has been scrolled since, that enemy and its red ring can be off the screen; the sheet still names it and shows its reaction. The field isn't scrolled to it (not in the brief).
+- **Flags closed / opened:** opened F071-1 (Reset, or a rule set without Cavalry, leaves Cavalry only chosen at 7v7).
+- **Pull request:** #228, branch `claude/jolly-meitner-cwe8hk`.
