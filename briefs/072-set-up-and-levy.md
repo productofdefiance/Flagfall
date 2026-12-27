@@ -11,7 +11,7 @@
 | Branch | Any branch your session may push to, started from `brief/072-set-up-and-levy` |
 | Flags | none |
 | Waits on | 067, 071 |
-| Order | After 067 (the bot's drafting values are measured on Brain 18) and 071 (same New game code). Before 073 (Veto and Trade) |
+| Order | After 067 (the bot's drafting values are measured on Brain 18), 071 and its follow-up 071-2 (same New game code). Before 073 (Veto and Trade) |
 
 ## Context
 The Editor locked Game Laws 2.16 on 27 Dec 2026: every match has two set-up choices, Units and Squads. This is stage 1 of 2. Pictures are in `briefs/img/072`; where they differ from this text, the text wins (they show older unit numbers, the Veto and Trade tiles, and a "Fold" line that marks the phone's edge).
@@ -132,7 +132,7 @@ Tests:
 No new lesson: set-up isn't taught. Your first match maps to Heavy + Pick. Lesson text changes only where it says foot unit.
 
 ## Must not change
-Every preset and brain plays and replays identically. The default squads, the Lineup screen's layout and brief 071's repairs stay (a set bot squad clears when Units, Squads or the format changes).
+Every preset and brain plays and replays identically. The default squads, the Lineup screen's layout and the repairs of briefs 071 and 071-2 stay: a set bot squad clears when Units, Squads or the format changes, and under Pick each side's last squad is kept per format and Units choice, never loaded if it can't start (071-2's keys carry over; Random and Levy keep nothing).
 
 ## Checks before opening the pull request
 - Every check in `README.md`; `regress_engine.js` hashes match; `sims/lab/board_check.js` passes on Random and Levy games.
