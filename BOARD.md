@@ -1,4 +1,4 @@
-STATUS · updated 27 Dec 2026, 5:15 am ET
+STATUS · updated 27 Dec 2026, 5:20 am ET
 
 NEEDS YOU · 1
   1. F069-1 · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D1
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 52 jobs waiting, oldest 13 min · lab using 13 of 20
+  Queue: 58 jobs waiting, oldest 19 min · lab using 13 of 20
   study v4.12.00+pr223 · 28 matchups, 8,032 games · 26 Dec
   study v4.12.00+pr215 · 9 matchups, 9,000 games · 26 Dec
   screen v4.12.00+068 · 5v5 7.5% · 7v7 9.5% on the turn limit · 26 Dec
