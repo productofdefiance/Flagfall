@@ -23,6 +23,12 @@
 //   the one set; the whole box opens the bot's screen (tap or Enter), one corner button is Mirror or Reset and opens
 //   nothing; Mirror copies yours; Reset gives the bot its own back (a Reset straight after Mirror, a double tap, is
 //   ignored); the started match fields what the box showed.
+// C. Nothing lost or stuck on a trip to another screen (Brief 071; fails on the board before it):
+// - units placed but not confirmed survive the rematch's Lineup screen and a reload; only legal ones come back; never
+//   for another side or match; gone on Ready, an abandon and a started rematch; never in the match, its saved copy or a
+//   copied record; a lesson leaves them alone; hot seat: the cover first, and one side's never shown to the other;
+// - leaving the match screen closes the rematch sheet over a match in progress and the bot carries on (Home, Matches);
+//   a finished match's sheet stays.
 // Fails on main's board before Brief 064-2 (Mirror on the human's footer); on the board before Brief 064 (no Rematch item).
 // node tests/test_quickfeatures.js [board folder]   (needs Playwright with Chromium)
 const path = require("path");
@@ -433,6 +439,81 @@ const saved = (page, id) => page.evaluate((i) => ((JSON.parse(localStorage.getIt
     ok((await title()) === "North lineup" && (await pill()) === "North lineup now matches yours." && (await edit()) === (await human("S")), "B: a bot on North: North's screen takes the copy, the pill names North");
     await fresh(); await seg("squad", "random");
     ok((await page.evaluate(() => document.querySelector('[data-act="setup-next"]').textContent)) === "Start match", "B: Random: no Lineup screen, so no Mirror");
+  }
+
+  // ================= C. Trips to another screen (Brief 071) =================
+  {
+    const place = (k) => page.evaluate((k) => { const G = window.GGShots, { App, E } = G, st = App.st, t = st.deployed[st.first] ? E.foeOf(st.first) : st.first; for (const h of E.deployZone(st, t).slice(0, k)) G.onBoardTap(h); return JSON.stringify(App.ui.placements); }, k);
+    const placed = () => page.evaluate(() => JSON.stringify(window.GGShots.App.ui.placements));
+    const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("gg.placed") || "null"));
+    const again = async () => { await load(); await page.waitForFunction(() => document.querySelector('[data-act="continue"]')); await click(page, '[data-act="continue"]'); await page.waitForTimeout(80); };
+    const go = async (sel) => { await click(page, sel); await page.waitForTimeout(80); };
+    const viaLineup = async () => { await page.evaluate(() => window.GGShots.onAction("menu-rematch", null)); await click(page, '[data-k="lineups"][data-v="0"]'); await go('#sheet [data-act="rm-go"]'); await go('#dialog [data-dlg="ok"]'); };
+
+    const idC = await page.evaluate(begin, { N: "human", S: "bot" });
+    const p3 = await place(3);
+    ok(Object.keys(JSON.parse(p3)).length === 3, "C: three units placed " + p3);
+    const texts = await page.evaluate(() => { const G = window.GGShots; return G.recordText(G.App.match) + JSON.stringify(G.App.match) + localStorage.getItem("gg.live"); });
+    ok(!/placed|placements/.test(texts.replace(/"type":\s*"deploy",\s*"team":\s*"S",\s*"placements"/g, "")), "C: a copied record, the match and its saved copy hold no placements");
+    await viaLineup(); await go('#view-lineup .backbar [data-act="rematch-back"]');
+    ok((await sheetKind()) === "rematch" && !(await page.evaluate(() => window.GGShots.App.ui.sheet.lineups)), "C: the Lineup screen's back arrow: the sheet with its choices as left");
+    await go('#sheet [data-act="rm-cancel"]');
+    ok((await placed()) === p3, "C: the units are still placed after the Lineup trip " + (await placed()));
+    await again();
+    ok((await placed()) === p3 && (await page.evaluate(() => { const u = window.GGShots.App.ui; return !!u.deploySel && !u.placements[u.deploySel]; })), "C: and after a reload and Continue, the next unplaced unit picked " + (await placed()));
+    // a lesson started during deployment leaves them alone, its own placements and Ready included
+    await page.evaluate(() => { const G = window.GGShots; G.show("home"); window.GGApp.startLesson("ch1.move"); G.App.ui.placements = { x: "A1" }; window.GGApp.savePlaced && window.GGApp.savePlaced(); window.GGApp.dropPlaced && window.GGApp.dropPlaced(); G.show("home"); });
+    await go('[data-act="continue"]');
+    ok((await placed()) === p3, "C: a lesson in between leaves the match's placements alone " + (await placed()));
+    // only what is still legal comes back
+    await page.evaluate((p) => { const G = window.GGShots, at = JSON.parse(p), ids = Object.keys(at); at[ids[1]] = at[ids[0]]; at[ids[2]] = G.E.fieldOf(G.App.st).centre; at["N-XX"] = G.E.deployZone(G.App.st, "N")[5]; localStorage.setItem("gg.placed", JSON.stringify({ id: G.App.match.id, team: "N", at })); }, p3);
+    await again();
+    ok((await placed()) === JSON.stringify({ [Object.keys(JSON.parse(p3))[0]]: Object.values(JSON.parse(p3))[0] }), "C: a hex used twice, one outside the zone and a unit not in the squad are left out " + (await placed()));
+    // never another match's or the other side's
+    for (const other of [{ id: "m-other", team: "N" }, { id: idC, team: "S" }]) {
+      await page.evaluate(([o, p]) => localStorage.setItem("gg.placed", JSON.stringify(Object.assign({ at: JSON.parse(p) }, o))), [other, p3]);
+      await again(); ok((await placed()) === "{}", `C: nothing from ${other.team === "S" ? "the other side" : "another match"}`);
+    }
+    // a take-back is kept too; Ready drops them
+    await place(2); await page.evaluate(() => { const G = window.GGShots; G.App.ui.deploySel = Object.keys(G.App.ui.placements)[0]; G.onAction("deploy-takeback", null); });
+    ok(Object.keys((await stored()).at).length === 1, "C: a unit taken back is no longer kept");
+    await page.evaluate(() => window.GGShots.onAction("deploy-fill", null));
+    ok(Object.keys((await stored()).at).length === (await page.evaluate(() => window.GGShots.App.st.units.filter((u) => u.team === "N").length)), "C: the rest filled in are kept");
+    await page.evaluate(() => window.GGShots.onAction("deploy-done", null));
+    ok((await stored()) === null && (await page.evaluate(() => window.GGShots.App.st.phase)) === "play", "C: Ready drops them");
+    // a started rematch and an abandon drop them
+    await page.evaluate(begin, { N: "human", S: "bot" }); await place(2);
+    await page.evaluate(() => window.GGShots.onAction("menu-rematch", null)); await go('#sheet [data-act="rm-go"]'); await go('#dialog [data-dlg="ok"]');
+    ok((await stored()) === null && (await placed()) === "{}", "C: a started rematch opens on an empty field");
+    await place(2); await page.evaluate(() => window.GGShots.show("home")); await click(page, '[data-act="new"]'); await page.waitForTimeout(60); await go('#dialog [data-dlg="ok"]');
+    ok((await stored()) === null, "C: an abandoned match's placements go with it");
+    // hot seat: North's come back behind North's cover; South never sees them
+    await page.evaluate(begin, { N: "human", S: "human" }); const hp = await place(2);
+    await again();
+    const cover = await page.evaluate(() => (!document.getElementById("cover").hidden && document.getElementById("coverbox").textContent) || "");
+    ok(/North deploys/.test(cover) && (await placed()) === hp, "C: hot seat: the cover first, then North's units as left");
+    await go('[data-act="cover-ok"]'); await page.evaluate(() => { const G = window.GGShots; G.onAction("deploy-fill", null); G.onAction("deploy-done", null); });
+    await again();
+    ok(/South deploys/.test(await page.evaluate(() => document.getElementById("coverbox").textContent)) && (await placed()) === "{}", "C: hot seat: South's deployment opens empty");
+
+    // ---- The rematch sheet closes on leaving the match screen ----
+    await page.evaluate(begin, { N: "human", S: "bot" }); await page.evaluate(deployHumans);
+    for (const [name, out, back] of [["Home", '#menu [data-act="menu-home"]', '#view-home [data-act="continue"]'], ["Matches", '#menu [data-act="menu-match"]', '#view-match .backbar [data-act="go"]']]) {
+      await page.waitForFunction(() => { const s = window.GGShots.App.st; return s.phase === "play" && s.toMove === "N"; }, null, { timeout: 30000 });
+      await page.evaluate(() => { const G = window.GGShots; G.act({ type: "end" }); G.onAction("menu-rematch", null); });
+      ok((await sheetKind()) === "rematch" && (await page.evaluate(() => window.GGShots.App.st.toMove)) === "S", `C: ${name}: the sheet open on the bot's turn`);
+      await page.evaluate(() => { const G = window.GGShots; G.App.ui.menu = true; G.render(); });
+      await go(out);
+      const k = await page.evaluate(() => window.GGShots.App.st.actions.length);
+      await go(back);
+      ok((await page.evaluate(() => window.GGShots.App.view)) === "play" && (await sheetKind()) === null, `C: ${name} and back: no sheet`);
+      await page.waitForFunction((k) => window.GGShots.App.st.actions.length > k, k, { timeout: 15000 }).catch(() => {});
+      ok((await page.evaluate(() => window.GGShots.App.st.actions.length)) > k, `C: ${name} and back: the bot plays on`);
+    }
+    // a finished match's sheet behaves as before: still there after a trip
+    await page.waitForFunction(() => { const s = window.GGShots.App.st; return s.phase === "play" && s.toMove === "N"; }, null, { timeout: 30000 });
+    await page.evaluate(() => { const G = window.GGShots; G.act({ type: "surrender", team: "N" }); G.onAction("rematch", null); G.show("match"); G.show("play"); });
+    ok((await sheetKind()) === "rematch", "C: a finished match's rematch sheet stays as it was");
   }
 
   ok(!errors.length, "no page errors: " + errors.join(" | "));
