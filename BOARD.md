@@ -1,4 +1,4 @@
-STATUS · updated 26 Dec 2026, 6:59 pm ET
+STATUS · updated 26 Dec 2026, 8:42 pm ET
 
 NEEDS YOU · 1
   1. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1
@@ -10,16 +10,13 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 2 jobs waiting, oldest 343 min · lab using 1 of 20
+  Queue: 11 jobs waiting, oldest 0 min
+  study v4.12.00+pr223 · 28 matchups, 8,032 games · 26 Dec
+  study v4.12.00+pr215 · 9 matchups, 9,000 games · 26 Dec
+  screen v4.12.00+068 · 5v5 7.5% · 7v7 9.5% on the turn limit · 26 Dec
+  release v4.13.00 · 5v5 9.9% · 7v7 10.9% on the turn limit · 26 Dec
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
   nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec
-  study v4.11.00+055 · 18 matchups, 3,024 games · 25 Dec
-  screen v4.11.02+pr213 · 7v7 4.0% on the turn limit · 25 Dec
-  screen v4.11.01+pr198 · 7v7 10.5% on the turn limit · 25 Dec
-  screen v4.11.00+pr207 · 12 matchups, 4,800 games · 25 Dec
-  same v4.11.02 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
-  same v4.11.01 · 5v5 9.9% · 7v7 10.3% on the turn limit · 25 Dec
-  +1 more in results/INDEX.md
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.12.00: stalls 9.2% In zone · fairness 34.9% Below · bot speed 0.67 s Under
