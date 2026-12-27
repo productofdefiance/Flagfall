@@ -1,7 +1,7 @@
-STATUS · updated 27 Dec 2026, 6:56 am ET
+STATUS · updated 27 Dec 2026, 7:56 am ET
 
 NEEDS YOU · 3
-  1. Review 071 Small ui batch · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/228/
+  1. Hands-on check, then merge 071 Small ui batch · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/228
   2. F071-1 · 27 Dec · Game settings can leave Cavalry only chosen at 7v7, which can't start. · https://github.com/productofdefiance/Flagfall/blob/claude/jolly-meitner-cwe8hk/flags/071.md#:~:text=F071%2D1
   3. F069-1 · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (27 Dec, 4:39 am ET)
-  Queue: 17 jobs waiting, oldest 63 min · lab using 18 of 20
+  Queue: clear · lab using 4 of 20
   nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
   study v4.12.00+pr223 · 28 matchups, 8,032 games · 26 Dec
   study v4.12.00+pr215 · 9 matchups, 9,000 games · 26 Dec
@@ -28,16 +28,16 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.13.00: stalls 4.5% In zone · fairness 51.0% In zone · bot speed 6.5 s Under
 
 FLAGS (open, newest first)
-  ! F071-1 · ASK · 27 Dec · Game settings can leave Cavalry only chosen at 7v7, which…
-  ! F069-1 · ASK · 27 Dec · On a phone, Trample's number is hidden until the sheet is…
-    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage…
-    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's…
+  ! F071-1 · ASK · 27 Dec · Game settings can leave Cavalry only chosen at 7v7, which can't start…
+  ! F069-1 · ASK · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. Parry…
+    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of…
 
 BUILDS
   Building
-    069 Brace benefits · PR #227 · Draft · checks running · not reviewed
-    071 Small ui batch · PR #228 · Ready · checks pass · not reviewed
+    069 Brace benefits · PR #227 · Draft · checks pass · not reviewed
+    071 Small ui batch · PR #228 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
