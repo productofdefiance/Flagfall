@@ -8,6 +8,11 @@
 //   number sits top left when the lance comes in from the right;
 // - the set spear badge on the braced spearman when a ride would take its spear (Breakaway on v3.15, Charge on v3.14),
 //   none when it wouldn't.
+// - targets in any order (Brief 071), on v3.15 and v3.17: two and three targets tapped in an order with no path give a
+//   ride, the sheet, its reaction (Parry), the red ring and the confirmed action on the ride found; the same targets in
+//   a working order give the ride as tapped; Undo after a swap brings the earlier preview back; a tapped hex keeps its
+//   place and still chooses the side of the enemy tapped just before it; v3.14 still refuses the awkward order. These
+//   fail on the board before Brief 071.
 // node tests/test_weave_ui.js   (needs Playwright with Chromium)
 const path = require("path");
 const { chromium } = require("playwright");
@@ -108,6 +113,55 @@ const has = (row, word) => row.mods.some((m) => m.startsWith(word));
   const c1 = s.spearBadges, t1 = s.target;
   await charge([]); await tap("G17"); s = await page.evaluate(read);
   ok(t1 === "S-HA" && c1 === 1 && s.target === "S-HA" && s.spearBadges === 0, `v3.14: a Charge that would take the set spear shows the spear badge, the same Charge on an unbraced spearman none (${c1} / ${s.spearBadges})`);
+
+  // ---- Brief 071: targets in any order
+  const ride = () => page.evaluate(() => { const G = window.GGShots, { App, E } = G, st = App.st, ui = App.ui, r = ui.ride || {}, lc = E.unitByUid(st, "N-LC");
+    const p = r.strike ? E.ridePreview(st, lc, E.unitByUid(st, r.strike), { taps: r.taps }) : null;
+    // the thick red ring is the strike's: which unit it is drawn round
+    const thick = [...document.querySelectorAll('#board circle[stroke="var(--attack)"][stroke-width="4.5"]')].map((c) => { const u = E.alive(st).find((x) => { const [a, b] = G.pos(x.hex); return Math.abs(a - +c.getAttribute("cx")) < 1 && Math.abs(b - +c.getAttribute("cy")) < 1; }); return u && u.uid; });
+    return { taps: r.taps || [], strike: r.strike || null, sheet: ui.sheet && ui.sheet.target, ring: [...new Set(thick)].join(), pill: ui.pill || "", from: p && p.hitPlan ? p.hitPlan.map((h) => h.uid + "@" + h.from) : [], discs: document.querySelectorAll('#board .fxaim circle[r="9.5"]').length }; });
+  const J = JSON.stringify;
+  for (const rules of ["v3.15", "v3.17"]) {
+    const put = (hm, hc, lr) => page.evaluate(setup, { rules, rider: "N-LC", N, S, place: Object.assign({}, far, { "N-LC": "G19", "S-HM": hm, "S-HC": hc, "S-LR": lr }), braced: ["S-HM", "S-HC"] });
+    // Two: the Heavy Melee first and the Heavy Cavalry second has no path; the other way round has
+    await put("K17", "H20", "H18"); await tap("K17"); const first = await ride();
+    ok(first.strike === "S-HM" && first.sheet === "S-HM", `${rules}: the first target alone is the strike (${J(first)})`);
+    await tap("H20"); let x = await ride(); s = await page.evaluate(read);
+    ok(x.strike === "S-HM" && J(x.taps) === '["H20"]' && x.sheet === "S-HM" && x.ring === "S-HM" && x.discs === 1 && !x.pill, `${rules}: two targets in an awkward order: the ride found strikes the Heavy Melee, ring and sheet with it (${J(x)})`);
+    ok(has(rowOf(s, "S-HM"), "Parry") && !has(rowOf(s, "S-HC"), "Trample"), `${rules}: the reaction shown is the real strike's (${J(s.rows)})`);
+    await undo(); ok(J(await ride()) === J(first), `${rules}: Undo after a swap brings the first preview back (${J(await ride())})`);
+    await put("K17", "H20", "H18"); await tap("H20"); await tap("K17"); const good = await ride();
+    ok(good.strike === "S-HM" && J(good.taps) === '["H20"]' && J(good) === J(x), `${rules}: the same targets in a working order: the ride as tapped (${J(good)})`);
+    await page.evaluate(() => document.querySelector('#sheet [data-act="special-confirm"], #actions [data-act="special-confirm"]').click());
+    // Three: the last target tapped stays the strike, the two before it swap
+    await put("D17", "I17", "E16"); await tap("D17"); await tap("I17"); await tap("E16"); x = await ride();
+    ok(x.strike === "S-LR" && J(x.taps) === '["I17","D17"]' && x.sheet === "S-LR" && x.discs === 2, `${rules}: three targets: the last tapped still the strike, the others swapped (${J(x)})`);
+    await page.evaluate(() => document.querySelector('#sheet [data-act="special-confirm"], #actions [data-act="special-confirm"]').click());
+    const a = await page.evaluate(() => { const st = window.GGShots.App.st, z = st.actions[st.actions.length - 1]; return { target: z.target, taps: z.taps }; });
+    ok(a.target === "S-LR" && J(a.taps) === '["I17","D17"]', `${rules}: the confirmed action carries the order found (${J(a)})`);
+    // A hex between them: no swap across it
+    const across = [];
+    for (const h of await page.evaluate(() => { const G = window.GGShots.E.fieldOf(window.GGShots.App.st); return G.CELLS.filter((c) => G.dist(c, "G19") <= 3 && c !== "G19" && c !== "K17" && c !== "H20" && c !== "H18"); })) {
+      await put("K17", "H20", "H18"); await tap("K17"); await tap(h); await tap("H20"); x = await ride();
+      if (x.taps.includes(h) && (x.taps[0] !== "K17" || x.strike === "S-HM")) across.push(h + J(x));
+    }
+    ok(!across.length, `${rules}: targets either side of a tapped hex never swap (${across.join(" ")})`);
+    // A hex tapped right after an enemy chooses its side
+    let sides = 0; const wrong = [];
+    for (const h of await page.evaluate(() => window.GGShots.E.fieldOf(window.GGShots.App.st).NBRS.G17)) {
+      await put("G17", "K12", "G15"); await tap("G17"); await tap(h); x = await ride();
+      if (!x.taps.includes(h)) continue;
+      await tap("G15"); x = await ride();
+      if (x.strike) { sides++; if (J(x.taps) !== J(["G17", h]) || x.from[0] !== "S-HM@" + h) wrong.push(h + J(x)); }
+    }
+    ok(sides >= 2 && !wrong.length, `${rules}: a hex tapped right after an enemy chooses the side it is hit from (${sides} sides; ${wrong.join(" ")})`);
+  }
+  // v3.14 keeps the order tapped: the awkward order is refused, the other way round rides
+  const old = (hm, lr) => page.evaluate(setup, { rules: "v3.14", rider: "N-LC", N, S, place: Object.assign({}, far, { "N-LC": "G19", "S-HM": hm, "S-LR": lr, "S-HC": "C10" }), braced: [] });
+  await old("D15", "G20"); await tap("D15"); await tap("G20"); let o = await ride();
+  ok(o.strike === "S-HM" && !o.taps.length && !!o.pill, `v3.14: the awkward order is still refused (${J(o)})`);
+  await old("D15", "G20"); await tap("G20"); await tap("D15"); o = await ride();
+  ok(o.strike === "S-HM" && J(o.taps) === '["G20"]', `v3.14: the working order rides as tapped (${J(o)})`);
 
   ok(!errors.length, `no page errors (${errors.join("; ")})`);
   await browser.close();
