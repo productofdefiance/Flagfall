@@ -47,7 +47,7 @@ for (const rs of ALL) {
 }
 
 // ---- Base Stamina per card (test-only cards: no preset ships one) ----
-{ const rs = copy(NEWEST); rs.cards.HM.stamina = 4; rs.cards.LR.stamina = 2;
+{ const rs = copy(ALL.find((p) => p.id === "v3.17")); rs.cards.HM.stamina = 4; rs.cards.LR.stamina = 2;   // v3.17: Light Ranged has Second Wind
   const st = setup(rs, [["HM", "HM"], ["LR", "LR"], ["LM", "LM"]], [["Y", "HM"]], { "N-HM": "E9", "N-LR": "C9", "N-LM": "G9", "S-Y": "A6" });
   ok(U(st, "N-HM").stam === 4 && U(st, "N-LR").stam === 2 && U(st, "N-LM").stam === 3, "a card's own Stamina is used from the first turn; others keep the rule set's 3");
   E.act(st, { type: "brace", uid: "N-HM" }); E.act(st, { type: "brace", uid: "N-LR" }); E.act(st, { type: "brace", uid: "N-LM" });
@@ -68,9 +68,10 @@ for (const rs of ALL) {
   E.addStaminaMod(st, r, { effect: "testA", source: "enemy", amount: -1 });
   E.addStaminaMod(st, r, { effect: "testA", source: "enemy", amount: -1 });
   ok(r.staminaMods.length === 1, `${rs.id}: the same effect triggered twice in one turn is recorded once`);
-  ok(E.status(st, r).stamNext === 2, `${rs.id}: Second Wind cancels the unit's own brace tiredness but not an enemy's penalty (3 − 1 = 2, shows ${E.status(st, r).stamNext})`);
+  const wind = rs.cards.LR.brace === "fullStamina", left = wind ? 2 : 1;   // Brief 069: from v3.18 its brace tires it like any other
+  ok(E.status(st, r).stamNext === left, wind ? `${rs.id}: Second Wind cancels the unit's own brace tiredness but not an enemy's penalty (3 − 1 = 2, shows ${E.status(st, r).stamNext})` : `${rs.id}: with no Second Wind, brace tiredness and an enemy's penalty both count (3 − 1 − 1 = 1, shows ${E.status(st, r).stamNext})`);
   end(st);
-  ok(u.stam === 1 && r.stam === 2, `${rs.id}: the turn start agrees (${u.stam}, ${r.stam})`);
+  ok(u.stam === 1 && r.stam === left, `${rs.id}: the turn start agrees (${u.stam}, ${r.stam})`);
   ok(u.staminaMods === undefined && r.staminaMods === undefined, `${rs.id}: recorded modifiers are used up at the turn start`);
   end(st); end(st);
   ok(u.stam === 3 && r.stam === 3, `${rs.id}: and gone the turn after`);
