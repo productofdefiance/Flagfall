@@ -2,6 +2,7 @@
 
 One line per run, newest first. Written automatically by the lab (`sims/lab/index.js`); don't edit by hand. The same list for scripts is `index.csv`. How this folder works: `README.md`.
 
+- 2026-12-27 · nightly · v4.13.00 · [2026-12-27_nightly_health](v4.13.00/2026-12-27_nightly_health/SUMMARY.md): passed: all 25 night checks
 - 2026-12-26 · release · v4.13.00 · [2026-12-26_release_release-v4-13-00](v4.13.00/2026-12-26_release_release-v4-13-00/SUMMARY.md): 5v5: mirror, 9.9% ended on the turn limit, A/B 480–483; 7v7: mirror, 10.9% ended on the turn limit, A/B 502–462; 9v9: mirror, 8.2% ended on the turn limit, A/B 489–500; 13v13: mirror, 4.5% ended on the turn limit, A/B 460–534.
 - 2026-12-26 · screen · v4.12.00+068 · brief 068 · [2026-12-26_screen_skewer-v317-read](v4.12.00+068/2026-12-26_screen_skewer-v317-read/SUMMARY.md): 8 matchups, 3200 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 7.2% of games.
 - 2026-12-26 · study · v4.12.00+pr223 · brief none · [2026-12-26_study_light-cavalry-hp](v4.12.00+pr223/2026-12-26_study_light-cavalry-hp/SUMMARY.md): 28 matchups, 8032 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 5.6% of games.
