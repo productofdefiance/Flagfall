@@ -1,4 +1,4 @@
-STATUS · updated 27 Dec 2026, 2:19 pm ET
+STATUS · updated 27 Dec 2026, 2:20 pm ET
 
 NEEDS YOU · 2
   1. F069-2 · 27 Dec · No quickDrawBrace passes the brief's rule. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D2
@@ -11,7 +11,8 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (27 Dec, 4:39 am ET)
-  Queue: 3 jobs waiting, oldest 1 min · lab using 1 of 20
+  Queue: 5 jobs waiting, oldest 2 min
+  same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
   study v4.12.00+pr223 · 28 matchups, 8,032 games · 26 Dec
@@ -19,7 +20,7 @@ RESULTS (last 24 hours)
   screen v4.12.00+068 · 5v5 7.5% · 7v7 9.5% on the turn limit · 26 Dec
   release v4.13.00 · 5v5 9.9% · 7v7 10.9% on the turn limit · 26 Dec
   release v4.12.00 · 5v5 9.2% · 7v7 10.3% on the turn limit · 26 Dec
-  nightly v4.12.00 · 5v5 15.0% · 7v7 15.0% on the turn limit · 26 Dec
+  +1 more in results/INDEX.md
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.13.00: stalls 9.9% In zone · fairness 34.5% Below · bot speed 0.97 s Under
