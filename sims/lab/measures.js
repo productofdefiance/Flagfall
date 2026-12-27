@@ -1081,9 +1081,9 @@ MEASURES.cavalry = {
           if (/REMOVED/.test(m[0])) o.cv_trample_removed++;
           if (/they swap/.test(m[0])) { o.cv_trample_swaps++; if (m[4]) o.cv_trample_into_spear++; }
         }
-        for (const m of lines.matchAll(/pursues (\S+) for ([\d.]+)[^;]*/g)) {
+        for (const m of lines.matchAll(/pursues (\S+)(?: for ([\d.]+))?[^;]*/g)) {
           const t = st.toMove === "N" ? "S" : "N"; inc(t, "pursuit");
-          o.cv_pursuit_dmg += +m[2];
+          o.cv_pursuit_dmg += +(m[2] || 0);   // v3.18 (Brief 069): no damage, so no "for"
           if (/REMOVED/.test(m[0])) o.cv_pursuit_removed++; else o.cv_pursuit_stamina += st.rs.game.pursuitStamina || 0;
         }
         if (/no parry \(\S+ attacks from its own flag\)/.test(lines)) o.cv_fort_parry++;
@@ -1390,6 +1390,66 @@ MEASURES.card_damage = {
         if (dealt > 0) { const k = CD_CARDS.includes(pend.card) ? `cd_${pend.card}` : "cd_other"; o[k] += dealt; o.cd_total += dealt; }
         o.cd_react += took;
         pend = null;
+      },
+      end() { for (const k in o) o[k] = Math.round(o[k] * 100) / 100; return o; }
+    };
+  }
+};
+
+// Brief 069 (v3.18, the brace benefits): which braces get used and what they do, per side (a_ / b_) and card. Reads unit
+// state, the rules' own log lines and the engine's list of a special's hits, never st.events.
+const BU_CARDS = ["HM", "LM", "HA", "LA", "HR", "LR", "HC", "LC"], BU_REACT = ["HM", "HA", "HC", "LR", "LC"];
+const BU_COLS = [];
+for (const w of ["a", "b"]) for (const c of BU_CARDS) {
+  for (const k of ["turns", "braced", "hit_adj", "hit_mid", "hit_far", "lost"]) BU_COLS.push(`bu_${w}_${c}_${k}`);
+  if (BU_REACT.includes(c)) for (const k of ["fired", "dealt", "removed"]) BU_COLS.push(`bu_${w}_${c}_${k}`);
+}
+MEASURES.braces_by_unit = {
+  about: "Brief 069, per side (a_ = brain A's, b_ = brain B's) and card: the side's turns that unit was alive at the end of (turns) and ended braced (braced); hits it took from attacks and specials while braced, by the attacker's distance (hit_adj: next to it, every Charge and Breakaway hit included; hit_mid: 2 or 3 hexes; hit_far: 4 or more) and how many of them removed it (lost). For the five cards whose brace benefit reacts (HM Parry, HA Set Spear, HC Trample, LR Quick Draw, LC Pursuit): times it fired, the damage it dealt (0 for a Pursuit without damage) and the enemies it removed. Pulls aren't hits.",
+  columns: BU_COLS,
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(BU_COLS.map((k) => [k, 0]));
+    const inc = (team, card, k, n) => { const c = `bu_${team === ctx.aTeam ? "a" : "b"}_${card}_${k}`; if (o[c] !== undefined) o[c] += n === undefined ? 1 : n; };
+    let pend = null, n0 = 0;
+    return {
+      before(st, c) {
+        pend = null; n0 = st.log.length;
+        const a = c.action;
+        if (st.phase !== "play" || !a) return;
+        if (a.type === "end") { pend = { end: E.alive(st).filter((x) => x.team === st.toMove).map((x) => [x.team, x.card, !!x.braced]) }; return; }
+        const u = a.uid && E.unitByUid(st, a.uid), t = a.target && E.unitByUid(st, a.target), G = E.fieldOf(st);
+        if (!u) return;
+        const kind = a.type === "special" ? E.specialOf(st, u) : null, ride = kind === "charge" || kind === "breakaway";
+        const at = a.type === "attack" && t ? [t.uid] : a.type === "special" ? E.specialHits(st, u, a.centre || t, a).map((h) => h.uid) : [];
+        pend = { team: u.team, hits: [...new Set(at)].map((uid) => E.unitByUid(st, uid)).filter((x) => x && x.braced).map((x) => ({ x: x.uid, hp: E.effHp(st, x), d: ride ? 1 : G.dist(u.hex, x.hex) })) };
+      },
+      after(st, c, r) {
+        const p = pend; pend = null;
+        if (!p || !r || !r.ok || c.refusedEnd) return;
+        if (p.end) { for (const [team, card, b] of p.end) { inc(team, card, "turns"); if (b) inc(team, card, "braced"); } return; }
+        const text = st.log.slice(n0).map((l) => l.text).join(" ;; "), foe = E.foeOf(p.team);
+        for (const h of p.hits) {
+          const x = E.unitByUid(st, h.x);
+          if (!(E.effHp(st, x) < h.hp - 1e-9)) continue;   // the hit never landed (its rider was stopped or removed on the way)
+          inc(x.team, x.card, h.d <= 1 ? "hit_adj" : h.d <= 3 ? "hit_mid" : "hit_far");
+          if (x.hp <= 0 && !text.includes(`; ${x.id} tramples `)) inc(x.team, x.card, "lost");
+        }
+        const cardOf = (team, id) => (st.units.find((x) => x.team === team && x.id === id) || {}).card;
+        const fired = (team, id, dealt, seg) => { const k = cardOf(team, id); if (!k) return; inc(team, k, "fired"); inc(team, k, "dealt", +dealt || 0); if (/REMOVED/.test(seg)) inc(team, k, "removed"); };
+        // One segment a clause: the rules join them with "; "
+        for (const seg of text.split(";")) {
+          let m;
+          if ((m = /^ (?:parry deals|\S+ parries for) ([\d.]+)/.exec(seg))) {
+            inc(foe, "HM", "fired"); inc(foe, "HM", "dealt", +m[1]); if (/REMOVED/.test(seg)) inc(foe, "HM", "removed");
+          } else if ((m = /^ (\S+) tramples \S+ for ([\d.]+)/.exec(seg))) fired(foe, m[1], m[2], seg);
+          else if ((m = /^ (\S+) shoots back \(Quick Draw\) for ([\d.]+)/.exec(seg))) fired(foe, m[1], m[2], seg);
+          else if ((m = /^ (\S+) \([A-Z]\d+\) pursues \S+(?: for ([\d.]+))?/.exec(seg))) fired(foe, m[1], m[2], seg);
+          else if ((m = /^ braced (\S+) at ([A-Z]\d+) deals ([\d.]+)[^(]*\((\S+) HP/.exec(seg))) {
+            // A set spear can also catch the Heavy Cavalry a Trample's swap moves, so its side is read from the hex it stands on
+            const x = st.units.find((y) => y.id === m[1] && y.hex === m[2]) || st.units.find((y) => y.team === foe && y.id === m[1]);
+            if (x) fired(x.team, x.id, m[3], seg);
+          }
+        }
       },
       end() { for (const k in o) o[k] = Math.round(o[k] * 100) / 100; return o; }
     };

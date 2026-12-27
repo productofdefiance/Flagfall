@@ -188,6 +188,21 @@ const at = (p, ms) => FX.sample(p, ms);
   const c0 = play(s0, { type: "special", uid: "N-HC", target: "S-HR", from: "F9" });
   ok(!c0.p.strikes.some((x) => x.shape === "route") && c0.p.hits.find((h) => h.uid === "S-HR").t === FX.T.strike && (!c0.p.tokens["N-HC"] || c0.p.tokens["N-HC"].path.length === 1), "a Charge from where it stands plays as before: no route, the hit at the strike beat");
 }
+// ---- Brief 069 (v3.18): Quick Draw replays as the archer's own shot, in Parry's place; Pursuit without damage floats nothing ----
+{
+  const V318 = PRESETS.find((p) => p.id === "v3.18");
+  const st = setup(V318, [["LR", "LR"]], [["LR", "LR"], ["HM", "HM"]], { "N-LR": "E8", "S-LR": "E11" });
+  U(st, "S-LR").braced = true;
+  const { ev, p, pos } = play(st, { type: "attack", uid: "N-LR", target: "S-LR" });
+  const hit = p.hits.find((h) => h.uid === "S-LR"), qd = p.hits.find((h) => h.uid === "N-LR"), shot = p.strikes.find((x) => JSON.stringify(x.from) === JSON.stringify(pos("E11")));
+  ok(ev.quickDraw && ev.quickDraw.by === "S-LR" && ev.quickDraw.amount === 2, "the engine: the braced Light Ranged draws for 2");
+  ok(shot && shot.shape === "arrow" && JSON.stringify(shot.to) === JSON.stringify(pos("E8")) && shot.t >= hit.t, "its arrow flies back at the attacker, after the hit");
+  ok(qd && qd.icon === "parry" && /2/.test(qd.text) && qd.t === shot.t + FX.T.strike, `then the number, with Parry's icon (${qd && qd.text})`);
+  ok(at(p, qd.t - 1).tokens["N-LR"].hp === ev.unit.hpBefore && at(p, qd.t + 1).tokens["N-LR"].hp === ev.unit.hpAfter, "the attacker's HP changes with it, never before");
+  const s2 = setup(V318, [["LM", "LM"]], [["LC", "LC"], ["HM", "HM"]], { "N-LM": "E9", "S-LC": "E10" }); U(s2, "S-LC").braced = true;
+  const m = play(s2, { type: "move", uid: "N-LM", to: "E8" });
+  ok((m.ev.pursuit || []).length === 1 && m.p.hits.length === 0, "Pursuit without damage floats no number");
+}
 // ---- Parry (6.3) and set spear (3.13): on the right unit, with their icons, after the hit ----
 {
   const st = setup(null, [["LM", "LM"]], [["HM", "HM"]], { "N-LM": "E9", "S-HM": "E10" });

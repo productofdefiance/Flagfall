@@ -71,6 +71,16 @@
     return (owner === mover) === betterForOwner ? "help" : "hurt";
   }
 
+  // ---------- Reactions (Brief 069, v3.18) ----------
+  /** Trample's damage as the sheet says it: one number, or "2 to 2.5" when it depends on the dice (the engine's low and high). */
+  const trampleNum = (tp) => (tp.low !== undefined && tp.low !== tp.high ? `${fmt(tp.low)} to ${fmt(tp.high)}` : fmt(tp.amount));
+  /** ", which removes it" / ", which could remove it" (only some dice results do) / "". `what`: the attacker, as named there. */
+  const removesText = (r, what) => (r.removes ? `, which removes ${what}` : r.mayRemove ? `, which could remove ${what}` : "");
+  /** What a braced Heavy Cavalry's Trample is, in the key, on rule set `rs`. */
+  const trampleMeans = (rs) => { const g = rs.game;
+    return +g.trampleHpPct > 0 ? `A braced Heavy Cavalry hits the first enemy each turn that attacks from next to it for ${fmt(g.trampleHpPct)}% of the HP it has left, then they swap hexes.`
+      : `A braced Heavy Cavalry hits the first melee attacker each turn for ${fmt(g.trampleDamagePct || 0)}% of its Strength, then they swap hexes.`; };
+
   // ---------- Attack preview ----------
   /** Everything the attack preview shows, from the engine's attack option `a` (E.options().attacks) for `u` on `t`.
       Stats: {key, label, val, old?, tone?, red?}; key rows: {icon, name, means, why, red?}. */
@@ -101,6 +111,8 @@
     if (d.home && d.home.amount) tStats.push({ key: "hex", label: d.home.keeper ? "Keeper at home" : "Goal zone", val: minus(d.home.amount) });
     if (a.pooled) tStats.push({ key: "flag", label: "Flag", val: "+" + fmt(E.flagShown(st, t.team)) });
     if (pv && !pv.used) tStats.push({ key: "parry", label: "Parry", val: fmt(pv.amount), red: true });
+    const qd = a.quickDraw;   // Brief 069 (6.4): Parry's place, icon and red number
+    if (qd && !qd.fort) tStats.push({ key: "parry", label: "Quick Draw", val: fmt(qd.amount), red: true });
 
     // The key: one row per thing in this attack, attacker side first, then the defender, then what follows a kill.
     const rows = [];
@@ -112,9 +124,9 @@
     if (d.armorTaken && d.armor && d.armorTaken !== d.armor && !d.pierce) rows.push({ icon: "armor", name: `Armor ${minus(d.armorTaken)}`, means: `Anti-Cavalry attacks count a Cavalry unit's Armor ${g.cavArmorFactorVsAntiCav === 0.5 ? "half" : "×" + fmt(g.cavArmorFactorVsAntiCav)}.`, why: `${tName} is Cavalry: Armor ${fmt(d.armor)} counts as ${fmt(d.armorTaken)}.` });
     // Brief 012 (6.11): Trample, from the engine's preview (E.options().attacks[].trample)
     const tp = a.trample;
-    if (tp && tp.fort) rows.push({ icon: "swap", name: "No Trample", means: "A braced Heavy Cavalry tramples the first melee attacker each turn.", why: `Your ${aName} attacks from its own flag: no brace benefit works against it.` });
-    else if (tp) rows.push({ icon: "swap", name: `Trample ${minus(tp.amount)}`, red: true, means: `A braced Heavy Cavalry hits the first melee attacker each turn for ${fmt(g.trampleDamagePct || 0)}% of its Strength, then they swap hexes.`,
-      why: tp.removes ? `If ${tName} survives, it tramples your ${aName} for ${fmt(tp.amount)}, which removes it.` : tp.swap ? `If ${tName} survives, your ${aName} takes ${fmt(tp.amount)} and moves to ${tp.swap.attackerTo}.` : `If ${tName} survives, your ${aName} takes ${fmt(tp.amount)}; no swap (a flag holder never moves).` });
+    if (tp && tp.fort) rows.push({ icon: "swap", name: "No Trample", means: +g.trampleHpPct > 0 ? "A braced Heavy Cavalry tramples the first enemy each turn that attacks from next to it." : "A braced Heavy Cavalry tramples the first melee attacker each turn.", why: `Your ${aName} attacks from its own flag: no brace benefit works against it.` });
+    else if (tp) rows.push({ icon: "swap", name: `Trample ${tp.low !== undefined && tp.low !== tp.high ? `${minus(tp.low)} to ${minus(tp.high)}` : minus(tp.amount)}`, red: true, means: trampleMeans(rs),
+      why: tp.removes ? `If ${tName} survives, it tramples your ${aName} for ${trampleNum(tp)}, which removes it.` : tp.swap ? `If ${tName} survives, your ${aName} takes ${trampleNum(tp)}${removesText(tp, "it")}${tp.mayRemove ? "; if it still stands, it" : " and"} moves to ${tp.swap.attackerTo}.` : `If ${tName} survives, your ${aName} takes ${trampleNum(tp)}${removesText(tp, "it")}; no swap (a flag holder never moves).` });
     // Brief 012 (4.5): the fort, a parry that doesn't fire
     if (!pv && rs.switches.fort && E.isHolder(st, u) && t.braced && E.card(st, t).brace === "parry" && E.fieldOf(st).dist(u.hex, t.hex) === 1 && uc.range === 1) rows.push({ icon: "parry", name: "No parry", means: "A braced unit's brace benefit never works against a holder attacking from its own flag.", why: `Your ${aName} attacks from its own flag.` });
     if (d.reach) rows.push({ icon: "spear", name: `Reach ${minus(d.reach)}`, means: `Attacks 2 hexes away, for ${fmt(d.reach)} less.`, why: `${tName} is 2 hexes away in a straight line.` });
@@ -133,12 +145,13 @@
         why = `${fmt(ev.stam)} Stamina left after this attack: up to ${plural(ev.hexes, "hex")}.`;
         if (kills) why += ` Only if ${tName} survives.`;
         if (ev.unsure) why += ` And only if your ${aName} survives the parry.`;
+        if (tp && tp.mayRemove) why += ` And only if your ${aName} survives the Trample.`;   // Brief 069
       } else why = say(ev.reason || "No legal step") + ".";
       rows.push({ icon: "evade", name: `Evade ${ev.hexes}`, means: "A Light unit may move away after attacking a unit next to it, with the movement it has left, unless it kills.", why });
     }
     if (d.armor > 0 && d.pierce) rows.push({ icon: "armor", name: "Pierce", means: `${uc.name} shots ignore Armor.`, why: `${tName}'s Armor ${minus(d.armor)} doesn't count.` });
     else if (d.armor > 0) rows.push({ icon: "armor", name: "Armor", means: "Heavy units take less from every hit.", why: `${tName}: ${minus(d.armor)}.` });
-    if (d.brace > 0) rows.push({ icon: "brace", name: "Brace", means: `A braced unit takes ${fmt(d.brace)} less.`, why: `${tName} braced last turn: ${minus(d.brace)}.` });
+    if (d.brace > 0) rows.push({ icon: "brace", name: "Brace", means: d.hunker ? `Hunker Down: a braced ${tc.name} takes ${fmt(d.brace)} less from each hit.` : `A braced unit takes ${fmt(d.brace)} less.`, why: `${tName} braced last turn: ${minus(d.brace)}.` });
     if (d.dodge && d.dodge.pct !== undefined) rows.push({ icon: "dodge", name: "Dodge", means: "Light units dodge part of a hit, more with open ground around them.",
       why: `${d.dodge.pct}%: ${plural(d.dodge.open, "open hex", "open hexes")} next to it${d.dodge.doubled ? ", doubled by Weave (braced)" : ""}.` });
     else if (d.dodge && d.dodge.flat) rows.push({ icon: "dodge", name: "Dodge", means: `Light units take 1 off for every ${fmt(d.dodge.per)} Strength of a hit.`, why: `${tName}: ${minus(d.dodge.flat)}.` });
@@ -151,6 +164,8 @@
       if (pv.used) rows.push({ icon: "parry", name: "Parry", means, why: "Already parried this turn: no parry." });
       else rows.push({ icon: "parry", name: "Parry", red: true, means, why: `You take ${fmt(pv.amount)}${pv.ifSurvives ? " if it survives the hit" : ""}.` });
     }
+    if (qd && qd.fort) rows.push({ icon: "parry", name: "No Quick Draw", means: "A braced unit's brace benefit never works against a holder attacking from its own flag.", why: `Your ${aName} attacks from its own flag.` });
+    else if (qd) rows.push({ icon: "parry", name: "Quick Draw", red: true, means: `A braced ${tc.name} shoots back at the first enemy each turn that hits it from ${tc.range > 2 ? `2 ${tc.range === 3 ? "or" : "to"} ${fmt(tc.range)}` : "2"} hexes away: ${fmt(g.quickDrawPct || 0)}% of its own Strength.`, why: `You take ${fmt(qd.amount)} if it survives the hit${removesText(qd, `your ${aName}`)}.` });
     if (a.pooled) rows.push({ icon: "flag", name: "Holding the flag", means: "Its HP pools with the flag's; both fall together.",
       why: `Pool ${fmt(a.effHp)}: flag ${fmt(E.flagShown(st, t.team))} + ${tName} ${fmt(E.hpShown(st, t))}.` });
     if (a.capture && kills) {
@@ -184,7 +199,8 @@
       special's own row and the extra targets. */
   function specialPreview(st, u, t, p) {
     const h0 = p.hits[0];
-    const a = { detail: h0.detail, cases: [[h0.dmg, 1]], effHp: h0.hpBefore, killChance: h0.kills ? 1 : 0, pooled: false, capture: p.capture, evade: p.evade };
+    const a = { detail: h0.detail, cases: [[h0.dmg, 1]], effHp: h0.hpBefore, killChance: h0.kills ? 1 : 0, pooled: false, capture: p.capture, evade: p.evade, quickDraw: p.quickDraw };
+    if (p.trample && (p.trample.fort || p.trample.low !== undefined)) a.trample = p.trample;   // Brief 069 (v3.18): the key's Trample row too
     const pv = attackPreview(st, u, t, a);
     if (h0.dodgeIgnored) {   // Arrow Storm: Dodge doesn't count, so neither its stat nor its key row
       pv.target.stats = pv.target.stats.filter((x) => x.key !== "dodge");
@@ -218,7 +234,7 @@
     const order = "With no enemy in the centre, one enemy hit with a reaction ready reacts: the one with more HP left, then higher base HP, then the lower unit number.";
     if (r && r.fort) rows.push({ icon: "parry", name: "No reaction", means: "A braced unit's brace benefit never works against a holder attacking from its own flag.", why: `Your ${aName} attacks from its own flag: nobody reacts.` });
     else if (r && r.kind === "parry") { const x = E.unitByUid(st, r.by); rows.push({ icon: "parry", name: "Parry", red: true, means: order, why: `${unitName(st, x)} parries: you take ${fmt(r.amount)}${r.removes ? `, which removes your ${aName}` : ""}.` }); }
-    else if (r && r.kind === "trample") { const x = E.unitByUid(st, r.by); rows.push({ icon: "swap", name: `Trample ${minus(r.amount)}`, red: true, means: `${order} A braced Heavy Cavalry hits for ${fmt(g.trampleDamagePct || 0)}% of its Strength, then they swap hexes.`,
+    else if (r && r.kind === "trample") { const x = E.unitByUid(st, r.by); rows.push({ icon: "swap", name: `Trample ${minus(r.amount)}`, red: true, means: `${order} A braced Heavy Cavalry hits for ${+g.trampleHpPct > 0 ? `${fmt(g.trampleHpPct)}% of the HP it has left` : `${fmt(g.trampleDamagePct || 0)}% of its Strength`}, then they swap hexes.`,
       why: r.removes ? `${unitName(st, x)} tramples your ${aName} for ${fmt(r.amount)}, which removes it.` : r.swap ? `${unitName(st, x)} tramples: you take ${fmt(r.amount)} and move to ${r.swap.attackerTo}.` : `${unitName(st, x)} tramples: you take ${fmt(r.amount)}; no swap (a flag holder never moves).` }); }
     return rows;
   }
@@ -237,9 +253,10 @@
     const hexC = !!(p.centre && !p.target);
     // Brief 041: a hex centre's reaction; Brief 060: a ride's strike (Charge, Breakaway) shows its target's Trample as an
     // attack preview does. Units a Breakaway hits on the way never react (1.12), so only the strike's row can carry it.
-    const ride = !hexC && (p.kind === "charge" || p.kind === "breakaway") && p.trample ? { by: p.trample.by, amount: p.trample.amount, removes: p.trample.amount >= E.effHp(st, u) - 1e-9 } : null;
-    const tramp = hexC && p.react && p.react.kind === "trample" ? p.react : ride;
-    const removesMe = (parryFires && p.parry.amount >= E.effHp(st, u) - 1e-9) || !!(tramp && tramp.removes);
+    const ride = !hexC && (p.kind === "charge" || p.kind === "breakaway") && p.trample && !p.trample.fort ? { by: p.trample.by, amount: p.trample.amount, removes: p.trample.amount >= E.effHp(st, u) - 1e-9 } : null;
+    const tramp = hexC && p.react && p.react.kind === "trample" ? p.react : p.trample && p.trample.low !== undefined ? p.trample : ride;   // Brief 069: v3.18's preview is whole
+    const qd = p.quickDraw && !p.quickDraw.fort ? p.quickDraw : null;   // Brief 069
+    const removesMe = (parryFires && p.parry.amount >= E.effHp(st, u) - 1e-9) || !!(tramp && tramp.removes) || !!(qd && qd.removes);
     const rows = p.hits.map((h, i) => {
       const x = E.unitByUid(st, h.uid), d = h.detail, mods = [];
       if (d.support > 0) mods.push({ key: "support", label: "Support", val: "+" + fmt(d.support) });
@@ -250,6 +267,7 @@
       if (d.defenderSupport) mods.push({ key: "support", label: "Defender Support", val: minus(d.defenderSupport) });
       if (d.home && d.home.amount) mods.push({ key: "hex", label: d.home.keeper ? "Keeper at home" : "Goal zone", val: minus(d.home.amount) });
       if (parryFires && parryBy && parryBy.uid === x.uid) mods.push({ key: "parry", label: "Parry", val: fmt(p.parry.amount), red: true });
+      if (qd && qd.by === x.uid) mods.push({ key: "parry", label: "Quick Draw", val: fmt(qd.amount), red: true });
       if (tramp && tramp.by === x.uid) mods.push({ key: "swap", label: "Trample", val: fmt(tramp.amount), red: true });   // Brief 041
       const kc = i === 0 && h.kills && !removesMe && !hexC ? E.killConsequences(st, u.uid, t.uid, { special: true }) : null;
       return { uid: x.uid, team: x.team, name: unitName(st, x), hp: E.hpShown(st, x), maxHp: x.maxHp, dmg: h.dmg, shown: capShown(h.dmg, hpLeft(st, x)), kills: !!h.kills, mods, pills: kc || [] };
@@ -257,6 +275,9 @@
     const notes = [];
     if (p.evade && !h0.kills && !removesMe) notes.push({ key: "evade", text: p.evade.hexes ? `Evade ${p.evade.hexes}: ${fmt(p.evade.stam)} Stamina left after this special, up to ${plural(p.evade.hexes, "hex")}` : `Evade 0: ${say(p.evade.reason || "No legal step")}` });
     if (parryFires) notes.push({ key: "parry", red: true, text: `Parry: ${hexC ? unitName(st, parryBy) + " parries, " : ""}you take ${fmt(p.parry.amount)}` + (removesMe ? `, which removes your ${unitName(st, u)}` : "") });
+    if (qd) notes.push({ key: "parry", red: true, text: `Quick Draw: you take ${fmt(qd.amount)}${removesText(qd, `your ${unitName(st, u)}`)}` });
+    if (p.quickDraw && p.quickDraw.fort) notes.push({ key: "parry", text: `No Quick Draw: your ${unitName(st, u)} attacks from its own flag` });
+    if (!hexC && p.trample && p.trample.fort) notes.push({ key: "swap", text: `No Trample: your ${unitName(st, u)} attacks from its own flag` });
     if (tramp) notes.push({ key: "swap", red: true, text: `Trample: ${unitName(st, E.unitByUid(st, tramp.by))} tramples, you take ${fmt(tramp.amount)}` + (tramp.removes ? `, which removes your ${unitName(st, u)}` : tramp.swap ? ` and move to ${tramp.swap.attackerTo}` : "") });
     if (hexC && p.react && p.react.fort) notes.push({ key: "parry", text: `No reaction: your ${unitName(st, u)} attacks from its own flag` });
     return { kind: p.kind, name: hexC ? `${p.name} at ${p.centre}` : p.name, centre: hexC ? p.centre : null, attacker: { uid: u.uid, team: u.team, name: unitName(st, u), str: fmt(h0.detail.strAfter), mult: mults.map(multText).join(" / ") },
@@ -332,11 +353,11 @@
     if (c.evade && sw.evade) klass.push({ name: "Evade", text: "After attacking a unit next to it, may move away with the movement it has left." });
     // Unit
     // Brief 053: a brace ability's name and line come from abilities.js; each keeps its old place in the list
-    const braceItem = c.brace ? AB.brace(rs, c.brace) : null, braceFirst = ["parry", "dodgeDouble", "zone"].includes(c.brace);
+    const braceItem = c.brace ? AB.brace(rs, c.brace) : null, braceFirst = ["parry", "dodgeDouble", "zone", "hunker"].includes(c.brace);
     if (braceItem && braceFirst) unit.push(braceItem);
     if (c.trait === "ignoreArmor") unit.push({ name: "Pierce", text: `Its ${c.range > 1 ? "shots" : "attacks"} ignore Armor.` });
     if (c.reload) unit.push({ name: "Reload", text: "Can't attack on the turn after it attacks.", cost: true });
-    if (braceItem && !braceFirst) unit.push(braceItem);   // Second Wind, Set Spear, Fend, and the Cavalry braces (Brief 012)
+    if (braceItem && !braceFirst) unit.push(braceItem);   // Second Wind or Quick Draw, Set Spear, Fend, and the Cavalry braces (Brief 012)
     // Special (Brief 011): once a match, on rule sets with specials
     const sp = sw.specials && c.special ? AB.special(rs, c.special) : null;
     const special = sp ? [{ name: sp.name, text: sp.text, special: c.special }] : [];
@@ -392,6 +413,6 @@
   /** The dark pill after an attack or pull (§6): only the dice, "Dice 7" (two dice) or "Die 4" (one). */
   const diceToast = (st, die) => `${st.rs.switches && st.rs.switches.dice2d6 ? "Dice" : "Die"} ${die}`;
 
-  const api = { hpLeft, capShown, lineKind, diceToast, BOT_THINKING_WORDS, botThinking, botReasonShown, planLeft, turnFill, specialSheet, phoneSpecialStats, pullPreview, specialAbout, specialNote, specialPreview, say, BANNED, unitName, whose, outcomeSegments, pct1, changeTone, attackPreview, typeOf, classOf, rangeStat, cardSections, cardTypeLine, lineupStats };
+  const api = { trampleNum, hpLeft, capShown, lineKind, diceToast, BOT_THINKING_WORDS, botThinking, botReasonShown, planLeft, turnFill, specialSheet, phoneSpecialStats, pullPreview, specialAbout, specialNote, specialPreview, say, BANNED, unitName, whose, outcomeSegments, pct1, changeTone, attackPreview, typeOf, classOf, rangeStat, cardSections, cardTypeLine, lineupStats };
   if (typeof module !== "undefined") module.exports = api; else root.GGUi = api;
 })(this);

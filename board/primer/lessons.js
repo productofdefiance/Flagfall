@@ -197,7 +197,7 @@
         },
         opponent: "act",
         goal: { type: "hold", unit: "you", mark: "hold" },
-        text: { goal: "Keep your unit on the highlighted hex through the opponent’s turn.", why: "The opponent’s unit will attack it. Move there, then tap Brace: every hit on a braced unit loses {game:braceReduction}." },
+        text: { goal: "Keep your unit on the highlighted hex through the opponent’s turn.", why: "The opponent’s unit will attack it. Move there, then tap Brace: every hit on it loses {game:braceReduction}." },
         done: { line: "Your unit braced, took {game:braceReduction} less from the hit and held the hex. Bracing ends that unit’s turn." },
         missed: { title: "Not on the hex", line: "Your unit wasn’t on the highlighted hex when the opponent’s turn ended. Move there, then brace.",
           removed: { title: "Removed", line: "The opponent’s hit took your unit’s last HP. Move onto the hex, then tap Brace before you end the turn." } },

@@ -18,6 +18,7 @@ function hitsOf(m, i) {
     for (const h of over.concat(hits.slice(0, hits.length - over.length))) hit(a.uid, h.uid, h.dmg);
   }
   if (ev.parry) hit(ev.parry.by, a.uid, ev.parry.amount);
+  if (ev.quickDraw) hit(ev.quickDraw.by, a.uid, ev.quickDraw.amount);
   if (ev.trample) hit(ev.trample.by, a.uid, ev.trample.amount);
   // Set spear and Pursuit name their own victim: after a Trample's swap it can be the Heavy Cavalry. The one that
   // removed its victim is the last that touched it.

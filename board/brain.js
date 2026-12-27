@@ -317,6 +317,10 @@
   BRAIN_17.id = "brain17"; BRAIN_17.name = "Brain 17 (Breakaway weave)";
   BRAIN_17.note = "Brain 16 that, where Breakaway hits every enemy it passes (v3.15), plans its Breakaways through any enemy in reach, riders and spears included.";
   BRAIN_17.cav.weaveTaps = 1;
+  // Brief 069 (rule set v3.18): what a braced Light Ranged with its Quick Draw ready is worth, times Quick Draw's damage x
+  // model.hp, while an enemy that can hit from 2 or 3 hexes could reach it next turn. Read only where a card has Quick
+  // Draw, so every rule set up to v3.17 plays game for game at any value.
+  BRAIN_17.model.quickDrawBrace = 1.5;
 
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],
@@ -354,6 +358,7 @@
     "model.fortPull": ["Fort pull (1 on, 0 off)", "When our flag would be empty, it reads the enemy's best single pull next turn: pull Strength plus the Support its friends can bring into our goal zone, on the top die. If that could bring the flag down, leaving costs the Fort flag price. 0: only the sum of average pulls counts (Brain 12)."],
     "model.loneHold": ["Lone holder stays (1 on, 0 off)", "When the holder is its side's last unit and an enemy could pull our flag next turn, it leaves the flag only when the race check says its attack brings the enemy flag down before any enemy unit can bring ours down. 0: no such check (Brain 12)."],
     "model.holdEvade": ["Hold an Evade (0, 1, 2)", "On rule sets where an Evade waits until the end of the turn: 1 lets a Light unit that has attacked wait while other units attack (it still gives Support), then step away if that scores better than staying. 2 always waits until no other unit can act (a lab ceiling). 0: it steps at once or not at all, as before."],
+    "model.quickDrawBrace": ["Quick Draw worth", "On rule sets with Quick Draw (v3.18): a braced Light Ranged with its Quick Draw ready is worth this many times Quick Draw's damage while an enemy that hits from 2 or 3 hexes away could reach it next turn. 0 = off."],
     "model.fortFlag": ["Fort flag", "Fort flag: the price of leaving our flag where the enemy could pull it down next turn. 0 = Brain 10's old cost."],
     "model.flagDanger": ["Empty flag danger", "Cost of leaving our flag empty where enemy units could pull it down next turn."],
     "model.clock": ["Clock weight", "Value of being ahead on the tiebreak (more flag damage, then fewer units lost), and the cost of being behind, on the last turn. Earlier it counts for less, and nothing before the clock starts."],
@@ -411,11 +416,11 @@
     "cav.rideCands": ["Rides per start", "At most this many Charge or Breakaway candidates per starting hex, the best by exact damage."],
     "cav.chargeGuess": ["Charge guess", "The multiplier it expects from a warmed Charge next turn, its own or an enemy's."],
     "cav.breakGuess": ["Breakaway guess", "The hits it expects from a warmed Breakaway next turn, in normal hits."],
-    "cav.trampleBrace": ["Trample worth", "Share of Trample's damage a braced Heavy Cavalry is worth while enemy melee can reach it."],
-    "cav.pursuitBrace": ["Pursuit worth", "Share of Pursuit's damage a braced Light Cavalry is worth for each enemy next to it."],
+    "cav.trampleBrace": ["Trample worth", "Share of Trample's damage (on v3.18, a share of the HP it has left) a braced Heavy Cavalry is worth while enemy melee can reach it."],
+    "cav.pursuitBrace": ["Pursuit worth", "Share of Pursuit's damage a braced Light Cavalry is worth for each enemy next to it. On v3.18 Pursuit deals no damage, so this adds nothing there."],
     "cav.warmRide": ["Warm only for a ride", "A rider warms Charge or Breakaway only when its best ride next turn, from where it stands, is worth at least this times its guess. 0 = no check."],
     "cav.warmFromRide": ["Warm-up from the ride", "How much a rider's warm-up is worth from the best ride it could make next turn (from where it stands and its best few move hexes) rather than from the guess above: 0 = the guess alone, 1 = the ride alone (no ride next turn, no worth)."],
-    "cav.pursuitSetup": ["Pursuit set-up", "A braced Light Cavalry with its Pursuit ready is worth this times Pursuit's damage and the Stamina it takes, for each enemy next to it that could step away from it (that enemy must choose: take the Pursuit or stay). 0 = off."],
+    "cav.pursuitSetup": ["Pursuit set-up", "A braced Light Cavalry with its Pursuit ready is worth this times Pursuit's damage (none on v3.18) and the Stamina it takes, for each enemy next to it that could step away from it (that enemy must choose: take the Pursuit or stay). 0 = off."],
     "cav.riderCaution": ["Lone rider caution", "The hits a rider could take next turn count this many times when it ends its turn with no friend next to it and no kill this turn. 1 = as any unit."],
     "cav.weaveTaps": ["Weave taps (1 on, 0 off)", "On rule sets where Breakaway hits every enemy it passes: 1 plans Breakaways through any enemy in reach, of any type. 0: only through Ranged or Light foot units, as before."],
     "cav.lastFoot": ["Last foot unit", "Its last foot unit counts as that unit plus the flag it alone can hold (the enemy's too)."],

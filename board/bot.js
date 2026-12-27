@@ -849,12 +849,30 @@
     if (!join && B._c13 && B._c13.team === team && !B._c13.ok && flagThreat(st, team) > 0) v -= W.fortFlag;   // Brain 13 (loneHold): the lone holder stays on a threatened flag
     if (W.fortBrace || W.fortGuard) v += fortDefence(st, team, W);   // Brief 043 (F040-3): both 0 on Brain 11
     if (W.clock) { const near = clockNear(st, W); if (near > 0) v += W.clock * near * tiebreakOutlook(st, team); }   // Brain 6 (Brief 007): the clock
+    if (W.quickDrawBrace) v += quickDraw5(st, team, W);   // Brief 069 (v3.18): a braced archer's Quick Draw
     if (c7) v += lead7Value(st, team, B, c7, r);   // Brain 7 (Brief 019)
     if (c8) v -= approach8Cost(st, team, B, c8);   // Brain 8 (Brief 022)
     if (c9) { if (c9.values) v += victory9Term(st, team, B); if (c9.spend) v -= spend9Cost(st, team, B); }   // Brain 9 (Brief 020)
     return v;
   }
 
+  /** Brief 069 (v3.18, model.quickDrawBrace): each braced Light Ranged of `team` with its Quick Draw ready is worth
+      quickDrawBrace x Quick Draw's damage x model.hp while an enemy that can hit from 2 hexes or more (a Ranged unit not
+      reloading, Reach, or a warmed Javelin) could reach it next turn. 0 on every rule set without Quick Draw. */
+  function quickDraw5(st, team, W) {
+    let v = 0;
+    for (const u of E.alive(st)) {
+      if (u.team !== team || !u.braced || u.quickDrawUsed || E.card(st, u).brace !== "quickDraw") continue;
+      const amount = E.quickDrawAmount(st, u);
+      if (amount > 0 && E.alive(st).some((e) => {
+        if (e.team === team) return false;
+        const c = E.card(st, e), far = (c.range > 1 && !(c.reload && e.attackedThis)) || c.trait === "reach";
+        if (far && canThreaten(st, e, u.hex)) return true;
+        return e.sp === "warm" && reachNext(st, e) > 1 && canThreaten(st, e, u.hex, reachNext(st, e));
+      })) v += W.quickDrawBrace * amount * W.hp;
+    }
+    return v;
+  }
   /** Brief 012 (Cavalry, Brain 11's cav settings): what value5 adds on a rule set with the Cavalry rules.
       Trample: a braced HC with its Trample ready is worth trampleBrace times Trample's damage while an enemy melee unit
       could reach it next turn. Pursuit: a braced LC with its Pursuit ready, pursuitBrace times Pursuit's damage for each
@@ -867,7 +885,7 @@
       if (u.team !== team || !u.braced) continue;
       const c = E.card(st, u);
       if (c.brace === "trample" && !u.trampleUsed && cv.trampleBrace) {
-        if (E.alive(st).some((e) => e.team !== team && E.card(st, e).range === 1 && canThreaten(st, e, u.hex))) v += cv.trampleBrace * W.hp * E.half(c.str * (g.trampleDamagePct || 0) / 100);
+        if (E.alive(st).some((e) => e.team !== team && E.card(st, e).range === 1 && canThreaten(st, e, u.hex))) v += cv.trampleBrace * W.hp * E.trampleAmount(st, u, u.hp);
       } else if (c.brace === "pursuit" && !u.pursuitUsed && (cv.pursuitBrace || cv.pursuitSetup)) {
         if (cv.pursuitBrace) {
           const near = E.alive(st).filter((e) => e.team !== team && G.dist(e.hex, u.hex) === 1).length;

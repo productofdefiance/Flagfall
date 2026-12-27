@@ -302,7 +302,7 @@
         if (e.type === "mark") { badges += badge(e.hex, "mark"); keyNote("mark", `${by ? `The ${UI.unitName(st, by)} on ${by.hex}` : "An enemy"} marks ${e.hex}: the move stops there.`); }
         if (e.type === "spear" && by) { badges += badge(by.hex, "spear"); keyNote("spear", `The braced ${UI.unitName(st, by)} on ${by.hex} deals ${fmt(e.amount)} when ${UI.unitName(st, sel)} arrives on ${e.hex}.`); }
         if (e.type === "tackle" && by) { badges += badge(by.hex, "tackle", e.amount); keyNote("tackle", `Breaking away from ${UI.unitName(st, by)} costs ${fmt(e.amount)} more Stamina.`); }
-        if (e.type === "pursuit" && by) { badges += FXD.pursuitBadge(pos(e.hex), R * AP); keyNote("pursuit", `The braced ${UI.unitName(st, by)} on ${by.hex} pursues ${UI.unitName(st, sel)} for ${fmt(e.amount)} as it steps away: Pursued, ${fmt(st.rs.game.pursuitStamina || 0)} Stamina down next turn.`); }
+        if (e.type === "pursuit" && by) { badges += FXD.pursuitBadge(pos(e.hex), R * AP); keyNote("pursuit", !(e.amount > 0) ? `The braced ${UI.unitName(st, by)} on ${by.hex} pursues ${UI.unitName(st, sel)} as it steps away: ${fmt(st.rs.game.pursuitStamina || 0)} Stamina down next turn.` : `The braced ${UI.unitName(st, by)} on ${by.hex} pursues ${UI.unitName(st, sel)} for ${fmt(e.amount)} as it steps away: Pursued, ${fmt(st.rs.game.pursuitStamina || 0)} Stamina down next turn.`); }
       }
       // Brief 012: hexes ridden over with Vault (a gold ring round each unit vaulted)
       for (const h of rt.vaulted || []) { const [x, y] = pos(h); routeSvg += `<circle cx="${x}" cy="${y}" r="${tr + 5}" fill="none" stroke="var(--keeper)" stroke-width="2.4" stroke-dasharray="4 3" pointer-events="none"/>`; keyNote("vault", `${UI.unitName(st, sel)} rides over ${h} (Vault).`); }
@@ -397,7 +397,7 @@
     if (opts && sel && ui.sheet) {
       const A = pos(sel.hex), line = UI.lineKind(st.rs, sel.card), t = ui.sheet.target && E.unitByUid(st, ui.sheet.target);
       const at = ui.sheet.kind === "attack" && t && opts.attacks.find((x) => x.target === t.uid);
-      if (at && at.trample && at.trample.swap) { aim = FXD.trampleAim(A, pos(t.hex), line, R * AP); keyNote("trample", `If ${UI.unitName(st, t)} survives, it tramples ${UI.unitName(st, sel)} for ${fmt(at.trample.amount)} and they swap: you'd stand on ${t.hex}.`); }   // Brief 012: frame 29
+      if (at && at.trample && at.trample.swap) { aim = FXD.trampleAim(A, pos(t.hex), line, R * AP); keyNote("trample", `If ${UI.unitName(st, t)} survives, it tramples ${UI.unitName(st, sel)} for ${UI.trampleNum(at.trample)} and they swap: you'd stand on ${t.hex}.`); }   // Brief 012: frame 29
       else if (at) aim = FXD.strike({ shape: line, from: A, to: pos(t.hex) }, 1);
       else if (ui.sheet.kind === "special" && t && opts.special) {
         const p = GGApp.spPick(st, sel, opts, t.uid), kind = E.specialOf(st, sel), shp = FXD.SPECIAL_LINE[kind] || "cut";
