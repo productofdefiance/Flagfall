@@ -318,9 +318,10 @@
   BRAIN_17.note = "Brain 16 that, where Breakaway hits every enemy it passes (v3.15), plans its Breakaways through any enemy in reach, riders and spears included.";
   BRAIN_17.cav.weaveTaps = 1;
   // Brief 069 (rule set v3.18): what a braced Light Ranged with its Quick Draw ready is worth, times Quick Draw's damage x
-  // model.hp, while an enemy that can hit from 2 or 3 hexes could reach it next turn. Read only where a card has Quick
+  // model.hp, when bracing pays (bot.js quickDraw5, the Editor's three conditions, F069-2). 0 at 5v5. Read only where a card has Quick
   // Draw, so every rule set up to v3.17 plays game for game at any value.
   BRAIN_17.model.quickDrawBrace = 1.5;
+  BRAIN_17.perFormat[5].quickDrawBrace = 0;
 
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],
@@ -358,7 +359,7 @@
     "model.fortPull": ["Fort pull (1 on, 0 off)", "When our flag would be empty, it reads the enemy's best single pull next turn: pull Strength plus the Support its friends can bring into our goal zone, on the top die. If that could bring the flag down, leaving costs the Fort flag price. 0: only the sum of average pulls counts (Brain 12)."],
     "model.loneHold": ["Lone holder stays (1 on, 0 off)", "When the holder is its side's last unit and an enemy could pull our flag next turn, it leaves the flag only when the race check says its attack brings the enemy flag down before any enemy unit can bring ours down. 0: no such check (Brain 12)."],
     "model.holdEvade": ["Hold an Evade (0, 1, 2)", "On rule sets where an Evade waits until the end of the turn: 1 lets a Light unit that has attacked wait while other units attack (it still gives Support), then step away if that scores better than staying. 2 always waits until no other unit can act (a lab ceiling). 0: it steps at once or not at all, as before."],
-    "model.quickDrawBrace": ["Quick Draw worth", "On rule sets with Quick Draw (v3.18): a braced Light Ranged with its Quick Draw ready is worth this many times Quick Draw's damage while an enemy that hits from 2 or 3 hexes away could reach it next turn. 0 = off."],
+    "model.quickDrawBrace": ["Quick Draw worth", "On rule sets with Quick Draw (v3.18): a braced Light Ranged with its Quick Draw ready is worth this many times Quick Draw's damage when an enemy could hit it from 2 or 3 hexes next turn without removing it, no melee enemy could get next to it, and no enemy is in its own range. 0 = off (its value at 5v5)."],
     "model.fortFlag": ["Fort flag", "Fort flag: the price of leaving our flag where the enemy could pull it down next turn. 0 = Brain 10's old cost."],
     "model.flagDanger": ["Empty flag danger", "Cost of leaving our flag empty where enemy units could pull it down next turn."],
     "model.clock": ["Clock weight", "Value of being ahead on the tiebreak (more flag damage, then fewer units lost), and the cost of being behind, on the last turn. Earlier it counts for less, and nothing before the clock starts."],
