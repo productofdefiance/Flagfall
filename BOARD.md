@@ -1,4 +1,4 @@
-STATUS · updated 27 Dec 2026, 5:48 am ET
+STATUS · updated 27 Dec 2026, 5:58 am ET
 
 NEEDS YOU · 2
   1. F071-1 · 27 Dec · Game settings can leave Cavalry only chosen at 7v7, which can't start. · https://github.com/productofdefiance/Flagfall/blob/claude/jolly-meitner-cwe8hk/flags/071.md#:~:text=F071%2D1
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (27 Dec, 4:39 am ET)
-  Queue: 34 jobs waiting, oldest 47 min
+  Queue: 45 jobs waiting, oldest 44 min · lab using 2 of 20
   nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
   study v4.12.00+pr223 · 28 matchups, 8,032 games · 26 Dec
   study v4.12.00+pr215 · 9 matchups, 9,000 games · 26 Dec
