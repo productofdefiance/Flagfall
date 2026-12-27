@@ -56,6 +56,12 @@ Out: Pierce (it still ignores Armor in full; its own test later); every unit num
    - **Move preview, unit bar and match log.** Pursuit shows its Stamina loss where it showed damage. Quick Draw appears in the match log as Parry does.
    - **Played.** Quick Draw replays as the archer's normal shot at the attacker, then the number, in Parry's place in the order.
    - No Mark is drawn round a braced Heavy Ranged. The rule set page lists the new numbers.
+   - **Lines outside `abilities.js` that go wrong on v3.18.** Fix each for v3.18 and leave older rule sets reading as they do now. Then search `board/` for the old names and for "melee", "Strength" and "every hit" beside these abilities, and list in the Report every line changed.
+     - `ui.js`: Trample's rows in the attack sheet and the special's sheet ("first melee attacker", "% of its Strength"); the Brace row must say 4 for a braced Heavy Ranged.
+     - `app/field.js`: the key's Pursuit line ("pursues … for N as it steps away").
+     - `app/bars.js`: the unit bar's "Pursued −N" chip.
+     - `app/datasheets.js`: "Taken off every hit on a braced unit" (not Heavy Ranged now), "Light Ranged's Second Wind cancels it", "Light Ranged keeps full Stamina".
+     - `brain.js`: the Opponent tab's "Trample worth", "Pursuit worth" and "Pursuit set-up" lines, if v3.18 makes them wrong.
 
 ## Rules it touches
 Each becomes a test on v3.18, and the same position on v3.17 gives its old result. Average dice, no Support:
@@ -105,7 +111,10 @@ One job order, `brace-benefits-read`, overnight, once the bot's value is set. Br
 Trample and Pursuit fire too rarely in bot games to be read (4 and 0 in 230 games). Say so; don't call them balanced.
 
 ## Primer
-None. No lesson names these four benefits, and lessons read numbers from the rule set. Run the check that every lesson can still be finished, and read the lesson text for a line v3.18 makes wrong.
+One line changes; no new lesson.
+- **Brace lesson (`ch1.brace`).** Its text says "every hit on a braced unit loses 2", which v3.18 makes wrong for Heavy Ranged. Make it about the unit in the lesson: "every hit on it loses 2" (the number still read from the rule set). The lesson's unit is a Heavy Anti-Cavalry, so what happens in it doesn't change.
+- Run the check that every lesson can still be finished on v3.18.
+- The unit types and units chapters have no lessons on these four benefits yet. They are written later, against the rules of the day.
 
 ## Must not change
 Every preset up to v3.17 and brief 055's candidates play and replay identically. Brains 5 to 17 play them game for game.
