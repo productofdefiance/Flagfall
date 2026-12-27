@@ -100,7 +100,33 @@
   function changeSetup(change) {
     const key = () => (App.setup ? App.setup.format + "|" + (App.setup.squad || "open") : null), was = key();
     change();
+    const s = App.setup;
+    if (s && s.squad === "cavalry" && !Squad.cavalryFormat(formatOf(s.format).size)) s.squad = "open";   // Brief 071-2 (F071-1): however the format got to 5v5 or 7v7
     if (key() !== was) App.botPicks = {};
+  }
+  // ---------- The squads you keep (Brief 071-2) ----------
+  /* One per format, squad rule and side ("std7:heavy:N"), on this device. Squads kept before Brief 071-2 ("std7:N") had
+     no rule: they count as Open's. */
+  const keptKey = (format, rule, t) => `${format}:${rule}:${t}`;
+  function keptSquads() {
+    const saved = Store.local("picks") || {}, out = {};
+    for (const k in saved) { const m = /^([^:]+):([NS])$/.exec(k); if (!m) out[k] = saved[k]; else if (!saved[keptKey(m[1], "open", m[2])]) out[keptKey(m[1], "open", m[2])] = saved[k]; }
+    return out;
+  }
+  /** A pick without its zero counts. */
+  const tidyPick = (p) => ({ keeper: p.keeper || null, counts: Object.fromEntries(Object.entries(p.counts || {}).filter(([, n]) => n > 0)) });
+  /** Keep `pick` under `key`; null forgets it. */
+  function keepSquad(key, pick) {
+    const all = keptSquads();
+    if (pick) all[key] = tidyPick(pick); else delete all[key];
+    Store.local("picks", all);
+  }
+  /** The squad kept for a side, if it can start on this rule set, format and squad rule; else null. */
+  function keptSquad(rs, format, rule, t) {
+    const p = keptSquads()[keptKey(format, rule, t)];
+    if (!p || !p.counts || !!p.keeper !== !noKeeper(rs)) return null;
+    const pick = tidyPick(p);
+    return Squad.check(rs, formatOf(format).size, pick, rule).status === "blocked" ? null : pick;
   }
 
   /** The settings line's items: [key, text, value]. The value decides "different from your last game". */
@@ -186,7 +212,7 @@
     if (name === "hexsize") { Store.local("hexSize", val === "on"); renderPrefs(); return; }   // Brief 042: this phone only
     if (name === "first") s.first = val;
     else if (name === "squad") changeSetup(() => { s.squad = val; });
-    else if (name === "format") changeSetup(() => { s.format = val; if (s.squad === "cavalry" && !Squad.cavalryFormat(formatOf(val).size)) s.squad = "open"; });   // Brief 042: on New game now
+    else if (name === "format") changeSetup(() => { s.format = val; });   // Brief 042: on New game now
     else if (name.startsWith("player-")) {
       const t = name.slice(7), p = s.players[t];
       if (p.type !== val) { p.type = val; if (App.botPicks) delete App.botPicks[t]; }
@@ -208,7 +234,7 @@
     const fix = (p, from, to) => { if (!p.name || p.name === sideName(from)) p.name = sideName(to); return p; };
     s.players = { N: fix(so, "S", "N"), S: fix(n, "N", "S") };
     if (App.botPicks) App.botPicks = { N: App.botPicks.S, S: App.botPicks.N };
-    const saved = Store.local("picks") || {}, out = {};
+    const saved = keptSquads(), out = {};
     for (const k in saved) { const m = /^(.*):([NS])$/.exec(k); if (m) out[m[1] + ":" + (m[2] === "N" ? "S" : "N")] = saved[k]; else out[k] = saved[k]; }
     Store.local("picks", out);
     saveSetup(); renderSetup();
@@ -220,13 +246,13 @@
     App.rematch = null;
     const humans = ["N", "S"].filter((t) => s.players[t].type === "human");
     if (s.squad === "random" || !humans.length) { startMatch(); return; }
-    App.picks = {}; App.lineupKept = {};
+    App.picks = {}; App.lineupKept = {}; App.lineupOpened = {};
     const rs = App.rulesets[rsIdOf(s)], size = formatOf(s.format).size;
     for (const t of humans) {
-      const prev = (Store.local("picks") || {})[s.format + ":" + t];
-      const fits = prev && prev.counts && Object.keys(prev.counts).every((c) => rs.cards[c]) && (!!prev.keeper === !noKeeper(rs)) && (!prev.keeper || rs.cards[prev.keeper]);
-      App.picks[t] = fits ? E.clone(prev) : WT.squadCounts(rs, size, s.squad, s.seed, t, App.brains[BR.DEFAULT_OPPONENT]);
-      App.lineupKept[t] = !!fits;
+      const kept = keptSquad(rs, s.format, s.squad, t);
+      App.picks[t] = kept || WT.squadCounts(rs, size, s.squad, s.seed, t, App.brains[BR.DEFAULT_OPPONENT]);
+      App.lineupKept[t] = !!kept;
+      App.lineupOpened[t] = { pick: E.clone(App.picks[t]), kept: keptSquads()[keptKey(s.format, s.squad, t)] || null };   // Brief 071-2: what keepEdit compares with
     }
     App.lineupQueue = humans; App.lineupMode = "human";
     GGApp.openLineup(humans[0]);
@@ -308,6 +334,6 @@
   }
 
   Object.assign(GGApp, { liveSummary, buildNote, renderHome, rsIdOf, brainIdOf, sizeLabel, SETTINGS_DEFAULTS, defaultSetup,
-    loadSetup, saveSetup, changeSetup, settingsItems, rememberGame, renderSetup, onSetupInput, onSeg, swapEnds, setupNext,
+    loadSetup, saveSetup, changeSetup, keptKey, keepSquad, tidyPick, settingsItems, rememberGame, renderSetup, onSetupInput, onSeg, swapEnds, setupNext,
     renderSettings, renderPrefs, renderPersona, onPersonaInput, stepPersona });
 })();

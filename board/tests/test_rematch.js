@@ -175,7 +175,7 @@ const click = (page, sel) => page.evaluate((s) => { const b = document.querySele
     await click(page, '[data-act="rm-go"]'); await page.waitForTimeout(80);
     await page.evaluate(() => { const G = window.GGShots, p = G.App.picks[G.App.lineupSide]; for (const c in p.counts) p.counts[c] = 0; p.counts.LM = 2; p.counts.LR = 2; p.counts.HA = 5 - 4 - (p.keeper ? 1 : 0); G.show("lineup"); });
     await click(page, '[data-act="lineup-next"]'); await page.waitForTimeout(120);
-    const after = await page.evaluate(() => { const G = window.GGShots, m = G.App.match; return { id: m.id, view: G.App.view, live: G.App.live === m, S: m.opts.lineups.S, N: m.opts.lineups.N, names: m.opts.names, players: m.opts.players, first: m.opts.first, picks: JSON.parse(localStorage.getItem("gg.picks"))["blitz5:S"], mix: m.mix }; });
+    const after = await page.evaluate(() => { const G = window.GGShots, m = G.App.match; return { id: m.id, view: G.App.view, live: G.App.live === m, S: m.opts.lineups.S, N: m.opts.lineups.N, names: m.opts.names, players: m.opts.players, first: m.opts.first, picks: JSON.parse(localStorage.getItem("gg.picks"))["blitz5:open:S"], mix: m.mix }; });
     ok(after.id !== before.id && after.view === "play" && after.live, "rematch: a new match, playing, saved as live");
     ok(after.S.filter((u) => u.card === "LM").length === 2 && after.S.filter((u) => u.card === "LR").length === 2, "rematch: the human's new lineup on South");
     ok(after.players.N.type === "bot" && after.names.S === "Sixteen letters!" && after.first === "N", "rematch: sides swapped, the typed name went with the team, North still first");

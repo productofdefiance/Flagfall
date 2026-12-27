@@ -328,8 +328,8 @@ const saved = (page, id) => page.evaluate((i) => ((JSON.parse(localStorage.getIt
   }
   // blocked by the squad rule: greyed with the squad check's own reason; a short squad may be mirrored
   {
-    await page.evaluate(() => localStorage.setItem("gg.picks", JSON.stringify({ "blitz5:N": { keeper: null, counts: { HM: 1, LM: 2, LR: 2 } } })));
     await newGame("human", "bot", "light");
+    await page.evaluate(() => { window.GGShots.App.picks.N = { keeper: null, counts: { HM: 1, LM: 2, LR: 2 } }; window.GGShots.show("lineup"); });   // Brief 071-2: the screen never opens on a blocked squad, so it is put there
     ok((await foot()) === "lineup-reset:1,lineup-next:2:dis", "B: blocked: your own footer still two buttons");
     await click(page, '[data-act="botpick-open"]'); await page.waitForTimeout(30);
     ok((await foot()) === "lineup-reset:1,lineup-mirror:1:dis,lineup-next:2", "B: your pick blocked by the squad rule: Mirror greyed");
@@ -398,8 +398,8 @@ const saved = (page, id) => page.evaluate((i) => ((JSON.parse(localStorage.getIt
     b = await box();
     ok((await stored("S")) === "null" && b.set === "bot" && b.chips === own && (await pill()) === "South picks its own lineup again.", "B box: Reset: back to the bot's own squad, with a pill");
     // blocked by the squad rule: Mirror greyed with the rule's reason (Light only, a kept Heavy)
-    await page.evaluate(() => localStorage.setItem("gg.picks", JSON.stringify({ "blitz5:N": { keeper: null, counts: { HM: 1, LM: 2, LR: 2 } } })));
     await newGame("human", "bot", "light");
+    await page.evaluate(() => { window.GGShots.App.picks.N = { keeper: null, counts: { HM: 1, LM: 2, LR: 2 } }; window.GGShots.show("lineup"); });   // Brief 071-2: the screen never opens on a blocked squad, so it is put there
     b = await box();
     ok(b.btns === "botpick-open,botpick-mirror:dis", "B box: your pick blocked by the squad rule: Mirror greyed");
     await click(page, '[data-act="botpick-mirror"]'); await page.waitForTimeout(30);
