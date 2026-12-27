@@ -238,7 +238,7 @@ for (const sc of SCENES) {
 
 // ---------------------------------------------------------------- 8. Brain 17's tap pool (Bot minimum)
 { const B16 = DEFAULT_BRAINS.brain16, B17 = DEFAULT_BRAINS.brain17;
-  ok(B17 && B17.cav.weaveTaps === 1 && (() => { const a = copy(B16), b = copy(B17); for (const k of ["id", "name", "note"]) { delete a[k]; delete b[k]; } delete b.cav.weaveTaps; return JSON.stringify(a) === JSON.stringify(b); })(), "Brain 17 is Brain 16 plus cav.weaveTaps 1");
+  ok(B17 && B17.cav.weaveTaps === 1 && (() => { const a = copy(B16), b = copy(B17); for (const k of ["id", "name", "note"]) { delete a[k]; delete b[k]; } delete b.cav.weaveTaps; delete b.model.quickDrawBrace; return JSON.stringify(a) === JSON.stringify(b); })(), "Brain 17 is Brain 16 plus cav.weaveTaps 1 (and Brief 069's quickDrawBrace, read only from v3.18)");
   // On the Editor's example, Brain 17's Breakaway candidates weave through both Light Cavalry; Brain 16's can't (they aren't soft)
   const sc = SCENES[5], st = setup(V315, sc.S, Object.assign({}, sc.place));
   const c17 = Bot.rideCands5(st, "N", B17, "N-LC", B17.cav), c16 = Bot.rideCands5(st, "N", B16, "N-LC", B16.cav);

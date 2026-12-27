@@ -147,7 +147,7 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
   - One switch, `trampleAnyAdjacent`: "any attack from an adjacent hex sets Trample off" needed a switch of its own, since the older rule sets keep "melee only".
   - A special aimed at a braced Heavy Cavalry now names Trample in its sheet on v3.18. Older rule sets never showed it there, and still don't.
   - Trample's range is written "−3 to −4" in the row's title and "takes 3 to 4" in its sentence: "−3 to 4" read as minus to plus.
-  - Old tests changed: `test_current.js` (newest preset), `test_brain17.js` (one more setting allowed; v3.17 plays the same at 0 and 3), `test_stamina.js` (reads each preset's own Light Ranged brace; its Second Wind check now runs on v3.17 by name), `test_invariants.js` (accepts a Pursuit line without a damage number).
+  - Old tests changed: `test_current.js` (newest preset), `test_brain17.js` (one more setting allowed; v3.17 plays the same at 0 and 3), `test_stamina.js` (reads each preset's own Light Ranged brace; its Second Wind check now runs on v3.17 by name), `test_v315.js` (the same extra setting allowed), `test_invariants.js` (accepts a Pursuit line without a damage number).
 - **Screen lines changed** (on v3.18 only; older rule sets read as before, unless marked *all*):
   - `abilities.js`: Hunker Down and Quick Draw (new), Trample, Pursuit.
   - `ui.js`: attack sheet: the Brace row for a Heavy Ranged; Quick Draw's red number, row and "No Quick Draw" (fort); Trample's row, "No Trample" (fort), "could remove it"; the evade line ("only if it survives the Trample"). Special's sheet: the same Quick Draw and Trample notes, the fort notes, and the hex-centred Arc Hit's Trample row.
