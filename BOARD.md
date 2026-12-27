@@ -1,7 +1,7 @@
-STATUS · updated 27 Dec 2026, 5:07 am ET
+STATUS · updated 27 Dec 2026, 5:15 am ET
 
-NEEDS YOU · 0
-  Nothing needs you.
+NEEDS YOU · 1
+  1. F069-1 · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 33 jobs waiting, oldest 16 min · lab using 8 of 20
+  Queue: 52 jobs waiting, oldest 13 min · lab using 13 of 20
   study v4.12.00+pr223 · 28 matchups, 8,032 games · 26 Dec
   study v4.12.00+pr215 · 9 matchups, 9,000 games · 26 Dec
   screen v4.12.00+068 · 5v5 7.5% · 7v7 9.5% on the turn limit · 26 Dec
@@ -25,6 +25,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.13.00: stalls 4.5% In zone · fairness 51.0% In zone · bot speed 6.5 s Under
 
 FLAGS (open, newest first)
+  ! F069-1 · ASK · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. Parry and Quick Draw…
     F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
