@@ -1,4 +1,4 @@
-STATUS · updated 27 Dec 2026, 4:40 am ET
+STATUS · updated 27 Dec 2026, 4:47 am ET
 
 NEEDS YOU · 1
   1. F070-2-1 · 26 Dec · A preview that gives up waiting sends the live site's deploy to the back of the queue. · https://github.com/productofdefiance/Flagfall/blob/main/flags/070-2.md#:~:text=F070%2D2%2D1
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 6 jobs waiting, oldest 0 min
+  Queue: clear
   study v4.12.00+pr223 · 28 matchups, 8,032 games · 26 Dec
   study v4.12.00+pr215 · 9 matchups, 9,000 games · 26 Dec
   screen v4.12.00+068 · 5v5 7.5% · 7v7 9.5% on the turn limit · 26 Dec
@@ -46,7 +46,7 @@ CHATS
   Open
     FF UI v4.11.00 - · draw the squad rules menu, pre-match setup, Levy, Veto and Swap screens · opened 25 Dec
     FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec
-    FF Main v4.12.00 - Open items · Light Cavalry HP ruling (#223), Skewer (#219), Quick Draw brief 069, small UI batch 071, first lab night · opened 26 Dec
+    FF Main v4.12.00 - Open items · Light Cavalry HP ruling (#223), Skewer (#219), brace benefits brief 069, first lab night (UI batch 071 handed to FF UI v4.13.00 - Game setup) · opened 26 Dec
   Closed (last 5)
     FF Main v4.11.02 - v4.12.00 · closed 26 Dec · Cavalry, match report (scorecard, trades), night window and lab queue reviewed…
     FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…
