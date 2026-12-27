@@ -1,16 +1,18 @@
-STATUS · updated 27 Dec 2026, 5:20 am ET
+STATUS · updated 27 Dec 2026, 5:46 am ET
 
-NEEDS YOU · 1
-  1. F069-1 · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D1
+NEEDS YOU · 2
+  1. F071-1 · 27 Dec · Game settings can leave Cavalry only chosen at 7v7, which can't start. · https://github.com/productofdefiance/Flagfall/blob/claude/jolly-meitner-cwe8hk/flags/071.md#:~:text=F071%2D1
+  2. F069-1 · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
   On main: v4.13.00 · Build 57 · Rules v3.17 · Brain 17
-  Building: 069 → YY · would be v4.14.00 if merged next
+  Building: 069 → YY · would be v4.14.00 if merged next; 071 → ZZ · would be v4.13.01 if merged next
 
 RESULTS (last 24 hours)
-  Nightly checks: pass (26 Dec, 5:00 am ET)
-  Queue: 58 jobs waiting, oldest 19 min · lab using 13 of 20
+  Nightly checks: pass (27 Dec, 4:39 am ET)
+  Queue: 36 jobs waiting, oldest 45 min · lab using 1 of 20
+  nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
   study v4.12.00+pr223 · 28 matchups, 8,032 games · 26 Dec
   study v4.12.00+pr215 · 9 matchups, 9,000 games · 26 Dec
   screen v4.12.00+068 · 5v5 7.5% · 7v7 9.5% on the turn limit · 26 Dec
@@ -25,6 +27,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.13.00: stalls 4.5% In zone · fairness 51.0% In zone · bot speed 6.5 s Under
 
 FLAGS (open, newest first)
+  ! F071-1 · ASK · 27 Dec · Game settings can leave Cavalry only chosen at 7v7, which can't start. With 13v13 and…
   ! F069-1 · ASK · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. Parry and Quick Draw…
     F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
@@ -33,8 +36,9 @@ FLAGS (open, newest first)
 BUILDS
   Building
     069 Brace benefits · PR #227 · Draft · checks running · not reviewed
+    071 Small ui batch · PR #228 · Draft · checks running · not reviewed
   Ready to start
-    071 Small ui batch
+    none
   Waiting
     067 Brain 18 ← 069
   Merged (last 3)
