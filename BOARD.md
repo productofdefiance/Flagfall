@@ -1,8 +1,7 @@
-STATUS · updated 27 Dec 2026, 2:21 pm ET
+STATUS · updated 27 Dec 2026, 2:24 pm ET
 
-NEEDS YOU · 2
+NEEDS YOU · 1
   1. F069-2 · 27 Dec · No quickDrawBrace passes the brief's rule. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D2
-  2. F069-1 · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -11,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (27 Dec, 4:39 am ET)
-  Queue: 8 jobs waiting, oldest 3 min
+  Queue: 19 jobs waiting, oldest 6 min
   same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
@@ -30,14 +29,13 @@ TRENDS (latest release run: stalls, fairness, bot speed)
 
 FLAGS (open, newest first)
   ! F069-2 · ASK · 27 Dec · No quickDrawBrace passes the brief's rule. Against 0, KO/TKO share: value 1 wins 42.9% at…
-  ! F069-1 · ASK · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. Parry and Quick Draw…
     F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
     F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
 
 BUILDS
   Building
-    069 Brace benefits · PR #227 · Draft · checks pass · not reviewed
+    069 Brace benefits · PR #227 · Draft · checks running · not reviewed
   Ready to start
     none
   Waiting
