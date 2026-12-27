@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.13.02 | v3.17 | brain17 | v16 | 59 |
 | v4.13.01 | v3.17 | brain17 | v16 | 58 |
 | v4.13.00 | v3.17 | brain17 | v16 | 57 |
 | v4.12.00 | v3.16 | brain17 | v16 | 56 |
@@ -60,6 +61,19 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.13.02 · Build 59 — Brief 071-2 · Squad memory (2026-12-28)
+
+**What the Editor will notice**
+- **Your squad is remembered per squad rule.** Your Heavy squad comes back under Heavy only, your Open squad under Open, for each format and side. The Lineup screen always opens on a squad you can start: if the one kept isn't allowed, you get the default for that rule.
+- **An unfinished squad is kept.** Change units, then go back, go Home or close the app: your changes are there when you return. Clear everything and leave, and you get the default next time. A squad that breaks the rule isn't kept; the one before it stays.
+- A rematch's Lineup screen changes your kept squads only once the rematch starts.
+- The note under the title reads "Kept from last time."
+- Reset in Game settings, or a rule set without Cavalry, now moves Cavalry only to Open when it moves the format to 7v7 (F071-1).
+
+**Under the hood**
+- Screen only: no rule, unit or bot changed. Squads kept before this build count as Open's.
+- New test: `test_squadmemory.js`.
 
 ## v4.13.01 · Build 58 — Brief 071 · Small UI batch (2026-12-27)
 
