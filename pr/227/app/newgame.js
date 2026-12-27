@@ -94,6 +94,14 @@
     return d;
   }
   const saveSetup = () => Store.local("setup", App.setup);
+  /** Brief 071: a squad set for the bot (Mirror, Pick) lasts only as long as the format and squad rule it was made for.
+      Every change to the set-up runs inside this: if either value is different afterwards, however it came to change,
+      both sides' set squads go. The value already chosen, tapped again, changes nothing. */
+  function changeSetup(change) {
+    const key = () => (App.setup ? App.setup.format + "|" + (App.setup.squad || "open") : null), was = key();
+    change();
+    if (key() !== was) App.botPicks = {};
+  }
 
   /** The settings line's items: [key, text, value]. The value decides "different from your last game". */
   function settingsItems(s0) {
@@ -166,7 +174,7 @@
   function onSetupInput(e) {
     const t = e.target, s = App.setup, k = t.dataset.setup;
     if (!k) return;
-    if (k === "rs") { s.rulesetId = t.value; if (!Squad.hasMounted(App.rulesets[rsIdOf(s)]) && formatOf(s.format).soon) s.format = "std7"; saveSetup(); renderSettings(); return; }
+    if (k === "rs") { changeSetup(() => { s.rulesetId = t.value; if (!Squad.hasMounted(App.rulesets[rsIdOf(s)]) && formatOf(s.format).soon) s.format = "std7"; }); saveSetup(); renderSettings(); return; }
     else if (k.startsWith("name-")) s.players[k.slice(5)].name = t.value;
     else if (k.startsWith("brain-")) { s.players[k.slice(6)].brainId = t.value; saveSetup(); renderSettings(); return; }
     saveSetup();
@@ -177,8 +185,8 @@
     if (name === "animspeed") { Store.local("animSpeed", FXD.speedOf(val)); renderPrefs(); return; }   // Brief 039 §11.5: this phone only
     if (name === "hexsize") { Store.local("hexSize", val === "on"); renderPrefs(); return; }   // Brief 042: this phone only
     if (name === "first") s.first = val;
-    else if (name === "squad") s.squad = val;
-    else if (name === "format") { s.format = val; if (s.squad === "cavalry" && !Squad.cavalryFormat(formatOf(val).size)) s.squad = "open"; }   // Brief 042: on New game now
+    else if (name === "squad") changeSetup(() => { s.squad = val; });
+    else if (name === "format") changeSetup(() => { s.format = val; if (s.squad === "cavalry" && !Squad.cavalryFormat(formatOf(val).size)) s.squad = "open"; });   // Brief 042: on New game now
     else if (name.startsWith("player-")) {
       const t = name.slice(7), p = s.players[t];
       if (p.type !== val) { p.type = val; if (App.botPicks) delete App.botPicks[t]; }
@@ -300,6 +308,6 @@
   }
 
   Object.assign(GGApp, { liveSummary, buildNote, renderHome, rsIdOf, brainIdOf, sizeLabel, SETTINGS_DEFAULTS, defaultSetup,
-    loadSetup, saveSetup, settingsItems, rememberGame, renderSetup, onSetupInput, onSeg, swapEnds, setupNext,
+    loadSetup, saveSetup, changeSetup, settingsItems, rememberGame, renderSetup, onSetupInput, onSeg, swapEnds, setupNext,
     renderSettings, renderPrefs, renderPersona, onPersonaInput, stepPersona });
 })();
