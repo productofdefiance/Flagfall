@@ -158,11 +158,160 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
   - `brain.js` (*all*, the Opponent tab has no rule set of its own): "Trample worth", "Pursuit worth", "Pursuit set-up" say what v3.18 changes; "Quick Draw worth" is new.
   - `primer/lessons.js` (*all*): the Brace lesson, "every hit on it loses 2".
   - Searched and left: Parry's "first melee attacker" and "% of the attacker's Strength", Armor's "every hit", "Every hit and pull does at least this": all still true.
-- **Checks run and results (paste regression hashes):** *(GitHub's run pending)* In the session: Brains 5 to 16 at 7v7 and Brain 17 at 13v13 on v3.17, and Brain 17 at 9v9 on v3.11 and v3.13 to v3.17, one game each: the same actions and log on the previous board and this one.
-- **Baseline table (rule changes only):** *(waits for the release run)*
-- **Bot minimum (met / not met, with numbers):** *(waits for `quickdraw-weight`)*
+- **Checks run and results (paste regression hashes):** GitHub: every pull request check is green and all 107 checks of the lab run passed, `board_check.js` included. Replay hashes: all 119 lines, match3 to v3.17, are the same on the previous board and this one.
+  <details><summary>Hashes (previous board = this board)</summary>
+
+  ```
+  match3               37397ef2bd3ed86b
+  v1                   7b25bca651c0cb31
+  v2                   ddbe5fc437ff4e9d
+  v3                   26371927b53d4413
+  v3.1                 c71e4cd12fc984b0
+  v3.2                 f62a061d2c147d83
+  v3.3                 e6151bf463d6c9f8
+  v3.4                 ee6ce003ac760250
+  v3.5                 fca989aecfaf21c9
+  v3.6                 a6bf327b54f7d5a1
+  v3.7                 dd3c27d9dc9aafbb
+  v3.8                 022a298c49a02540
+  v3.9                 b3c2d4464b363ba0
+  v3.10                0ceb5d4324aabdfe
+  v3.11                e15d49b1439a108e
+  v3.12                0c2793601138bf16
+  v3.13                d6e351a7748d27b2
+  v3.14                70a4a651884bb9c5
+  v3.15                9bf0bb194c5fc2a7
+  v3.16                7aa923882ec72cad
+  v3.17                bcb2fe72e8917d47
+  v3.11 9v9 brain11    85ad3d7e7ec1c2ae
+  v3.11 13v13 brain11  dc21fd7ecece7997
+  v3.12 9v9 brain11    f0cdbe07971aba2b
+  v3.12 13v13 brain11  2b6e2cb3ce54e601
+  v3.13 9v9 brain11    96b76104e3d3bc02
+  v3.13 13v13 brain11  e5c661145c5feb62
+  v3.14 9v9 brain11    79112d2829f23a0f
+  v3.14 13v13 brain11  8f85f1fd5da48fb2
+  v3.15 9v9 brain11    d3e4c17f69b1974f
+  v3.15 13v13 brain11  b2dfab7974d30054
+  v3.16 9v9 brain11    3547c4f163c02578
+  v3.16 13v13 brain11  bd5c29ca8d86feac
+  v3.17 9v9 brain11    82aeb52c9e6a63f5
+  v3.17 13v13 brain11  fd768434f6833a23
+  v3.11 9v9 brain12    5901725c37fb9839
+  v3.11 13v13 brain12  f8d014b884a03d21
+  v3.12 9v9 brain12    fddff0fcfaa86be3
+  v3.12 13v13 brain12  c3dc5092257b2135
+  v3.13 9v9 brain12    abff2592cced08b4
+  v3.13 13v13 brain12  840da267a4004391
+  v3.14 9v9 brain12    c147bacda901700f
+  v3.14 13v13 brain12  6a728bed2b2395bf
+  v3.15 9v9 brain12    19a0916a2cbd2a38
+  v3.15 13v13 brain12  077f152904599ab0
+  v3.16 9v9 brain12    e6d5e7d8719c1c4d
+  v3.16 13v13 brain12  9522825f731b5f9e
+  v3.17 9v9 brain12    ff441022a916e6ab
+  v3.17 13v13 brain12  3c7a2fbc34b56684
+  v3.11 9v9 brain13    5901725c37fb9839
+  v3.11 13v13 brain13  f8d014b884a03d21
+  v3.12 9v9 brain13    fddff0fcfaa86be3
+  v3.12 13v13 brain13  c54cf9489b1571bc
+  v3.13 9v9 brain13    abff2592cced08b4
+  v3.13 13v13 brain13  840da267a4004391
+  v3.14 9v9 brain13    c147bacda901700f
+  v3.14 13v13 brain13  6a728bed2b2395bf
+  v3.15 9v9 brain13    19a0916a2cbd2a38
+  v3.15 13v13 brain13  077f152904599ab0
+  v3.16 9v9 brain13    e6d5e7d8719c1c4d
+  v3.16 13v13 brain13  9522825f731b5f9e
+  v3.17 9v9 brain13    6104ebb6ad0988da
+  v3.17 13v13 brain13  3c7a2fbc34b56684
+  v3.11 9v9 brain14    5901725c37fb9839
+  v3.11 13v13 brain14  f8d014b884a03d21
+  v3.12 9v9 brain14    fddff0fcfaa86be3
+  v3.12 13v13 brain14  c54cf9489b1571bc
+  v3.13 9v9 brain14    abff2592cced08b4
+  v3.13 13v13 brain14  840da267a4004391
+  v3.14 9v9 brain14    90b91171d48a31d7
+  v3.14 13v13 brain14  bad1efd8cfb8ec39
+  v3.15 9v9 brain14    b3202fd54a24b18d
+  v3.15 13v13 brain14  b10031ce514b0466
+  v3.16 9v9 brain14    acc3fa69ad8ce47b
+  v3.16 13v13 brain14  18f5c0ffcc8b2a73
+  v3.17 9v9 brain14    34770b95f83352bb
+  v3.17 13v13 brain14  7e6e962364a49eb3
+  v3.11 9v9 brain15    c95135f90335840a
+  v3.11 13v13 brain15  392a6bfad231e578
+  v3.12 9v9 brain15    1ee8d82305ff05de
+  v3.12 13v13 brain15  8868b5f498d1bf95
+  v3.13 9v9 brain15    405979bdff382c13
+  v3.13 13v13 brain15  9432bb0ceeed0355
+  v3.14 9v9 brain15    ab8c6f160575200b
+  v3.14 13v13 brain15  6b53c937977f17f5
+  v3.15 9v9 brain15    252d92164533d5da
+  v3.15 13v13 brain15  202e08a266e37150
+  v3.16 9v9 brain15    96a67785cd4bc55c
+  v3.16 13v13 brain15  c8f7a368a66f9056
+  v3.17 9v9 brain15    a7497f34a9406115
+  v3.17 13v13 brain15  71dcba0feecf44f3
+  v3.11 9v9 brain16    c95135f90335840a
+  v3.11 13v13 brain16  392a6bfad231e578
+  v3.12 9v9 brain16    1ee8d82305ff05de
+  v3.12 13v13 brain16  8868b5f498d1bf95
+  v3.13 9v9 brain16    405979bdff382c13
+  v3.13 13v13 brain16  9432bb0ceeed0355
+  v3.14 9v9 brain16    3d869f74181d83f1
+  v3.14 13v13 brain16  d908c26f416fc649
+  v3.15 9v9 brain16    708d194a7a854b74
+  v3.15 13v13 brain16  ab8b53e96bbf5ed0
+  v3.16 9v9 brain16    cd8c09da8ca5c85d
+  v3.16 13v13 brain16  88dd14b5d6f9eea0
+  v3.17 9v9 brain16    1cc2b468d304f476
+  v3.17 13v13 brain16  f0ae254ebf3deacd
+  v3.11 9v9 brain17    c95135f90335840a
+  v3.11 13v13 brain17  392a6bfad231e578
+  v3.12 9v9 brain17    1ee8d82305ff05de
+  v3.12 13v13 brain17  8868b5f498d1bf95
+  v3.13 9v9 brain17    405979bdff382c13
+  v3.13 13v13 brain17  9432bb0ceeed0355
+  v3.14 9v9 brain17    3d869f74181d83f1
+  v3.14 13v13 brain17  d908c26f416fc649
+  v3.15 9v9 brain17    e320b1a455313aa2
+  v3.15 13v13 brain17  95d00b7239271ef9
+  v3.16 9v9 brain17    5667e1173a978c3d
+  v3.16 13v13 brain17  e3d710200d3e9acd
+  v3.17 9v9 brain17    75ea4ca41160bbf0
+  v3.17 13v13 brain17  1fe84f8650f3767e
+  ```
+  </details>
+
+  In the session: Brains 5 to 16 at 7v7 and Brain 17 at 13v13 on v3.17, and Brain 17 at 9v9 on v3.11 and v3.13 to v3.17, one game each: the same actions and log on the previous board and this one.
+- **Baseline table (rule changes only):** release runs, Brain 17 mirrors, 1,000 games a format, v3.17 (v4.13.00's base) → v3.18, with `quickDrawBrace` at the provisional 1.5 (F069-2). The two runs may deal different games.
+
+  | | 5v5 | 7v7 | 9v9 | 13v13 |
+  |---|---|---|---|---|
+  | Holder KO | 88.5% → 84.7% | 87.4% → 87.0% | 90.4% → 90.7% | 92.8% → 94.5% |
+  | Pull KO | 0.1% → 0.0% | 0.3% → 0.0% | 0.0% → 0.1% | 0.4% → 0.3% |
+  | TKO | 3.1% → 2.6% | 2.9% → 3.7% | 2.7% → 1.6% | 1.5% → 1.0% |
+  | Tiebreak wins | 4.3% → 7.6% | 6.9% → 5.9% | 5.4% → 5.8% | 4.7% → 3.1% |
+  | Draws | 4.0% → 5.1% | 2.5% → 3.4% | 1.5% → 1.8% | 0.6% → 1.1% |
+  | Ended on turn limit | 8.3% → 12.7% | 9.4% → 9.3% | 6.9% → 7.6% | 5.3% → 4.2% |
+  | Games with a pull | 0.2% → 0.0% | 0.5% → 0.0% | 0.0% → 0.1% | 0.6% → 0.4% |
+  | First mover, of decisive games | 31.3% → 38.5% | 47.5% → 49.4% | 35.9% → 34.5% | 47.6% → 51.2% |
+
+  **5v5 is the one to watch:** 4.4 points more games end on the turn limit, about 3 standard errors, though not on the same deals. `brace-benefits-read` settles it on the same deals. The other formats moved less than the noise.
+- **Bot minimum (met / not met, with numbers):** **not met yet: no value passes the brief's rule (F069-2).** `quickdraw-weight`, 4,800 games, share of KO/TKO wins against `quickDrawBrace` 0 (in brackets, standard errors from 50%), and how often a Light Ranged ends its turn braced:
+
+  | Value | 5v5 | 7v7 | 9v9 | 13v13 | Pooled | Pooled without 5v5 | Braced, all four |
+  |---|---|---|---|---|---|---|---|
+  | 1 | **42.9% (−2.7)** | 50.1% | 50.9% | 49.6% | 48.4% (−1.2) | 50.2% | 6.2% |
+  | 1.5 | **42.2% (−3.0)** | 50.7% | 46.8% (−1.2) | 49.3% | **47.2% (−2.1)** | 48.9% (−0.7) | 12.6% |
+  | 3 | **18.7% (−12.1)** | **32.4% (−6.7)** | **39.8% (−3.9)** | **43.7% (−2.5)** | **33.8% (−12.6)** | 38.8% | 45.6% |
+
+  - 5v5 fails at every value; that is what sinks 1 and 1.5. The untaught bot (0) braces a Light Ranged on 0.3% of its turns.
+  - At 1, the 6.2% is mostly 5v5 (16.4%); the other three formats sit at 3.6%, under the 5% bar.
+  - At 1.5, a braced Light Ranged was hit from next to it 144 times, from 2 or 3 hexes 93 times and from further 20 times in 1,600 games, and Quick Draw fired 51 times. It never removed an attacker.
 - **Primer (lessons added or changed, or none):** one line, the Brace lesson. Every lesson can be finished on v3.18 (`test_primer.js`, 612 checks).
 - **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** `cav.pursuitBrace` does nothing on v3.18: it multiplies Pursuit's damage, which is 0. `cav.trampleBrace` still counts only melee enemies in reach, though a shot from next to the rider now sets Trample off too. Neither was tuned: brief 067's job.
-- **Known gaps:** Trample and Pursuit fire too rarely in bot games to be read (4 and 0 in 230 games), so nothing here says they are balanced.
-- **Flags closed / opened:** F069-1 opened (`flags/069.md`).
+- **Known gaps:** `brace-benefits-read` waits for the bot's value (F069-2). Trample and Pursuit fire too rarely in bot games to be read (4 and 0 in 230 games), so nothing here says they are balanced.
+- **Flags closed / opened:** F069-1 and F069-2 opened (`flags/069.md`).
 - **Pull request:** https://github.com/productofdefiance/Flagfall/pull/227 (branch `claude/youthful-keller-sj0xv7`).
