@@ -1,18 +1,17 @@
-STATUS · updated 27 Dec 2026, 9:56 am ET
+STATUS · updated 27 Dec 2026, 2:18 pm ET
 
-NEEDS YOU · 3
-  1. Review 071-2 Squad memory · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/230/
-  2. F069-2 · 27 Dec · No quickDrawBrace passes the brief's rule. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D2
-  3. F069-1 · 27 Dec · On a phone, Trample's number is hidden until the sheet is… · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D1
+NEEDS YOU · 2
+  1. F069-2 · 27 Dec · No quickDrawBrace passes the brief's rule. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D2
+  2. F069-1 · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D1
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.13.01 · Build 58 · Rules v3.17 · Brain 17
-  Building: 069 → YY · would be v4.14.00 if merged next; 071-2 → ZZ · would be v4.13.02 if merged next
+  On main: v4.13.02 · Build 59 · Rules v3.17 · Brain 17
+  Building: 069 → YY · would be v4.14.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (27 Dec, 4:39 am ET)
-  Queue: clear
+  Queue: 4 jobs waiting, oldest 0 min · lab using 1 of 20
   same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
   study v4.12.00+pr223 · 28 matchups, 8,032 games · 26 Dec
@@ -29,25 +28,24 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.13.00: stalls 4.5% In zone · fairness 51.0% In zone · bot speed 6.5 s Under
 
 FLAGS (open, newest first)
-  ! F069-2 · ASK · 27 Dec · No quickDrawBrace passes the brief's rule…
-  ! F069-1 · ASK · 27 Dec · On a phone, Trample's number is hidden until…
-    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its…
-    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades…
-    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter…
+  ! F069-2 · ASK · 27 Dec · No quickDrawBrace passes the brief's rule. Against 0, KO/TKO share: value 1 wins 42.9% at…
+  ! F069-1 · ASK · 27 Dec · On a phone, Trample's number is hidden until the sheet is pulled up. Parry and Quick Draw…
+    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
+    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
+    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…
 
 BUILDS
   Building
     069 Brace benefits · PR #227 · Draft · checks pass · not reviewed
-    071-2 Squad memory · PR #230 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
     067 Brain 18 ← 069
     072 Set up and levy ← 067
   Merged (last 3)
+    071-2 Squad memory · v4.13.02 · 27 Dec
     071 Small ui batch · v4.13.01 · 27 Dec
     068 Heavy skewer · v4.13.00 · 26 Dec
-    065-3 Trades · 26 Dec
 
 CHATS
   Open
