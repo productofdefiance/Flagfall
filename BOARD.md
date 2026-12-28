@@ -1,4 +1,4 @@
-STATUS · updated 28 Dec 2026, 7:53 am ET
+STATUS · updated 28 Dec 2026, 8:15 am ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -6,11 +6,11 @@ NEEDS YOU · 0
 
 VERSION
   On main: v4.14.00 · Build 60 · Rules v3.18 · Brain 17
-  Building: none
+  Building: 067 → YY · would be v4.15.00 if merged next
 
 RESULTS (last 24 hours)
   Nightly checks: pass (28 Dec, 2:06 am ET)
-  Queue: 4 jobs waiting, oldest 1 min
+  Queue: 22 jobs waiting, oldest 23 min · lab using 15 of 20
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
   same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
@@ -30,9 +30,9 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    none
+    067 Brain 18 · PR #234 · Draft · checks running · not reviewed
   Ready to start
-    067 Brain 18
+    none
   Waiting
     072 Set up and levy ← 067
   Merged (last 3)
