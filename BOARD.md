@@ -1,4 +1,4 @@
-STATUS · updated 27 Dec 2026, 9:09 pm ET
+STATUS · updated 27 Dec 2026, 10:16 pm ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (27 Dec, 4:39 am ET)
-  Queue: 46 jobs waiting, oldest 6 min
+  Queue: 3 jobs waiting, oldest 67 min · lab using 17 of 20
   same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
@@ -28,7 +28,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    069 Brace benefits · PR #227 · Draft · checks running · not reviewed
+    069 Brace benefits · PR #227 · Draft · checks pass · not reviewed
   Ready to start
     none
   Waiting
