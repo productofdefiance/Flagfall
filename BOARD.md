@@ -1,7 +1,8 @@
-STATUS · updated 27 Dec 2026, 11:32 pm ET
+STATUS · updated 28 Dec 2026, 12:12 am ET
 
-NEEDS YOU · 1
-  1. F069-3 · 28 Dec · In all-Light-Ranged mirrors at 7v7, moving first is now a heavy disadvantage. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D3
+NEEDS YOU · 2
+  1. Review 069 Brace benefits · Your move: play it, then type “review” in a design chat. · https://productofdefiance.github.io/Flagfall/pr/227/
+  2. F069-3 · 28 Dec · In all-Light-Ranged mirrors at 7v7, moving first is now a heavy disadvantage. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D3
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (27 Dec, 4:39 am ET)
-  Queue: 4 jobs waiting, oldest 1 min
+  Queue: clear
   same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
@@ -29,7 +30,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    069 Brace benefits · PR #227 · Draft · checks running · not reviewed
+    069 Brace benefits · PR #227 · Ready · checks pass · not reviewed
   Ready to start
     none
   Waiting
