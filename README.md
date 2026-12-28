@@ -63,9 +63,11 @@ node tests/test_v36.js
 node tests/test_v37.js
 node tests/test_v313.js
 node tests/test_v317.js
+node tests/test_v318.js
 node tests/test_current.js
 node tests/test_fields.js
 node tests/test_route.js
+node tests/test_riderange.js
 node tests/test_v310.js
 node tests/test_stamina.js
 node tests/test_reasons.js
@@ -152,11 +154,15 @@ For a build that must not change play at all, `node tests/regress_engine.js <boa
 
 `test_v317.js` checks rule set v3.17 (Brief 068, Game Laws 6.17): Skewer at 1.5 times a normal hit on the enemy next to it and a normal hit on the one behind, each position on v3.16 too with its old number (Armor, Brace, Dodge and Support count first, a unit on a flag is never hit, only the first enemy reacts and only if it survives, Skewer never takes the hex), the ability line, the special sheet, and Brain 17 reading the multiplier.
 
+`test_v318.js` checks rule set v3.18 (Brief 069, Game Laws 3.14, 3.8, 5.2, 6.4, 6.11, 6.12): Hunker Down (4 less from each hit on a braced Heavy Ranged, no Mark), Quick Draw (a braced Light Ranged shoots back at the first hit from 2 or 3 hexes), Trample from the HP left (any attack from next to it) and Pursuit without damage, each position on v3.17 too with its old result; the fort, only the aimed unit reacting, Evade, Breakaway, the ends of a match and the Stamina floor; the sheet's numbers against what the engine deals over every dice result; Brain 17's `quickDrawBrace`; and the lab's `braces_by_unit` measure.
+
 `test_brain13.js` checks Brain 13 (Brief 049): Brain 12 plus Brain 9's victory values, an empty per-format block and two holder settings (`model.fortPull`, `model.loneHold`); with the victory values and both settings off it plays Brain 12 game for game; Game 4's position (13v13, turn 13: Brain 12 walks its lone holder off its flag, Brain 13 doesn't); the settings staying silent where they shouldn't fire; the fort flag and the victory term together near the limit. The lab's `open_flag` measure counts side-turns ending with a side's flag empty while an enemy could pull it next turn, and how often it then fell.
 
 `test_current.js` is the tripwire (Brief 058): the one test that names the current default opponent and the newest preset. Every other test checks a brain or a rule set by its id and never which one is current, so a build that changes the default or adds a rule set updates only this file among the old tests, and says so in its Report.
 
 `test_random_play.js` plays games of random legal actions on the newest preset in all four formats (Brief 049): deployed as the board does, then each step a random kind and a random action of that kind from `E.options`, dice from `tests/rng.js`. It fails on a crash, an impossible state, a listed action the engine refuses (unless its kind is on the test's allow-list, each with an `ASK` row) or a game with no result. `node tests/test_random_play.js 25` plays 25 games a format.
+
+`test_riderange.js` checks the range shown for a warm enemy rider (Brief 069): next turn's Stamina, a move first where it helps, and that every Charge or Breakaway the engine allows next turn, on 224 seeded random positions, is inside it.
 
 `test_route.js` checks routes (Brief 017, Game Laws 2.11, rule set v3.9): each set-up in the brief and its mirror, that older rule sets still jump, that the move hexes offered don't change, the board's preview functions, and that `route()` names exactly where a move ends and what it meets on 1,000 random legal moves.
 

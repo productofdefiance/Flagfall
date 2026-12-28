@@ -184,7 +184,7 @@
     const evIcon = { mark: ic("mark", 14), spear: ic("setspear", 14) };
     let row = "";
     if (rt) {
-      const chips = rt.events.map((e) => e.type === "spear" ? `<span class="rchip hurt">${evIcon.spear}${fmt(e.amount)}</span>` : e.type === "mark" ? `<span class="rchip">${evIcon.mark}</span>` : `<span class="rchip">+${fmt(e.amount)}</span>`);
+      const chips = rt.events.map((e) => e.type === "spear" ? `<span class="rchip hurt">${evIcon.spear}${fmt(e.amount)}</span>` : e.type === "mark" ? `<span class="rchip">${evIcon.mark}</span>` : e.type === "pursuit" && !(e.amount > 0) ? pursuedChip(st, "rchip") : `<span class="rchip">+${fmt(e.amount)}</span>`);
       if (o && o.evading) chips.unshift(evChip(Object.values(o.moves).reduce((m, x) => Math.max(m, x.steps), 0)));
       row = `<span class="rfrom">${sel.hex}</span>${ic("arrow", 13)}<span class="rto">${ui.ghost}</span><span class="rchips">${chips.join("")}</span>`;
     } else if (o && o.evading) {
@@ -205,6 +205,10 @@
       </div>
       <button type="button" class="ub-info" data-act="info" aria-label="Unit information">${ic("info", 24)}</button>`;
   }
+
+  /** Brief 069 (v3.18): Pursuit on a previewed move deals no damage, so its chip shows the Stamina it takes, in the unit
+      card's own words ("Pursued −1"). */
+  const pursuedChip = (st, cls) => { const n = fmt(st.rs.game.pursuitStamina || 0); return `<span class="${cls} hurt" role="img" aria-label="Pursued: ${n} Stamina down next turn">Pursued −${n}</span>`; };
 
   /** The phone's unit bar (Brief 025 §3, §5, §7): 63 px in every play state. Row 1: token, full name, (i), then the
       route's chips (or a note) right-aligned toward the HP bar's end; hex and moves (or the previewed route) on the right.
@@ -234,7 +238,7 @@
     const evHexes = () => Object.values(o.moves).reduce((m, x) => Math.max(m, x.steps), 0);
     const chips = [];
     if (o && o.evading) chips.push(evChip(evHexes()));
-    if (rt) for (const e of rt.events) chips.push(e.type === "pursuit" ? `<span class="uchip hurt">Pursued −${fmt(e.amount)}</span>` : e.type === "spear" ? `<span class="uchip hurt">${ic("setspear", 12, "#fff", "", 2.4)}${fmt(e.amount)}</span>` : e.type === "mark" ? `<span class="uchip">${ic("mark", 12, "#fff", "", 2.4)}</span>` : `<span class="uchip">+${fmt(e.amount)}</span>`);
+    if (rt) for (const e of rt.events) chips.push(e.type === "pursuit" && !(e.amount > 0) ? pursuedChip(st, "uchip") : e.type === "pursuit" ? `<span class="uchip hurt">Pursued −${fmt(e.amount)}</span>` : e.type === "spear" ? `<span class="uchip hurt">${ic("setspear", 12, "#fff", "", 2.4)}${fmt(e.amount)}</span>` : e.type === "mark" ? `<span class="uchip">${ic("mark", 12, "#fff", "", 2.4)}</span>` : `<span class="uchip">+${fmt(e.amount)}</span>`);
     let note = "";
     if (warm && !rt) note = "Fires next turn · no attack or brace";
     else if (!rt && o && !o.evading && !sel.done && !Object.keys(o.moves).length) note = "No movement available this turn";

@@ -15,7 +15,7 @@ function effect(m, i) {
   const loss = (t) => Math.max(0, sideTotal(st, t) - sideTotal(after, t));
   const removed = st.units.filter((u) => u.hp > 0 && E.unitByUid(after, u.uid).hp <= 0).map((u) => u.uid);
   const reactions = [], add = (x) => { if (x && x.by && x.amount) reactions.push({ card: E.unitByUid(st, x.by).card, unit: x.by, amount: x.amount, removed: x.removed ? [x.uid || a.uid] : [] }); };
-  if (ev) { add(ev.parry); add(ev.trample); for (const x of ev.pursuit || []) add(x); for (const x of ev.spear || []) add({ by: x.by.uid, amount: x.amount, removed: x.removed, uid: x.uid }); }
+  if (ev) { add(ev.parry); add(ev.quickDraw); add(ev.trample); for (const x of ev.pursuit || []) add(x); for (const x of ev.spear || []) add({ by: x.by.uid, amount: x.amount, removed: x.removed, uid: x.uid }); }
   return { by: a.uid || null, side, damage: loss(foe), took: loss(side), reactions, removed };
 }
 /** One action in a few words. */

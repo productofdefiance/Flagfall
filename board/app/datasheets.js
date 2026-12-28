@@ -35,9 +35,14 @@
     ["riderUC", "Rider unit cap (UC)", "Brief 055: what a mounted unit counts towards the unit cap, in place of its card's count."],
     ["chargeRideCost", "Charge: Stamina per hex ridden", "Brief 055: times the card's hex cost; Command is spent the same."],
     ["chargeMaxHexes", "Charge: most hexes ridden", "Hexes a Charge may ride in its straight line."],
-    ["chargeCountHexes", "Charge: hexes the bonus counts", "Brief 055: the per-hex bonus counts at most this many of the hexes ridden."]
+    ["chargeCountHexes", "Charge: hexes the bonus counts", "Brief 055: the per-hex bonus counts at most this many of the hexes ridden."],
+    // Brief 069 (v3.18): the brace benefits' numbers, shown only on a rule set with the new ones
+    ["hunkerReduction", "Hunker Down: damage reduction", "v3.18: taken off every hit on a braced Heavy Ranged, in place of the brace damage reduction."],
+    ["quickDrawPct", "Quick Draw (%)", "v3.18: a braced Light Ranged shoots back for this share of its own Strength at the first enemy each turn that hits it from 2 or 3 hexes. 0 = off."],
+    ["trampleHpPct", "Trample (% of HP left)", "v3.18: a braced Heavy Cavalry's Trample deals this share of the HP it has left after the hit, at least half a point. 0 = the older Trample, a share of its Strength."],
+    ["pursuitDamagePct", "Pursuit damage (%)", "Share of the braced Light Cavalry's Strength that Pursuit deals. 0 = no damage, only the Stamina."]
   ];
-  const ONLY_IF_SET = ["staminaAfterBrace", "braceTiredness", "riderUC", "chargeRideCost", "chargeMaxHexes", "chargeCountHexes"];
+  const ONLY_IF_SET = ["staminaAfterBrace", "braceTiredness", "riderUC", "chargeRideCost", "chargeMaxHexes", "chargeCountHexes", "hunkerReduction", "quickDrawPct", "trampleHpPct"];
   const SWITCHES = [
     ["tkoNeedsKeeper", "TKO needs the Flagkeeper to fall", "Off: removing every other unit is enough for a TKO."],
     ["defenderSupport", "Defender Support", "A defender with a friend adjacent takes 1 less (does not stack with Brace). Dropped after match 2."],
@@ -70,6 +75,7 @@
     ["routeRule211", "Routes (2.11)", "v3.9: a move walks the cheapest route to the hex you pick (then one that arrives, then fewer dangers, then toward the centre column, then toward your own flag). It stops where it enters a Mark on the way, and set spear can hit it on the way. Off: the move jumps to the hex."],   // Brief 050: the missing comma here (Brief 049) dropped this row and the next and stopped the Rules sheet drawing
     ["limitFlagOnly", "Turn limit: flag damage only (2.7)", "v3.13: at the turn limit, and in a double knockout, more pull damage wins; level on the flag is a draw. Unit cap lost no longer breaks a tie."],
     ["bankEvade", "Evade waits until the turn ends (6.5)", "v3.14: a pending Evade lasts until its side's turn ends. Other units may act first, and the Evade may be split into several moves. It is lost if the unit it attacked is removed."],
+    ["trampleAnyAdjacent", "Trample answers any attack from next to it", "v3.18: a Ranged unit's shot from an adjacent hex sets Trample off too. Off: only melee attackers do."],
     ["evadeWaitSupport", "A unit waiting on its Evade gives Support", "v3.14: a unit that has attacked and not yet finished its Evade still gives Support. Off: no Support while it waits."],
   ];
   const CARD_FIELDS = [
@@ -122,6 +128,9 @@
   function orderText(rs, k, desc) {
     // Brief 050 (v3.14, bankEvade): the Evade row as the amended 6.5 reads.
     if (k === "evade" && rs.switches && rs.switches.bankEvade) return "After an adjacent attack that leaves the target standing, a unit with Evade may keep moving, each step further from the target, with its remaining movement, Stamina and Command. " + (rs.switches.evadeWaitSupport ? "It still gives Support; no attack, brace, pull or swap after." : "No Support while it waits; no attack, brace, pull or swap after.");
+    // Brief 069 (v3.18): Heavy Ranged has its own number, and no card has Second Wind any more
+    if (k === "braceReduction" && Object.values(rs.cards || {}).some((c) => c.brace === "hunker")) return "Taken off every hit on a braced unit, except a Heavy Ranged (Hunker Down has its own number).";
+    if (k === "braceTiredness" && !Object.values(rs.cards || {}).some((c) => c.brace === "fullStamina")) return "How much Stamina bracing costs next turn.";
     if (!(rs.switches && rs.switches.limitFlagOnly)) return desc;
     if (k === "turnLimit") return "Turns per player. Then more pull damage wins; level on the flag is a draw.";
     if (k === "doubleKoToTiebreak") return "v3.2: if one action finishes both sides, the turn-limit order decides: more pull damage, then a draw (v3.13: unit cap lost no longer counts).";
@@ -134,7 +143,7 @@
     h += `<div class="formrow"><label>Set name<input type="text" data-top="name" value="${esc(rs.name)}" style="width:240px"></label><label>Note<input type="text" data-top="note" value="${esc(rs.note || "")}" style="width:min(520px,80vw)"></label></div>`;
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Number</th><th>Value</th><th>What it does</th></tr></thead><tbody>`;
     // Brief 013: v3.4 on stores "Brace tiredness"; older rule sets keep "Stamina after bracing". Show only the one a set has.
-    for (const [k, label, desc] of GAME_FIELDS.filter(([k]) => !ONLY_IF_SET.includes(k) || rs.game[k] !== undefined)) h += `<tr><td>${label}</td><td><input type="number" min="0" step="${k === "riderUC" || k === "chargeRideCost" ? 0.5 : 1}" data-game="${k}" value="${rs.game[k] === undefined ? "" : rs.game[k]}"></td><td class="desc">${orderText(rs, k, desc)}</td></tr>`;
+    for (const [k, label, desc] of GAME_FIELDS.filter(([k]) => (k === "pursuitDamagePct" ? rs.game.trampleHpPct !== undefined : !ONLY_IF_SET.includes(k) || rs.game[k] !== undefined))) h += `<tr><td>${label}</td><td><input type="number" min="0" step="${k === "riderUC" || k === "chargeRideCost" ? 0.5 : 1}" data-game="${k}" value="${rs.game[k] === undefined ? "" : rs.game[k]}"></td><td class="desc">${orderText(rs, k, desc)}</td></tr>`;
     h += `</tbody></table></div>`;
     h += `<div class="tablewrap"><table class="data"><thead><tr><th>Switch</th><th>On</th><th>What it does</th></tr></thead><tbody>`;
     for (const [k, label, desc] of SWITCHES) h += `<tr><td>${label}</td><td><input type="checkbox" data-switch="${k}" ${rs.switches[k] ? "checked" : ""} aria-label="${label}"></td><td class="desc">${orderText(rs, k, desc)}</td></tr>`;

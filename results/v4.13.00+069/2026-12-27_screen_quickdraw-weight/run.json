@@ -1,0 +1,156 @@
+{
+ "id": "2026-12-27_screen_quickdraw-weight",
+ "kind": "screen",
+ "version": "v4.13.00+069",
+ "build": null,
+ "commit": "afa0b701aef432f764be8fd31ca7afe45cdd1562",
+ "brief": "069",
+ "question": "Brief 069: what should a braced Light Ranged be worth to Brain 17 on v3.18? quickDrawBrace 1, 1.5 and 3 (a) against 0 (b), 200 games a side, four formats, default lineups. Ship the value with the best pooled KO/TKO share if no format is below 50% by 2 SE; if none is above 50%, the largest value not below 50% by 2 SE, pooled or in any format. Pass: at the shipped value a Light Ranged ends at least 5% of its turns braced (braces_by_unit).",
+ "tags": [
+  "brief069",
+  "brain17",
+  "quickDrawBrace",
+  "v3.18",
+  "screen"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-27T10:53:27.000Z",
+ "finished": "2026-12-27T13:16:40.903Z",
+ "games": 4800,
+ "seed_from": "tests/rng.js lab:quickdraw-weight:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "q1-5v5",
+    "a": "brain17:quickDrawBrace=1",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "quickdraw-5v5"
+   },
+   {
+    "name": "q1-7v7",
+    "a": "brain17:quickDrawBrace=1",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "quickdraw-7v7"
+   },
+   {
+    "name": "q1-9v9",
+    "a": "brain17:quickDrawBrace=1",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "quickdraw-9v9"
+   },
+   {
+    "name": "q1-13v13",
+    "a": "brain17:quickDrawBrace=1",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "quickdraw-13v13"
+   },
+   {
+    "name": "q15-5v5",
+    "a": "brain17:quickDrawBrace=1.5",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "quickdraw-5v5"
+   },
+   {
+    "name": "q15-7v7",
+    "a": "brain17:quickDrawBrace=1.5",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "quickdraw-7v7"
+   },
+   {
+    "name": "q15-9v9",
+    "a": "brain17:quickDrawBrace=1.5",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "quickdraw-9v9"
+   },
+   {
+    "name": "q15-13v13",
+    "a": "brain17:quickDrawBrace=1.5",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "quickdraw-13v13"
+   },
+   {
+    "name": "q3-5v5",
+    "a": "brain17:quickDrawBrace=3",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "quickdraw-5v5"
+   },
+   {
+    "name": "q3-7v7",
+    "a": "brain17:quickDrawBrace=3",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "quickdraw-7v7"
+   },
+   {
+    "name": "q3-9v9",
+    "a": "brain17:quickDrawBrace=3",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "quickdraw-9v9"
+   },
+   {
+    "name": "q3-13v13",
+    "a": "brain17:quickDrawBrace=3",
+    "b": "brain17:quickDrawBrace=0",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "quickdraw-13v13"
+   }
+  ],
+  "measures": [
+   "braces_by_unit",
+   "play"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 21.3% (q3-5v5) to 51.2% (q1-7v7)."
+}

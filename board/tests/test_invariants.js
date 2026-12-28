@@ -111,7 +111,7 @@ if (Object.values(rs.cards).some((c) => c.mounted)) {
       }
       // No unit Pursued twice in one turn (count the log's Pursuit lines per turn, side and unit).
       const seen = {};
-      for (const x of st.log) for (const m of x.text.matchAll(/\) pursues (\S+) for/g)) { const key = `${x.turn}|${x.team}|${m[1]}`; seen[key] = (seen[key] || 0) + 1; if (seen[key] > 1) bad(tag, `${m[1]} Pursued twice on turn ${x.turn}`); }
+      for (const x of st.log) for (const m of x.text.matchAll(/\) pursues (\S+) (?:for|\()/g)) { const key = `${x.turn}|${x.team}|${m[1]}`; seen[key] = (seen[key] || 0) + 1; if (seen[key] > 1) bad(tag, `${m[1]} Pursued twice on turn ${x.turn}`); }
       if (!st.result) bad(tag, "no result");
       cav[size]++;
     }

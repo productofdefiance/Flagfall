@@ -1,0 +1,60 @@
+# quickdraw-weight
+
+**Question:** Brief 069: what should a braced Light Ranged be worth to Brain 17 on v3.18? quickDrawBrace 1, 1.5 and 3 (a) against 0 (b), 200 games a side, four formats, default lineups. Ship the value with the best pooled KO/TKO share if no format is below 50% by 2 SE; if none is above 50%, the largest value not below 50% by 2 SE, pooled or in any format. Pass: at the shipped value a Light Ranged ends at least 5% of its turns braced (braces_by_unit).
+
+**Answer:** 12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 21.3% (q3-5v5) to 51.2% (q1-7v7).
+
+**Key table** (v4.13.00+069, 4800 games; tiebreak wins counted apart from KOs and draws)
+
+| Matchup | Games | A wins (KO/TKO) | B wins (KO/TKO) | A tiebreak | B tiebreak | Draws | Holder KO | Pull KO | TKO | Ended on turn limit | Games with a pull | Avg turn | First mover's share of decisive |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| q1-5v5: brain17:quickDrawBrace=1 v brain17:quickDrawBrace=0, blitz5, mixed | 400 | 157 | 209 | 15 | 7 | 12 | 89.5% | 0.0% | 2.0% | 8.5% | 0.0% | 13.36 | 29.0% |
+| q1-7v7: brain17:quickDrawBrace=1 v brain17:quickDrawBrace=0, std7, mixed | 400 | 181 | 180 | 20 | 11 | 8 | 86.0% | 0.0% | 4.3% | 9.8% | 0.0% | 16.99 | 51.2% |
+| q1-9v9: brain17:quickDrawBrace=1 v brain17:quickDrawBrace=0, s9, default | 400 | 191 | 184 | 9 | 11 | 5 | 91.5% | 0.5% | 1.8% | 6.3% | 1.0% | 17.47 | 35.5% |
+| q1-13v13: brain17:quickDrawBrace=1 v brain17:quickDrawBrace=0, s13, default | 400 | 189 | 192 | 8 | 7 | 4 | 92.0% | 0.5% | 2.8% | 4.8% | 0.5% | 18.3 | 52.2% |
+| q15-5v5: brain17:quickDrawBrace=1.5 v brain17:quickDrawBrace=0, blitz5, mixed | 400 | 154 | 211 | 14 | 8 | 13 | 89.5% | 0.0% | 1.8% | 8.8% | 0.0% | 12.86 | 30.1% |
+| q15-7v7: brain17:quickDrawBrace=1.5 v brain17:quickDrawBrace=0, std7, mixed | 400 | 178 | 173 | 21 | 18 | 10 | 83.8% | 0.0% | 4.0% | 12.3% | 0.0% | 17.38 | 49.3% |
+| q15-9v9: brain17:quickDrawBrace=1.5 v brain17:quickDrawBrace=0, s9, default | 400 | 175 | 199 | 11 | 7 | 8 | 91.5% | 0.3% | 1.8% | 6.5% | 0.8% | 17.54 | 33.7% |
+| q15-13v13: brain17:quickDrawBrace=1.5 v brain17:quickDrawBrace=0, s13, default | 400 | 187 | 192 | 12 | 7 | 2 | 91.8% | 1.0% | 2.0% | 5.3% | 1.0% | 18.34 | 53.8% |
+| q3-5v5: brain17:quickDrawBrace=3 v brain17:quickDrawBrace=0, blitz5, mixed | 400 | 70 | 304 | 12 | 8 | 6 | 90.8% | 0.0% | 2.8% | 6.5% | 0.0% | 12.12 | 46.8% |
+| q3-7v7: brain17:quickDrawBrace=3 v brain17:quickDrawBrace=0, std7, mixed | 400 | 118 | 246 | 13 | 16 | 7 | 87.0% | 0.0% | 4.0% | 9.0% | 0.0% | 16.5 | 47.0% |
+| q3-9v9: brain17:quickDrawBrace=3 v brain17:quickDrawBrace=0, s9, default | 400 | 149 | 225 | 12 | 10 | 4 | 91.3% | 0.0% | 2.3% | 6.5% | 0.0% | 17.02 | 35.8% |
+| q3-13v13: brain17:quickDrawBrace=3 v brain17:quickDrawBrace=0, s13, default | 400 | 170 | 219 | 8 | 2 | 1 | 95.3% | 0.5% | 1.5% | 2.8% | 0.8% | 17.52 | 54.2% |
+
+**Checks:** all 107 passed (`tables/checks.csv`, hashes in `tables/hashes.txt`).
+
+**Stalls** (`tables/stall.csv`):
+- q1-5v5: first attack on turn 1.7 and last damage on turn 13.0 on average (turn-limit games: 1.6 and 20.2). Turn-limit games end with 9.7 side-turns without an attack or pull on average. 44.1% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- q1-7v7: first attack on turn 2.1 and last damage on turn 16.1 on average (turn-limit games: 2.1 and 25.7). Turn-limit games end with 18.9 side-turns without an attack or pull on average. 64.1% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- q1-9v9: first attack on turn 2.4 and last damage on turn 16.2 on average (turn-limit games: 2.3 and 19.8). Turn-limit games end with 40.8 side-turns without an attack or pull on average. 80.0% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- q1-13v13: first attack on turn 2.6 and last damage on turn 17.7 on average (turn-limit games: 2.3 and 37.7). Turn-limit games end with 24.9 side-turns without an attack or pull on average. 57.9% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- q15-5v5: first attack on turn 1.8 and last damage on turn 12.4 on average (turn-limit games: 1.7 and 20.0). Turn-limit games end with 10.1 side-turns without an attack or pull on average. 45.7% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- q15-7v7: first attack on turn 2.1 and last damage on turn 16.3 on average (turn-limit games: 2.1 and 26.4). Turn-limit games end with 17.4 side-turns without an attack or pull on average. 59.2% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- q15-9v9: first attack on turn 2.4 and last damage on turn 16.1 on average (turn-limit games: 2.4 and 17.2). Turn-limit games end with 46.0 side-turns without an attack or pull on average. 84.6% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- q15-13v13: first attack on turn 2.6 and last damage on turn 17.5 on average (turn-limit games: 2.5 and 34.5). Turn-limit games end with 31.3 side-turns without an attack or pull on average. 66.7% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- q3-5v5: first attack on turn 2.5 and last damage on turn 11.7 on average (turn-limit games: 2.5 and 18.6). Turn-limit games end with 13.2 side-turns without an attack or pull on average. 57.7% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- q3-7v7: first attack on turn 2.1 and last damage on turn 15.4 on average (turn-limit games: 2.1 and 22.4). Turn-limit games end with 25.6 side-turns without an attack or pull on average. 80.6% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- q3-9v9: first attack on turn 2.4 and last damage on turn 15.8 on average (turn-limit games: 2.5 and 20.8). Turn-limit games end with 38.8 side-turns without an attack or pull on average. 84.6% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+- q3-13v13: first attack on turn 2.6 and last damage on turn 16.9 on average (turn-limit games: 2.4 and 26.6). Turn-limit games end with 47.0 side-turns without an attack or pull on average. 81.8% of turn-limit games took their last damage 5 or more side-turns before the end (a starting cut for the stall study, not a definition of a stall).
+
+**Holder sorties** (the holder leaves its own flag: join = B4, threatened = an enemy could pull the empty flag next turn, free = none could; hit / fell = the flag lost HP / fell before a unit stood on it again):
+- q1-5v5: A (brain17:quickDrawBrace=1): join 141 (hit 0, fell 0), threatened 4 (hit 0, fell 0), free 97 (hit 0, fell 0). B (brain17:quickDrawBrace=0): join 204 (hit 0, fell 0), threatened 2 (hit 0, fell 0), free 99 (hit 0, fell 0).
+- q1-7v7: A (brain17:quickDrawBrace=1): join 192 (hit 0, fell 0), threatened 1 (hit 0, fell 0), free 134 (hit 0, fell 0). B (brain17:quickDrawBrace=0): join 187 (hit 0, fell 0), threatened 2 (hit 0, fell 0), free 144 (hit 0, fell 0).
+- q1-9v9: A (brain17:quickDrawBrace=1): join 168 (hit 0, fell 0), threatened 1 (hit 0, fell 0), free 71 (hit 1, fell 0). B (brain17:quickDrawBrace=0): join 151 (hit 0, fell 0), threatened 4 (hit 1, fell 0), free 81 (hit 2, fell 2).
+- q1-13v13: A (brain17:quickDrawBrace=1): join 145 (hit 0, fell 0), threatened 4 (hit 0, fell 0), free 147 (hit 2, fell 2). B (brain17:quickDrawBrace=0): join 137 (hit 0, fell 0), threatened 7 (hit 0, fell 0), free 133 (hit 0, fell 0).
+- q15-5v5: A (brain17:quickDrawBrace=1.5): join 143 (hit 0, fell 0), threatened 4 (hit 0, fell 0), free 100 (hit 0, fell 0). B (brain17:quickDrawBrace=0): join 209 (hit 0, fell 0), threatened 0 (hit 0, fell 0), free 88 (hit 0, fell 0).
+- q15-7v7: A (brain17:quickDrawBrace=1.5): join 186 (hit 0, fell 0), threatened 2 (hit 0, fell 0), free 139 (hit 0, fell 0). B (brain17:quickDrawBrace=0): join 180 (hit 0, fell 0), threatened 2 (hit 0, fell 0), free 153 (hit 0, fell 0).
+- q15-9v9: A (brain17:quickDrawBrace=1.5): join 157 (hit 0, fell 0), threatened 1 (hit 0, fell 0), free 81 (hit 1, fell 0). B (brain17:quickDrawBrace=0): join 161 (hit 0, fell 0), threatened 2 (hit 1, fell 0), free 80 (hit 1, fell 1).
+- q15-13v13: A (brain17:quickDrawBrace=1.5): join 145 (hit 0, fell 0), threatened 3 (hit 0, fell 0), free 167 (hit 4, fell 4). B (brain17:quickDrawBrace=0): join 144 (hit 0, fell 0), threatened 6 (hit 0, fell 0), free 133 (hit 0, fell 0).
+- q3-5v5: A (brain17:quickDrawBrace=3): join 81 (hit 0, fell 0), threatened 5 (hit 0, fell 0), free 163 (hit 0, fell 0). B (brain17:quickDrawBrace=0): join 301 (hit 0, fell 0), threatened 2 (hit 0, fell 0), free 50 (hit 0, fell 0).
+- q3-7v7: A (brain17:quickDrawBrace=3): join 137 (hit 0, fell 0), threatened 5 (hit 0, fell 0), free 150 (hit 0, fell 0). B (brain17:quickDrawBrace=0): join 235 (hit 0, fell 0), threatened 1 (hit 0, fell 0), free 103 (hit 0, fell 0).
+- q3-9v9: A (brain17:quickDrawBrace=3): join 134 (hit 0, fell 0), threatened 3 (hit 0, fell 0), free 85 (hit 0, fell 0). B (brain17:quickDrawBrace=0): join 188 (hit 0, fell 0), threatened 5 (hit 0, fell 0), free 66 (hit 0, fell 0).
+- q3-13v13: A (brain17:quickDrawBrace=3): join 125 (hit 0, fell 0), threatened 0 (hit 0, fell 0), free 159 (hit 2, fell 2). B (brain17:quickDrawBrace=0): join 154 (hit 0, fell 0), threatened 1 (hit 0, fell 0), free 141 (hit 1, fell 0).
+
+**Likely or proven:** q1-5v5: a real difference at this sample, -2.2 standard errors from even. q1-7v7: within noise (0.5 standard errors; F23 asks for 2+ at 1,000+ games before ruling). q1-9v9: within noise (0.2 standard errors; F23 asks for 2+ at 1,000+ games before ruling). q1-13v13: within noise (-0.1 standard errors; F23 asks for 2+ at 1,000+ games before ruling). q15-5v5: a real difference at this sample, -2.5 standard errors from even. q15-7v7: within noise (0.4 standard errors; F23 asks for 2+ at 1,000+ games before ruling). q15-9v9: within noise (-1.0 standard errors; F23 asks for 2+ at 1,000+ games before ruling). q15-13v13: within noise (0.0 standard errors; F23 asks for 2+ at 1,000+ games before ruling). q3-5v5: a real difference at this sample, -11.5 standard errors from even. q3-7v7: a real difference at this sample, -6.6 standard errors from even. q3-9v9: a real difference at this sample, -3.7 standard errors from even. q3-13v13: a real difference at this sample, -2.2 standard errors from even. Any cause behind a difference is likely, not isolated, unless a run was built to isolate it.
+
+**Flags raised:** none
+
+**Replay the odd games:** each row of `games.csv` has a `replay` link that opens that game on the board.
+- shortest game (6 turns, KO): seed RYDG-8X6P-WE75 (q3-5v5, game 230) [watch](https://productofdefiance.github.io/Flagfall/pr/227/?watch=RYDG-8X6P-WE75&v=v4.13.00%2B069&rules=v3.18&format=blitz5&n=brain17%3AquickDrawBrace%3D0&s=brain17%3AquickDrawBrace%3D3&mixn=mixed&mixs=mixed&first=N)
+- longest game (50 turns, turn limit, more pull damage): seed ECGZ-PDQH-SPU4 (q1-13v13, game 20) [watch](https://productofdefiance.github.io/Flagfall/pr/227/?watch=ECGZ-PDQH-SPU4&v=v4.13.00%2B069&rules=v3.18&format=s13&n=brain17%3AquickDrawBrace%3D1&s=brain17%3AquickDrawBrace%3D0&mixn=default&mixs=default&first=N)
