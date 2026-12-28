@@ -1,4 +1,4 @@
-STATUS · updated 28 Dec 2026, 11:03 am ET
+STATUS · updated 28 Dec 2026, 5:57 pm ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (28 Dec, 2:06 am ET)
-  Queue: 10 jobs waiting, oldest 169 min · lab using 1 of 20
+  Queue: clear
   release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
   screen v4.13.01+069 · 7v7 8.5% on the turn limit · 27 Dec
