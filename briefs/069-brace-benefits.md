@@ -171,7 +171,7 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
   - `brain.js` (*all*, the Opponent tab has no rule set of its own): "Trample worth", "Pursuit worth", "Pursuit set-up" say what v3.18 changes; "Quick Draw worth" is new.
   - `primer/lessons.js` (*all*): the Brace lesson, "every hit on it loses 2".
   - Searched and left: Parry's "first melee attacker" and "% of the attacker's Strength", Armor's "every hit", "Every hit and pull does at least this": all still true.
-- **Checks run and results (paste regression hashes):** GitHub: every pull request check is green and all 107 checks of the lab run passed, `board_check.js` included. Replay hashes: all 119 lines, match3 to v3.17, are the same on the previous board and this one.
+- **Checks run and results (paste regression hashes):** GitHub: all 107 checks of the lab run on the bot's new rule passed, `board_check.js` included. Replay hashes: all 119 lines, match3 to v3.17, are the same on the previous board and this one.
   <details><summary>Hashes (previous board = this board)</summary>
 
   ```
@@ -298,21 +298,34 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
   </details>
 
   In the session: Brains 5 to 16 at 7v7 and Brain 17 at 13v13 on v3.17, and Brain 17 at 9v9 on v3.11 and v3.13 to v3.17, one game each: the same actions and log on the previous board and this one.
-- **Baseline table (rule changes only):** release runs, Brain 17 mirrors, 1,000 games a format, v3.17 (main's filed v4.13.00 run) → v3.18 (v4.13.00+069).
+- **Baseline table (rule changes only):** release runs, Brain 17 mirrors, 1,000 games a format, v3.17 (main's filed v4.13.00 run) → v3.18 (v4.13.01+069, with the bot's new rule). Tiebreak wins and draws are apart from KOs.
 
   | | 5v5 | 7v7 | 9v9 | 13v13 |
   |---|---|---|---|---|
-  | Holder KO | 85.9% → 84.7% | 85.7% → 87.0% | 88.6% → 90.7% | 92.6% → 94.5% |
-  | Pull KO | 0.1% → 0.0% | 0.0% → 0.0% | 0.1% → 0.1% | 0.8% → 0.3% |
-  | TKO | 4.1% → 2.6% | 3.4% → 3.7% | 3.1% → 1.6% | 2.1% → 1.0% |
-  | Tiebreak wins | 6.2% → 7.6% | 7.3% → 5.9% | 7.1% → 5.8% | 3.9% → 3.1% |
-  | Draws | 3.7% → 5.1% | 3.6% → 3.4% | 1.1% → 1.8% | 0.6% → 1.1% |
-  | Ended on turn limit | 9.9% → 12.7% | 10.9% → 9.3% | 8.2% → 7.6% | 4.5% → 4.2% |
-  | Games with a pull | 0.1% → 0.0% | 0.0% → 0.0% | 0.2% → 0.1% | 0.8% → 0.4% |
-  | First mover, of decisive games | 34.5% → 38.5% | 49.4% → 49.4% | 34.6% → 34.5% | 51.0% → 51.2% |
+  | Holder KO | 85.9% → 86.6% | 85.7% → 85.9% | 88.6% → 88.8% | 92.6% → 93.9% |
+  | Pull KO | 0.1% → 0.0% | 0.0% → 0.2% | 0.1% → 0.0% | 0.8% → 0.6% |
+  | TKO | 4.1% → 4.6% | 3.4% → 3.8% | 3.1% → 2.4% | 2.1% → 1.0% |
+  | Tiebreak wins | 6.2% → 4.9% | 7.3% → 6.7% | 7.1% → 7.3% | 3.9% → 3.9% |
+  | Draws | 3.7% → 3.9% | 3.6% → 3.4% | 1.1% → 1.5% | 0.6% → 0.6% |
+  | Ended on turn limit | 9.9% → 8.8% | 10.9% → 10.1% | 8.2% → 8.8% | 4.5% → 4.5% |
+  | Games with a pull | 0.1% → 0.0% | 0.0% → 0.2% | 0.2% → 0.0% | 0.8% → 0.8% |
+  | First mover, of decisive games | 34.5% → 33.3% | 49.4% → 50.1% | 34.6% → 34.4% | 51.0% → 48.4% |
 
-  *(v3.18's side is from before the bot's new rule; it is replaced when the release run has played again.)*
-- **Bot minimum (met / not met, with numbers):** *(waits for `quickdraw-weight-2`.)* First screen, before the Editor's rule: no value passed (F069-2). `quickdraw-weight`, 4,800 games, share of KO/TKO wins against `quickDrawBrace` 0 (in brackets, standard errors from 50%), and how often a Light Ranged ends its turn braced:
+  Nothing moved by more than about 2 standard errors of the difference; the largest is TKO at 13v13 (2.1% → 1.0%, 2.0), one of 32 comparisons. **5v5:** 9.9% → 8.8% end on the turn limit, so the rise to 12.7% in the first run went away when the bot stopped bracing archers there (likely, not isolated; `brace-benefits-read` compares the same deals). The first mover's low share at 5v5 and 9v9 is known and belongs to brief 067.
+- **Bot minimum (met / not met, with numbers):** **met, by the Editor's rule of 27 Dec.** `quickDrawBrace` is 1.5 and 0 at 5v5, counted only when the three conditions hold. `quickdraw-weight-2`, 1.5 against 0, 400 games each on `quickdraw-weight`'s deals:
+
+  | | 7v7 | 9v9 | 13v13 | Pooled |
+  |---|---|---|---|---|
+  | KO/TKO wins | 168 of 366, 45.9% (−1.6 SE) | 194 of 376, 51.6% (+0.6) | 198 of 384, 51.6% (+0.6) | 560 of 1,126, 49.7% (−0.2) |
+  | Tiebreak wins, 1.5 v 0 | 14 v 11 | 8 v 11 | 9 v 6 | 31 v 28 |
+  | Draws | 9 | 5 | 1 | 15 |
+  | Light Ranged turns ended braced (at 0) | 7.8% (0.2%) | 3.7% (0.5%) | 4.2% (0.5%) | 5.2% (0.4%) |
+  | Quick Draw fired | 5 | 0 | 1 | 6 |
+
+  - No format is below 50% by 2 SE, so 1.5 stays in all three. 7v7 is the nearest to the line; at this size that is not evidence that it loses.
+  - What it shows is that the rule doesn't cost the bot games, not that it wins any. In bot games Quick Draw almost never fires (6 times in 1,200) and removed nobody: a person playing against the bot will rarely see it.
+
+  First screen, before the Editor's rule: no value passed (F069-2). `quickdraw-weight`, 4,800 games, share of KO/TKO wins against `quickDrawBrace` 0 (in brackets, standard errors from 50%), and how often a Light Ranged ends its turn braced:
 
   | Value | 5v5 | 7v7 | 9v9 | 13v13 | Pooled | Pooled without 5v5 | Braced, all four |
   |---|---|---|---|---|---|---|---|
@@ -324,7 +337,7 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
   - At 1, the 6.2% is mostly 5v5 (16.4%); the other three formats sit at 3.6%, under the 5% bar.
   - At 1.5, a braced Light Ranged was hit from next to it 144 times, from 2 or 3 hexes 93 times and from further 20 times in 1,600 games, and Quick Draw fired 51 times. It never removed an attacker.
 - **Primer (lessons added or changed, or none):** one line, the Brace lesson. Every lesson can be finished on v3.18 (`test_primer.js`, 612 checks).
-- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** `cav.pursuitBrace` does nothing on v3.18: it multiplies Pursuit's damage, which is 0. `cav.trampleBrace` still counts only melee enemies in reach, though a shot from next to the rider now sets Trample off too. Neither was tuned: brief 067's job.
+- **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** **`model.quickDrawBrace`: no effect found on results** under its new rule: 1.5 against 0 (off) wins 49.7% of 1,126 KO/TKO games. It does change play (5.2% of archer turns braced against 0.4%). Values above and below 1.5 were screened only under the first rule (1 and 3, the table above), not again. `cav.pursuitBrace` does nothing on v3.18: it multiplies Pursuit's damage, which is 0. `cav.trampleBrace` still counts only melee enemies in reach, though a shot from next to the rider now sets Trample off too. Neither was tuned: brief 067's job.
 - **Known gaps:** The bot's condition 1 looks at one enemy at a time, by its average hit: two shooters who together would remove the archer don't stop it bracing. `canThreaten` ignores blockers, so condition 2 errs towards not bracing. Trample and Pursuit fire too rarely in bot games to be read (4 and 0 in 230 games), so nothing here says they are balanced.
-- **Flags closed / opened:** F069-1 opened and closed; F069-2 opened, answered, closes with the screen (`flags/069.md`).
+- **Flags closed / opened:** F069-1 and F069-2, both opened and closed here (`flags/069.md`).
 - **Pull request:** https://github.com/productofdefiance/Flagfall/pull/227 (branch `claude/youthful-keller-sj0xv7`).
