@@ -1,0 +1,17 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+v317-5v5,400,ended_earlier:307 level:70 N:8 S:15,11,4,2,2,94,149,0,1,169,167,3,0,149,92,ended_earlier:307 level:70 S:8 N:15,50,96,finished:11 clock_win:8 lost:4,345,403,150,224,374,1698.5,3947.5
+v318-5v5,400,ended_earlier:306 level:70 N:9 S:15,11,4,2,2,99,149,0,1,169,167,3,0,149,97,ended_earlier:306 level:70 S:9 N:15,50,101,finished:11 clock_win:9 lost:4,341,405,146,227,373,1698.5,3947.5
+v317-7v7,400,ended_earlier:333 S:14 N:12 level:41,4,5,0,0,87,94,0,10,142,145,0,7,91,82,ended_earlier:333 N:14 S:12 level:41,27,122,finished:4 lost:5 clock_win:17,363,355,185,174,359,2342,3774.5
+v318-7v7,400,ended_earlier:347 S:14 level:31 N:8,4,1,2,0,77,96,13,1,80,81,0,7,92,75,ended_earlier:347 N:14 level:31 S:8,20,104,clock_win:17 lost:1 finished:4,382,356,199,170,369,2342,3796
+v317-9v9,400,N:20 ended_earlier:354 S:14 level:12,1,10,2,0,86,71,21,5,52,52,0,0,67,79,S:20 ended_earlier:354 N:14 level:12,22,142,clock_win:23 lost:10 finished:1,354,378,169,197,366,2766,4551.5
+v318-9v9,400,N:14 ended_earlier:359 S:12 level:15,0,4,2,6,70,65,21,0,60,60,0,5,64,69,S:14 ended_earlier:359 N:12 level:15,11,123,clock_win:22 lost:4,346,388,157,210,367,2766,4553.5
+v317-13v13,400,level:19 ended_earlier:369 N:6 S:6,3,0,0,1,42,43,1,3,57,57,1,5,41,42,level:19 ended_earlier:369 S:6 N:6,12,53,clock_win:9 finished:3,558,204,411,-30,381,3680,6136.5
+v318-13v13,400,ended_earlier:377 level:13 S:4 N:6,1,1,0,0,34,24,0,1,48,50,0,1,23,33,ended_earlier:377 level:13 N:4 S:6,6,47,clock_win:8 lost:1 finished:1,589,177,449,-66,383,3680,6136.5
+v318-noquickdraw-7v7,400,ended_earlier:345 S:17 level:29 N:9,6,5,0,0,77,102,8,6,84,84,0,7,98,73,ended_earlier:345 N:17 level:29 S:9,38,121,clock_win:15 lost:5 finished:6,396,340,218,150,368,2342,3792
+v318-plainbrace-7v7,400,ended_earlier:343 N:14 level:31 S:12,3,2,2,0,96,84,16,0,95,98,0,10,84,94,ended_earlier:343 S:14 level:31 N:12,26,128,clock_win:21 finished:3 lost:2,341,385,155,208,363,2342,3796
+v318-noquickdraw-13v13,400,ended_earlier:377 level:13 N:7 S:3,1,1,0,0,37,23,0,10,51,50,0,0,20,36,ended_earlier:377 level:13 S:7 N:3,5,47,clock_win:8 lost:1 finished:1,597,165,460,-79,381,3680,6136.5
+v318-plainbrace-13v13,400,ended_earlier:373 level:20 N:3 S:4,3,0,1,1,28,30,1,3,64,66,1,1,29,27,ended_earlier:373 level:20 S:3 N:4,8,28,clock_win:4 finished:3,515,247,358,23,381,3680,6136.5
+v317-all-lr-7v7,400,level:222 S:2 ended_earlier:176,0,0,0,0,6,11,490,595,1103,1103,0,0,11,6,level:222 N:2 ended_earlier:176,0,10,clock_win:2,173,179,84,92,176,2203.5,3852.5
+v318-all-lr-7v7,400,ended_earlier:312 level:49 S:18 N:21,5,2,0,1,133,114,12,22,181,180,1,0,108,127,ended_earlier:312 level:49 N:18 S:21,48,187,clock_win:32 finished:5 lost:2,303,363,131,202,333,2395.5,3979.5
+v317-all-hr-7v7,400,ended_earlier:120 level:261 N:9 S:10,0,0,0,0,45,50,115,265,1305,1305,0,0,50,45,ended_earlier:120 level:261 S:9 N:10,0,95,clock_win:19,49,191,-29,149,120,2400,4000
+v318-all-hr-7v7,400,ended_earlier:116 level:271 S:8 N:5,0,0,5,0,25,40,190,255,1355,1355,0,0,40,25,ended_earlier:116 level:271 N:8 S:5,11,65,clock_win:13,163,69,116,0,116,2400,4000
