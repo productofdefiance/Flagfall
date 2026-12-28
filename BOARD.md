@@ -1,4 +1,4 @@
-STATUS · updated 28 Dec 2026, 10:22 am ET
+STATUS · updated 28 Dec 2026, 11:02 am ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (28 Dec, 2:06 am ET)
-  Queue: 11 jobs waiting, oldest 127 min · lab using 1 of 20
+  Queue: 12 jobs waiting, oldest 168 min · lab using 1 of 20
   release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
   screen v4.13.01+069 · 7v7 8.5% on the turn limit · 27 Dec
@@ -21,10 +21,10 @@ RESULTS (last 24 hours)
   nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
-  5v5 v4.13.00: stalls 9.9% In zone · fairness 34.5% Below · bot speed 0.97 s Under
-  7v7 v4.13.00: stalls 10.9% In zone · fairness 49.4% In zone · bot speed 1.3 s Under
-  9v9 v4.13.00: stalls 8.2% In zone · fairness 34.6% Below · bot speed 3.1 s Under
-  13v13 v4.13.00: stalls 4.5% In zone · fairness 51.0% In zone · bot speed 6.5 s Under
+  5v5 v4.14.00: stalls 8.0% In zone · fairness 35.5% Below · bot speed 0.66 s Under
+  7v7 v4.14.00: stalls 8.1% In zone · fairness 51.3% In zone · bot speed 1.4 s Under
+  9v9 v4.14.00: stalls 7.7% In zone · fairness 32.5% Below · bot speed 3.0 s Under
+  13v13 v4.14.00: stalls 6.6% In zone · fairness 51.7% In zone · bot speed 7.9 s Under
 
 FLAGS (open, newest first)
     F069-3 · OPEN · 28 Dec · In all-Light-Ranged mirrors at 7v7, moving first is now a heavy disadvantage. The first…
