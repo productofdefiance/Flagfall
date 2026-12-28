@@ -1,16 +1,16 @@
-STATUS · updated 28 Dec 2026, 7:23 am ET
+STATUS · updated 28 Dec 2026, 7:52 am ET
 
-NEEDS YOU · 1
-  1. Hands-on check, then merge 069 Brace benefits · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/227
+NEEDS YOU · 0
+  Nothing needs you.
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
-  On main: v4.13.02 · Build 59 · Rules v3.17 · Brain 17
-  Building: 069 → YY · would be v4.14.00 if merged next
+  On main: v4.14.00 · Build 60 · Rules v3.18 · Brain 17
+  Building: none
 
 RESULTS (last 24 hours)
   Nightly checks: pass (28 Dec, 2:06 am ET)
-  Queue: clear
+  Queue: 3 jobs waiting, oldest 0 min · lab using 1 of 20
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
   same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
@@ -30,16 +30,15 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    069 Brace benefits · PR #227 · Ready · checks pass · reviewed: merge
-  Ready to start
     none
+  Ready to start
+    067 Brain 18
   Waiting
-    067 Brain 18 ← 069
     072 Set up and levy ← 067
   Merged (last 3)
+    069 Brace benefits · v4.14.00 · 28 Dec
     071-2 Squad memory · v4.13.02 · 27 Dec
     071 Small ui batch · v4.13.01 · 27 Dec
-    068 Heavy skewer · v4.13.00 · 26 Dec
 
 CHATS
   Open
