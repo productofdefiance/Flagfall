@@ -1,4 +1,4 @@
-STATUS · updated 28 Dec 2026, 2:55 am ET
+STATUS · updated 28 Dec 2026, 3:36 am ET
 
 NEEDS YOU · 1
   1. Hands-on check, then merge 069 Brace benefits · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/227
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (28 Dec, 2:06 am ET)
-  Queue: 4 jobs waiting, oldest 0 min
+  Queue: 3 jobs waiting, oldest 1 min
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
   same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
