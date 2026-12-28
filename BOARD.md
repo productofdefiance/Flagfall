@@ -1,4 +1,4 @@
-STATUS · updated 28 Dec 2026, 9:10 am ET
+STATUS · updated 28 Dec 2026, 10:22 am ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,8 +10,12 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (28 Dec, 2:06 am ET)
-  Queue: 21 jobs waiting, oldest 76 min · lab using 7 of 20
+  Queue: 11 jobs waiting, oldest 127 min · lab using 1 of 20
+  release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
+  screen v4.13.01+069 · 7v7 8.5% on the turn limit · 27 Dec
+  screen v4.13.00+069 · 12 matchups, 4,800 games · 27 Dec
+  screen v4.13.02+069 · 5v5 6.5% · 7v7 10.3% on the turn limit · 27 Dec
   same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
@@ -30,7 +34,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    067 Brain 18 · PR #234 · Draft · checks running · not reviewed
+    067 Brain 18 · PR #234 · Draft · checks pass · not reviewed
   Ready to start
     none
   Waiting
