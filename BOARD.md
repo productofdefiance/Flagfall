@@ -1,4 +1,4 @@
-STATUS · updated 28 Dec 2026, 2:15 am ET
+STATUS · updated 28 Dec 2026, 2:55 am ET
 
 NEEDS YOU · 1
   1. Hands-on check, then merge 069 Brace benefits · Your move: do the hands-on check, then merge. · https://github.com/productofdefiance/Flagfall/pull/227
@@ -9,8 +9,9 @@ VERSION
   Building: 069 → YY · would be v4.14.00 if merged next
 
 RESULTS (last 24 hours)
-  Nightly checks: pass (27 Dec, 4:39 am ET)
-  Queue: 3 jobs waiting, oldest 9 min
+  Nightly checks: pass (28 Dec, 2:06 am ET)
+  Queue: 4 jobs waiting, oldest 0 min
+  nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
   same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
   nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
@@ -29,7 +30,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    069 Brace benefits · PR #227 · Ready · checks running · reviewed: merge
+    069 Brace benefits · PR #227 · Ready · checks pass · reviewed: merge
   Ready to start
     none
   Waiting
