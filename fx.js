@@ -355,7 +355,7 @@
         }
         for (const [key, icon] of [["spear", "setspear"], ["pursuit", "pursuit"]]) for (const r of ev[key] || []) {   // on the rider, on the way
           const victim = r.victim ? r.victim.uid : r.uid, i = rideHexes.indexOf(r.hex);
-          if (victim !== u.uid || i < 1) continue;
+          if (victim !== u.uid || i < 1 || !(r.amount > 0)) continue;   // Brief 069: a Pursuit without damage floats no number
           const t = at(i), by = r.by && r.by.uid ? r.by.uid : r.by;
           if (by) play.uids.add(by);
           hpRide -= r.amount; const out = r.removed, k = capTo(r.amount, leftRide); leftRide -= k;
@@ -400,6 +400,16 @@
         hpStep(u, t, out ? 0 : hp); if (out) killAt(u, t);
         last = t; t += T.step;
       }
+      // Brief 069 (6.4): Quick Draw, in Parry's place: the archer's normal shot at the attacker, then the number.
+      if (ev.quickDraw && !ev.quickDraw.fort) {
+        const by = tg.find((x) => x.uid === ev.quickDraw.by);
+        if (by) { play.strikes.push({ shape: ctx.line(by.card), from: pos(by.from), to: A, gold: false, t }); t += T.strike; }
+        hp -= ev.quickDraw.amount; play.uids.add(ev.quickDraw.by);
+        const out = ev.quickDraw.removed, n = capTo(ev.quickDraw.amount, left); left -= n;
+        play.hits.push({ uid: u.uid, at: A, text: floatText(n, out, fmt), kind: out ? "kill" : "hit", icon: out ? null : "parry", t, by: by && by.uid });
+        hpStep(u, t, out ? 0 : hp); if (out) killAt(u, t);
+        last = t; t += T.step;
+      }
       if (ev.take) {
         const tEnd = slide(u, [here0, ev.take], t, T.hex); here = ev.take;
         last = Math.max(last, t); t = tEnd;
@@ -413,7 +423,7 @@
         last = t; t += T.step;
       }
       if (rideHexes) for (const pu of ev.pursuit || []) {   // Brief 012-3: Pursuit after taking the hex (not on the way)
-        if (rideHit.has(pu) || pu.uid !== u.uid) continue;
+        if (rideHit.has(pu) || pu.uid !== u.uid || !(pu.amount > 0)) continue;
         play.uids.add(pu.by);
         hp -= pu.amount; const out = pu.removed, n = capTo(pu.amount, left); left -= n;
         play.hits.push({ uid: u.uid, at: pos(pu.hex || here), text: floatText(n, out, fmt), kind: out ? "kill" : "hit", icon: out ? null : "pursuit", t });

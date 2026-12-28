@@ -79,10 +79,13 @@
           <span class="lg-l2"><span></span><span></span><span>${tHp(t)}</span><span></span><span class="lg-r"><span class="lg-mult">${ic("special", 12, LG.gold)}${fmt(t.mult)}×</span></span></span>`;
       }
       if (e.parry && !e.parry.fort) l3.push(`<span class="lg-it">${icA("parryX", 13, LG.red, "Parry")}<b style="color:${LG.red}">−${fmt(e.parry.amount)}</b></span>`);
+      if (e.quickDraw && !e.quickDraw.fort) l3.push(`<span class="lg-it">${icA("parryX", 13, LG.red, "Quick Draw")}<b style="color:${LG.red}">−${fmt(e.quickDraw.amount)}</b></span>`);   // Brief 069
       if (e.take) l3.push(`<span class="lg-it">${icA("move", 13, LG.ink, "takes the hex")}${esc(e.take)}</span>`);
       const sp = (e.spear || []).find((x) => x.uid === u.uid);
       if (sp) l3.push(`<span class="lg-it">${icA("setspear", 13, LG.red, "set spear")}<b style="color:${LG.red}">−${fmt(sp.amount)}</b> <span class="lg-mu">from</span> ${esc(sp.byHex)}</span>`);
     }
+    // Brief 069 (v3.18): Pursuit without damage: the Stamina it takes (older rule sets: as before, no line)
+    for (const pu of e.pursuit || []) if (pu.uid === u.uid && !(pu.amount > 0)) l3.push(`<span class="lg-it">${icA("pursuit", 13, LG.red, "Pursued")}<b style="color:${LG.red}">−${fmt(st.rs.game.pursuitStamina || 0)}</b> <span class="lg-mu">Stamina next turn</span></span>`);
     const stam = `<span class="lg-st" role="img" aria-label="${fmt(u.stamina)} Stamina"><i></i>${fmt(u.stamina)}</span>`;
     const hasL2 = l2.some(Boolean);
     let box = "";

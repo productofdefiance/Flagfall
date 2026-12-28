@@ -326,10 +326,26 @@
   V317.id = "v3.17"; V317.name = "v3.17 (2026-12-26)";
   V317.note = "v3.16 with Skewer (6.17) at 1.5 times a normal hit on the enemy next to it (was a normal hit); the enemy behind that one still takes a normal hit.";
   V317.specials.skewer.first = 1.5;
-  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312, V313, V314, V315, V316, V317];
+  /* Rule set v3.18 (Brief 069, the Editor's lock 27 Dec 2026, Game Laws 3.8, 3.14, 5.2, 6.4, 6.11, 6.12): v3.17 with four
+     brace benefits changed. Every number can be set by a lab order or a watch link, so each change can be switched off alone:
+       game.hunkerReduction  Hunker Down (Heavy Ranged, was Cover Fire): taken off each hit in place of braceReduction
+                             (off: braceReduction's own value; its Mark doesn't come back)
+       game.quickDrawPct     Quick Draw (Light Ranged, was Second Wind): this % of its own Strength back at an enemy that hits
+                             it from 2 hexes up to its own range (off: 0)
+       game.trampleHpPct     Trample: this % of the HP the Heavy Cavalry has left after the hit, at least half a point (off: 0,
+                             which goes back to trampleDamagePct of its Strength)
+       game.pursuitDamagePct Pursuit's damage: none any more; the Stamina loss stays (v3.17: 20)
+     and one switch, trampleAnyAdjacent: any attack from an adjacent hex sets Trample off, a Ranged unit's shot included. */
+  const V318 = JSON.parse(JSON.stringify(V317));
+  V318.id = "v3.18"; V318.name = "v3.18 (2026-12-27)";
+  V318.note = "v3.17 with four brace benefits changed: Heavy Ranged takes 4 less from each hit (Hunker Down, was Cover Fire), Light Ranged shoots back at an enemy that hits it from 2 or 3 hexes (Quick Draw, was Second Wind), Trample deals 15% of the HP Heavy Cavalry has left and answers any attack from next to it, and Pursuit takes Stamina only.";
+  V318.cards.HR.brace = "hunker"; V318.cards.LR.brace = "quickDraw";
+  Object.assign(V318.game, { hunkerReduction: 4, quickDrawPct: 25, trampleHpPct: 15, pursuitDamagePct: 0 });
+  V318.switches.trampleAnyAdjacent = true;
+  const PRESETS = [V1, V2, V3, V31, V32, V33, V34, V35, V36, V37, V38, V39, V310, V311, V312, V313, V314, V315, V316, V317, V318];
 
   const TRAITS = { tackle: "Tackle", reach: "Reach", ignoreArmor: "Ignores Armor", vault: "Vault", none: "None" };
-  const BRACES = { parry: "Parry", dodgeDouble: "Dodge doubles", spike: "Set spear", zone: "Projects Zone of Control", fullStamina: "Full Stamina next turn", noSupport: "No Support against it", trample: "Trample", pursuit: "Pursuit", none: "None" };
+  const BRACES = { parry: "Parry", dodgeDouble: "Dodge doubles", spike: "Set spear", zone: "Projects Zone of Control", fullStamina: "Full Stamina next turn", noSupport: "No Support against it", trample: "Trample", pursuit: "Pursuit", hunker: "Hunker Down", quickDraw: "Quick Draw", none: "None" };
 
   // Unit-type symbols. Filled = Heavy, hollow = Light.
   const ICONS = {

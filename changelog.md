@@ -6,6 +6,7 @@ Newest first. One entry per build, written for the Editor: what a player notices
 
 | Game version | Rule set (newest) | Default brain | UI | Build |
 |---|---|---|---|---|
+| v4.14.00 | v3.18 | brain17 | v16 | 60 |
 | v4.13.02 | v3.17 | brain17 | v16 | 59 |
 | v4.13.01 | v3.17 | brain17 | v16 | 58 |
 | v4.13.00 | v3.17 | brain17 | v16 | 57 |
@@ -61,6 +62,18 @@ Newest first. One entry per build, written for the Editor: what a player notices
 | v3.05.01 | v3.4 | Brain 5 | v1 | 7 |
 | v3.05.00 | v3.4 | Brain 5 | v1 | 6 |
 | v3.04.00 | v3.4 | Kit D | v1 | 5 |
+
+## v4.14.00 · Build 60 — Brief 069 · Four brace benefits (2026-12-28)
+
+**What the Editor will notice**
+- **New rule set v3.18, the new-game default.** Four units get more from bracing, each in its own way. v3.17 and older play exactly as before.
+- **Heavy Ranged: Hunker Down** (was Cover Fire). Braced, it takes 4 less from each hit instead of 2. It no longer stops enemies that walk past it.
+- **Light Ranged: Quick Draw** (was Second Wind). Braced, it shoots back for 2 at the first enemy each turn that hits it from 2 or 3 hexes away. Its brace now costs 1 Stamina next turn, like everyone's.
+- **Heavy Cavalry: Trample** now deals 15% of the HP it has left after the hit, so a fresh one tramples harder than a wounded one. Any attack from next to it sets it off, a Ranged unit's shot included.
+- **Light Cavalry: Pursuit** deals no damage now. The enemy that steps away still starts its next turn 1 Stamina down.
+- The attack sheet shows Quick Draw's number, and now Trample's too, in red beside Armor and Brace, before you pull it up.
+- The computer opponent (Brain 17) braces a Light Ranged only when it pays: an enemy could shoot it and not remove it, no melee enemy could reach it, and it has no shot of its own to give up. Not at 5v5.
+- **Tap a warm enemy rider and you see its real reach.** The purple range for Charge and Breakaway now covers its whole next turn, a move first included, and counts the Stamina it will have then. It used to stop short. The range is one line round the edge now, not a mark in every hex.
 
 ## v4.13.02 · Build 59 — Brief 071-2 · Squad memory (2026-12-28)
 

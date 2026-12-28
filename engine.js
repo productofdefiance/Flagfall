@@ -285,7 +285,7 @@
   }
   /** Pursuit (6.12, LC brace benefit): `u` leaves contact with a braced enemy Light Cavalry stepping from `prev` to `next`
       (any step: a move, a hex ridden over, a swap, an Evade, a ride, taking a hex). The first enemy each turn to leave
-      contact is Pursued once: 20% of the LC's Strength, flat, not reduced; next turn 1 Stamina down. The fort: a step onto
+      contact is Pursued once: 20% of the LC's Strength, flat, not reduced (v3.18: no damage); next turn 1 Stamina down. The fort: a step onto
       or off its own flag never triggers it. Returns the log text ("" if nothing). */
   function pursuitCheck(st, u, prev, next, events, exempt) {
     if (!sw(st, "cavalry") || u.hp <= 0 || u.pursuedTurn || !prev || prev === next) return "";
@@ -296,10 +296,12 @@
     if (!lcs.length) return "";
     const e = lcs[0], g = st.rs.game, amount = half(card(st, e).str * (g.pursuitDamagePct || 0) / 100);
     e.pursuitUsed = true; u.pursuedTurn = true;
-    const pooled = hurt(st, u, amount);
+    const pooled = amount > 0 ? hurt(st, u, amount) : "";
     if (u.hp > 0) addStaminaMod(st, u, { effect: "pursued", source: "enemy", amount: -(g.pursuitStamina || 0), by: e.uid });
     if (events) events.push({ type: "pursuit", hex: next, from: prev, by: e.uid, amount });
     noteList(st, "pursuit", { uid: u.uid, by: e.uid, byHex: e.hex, hex: next, from: prev, amount, removed: u.hp <= 0 });
+    // Brief 069 (v3.18): no damage, so the line names only the Stamina it takes
+    if (!(amount > 0)) return `; ${e.id} (${e.hex}) pursues ${u.id} (Pursued: −${fmt(g.pursuitStamina || 0)} Stamina next turn)`;
     return `; ${e.id} (${e.hex}) pursues ${u.id} for ${fmt(amount)}${pooled} (${u.id} HP ${fmt(Math.max(u.hp, 0))}${u.hp > 0 ? ", Pursued: −" + fmt(g.pursuitStamina || 0) + " Stamina next turn" : ""})` + (u.hp <= 0 ? ` — ${u.id} REMOVED` : "");
   }
 
@@ -315,7 +317,7 @@
   const STAMINA_EFFECTS = {
     /** Bracing: next turn this much Stamina down (game.braceTiredness; older rule sets: stamina − staminaAfterBrace). */
     braceTiredness: { source: "self", worst: (st) => -braceTiredness(st) },
-    /** Second Wind (a "fullStamina" brace, Light Ranged): cancels the unit's own brace tiredness and nothing else. */
+    /** Second Wind (a "fullStamina" brace, Light Ranged until v3.17): cancels the unit's own brace tiredness and nothing else. */
     secondWind: { source: "self", cancels: "braceTiredness", worst: () => 0 },
     /** Pursued (v3.11, Brief 012, 6.12): source an enemy Light Cavalry; effect: next turn game.pursuitStamina (1) down;
         once per turn. Worst case with brace tiredness: a 3-Stamina foot unit starts on 1 (the floor), Cavalry on 2.
@@ -734,10 +736,26 @@
     if (zoneFor(s, u.team).has(su.hex)) events.push({ type: "mark", hex: su.hex, by: markerOf(s, su, su.hex) });
     return events;
   }
+  /** Brief 069 (display only): every hex a rider could strike with its Charge or Breakaway next turn, from where it stands
+      or after any one move first, with the Stamina, Command and movement that move leaves. `s`, `su`: enemyPreview's
+      next-turn copy; `moves`: the hexes it can move to. A rider stopped by a set spear can strike only that spearman (6.15). */
+  function rideRangeNext(s, su, moves) {
+    const set = new Set(), g = s.rs.game;
+    for (const to of [su.hex].concat(moves)) {
+      const x = cloneLite(s), xu = unitByUid(x, su.uid);
+      xu.sp = "charged"; xu.attackedThis = false;
+      try { if (to !== su.hex) apply(x, { type: "move", uid: su.uid, to }); } catch (e) { if (!e.illegal) throw e; continue; }
+      if (xu.hp <= 0 || xu.stam + EPS < g.attackCost || x.cmd + EPS < g.attackCost) continue;
+      if (xu.speared) { const by = unitByUid(x, xu.speared); if (by && !fieldOf(x).onFlag(by.hex)) set.add(by.hex); continue; }
+      for (const h of rangeHexes(x, su.uid, xu.hex, "special")) set.add(h);
+    }
+    set.delete(su.hex);
+    return fieldOf(s).CELLS.filter((h) => set.has(h));
+  }
   /** Brief 017 (section 9): an enemy unit as it would stand at the start of its side's next turn: where it could move
       (full Stamina less its own next-turn modifiers, its side's full Command), its normal range, its special's range if it
       can fire next turn (warmed up now), and which of the side-to-move's units it could hit now. */
-  function enemyPreview(st, uid) {
+  function enemyPreview(st, uid) {   // Brief 069: Charge's and Breakaway's range is the whole next turn's, a move first included (rideRangeNext)
     const u = unitByUid(st, uid);
     if (!u || u.hp <= 0 || !u.hex) return null;
     const s = cloneLite(st), su = unitByUid(s, uid);
@@ -747,7 +765,8 @@
     for (const h in rm) moves[h] = rm[h].mode;
     const range = rangeHexes(st, uid, u.hex, "normal");
     const specialNext = !!specialOf(st, u) && (u.sp === "warm" || u.sp === "charged");
-    const special = specialNext ? rangeHexes(st, uid, u.hex, "special") : null;
+    const kind = specialNext ? specialOf(st, u) : null, ride = kind === "charge" || kind === "breakaway";
+    const special = !specialNext ? null : ride ? rideRangeNext(s, su, Object.keys(rm)) : rangeHexes(st, uid, u.hex, "special");
     const reach = new Set(range.concat(special || []));
     const canHit = alive(st).filter((x) => x.team !== u.team && reach.has(x.hex)).map((x) => x.uid);
     return { moves, range, special, specialNext, canHit, stamNext: su.stam };
@@ -887,7 +906,11 @@
       detail.dodge = { flat: dg, per: div, doubled: !!(t.braced && tc.brace === "dodgeDouble" && !fortAtk) };
     }
     if (fortAtk && t.braced) detail.fort = true;
-    if (t.braced) { v -= g.braceReduction; parts.push(`−${g.braceReduction} Brace`); detail.brace = g.braceReduction; }
+    // v3.18 (Brief 069, 3.8): Hunker Down takes hunkerReduction in place of braceReduction, never both; against a holder
+    // attacking from its own flag (the fort, 4.5) only the shared reduction.
+    const hunker = t.braced && tc.brace === "hunker" && !fortAtk && g.hunkerReduction !== undefined;
+    if (hunker) detail.hunker = true;
+    if (t.braced) { const br = hunker ? g.hunkerReduction : g.braceReduction; v -= br; parts.push(`−${br} Brace`); detail.brace = br; }
     else if (st.rs.switches.defenderSupport && alive(st).some((a) => a.team === t.team && a !== t && fieldOf(st).dist(a.hex, t.hex) === 1)) { v -= 1; parts.push("−1 defender Support"); detail.defenderSupport = 1; }
     if (homeOf(t.team, st).has(t.hex)) {
       if (t.fk) { v -= g.keeperHomeReduction; parts.push(`−${g.keeperHomeReduction} keeper at home`); detail.home = { keeper: true, amount: g.keeperHomeReduction }; }
@@ -938,14 +961,24 @@
   function spearLimit(st, u, t) {
     if (mounted(st, u) && u.speared && t.uid !== u.speared) { const e = unitByUid(st, u.speared); fail(`${u.id} was stopped by ${e ? e.id + "'s" : "a"} set spear: it may attack only ${e ? e.id : "that spearman"} this turn.`); }
   }
+  /** What braced Heavy Cavalry `t`'s Trample deals (6.11), given the HP it has left once the hit has landed. The one place
+      the amount is worked out: the action, the previews and the bots all call it. v3.18 (game.trampleHpPct): that % of the
+      HP left, to the half point, at least 0.5. Older rule sets: trampleDamagePct of its Strength, whatever its HP. */
+  function trampleAmount(st, t, hpLeft) {
+    const g = st.rs.game;
+    return +g.trampleHpPct > 0 ? Math.max(0.5, half(hpLeft * g.trampleHpPct / 100)) : half(card(st, t).str * (g.trampleDamagePct || 0) / 100);
+  }
+  /** Would an attack by `u` from `d` hexes away set off `t`'s Trample, if `t` survives it? Until v3.17 only an attacker with
+      range 1; v3.18 (trampleAnyAdjacent): any attack from an adjacent hex, a Ranged unit's shot included. */
+  const trampleReady = (st, u, t, d) => sw(st, "cavalry") && !!t.braced && card(st, t).brace === "trample" && !t.trampleUsed && d === 1 && (card(st, u).range === 1 || sw(st, "trampleAnyAdjacent"));
   /** v3.11 Trample (6.11, HC brace benefit): `u`'s adjacent melee attack aimed at braced Heavy Cavalry `t` has just landed.
-      The first such attack each enemy turn: if `t` survives, `u` takes trampleDamagePct of t's Strength (flat, no dice,
+      The first such attack each enemy turn: if `t` survives, `u` takes trampleAmount (flat, no dice,
       not reduced) and, if it survives, the two swap hexes; both arrive (set spear and Marks apply). Never swaps a holder
       or onto or off a flag hex. The fort: none against a holder's attack from its flag, and the Trample isn't used up. */
   function trampleCheck(st, u, t, d) {
-    if (!sw(st, "cavalry") || !t.braced || card(st, t).brace !== "trample" || t.trampleUsed || d !== 1 || card(st, u).range !== 1 || t.hp <= 0 || u.hp <= 0) return "";
+    if (!trampleReady(st, u, t, d) || t.hp <= 0 || u.hp <= 0) return "";
     if (fortAttack(st, u, u.hex)) { note(st, { trample: { by: t.uid, fort: true } }); return `; no Trample (${u.id} attacks from its own flag)`; }
-    const G = fieldOf(st), amount = half(card(st, t).str * (st.rs.game.trampleDamagePct || 0) / 100);
+    const G = fieldOf(st), amount = trampleAmount(st, t, t.hp);
     t.trampleUsed = true;
     const pooled = hurt(st, u, amount);
     let msg = `; ${t.id} tramples ${u.id} for ${fmt(amount)}${pooled} (${u.id} HP ${fmt(Math.max(u.hp, 0))})`;
@@ -967,13 +1000,51 @@
   /** v3.11: parry against `u`'s hit on `x` (the aimed unit `t`): the fort (4.5) and the one-reactor rule (1.12). Returns
       true when the parry must be skipped without being used up. */
   /** v3.11: what Trample would do if `u`'s normal attack on `t` left it standing, for the attack preview: null (none),
-      { fort: true } (the fort blocks it), or { by, amount, swap: { attackerTo, cavalryTo } | null, removes }. */
-  function tramplePreview(st, u, t) {
-    if (!sw(st, "cavalry") || !t.braced || card(st, t).brace !== "trample" || t.trampleUsed || fieldOf(st).dist(u.hex, t.hex) !== 1 || card(st, u).range !== 1) return null;
+      { fort: true } (the fort blocks it), or { by, amount, swap: { attackerTo, cavalryTo } | null, removes }.
+      v3.18 (trampleHpPct): the amount depends on the HP `t` keeps, so `low` and `high` are its ends over the dice results `t`
+      survives (null when it survives none), `amount` is the high end, `removes` means every one of them removes `u` and
+      `mayRemove` at least one. `hpAfter`: the HP `t` keeps where it is already known (a special, which never rolls). */
+  function tramplePreview(st, u, t, hpAfter) {
+    if (!trampleReady(st, u, t, fieldOf(st).dist(u.hex, t.hex))) return null;
     if (fortAttack(st, u, u.hex)) return { fort: true };
-    const G = fieldOf(st), amount = half(card(st, t).str * (st.rs.game.trampleDamagePct || 0) / 100), removes = amount >= effHp(st, u) - EPS;
+    const G = fieldOf(st), byHp = +st.rs.game.trampleHpPct > 0;
+    let amount, low;
+    if (byHp) {
+      let left = [hpAfter];
+      if (hpAfter === undefined) { const b = breakdown(st, u, t, u.hex); left = dieCases(st).map(([d]) => t.hp - applyDie(st, b.value, d, b.dodge)); }
+      const deals = left.filter((h) => h > EPS).map((h) => trampleAmount(st, t, h));
+      if (!deals.length) return null;
+      low = Math.min(...deals); amount = Math.max(...deals);
+    } else low = amount = trampleAmount(st, t, t.hp);
+    const removes = low >= effHp(st, u) - EPS;
     const swap = removes || isHolder(st, u) || G.onFlag(u.hex) || G.onFlag(t.hex) ? null : { attackerTo: t.hex, cavalryTo: u.hex };
-    return { by: t.uid, amount, swap, removes };
+    return byHp ? { by: t.uid, amount, low, high: amount, swap, removes, mayRemove: amount >= effHp(st, u) - EPS } : { by: t.uid, amount, swap, removes };
+  }
+  // ---------- Quick Draw (v3.18, Brief 069, Game Laws 6.4) ----------
+  /** What a braced Light Ranged's Quick Draw deals: quickDrawPct of its own Strength, to the half point. Flat: no dice, Armor,
+      Dodge, Support or multiplier, and not halved by an enemy next to the archer. */
+  const quickDrawAmount = (st, t) => half(card(st, t).str * (+st.rs.game.quickDrawPct || 0) / 100);
+  /** Would a hit by `u` from `d` hexes away set off `t`'s Quick Draw, if `t` survives it? From 2 hexes up to `t`'s own range
+      (read from its card); once each enemy turn. A hit from next to it or from further neither sets it off nor uses it up. */
+  const quickDrawReady = (st, u, t, d) => !!t.braced && card(st, t).brace === "quickDraw" && !t.quickDrawUsed && d >= 2 && d <= card(st, t).range && quickDrawAmount(st, t) > 0;
+  /** `u`'s hit aimed at `t` has just landed: the archer that survives it shoots back. The fort (4.5): never against a holder
+      attacking from its own flag, and not used up. Returns the log text ("" if nothing). */
+  function quickDrawCheck(st, u, t, d) {
+    if (!quickDrawReady(st, u, t, d) || t.hp <= 0 || u.hp <= 0) return "";
+    if (fortAttack(st, u, u.hex)) { note(st, { quickDraw: { by: t.uid, fort: true } }); return `; no Quick Draw (${u.id} attacks from its own flag)`; }
+    const amount = quickDrawAmount(st, t);
+    t.quickDrawUsed = true;
+    const pooled = hurt(st, u, amount);
+    note(st, { quickDraw: { amount, by: t.uid, removed: u.hp <= 0 } });
+    return `; ${t.id} shoots back (Quick Draw) for ${fmt(amount)}${pooled} (${u.id} HP ${fmt(Math.max(u.hp, 0))})` + (u.hp <= 0 ? ` — ${u.id} REMOVED` : "");
+  }
+  /** What Quick Draw would do if `t` survived `u`'s attack or special now, for the board: null (none), { fort: true }, or
+      { by, amount, removes }. `survives`: whether any result of the hit leaves `t` standing. */
+  function quickDrawPreview(st, u, t, survives) {
+    if (!survives || !quickDrawReady(st, u, t, fieldOf(st).dist(u.hex, t.hex))) return null;
+    if (fortAttack(st, u, u.hex)) return { fort: true };
+    const amount = quickDrawAmount(st, t);
+    return { by: t.uid, amount, removes: amount >= effHp(st, u) - EPS };
   }
   const parrySkip = (st, u, x, t) => (sw(st, "aimedReacts") && x !== t) || fortAttack(st, u, u.hex);
 
@@ -1007,6 +1078,7 @@
     // v3.2 (Game Laws 6.3): the first adjacent attack on a braced unit each enemy turn uses up its parry. A Ranged shot
     // or a Reach attack from 2 hexes never uses it, since it could never be parried (the Editor, 17 Nov, F19).
     if (sw(st, "parryFirstOnly") && t.braced && d === 1 && !fortNoParry) t.parryUsed = true;   // v3.11: a parry the fort blocks isn't used up
+    msg += quickDrawCheck(st, u, t, d);   // v3.18 (6.4)
     msg += trampleCheck(st, u, t, d);   // v3.11 (6.11)
     if (t.hp <= 0) {
       msg += ` — ${t.id} REMOVED`;
@@ -1069,6 +1141,7 @@
     u.done = true; u.braced = true; u.spikeUsed = false;
     if (sw(st, "parryFirstOnly")) u.parryUsed = false;   // v3.2: a fresh brace has its parry ready
     if (sw(st, "cavalry")) { u.trampleUsed = false; u.pursuitUsed = false; }   // v3.11: and its Trample or Pursuit
+    if (card(st, u).brace === "quickDraw") u.quickDrawUsed = false;   // v3.18: and its Quick Draw
     log(st, `${u.id} braces at ${u.hex}`, "brace");
   }
 
@@ -1168,7 +1241,7 @@
     if (x.hp <= 0 || !x.braced || u.hp <= 0 || fieldOf(st).dist(u.hex, x.hex) !== 1) return null;
     const b = card(st, x).brace;
     if (b === "parry" && !(sw(st, "parryFirstOnly") && x.parryUsed)) return "parry";
-    if (b === "trample" && sw(st, "cavalry") && !x.trampleUsed && card(st, u).range === 1) return "trample";
+    if (b === "trample" && trampleReady(st, u, x, 1)) return "trample";
     return null;
   }
   /** Who reacts to a hex-centred Arc Hit once its hits have landed (on `st` as it stands then): the unit and its kind,
@@ -1285,6 +1358,7 @@
       }
       if (sw(st, "parryFirstOnly")) x.parryUsed = true;
     }
+    msg += quickDrawCheck(st, u, t, d);   // v3.18: only the aimed unit, so never one a Skewer or an Arc Hit hits besides it
     const tr0 = t.trampleUsed;
     msg += trampleCheck(st, u, t, d);   // v3.11: only the aimed unit can Trample (1.12)
     if (kind === "arcHit" && sw(st, "arcEmptyCentre")) {   // v3.12 (Brief 041): the event carries the centre and who reacted (display only)
@@ -1319,11 +1393,16 @@
       return x.braced && card(st, x).brace === "parry" && fieldOf(st).dist(u.hex, x.hex) === 1 && !parrySkip(st, u, x, t) && !(sw(st, "parryFirstOnly") && x.parryUsed) && !(sw(st, "parryNeedsSurvivor") && h.kills); });   // v3.11: the aimed unit only, never against the fort
     const parryFrom = parryHit ? unitByUid(st, parryHit.uid) : null;
     const n = specNums(st, kind);
-    return { kind, name: specialName(kind), target: t.uid, hits, arc: kind === "arcHit" ? fieldOf(st).arcOf(u.hex, t.hex) : null,
+    // v3.18 (Brief 069): the aimed unit's Quick Draw or Trample, one exact number each (a special never rolls). On older rule
+    // sets a foot special's sheet has no Trample line, as before.
+    const extra = {}, left = t.hp - hits[0].dmg, qd = quickDrawPreview(st, u, t, !hits[0].kills);
+    if (qd) extra.quickDraw = qd;
+    if (+st.rs.game.trampleHpPct > 0) { const tp = tramplePreview(st, u, t, left); if (tp) extra.trample = tp; }
+    return Object.assign(extra, { kind, name: specialName(kind), target: t.uid, hits, arc: kind === "arcHit" ? fieldOf(st).arcOf(u.hex, t.hex) : null,
       behind: kind === "skewer" ? fieldOf(st).hexBehind(u.hex, t.hex) : null,
       parry: parryFrom ? { by: parryFrom.uid, amount: parryAmount(st, u), ifSurvives: sw(st, "parryNeedsSurvivor") } : null,
       capture: kind === "pickOff" && d === 1 && !(sw(st, "holderHoldsHex") && isHolder(st, u)) ? capturePreview(st, u, t) : null,
-      evade: kind === "pickOff" || (kind === "arrowStorm" && d === 1) ? evadePreview(st, u, t) : null, nums: Object.assign({}, n) };
+      evade: kind === "pickOff" || (kind === "arrowStorm" && d === 1) ? evadePreview(st, u, t) : null, nums: Object.assign({}, n) });
   }
   /** v3.12: everything the board shows about an Arc Hit centred on hex `h` (empty or a friend): the hits (exact), the arc,
       who reacts and how (played on a scratch copy after the hits, as doArcCentre does), or why nobody can (the fort). */
@@ -1335,7 +1414,7 @@
     let react = null;
     if (r && r.fort) react = { fort: true };
     else if (r && r.kind === "parry") react = { kind: "parry", by: r.x.uid, amount: parryAmount(st, u), removes: parryAmount(st, u) >= effHp(st, u) - EPS };
-    else if (r && r.kind === "trample") { const tp = tramplePreview(s, su, r.x); react = Object.assign({ kind: "trample" }, tp); }
+    else if (r && r.kind === "trample") { const tp = tramplePreview(s, su, r.x, r.x.hp); react = Object.assign({ kind: "trample" }, tp); }
     return { kind: "arcHit", name: specialName("arcHit"), target: null, centre: h, friend: friend ? friend.uid : null, hits, arc: fieldOf(st).arcOf(u.hex, h),
       behind: null, parry: react && react.kind === "parry" ? { by: react.by, amount: react.amount, ifSurvives: false } : null, react,
       capture: null, evade: null, nums: Object.assign({}, specNums(st, "arcHit")) };
@@ -1913,7 +1992,7 @@
     if (!st2 || st2.hp <= 0) return null;
     const strike = specialHit(s, su, st2, mult);
     const parry = st2.braced && card(s, st2).brace === "parry" && !(sw(s, "parryFirstOnly") && st2.parryUsed) && !(sw(s, "parryNeedsSurvivor") && strike.kills) ? { by: st2.uid, amount: parryAmount(s, su), ifSurvives: sw(s, "parryNeedsSurvivor") } : null;
-    const trample = sw(s, "cavalry") && st2.braced && card(s, st2).brace === "trample" && !st2.trampleUsed && !strike.kills ? { by: st2.uid, amount: half(card(s, st2).str * (s.rs.game.trampleDamagePct || 0) / 100) } : null;
+    const trample = strike.kills || !trampleReady(s, su, st2, 1) ? null : +s.rs.game.trampleHpPct > 0 ? tramplePreview(s, su, st2, st2.hp - strike.dmg) : { by: st2.uid, amount: trampleAmount(s, st2, st2.hp) };
     return Object.assign(base, { kind, name: specialName(kind), target: t.uid, mult, hits: [strike].concat(base.rideHits), strike,
       parry, trample, capture: capturePreview(s, su, st2), evade: kind === "breakaway" ? evadePreview(s, su, st2) : null, nums: Object.assign({}, specNums(st, kind)) });
   }
@@ -2244,9 +2323,11 @@
         if (t.team === u.team || !canAttackFrom(st, u, u.hex, t)) continue;
         const b = breakdown(st, u, t, u.hex);
         const cs = dieCases(st).map(([d, p]) => [applyDie(st, b.value, d, b.dodge), p]);
+        const qd = quickDrawPreview(st, u, t, cs.some(([dm]) => dm < effHp(st, t) - EPS));   // v3.18
         attacks.push({ target: t.uid, value: b.value, dodge: b.dodge, parts: b.parts, detail: b.detail, low: cs[0][0], high: cs[cs.length - 1][0], cases: cs,
           killChance: cs.reduce((s2, [dm, p]) => s2 + (dm >= effHp(st, t) - 1e-9 ? p : 0), 0), pooled: isHolder(st, t), effHp: effHp(st, t), capture: isHolder(st, t) ? null : capturePreview(st, u, t),
           evade: evadePreview(st, u, t), trample: tramplePreview(st, u, t) });
+        if (qd) attacks[attacks.length - 1].quickDraw = qd;
       }
     }
     let pull = null;
@@ -2375,6 +2456,6 @@
      saved matches. Code that works on a match reads the match's field instead: fieldOf(st). */
   const { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, flagBetween, arcOf, hexBehind, lineBetween } = LEGACY;
   const api = { COLS, NCOL, NROW, FLAG, CELLS, CELLSET, NBRS, GOAL, parse, geo, dist, deployZone, FIELDS, fieldOf, fieldFor, deployRadiusFor, matchSize, foeOf, clone, card, alive, unitByUid,
-    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, arcCentres, arcCentreWhy, arcCentrePreview, arcReactReady, reactSort, chargeRides, breakawayPlan, breakawayReach, ridePreview, rideTargetsNow, closedToVault, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, tramplePreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, staminaStack, nextStamina, breakdown, applyDie, beingsLost, capOf, ucOf, fmt, d6 };
+    newMatch, act, apply, route, canAttackAfter, rangeHexes, evadeHexes, killConsequences, enemyPreview, specialOf, specialName, specialCanTarget, specialHits, specialPreview, arcCentres, arcCentreWhy, arcCentrePreview, arcReactReady, reactSort, chargeRides, breakawayPlan, breakawayReach, ridePreview, rideTargetsNow, closedToVault, specialState, warmupBlock, fireBlock, arcOf, hexBehind, lineBetween, SPECIAL_NAMES, cloneLite, poolSplit, hpShown, flagShown, seededRandom, makeSeed, options, canAttackFrom, capturePreview, pullValue, canPullFrom, flagBetween, dieCases, diceMultiplier, normalDie, rollWith, parryAmount, parryPreview, trampleAmount, tramplePreview, quickDrawAmount, quickDrawPreview, evadePreview, whyNoMove, blockReasons, tackleCostFor, tiebreak, turnLimit, turnLimitFor, commandFor, capOfLineup, dodgeRoom, half, holderOf, isHolder, effHp, flagLeft, homeOf, zoneFor, status, zones, reachMap, STAMINA_EFFECTS, baseStamina, braceTiredness, staminaFloor, staminaMods, addStaminaMod, staminaWith, staminaStack, nextStamina, breakdown, applyDie, beingsLost, capOf, ucOf, fmt, d6 };
   if (typeof module !== "undefined") module.exports = api; else root.GGEngine = api;
 })(this);

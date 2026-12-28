@@ -21,8 +21,11 @@
     fullStamina: { name: "Second Wind", line: () => "Its brace costs no Stamina next turn." },
     spike: { name: "Set Spear", line: (rs) => `When braced, deals ${fmt(rs.spikeDamage)} to an enemy that steps next to it.` },
     noSupport: { name: "Fend", line: () => "When braced, attackers get no Support against it." },
-    trample: { name: "Trample", line: (rs) => `When braced, the first enemy to hit it in melee each turn takes ${fmt(rs.game.trampleDamagePct || 0)}% of its Strength, then they swap hexes.` },
-    pursuit: { name: "Pursuit", line: (rs) => `When braced, an enemy stepping away from it takes ${fmt(rs.game.pursuitDamagePct || 0)}% of its Strength and is Pursued: ${fmt(rs.game.pursuitStamina || 0)} Stamina down next turn.` }
+    // Brief 069 (v3.18): Hunker Down and Quick Draw; Trample from the HP left; Pursuit without damage
+    hunker: { name: "Hunker Down", line: (rs) => `When braced, takes ${fmt(rs.game.hunkerReduction !== undefined ? rs.game.hunkerReduction : rs.game.braceReduction)} less from each hit instead of ${fmt(rs.game.braceReduction)}.` },
+    quickDraw: { name: "Quick Draw", line: (rs) => { const c = Object.values(rs.cards || {}).find((x) => x.brace === "quickDraw"), r = c ? c.range : 3; return `When braced, shoots back at the first enemy each turn that hits it from ${r <= 2 ? "2" : r === 3 ? "2 or 3" : `2 to ${fmt(r)}`} hexes away: ${fmt(rs.game.quickDrawPct || 0)}% of its own Strength.`; } },
+    trample: { name: "Trample", line: (rs) => (+rs.game.trampleHpPct > 0) ? `When braced, the first enemy to hit it from next to it each turn takes ${fmt(rs.game.trampleHpPct)}% of the HP it has left, then they swap hexes.` : `When braced, the first enemy to hit it in melee each turn takes ${fmt(rs.game.trampleDamagePct || 0)}% of its Strength, then they swap hexes.` },
+    pursuit: { name: "Pursuit", line: (rs) => !(+rs.game.pursuitDamagePct > 0) ? `When braced, an enemy stepping away from it is Pursued: ${fmt(rs.game.pursuitStamina || 0)} Stamina down next turn.` : `When braced, an enemy stepping away from it takes ${fmt(rs.game.pursuitDamagePct || 0)}% of its Strength and is Pursued: ${fmt(rs.game.pursuitStamina || 0)} Stamina down next turn.` }
   };
 
   /** Specials (Brief 011, 5e): what each does, worded from the rule set's numbers. */

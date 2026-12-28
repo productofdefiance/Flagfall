@@ -115,8 +115,14 @@
   }
   /** The special's range: a double line in every hex (3px at 1.8 inside + 1.2px at 5.8; 3px further in where the hex
       also carries the range line). */
-  function specialOutline(st, u, from, color, lined) {
-    return E.rangeHexes(st, u.uid, from, "special").map((h) => {
+  function specialOutline(st, u, from, color, lined, hexes) {
+    // Brief 069: an enemy rider's whole next turn covers most of a phone's field, so its double line runs once round the
+    // edge of the area (as a Ranged unit's range does), not in every hex.
+    if (hexes && ["charge", "breakaway"].includes(E.specialOf(st, u))) {
+      const set = new Set(hexes.concat(from)), edge = (inset, w) => `<path class="riderange" d="${outlinePath(set, inset)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" pointer-events="none"/>`;
+      return hexes.length ? edge(1.8, 3) + edge(5.8, 1.2) : "";
+    }
+    return (hexes || E.rangeHexes(st, u.uid, from, "special")).map((h) => {
       const [x, y] = pos(h), k = lined.has(h) ? 3 : 0;
       return `<polygon points="${hexPts(x, y, R - (1.8 + k) / AP)}" fill="none" stroke="${color}" stroke-width="3" pointer-events="none"/><polygon points="${hexPts(x, y, R - (5.8 + k) / AP)}" fill="none" stroke="${color}" stroke-width="1.2" pointer-events="none"/>`;
     }).join("");
@@ -270,11 +276,11 @@
     }
     // Range (section 3), redrawn from the end hex while a move is previewed; the special's range when it can fire.
     let rangeSvg = "", badges = "", routeSvg = "";
-    const rangeOf = (u, from, col, spCol, spReady) => {
+    const rangeOf = (u, from, col, spCol, spReady, spHexes) => {
       const ro = rangeOutline(st, u, from, col);
       rangeSvg += ro.svg;
       if (ro.svg) keyNote(u.team === v ? "range" : "enemyRange", `What ${UI.unitName(st, u)} can hit from ${from}.`);
-      if (spReady) { const so = specialOutline(st, u, from, spCol, ro.lined); if (so) { rangeSvg += so; keyNote(u.team === v ? "special" : "enemySpecial", `${E.specialName(E.specialOf(st, u))}: what ${UI.unitName(st, u)}'s special can hit from ${from}.`); } }
+      if (spReady) { const so = specialOutline(st, u, from, spCol, ro.lined, spHexes); if (so) { rangeSvg += so; keyNote(u.team === v ? "special" : "enemySpecial", `${E.specialName(E.specialOf(st, u))}: what ${UI.unitName(st, u)}'s special can hit ${spHexes && ["charge", "breakaway"].includes(E.specialOf(st, u)) ? "next turn, moving first if it needs to" : `from ${from}`}.`); } }
     };
     if (opts && sel && !ui.armed && !(ui.sheet && ui.sheet.kind !== "info") && !opts.evading) {
       const ready = !!(opts.special && opts.special.state === "Charged" && opts.special.fire);
@@ -283,7 +289,7 @@
         else { badges += badge(rt.end, "noattack"); keyNote("noattack", `${UI.unitName(st, sel)} can't attack after moving to ${rt.end}.`); }
       } else if (!E.status(st, sel).reloading) rangeOf(sel, sel.hex, mine, "var(--specialRange)", ready);   // Brief 066: no range on its reload turn
     }
-    if (ep && !epIdle) rangeOf(enemy, enemy.hex, theirs, "var(--plum)", ep.specialNext);
+    if (ep && !epIdle) rangeOf(enemy, enemy.hex, theirs, "var(--plum)", ep.specialNext, ep.special);
     // The previewed move (section 4): route, arrow, stop short, badges for what happens on the way.
     if (rt && sel) {
       const pts = rt.path.map(pos), k = rt.path.indexOf(rt.end);
@@ -302,7 +308,7 @@
         if (e.type === "mark") { badges += badge(e.hex, "mark"); keyNote("mark", `${by ? `The ${UI.unitName(st, by)} on ${by.hex}` : "An enemy"} marks ${e.hex}: the move stops there.`); }
         if (e.type === "spear" && by) { badges += badge(by.hex, "spear"); keyNote("spear", `The braced ${UI.unitName(st, by)} on ${by.hex} deals ${fmt(e.amount)} when ${UI.unitName(st, sel)} arrives on ${e.hex}.`); }
         if (e.type === "tackle" && by) { badges += badge(by.hex, "tackle", e.amount); keyNote("tackle", `Breaking away from ${UI.unitName(st, by)} costs ${fmt(e.amount)} more Stamina.`); }
-        if (e.type === "pursuit" && by) { badges += FXD.pursuitBadge(pos(e.hex), R * AP); keyNote("pursuit", `The braced ${UI.unitName(st, by)} on ${by.hex} pursues ${UI.unitName(st, sel)} for ${fmt(e.amount)} as it steps away: Pursued, ${fmt(st.rs.game.pursuitStamina || 0)} Stamina down next turn.`); }
+        if (e.type === "pursuit" && by) { badges += FXD.pursuitBadge(pos(e.hex), R * AP); keyNote("pursuit", !(e.amount > 0) ? `The braced ${UI.unitName(st, by)} on ${by.hex} pursues ${UI.unitName(st, sel)} as it steps away: ${fmt(st.rs.game.pursuitStamina || 0)} Stamina down next turn.` : `The braced ${UI.unitName(st, by)} on ${by.hex} pursues ${UI.unitName(st, sel)} for ${fmt(e.amount)} as it steps away: Pursued, ${fmt(st.rs.game.pursuitStamina || 0)} Stamina down next turn.`); }
       }
       // Brief 012: hexes ridden over with Vault (a gold ring round each unit vaulted)
       for (const h of rt.vaulted || []) { const [x, y] = pos(h); routeSvg += `<circle cx="${x}" cy="${y}" r="${tr + 5}" fill="none" stroke="var(--keeper)" stroke-width="2.4" stroke-dasharray="4 3" pointer-events="none"/>`; keyNote("vault", `${UI.unitName(st, sel)} rides over ${h} (Vault).`); }
@@ -363,7 +369,7 @@
       let m = "";
       for (const deg of [45, 135, 225, 315]) { const a = (deg * Math.PI) / 180, c = Math.cos(a), s2 = Math.sin(a); m += `M${(x + c * (tr + 3)).toFixed(1)} ${(y + s2 * (tr + 3)).toFixed(1)}L${(x + c * (tr + 10)).toFixed(1)} ${(y + s2 * (tr + 10)).toFixed(1)}`; }
       out += `<path d="${m}" stroke="#fff" stroke-width="6.1" stroke-linecap="round" pointer-events="none"/><path d="${m}" stroke="${theirs}" stroke-width="3.6" stroke-linecap="round" pointer-events="none"/>`;
-      keyNote("canHit", `${UI.unitName(st, enemy)} can hit ${UI.unitName(st, t)} from where it stands.`);
+      keyNote("canHit", `${UI.unitName(st, enemy)} can hit ${UI.unitName(st, t)} ${ep.range.includes(t.hex) || !["charge", "breakaway"].includes(E.specialOf(st, enemy)) ? "from where it stands" : `with ${E.specialName(E.specialOf(st, enemy))} next turn`}.`);
     }
     if (opts && ui.drag && ui.drag.active) for (const uid of opts.swaps) { const f = E.unitByUid(st, uid); const [x, y] = pos(f.hex); out += `<circle cx="${x}" cy="${y}" r="${tr + 6}" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-dasharray="5 3" pointer-events="none"/>`; }
     // Firing a special (5c): legal targets ringed as Attack's are; Arc Hit outlines its arc around the chosen target.
@@ -397,7 +403,7 @@
     if (opts && sel && ui.sheet) {
       const A = pos(sel.hex), line = UI.lineKind(st.rs, sel.card), t = ui.sheet.target && E.unitByUid(st, ui.sheet.target);
       const at = ui.sheet.kind === "attack" && t && opts.attacks.find((x) => x.target === t.uid);
-      if (at && at.trample && at.trample.swap) { aim = FXD.trampleAim(A, pos(t.hex), line, R * AP); keyNote("trample", `If ${UI.unitName(st, t)} survives, it tramples ${UI.unitName(st, sel)} for ${fmt(at.trample.amount)} and they swap: you'd stand on ${t.hex}.`); }   // Brief 012: frame 29
+      if (at && at.trample && at.trample.swap) { aim = FXD.trampleAim(A, pos(t.hex), line, R * AP); keyNote("trample", `If ${UI.unitName(st, t)} survives, it tramples ${UI.unitName(st, sel)} for ${UI.trampleNum(at.trample)} and they swap: you'd stand on ${t.hex}.`); }   // Brief 012: frame 29
       else if (at) aim = FXD.strike({ shape: line, from: A, to: pos(t.hex) }, 1);
       else if (ui.sheet.kind === "special" && t && opts.special) {
         const p = GGApp.spPick(st, sel, opts, t.uid), kind = E.specialOf(st, sel), shp = FXD.SPECIAL_LINE[kind] || "cut";
