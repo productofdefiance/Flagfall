@@ -98,7 +98,7 @@
       "seed_as": "brace-13v13"
     },
     {
-      "name": "v318-quickDrawPct-0-7v7",
+      "name": "v318-noquickdraw-7v7",
       "a": "brain17",
       "b": "brain17",
       "rules": "v3.18",
@@ -111,7 +111,7 @@
       "seed_as": "brace-7v7"
     },
     {
-      "name": "v318-hunkerReduction-2-7v7",
+      "name": "v318-plainbrace-7v7",
       "a": "brain17",
       "b": "brain17",
       "rules": "v3.18",
@@ -124,7 +124,7 @@
       "seed_as": "brace-7v7"
     },
     {
-      "name": "v318-quickDrawPct-0-13v13",
+      "name": "v318-noquickdraw-13v13",
       "a": "brain17",
       "b": "brain17",
       "rules": "v3.18",
@@ -137,7 +137,7 @@
       "seed_as": "brace-13v13"
     },
     {
-      "name": "v318-hunkerReduction-2-13v13",
+      "name": "v318-plainbrace-13v13",
       "a": "brain17",
       "b": "brain17",
       "rules": "v3.18",
@@ -150,7 +150,7 @@
       "seed_as": "brace-13v13"
     },
     {
-      "name": "v317-allLR-7v7",
+      "name": "v317-all-lr-7v7",
       "a": "brain17",
       "b": "brain17",
       "rules": "v3.17",
@@ -159,10 +159,10 @@
       "games": 400,
       "lineup_a": "LR LR LR LR LR LR LR",
       "lineup_b": "LR LR LR LR LR LR LR",
-      "seed_as": "brace-allLR"
+      "seed_as": "brace-all-lr"
     },
     {
-      "name": "v318-allLR-7v7",
+      "name": "v318-all-lr-7v7",
       "a": "brain17",
       "b": "brain17",
       "rules": "v3.18",
@@ -171,10 +171,10 @@
       "games": 400,
       "lineup_a": "LR LR LR LR LR LR LR",
       "lineup_b": "LR LR LR LR LR LR LR",
-      "seed_as": "brace-allLR"
+      "seed_as": "brace-all-lr"
     },
     {
-      "name": "v317-allHR-7v7",
+      "name": "v317-all-hr-7v7",
       "a": "brain17",
       "b": "brain17",
       "rules": "v3.17",
@@ -183,10 +183,10 @@
       "games": 400,
       "lineup_a": "HR HR HR HR HR HR HR",
       "lineup_b": "HR HR HR HR HR HR HR",
-      "seed_as": "brace-allHR"
+      "seed_as": "brace-all-hr"
     },
     {
-      "name": "v318-allHR-7v7",
+      "name": "v318-all-hr-7v7",
       "a": "brain17",
       "b": "brain17",
       "rules": "v3.18",
@@ -195,7 +195,7 @@
       "games": 400,
       "lineup_a": "HR HR HR HR HR HR HR",
       "lineup_b": "HR HR HR HR HR HR HR",
-      "seed_as": "brace-allHR"
+      "seed_as": "brace-all-hr"
     }
   ]
 }
