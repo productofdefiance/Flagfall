@@ -171,7 +171,7 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
   - `brain.js` (*all*, the Opponent tab has no rule set of its own): "Trample worth", "Pursuit worth", "Pursuit set-up" say what v3.18 changes; "Quick Draw worth" is new.
   - `primer/lessons.js` (*all*): the Brace lesson, "every hit on it loses 2".
   - Searched and left: Parry's "first melee attacker" and "% of the attacker's Strength", Armor's "every hit", "Every hit and pull does at least this": all still true.
-- **Checks run and results (paste regression hashes):** GitHub: all 107 checks of the lab run on the bot's new rule passed, `board_check.js` included. Replay hashes: all 119 lines, match3 to v3.17, are the same on the previous board and this one.
+- **Checks run and results (paste regression hashes):** GitHub: every pull request check passes on the final code, and all 109 checks of the last lab run, `board_check.js` included. Replay hashes: all 119 lines, match3 to v3.17, are the same on the previous board and this one.
   <details><summary>Hashes (previous board = this board)</summary>
 
   ```
@@ -298,20 +298,20 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
   </details>
 
   In the session: Brains 5 to 16 at 7v7 and Brain 17 at 13v13 on v3.17, and Brain 17 at 9v9 on v3.11 and v3.13 to v3.17, one game each: the same actions and log on the previous board and this one.
-- **Baseline table (rule changes only):** release runs, Brain 17 mirrors, 1,000 games a format, v3.17 (main's filed v4.13.00 run) → v3.18 (v4.13.01+069, with the bot's new rule). Tiebreak wins and draws are apart from KOs.
+- **Baseline table (rule changes only):** release runs, Brain 17 mirrors, 1,000 games a format, v3.17 (main's filed v4.13.00 run) → v3.18 (v4.13.02+069, the version to merge). Tiebreak wins and draws are apart from KOs.
 
   | | 5v5 | 7v7 | 9v9 | 13v13 |
   |---|---|---|---|---|
-  | Holder KO | 85.9% → 86.6% | 85.7% → 85.9% | 88.6% → 88.8% | 92.6% → 93.9% |
-  | Pull KO | 0.1% → 0.0% | 0.0% → 0.2% | 0.1% → 0.0% | 0.8% → 0.6% |
-  | TKO | 4.1% → 4.6% | 3.4% → 3.8% | 3.1% → 2.4% | 2.1% → 1.0% |
-  | Tiebreak wins | 6.2% → 4.9% | 7.3% → 6.7% | 7.1% → 7.3% | 3.9% → 3.9% |
-  | Draws | 3.7% → 3.9% | 3.6% → 3.4% | 1.1% → 1.5% | 0.6% → 0.6% |
-  | Ended on turn limit | 9.9% → 8.8% | 10.9% → 10.1% | 8.2% → 8.8% | 4.5% → 4.5% |
-  | Games with a pull | 0.1% → 0.0% | 0.0% → 0.2% | 0.2% → 0.0% | 0.8% → 0.8% |
-  | First mover, of decisive games | 34.5% → 33.3% | 49.4% → 50.1% | 34.6% → 34.4% | 51.0% → 48.4% |
+  | Holder KO | 85.9% → 86.7% | 85.7% → 87.5% | 88.6% → 90.0% | 92.6% → 93.5% |
+  | Pull KO | 0.1% → 0.0% | 0.0% → 0.2% | 0.1% → 0.3% | 0.8% → 0.3% |
+  | TKO | 4.1% → 3.8% | 3.4% → 3.7% | 3.1% → 2.3% | 2.1% → 1.8% |
+  | Tiebreak wins | 6.2% → 5.1% | 7.3% → 6.6% | 7.1% → 5.9% | 3.9% → 3.8% |
+  | Draws | 3.7% → 4.4% | 3.6% → 2.0% | 1.1% → 1.5% | 0.6% → 0.6% |
+  | Ended on turn limit | 9.9% → 9.5% | 10.9% → 8.6% | 8.2% → 7.4% | 4.5% → 4.4% |
+  | Games with a pull | 0.1% → 0.0% | 0.0% → 0.2% | 0.2% → 0.4% | 0.8% → 0.4% |
+  | First mover, of decisive games | 34.5% → 37.0% | 49.4% → 53.9% | 34.6% → 36.8% | 51.0% → 53.2% |
 
-  Nothing moved by more than about 2 standard errors of the difference; the largest is TKO at 13v13 (2.1% → 1.0%, 2.0), one of 32 comparisons. **5v5:** 9.9% → 8.8% end on the turn limit, so the rise to 12.7% in the first run went away when the bot stopped bracing archers there (likely, not isolated; `brace-benefits-read` compares the same deals). The first mover's low share at 5v5 and 9v9 is known and belongs to brief 067.
+  The largest moves are at 7v7, about 2 standard errors each: fewer draws (3.6% → 2.0%) and a higher first mover's share (49.4% → 53.9%). Two of that size among 32 comparisons is about what chance gives. Each release run deals its own games, so the like-for-like comparison is `brace-benefits-read`, below. An earlier release run with the same bot (v4.13.01+069) ended 8.8 / 10.1 / 8.8 / 4.5% on the turn limit. The first mover's low share at 5v5 and 9v9 is known and belongs to brief 067.
 - **Bot minimum (met / not met, with numbers):** **met, by the Editor's rule of 27 Dec.** `quickDrawBrace` is 1.5 and 0 at 5v5, counted only when the three conditions hold. `quickdraw-weight-2`, 1.5 against 0, 400 games each on `quickdraw-weight`'s deals:
 
   | | 7v7 | 9v9 | 13v13 | Pooled |
@@ -336,8 +336,50 @@ One 13v13 with a Light Ranged, a Heavy Ranged and both riders.
   - 5v5 fails at every value; that is what sinks 1 and 1.5. The untaught bot (0) braces a Light Ranged on 0.3% of its turns.
   - At 1, the 6.2% is mostly 5v5 (16.4%); the other three formats sit at 3.6%, under the 5% bar.
   - At 1.5, a braced Light Ranged was hit from next to it 144 times, from 2 or 3 hexes 93 times and from further 20 times in 1,600 games, and Quick Draw fired 51 times. It never removed an attacker.
+- **`brace-benefits-read` (6,400 games, Brain 17 mirrors, the same deals within a format; run in the daytime, as the Editor asked):** **no stall. No `ASK` under the stall rule:** no v3.18 line ends on the turn limit more often than its v3.17 line by 2 standard errors.
+
+  | Line (400 games) | Holder KO | Pull KO | TKO | Tiebreak | Draw | Turn limit | Against v3.17 | First mover |
+  |---|---|---|---|---|---|---|---|---|
+  | v3.17, 5v5 | 90.8% | 0.0% | 2.8% | 4.2% | 2.2% | 6.5% |  | 38.0% |
+  | v3.18, 5v5 | 90.5% | 0.0% | 2.8% | 4.5% | 2.2% | 6.8% | +0.3 (+0.1 SE) | 38.1% |
+  | v3.17, 7v7 | 86.2% | 0.0% | 3.5% | 5.5% | 4.8% | 10.2% |  | 49.3% |
+  | v3.18, 7v7 | 88.8% | 0.0% | 3.5% | 6.2% | 1.5% | 7.8% | -2.5 (-1.2 SE) | 50.9% |
+  | v3.18, 7v7, no Quick Draw | 88.2% | 0.0% | 3.8% | 6.0% | 2.0% | 8.0% | -2.2 (-1.1 SE) | 51.6% |
+  | v3.18, 7v7, Heavy Ranged brace 2 | 87.5% | 0.2% | 3.0% | 6.5% | 2.8% | 9.2% | -1.0 (-0.5 SE) | 52.1% |
+  | v3.17, 9v9 | 88.0% | 0.2% | 3.2% | 7.0% | 1.5% | 8.5% |  | 34.7% |
+  | v3.18, 9v9 | 88.5% | 0.0% | 3.2% | 6.8% | 1.5% | 8.2% | -0.3 (-0.1 SE) | 33.0% |
+  | v3.17, 13v13 | 91.8% | 0.8% | 2.8% | 3.8% | 1.0% | 4.8% |  | 48.3% |
+  | v3.18, 13v13 | 93.8% | 0.5% | 1.5% | 3.5% | 0.8% | 4.2% | -0.5 (-0.3 SE) | 49.4% |
+  | v3.18, 13v13, no Quick Draw | 92.8% | 0.5% | 2.0% | 4.0% | 0.8% | 4.8% | +0.0 (+0.0 SE) | 50.1% |
+  | v3.18, 13v13, Heavy Ranged brace 2 | 92.8% | 0.5% | 2.0% | 4.0% | 0.8% | 4.8% | +0.0 (+0.0 SE) | 53.3% |
+  | v3.17, all Light Ranged | 37.5% | 1.0% | 5.5% | 1.2% | 54.8% | 56.0% |  | 31.2% |
+  | v3.18, all Light Ranged | 72.2% | 2.0% | 9.0% | 10.0% | 6.8% | 16.8% | -39.3 (-12.6 SE) | 12.0% |
+  | v3.17, all Heavy Ranged | 16.0% | 0.8% | 13.2% | 4.8% | 65.2% | 70.0% |  | 70.0% |
+  | v3.18, all Heavy Ranged | 13.5% | 0.8% | 14.8% | 3.2% | 67.8% | 71.0% | +1.0 (+0.3 SE) | 68.1% |
+
+  - **5v5 first:** 6.5% → 6.8% on the same deals, one game in 400 more. The 12.7% of the first release run came from the bot bracing archers at 5v5 (it was the only difference in play there; likely, as that run also dealt other games).
+  - **All Light Ranged:** the turn limit falls from 56.0% to 16.8% (−12.6 SE) and draws from 54.8% to 6.8%. The feared stall went the other way. Likely the bot's bracing and Quick Draw together; not isolated.
+  - **But the side that moves first now wins only 12.0% of decided all-Light-Ranged games (31.2% on v3.17).** Outside the stall rule, so raised on its own: F069-3.
+  - **All Heavy Ranged:** 70.0% → 71.0%: still stalls most of the time, no worse for Hunker Down.
+  - **Each benefit alone:** taking out Quick Draw, or putting the Heavy Ranged's brace back to 2, moves no line by more than the noise at 7v7 or 13v13. With default lineups these two benefits change little in bot games.
+
+  **`braces_by_unit`,** default lineups, four formats together, v3.17 → v3.18 (both sides, 1,600 games each):
+
+  | Unit | Turns ended braced | Hit while braced: next to it / 2–3 hexes / further | Removed by those hits | Its benefit fired | Damage dealt | Attackers removed |
+  |---|---|---|---|---|---|---|
+  | Heavy Melee (Parry) | 7.9% → 8.2% | 2092/42/28 → 2190/42/19 | 19 → 26 | 1049 → 1090 | 1979.5 → 2050 | 0 → 2 |
+  | Light Melee | 2.2% → 2.2% | 347/149/24 → 351/151/13 | 118 → 126 | – | – | – |
+  | Heavy Anti-Cavalry (Set Spear) | 0.9% → 0.9% | 97/50/78 → 85/69/70 | 20 → 19 | 65 → 60 | 130 → 120 | 0 → 0 |
+  | Light Anti-Cavalry | 0.5% → 0.5% | 30/16/4 → 34/12/5 | 6 → 8 | – | – | – |
+  | Heavy Ranged (Hunker Down) | 1.8% → 2.7% | 239/94/31 → 314/84/35 | 103 → 74 | – | – | – |
+  | Light Ranged (Quick Draw) | 2.1% → 4.2% | 39/16/5 → 21/10/8 | 32 → 21 | 0 → 5 | 0 → 10 | 0 → 0 |
+  | Heavy Cavalry (Trample) | 1.0% → 1.0% | 17/19/36 → 5/10/23 | 3 → 3 | 10 → 1 | 25 → 1.5 | 0 → 0 |
+  | Light Cavalry (Pursuit) | 0.1% → 0.1% | 2/2/0 → 1/1/1 | 2 → 3 | 1 → 1 | 1.5 → 0 | 0 → 0 |
+
+  - Used: Parry, by far; the Heavy Ranged and Light Ranged brace more often than on v3.17. Barely used: every other brace.
+  - **Trample and Pursuit fired too rarely to be read** (1 each on v3.18). Nothing here says they are balanced.
 - **Primer (lessons added or changed, or none):** one line, the Brace lesson. Every lesson can be finished on v3.18 (`test_primer.js`, 612 checks).
 - **Settings review (brain builds only): settings with no effect found; settings that seem to be missing (with evidence):** **`model.quickDrawBrace`: no effect found on results** under its new rule: 1.5 against 0 (off) wins 49.7% of 1,126 KO/TKO games. It does change play (5.2% of archer turns braced against 0.4%). Values above and below 1.5 were screened only under the first rule (1 and 3, the table above), not again. `cav.pursuitBrace` does nothing on v3.18: it multiplies Pursuit's damage, which is 0. `cav.trampleBrace` still counts only melee enemies in reach, though a shot from next to the rider now sets Trample off too. Neither was tuned: brief 067's job.
 - **Known gaps:** The bot's condition 1 looks at one enemy at a time, by its average hit: two shooters who together would remove the archer don't stop it bracing. `canThreaten` ignores blockers, so condition 2 errs towards not bracing. Trample and Pursuit fire too rarely in bot games to be read (4 and 0 in 230 games), so nothing here says they are balanced.
-- **Flags closed / opened:** F069-1 and F069-2, both opened and closed here (`flags/069.md`).
+- **Flags closed / opened:** F069-1 and F069-2, both opened and closed here; F069-3 opened (`flags/069.md`).
 - **Pull request:** https://github.com/productofdefiance/Flagfall/pull/227 (branch `claude/youthful-keller-sj0xv7`).
