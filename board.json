@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-28T02:03:33.927Z",
- "board": "STATUS · updated 27 Dec 2026, 9:03 pm ET\n\nNEEDS YOU · 1\n  1. F069-2 · 27 Dec · No quickDrawBrace passes the brief's rule. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D2\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.13.02 · Build 59 · Rules v3.17 · Brain 17\n  Building: 069 → YY · would be v4.14.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (27 Dec, 4:39 am ET)\n  Queue: 4 jobs waiting, oldest 0 min\n  same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec\n  same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec\n  nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.13.00: stalls 9.9% In zone · fairness 34.5% Below · bot speed 0.97 s Under\n  7v7 v4.13.00: stalls 10.9% In zone · fairness 49.4% In zone · bot speed 1.3 s Under\n  9v9 v4.13.00: stalls 8.2% In zone · fairness 34.6% Below · bot speed 3.1 s Under\n  13v13 v4.13.00: stalls 4.5% In zone · fairness 51.0% In zone · bot speed 6.5 s Under\n\nFLAGS (open, newest first)\n  ! F069-2 · ASK · 27 Dec · No quickDrawBrace passes the brief's rule. Against 0, KO/TKO share: value 1 wins 42.9% at…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n\nBUILDS\n  Building\n    069 Brace benefits · PR #227 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    067 Brain 18 ← 069\n    072 Set up and levy ← 067\n  Merged (last 3)\n    071-2 Squad memory · v4.13.02 · 27 Dec\n    071 Small ui batch · v4.13.01 · 27 Dec\n    068 Heavy skewer · v4.13.00 · 26 Dec\n\nCHATS\n  Open\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n    FF Main v4.12.00 - Open items · Light Cavalry HP ruling (#223), Skewer (#219), brace benefits brief 069, first lab night (UI batch 071 handed to FF UI v4.13.00 - Game setup) · opened 26 Dec\n    FF UI v4.13.00 - Game setup · brief 071 (small UI batch), then the game set-up screens, briefs 072 and 073 · opened 27 Dec\n    FF Specials v4.13.00 - · how specials are tapped and fired, starting with the extra tap on a charged special · opened 27 Dec\n    FF Games v4.13.01 - · game analysis; why a lone flag holder stops bracing · opened 27 Dec\n  Closed (last 5)\n    FF UI v4.11.00 - v4.13.00 · closed 27 Dec · set-up, Levy, Veto and Trade screens drawn in two rounds; carried on by FF UI…\n    FF Main v4.11.02 - v4.12.00 · closed 26 Dec · Cavalry, match report (scorecard, trades), night window and lab queue reviewed…\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n",
+ "updated": "2026-12-28T02:04:58.622Z",
+ "board": "STATUS · updated 27 Dec 2026, 9:04 pm ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.13.02 · Build 59 · Rules v3.17 · Brain 17\n  Building: 069 → YY · would be v4.14.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (27 Dec, 4:39 am ET)\n  Queue: 14 jobs waiting, oldest 2 min · lab using 1 of 20\n  same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec\n  same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec\n  nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.13.00: stalls 9.9% In zone · fairness 34.5% Below · bot speed 0.97 s Under\n  7v7 v4.13.00: stalls 10.9% In zone · fairness 49.4% In zone · bot speed 1.3 s Under\n  9v9 v4.13.00: stalls 8.2% In zone · fairness 34.6% Below · bot speed 3.1 s Under\n  13v13 v4.13.00: stalls 4.5% In zone · fairness 51.0% In zone · bot speed 6.5 s Under\n\nFLAGS (open, newest first)\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n\nBUILDS\n  Building\n    069 Brace benefits · PR #227 · Draft · checks running · not reviewed\n  Ready to start\n    none\n  Waiting\n    067 Brain 18 ← 069\n    072 Set up and levy ← 067\n  Merged (last 3)\n    071-2 Squad memory · v4.13.02 · 27 Dec\n    071 Small ui batch · v4.13.01 · 27 Dec\n    068 Heavy skewer · v4.13.00 · 26 Dec\n\nCHATS\n  Open\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n    FF Main v4.12.00 - Open items · Light Cavalry HP ruling (#223), Skewer (#219), brace benefits brief 069, first lab night (UI batch 071 handed to FF UI v4.13.00 - Game setup) · opened 26 Dec\n    FF UI v4.13.00 - Game setup · brief 071 (small UI batch), then the game set-up screens, briefs 072 and 073 · opened 27 Dec\n    FF Specials v4.13.00 - · how specials are tapped and fired, starting with the extra tap on a charged special · opened 27 Dec\n    FF Games v4.13.01 - · game analysis; why a lone flag holder stops bracing · opened 27 Dec\n  Closed (last 5)\n    FF UI v4.11.00 - v4.13.00 · closed 27 Dec · set-up, Levy, Veto and Trade screens drawn in two rounds; carried on by FF UI…\n    FF Main v4.11.02 - v4.12.00 · closed 26 Dec · Cavalry, match report (scorecard, trades), night window and lab queue reviewed…\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n",
  "sections": [
   {
-   "title": "NEEDS YOU · 1",
+   "title": "NEEDS YOU · 0",
    "lines": [
     {
-     "text": "1. F069-2 · 27 Dec · No quickDrawBrace passes the brief's rule. · https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D2",
+     "text": "Nothing needs you.",
      "indent": 1,
-     "mark": "ask"
+     "mark": null
     },
     {
      "text": "Also: questions waiting in the Dev Handover (Roadmap, Open questions)",
@@ -41,7 +41,7 @@
      "mark": null
     },
     {
-     "text": "Queue: 4 jobs waiting, oldest 0 min",
+     "text": "Queue: 14 jobs waiting, oldest 2 min · lab using 1 of 20",
      "indent": 1,
      "mark": null
     },
@@ -90,11 +90,6 @@
   {
    "title": "FLAGS (open, newest first)",
    "lines": [
-    {
-     "text": "! F069-2 · ASK · 27 Dec · No quickDrawBrace passes the brief's rule. Against 0, KO/TKO share: value 1 wins 42.9% at…",
-     "indent": 1,
-     "mark": "ask"
-    },
     {
      "text": "  F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…",
      "indent": 1,
@@ -283,7 +278,7 @@
   }
  },
  "schema": 2,
- "updatedText": "27 Dec 2026, 9:03 pm ET",
+ "updatedText": "27 Dec 2026, 9:04 pm ET",
  "main": {
   "game": "v4.13.02",
   "build": 59,
@@ -297,11 +292,11 @@
  },
  "labKey": null,
  "queue": {
-  "text": "Queue: 4 jobs waiting, oldest 0 min",
+  "text": "Queue: 14 jobs waiting, oldest 2 min · lab using 1 of 20",
   "mark": null,
-  "jobsWaiting": 4,
-  "oldestWaitMin": 0,
-  "labUsing": 0
+  "jobsWaiting": 14,
+  "oldestWaitMin": 2,
+  "labUsing": 1
  },
  "nightly": {
   "state": "pass",
@@ -407,14 +402,6 @@
  ],
  "resultsMore": 0,
  "flags": [
-  {
-   "name": "F069-2",
-   "status": "ASK",
-   "date": "27 Dec",
-   "issue": "No quickDrawBrace passes the brief's rule. Against 0, KO/TKO share: value 1 wins 42.9% at 5v5 (−2.7 SE) and 50.2% over the other three formats; 1.5 wins 42.2% at 5v5 (−3.0 SE) and 48.9% over the others (−0.7 SE); 3 loses everywhere. Bracing a Light Ranged costs the bot games at 5v5 and is about…",
-   "issueFull": "No quickDrawBrace passes the brief's rule. Against 0, KO/TKO share: value 1 wins 42.9% at 5v5 (−2.7 SE) and 50.2% over the other three formats; 1.5 wins 42.2% at 5v5 (−3.0 SE) and 48.9% over the others (−0.7 SE); 3 loses everywhere. Bracing a Light Ranged costs the bot games at 5v5 and is about level elsewhere. Recommendation: 1.5, and 0 at 5v5 (Brain 17 already has a slot for a format's own value). No other format is below 50% by 2 SE, and a Light Ranged ends 10.8% of its turns braced there (value 1 reaches only 3.6%). Two cautions: this split was chosen after seeing the results, and Quick Draw then stays almost unseen in bot games at 5v5. The other choice is 0 everywhere, leaving it to brief 067.",
-   "next": "The Editor, 27 Dec: 1.5, and 0 at 5v5, counted only when three conditions hold (written into the brief). Built; closes when quickdraw-weight-2 has been read."
-  },
   {
    "name": "F060-5",
    "status": "OPEN",
@@ -24406,20 +24393,8 @@
   "latestStretchRuns": 1
  },
  "needsYou": {
-  "count": 1,
-  "rows": [
-   {
-    "kind": "ask",
-    "pill": "Needs an answer",
-    "title": "F069-2 · 27 Dec",
-    "body": "No quickDrawBrace passes the brief's rule.",
-    "action": {
-     "text": "Read the flag",
-     "href": "https://github.com/productofdefiance/Flagfall/blob/claude/youthful-keller-sj0xv7/flags/069.md#:~:text=F069%2D2"
-    },
-    "flag": "F069-2"
-   }
-  ],
+  "count": 0,
+  "rows": [],
   "last": {
    "kind": "questions",
    "pill": "Open questions",
@@ -24579,8 +24554,8 @@
  "openFlagsMore": 0,
  "tiles": {
   "building": 1,
-  "flagsAsk": 1,
-  "flagsNewest": "F069-2",
+  "flagsAsk": 0,
+  "flagsNewest": null,
   "flagsMoreAsk": 0,
   "flagsMoreOpen": 0
  }
