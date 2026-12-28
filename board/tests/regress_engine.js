@@ -49,6 +49,9 @@ for (const base of sets) if (mounted(base) && DEFAULT_BRAINS.brain16) for (const
 // Brief 060: and for Brain 17 (new lines; none above move).
 for (const base of sets) if (mounted(base) && DEFAULT_BRAINS.brain17) for (const size of [9, 13])
   if (base.lineups && base.lineups[size]) runs.push({ base, label: `${base.id} ${size}v${size} brain17`, pick: () => "brain17", sizes: [size], games: 3 });
+// Brief 067: and for Brain 18 (new lines; none above move).
+for (const base of sets) if (mounted(base) && DEFAULT_BRAINS.brain18) for (const size of [9, 13])
+  if (base.lineups && base.lineups[size]) runs.push({ base, label: `${base.id} ${size}v${size} brain18`, pick: () => "brain18", sizes: [size], games: 3 });
 // Brief 062: the cut. A run's kind is its label without the rule set ("brain17", "13v13 brain17", or nothing for the
 // plain lines). Kind by kind, in list order, its runs are dealt round the parts, starting at the part with the least
 // work so far (estimated as games × the squares of the team sizes; a part's own time is in its log). So every kind

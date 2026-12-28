@@ -323,6 +323,19 @@
   BRAIN_17.model.quickDrawBrace = 1.5;
   BRAIN_17.perFormat[5].quickDrawBrace = 0;
 
+  /* Brain 18 (Brief 067): Brain 17 (its quickDrawBrace included) plus settings, each at the value that changes nothing, so
+     as copied it plays Brain 17 game for game:
+     approach.respectOnce: read with respect 1; each warm special charges one unit, and Charge and Breakaway use the guesses.
+     approach.standoff, quietStart: after quietStart side-turns with no attack, special or pull, over the next 4, model.risk
+       and warmedRespect fall to (1 - standoff) of their value. Never in the opening.
+     model.killBonus: extra value for each enemy unit removed. model.fortSoon: fort defence looks two enemy turns ahead.
+     model.holdEvade 3 (a new value of an old setting): hold an Evade only while a friend's attack could count its Support. */
+  const BRAIN_18 = JSON.parse(JSON.stringify(BRAIN_17));
+  BRAIN_18.id = "brain18"; BRAIN_18.name = "Brain 18 (stand-offs and finishing)";
+  BRAIN_18.note = "Brain 17 with new settings for warm specials, stand-offs, finishing a unit and guarding its flag. All are off, so it plays as Brain 17 until the screens pick values.";
+  Object.assign(BRAIN_18.model, { killBonus: 0, fortSoon: 0 });
+  Object.assign(BRAIN_18.approach, { respectOnce: 0, standoff: 0, quietStart: 6 });
+
   const LABELS = {
     unitBase: ["Unit on the field", "Value of having a unit at all, so a kill is worth this plus the unit's HP."],
     keeperBase: ["Flagkeeper bonus", "Extra value of the Flagkeeper, on either side."],
@@ -358,7 +371,9 @@
     "model.fortGuard": ["Fort guard", "While our holder is on its flag and the enemy could finish it next turn: value of each friend within 2 hexes of it (up to 2), times the value per flag point. 0 = off."],
     "model.fortPull": ["Fort pull (1 on, 0 off)", "When our flag would be empty, it reads the enemy's best single pull next turn: pull Strength plus the Support its friends can bring into our goal zone, on the top die. If that could bring the flag down, leaving costs the Fort flag price. 0: only the sum of average pulls counts (Brain 12)."],
     "model.loneHold": ["Lone holder stays (1 on, 0 off)", "When the holder is its side's last unit and an enemy could pull our flag next turn, it leaves the flag only when the race check says its attack brings the enemy flag down before any enemy unit can bring ours down. 0: no such check (Brain 12)."],
-    "model.holdEvade": ["Hold an Evade (0, 1, 2)", "On rule sets where an Evade waits until the end of the turn: 1 lets a Light unit that has attacked wait while other units attack (it still gives Support), then step away if that scores better than staying. 2 always waits until no other unit can act (a lab ceiling). 0: it steps at once or not at all, as before."],
+    "model.killBonus": ["Finish a unit", "Extra value for each enemy unit it removes, by any attack, special or ride. Its own losses keep their price. Higher puts finishing a hurt enemy before spreading damage. 0 = off."],
+    "model.fortSoon": ["Fort looks two turns ahead (1 on, 0 off)", "1: Fort brace and Fort guard count every enemy that could strike the holder within two of its turns. 0: only those that could strike next turn. Does nothing while both of those are 0."],
+    "model.holdEvade": ["Hold an Evade (0, 1, 2, 3)", "On rule sets where an Evade waits until the end of the turn: 1 lets a Light unit that has attacked wait while other units attack (it still gives Support), then step away if that scores better than staying. 2 always waits until no other unit can act (a lab ceiling). 3: as 1, but only while a friend could still make an attack that counts its Support; otherwise it settles its step first. 0: it steps at once or not at all, as before."],
     "model.quickDrawBrace": ["Quick Draw worth", "On rule sets with Quick Draw (v3.18): a braced Light Ranged with its Quick Draw ready is worth this many times Quick Draw's damage when an enemy could hit it from 2 or 3 hexes next turn without removing it, no melee enemy could get next to it, and no enemy is in its own range. 0 = off (its value at 5v5)."],
     "model.fortFlag": ["Fort flag", "Fort flag: the price of leaving our flag where the enemy could pull it down next turn. 0 = Brain 10's old cost."],
     "model.flagDanger": ["Empty flag danger", "Cost of leaving our flag empty where enemy units could pull it down next turn."],
@@ -385,6 +400,9 @@
     "approach.holderJoins": ["B4 Holder joins the storm (1 on, 0 off)", "When the enemy has only its holder, our holder may leave our flag to storm, but only if the enemy holder can't reach our flag and pull it down first. The same as Brain 7's B4, on its own."],
     "approach.safe": ["A1 Safe approach (1 on, 0 off)", "A unit that ends its turn where an enemy can strike it first next turn, without having struck this turn and with no friend able to hit that enemy back next turn, counts that first strike as already taken. Striking first, or with a friend covering, is still fine."],
     "approach.respect": ["A2 Respect a warmed special (1 on, 0 off)", "Units in reach of an enemy's warmed-up special next turn count its full damage (the multiplier, Arrow Storm ignoring Dodge, Arc Hit's extra targets), so stepping out, bracing where the brace saves the unit, or striking the warmed unit first wins when it beats staying."],
+    "approach.respectOnce": ["One target per special (1 on, 0 off)", "Read when A2 is on. 1: each enemy warmed-up special counts only against the one unit in its reach it would cost most, and Charge and Breakaway count at the Cavalry guesses. 0: it counts against every unit in its reach."],
+    "approach.standoff": ["Break a stand-off", "From 0 to 1. After a long stretch with no attack, special or pull by either side, how much of its fear of damage and of warmed specials it drops, evenly over 4 side-turns. The first attack brings it all back. Never before the first damage of the match. 0 = off."],
+    "approach.quietStart": ["Quiet side-turns before that", "How many side-turns in a row without an attack, special or pull, both sides counted, before its fear starts to drop."],
     "approach.tempo": ["A3 Opening tempo (1 on, 0 off)", "Uses the two opening sliders below until the first damage of the match (any unit hurt or any flag pulled)."],
     "approach.firstStrike": ["First-strike weight", "A1: how much of the enemy's expected first strike (and the unit, if that strike would remove it) it counts as already taken. Higher keeps out of reach more."],
     "approach.warmedRespect": ["Warmed special weight", "A2: how much of a warmed special's full damage (and the unit, if it would be removed) it counts for each unit in its reach. Higher steps out or braces more."],
@@ -431,6 +449,6 @@
   // The brain a new match gives the computer side, and the one the release run plays against itself (Brief 031,
   // amendment 6, H4: moved here from app.js, so a screen change can't change the release exam).
   const DEFAULT_OPPONENT = "brain17";   // Brief 060 (Stage B passed the rule for the default; was brain16, Brief 059; brain15, Brief 051; brain13, Brief 049, F049-1; brain12, Brief 043; brain11, Brief 040)
-  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12, brain13: BRAIN_13, brain14: BRAIN_14, brain15: BRAIN_15, brain16: BRAIN_16, brain17: BRAIN_17 }, BRAIN_LABELS: LABELS };
+  const api = { DEFAULT_OPPONENT, DEFAULT_BRAINS: { standard: STANDARD, easy: EASY, kitA: KIT_A, kitA2: KIT_A2, kitC: KIT_C, kitB: KIT_B, batchC: KIT_C2, kitD: KIT_D, brain5: BRAIN_5, brain6: BRAIN_6, brain7: BRAIN_7, brain8: BRAIN_8, brain9: BRAIN_9, brain10: BRAIN_10, brain11: BRAIN_11, brain12: BRAIN_12, brain13: BRAIN_13, brain14: BRAIN_14, brain15: BRAIN_15, brain16: BRAIN_16, brain17: BRAIN_17, brain18: BRAIN_18 }, BRAIN_LABELS: LABELS };
   if (typeof module !== "undefined") module.exports = api; else root.GGBrain = api;
 })(this);

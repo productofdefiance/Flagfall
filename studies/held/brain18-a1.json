@@ -1,0 +1,475 @@
+{
+ "id": "brain18-a1",
+ "seed_name": "brain18-stage-a",
+ "kind": "screen",
+ "brief": "067",
+ "question": "Brief 067 Stage A, first night: Brain 18 with one setting changed against Brain 17 on v3.18, 400 games a line in four formats, the same deals within a format. respectOnce at three weights, standoff at three values, fort brace alone, looking two turns ahead, and with a guard; then mirrors of seven Heavy Ranged and seven Light Ranged with standoff 0 to 1 on both sides (200 a line). Read by the brief's Stage A rule.",
+ "tags": [
+  "brief067",
+  "brain18",
+  "v3.18",
+  "screen",
+  "stage-a"
+ ],
+ "flags": [
+  "F043-2"
+ ],
+ "measures": [
+  "together",
+  "unfinished",
+  "specialsafety",
+  "warmups",
+  "fort_deaths",
+  "play"
+ ],
+ "matchups": [
+  {
+   "name": "once-015-5v5",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.15",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-5v5"
+  },
+  {
+   "name": "once-015-7v7",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.15",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-7v7"
+  },
+  {
+   "name": "once-015-9v9",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.15",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-9v9"
+  },
+  {
+   "name": "once-015-13v13",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.15",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-13v13"
+  },
+  {
+   "name": "once-025-5v5",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-5v5"
+  },
+  {
+   "name": "once-025-7v7",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-7v7"
+  },
+  {
+   "name": "once-025-9v9",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-9v9"
+  },
+  {
+   "name": "once-025-13v13",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-13v13"
+  },
+  {
+   "name": "once-050-5v5",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.5",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-5v5"
+  },
+  {
+   "name": "once-050-7v7",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.5",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-7v7"
+  },
+  {
+   "name": "once-050-9v9",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.5",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-9v9"
+  },
+  {
+   "name": "once-050-13v13",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.5",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-13v13"
+  },
+  {
+   "name": "standoff-025-5v5",
+   "a": "brain18:standoff=0.25",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-5v5"
+  },
+  {
+   "name": "standoff-025-7v7",
+   "a": "brain18:standoff=0.25",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-7v7"
+  },
+  {
+   "name": "standoff-025-9v9",
+   "a": "brain18:standoff=0.25",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-9v9"
+  },
+  {
+   "name": "standoff-025-13v13",
+   "a": "brain18:standoff=0.25",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-13v13"
+  },
+  {
+   "name": "standoff-050-5v5",
+   "a": "brain18:standoff=0.5",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-5v5"
+  },
+  {
+   "name": "standoff-050-7v7",
+   "a": "brain18:standoff=0.5",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-7v7"
+  },
+  {
+   "name": "standoff-050-9v9",
+   "a": "brain18:standoff=0.5",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-9v9"
+  },
+  {
+   "name": "standoff-050-13v13",
+   "a": "brain18:standoff=0.5",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-13v13"
+  },
+  {
+   "name": "standoff-100-5v5",
+   "a": "brain18:standoff=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-5v5"
+  },
+  {
+   "name": "standoff-100-7v7",
+   "a": "brain18:standoff=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-7v7"
+  },
+  {
+   "name": "standoff-100-9v9",
+   "a": "brain18:standoff=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-9v9"
+  },
+  {
+   "name": "standoff-100-13v13",
+   "a": "brain18:standoff=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-13v13"
+  },
+  {
+   "name": "fort-brace-5v5",
+   "a": "brain18:fortBrace=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-5v5"
+  },
+  {
+   "name": "fort-brace-7v7",
+   "a": "brain18:fortBrace=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-7v7"
+  },
+  {
+   "name": "fort-brace-9v9",
+   "a": "brain18:fortBrace=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-9v9"
+  },
+  {
+   "name": "fort-brace-13v13",
+   "a": "brain18:fortBrace=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-13v13"
+  },
+  {
+   "name": "fort-soon-5v5",
+   "a": "brain18:fortBrace=1,fortSoon=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-5v5"
+  },
+  {
+   "name": "fort-soon-7v7",
+   "a": "brain18:fortBrace=1,fortSoon=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-7v7"
+  },
+  {
+   "name": "fort-soon-9v9",
+   "a": "brain18:fortBrace=1,fortSoon=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-9v9"
+  },
+  {
+   "name": "fort-soon-13v13",
+   "a": "brain18:fortBrace=1,fortSoon=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-13v13"
+  },
+  {
+   "name": "fort-guard-5v5",
+   "a": "brain18:fortBrace=1,fortSoon=1,fortGuard=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-5v5"
+  },
+  {
+   "name": "fort-guard-7v7",
+   "a": "brain18:fortBrace=1,fortSoon=1,fortGuard=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-a-7v7"
+  },
+  {
+   "name": "fort-guard-9v9",
+   "a": "brain18:fortBrace=1,fortSoon=1,fortGuard=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-9v9"
+  },
+  {
+   "name": "fort-guard-13v13",
+   "a": "brain18:fortBrace=1,fortSoon=1,fortGuard=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-a-13v13"
+  },
+  {
+   "name": "mirror-hr-standoff-0",
+   "a": "brain18:standoff=0",
+   "b": "brain18:standoff=0",
+   "rules": "v3.18",
+   "format": "std7",
+   "lineup_a": "HR HR HR HR HR HR HR",
+   "lineup_b": "HR HR HR HR HR HR HR",
+   "games": 200,
+   "seed_as": "stage-a-all-hr"
+  },
+  {
+   "name": "mirror-hr-standoff-025",
+   "a": "brain18:standoff=0.25",
+   "b": "brain18:standoff=0.25",
+   "rules": "v3.18",
+   "format": "std7",
+   "lineup_a": "HR HR HR HR HR HR HR",
+   "lineup_b": "HR HR HR HR HR HR HR",
+   "games": 200,
+   "seed_as": "stage-a-all-hr"
+  },
+  {
+   "name": "mirror-hr-standoff-050",
+   "a": "brain18:standoff=0.5",
+   "b": "brain18:standoff=0.5",
+   "rules": "v3.18",
+   "format": "std7",
+   "lineup_a": "HR HR HR HR HR HR HR",
+   "lineup_b": "HR HR HR HR HR HR HR",
+   "games": 200,
+   "seed_as": "stage-a-all-hr"
+  },
+  {
+   "name": "mirror-hr-standoff-100",
+   "a": "brain18:standoff=1",
+   "b": "brain18:standoff=1",
+   "rules": "v3.18",
+   "format": "std7",
+   "lineup_a": "HR HR HR HR HR HR HR",
+   "lineup_b": "HR HR HR HR HR HR HR",
+   "games": 200,
+   "seed_as": "stage-a-all-hr"
+  },
+  {
+   "name": "mirror-lr-standoff-0",
+   "a": "brain18:standoff=0",
+   "b": "brain18:standoff=0",
+   "rules": "v3.18",
+   "format": "std7",
+   "lineup_a": "LR LR LR LR LR LR LR",
+   "lineup_b": "LR LR LR LR LR LR LR",
+   "games": 200,
+   "seed_as": "stage-a-all-lr"
+  },
+  {
+   "name": "mirror-lr-standoff-025",
+   "a": "brain18:standoff=0.25",
+   "b": "brain18:standoff=0.25",
+   "rules": "v3.18",
+   "format": "std7",
+   "lineup_a": "LR LR LR LR LR LR LR",
+   "lineup_b": "LR LR LR LR LR LR LR",
+   "games": 200,
+   "seed_as": "stage-a-all-lr"
+  },
+  {
+   "name": "mirror-lr-standoff-050",
+   "a": "brain18:standoff=0.5",
+   "b": "brain18:standoff=0.5",
+   "rules": "v3.18",
+   "format": "std7",
+   "lineup_a": "LR LR LR LR LR LR LR",
+   "lineup_b": "LR LR LR LR LR LR LR",
+   "games": 200,
+   "seed_as": "stage-a-all-lr"
+  },
+  {
+   "name": "mirror-lr-standoff-100",
+   "a": "brain18:standoff=1",
+   "b": "brain18:standoff=1",
+   "rules": "v3.18",
+   "format": "std7",
+   "lineup_a": "LR LR LR LR LR LR LR",
+   "lineup_b": "LR LR LR LR LR LR LR",
+   "games": 200,
+   "seed_as": "stage-a-all-lr"
+  }
+ ]
+}

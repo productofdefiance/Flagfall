@@ -724,13 +724,14 @@
   function fortDefence(st, team, W) {
     const h = E.holderOf(st, team);
     if (!h) return 0;
-    const foes = E.alive(st).filter((e) => e.team !== team && canThreaten(st, e, h.hex));
+    // Brief 067 (F043-2, model.fortSoon): at 1, every enemy that could strike within two of its turns, not one
+    const foes = E.alive(st).filter((e) => e.team !== team && (canThreaten(st, e, h.hex) || (W.fortSoon && threatSoon18(st, e, h.hex))));
     if (!foes.length) return 0;
-    const was = h.braced;
+    const was = h.braced, hit = W.fortSoon ? (e) => hitSoon18(st, e, h) : (e) => expectedHit(st, e, h);
     let open = 0, shut = 0;
     try {
-      h.braced = false; for (const e of foes) open += expectedHit(st, e, h);
-      if (was && W.fortBrace) { h.braced = was; for (const e of foes) shut += expectedHit(st, e, h); }
+      h.braced = false; for (const e of foes) open += hit(e);
+      if (was && W.fortBrace) { h.braced = was; for (const e of foes) shut += hit(e); }
     } finally { h.braced = was; }
     if (open < E.effHp(st, h) - 1e-9) return 0;
     let v = 0;
@@ -740,6 +741,20 @@
       v += W.fortGuard * W.pull * Math.min(2, n);
     }
     return v;
+  }
+
+  /** Brief 067 (model.fortSoon): could `e` strike `hex` by the end of its second turn from now: one full turn's walk (no
+      attack, from the Stamina it will start with), then a turn's walk and an attack from its base Stamina? Blockers and
+      zones are ignored, as in canThreaten. */
+  function threatSoon18(st, e, hex) {
+    const c = E.card(st, e);
+    const walk = Math.max(0, Math.min(E.capOf(st, e), Math.floor(Math.min(E.nextStamina(st, e), E.commandFor(st, e.team, "full")) / c.hexCost + 1e-9)));
+    return E.fieldOf(st).dist(e.hex, hex) <= walk + steps7(st, e, false) + reachOf(c);
+  }
+  /** Its expected hit then: a unit reloading next turn has reloaded by its second. */
+  function hitSoon18(st, e, u) {
+    const was = e.attackedThis;
+    try { e.attackedThis = false; return expectedHit(st, e, u); } finally { e.attackedThis = was; }
   }
 
   /** `foeSpecials` (v3.7): count the attackers' warmed-up specials. On for the risk to us, off for our own pressure (our
@@ -840,6 +855,7 @@
       }
     }
     v += W.pull * (st.pole[foe] - st.pole[team]);
+    if (W.killBonus) for (const u of st.units) if (u.team === foe && u.hp <= 0) v += W.killBonus;   // Brief 067 (F060-5): extra for each enemy unit removed; our own losses keep their price
     const cv = cavOf(st, B);
     if (cv) v += cav5(st, team, W, cv);   // Brief 012: braced Cavalry's reactions, and a side with no foot unit left
     const r = risk5(st, team, B, true, riderCare51(st, team, B));
@@ -952,7 +968,7 @@
     const u = E.unitByUid(s0, uid), kind = E.specialOf(s0, u), G = E.fieldOf(s0), W = B.model, out = [];
     const score = (p) => {
       let q = 0;
-      for (const h of p.hits) { const x = E.unitByUid(s0, h.uid); q += Math.min(h.dmg, h.hpBefore) * W.hp + (h.kills ? W.unit + E.ucOf(s0.rs, E.card(s0, x)) : 0); }
+      for (const h of p.hits) { const x = E.unitByUid(s0, h.uid); q += Math.min(h.dmg, h.hpBefore) * W.hp + (h.kills ? W.unit + E.ucOf(s0.rs, E.card(s0, x)) + (W.killBonus || 0) : 0); }
       if (p.parry) q -= p.parry.amount * W.hp;
       if (p.trample) q -= p.trample.amount * W.hp;
       return q;
@@ -1007,11 +1023,36 @@
   function opening8(st) {
     return st.pole.N <= 1e-9 && st.pole.S <= 1e-9 && st.units.every((u) => u.hp >= u.maxHp - 1e-9);
   }
+  /** Brief 067 (approach.standoff): the side-turns ended since the last one with an attack, special or pull by either side,
+      from the match's own action list; 0 once one has happened this side-turn. */
+  function quiet18(st) {
+    let ends = 0;
+    for (let i = (st.actions || []).length - 1; i >= 0; i--) {
+      const t = st.actions[i].type;
+      if (t === "end") ends++;
+      else if (t === "attack" || t === "special" || t === "pull") return Math.max(0, ends - 1);   // the End turn of that side-turn itself doesn't count
+    }
+    return ends;
+  }
+  /** Brief 067: the share of its fear it keeps: 1 up to quietStart quiet side-turns, then falling evenly over the next 4 to
+      (1 - standoff). 1 during the opening (no unit hurt, no flag touched) and with standoff 0. */
+  function fear18(st, A) {
+    if (!A || !A.standoff || opening8(st)) return 1;
+    const f = Math.max(0, Math.min(1, (quiet18(st) - (A.quietStart || 0)) / 4));
+    return 1 - Math.min(1, A.standoff) * f;
+  }
+  /** The brain with model.risk and approach.warmedRespect at that share; the brain itself when nothing changes. */
+  function standoff18(st, B) {
+    const k = fear18(st, B.approach);
+    if (k === 1) return B;
+    return Object.assign({}, B, { model: Object.assign({}, B.model, { risk: B.model.risk * k }), approach: Object.assign({}, B.approach, { warmedRespect: B.approach.warmedRespect * k }) });
+  }
   function approach8Context(st, B) {
     const A = B.approach;
     if (!A || !(A.holderJoins || A.safe || A.respect || A.tempo)) return null;
     const team = st.toMove, foe = E.foeOf(team), W = B.model;
     const c = { team, join: false, race: null, open: false, tempo: 0, advance: W.advance, hold: 0, firstStrike: A.safe ? A.firstStrike : 0, respect: A.respect ? A.warmedRespect : 0 };
+    if (A.respect && A.respectOnce) c.once = true;   // Brief 067: each warm special charges one unit
     if (A.holderJoins && flagHolderRules(st)) {   // B4, exactly as Brain 7's (lead7Context), without B1
       const k = keeperOf(st, foe);
       const others = E.alive(st).filter((u) => u.team === foe && !(k && k.uid === u.uid));
@@ -1057,13 +1098,23 @@
         if (f.d > 0 && !f.answered) cost += c8.firstStrike * lose(u, f.d);
       }
       // A2: the full damage of the worst warmed special that can reach it next turn (none on a flag hex)
-      if (warm.length && !E.isHolder(st, u)) {
+      if (warm.length && !c8.once && !E.isHolder(st, u)) {
         let d = 0;
         for (const e of warm) if (canThreaten(st, e, u.hex, reachNext(st, e))) d = Math.max(d, specHit(st, e, u, undefined, arcPairOn(st, B)));
         if (d > 0) cost += c8.respect * lose(u, d);
       }
       // A3, sitting back: each hex beyond its own deploy area
       if (c8.hold) cost += c8.hold * Math.min(...c8.zone.map((h) => G.dist(u.hex, h)));
+    }
+    // Brief 067 (approach.respectOnce): a warmed special fires at one unit, so each charges only the unit in its reach
+    // where it would cost us most, with Charge and Breakaway at the brain's own guesses (chargeGuess, breakGuess).
+    if (c8.once) for (const e of warm) {
+      let worst = 0;
+      for (const u of E.alive(st)) {
+        if (u.team !== team || (k && k.uid === u.uid) || E.isHolder(st, u) || !canThreaten(st, e, u.hex, reachNext(st, e))) continue;
+        worst = Math.max(worst, lose(u, specHit(st, e, u, cavOf(st, B), arcPairOn(st, B))));
+      }
+      cost += c8.respect * worst;
     }
     return cost;
   }
@@ -1499,6 +1550,7 @@
   /** The brain as a plan reads it: this format's values and the board read once (Brains 7, 8, 9, 13). */
   function context5(st, B) {
     if (B.perFormat) B = forFormat9(B, st);   // Brain 9 (Brief 020, F022-10): this format's own values, if it has any
+    if (B.approach && B.approach.standoff) B = standoff18(st, B);   // Brief 067: a long quiet stretch lowers its fear
     if (B.lead) { const c7 = lead7Context(st, B); if (c7) B = Object.assign({}, B, { _c7: c7 }); }   // Brain 7: read the lead once per plan
     if (B.approach) { const c8 = approach8Context(st, B); if (c8) B = Object.assign({}, B, { _c8: c8 }); }   // Brain 8: read the board once per plan
     if (B.victory || B.spend) { const c9 = victory9Context(st, B); if (c9) B = Object.assign({}, B, { _c9: c9 }); }   // Brain 9: read the board once per plan
@@ -1508,10 +1560,31 @@
   }
   /** Brain 14 (Brief 050): model.holdEvade where it can fire (a rule set with bankEvade), else 0. 1: a pending Evade is a
       step-only activation the plan may put after other units' actions; 2 (lab only): every Evade is held until no other
-      unit can act. 0, or any rule set without bankEvade: an Evade is now or never, as Brains 5 to 13 play it. */
+      unit can act; 3 (Brief 067): as 1, but only while mayHold18 allows. 0, or any rule set without bankEvade: an Evade is now or never, as Brains 5 to 13 play it. */
   const hold14 = (st, B) => (B.model && B.model.holdEvade && st.rs.switches && st.rs.switches.bankEvade ? B.model.holdEvade : 0);
   /** Is `uid` waiting on its Evade in position s? (Cheap: read the unit, not the options.) */
   const waiting14 = (s, uid) => { const u = E.unitByUid(s, uid); return !!(u && u.hp > 0 && !u.done && u.evadeFrom); };
+  /** Brief 067 (holdEvade 3, F050-2): may `x`, waiting on its Evade, go on waiting? Only while a friend that can still act
+      this turn has a legal attack (from where it stands or after a move) or a special ready to fire, on a target where
+      the engine would count x's Support. Never under the brake: a waiting unit gives no Support there, and the engine's
+      own list of supporters says so. */
+  function mayHold18(st, x) {
+    const F = E.fieldOf(st), near = E.alive(st).filter((t) => t.team !== x.team && F.dist(t.hex, x.hex) === 1);
+    if (!near.length) return false;
+    const counts = (s, f) => {
+      const o = E.options(s, f.uid), at = o.attacks.map((a) => a.target).concat(o.special && o.special.fire ? o.special.targets.map((t) => t.target) : []);
+      return at.some((uid) => { const t = near.find((n) => n.uid === uid); if (!t) return false; const d = E.breakdown(s, E.unitByUid(s, f.uid), E.unitByUid(s, uid), E.unitByUid(s, f.uid).hex).detail; return !d.noSupport && d.supporters.includes(x.uid); });
+    };
+    for (const f of E.alive(st)) {
+      if (f.team !== x.team || f === x || f.done || f.evadeFrom) continue;
+      if (counts(st, f)) return true;
+      for (const h in E.options(st, f.uid).moves) {
+        const s = tryAct(st, { type: "move", uid: f.uid, to: h }), g = s && E.unitByUid(s, f.uid);
+        if (g && g.hp > 0 && !g.done && counts(s, g)) return true;
+      }
+    }
+    return false;
+  }
   function planTurn5(st, B, cap, only) {
     stats5.plans++;
     B = context5(st, B);
@@ -1523,6 +1596,8 @@
     // An Evade is now or never (another unit acting ends it), so the evader decides first. Brain 14 on a banked rule set:
     // the Evade waits, so the evader is one more unit the plan may order anywhere (holdEvade 2: last of all).
     const evader = hold ? null : units.find((uid) => E.options(st, uid).evading);
+    // Brief 067 (holdEvade 3): the waiting units that may not hold settle first, one at a time, before any other unit acts
+    const settle = hold === 3 ? units.filter((uid) => E.options(st, uid).evading && !mayHold18(st, E.unitByUid(st, uid))) : [];
     // Each unit's best few activations from the position as it stands
     const menu = new Map(), v0 = stats5.values;
     for (const uid of units) {
@@ -1550,6 +1625,7 @@
       for (const b of beam) {
         let cand = depth === 0 && evader ? [evader] : b.left;
         if (hold === 2) { const rest = cand.filter((uid) => !waiting14(b.s, uid)); if (rest.length) cand = rest; }   // Brain 14, holdEvade 2: held to the end
+        if (settle.length) { const rest = cand.filter((uid) => settle.includes(uid)); if (rest.length) cand = rest; }
         for (const uid of cand) {
           for (const a of menu.get(uid)) {
             // pen: Brain 7's attack costs taken so far in this plan, carried so a later unit's step doesn't wash them out (0 for Brain 5)
@@ -1786,6 +1862,6 @@
   }
 
   const api = { specMult, arcPairs, warmEdge, rideNext5, fortDefence, arcPairOn, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, bestPull13, race13, lone13Context, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
-    risk5, risk5Detail, chargeSteps, chargeMoveCost, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, context5, cav5, rideBest51, riderCare51, kills51, markKill51 };
+    risk5, risk5Detail, chargeSteps, chargeMoveCost, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, context5, cav5, rideBest51, riderCare51, kills51, markKill51, quiet18, fear18, threatSoon18, mayHold18 };
   if (typeof module !== "undefined") module.exports = api; else root.GGBot = api;
 })(this);
