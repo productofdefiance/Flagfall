@@ -1,0 +1,217 @@
+{
+ "id": "2026-12-27_screen_brace-benefits-read",
+ "kind": "screen",
+ "version": "v4.13.02+069",
+ "build": null,
+ "commit": "9b01abb7a613b6f1444ec2b512e58a425b200023",
+ "brief": "069",
+ "question": "Brief 069: what the four brace benefits do. Brain 17 mirrors, 400 games a line, the same deals within a format: v3.17 and v3.18 with default lineups in four formats; v3.18 without Quick Draw and with a plain brace on Heavy Ranged at 7v7 and 13v13; all Light Ranged and all Heavy Ranged at 7v7 on both rule sets. Stall rule: a v3.18 line whose turn-limit share is above its v3.17 line by more than 2 SE of the difference raises an ASK naming the switch that brings it back.",
+ "tags": [
+  "brief069",
+  "braces",
+  "brain17",
+  "v3.18",
+  "screen"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-28T02:08:22.000Z",
+ "finished": "2026-12-28T04:30:21.368Z",
+ "games": 6400,
+ "seed_from": "tests/rng.js lab:brace-benefits-read:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "v317-5v5",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.17",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "brace-5v5"
+   },
+   {
+    "name": "v318-5v5",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "brace-5v5"
+   },
+   {
+    "name": "v317-7v7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.17",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "brace-7v7"
+   },
+   {
+    "name": "v318-7v7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "brace-7v7"
+   },
+   {
+    "name": "v317-9v9",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.17",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "brace-9v9"
+   },
+   {
+    "name": "v318-9v9",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "brace-9v9"
+   },
+   {
+    "name": "v317-13v13",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.17",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "brace-13v13"
+   },
+   {
+    "name": "v318-13v13",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "brace-13v13"
+   },
+   {
+    "name": "v318-noquickdraw-7v7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "set": {
+     "game.quickDrawPct": 0
+    },
+    "seed_as": "brace-7v7"
+   },
+   {
+    "name": "v318-plainbrace-7v7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "set": {
+     "game.hunkerReduction": 2
+    },
+    "seed_as": "brace-7v7"
+   },
+   {
+    "name": "v318-noquickdraw-13v13",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "set": {
+     "game.quickDrawPct": 0
+    },
+    "seed_as": "brace-13v13"
+   },
+   {
+    "name": "v318-plainbrace-13v13",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "set": {
+     "game.hunkerReduction": 2
+    },
+    "seed_as": "brace-13v13"
+   },
+   {
+    "name": "v317-all-lr-7v7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.17",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "lineup_a": "LR LR LR LR LR LR LR",
+    "lineup_b": "LR LR LR LR LR LR LR",
+    "seed_as": "brace-all-lr"
+   },
+   {
+    "name": "v318-all-lr-7v7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "lineup_a": "LR LR LR LR LR LR LR",
+    "lineup_b": "LR LR LR LR LR LR LR",
+    "seed_as": "brace-all-lr"
+   },
+   {
+    "name": "v317-all-hr-7v7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.17",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "lineup_a": "HR HR HR HR HR HR HR",
+    "lineup_b": "HR HR HR HR HR HR HR",
+    "seed_as": "brace-all-hr"
+   },
+   {
+    "name": "v318-all-hr-7v7",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "lineup_a": "HR HR HR HR HR HR HR",
+    "lineup_b": "HR HR HR HR HR HR HR",
+    "seed_as": "brace-all-hr"
+   }
+  ],
+  "measures": [
+   "braces_by_unit",
+   "play",
+   "cavalry"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "16 matchups, 6400 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 18.6% of games."
+}

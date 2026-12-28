@@ -1,0 +1,5 @@
+matchup,games,braces,braces_no_threat,attacks,holder_attacks,moves,safety_stops,refused,bot_errors
+5v5,1000,2398,179,22846,5228,39074,0,0,0
+7v7,1000,3861,390,26248,5402,60765,0,0,0
+9v9,1000,6669,737,26284,5758,67094,0,0,0
+13v13,1000,5557,496,38673,5458,111890,0,0,0

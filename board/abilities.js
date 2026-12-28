@@ -21,8 +21,11 @@
     fullStamina: { name: "Second Wind", line: () => "Its brace costs no Stamina next turn." },
     spike: { name: "Set Spear", line: (rs) => `When braced, deals ${fmt(rs.spikeDamage)} to an enemy that steps next to it.` },
     noSupport: { name: "Fend", line: () => "When braced, attackers get no Support against it." },
-    trample: { name: "Trample", line: (rs) => `When braced, the first enemy to hit it in melee each turn takes ${fmt(rs.game.trampleDamagePct || 0)}% of its Strength, then they swap hexes.` },
-    pursuit: { name: "Pursuit", line: (rs) => `When braced, an enemy stepping away from it takes ${fmt(rs.game.pursuitDamagePct || 0)}% of its Strength and is Pursued: ${fmt(rs.game.pursuitStamina || 0)} Stamina down next turn.` }
+    // Brief 069 (v3.18): Hunker Down and Quick Draw; Trample from the HP left; Pursuit without damage
+    hunker: { name: "Hunker Down", line: (rs) => `When braced, takes ${fmt(rs.game.hunkerReduction !== undefined ? rs.game.hunkerReduction : rs.game.braceReduction)} less from each hit instead of ${fmt(rs.game.braceReduction)}.` },
+    quickDraw: { name: "Quick Draw", line: (rs) => { const c = Object.values(rs.cards || {}).find((x) => x.brace === "quickDraw"), r = c ? c.range : 3; return `When braced, shoots back at the first enemy each turn that hits it from ${r <= 2 ? "2" : r === 3 ? "2 or 3" : `2 to ${fmt(r)}`} hexes away: ${fmt(rs.game.quickDrawPct || 0)}% of its own Strength.`; } },
+    trample: { name: "Trample", line: (rs) => (+rs.game.trampleHpPct > 0) ? `When braced, the first enemy to hit it from next to it each turn takes ${fmt(rs.game.trampleHpPct)}% of the HP it has left, then they swap hexes.` : `When braced, the first enemy to hit it in melee each turn takes ${fmt(rs.game.trampleDamagePct || 0)}% of its Strength, then they swap hexes.` },
+    pursuit: { name: "Pursuit", line: (rs) => !(+rs.game.pursuitDamagePct > 0) ? `When braced, an enemy stepping away from it is Pursued: ${fmt(rs.game.pursuitStamina || 0)} Stamina down next turn.` : `When braced, an enemy stepping away from it takes ${fmt(rs.game.pursuitDamagePct || 0)}% of its Strength and is Pursued: ${fmt(rs.game.pursuitStamina || 0)} Stamina down next turn.` }
   };
 
   /** Specials (Brief 011, 5e): what each does, worded from the rule set's numbers. */
@@ -36,8 +39,22 @@
     pickOff: { name: "Pick Off", line: (rs) => { const n = nums(rs, "pickOff"); return `${times(n.mult)} a normal hit, ${fmt((n.lessPerFriend || 0) * 100)}% less for each friend next to the target (never below ${n.floor === 1 ? "a normal hit" : `${fmt(n.floor)} times a normal hit`}).`; } },
     bullseye: { name: "Bullseye", line: (rs) => `${fmt(nums(rs, "bullseye").mult)} times a normal shot, ignoring Armor.` },
     arrowStorm: { name: "Arrow Storm", line: (rs) => { const n = nums(rs, "arrowStorm"); return `${n.mult === 2 ? "Twice" : fmt(n.mult) + " times"} a normal shot. Dodge doesn't count.`; } },
-    skewer: { name: "Skewer", line: (rs) => { const n = nums(rs, "skewer"); return n.first === 1 && n.behind === 1 ? "A full hit on the enemy next to it and on the enemy behind that one." : `${fmt(n.first)} times a hit on the enemy next to it and ${fmt(n.behind)} times a hit on the enemy behind that one.`; } },
-    charge: { name: "Charge", line: (rs) => `Rides up to ${fmt(rs.game.chargeMaxHexes || 3)} hexes in a straight line, then strikes an enemy next to it: +${fmt(rs.game.chargePerHex || 0)} for each hex ridden, +${fmt(rs.game.chargeHeadOn || 0)} more head-on.` },
+    skewer: { name: "Skewer", line: (rs) => {
+      const n = nums(rs, "skewer"), hit = (m) => (m === 1 ? "a normal hit" : `${fmt(m)} times a normal hit`);
+      if (n.first === 1 && n.behind === 1) return "A full hit on the enemy next to it and on the enemy behind that one.";
+      const first = hit(n.first);   // Brief 068 (v3.17): 1.5 on the first, a normal hit behind
+      return `${first.charAt(0).toUpperCase() + first.slice(1)} on the enemy next to it, and ${hit(n.behind)} on the enemy behind that one.`;
+    } },
+    charge: { name: "Charge", line: (rs) => {
+      const g = rs.game;
+      // Brief 055 (candidate D): the ride's own cost and the hexes the bonus counts, worded only on a rule set that sets them
+      if (g.chargeRideCost != null || g.chargeCountHexes != null) {
+        const cost = g.chargeRideCost != null && g.chargeRideCost !== 1 ? ` at ${g.chargeRideCost === 0.5 ? "half" : fmt(g.chargeRideCost) + " times"} a move's Stamina and Command` : "";
+        const count = g.chargeCountHexes != null && g.chargeCountHexes < (g.chargeMaxHexes || 3) ? ` (up to ${fmt(g.chargeCountHexes)} hexes)` : "";
+        return `Rides up to ${fmt(g.chargeMaxHexes || 3)} hexes in a straight line${cost}, then strikes an enemy next to it: +${fmt(g.chargePerHex || 0)} for each hex ridden${count}, +${fmt(g.chargeHeadOn || 0)} more head-on.`;
+      }
+      return `Rides up to ${fmt(g.chargeMaxHexes || 3)} hexes in a straight line, then strikes an enemy next to it: +${fmt(g.chargePerHex || 0)} for each hex ridden, +${fmt(g.chargeHeadOn || 0)} more head-on.`;
+    } },
     breakaway: { name: "Breakaway", line: (rs) => (rs.switches && rs.switches.breakawayWeave   // Brief 060 (v3.15): the weave
       ? `Rides past up to ${fmt((rs.game.breakawayMaxTargets || 3) - 1)} enemies, hitting each once as it goes, then strikes a last one. A normal hit each.`
       : `Rides over up to ${fmt((rs.game.breakawayMaxTargets || 3) - 1)} enemies, hitting each once, then strikes a last one. A normal hit each.`) },

@@ -1,0 +1,5 @@
+matchup,games,hs_a_join,hs_a_join_hit,hs_a_join_fell,hs_a_threat,hs_a_threat_hit,hs_a_threat_fell,hs_a_free,hs_a_free_hit,hs_a_free_fell,hs_b_join,hs_b_join_hit,hs_b_join_fell,hs_b_threat,hs_b_threat_hit,hs_b_threat_fell,hs_b_free,hs_b_free_hit,hs_b_free_fell
+5v5,1000,376,0,0,2,0,0,329,1,1,387,0,0,4,0,0,364,0,0
+7v7,1000,481,0,0,11,0,0,301,0,0,457,0,0,10,0,0,343,0,0
+9v9,1000,386,0,0,7,0,0,177,0,0,410,0,0,11,0,0,182,2,1
+13v13,1000,312,0,0,7,1,1,331,3,3,379,0,0,10,1,1,314,3,3

@@ -55,12 +55,35 @@
   function canThreaten(st, e, hex, reachOver) {
     const c = E.card(st, e), g = st.rs.game;
     const stam = E.nextStamina(st, e);
-    const steps = Math.max(0, Math.min(E.capOf(st, e), Math.floor((stam - g.attackCost) / c.hexCost + 1e-9)));
+    // Brief 055 (candidate D): a warmed Charge (reachOver given) rides cheaper than a move; chargeSteps is null elsewhere
+    const cs = reachOver ? chargeSteps(st, e, stam, E.capOf(st, e)) : null;
+    const steps = cs !== null ? cs : Math.max(0, Math.min(E.capOf(st, e), Math.floor((stam - g.attackCost) / c.hexCost + 1e-9)));
     const reach = reachOver || (c.range > 1 ? c.range : (c.trait === "reach" ? 2 : 1));   // reachOver: v3.7, a warmed Javelin
     const d = E.fieldOf(st).dist(e.hex, hex);
     if (d > steps + reach) return false;
     if (steps === 0 && d >= 2 && st.rs.switches.flagBlocksLine && E.fieldOf(st).flagBetween(e.hex, hex)) return false;
     return true;
+  }
+  /** Brief 055 (candidate D, bot check a): the hexes a Heavy Cavalry can cover on the turn it fires Charge, from `stam`
+      Stamina (or Command) and `capLeft` hexes of movement, and still strike, when its ride is cheaper than a move
+      (game.chargeRideCost): up to chargeMaxHexes ridden at chargeRideCost x the hex cost, then steps walked before the ride at
+      the hex cost, within the cap. Blockers, zones and the straight line are left out, as in the callers. Null on every rule
+      set without chargeRideCost and for any other unit, so every caller counts as before there. */
+  function chargeSteps(st, u, stam, capLeft) {
+    const g = st.rs.game;
+    if (g.chargeRideCost == null || E.specialOf(st, u) !== "charge") return null;
+    const c = E.card(st, u), budget = stam - g.attackCost, rc = c.hexCost * g.chargeRideCost;
+    if (budget < -1e-9 || capLeft <= 0) return 0;
+    const r = Math.max(0, Math.min(g.chargeMaxHexes || 3, capLeft, Math.floor(budget / rc + 1e-9)));
+    return r + Math.max(0, Math.min(capLeft - r, Math.floor((budget - r * rc) / c.hexCost + 1e-9)));
+  }
+  /** Brief 055 (candidate D): the Stamina and Command a Charge needs to cover `steps` hexes before its strike (the ride
+      first, at chargeRideCost x the hex cost), or null where chargeSteps is null. */
+  function chargeMoveCost(st, u, steps) {
+    const g = st.rs.game;
+    if (g.chargeRideCost == null || E.specialOf(st, u) !== "charge") return null;
+    const c = E.card(st, u), r = Math.min(steps, g.chargeMaxHexes || 3);
+    return r * c.hexCost * g.chargeRideCost + (steps - r) * c.hexCost;
   }
   /** v3.6 rules for a unit's pull next turn: its Strength before Support (full under pullFullStrength), and whether it
       can pull at all (not while reloading under pullCountsForReload: it acted this turn, so next turn it reloads). */
@@ -592,7 +615,8 @@
     for (const e of E.alive(st)) {
       if (e.team === u.team || E.isHolder(st, e)) continue;   // no special on a flag hex
       // in reach next turn (its movement plus the special's reach), with `warmSlack` hexes to spare: the target moves too
-      const c = E.card(st, u), steps = Math.max(0, Math.min(E.capOf(st, u), Math.floor((E.nextStamina(st, u) - st.rs.game.attackCost) / c.hexCost + 1e-9)));
+      const c = E.card(st, u), cs = chargeSteps(st, u, E.nextStamina(st, u), E.capOf(st, u));   // Brief 055: Charge's ride under D
+      const steps = cs !== null ? cs : Math.max(0, Math.min(E.capOf(st, u), Math.floor((E.nextStamina(st, u) - st.rs.game.attackCost) / c.hexCost + 1e-9)));
       const d0 = E.fieldOf(st).dist(u.hex, e.hex), kind = E.specialOf(st, u);
       if (d0 > steps + reachNext(st, u) - (W.warmSlack || 0)) continue;
       if (kind === "javelin" && steps === 0 && d0 < 2) continue;
@@ -770,7 +794,8 @@
         if (!canThreaten(st, e, u.hex, sp ? reach : undefined)) continue;
         const steps = Math.max(0, E.fieldOf(st).dist(e.hex, u.hex) - reach);
         // v3.7: a warmed-up enemy special fires next turn as the engine deals it (not on a holder: no special on a flag hex)
-        opts.push({ e, u, d: sp && !E.isHolder(st, u) ? specHit(st, e, u, cavOf(st, B), arcPairOn(st, B)) : expectedHit(st, e, u), cost: g.attackCost + steps * ce.hexCost });
+        const rideCost = sp ? chargeMoveCost(st, e, steps) : null;   // Brief 055: a warmed Charge's ride under D
+        opts.push({ e, u, d: sp && !E.isHolder(st, u) ? specHit(st, e, u, cavOf(st, B), arcPairOn(st, B)) : expectedHit(st, e, u), cost: g.attackCost + (rideCost !== null ? rideCost : steps * ce.hexCost) });
       }
     }
     // greedy: the enemy's most valuable hit first, as long as its Command lasts
@@ -824,12 +849,50 @@
     if (!join && B._c13 && B._c13.team === team && !B._c13.ok && flagThreat(st, team) > 0) v -= W.fortFlag;   // Brain 13 (loneHold): the lone holder stays on a threatened flag
     if (W.fortBrace || W.fortGuard) v += fortDefence(st, team, W);   // Brief 043 (F040-3): both 0 on Brain 11
     if (W.clock) { const near = clockNear(st, W); if (near > 0) v += W.clock * near * tiebreakOutlook(st, team); }   // Brain 6 (Brief 007): the clock
+    if (W.quickDrawBrace) v += quickDraw5(st, team, W);   // Brief 069 (v3.18): a braced archer's Quick Draw
     if (c7) v += lead7Value(st, team, B, c7, r);   // Brain 7 (Brief 019)
     if (c8) v -= approach8Cost(st, team, B, c8);   // Brain 8 (Brief 022)
     if (c9) { if (c9.values) v += victory9Term(st, team, B); if (c9.spend) v -= spend9Cost(st, team, B); }   // Brain 9 (Brief 020)
     return v;
   }
 
+  /** Brief 069 (v3.18, model.quickDrawBrace; the Editor's rule, F069-2): each braced Light Ranged of `team` with its
+      Quick Draw ready is worth quickDrawBrace x Quick Draw's damage x model.hp, only when bracing pays: all three of
+      1. an enemy could hit it from 2 or 3 hexes next turn, and it would survive that hit (quickDrawFoe5);
+      2. no enemy that attacks only from next to it could get next to it next turn (a warmed Javelin counts as ranged);
+      3. no enemy is within its own range, so it gives up no shot. 0 on every rule set without Quick Draw. */
+  function quickDraw5(st, team, W) {
+    let v = 0;
+    for (const u of E.alive(st)) {
+      if (u.team !== team || !u.braced || u.quickDrawUsed || E.card(st, u).brace !== "quickDraw") continue;
+      const amount = E.quickDrawAmount(st, u);
+      if (!(amount > 0)) continue;
+      const foes = E.alive(st).filter((e) => e.team !== team), range = E.card(st, u).range, F = E.fieldOf(st);
+      if (foes.some((e) => F.dist(e.hex, u.hex) <= range)) continue;
+      if (foes.some((e) => meleeOnly5(st, e) && canThreaten(st, e, u.hex, e.sp === "warm" ? 1 : undefined))) continue;
+      if (foes.some((e) => quickDrawFoe5(st, e, u))) v += W.quickDrawBrace * amount * W.hp;
+    }
+    return v;
+  }
+  /** An enemy that can attack only from next to its target next turn: not Ranged, no Reach, no warmed Javelin. */
+  function meleeOnly5(st, e) {
+    const c = E.card(st, e);
+    return !(c.range > 1) && c.trait !== "reach" && !(e.sp === "warm" && reachNext(st, e) > 1);
+  }
+  /** Could `e` hit the braced `u` from 2 or 3 hexes next turn (a Ranged unit not reloading, Reach, a warmed Arrow Storm or
+      Javelin), and would `u` survive it? The hit is the bot's usual average, its warmed special's where that is harder;
+      Reach and Javelin are worked out from 2 hexes away, so their Reach penalty counts. */
+  function quickDrawFoe5(st, e, u) {
+    const c = E.card(st, e), ranged = c.range > 1, warm = e.sp === "warm" && reachNext(st, e) > 1;
+    if (c.reload && e.attackedThis) return false;
+    const F = E.fieldOf(st), near = ranged ? e.hex : F.NBRS[u.hex].flatMap((h) => F.NBRS[h]).find((h) => F.dist(h, u.hex) === 2);
+    const b = E.breakdown(st, e, u, near);
+    let hit = 0;
+    if ((ranged || c.trait === "reach") && canThreaten(st, e, u.hex, Math.min(3, reachNormal5(c)))) hit = avgDamage(st, b.value, b.dodge);
+    if (warm && canThreaten(st, e, u.hex, Math.min(3, reachNext(st, e)))) hit = Math.max(hit, st.rs.game.minDamage, b.value * (1 - (E.specialOf(st, e) === "arrowStorm" ? 0 : b.dodge) / 100) * specMult(st, e, u));
+    return hit > 0 && hit < E.effHp(st, u) - 1e-9;
+  }
+  const reachNormal5 = (c) => (c.range > 1 ? c.range : c.trait === "reach" ? 2 : 1);
   /** Brief 012 (Cavalry, Brain 11's cav settings): what value5 adds on a rule set with the Cavalry rules.
       Trample: a braced HC with its Trample ready is worth trampleBrace times Trample's damage while an enemy melee unit
       could reach it next turn. Pursuit: a braced LC with its Pursuit ready, pursuitBrace times Pursuit's damage for each
@@ -842,7 +905,7 @@
       if (u.team !== team || !u.braced) continue;
       const c = E.card(st, u);
       if (c.brace === "trample" && !u.trampleUsed && cv.trampleBrace) {
-        if (E.alive(st).some((e) => e.team !== team && E.card(st, e).range === 1 && canThreaten(st, e, u.hex))) v += cv.trampleBrace * W.hp * E.half(c.str * (g.trampleDamagePct || 0) / 100);
+        if (E.alive(st).some((e) => e.team !== team && E.card(st, e).range === 1 && canThreaten(st, e, u.hex))) v += cv.trampleBrace * W.hp * E.trampleAmount(st, u, u.hp);
       } else if (c.brace === "pursuit" && !u.pursuitUsed && (cv.pursuitBrace || cv.pursuitSetup)) {
         if (cv.pursuitBrace) {
           const near = E.alive(st).filter((e) => e.team !== team && G.dist(e.hex, u.hex) === 1).length;
@@ -889,7 +952,7 @@
     const u = E.unitByUid(s0, uid), kind = E.specialOf(s0, u), G = E.fieldOf(s0), W = B.model, out = [];
     const score = (p) => {
       let q = 0;
-      for (const h of p.hits) { const x = E.unitByUid(s0, h.uid); q += Math.min(h.dmg, h.hpBefore) * W.hp + (h.kills ? W.unit + (E.card(s0, x).beings || 1) : 0); }
+      for (const h of p.hits) { const x = E.unitByUid(s0, h.uid); q += Math.min(h.dmg, h.hpBefore) * W.hp + (h.kills ? W.unit + E.ucOf(s0.rs, E.card(s0, x)) : 0); }
       if (p.parry) q -= p.parry.amount * W.hp;
       if (p.trample) q -= p.trample.amount * W.hp;
       return q;
@@ -1009,7 +1072,7 @@
   // A copy of Brain 5 plus five behaviours, each behind a switch in B.lead. All of them read the board as it stands when
   // the plan is made (lead7Context, at the start of the turn and after each roll), so nothing is carried between turns.
   // With all five off, lead7Context returns null and every Brain 5 sum runs exactly as before.
-  const beingsOf = (st, u) => E.card(st, u).beings || 1;
+  const beingsOf = (st, u) => E.ucOf(st.rs, E.card(st, u));   // Brief 055: riderUC
   /** B1: material, the sum over a side's units other than its holder (the designated keeper, stable while the bot looks
       ahead) of unit cap × share of HP left. */
   function material7(st, team) {
@@ -1718,11 +1781,11 @@
     const want = B && B.squad && B.squad[size];
     if (!want || !(rs.switches && rs.switches.noKeeper)) return null;
     let beings = 0;
-    for (const c in want) { if (!rs.cards[c]) return null; beings += want[c] * (rs.cards[c].beings || 1); }
+    for (const c in want) { if (!rs.cards[c]) return null; beings += want[c] * E.ucOf(rs, rs.cards[c]); }
     return beings === size ? Object.assign({}, want) : null;
   }
 
   const api = { specMult, arcPairs, warmEdge, rideNext5, fortDefence, arcPairOn, chooseAction, squadCounts, deploy, evaluate, threat, flagRisk, flagThreat, fortCost, bestPull13, race13, lone13Context, canPullStep, bval, typeOf, classOf, canThreaten, value5, planTurn5, stats5, widths5, planOf5: (st) => plan5.get(st), tiebreakStanding, tiebreakOutlook, flagPotential, clockNear, attackLine5: attackLine,
-    risk5, risk5Detail, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, context5, cav5, rideBest51, riderCare51, kills51, markKill51 };
+    risk5, risk5Detail, chargeSteps, chargeMoveCost, forFormat9, endValue9, standing9, outlook9, guards9, attack9, finishChance9, victory9Context, victory9Term, victory9Detail, spend9Cost, GROUPS9, approach8Context, approach8Cost, firstStrike8, opening8, expectedHit, specHit, reachNext, lead7Context, lead7Value, material7, race7, loneLosing7, attack7Cost, turnsTo7, keeperOf, isMounted, rideCands5, activations5, context5, cav5, rideBest51, riderCare51, kills51, markKill51 };
   if (typeof module !== "undefined") module.exports = api; else root.GGBot = api;
 })(this);

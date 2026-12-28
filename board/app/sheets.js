@@ -168,7 +168,7 @@
   function unitCardHtml(rs, code, opt) {
     const c = rs.cards[code], team = opt.team, col = teamColor(team), r = UI.rangeStat(c);
     const head = `<div class="uc-head">${tokenInline(iconKey(rs, code), team, 34, opt.fk)}<div style="flex:1;min-width:0">
-        ${opt.side ? `<div class="uc-side" style="color:${col}">${esc(opt.side)}</div>` : ""}<div class="uc-name">${esc(opt.name || c.name)}</div><div class="uc-type">${esc(UI.cardTypeLine(c))}</div></div>
+        ${opt.side ? `<div class="uc-side" style="color:${col}">${esc(opt.side)}</div>` : ""}<div class="uc-name">${esc(opt.name || c.name)}</div><div class="uc-type">${esc(UI.cardTypeLine(c, rs))}</div></div>
         <button type="button" class="iconbtn" data-act="${opt.closeAct || "sheet-close"}" aria-label="Close unit card">${ic("close", 22)}</button></div>`;
     const stats = opt.stats.map(([label, v]) => `<div><b class="num">${esc(String(v))}</b><span>${esc(label)}</span></div>`).join("");
     // Special (Brief 011, 5e): in a match the name carries a status chip; the Lineup card shows none.

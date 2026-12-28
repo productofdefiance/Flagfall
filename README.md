@@ -14,7 +14,8 @@ This repository holds the browser playtest board (rules engine and computer oppo
 | `results/` | Every simulation result, one folder per run (`results/README.md` says how). Start at `results/INDEX.md`. The studies from before the lab are in `results/pre-v3.05.00/`. |
 | `studies/` | Job orders for the lab: `queue/` waiting, `done/` played. |
 | `redteam/` | Probe scripts from the independent evaluation. They target rule set v3 on purpose, to show the bugs v3.1 fixed. |
-| `data/` | Records that aren't simulation results: Match 3's move log (used by the replay test) and a summary of recorded human-vs-bot matches. |
+| `sims/moments/` | Match moments (Brief 065): a match record as a turn-by-turn story with its flagged moments, and an exam that plays a brain through saved ones (`sims/moments/README.md`). |
+| `data/` | Match 3's move log, which the replay test uses. No other human match record belongs in this repository: they are private (Brief 065). |
 | `briefs/` | **Chat → Code.** One brief per build, numbered. Claude Code adds a `## Report` section to the brief it built. |
 | `FLAGS.md` | **Code → Chat.** Numbered open issues, including questions Claude Code needs answered (`ASK`). |
 | `flags/` | New flags since Brief 021: one file per brief (`flags/NNN.md`, names `FNNN-1`, …) so two builds can't clash on a name. `FLAGS.md` keeps F1 to F48. |
@@ -61,9 +62,12 @@ node tests/test_v35.js
 node tests/test_v36.js
 node tests/test_v37.js
 node tests/test_v313.js
+node tests/test_v317.js
+node tests/test_v318.js
 node tests/test_current.js
 node tests/test_fields.js
 node tests/test_route.js
+node tests/test_riderange.js
 node tests/test_v310.js
 node tests/test_stamina.js
 node tests/test_reasons.js
@@ -106,6 +110,12 @@ node sims/lab/test_lead.js
 node sims/lab/test_capacity.js
 node sims/lab/test_deliver.js
 node sims/lab/test_workflows.js
+node sims/lab/test_queue_now.js
+node sims/lab/test_night_once.js
+node sims/lab/test_night_start.js
+node tools/test_pages_deploy.js
+node sims/moments/test_core.js
+node sims/moments/test_checks.js
 node sims/status/test_board.js
 node tools/test_tools.js
 node tools/test_tag_versions.js
@@ -118,7 +128,9 @@ node sims/lab/board_check.js 10
 
 ## The lab
 
-Simulations run on GitHub, not in a Claude session (Brief 008). Put a job order in `studies/queue/` (the format is in `results/README.md`) and the lab plays it: every night after the night checks, on demand (Actions tab → lab → Run workflow), or in a pull request that adds it. It splits the games over up to 20 machines, writes a run folder in `results/` and a line in `results/INDEX.md`, and gets them to `main` through a pull request that merges itself once the checks pass. Every game in a run's `games.csv` has a `replay` link that opens it on the board. A pull request whose game key changes (the six game files, `board/tests/rng.js` and the lab's play scripts) or whose releases file names new rules or a new brain also gets a `release` run: the baseline table at 1,000 games per format, posted as a comment with its game key, and filed after the merge under the version the build got. A screen-only build gets none; on `main` every version gets its release run or a `same games as` line (Brief 031).
+Simulations run on GitHub, not in a Claude session (Brief 008). Put a job order in `studies/queue/` (the format is in `results/README.md`) and the lab plays it: every night after the night checks, on demand (Actions tab → lab → Run workflow), or in a pull request that adds it. It splits the games over up to 18 machines, writes a run folder in `results/` and a line in `results/INDEX.md`, and gets them to `main` through a pull request that merges itself once the checks pass. Every game in a run's `games.csv` has a `replay` link that opens it on the board. A pull request whose game key changes (the six game files, `board/tests/rng.js` and the lab's play scripts) or whose releases file names new rules or a new brain also gets a `release` run: the baseline table at 1,000 games per format, posted as a comment with its game key, and filed after the merge under the version the build got. A screen-only build gets none; on `main` every version gets its release run or a `same games as` line (Brief 031).
+
+Lab runs on `main` wait in line, up to 100 of them (Brief 070-2). When its turn comes, a run asks what is left to play: a job order or release run that an earlier run played is skipped, even while that run's results pull request is still open. A night or rush run takes 18 of the 20 machines, less those other lab runs are using as it starts; if that made its share smaller, it plays a short first wave and then chooses again. Known limit: a share is chosen only at the start of a wave, so a run that starts small and grows, or two that start in the same minute, can still overlap and fill all 20.
 
 `regress_engine.js` prints one hash per rule set, leaving out only the newest preset. Run it on the board before and after a change: every rule set the change was not meant to alter must print the same hash.
 
@@ -140,11 +152,17 @@ For a build that must not change play at all, `node tests/regress_engine.js <boa
 
 `test_v313.js` checks rule set v3.13 (Brief 049, Game Laws 2.7 and 2.8): at the turn limit more flag damage wins and level on the flag is a draw (fewer units lost no longer counts), the double knockout the same, the "Draw at the turn limit" wording, and F012-2-1: no unit is offered a move onto its own hex (every rule set), while two moves out and back, an Evade back to where the unit began its turn and a Breakaway through its own start hex stay legal.
 
+`test_v317.js` checks rule set v3.17 (Brief 068, Game Laws 6.17): Skewer at 1.5 times a normal hit on the enemy next to it and a normal hit on the one behind, each position on v3.16 too with its old number (Armor, Brace, Dodge and Support count first, a unit on a flag is never hit, only the first enemy reacts and only if it survives, Skewer never takes the hex), the ability line, the special sheet, and Brain 17 reading the multiplier.
+
+`test_v318.js` checks rule set v3.18 (Brief 069, Game Laws 3.14, 3.8, 5.2, 6.4, 6.11, 6.12): Hunker Down (4 less from each hit on a braced Heavy Ranged, no Mark), Quick Draw (a braced Light Ranged shoots back at the first hit from 2 or 3 hexes), Trample from the HP left (any attack from next to it) and Pursuit without damage, each position on v3.17 too with its old result; the fort, only the aimed unit reacting, Evade, Breakaway, the ends of a match and the Stamina floor; the sheet's numbers against what the engine deals over every dice result; Brain 17's `quickDrawBrace`; and the lab's `braces_by_unit` measure.
+
 `test_brain13.js` checks Brain 13 (Brief 049): Brain 12 plus Brain 9's victory values, an empty per-format block and two holder settings (`model.fortPull`, `model.loneHold`); with the victory values and both settings off it plays Brain 12 game for game; Game 4's position (13v13, turn 13: Brain 12 walks its lone holder off its flag, Brain 13 doesn't); the settings staying silent where they shouldn't fire; the fort flag and the victory term together near the limit. The lab's `open_flag` measure counts side-turns ending with a side's flag empty while an enemy could pull it next turn, and how often it then fell.
 
 `test_current.js` is the tripwire (Brief 058): the one test that names the current default opponent and the newest preset. Every other test checks a brain or a rule set by its id and never which one is current, so a build that changes the default or adds a rule set updates only this file among the old tests, and says so in its Report.
 
 `test_random_play.js` plays games of random legal actions on the newest preset in all four formats (Brief 049): deployed as the board does, then each step a random kind and a random action of that kind from `E.options`, dice from `tests/rng.js`. It fails on a crash, an impossible state, a listed action the engine refuses (unless its kind is on the test's allow-list, each with an `ASK` row) or a game with no result. `node tests/test_random_play.js 25` plays 25 games a format.
+
+`test_riderange.js` checks the range shown for a warm enemy rider (Brief 069): next turn's Stamina, a move first where it helps, and that every Charge or Breakaway the engine allows next turn, on 224 seeded random positions, is inside it.
 
 `test_route.js` checks routes (Brief 017, Game Laws 2.11, rule set v3.9): each set-up in the brief and its mirror, that older rule sets still jump, that the move hexes offered don't change, the board's preview functions, and that `route()` names exactly where a move ends and what it meets on 1,000 random legal moves.
 
@@ -154,6 +172,6 @@ For a build that must not change play at all, `node tests/regress_engine.js <boa
 
 `test_invariants.js` plays 30 bot games on the newest preset and fails on any impossible state.
 
-On GitHub, `checks` runs the quick set on every pull request, in parallel jobs, in a few minutes. `test_v32.js` runs there with a short count (`node tests/test_v32.js 40`). The `night-checks` workflow runs the full 400 + 400 count and 100 impossible-state games every evening at 00:07 UTC (7:07 pm ET in winter), at the start of the lab's night window (Brief 047). It can also be started from the Actions tab (night-checks → Run workflow), or by giving a pull request the label `full checks`. A failing night run opens a "Night checks failed" issue. A pull request that changes `board/` must add `releases/NNN.json` for its brief (at least ZZ) and `changelog/NNN.md`, and never writes a number in `board/version.js`: the number is counted at merge (`tools/check-release.js`, Brief 031). The `waits-on` check fails while a brief in the brief's `Waits on` row has not merged. A docs-only pull request skips the game jobs.
+On GitHub, `checks` runs the quick set on every pull request, in parallel jobs, in a few minutes. `test_v32.js` runs there with a short count (`node tests/test_v32.js 40`). The `night-checks` workflow runs the full 400 + 400 count and 100 impossible-state games every night at 07:07 UTC (2:07 am ET in winter, 3:07 am in summer), early in the lab's night window (2 am to 10 am ET, Brief 070), then starts the lab. It can also be started from the Actions tab (night-checks → Run workflow), or by giving a pull request the label `full checks`. A failing night run opens a "Night checks failed" issue. A pull request that changes `board/` must add `releases/NNN.json` for its brief (at least ZZ) and `changelog/NNN.md`, and never writes a number in `board/version.js`: the number is counted at merge (`tools/check-release.js`, Brief 031). The `waits-on` check fails while a brief in the brief's `Waits on` row has not merged. A docs-only pull request skips the game jobs.
 
 Last full pass: 17 Nov 2026 (replay: 386 checks, 0 mismatches; match3, v1, v2 and v3 hashes identical to the previous board).

@@ -28,7 +28,7 @@
     const slots = noKeeper(rs) ? size : size - 1;   // v3: no keeper slot; any unit may hold the flag
     // Brief 035 (F035-1): counted in UC, skipping a card that would go over the cap. With every card 1 UC this is the
     // old lineup exactly (the first `slots` cards, then the filler).
-    const counts = {}, uc = (c) => rs.cards[c].beings || 1;
+    const counts = {}, uc = (c) => SQ.ucOf(rs.cards[c], rs);
     let n = 0;
     for (const c of have) { if (n >= slots) break; if (n + uc(c) <= slots) { counts[c] = (counts[c] || 0) + 1; n += uc(c); } }
     const filler = rs.cards.HM ? "HM" : Object.keys(rs.cards)[0];
@@ -58,7 +58,7 @@
     // 1 UC this is the old fill exactly (one card per slot, in turn).
     const fill = (order) => {
       const have = order.filter((c) => rs.cards[c]); if (!have.length) return null;
-      const counts = {}, uc = (c) => rs.cards[c].beings || 1;
+      const counts = {}, uc = (c) => SQ.ucOf(rs.cards[c], rs);
       for (let i = 0, n = 0, idle = 0; n < slots && idle < have.length; i++) { const c = have[i % have.length]; if (n + uc(c) > slots) { idle++; continue; } counts[c] = (counts[c] || 0) + 1; n += uc(c); idle = 0; }
       return { keeper, counts };
     };
@@ -70,7 +70,7 @@
       const r = E.seededRandom((seed || "") + "#team" + team), cards = Object.keys(rs.cards).filter((c) => !SQ.forbidden(rs, c, "open", size)), counts = {};
       // Brief 035: draws until the cap is filled in UC, skipping a card that would go over. With every card 1 UC this is
       // exactly the old draw (one card per slot, same order, same seed).
-      const uc = (c) => rs.cards[c].beings || 1, least = Math.min(...cards.map(uc));
+      const uc = (c) => SQ.ucOf(rs.cards[c], rs), least = Math.min(...cards.map(uc));
       for (let n = 0; n < slots && n + least <= slots;) { const c = cards[Math.floor(r() * cards.length)]; if (n + uc(c) > slots) continue; counts[c] = (counts[c] || 0) + 1; n += uc(c); }
       // A draw of riders only would leave no foot unit to hold the flag: made legal the bot's way (a no-op without mounted cards).
       return SQ.hasMounted(rs) ? SQ.legalise(rs, size, { keeper, counts }, "random") : { keeper, counts };
@@ -135,7 +135,7 @@
     return { id, mods, brain: b };
   }
   const brainProblem = (spec) => { try { brainFromSpec(spec); return null; } catch (e) { return e.message; } };
-  const rulesById = (id) => (D.PRESETS || []).concat([D.DEFAULT_RULESET]).find((p) => p && p.id === id) || null;
+  const rulesById = (id) => (D.PRESETS || []).concat(D.CANDIDATES || [], [D.DEFAULT_RULESET]).find((p) => p && p.id === id) || null;   // Brief 055: and the lab's candidates
   /** What a watch link needs: { v, rules, format, n, s, mixN, mixS, first, seed, squad, lineN, lineS, off, set }. Missing
       parts take the defaults; a link without a squad rule is Open (Brief 030), so every older link plays as before.
       Brief 012 §0.1 and §0.2: lineN / lineS name a side's lineup as a card list; off lists rule switches turned off and

@@ -9,6 +9,8 @@
 # A push to `status` (a chat writing its log file) can't start it: GitHub reads a push's workflows from the pushed
 # branch, and `status` holds no workflows. The hourly run picks chat files up; a chat can also start a run itself
 # (chats/README.md on the status branch says how).
+# Brief 070: the page's push waits while main's new version is on its way to the live site; a page that couldn't
+# publish is published by the next run, even if the board says the same.
 # Brief 047-3: inside the lab's night window it also starts tonight's night checks by hand if none have run yet.
 name: status board
 
@@ -39,7 +41,7 @@ jobs:
       group: status-board   # one run at a time; never cancel one in progress
       cancel-in-progress: false
     outputs:
-      changed: ${{ steps.board.outputs.changed }}
+      publish: ${{ steps.board.outputs.changed == 'true' || steps.page.outputs.behind == 'true' }}
     steps:
       # Always main's script, whatever started the run.
       - uses: actions/checkout@v5
@@ -75,8 +77,17 @@ jobs:
           node sims/status/board.js status-out > result.txt
           cat result.txt >> "$GITHUB_OUTPUT"
           { echo '```'; cat status-out/BOARD.md; echo '```'; cat result.txt; } >> "$GITHUB_STEP_SUMMARY"
-      # Brief 047-3 (F047-2-1): GitHub starts scheduled runs hours late, so inside the lab's night window (7 pm to 4 am ET)
-      # the board starts tonight's night checks by hand when none have run tonight (sims/lab/night_start.js; same
+      # Brief 070: does the published page say something older than this board (an earlier run couldn't publish it)?
+      - name: Is the published page behind?
+        id: page
+        continue-on-error: true
+        run: |
+          git fetch -q --depth 1 origin gh-pages
+          git show FETCH_HEAD:status/board.json > page-now.json
+          node -e 'const fs = require("fs"), B = require("./sims/status/board.js"), j = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
+            console.log("behind=" + B.changed(j("page-now.json"), j("status-out/board.json")));' | tee -a "$GITHUB_OUTPUT"
+      # Brief 047-3 (F047-2-1): GitHub starts scheduled runs hours late, so inside the lab's night window (2 am to
+      # 10 am ET, sims/lab/capacity.json) the board starts tonight's night checks by hand when none have run tonight (sims/lab/night_start.js; same
       # "tonight" as night-checks' once-a-night check, which then makes the later scheduled starts stand down). At most
       # one a night: this workflow runs one at a time, and the next run sees this start. Off switch: boardStartsNight
       # in sims/lab/capacity.json. Never stops the board: a failed start leaves the scheduled lines to it.
@@ -122,7 +133,7 @@ jobs:
           done
           echo "Could not push the status branch."; exit 1
       - uses: actions/upload-artifact@v4
-        if: steps.board.outputs.changed == 'true'
+        if: steps.board.outputs.changed == 'true' || steps.page.outputs.behind == 'true'
         with:
           name: status-page
           path: |
@@ -133,15 +144,19 @@ jobs:
   publish:
     name: publish the status page
     needs: build
-    if: needs.build.outputs.changed == 'true'
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     # Its own group (Brief 023, F021-2): it no longer shares play-links' group, so it can never make GitHub cancel a
     # waiting play-link publish. It touches only status/ on gh-pages, and its push retries on rejection.
     concurrency:
       group: status-page
       cancel-in-progress: false
     steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: tools
       - uses: actions/download-artifact@v4
         with:
           name: status-page
@@ -151,8 +166,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
-          # play-links pushes without a retry: wait while one is running (up to 2 minutes), so this push doesn't land
-          # between its fetch and its push and get its update rejected.
+          # Brief 070: up to 10 minutes in all for main's new version to go live. Still waiting then: leave the page to
+          # the next run (its "Is the published page behind?" step). The script missing or failing never stops the page.
+          until=$(( $(date +%s) + 600 ))
+          hold() {
+            rc=0; [ ! -f "$GITHUB_WORKSPACE/tools/pages-deploy.js" ] || node "$GITHUB_WORKSPACE/tools/pages-deploy.js" --hold --until "$until" || rc=$?
+            if [ "$rc" = 3 ]; then echo "Left to the next board run: main's new version is still waiting to go live." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          }
+          # Give a running play-links publish the first push: wait while one is running (up to 2 minutes), so this push doesn't land
+          # between its fetch and its push.
           wait_play_links() {
             for _ in $(seq 1 24); do
               busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow play-links.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo 0)
@@ -172,6 +194,7 @@ jobs:
             if git diff --cached --quiet; then echo "Nothing changed on gh-pages."; exit 0; fi
             git commit -q -m "Publish the status page"
             wait_play_links
+            hold
             if git push -q origin gh-pages; then echo "Published (attempt $i)."; exit 0; fi
             cd ..; sleep $((i * 5))
           done

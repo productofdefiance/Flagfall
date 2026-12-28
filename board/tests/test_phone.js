@@ -173,8 +173,9 @@ const labels = () => [...document.querySelectorAll("#actions .act")].filter((b) 
   }
   // Charge and Breakaway: the end hexes and taps, then the gold sheet, with every label on one line
   const rideRuns = {
-    "Charge armed": `G.App.ui.sel = "N-HC"; G.render(); document.querySelector('#actions [data-act="special"]').click();`,
-    "Charge end hex": `G.App.ui.sel = "N-HC"; G.render(); document.querySelector('#actions [data-act="special"]').click(); G.App.ui.sheet = null; G.onBoardTap("F11");`,
+    // Brief 055: on v3.16 the Charge also reaches S-HA from F13 (4 hexes), so two targets: the big special arms it (as Breakaway)
+    "Charge armed": `G.App.ui.sel = "N-HC"; G.render(); document.querySelector('#actions [data-act="special"]').click(); document.querySelector('#actions [data-act="sp-big"]') && document.querySelector('#actions [data-act="sp-big"]').click();`,
+    "Charge end hex": `G.App.ui.sel = "N-HC"; G.render(); document.querySelector('#actions [data-act="special"]').click(); document.querySelector('#actions [data-act="sp-big"]') && document.querySelector('#actions [data-act="sp-big"]').click(); G.App.ui.sheet = null; G.onBoardTap("F11");`,
     "Breakaway armed": `G.App.ui.sel = "N-LC"; G.render(); document.querySelector('#actions [data-act="special"]').click(); document.querySelector('#actions [data-act="sp-big"]') && document.querySelector('#actions [data-act="sp-big"]').click();`,
     "Breakaway two taps": `G.App.ui.sel = "N-LC"; G.render(); document.querySelector('#actions [data-act="special"]').click(); document.querySelector('#actions [data-act="sp-big"]') && document.querySelector('#actions [data-act="sp-big"]').click(); G.onBoardTap("D12"); G.onBoardTap("C13");`
   };

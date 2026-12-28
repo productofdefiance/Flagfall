@@ -19,7 +19,11 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, closed]
 
+# Brief 070: a merge always publishes, and the new version reaches the live site first. Main's publishes have a queue of
+# their own, so a preview can't push a waiting one out; the previews hold their push while main's version is on its way
+# (tools/pages-deploy.js).
 permissions:
+  actions: read          # Brief 070: has GitHub Pages put main's newest version on the live site?
   contents: write        # push the gh-pages branch
   pull-requests: write   # add the play link to the description
 
@@ -29,11 +33,15 @@ jobs:
     if: github.event_name != 'pull_request' || !startsWith(github.event.pull_request.head.ref, 'lab/')
     # On the job, not the workflow (Brief 027): a skipped results run must never join the queue and cancel a build's
     # waiting publish (GitHub keeps only one waiting run per group).
+    # Brief 070: main has one group and each pull request its own, so the only thing that can replace a waiting publish
+    # is a newer one of the same copy. Publishes of different copies may now overlap: two pushes still never overwrite
+    # each other, because gh-pages is never force-pushed. The second push is refused, takes the newer gh-pages, puts its
+    # own folder on top and tries again (the Publish step).
     concurrency:
-      group: play-links    # one publish at a time, in order, so two pushes never overwrite each other
+      group: ${{ github.event_name == 'push' && 'play-links-main' || format('play-links-pr-{0}', github.event.pull_request.number) }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     env:
       SITE: https://productofdefiance.github.io/Flagfall
       PR: ${{ github.event.pull_request.number }}
@@ -44,13 +52,15 @@ jobs:
           fetch-depth: 0
           filter: blob:none
       # Brief 031 (amendment 5, H3): an older publish of main (re-run, or overtaken by a newer merge) never overwrites the
-      # newer one: it stops when its commit is no longer main's tip.
+      # newer one. Brief 070: it stops only when a later commit on main gets a publish of its own (it changes board/,
+      # releases/ or changelog/). A later merge that publishes nothing used to stop it too, and the version waited hours.
       - name: Still main's newest commit?
         id: tip
         if: github.event_name == 'push'
         run: |
-          tip=$(git ls-remote origin refs/heads/main | cut -f1)
-          if [ "$tip" != "${{ github.sha }}" ]; then echo "main has moved on to ${tip::7}: its own publish will run. Skipping this one."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+          git fetch -q --filter=blob:none origin +refs/heads/main:refs/remotes/origin/main || { echo "Could not read main: publishing."; exit 0; }
+          newer=$(git log --first-parent --diff-merges=first-parent --format=%h "$GITHUB_SHA..origin/main" -- board releases changelog | head -1)
+          if [ -n "$newer" ]; then echo "main has a newer version ($newer): its own publish will run. Skipping this one."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
       - name: Stamp the version (Brief 031)
         if: github.event.action != 'closed' && steps.tip.outputs.skip != 'true'
         run: |
@@ -95,20 +105,29 @@ jobs:
           fi
       - name: Publish
         if: steps.tip.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # Brief 070: a preview's push waits, up to 10 minutes in all, while main's new version is on its way to the live
+          # site; then it goes ahead. Main never waits. A branch from before Brief 070 uses main's copy of the script.
+          pd="$GITHUB_WORKSPACE/tools/pages-deploy.js"; until=$(( $(date +%s) + 600 ))
+          [ -f "$pd" ] || { pd="$RUNNER_TEMP/pages-deploy.js"; git show origin/main:tools/pages-deploy.js > "$pd" || true; }
+          hold() { [ "$GITHUB_EVENT_NAME" = push ] || node "$pd" --hold --until "$until" || true; }
           cd site
           git add -A
           if git diff --cached --quiet; then echo "Nothing changed on gh-pages."; exit 0; fi
           git commit -q -m "Publish ${{ github.event_name == 'push' && 'main' || format('PR #{0} ({1})', github.event.pull_request.number, github.event.action) }} at ${GITHUB_SHA::7}"
           # The status page publishes to gh-pages on its own (Brief 023, F023-2): if its push lands first, take the newer
-          # gh-pages and put this commit on top (it touches other folders), then push again. Up to 5 tries.
-          for i in 1 2 3 4 5; do
+          # gh-pages and put this commit on top (it touches other folders), then push again. Up to 8 tries.
+          # no-renames: each commit touches only its own copy, and git must not read two alike copies as a moved folder.
+          for i in 1 2 3 4 5 6 7 8; do
+            hold
             if git push -q origin gh-pages; then exit 0; fi
-            sleep $((i * 3))
+            sleep $((i * 2 + RANDOM % 4))
             git fetch -q origin gh-pages
-            git rebase -q FETCH_HEAD || { git rebase --abort; echo "Could not put this publish on top of the newer gh-pages."; exit 1; }
+            git rebase -q -X no-renames FETCH_HEAD || { git rebase --abort; echo "Could not put this publish on top of the newer gh-pages."; exit 1; }
           done
-          echo "Could not push gh-pages after 5 tries."; exit 1
+          echo "Could not push gh-pages after 8 tries."; exit 1
       # Brief 048: every version main has published gets a tag vX.YY.ZZ on the main commit that first produced it
       # (tools/tag-versions.js, from stamp-version.js's history; the first run after Brief 048 merged fills in the older
       # ones). Tags never move and are never deleted: a tag already on another commit fails this step and pushes nothing.

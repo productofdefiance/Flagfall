@@ -1,0 +1,114 @@
+{
+ "id": "2026-12-21_study_cavlab-r4-night",
+ "kind": "study",
+ "version": "v4.11.00+055",
+ "build": null,
+ "commit": "fab4fe4e620fa6f8ae019dedb0493c08b7947b9b",
+ "brief": "055",
+ "question": "Brief 055 Reading 4 at 1,000 games a line, in the night window (the Editor, 21 Dec, F055-1): 5v5 and 7v7, version 0 (v3.15) against Javelin 1.5 times a normal hit alone (set specials.javelin.mult 1.5), Brain 17 mirrors, fresh deals, the same deals for both versions. Six lines: the default mirrors at 5v5 and 7v7 (the 5v5 default has no Light Anti-Cavalry, so its two lines should play the same games: the hash measure shows it) and HM HA LM LR LA mirrors at 5v5. Read Light Anti-Cavalry's share of damage first (card_damage: cd_LA / cd_total), then the turn-limit share and the first-mover share of decisive games. Target: turn-limit and first-mover shares within 2 SE of version 0.",
+ "tags": [
+  "brief055",
+  "cavalry-lab",
+  "javelin",
+  "reading4",
+  "brain17",
+  "v3.15",
+  "stage-b",
+  "night"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-22T00:06:40.000Z",
+ "finished": "2026-12-22T00:25:28.424Z",
+ "games": 6000,
+ "seed_from": "tests/rng.js lab:cavlab-r4-night:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "r4-blitz5-0",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "r4-blitz5"
+   },
+   {
+    "name": "r4-blitz5-jav15",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "r4-blitz5",
+    "set": {
+     "specials.javelin.mult": 1.5
+    }
+   },
+   {
+    "name": "r4-std7-0",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "r4-std7"
+   },
+   {
+    "name": "r4-std7-jav15",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "std7",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "r4-std7",
+    "set": {
+     "specials.javelin.mult": 1.5
+    }
+   },
+   {
+    "name": "r4-blitz5la-0",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "r4-blitz5la",
+    "lineup_a": "HM HA LM LR LA",
+    "lineup_b": "HM HA LM LR LA"
+   },
+   {
+    "name": "r4-blitz5la-jav15",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15",
+    "format": "blitz5",
+    "mix": "default",
+    "games": 1000,
+    "seed_as": "r4-blitz5la",
+    "lineup_a": "HM HA LM LR LA",
+    "lineup_b": "HM HA LM LR LA",
+    "set": {
+     "specials.javelin.mult": 1.5
+    }
+   }
+  ],
+  "measures": [
+   "specials",
+   "warmups",
+   "card_damage",
+   "hash"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "r4-blitz5-0: mirror, 8.8% ended on the turn limit, A/B 469–482; r4-blitz5-jav15: mirror, 8.8% ended on the turn limit, A/B 469–482; r4-std7-0: mirror, 10.6% ended on the turn limit, A/B 480–481; r4-std7-jav15: mirror, 9.5% ended on the turn limit, A/B 507–465; r4-blitz5la-0: mirror, 17.5% ended on the turn limit, A/B 511–468; r4-blitz5la-jav15: mirror, 13.8% ended on the turn limit, A/B 515–471."
+}

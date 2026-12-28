@@ -5,7 +5,7 @@
   const GGApp = window.GGApp;
   const { E, Bot, BR, $, esc, UI, sideName, fmt, ic, toast, Store, App, resetUi, Anim, iconKey, iconInline,
     teamColor, show, confirmBox } = GGApp;   // core.js
-  const { isBot, rebuild, deployTeam, nextUnplaced, beginDeploy, rematchSheet, rematchGo, recordText, replayResult,
+  const { isBot, rebuild, deployTeam, nextUnplaced, savePlaced, dropPlaced, beginDeploy, rematchSheet, rematchGo, recordText, replayResult,
     loadMatches, renderMatchView } = GGApp;   // matches.js
   const { fld, selOptions, targetsFor, previewRoute, renderBoard, revealHex, revealAbove, updateEdges } = GGApp;   // field.js
   const { rideNow, spTargets, spKey, spChoices, rideTap, spAction, attackSheet } = GGApp;   // ride.js
@@ -15,7 +15,7 @@
   const { turnKeyNow, finishAll, undo } = GGApp;   // overlay.js
   const { renderTopbar, renderMenu, openMenu, closeMenu, renderUnitbar, named, spWords, reasonPill, renderActions,
     specialSheet } = GGApp;   // bars.js
-  const { liveSummary, SETTINGS_DEFAULTS, loadSetup, saveSetup, renderSetup, swapEnds, setupNext, renderSettings,
+  const { liveSummary, SETTINGS_DEFAULTS, loadSetup, saveSetup, changeSetup, renderSetup, swapEnds, setupNext, renderSettings,
     renderPersona, stepPersona } = GGApp;   // newgame.js
   const { curPick, botSide, renderLineupCard, renderLineup, lineupNext, openBotPick } = GGApp;   // lineup.js
   const { botTick, updateTurnLine, act } = GGApp;   // botturn.js
@@ -105,7 +105,7 @@
       } else if (ui.deploySel && zone.has(hex)) { ui.placements[ui.deploySel] = hex; ui.deploySel = nextUnplaced(t); }
       else if (zone.has(hex)) toast("Pick a unit from the bench first.");
       else toast(`${hex} is outside ${sideName(t)}'s deployment area.`);
-      render(); return;
+      savePlaced(); render(); return;
     }
     if (st.phase === "over") { const here = E.alive(st).find((u) => u.hex === hex); ui.sel = here ? here.uid : null; render(); return; }
     ui.confirmEnd = false;
@@ -269,7 +269,7 @@
       case "setup-next": setupNext(); break;
       case "go-settings": show("settings"); break;
       case "settings-reset": {   // every Game settings choice back to its default, no confirm
-        Object.assign(App.setup, E.clone(SETTINGS_DEFAULTS), { keptSeed: null });
+        changeSetup(() => Object.assign(App.setup, E.clone(SETTINGS_DEFAULTS), { keptSeed: null }));
         for (const t of ["N", "S"]) App.setup.players[t].brainId = "default";
         saveSetup(); renderSettings(); break;
       }
@@ -281,13 +281,14 @@
       case "persona-open": App.personaSide = el.dataset.side; renderPersona(); break;
       case "persona-done": App.personaSide = null; renderPersona(); break;
       case "persona-default": { const p = App.setup.players[App.personaSide]; if (p) { p.persona = { preset: "default", custom: null }; saveSetup(); renderPersona(); renderSetup(); } break; }
-      case "pick-plus": { const p = curPick(); p.counts[el.dataset.card] = (p.counts[el.dataset.card] || 0) + 1; App.lineupShortAt = 0; renderLineup(); renderLineupCard(); break; }
-      case "pick-minus": { const p = curPick(); p.counts[el.dataset.card] = Math.max(0, (p.counts[el.dataset.card] || 0) - 1); App.lineupShortAt = 0; renderLineup(); renderLineupCard(); break; }
+      case "pick-plus": { const p = curPick(); p.counts[el.dataset.card] = (p.counts[el.dataset.card] || 0) + 1; GGApp.keepEdit(); App.lineupShortAt = 0; renderLineup(); renderLineupCard(); break; }
+      case "pick-minus": { const p = curPick(); p.counts[el.dataset.card] = Math.max(0, (p.counts[el.dataset.card] || 0) - 1); GGApp.keepEdit(); App.lineupShortAt = 0; renderLineup(); renderLineupCard(); break; }
       case "lineup-next": lineupNext(); break;
       case "lineup-mirror": GGApp.lineupMirror(); break;   // Brief 064
       case "lineup-reset": {   // Brief 029 §5: every unit count to 0; an old preset's Flagkeeper stays; no confirm
         const p = curPick(); if (!p) break;
         for (const c in p.counts) p.counts[c] = 0;   // Clear (Brief 064-2; Reset before): empties the squad on your screen and on the bot's
+        GGApp.keepEdit();
         App.lineupShortAt = 0; App.lineupCard = null; renderLineupCard(); renderLineup(); break;
       }
       case "botpick-open": case "botpick-edit": openBotPick(); break;
@@ -326,7 +327,7 @@
       case "edge-bottom": $("fieldscroll").scrollBy({ top: $("fieldscroll").clientHeight * 0.7, behavior: "smooth" }); break;
       // deploy
       case "deploy-pick": ui.deploySel = el.dataset.uid; render(); if (ui.placements[ui.deploySel]) revealHex(ui.placements[ui.deploySel]); break;
-      case "deploy-takeback": delete ui.placements[ui.deploySel]; render(); break;
+      case "deploy-takeback": delete ui.placements[ui.deploySel]; savePlaced(); render(); break;
       case "deploy-fill": {
         const t = deployTeam(), auto = Bot.deploy(st, t, BR.DEFAULT_BRAINS.standard, () => 0.5);
         const taken = new Set(Object.values(ui.placements));
@@ -335,14 +336,14 @@
           let h = auto[u.uid]; if (!h || taken.has(h)) h = free.find((x) => !taken.has(x));
           ui.placements[u.uid] = h; taken.add(h);
         }
-        ui.deploySel = null; render(); break;
+        ui.deploySel = null; savePlaced(); render(); break;
       }
       case "deploy-done": {
         const t = deployTeam();
         const r = E.act(st, { type: "deploy", team: t, placements: ui.placements });
         if (!r.ok) { toast(named(st, r.error)); render(); break; }
         App.match.actions = E.clone(st.actions);
-        ui.deploySel = null;
+        ui.deploySel = null; dropPlaced();
         beginDeploy(); Store.saveLive(App.match);
         if (App.match.lesson) GGApp.lessonAfter();   // Brief 054: a lesson that starts at deployment is decided at Ready
         render(); break;

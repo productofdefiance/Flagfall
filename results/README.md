@@ -54,7 +54,7 @@ What's kept: all of the above, in the repository, for good. Turn-by-turn logs ar
 
 ## How a run is made
 1. A **job order** (a small JSON file) goes in `studies/queue/`. The design chat writes them in briefs; Code writes them during a build.
-2. The **lab** (`.github/workflows/lab.yml`) plays it on GitHub: every night after `main`'s night checks, on demand ("Run workflow"), or in a pull request that adds a job order. It splits the games over up to 20 machines, merges them, writes the run folder and the INDEX line, and moves the job order to `studies/done/`.
+2. The **lab** (`.github/workflows/lab.yml`) plays it on GitHub: every night after `main`'s night checks, on demand ("Run workflow"), or in a pull request that adds a job order. It splits the games over up to 18 machines, merges them, writes the run folder and the INDEX line, and moves the job order to `studies/done/`.
 3. On `main`, the results reach `main` through an automatic pull request that may only change `results/` and `studies/`, and merges itself once the checks pass. Its head branch is `lab/…`: it runs `checks` (once, its own run, when the lab's key is in use) and the status board, and no play link, night checks or lab run (Brief 027).
 
 ### A job order
@@ -92,4 +92,6 @@ Extend, never rename:
 `INDEX.md` and `index.csv` are rebuilt from every run folder's `run.json` (and `nightly.csv`) each time the lab files a run: newest date first, then the run that finished last. Two results pull requests can then never leave a conflict that stays: when one falls behind `main`, the `results refresh` workflow (hourly, and on pushes to `main`) merges `main` into it and rebuilds both files (`node sims/lab/index.js --rebuild`). Don't edit either file by hand.
 
 ## The Editor's own games (Brief 016)
-`node sims/lab/record.js data/human_records/*.json --out <file.csv>` runs copied match records through the same measures as lab games (see `data/human_records/README.md`).
+`node sims/lab/record.js <record.json> [more.json ...] --out <file.csv>` runs copied match records (Matches → **Copy match record for Claude**) through the same measures as lab games: one row per match, the same columns, stall columns included. A record whose moves don't replay to the result it saved is skipped and named, never guessed. `sims/moments/` reads one match closely (Brief 065).
+
+Human match records are private (Brief 065): keep them, and the csv made from them, outside this repository.

@@ -6,7 +6,7 @@
     teamColor, statLine, show, backbar, paintView } = GGApp;   // core.js
   const { startMatch, startRematch } = GGApp;   // matches.js
   const { unitCardHtml } = GGApp;   // sheets.js
-  const { rsIdOf, brainIdOf, sizeLabel } = GGApp;   // newgame.js
+  const { rsIdOf, brainIdOf, keptKey, keepSquad, tidyPick } = GGApp;   // newgame.js
   // ---------- Lineup (Brief 030 §4–5) ----------
   /** The rule set, format and squad rule the Lineup screen picks for: the finished match's during a rematch (Brief
       029), else the New game screen's. */
@@ -14,6 +14,18 @@
     : { rs: App.rulesets[rsIdOf(App.setup)] || D.DEFAULT_RULESET, format: App.setup.format, rule: App.setup.squad || "open" });
   /** The pick on screen: a human side's, or the bot lineup being picked for this game. */
   const curPick = () => (App.lineupMode === "bot" ? App.botEdit : App.picks[App.lineupSide]);
+  /** Brief 071-2: after every change to your units, keep the squad as leaving now would, so the back arrow, Home and the
+      app closing all keep it: a squad that may start is kept; an empty one forgets what was kept (the default next time);
+      a blocked one, or the squad as the screen opened on it, leaves what was kept before. Never during a rematch (it
+      keeps its squads once it starts) and never for the bot's squad. */
+  function keepEdit() {
+    const t = App.lineupSide, was = App.lineupOpened && App.lineupOpened[t], pick = App.picks[t];
+    if (App.rematch || App.lineupMode === "bot" || !was || !pick) return;
+    const { rs, format, rule } = lineupCtx(), same = (p) => { const x = tidyPick(p); return x.keeper + JSON.stringify(Object.entries(x.counts).sort()); };
+    const empty = !Object.values(pick.counts).some((n) => n > 0);
+    const back = same(pick) === same(was.pick) || Squad.check(rs, formatOf(format).size, pick, rule).status === "blocked";
+    keepSquad(keptKey(format, rule, t), empty ? null : back ? was.kept : pick);
+  }
   const botSide = () => { if (App.rematch || !App.setup) return null; const b = ["N", "S"].filter((t) => App.setup.players[t].type === "bot"); return b.length === 1 && App.setup.squad !== "random" ? b[0] : null; };
   function openLineup(t) {
     App.lineupSide = t; App.lineupShortAt = 0;
@@ -27,7 +39,7 @@
     const c = rs.cards[code], n = pick.counts[code] || 0;
     return `<span class="stepper"><button type="button" class="step-btn" data-act="pick-minus" data-card="${code}" aria-label="One fewer ${esc(c.name)}" ${n ? "" : "disabled"}>−</button>
         <span class="cnt" aria-label="${n} ${esc(c.name)}">${n}</span>
-        <button type="button" class="step-btn" data-act="pick-plus" data-card="${code}" aria-label="One more ${esc(c.name)}" ${canAdd === undefined ? (used + (c.beings || 1) <= size ? "" : "disabled") : canAdd ? "" : "disabled"}>+</button></span>`;
+        <button type="button" class="step-btn" data-act="pick-plus" data-card="${code}" aria-label="One more ${esc(c.name)}" ${canAdd === undefined ? (used + E.ucOf(rs, c) <= size ? "" : "disabled") : canAdd ? "" : "disabled"}>+</button></span>`;
   }
   /** The unit card over the Lineup screen (Brief 009 §5): the card's base numbers, its abilities, and a pinned bar with a live stepper. */
   function renderLineupCard() {
@@ -50,7 +62,7 @@
   function unitNums(rs, c) {
     const kind = UI.typeOf(c), n = (icon, v, l) => `<span class="un" title="${l}">${ic(icon, 13)}<b>${fmt(v)}</b></span>`;
     return n("heart", c.hp, "HP") + n("maul", c.str, "Strength") + (kind === "Ranged" ? n("target", c.range, "Range") : kind === "Anti-Cavalry" ? n("reach", UI.rangeStat(c).val, "Reach") : "") + n("arrow", c.cap, "Move")
-      + ((c.beings || 1) > 1 ? `<span class="uc-tag">${c.beings} UC</span>` : "");
+      + (E.ucOf(rs, c) !== 1 ? `<span class="uc-tag">${fmt(E.ucOf(rs, c))} UC</span>` : "");   // Brief 055: 1.5 UC riders
   }
   function renderLineup() {
     const t = App.lineupSide, { rs, format, rule } = lineupCtx(), size = formatOf(format).size;
@@ -58,7 +70,9 @@
     const kc = pick.keeper ? rs.cards[pick.keeper] : null;
     // Brief 012: 5v5 and 7v7 stay foot only, so mounted rows aren't listed there (unless a kept lineup holds one: it shows, marked)
     const cards = Object.keys(rs.cards).filter((code) => Squad.cavalryFormat(size) || !Squad.isMounted(rs.cards[code]) || pick.counts[code]);
-    const pips = Array.from({ length: Math.max(size, used) }, (_, i) => `<span class="${i < used ? "on" : ""}" style="${i < used ? `background:${i < size ? col : "var(--attack)"}` : ""}"></span>`).join("");
+    // Brief 055: a half UC (a rider at 1.5) fills half a pip; with whole UC this is the old row exactly.
+    const pips = Array.from({ length: Math.max(size, Math.ceil(used)) }, (_, i) => { const fill = i < size ? col : "var(--attack)", half = used - i > 0 && used - i < 1;
+      return `<span class="${i < used ? "on" : ""}" style="${half ? `background:linear-gradient(90deg,${fill} 50%,transparent 50%)` : i < used ? `background:${fill}` : ""}"></span>`; }).join("");
     const rows = cards.map((code) => {
       const c = rs.cards[code], n = pick.counts[code] || 0, st = Squad.row(rs, code, rule, size, pick);
       const name = `<button type="button" class="un-name" data-act="lineup-card" data-card="${code}" aria-label="${esc(c.name)}: unit information">${esc(c.name)}${ic("info", 16, "var(--muted)")}</button>`;
@@ -77,7 +91,7 @@
     if (bs) {   // Brief 064-2: the squad the bot side will field (its own, or the one you set). The whole box opens it (Pick
       // or Edit); one button top right is Mirror (nothing set) or Reset (set), in the same spot.
       const set = App.botPicks && App.botPicks[bs], fp = set || botOwnPick(bs), bc = teamColor(bs), name = sideName(bs);
-      const mw = set ? null : mirrorWhy(pick), uc = `${beingsOf(rs, fp)} of ${size} UC`;
+      const mw = set ? null : mirrorWhy(pick), uc = `${fmt(beingsOf(rs, fp))} of ${size} UC`;
       const corner = set ? `<button type="button" class="btn bp-corner" data-act="botpick-reset">Reset</button>`
         : `<button type="button" class="btn bp-corner${mw ? " dis" : ""}" data-act="botpick-mirror" ${mw ? `aria-disabled="true" data-why="${esc(mw)}"` : ""}>Mirror</button>`;
       botBlock = `<div class="lu-rule"></div><div class="bp-blk bp-tap" role="button" tabindex="0" data-act="${set ? "botpick-edit" : "botpick-open"}" data-set="${set ? "you" : "bot"}"
@@ -97,8 +111,8 @@
     const mirror = mirrorOn ? `<button class="btn${mw ? " dis" : ""}" data-act="lineup-mirror" style="flex:1${nw}" ${mw ? `aria-disabled="true" data-why="${esc(mw)}"` : ""}>Mirror</button>` : "";
     paintView($("view-lineup"), `<div class="scroll" style="display:flex;flex-direction:column"><div class="wrap" style="flex:1">
       ${back}
-      <p class="note">${sideName(t)} · Squad rule: ${esc(Squad.label(rule))}.${bot ? " For this game only." : kept ? ` Kept from your last ${esc(sizeLabel(formatOf(format)))} game.` : ""}</p>
-      <div class="counter"><div class="row" style="justify-content:space-between"><span class="lab" style="font:600 13px/1 var(--body)">Unit cap (UC)</span><span class="num" style="font:600 15px/1 var(--num)">${used}/${size}</span></div><div class="pips">${pips}</div></div>
+      <p class="note">${sideName(t)} · Squad rule: ${esc(Squad.label(rule))}.${bot ? " For this game only." : kept ? " Kept from last time." : ""}</p>
+      <div class="counter"><div class="row" style="justify-content:space-between"><span class="lab" style="font:600 13px/1 var(--body)">Unit cap (UC)</span><span class="num" style="font:600 15px/1 var(--num)">${fmt(used)}/${size}</span></div><div class="pips">${pips}</div></div>
       <div class="ikey">${[["heart", "HP"], ["maul", "Strength"], ["target", "Range"], ["reach", "Reach"], ["arrow", "Move"]].map(([i, l]) => `<span>${ic(i, 12)}${l}</span>`).join("")}</div>
       ${kc ? `<div class="field"><label for="keeper-pick">Flagkeeper</label>
         <div class="keeper">${tokenInline(iconKey(rs, pick.keeper), t, 34, true)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
@@ -114,13 +128,13 @@
     el.textContent = msg; el.hidden = false;
     clearTimeout(lineupPill._t); lineupPill._t = setTimeout(() => { const x = $("lpill"); if (x) x.hidden = true; }, 3000);
   }
-  /** Start match (or Done, or Next) on the Lineup screen: the squad check first; a short squad needs a second tap
-      within 4 seconds. */
+  /** Start match (or Done, or Next) on the Lineup screen: the squad check first; a short squad with room for another
+      unit needs a second tap within 4 seconds. One with no unit that still fits starts on the first tap (Brief 055). */
   function lineupNext() {
     const t = App.lineupSide, { rs, format, rule } = lineupCtx(), size = formatOf(format).size, bot = App.lineupMode === "bot";
     const chk = Squad.check(rs, size, curPick(), rule);
     if (chk.status === "blocked") { lineupPill(chk.reason); return; }
-    if (chk.status === "short") {
+    if (chk.status === "short" && chk.room) {
       const now = Date.now();
       if (!App.lineupShortAt || now - App.lineupShortAt > 4000) {
         App.lineupShortAt = now;
@@ -130,11 +144,11 @@
     }
     App.lineupShortAt = 0;
     if (bot) { App.botPicks = App.botPicks || {}; App.botPicks[t] = E.clone(App.botEdit); App.lineupMode = "human"; App.botEdit = null; App.lineupSide = App.botReturn; App.lineupCard = null; show("lineup"); return; }
-    const saved = Store.local("picks") || {}; saved[format + ":" + t] = App.picks[t]; Store.local("picks", saved);
     const i = App.lineupQueue.indexOf(t);
-    if (i < App.lineupQueue.length - 1) openLineup(App.lineupQueue[i + 1]);
-    else if (App.rematch) startRematch(App.rematch.c, App.picks);
-    else startMatch();
+    if (i < App.lineupQueue.length - 1) { openLineup(App.lineupQueue[i + 1]); return; }
+    // Brief 071-2: the squads that start are kept, each under its own format, squad rule and side
+    const picks = App.picks, sides = App.lineupQueue.slice();
+    if (App.rematch ? startRematch(App.rematch.c, picks) : startMatch()) for (const s of sides) keepSquad(keptKey(format, rule, s), picks[s]);
   }
   /** Brief 064-2: why Mirror can't copy the human's pick (nothing picked, or the squad rule blocks it), or null. */
   function mirrorWhy(humanPick) {
@@ -185,5 +199,5 @@
     App.lineupCard = null; show("lineup");
   }
 
-  Object.assign(GGApp, { curPick, botSide, openLineup, renderLineupCard, renderLineup, lineupNext, openBotPick, lineupMirror, boxMirror, boxReset });
+  Object.assign(GGApp, { curPick, keepEdit, botSide, openLineup, renderLineupCard, renderLineup, lineupNext, openBotPick, lineupMirror, boxMirror, boxReset });
 })();

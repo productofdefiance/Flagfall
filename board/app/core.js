@@ -81,7 +81,7 @@
   P.gear = '<circle cx="12" cy="12" r="3"/><path d="M12 2.5l1.6 2.6 3-.8.8 3 2.6 1.6-1.3 2.7 1.3 2.7-2.6 1.6-.8 3-3-.8L12 21.5l-1.6-2.6-3 .8-.8-3-2.6-1.6 1.3-2.7L4 9.6 6.6 8l.8-3 3 .8z"/>';
   P.swap = '<path d="M8 19V5"/><path d="M4.5 8.5 8 5l3.5 3.5"/><path d="M16 5v14"/><path d="M12.5 15.5 16 19l3.5-3.5"/>';
   P.fwd = '<path d="M9 5l7 7-7 7"/>';
-  P.sliders = FXD.ICONS.placeholderSliders; P.skip = FXD.ICONS.placeholderSkip;   // Brief 039 §11: placeholders, easy to replace
+  P.sliders = FXD.ICONS.placeholderSliders; P.skip = FXD.ICONS.placeholderSkip; P.pursuit = FXD.ICONS.pursuit;   // Brief 039 §11: placeholders, easy to replace
   P.sword = P.attack; P.spear = P.reach; P.shield = P.brace;
   function ic(name, size, color, extra, sw) {
     return `<svg width="${size || 22}" height="${size || 22}" viewBox="0 0 24 24" fill="none" stroke="${color || "currentColor"}" stroke-width="${sw || 1.9}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra || ""}>${P[name]}</svg>`;
@@ -178,6 +178,7 @@
     clearLive() {
       App.live = null;
       this.local("live", null);
+      this.local("placed", null);   // Brief 071: its unconfirmed placements go with it
       return this.write("live/current", { match: null }).catch(() => {});
     },
     summary(match, st, how, winner) {
@@ -223,7 +224,7 @@
   const balancedCounts = WT.balancedCounts;
   /** Lineup in the engine's form: FK first, then each card; repeats get a number (HM, HM2). */
   const toLineup = WT.toLineup;
-  const beingsOf = (rs, pick) => (noKeeper(rs) || !pick.keeper ? 0 : rs.cards[pick.keeper] ? rs.cards[pick.keeper].beings : 1) + Object.keys(pick.counts).reduce((s, c) => s + (pick.counts[c] || 0) * (rs.cards[c] ? rs.cards[c].beings : 1), 0);
+  const beingsOf = (rs, pick) => (noKeeper(rs) || !pick.keeper ? 0 : rs.cards[pick.keeper] ? E.ucOf(rs, rs.cards[pick.keeper]) : 1) + Object.keys(pick.counts).reduce((s, c) => s + (pick.counts[c] || 0) * (rs.cards[c] ? E.ucOf(rs, rs.cards[c]) : 1), 0);   // Brief 055: UC through ucOf
 
   // ---------- App state ----------
   const App = {
@@ -266,6 +267,7 @@
   function show(v) {
     if (v !== "play" && App.lesson) GGApp.leaveLesson();   // Brief 046: leaving a lesson discards it
     if (v === "play" && !App.st) v = "home";   // nothing to play (a lesson left from a data screen)
+    if (v !== "play" && GGApp.rematchHeld()) App.ui.sheet = null;   // Brief 071: leaving the match closes the rematch sheet over it (the Lineup screen's back arrow brings its own copy back)
     if (GGApp.Think.pending && !GGApp.ticketLive(GGApp.Think.pending)) GGApp.stopWorker();   // Brief 034: leaving a match stops the bot's thinking
     if (App.view === "setup" && v !== "setup") { const sc = $("view-setup").querySelector(".scroll"); App.setupScroll = sc ? sc.scrollTop : 0; }   // Brief 030: kept when you come back
     if (v !== "setup" && App.personaSide) { App.personaSide = null; GGApp.renderPersona(); }

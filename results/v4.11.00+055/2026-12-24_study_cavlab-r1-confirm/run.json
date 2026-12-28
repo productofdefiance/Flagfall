@@ -1,0 +1,545 @@
+{
+ "id": "2026-12-24_study_cavlab-r1-confirm",
+ "kind": "study",
+ "version": "v4.11.00+055",
+ "build": null,
+ "commit": "0e99175c6318d89c4c5be07fcd9a7b3c39da2a7a",
+ "brief": "055",
+ "question": "Brief 055 Stage B, the confirm the Editor chose on 24 Dec 2026 (chat FF Main v4.11.00), Brain 17 mirrors, fresh deals, the same deals on every version. Versions: C, D, and D with the Javelin left at 2 times (djav2: set specials.javelin.mult 2 on v3.15-055D), so the Javelin step is isolated under D. Reading 1 (a rider against 1.5 foot units; brain A is always the riders' side; 1,008 games a line in six blocks of 168 by the third foot type) and Reading 3 (specials), 9v9 and 13v13. Target: the riders' side wins 45 to 55% of decisive games in both formats.",
+ "tags": [
+  "brief055",
+  "cavalry",
+  "cavalry-lab",
+  "brain17",
+  "v3.15",
+  "stage-b",
+  "reading1",
+  "reading3"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-24T15:27:59.000Z",
+ "finished": "2026-12-25T05:47:53.264Z",
+ "games": 6048,
+ "seed_from": "tests/rng.js lab:cavlab-confirm:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "r1-9-c-hm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 0,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM HM HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-c-lm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 168,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM LM HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-c-hr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 336,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM HR HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-c-lr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 504,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM LR HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-c-ha",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 672,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM HA HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-c-la",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 840,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM LA HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-d-hm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 0,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM HM HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-d-lm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 168,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM LM HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-d-hr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 336,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM HR HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-d-lr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 504,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM LR HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-d-ha",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 672,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM HA HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-d-la",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 840,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM LA HM HA HR LR LA LM"
+   },
+   {
+    "name": "r1-9-djav2-hm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 0,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM HM HM HA HR LR LA LM",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   },
+   {
+    "name": "r1-9-djav2-lm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 168,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM LM HM HA HR LR LA LM",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   },
+   {
+    "name": "r1-9-djav2-hr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 336,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM HR HM HA HR LR LA LM",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   },
+   {
+    "name": "r1-9-djav2-lr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 504,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM LR HM HA HR LR LA LM",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   },
+   {
+    "name": "r1-9-djav2-ha",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 672,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM HA HM HA HR LR LA LM",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   },
+   {
+    "name": "r1-9-djav2-la",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s9",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-9",
+    "seed_from": 840,
+    "lineup_a": "HC LC HM HA HR LR LA LM",
+    "lineup_b": "HM LM LA HM HA HR LR LA LM",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   },
+   {
+    "name": "r1-13-c-hm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 0,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM HM HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-c-lm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 168,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM LM HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-c-hr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 336,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM HR HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-c-lr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 504,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM LR HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-c-ha",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 672,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM HA HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-c-la",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055C",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 840,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM LA HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-d-hm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 0,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM HM HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-d-lm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 168,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM LM HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-d-hr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 336,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM HR HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-d-lr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 504,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM LR HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-d-ha",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 672,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM HA HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-d-la",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 840,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM LA HM HM HA HA HR LR LA LM LM HR"
+   },
+   {
+    "name": "r1-13-djav2-hm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 0,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM HM HM HM HA HA HR LR LA LM LM HR",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   },
+   {
+    "name": "r1-13-djav2-lm",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 168,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM LM HM HM HA HA HR LR LA LM LM HR",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   },
+   {
+    "name": "r1-13-djav2-hr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 336,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM HR HM HM HA HA HR LR LA LM LM HR",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   },
+   {
+    "name": "r1-13-djav2-lr",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 504,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM LR HM HM HA HA HR LR LA LM LM HR",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   },
+   {
+    "name": "r1-13-djav2-ha",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 672,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM HA HM HM HA HA HR LR LA LM LM HR",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   },
+   {
+    "name": "r1-13-djav2-la",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.15-055D",
+    "format": "s13",
+    "mix": "default",
+    "games": 168,
+    "seed_as": "r1-13",
+    "seed_from": 840,
+    "lineup_a": "HC LC HM HM HA HA HR LR LA LM LM HR",
+    "lineup_b": "HM LM LA HM HM HA HA HR LR LA LM LM HR",
+    "set": {
+     "specials.javelin.mult": 2
+    }
+   }
+  ],
+  "measures": [
+   "specials",
+   "warmups",
+   "cavalry",
+   "card_damage"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "36 matchups, 6048 games (per-matchup numbers in tables/outcomes.csv). Mirrors ended on the turn limit in 6.3% of games."
+}

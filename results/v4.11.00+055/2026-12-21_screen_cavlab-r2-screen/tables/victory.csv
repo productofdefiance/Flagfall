@@ -1,0 +1,61 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+r2-9-0-foot-v-rider1,200,ended_earlier:181 N:6 level:10 S:3,1,4,2,0,34,27,0,0,31,31,0,0,25,29,ended_earlier:181 S:6 level:10 N:3,15,40,finished:1 clock_win:4 lost:4,195,183,102,87,189,1318,2259
+r2-9-0-foot-v-default,200,ended_earlier:192 S:3 N:2 level:3,1,2,0,0,14,17,0,0,4,5,0,1,16,13,ended_earlier:192 N:3 S:2 level:3,10,22,lost:2 clock_win:2 finished:1,184,210,82,115,197,1381.5,2301
+r2-9-0-foot-v-cav,200,ended_earlier:174 level:22 S:3 N:1,0,4,0,0,16,17,0,5,38,38,0,0,16,15,ended_earlier:174 level:22 N:3 S:1,7,10,lost:4,200,198,101,98,199,1360,2084
+r2-9-0-foot-v-random,200,level:25 ended_earlier:162 S:9 N:4,1,1,0,5,36,54,5,0,65,64,0,2,53,36,level:25 ended_earlier:162 N:9 S:4,9,61,clock_win:11 lost:1 finished:1,193,171,104,78,182,1371.5,2251.5
+r2-9-0-rider1-v-default,200,ended_earlier:179 level:7 N:8 S:6,4,2,0,0,42,33,0,5,21,21,0,0,31,43,ended_earlier:179 level:7 S:8 N:6,26,65,clock_win:8 lost:2 finished:4,208,168,119,69,188,1370.5,2270
+r2-9-0-rider1-v-cav,200,ended_earlier:156 level:31 N:6 S:7,0,11,1,4,44,49,0,0,57,50,0,0,43,37,ended_earlier:156 level:31 S:6 N:7,31,42,lost:11 clock_win:2,196,194,99,96,195,1329,1933.5
+r2-9-0-rider1-v-random,200,ended_earlier:167 level:16 N:8 S:9,0,2,0,1,63,49,1,9,34,39,0,0,47,60,ended_earlier:167 level:16 S:8 N:9,18,81,clock_win:15 lost:2,163,191,72,105,177,1346,2263
+r2-9-0-default-v-cav,200,ended_earlier:175 level:10 N:7 S:8,0,13,1,12,33,44,0,5,21,19,0,0,43,30,ended_earlier:175 level:10 S:7 N:8,26,59,lost:13 clock_win:2,200,186,105,88,193,1334,1969
+r2-9-0-default-v-random,200,ended_earlier:174 level:16 S:4 N:6,1,7,0,2,31,34,7,5,42,42,1,1,34,30,ended_earlier:174 level:16 N:4 S:6,18,42,finished:1 lost:7 clock_win:2,241,133,161,26,187,1364.5,2285
+r2-9-0-cav-v-random,200,ended_earlier:183 S:4 level:7 N:6,1,7,0,3,23,30,4,2,15,15,5,0,23,14,ended_earlier:183 N:4 level:7 S:6,20,31,clock_win:2 lost:7 finished:1,197,197,98,99,197,1326.5,2050.5
+r2-9-c-foot-v-rider1,200,ended_earlier:186 N:2 S:2 level:10,1,2,0,0,20,15,0,0,27,30,0,0,14,19,ended_earlier:186 S:2 N:2 level:10,9,18,lost:2 finished:1 clock_win:1,191,199,93,102,195,1303,2265
+r2-9-c-foot-v-default,200,ended_earlier:177 level:10 N:9 S:4,2,4,0,0,39,34,0,10,34,32,0,1,34,38,ended_earlier:177 level:10 S:9 N:4,14,59,clock_win:7 lost:4 finished:2,198,178,106,82,188,1309,2292
+r2-9-c-foot-v-cav,200,ended_earlier:141 level:44 N:7 S:8,1,13,0,0,44,61,5,2,80,78,0,0,59,38,ended_earlier:141 level:44 S:7 N:8,25,45,lost:13 clock_win:1 finished:1,202,190,105,91,196,1358,2324
+r2-9-c-foot-v-random,200,ended_earlier:164 N:8 level:22 S:6,0,9,0,0,49,42,0,9,52,52,2,1,38,46,ended_earlier:164 S:8 level:22 N:6,22,56,clock_win:5 lost:9,172,204,75,113,188,1367.5,2255.5
+r2-9-c-rider1-v-default,200,ended_earlier:179 level:8 N:9 S:4,1,4,0,0,51,19,1,2,27,28,0,3,17,49,ended_earlier:179 level:8 S:9 N:4,17,58,clock_win:8 finished:1 lost:4,194,180,104,83,187,1369.5,2287.5
+r2-9-c-rider1-v-cav,200,S:10 ended_earlier:139 level:40 N:11,1,13,0,0,80,73,10,8,83,87,0,5,66,71,N:10 ended_earlier:139 level:40 S:11,28,78,clock_win:7 lost:13 finished:1,142,224,40,143,183,1312.5,2135.5
+r2-9-c-rider1-v-random,200,ended_earlier:169 level:18 N:10 S:3,2,1,1,0,62,26,0,1,42,47,0,0,26,58,ended_earlier:169 level:18 S:10 N:3,9,62,clock_win:10 lost:1 finished:2,183,185,93,91,184,1343,2271.5
+r2-9-c-default-v-cav,200,N:11 ended_earlier:160 level:17 S:12,2,14,10,1,60,57,3,3,41,41,5,0,50,58,S:11 ended_earlier:160 level:17 N:12,45,90,clock_win:7 lost:14 finished:2,178,196,83,104,187,1331,2282.5
+r2-9-c-default-v-random,200,ended_earlier:168 level:18 S:7 N:7,2,6,5,0,52,42,0,0,28,31,1,0,41,50,ended_earlier:168 level:18 N:7 S:7,20,59,lost:6 finished:2 clock_win:6,209,167,120,68,188,1341.5,2264
+r2-9-c-cav-v-random,200,ended_earlier:140 level:44 S:6 N:10,3,10,2,3,91,46,11,18,95,105,11,2,42,78,ended_earlier:140 level:44 N:6 S:10,30,56,finished:3 lost:10 clock_win:3,188,182,97,88,185,1340.5,2216.5
+r2-9-d-foot-v-rider1,200,ended_earlier:186 N:2 S:2 level:10,1,2,0,0,20,15,0,0,27,30,0,0,14,19,ended_earlier:186 S:2 N:2 level:10,9,18,lost:2 finished:1 clock_win:1,191,199,93,102,195,1303,2265
+r2-9-d-foot-v-default,200,ended_earlier:184 level:6 N:5 S:5,1,5,0,0,19,33,0,0,21,21,0,0,33,16,ended_earlier:184 level:6 S:5 N:5,15,43,lost:5 clock_win:4 finished:1,194,188,98,93,191,1309,2292
+r2-9-d-foot-v-cav,200,ended_earlier:137 level:42 N:13 S:8,1,18,0,0,72,74,1,5,79,84,0,0,69,60,ended_earlier:137 level:42 S:13 N:8,43,73,clock_win:2 lost:18 finished:1,194,186,100,90,190,1358,2328
+r2-9-d-foot-v-random,200,ended_earlier:167 level:25 N:6 S:2,3,2,1,0,38,31,1,7,59,57,2,0,28,37,ended_earlier:167 level:25 S:6 N:2,10,28,clock_win:3 finished:3 lost:2,151,229,47,143,190,1367.5,2259.5
+r2-9-d-rider1-v-default,200,ended_earlier:177 N:8 level:10 S:5,1,3,0,0,55,27,0,3,24,24,4,1,25,54,ended_earlier:177 S:8 level:10 N:5,18,64,finished:1 clock_win:9 lost:3,175,195,81,104,185,1369.5,2287.5
+r2-9-d-rider1-v-cav,200,ended_earlier:139 level:40 N:11 S:10,0,15,2,8,77,71,2,0,63,70,4,0,67,68,ended_earlier:139 level:40 S:11 N:10,25,73,lost:15 clock_win:6,141,229,37,148,185,1312.5,2135.5
+r2-9-d-rider1-v-random,200,ended_earlier:175 N:6 level:16 S:3,1,1,1,0,39,24,0,1,30,32,0,0,24,37,ended_earlier:175 S:6 level:16 N:3,5,42,finished:1 clock_win:7 lost:1,179,199,83,106,189,1343,2278
+r2-9-d-default-v-cav,200,ended_earlier:155 level:27 N:9 S:9,0,11,1,2,65,53,0,5,48,49,0,5,46,60,ended_earlier:155 level:27 S:9 N:9,29,67,clock_win:7 lost:11,194,182,102,86,188,1331,2282.5
+r2-9-d-default-v-random,200,N:12 ended_earlier:160 S:9 level:19,1,7,0,0,69,62,5,2,35,38,1,5,59,65,S:12 ended_earlier:160 N:9 level:19,21,93,clock_win:13 lost:7 finished:1,180,184,88,94,182,1341.5,2268.5
+r2-9-d-cav-v-random,200,ended_earlier:124 level:54 S:14 N:8,2,17,0,0,82,112,1,8,94,98,0,0,98,65,ended_earlier:124 level:54 N:14 S:8,43,79,lost:17 finished:2 clock_win:3,185,189,90,97,187,1340.5,2218.5
+r2-13-0-foot-v-rider1,200,ended_earlier:187 level:9 N:3 S:1,1,2,1,1,19,13,1,0,28,24,2,4,10,19,ended_earlier:187 level:9 S:3 N:1,8,14,clock_win:1 lost:2 finished:1,186,202,87,107,194,1950,3066.5
+r2-13-0-foot-v-default,200,ended_earlier:190 S:4 level:5 N:1,0,2,2,1,13,22,0,2,13,13,0,5,21,11,ended_earlier:190 N:4 level:5 S:1,5,24,clock_win:3 lost:2,234,154,147,47,194,1924,3069.5
+r2-13-0-foot-v-cav,200,level:9 ended_earlier:186 S:2 N:3,0,5,0,0,14,9,0,0,13,17,0,0,7,11,level:9 ended_earlier:186 N:2 S:3,7,9,lost:5,206,192,108,91,199,1850,3069.5
+r2-13-0-foot-v-random,200,ended_earlier:183 level:10 N:4 S:3,3,2,0,0,26,21,0,0,27,24,0,0,16,22,ended_earlier:183 level:10 S:4 N:3,14,27,lost:2 finished:3 clock_win:2,188,200,90,104,194,1978.5,3090
+r2-13-0-rider1-v-default,200,ended_earlier:185 level:10 N:2 S:3,0,2,0,0,10,23,5,1,32,31,5,1,23,10,ended_earlier:185 level:10 S:2 N:3,2,21,lost:2 clock_win:3,195,189,99,93,192,1873,2975.5
+r2-13-0-rider1-v-cav,200,ended_earlier:175 level:18 N:5 S:2,2,5,0,2,20,26,0,0,32,25,0,0,22,17,ended_earlier:175 level:18 S:5 N:2,14,15,lost:5 finished:2,196,200,96,102,198,1797,3023.5
+r2-13-0-rider1-v-random,200,ended_earlier:177 level:14 N:2 S:7,0,5,0,0,27,32,0,4,26,27,1,0,30,27,ended_earlier:177 level:14 S:2 N:7,13,33,clock_win:4 lost:5,159,227,54,139,193,1928.5,3007
+r2-13-0-default-v-cav,200,ended_earlier:176 N:8 level:5 S:11,0,19,1,0,36,38,0,0,11,11,0,0,25,26,ended_earlier:176 S:8 level:5 N:11,35,45,lost:19,193,197,95,100,195,1780,3001.5
+r2-13-0-default-v-random,200,ended_earlier:178 S:6 level:10 N:6,0,5,0,0,36,30,0,0,27,30,0,4,30,34,ended_earlier:178 N:6 level:10 S:6,17,52,clock_win:7 lost:5,135,239,29,158,187,1905.5,3018.5
+r2-13-0-cav-v-random,200,ended_earlier:166 level:22 N:11 S:1,2,9,1,4,46,28,1,1,47,44,0,1,24,39,ended_earlier:166 level:22 S:11 N:1,23,35,clock_win:1 lost:9 finished:2,204,184,109,85,194,1877,2968.5
+r2-13-c-foot-v-rider1,200,ended_earlier:185 level:10 N:5,1,1,0,0,27,17,2,0,24,23,5,1,14,26,ended_earlier:185 level:10 S:5,7,23,clock_win:3 finished:1 lost:1,214,170,124,68,192,1950,3070
+r2-13-c-foot-v-default,200,ended_earlier:187 level:9 N:2 S:2,0,2,0,0,11,16,0,5,37,35,0,0,14,10,ended_earlier:187 level:9 S:2 N:2,4,16,lost:2 clock_win:2,257,127,177,15,192,1917,3107.5
+r2-13-c-foot-v-cav,200,N:9 ended_earlier:164 level:22 S:5,0,13,15,0,47,33,7,0,37,33,1,0,27,36,S:9 ended_earlier:164 level:22 N:5,27,38,lost:13 clock_win:1,177,219,73,125,198,1875.5,3113
+r2-13-c-foot-v-random,200,ended_earlier:174 S:6 level:16 N:4,1,4,0,0,33,33,0,5,32,33,1,0,32,29,ended_earlier:174 N:6 level:16 S:4,11,41,clock_win:5 lost:4 finished:1,164,216,63,127,190,1982,3113.5
+r2-13-c-rider1-v-default,200,ended_earlier:188 level:9 S:1 N:2,1,0,0,0,19,17,0,2,22,22,3,3,16,18,ended_earlier:188 level:9 N:1 S:2,6,15,clock_win:2 finished:1,263,119,185,6,191,1860,3059.5
+r2-13-c-rider1-v-cav,200,ended_earlier:167 level:19 S:10 N:4,2,10,5,0,35,40,0,0,26,29,0,10,36,33,ended_earlier:167 level:19 N:10 S:4,20,45,lost:10 finished:2 clock_win:2,148,246,38,159,197,1824.5,3061
+r2-13-c-rider1-v-random,200,ended_earlier:180 level:12 S:5 N:3,2,5,0,1,20,25,0,5,25,23,0,0,23,20,ended_earlier:180 level:12 N:5 S:3,16,29,lost:5 finished:2 clock_win:1,183,209,82,114,196,1929,3068
+r2-13-c-default-v-cav,200,level:7 ended_earlier:186 N:5 S:2,0,7,0,0,17,12,0,0,10,10,0,0,10,12,level:7 ended_earlier:186 S:5 N:2,12,15,lost:7,220,180,125,75,200,1798.5,3056.5
+r2-13-c-default-v-random,200,ended_earlier:176 S:5 level:12 N:7,2,4,0,0,35,30,1,0,30,31,1,1,29,35,ended_earlier:176 N:5 level:12 S:7,15,50,lost:4 clock_win:6 finished:2,222,154,136,52,188,1904,3074.5
+r2-13-c-cav-v-random,200,ended_earlier:150 level:36 S:8 N:6,0,13,0,10,47,56,21,0,74,72,0,7,48,42,ended_earlier:150 level:36 N:8 S:6,25,44,lost:13 clock_win:1,177,205,78,113,191,1896,3056
+r2-13-d-foot-v-rider1,200,ended_earlier:185 level:10 N:5,1,1,0,0,27,17,2,0,24,23,5,1,14,26,ended_earlier:185 level:10 S:5,7,23,clock_win:3 finished:1 lost:1,214,170,124,68,192,1950,3070
+r2-13-d-foot-v-default,200,ended_earlier:184 level:10 N:6,2,2,0,0,31,11,2,0,37,37,0,0,10,27,ended_earlier:184 level:10 S:6,12,26,clock_win:2 lost:2 finished:2,241,143,158,34,192,1917,3107.5
+r2-13-d-foot-v-cav,200,N:9 level:32 ended_earlier:151 S:8,1,13,0,2,45,57,0,0,56,51,0,0,52,39,S:9 level:32 ended_earlier:151 N:8,22,50,lost:13 clock_win:3 finished:1,160,226,55,138,193,1875.5,3113
+r2-13-d-foot-v-random,200,ended_earlier:168 N:5 level:19 S:8,1,5,0,0,50,40,5,1,36,36,1,4,37,49,ended_earlier:168 S:5 level:19 N:8,12,56,clock_win:7 lost:5 finished:1,134,242,27,161,188,1982,3113.5
+r2-13-d-rider1-v-default,200,ended_earlier:185 level:6 N:3 S:6,1,4,4,1,25,28,0,0,16,17,1,4,27,23,ended_earlier:185 level:6 S:3 N:6,17,39,lost:4 clock_win:4 finished:1,277,105,203,-12,191,1860,3059.5
+r2-13-d-rider1-v-cav,200,ended_earlier:155 level:30 N:5 S:10,0,13,0,0,38,60,3,0,48,51,4,0,58,32,ended_earlier:155 level:30 S:5 N:10,29,50,lost:13 clock_win:2,189,197,91,102,193,1824.5,3061
+r2-13-d-rider1-v-random,200,ended_earlier:175 level:13 S:7 N:5,2,3,0,1,33,36,10,1,32,32,5,2,37,32,ended_earlier:175 level:13 N:7 S:5,22,52,lost:3 clock_win:7 finished:2,157,219,56,132,188,1929,3068
+r2-13-d-default-v-cav,200,ended_earlier:164 N:6 level:23 S:7,0,12,1,3,31,50,11,0,44,44,5,0,45,26,ended_earlier:164 S:6 level:23 N:7,18,39,lost:12 clock_win:1,238,152,151,44,195,1798.5,3056.5
+r2-13-d-default-v-random,200,N:6 ended_earlier:179 level:12 S:3,1,5,0,0,26,29,0,5,35,33,0,2,26,24,S:6 ended_earlier:179 level:12 N:3,19,40,clock_win:3 finished:1 lost:5,204,180,111,81,192,1904,3074.5
+r2-13-d-cav-v-random,200,ended_earlier:148 level:33 N:11 S:8,1,16,0,0,58,65,17,2,58,58,5,0,58,50,ended_earlier:148 level:33 S:11 N:8,30,62,lost:16 clock_win:2 finished:1,177,205,78,113,191,1896,3056

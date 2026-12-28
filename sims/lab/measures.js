@@ -10,6 +10,27 @@
 const ST = require("./sideturn.js");   // Brief 037-2: every bot side-turn, as a histogram per game
 const isLight = (E, st, u) => /^light/.test(E.card(st, u).icon || "");
 
+/** Who of `team` (not flag holders) stands inside the reach of an enemy special warmed up the turn before: Map uid → the
+    warmed units' uids, in unit order; null when no enemy special is warm. The reach is the warmed unit's movement next
+    turn plus its special's (Bot.canThreaten). Used by `specialsafety` and by sims/moments' warm_reach (Brief 065). */
+function inWarmReach(E, Bot, st, team) {
+  const reachOf = (w) => {
+    const k = E.specialOf(st, w), n = (st.rs.specials && st.rs.specials[k]) || {}, c = E.card(st, w);
+    if (k === "javelin") return n.maxRange || 3;
+    if (k === "arcHit" || k === "pickOff" || k === "skewer") return 1;
+    return c.range > 1 ? c.range : 1;
+  };
+  const warm = E.alive(st).filter((w) => w.team !== team && w.sp === "warm");
+  if (!warm.length) return null;
+  const out = new Map();
+  for (const u of E.alive(st)) {
+    if (u.team !== team || E.isHolder(st, u)) continue;
+    const by = warm.filter((w) => Bot.canThreaten(st, w, u.hex, reachOf(w))).map((w) => w.uid);
+    if (by.length) out.set(u.uid, by);
+  }
+  return out;
+}
+
 const MEASURES = {
   outcome: {
     about: "How the game ended, in the baseline table's terms, and how it went for brain A.",
@@ -391,21 +412,9 @@ const MEASURES = {
     make(ctx) {
       const { E, Bot } = ctx, o = Object.fromEntries(MEASURES.specialsafety.columns.map((k) => [k, 0]));
       let key = "", start = null, watch = null, pend = null;   // watch: units that ended inside reach, waiting for the warmed side's next turn
-      const reachOf = (st, w) => {
-        const k = E.specialOf(st, w), n = (st.rs.specials && st.rs.specials[k]) || {}, c = E.card(st, w);
-        if (k === "javelin") return n.maxRange || 3;
-        if (k === "arcHit" || k === "pickOff" || k === "skewer") return 1;
-        return c.range > 1 ? c.range : 1;
-      };
       const warmers = (st, team) => E.alive(st).filter((w) => w.team !== team && w.sp === "warm").map((w) => w.uid);
       /** uids of `team`'s units (not holders) inside the reach of any warmed-up enemy special. */
-      const exposed = (st, team) => {
-        const warm = E.alive(st).filter((w) => w.team !== team && w.sp === "warm");
-        if (!warm.length) return null;
-        const out = new Set();
-        for (const u of E.alive(st)) if (u.team === team && !E.isHolder(st, u) && warm.some((w) => Bot.canThreaten(st, w, u.hex, reachOf(st, w)))) out.add(u.uid);
-        return out;
-      };
+      const exposed = (st, team) => { const x = inWarmReach(E, Bot, st, team); return x && new Set(x.keys()); };
       const close = (st) => {
         if (!start) return;
         const now = exposed(st, start.team) || new Set();
@@ -480,7 +489,7 @@ MEASURES.stall = {
     const adjacent = (st) => E.alive(st).some((u) => E.alive(st).some((e) => e.team !== u.team && E.fieldOf(st).dist(u.hex, e.hex) === 1));
     const others = (st, t) => E.alive(st).filter((u) => u.team === t && !E.isHolder(st, u));
     const gap = (st) => { const a = others(st, "N"), b = others(st, "S"); if (!a.length || !b.length) return ""; let g = Infinity; for (const x of a) for (const y of b) g = Math.min(g, E.fieldOf(st).dist(x.hex, y.hex)); return g; };
-    const uc = (st, t) => E.alive(st).filter((u) => u.team === t).reduce((a, u) => a + (E.card(st, u).beings || 1), 0);
+    const uc = (st, t) => E.alive(st).filter((u) => u.team === t).reduce((a, u) => a + E.ucOf(st.rs, E.card(st, u)), 0);   // Brief 055: riderUC
     const snap = (st) => ({ units_n_l3: others(st, "N").length, units_s_l3: others(st, "S").length, uc_n_l3: uc(st, "N"), uc_s_l3: uc(st, "S"),
       holder_n_l3: E.holderOf(st, "N") ? 1 : 0, holder_s_l3: E.holderOf(st, "S") ? 1 : 0, flag_n_l3: +E.flagShown(st, "N").toFixed(2), flag_s_l3: +E.flagShown(st, "S").toFixed(2), gap_l3: gap(st) });
     return {
@@ -523,7 +532,7 @@ MEASURES.stall = {
 
 // Brief 019: leads. Lead here counts non-holder unit cap (UC, whole units), as brief 016's uc_* columns do; Brain 7's
 // own lead (HP-weighted) is separate. Read only.
-const sideUc = (E, st, t) => E.alive(st).filter((u) => u.team === t && !E.isHolder(st, u)).reduce((a, u) => a + (E.card(st, u).beings || 1), 0);
+const sideUc = (E, st, t) => E.alive(st).filter((u) => u.team === t && !E.isHolder(st, u)).reduce((a, u) => a + E.ucOf(st.rs, E.card(st, u)), 0);   // Brief 055: riderUC
 MEASURES.lead = {
   about: "Leads (Brief 019). lead_lost: 1 if a side led by 1+ non-holder UC at every side-turn start for at least two full rounds (five side-turn starts in a row, the game's end counting as the last) and the game ended with that side not ahead on non-holder UC and not the winner; lead_lost_side (N, S or both), its largest lead in the game (lead_lost_peak) and the turn that lead began (lead_lost_first_turn). lead_unused: 1 if the game ended on the turn limit with a side 1+ non-holder UC ahead at the first side-turn start of turn limit − 3; lead_unused_side.",
   columns: ["lead_lost", "lead_lost_side", "lead_lost_peak", "lead_lost_first_turn", "lead_unused", "lead_unused_side"],
@@ -1072,9 +1081,9 @@ MEASURES.cavalry = {
           if (/REMOVED/.test(m[0])) o.cv_trample_removed++;
           if (/they swap/.test(m[0])) { o.cv_trample_swaps++; if (m[4]) o.cv_trample_into_spear++; }
         }
-        for (const m of lines.matchAll(/pursues (\S+) for ([\d.]+)[^;]*/g)) {
+        for (const m of lines.matchAll(/pursues (\S+)(?: for ([\d.]+))?[^;]*/g)) {
           const t = st.toMove === "N" ? "S" : "N"; inc(t, "pursuit");
-          o.cv_pursuit_dmg += +m[2];
+          o.cv_pursuit_dmg += +(m[2] || 0);   // v3.18 (Brief 069): no damage, so no "for"
           if (/REMOVED/.test(m[0])) o.cv_pursuit_removed++; else o.cv_pursuit_stamina += st.rs.game.pursuitStamina || 0;
         }
         if (/no parry \(\S+ attacks from its own flag\)/.test(lines)) o.cv_fort_parry++;
@@ -1350,5 +1359,102 @@ MEASURES.rider_play = {
   }
 };
 
+// Brief 055 (Cavalry lab, Reading 4): damage dealt by each unit type, both sides together. Every action's damage to the
+// other side's units (HP, flag holders included) and to the enemy flag is credited to the acting unit's card; damage the
+// acting side takes during its own action (parry, set spear, Trample, Pursuit) is cd_react. cd_total is the cards' sum
+// (cd_react left out): cd_LA / cd_total is Light Anti-Cavalry's share.
+const CD_CARDS = ["HM", "LM", "HR", "LR", "HA", "LA", "HC", "LC"];
+MEASURES.card_damage = {
+  about: "Brief 055 (Reading 4): damage dealt in each unit type's own actions (attacks, specials, pulls, rides), both sides together: HP taken off the other side's units plus damage to the enemy flag, by the acting unit's card (cd_<card>); cd_other for a card not listed; cd_total, the sum of those; cd_react, damage the acting side took in its own action (parry, set spear, Trample, Pursuit), not in cd_total. cd_LA / cd_total is Light Anti-Cavalry's share.",
+  columns: CD_CARDS.map((c) => `cd_${c}`).concat(["cd_other", "cd_total", "cd_react"]),
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(MEASURES.card_damage.columns.map((k) => [k, 0]));
+    let pend = null;
+    const hpOf = (st) => new Map(st.units.map((u) => [u.uid, Math.max(0, u.hp)]));
+    return {
+      before(st, c) {
+        pend = null;
+        const a = c.action, u = a && a.uid && E.unitByUid(st, a.uid);
+        if (!u || st.phase !== "play" || a.type === "end" || a.type === "brace" || a.type === "warmup") return;
+        pend = { team: u.team, card: u.card, hp: hpOf(st), pole: { N: st.pole.N, S: st.pole.S } };
+      },
+      after(st, c, r) {
+        if (!pend || !r || !r.ok) { pend = null; return; }
+        const foe = E.foeOf(pend.team);
+        let dealt = st.pole[foe] - pend.pole[foe], took = 0;
+        for (const u of st.units) {
+          const d = (pend.hp.get(u.uid) || 0) - Math.max(0, u.hp);
+          if (d <= 0) continue;
+          if (u.team === pend.team) took += d; else dealt += d;
+        }
+        if (dealt > 0) { const k = CD_CARDS.includes(pend.card) ? `cd_${pend.card}` : "cd_other"; o[k] += dealt; o.cd_total += dealt; }
+        o.cd_react += took;
+        pend = null;
+      },
+      end() { for (const k in o) o[k] = Math.round(o[k] * 100) / 100; return o; }
+    };
+  }
+};
+
+// Brief 069 (v3.18, the brace benefits): which braces get used and what they do, per side (a_ / b_) and card. Reads unit
+// state, the rules' own log lines and the engine's list of a special's hits, never st.events.
+const BU_CARDS = ["HM", "LM", "HA", "LA", "HR", "LR", "HC", "LC"], BU_REACT = ["HM", "HA", "HC", "LR", "LC"];
+const BU_COLS = [];
+for (const w of ["a", "b"]) for (const c of BU_CARDS) {
+  for (const k of ["turns", "braced", "hit_adj", "hit_mid", "hit_far", "lost"]) BU_COLS.push(`bu_${w}_${c}_${k}`);
+  if (BU_REACT.includes(c)) for (const k of ["fired", "dealt", "removed"]) BU_COLS.push(`bu_${w}_${c}_${k}`);
+}
+MEASURES.braces_by_unit = {
+  about: "Brief 069, per side (a_ = brain A's, b_ = brain B's) and card: the side's turns that unit was alive at the end of (turns) and ended braced (braced); hits it took from attacks and specials while braced, by the attacker's distance (hit_adj: next to it, every Charge and Breakaway hit included; hit_mid: 2 or 3 hexes; hit_far: 4 or more) and how many of them removed it (lost). For the five cards whose brace benefit reacts (HM Parry, HA Set Spear, HC Trample, LR Quick Draw, LC Pursuit): times it fired, the damage it dealt (0 for a Pursuit without damage) and the enemies it removed. Pulls aren't hits.",
+  columns: BU_COLS,
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(BU_COLS.map((k) => [k, 0]));
+    const inc = (team, card, k, n) => { const c = `bu_${team === ctx.aTeam ? "a" : "b"}_${card}_${k}`; if (o[c] !== undefined) o[c] += n === undefined ? 1 : n; };
+    let pend = null, n0 = 0;
+    return {
+      before(st, c) {
+        pend = null; n0 = st.log.length;
+        const a = c.action;
+        if (st.phase !== "play" || !a) return;
+        if (a.type === "end") { pend = { end: E.alive(st).filter((x) => x.team === st.toMove).map((x) => [x.team, x.card, !!x.braced]) }; return; }
+        const u = a.uid && E.unitByUid(st, a.uid), t = a.target && E.unitByUid(st, a.target), G = E.fieldOf(st);
+        if (!u) return;
+        const kind = a.type === "special" ? E.specialOf(st, u) : null, ride = kind === "charge" || kind === "breakaway";
+        const at = a.type === "attack" && t ? [t.uid] : a.type === "special" ? E.specialHits(st, u, a.centre || t, a).map((h) => h.uid) : [];
+        pend = { team: u.team, hits: [...new Set(at)].map((uid) => E.unitByUid(st, uid)).filter((x) => x && x.braced).map((x) => ({ x: x.uid, hp: E.effHp(st, x), d: ride ? 1 : G.dist(u.hex, x.hex) })) };
+      },
+      after(st, c, r) {
+        const p = pend; pend = null;
+        if (!p || !r || !r.ok || c.refusedEnd) return;
+        if (p.end) { for (const [team, card, b] of p.end) { inc(team, card, "turns"); if (b) inc(team, card, "braced"); } return; }
+        const text = st.log.slice(n0).map((l) => l.text).join(" ;; "), foe = E.foeOf(p.team);
+        for (const h of p.hits) {
+          const x = E.unitByUid(st, h.x);
+          if (!(E.effHp(st, x) < h.hp - 1e-9)) continue;   // the hit never landed (its rider was stopped or removed on the way)
+          inc(x.team, x.card, h.d <= 1 ? "hit_adj" : h.d <= 3 ? "hit_mid" : "hit_far");
+          if (x.hp <= 0 && !text.includes(`; ${x.id} tramples `)) inc(x.team, x.card, "lost");
+        }
+        const cardOf = (team, id) => (st.units.find((x) => x.team === team && x.id === id) || {}).card;
+        const fired = (team, id, dealt, seg) => { const k = cardOf(team, id); if (!k) return; inc(team, k, "fired"); inc(team, k, "dealt", +dealt || 0); if (/REMOVED/.test(seg)) inc(team, k, "removed"); };
+        // One segment a clause: the rules join them with "; "
+        for (const seg of text.split(";")) {
+          let m;
+          if ((m = /^ (?:parry deals|\S+ parries for) ([\d.]+)/.exec(seg))) {
+            inc(foe, "HM", "fired"); inc(foe, "HM", "dealt", +m[1]); if (/REMOVED/.test(seg)) inc(foe, "HM", "removed");
+          } else if ((m = /^ (\S+) tramples \S+ for ([\d.]+)/.exec(seg))) fired(foe, m[1], m[2], seg);
+          else if ((m = /^ (\S+) shoots back \(Quick Draw\) for ([\d.]+)/.exec(seg))) fired(foe, m[1], m[2], seg);
+          else if ((m = /^ (\S+) \([A-Z]\d+\) pursues \S+(?: for ([\d.]+))?/.exec(seg))) fired(foe, m[1], m[2], seg);
+          else if ((m = /^ braced (\S+) at ([A-Z]\d+) deals ([\d.]+)[^(]*\((\S+) HP/.exec(seg))) {
+            // A set spear can also catch the Heavy Cavalry a Trample's swap moves, so its side is read from the hex it stands on
+            const x = st.units.find((y) => y.id === m[1] && y.hex === m[2]) || st.units.find((y) => y.team === foe && y.id === m[1]);
+            if (x) fired(x.team, x.id, m[3], seg);
+          }
+        }
+      },
+      end() { for (const k in o) o[k] = Math.round(o[k] * 100) / 100; return o; }
+    };
+  }
+};
+
 const ALWAYS = ["outcome", "timing", "stall", "lead", "alone", "victory", "sideturn", "holder_sorties", "open_flag"];   // sideturn: Brief 033; holder_sorties: Brief 040; open_flag: Brief 049
-module.exports = { MEASURES, ALWAYS };
+module.exports = { inWarmReach, MEASURES, ALWAYS };

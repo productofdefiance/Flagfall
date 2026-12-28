@@ -1,0 +1,19 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+r2-9-c-foot-v-default,1000,34,S:25 N:9,74,312,38,S:20 N:18
+r2-9-c-foot-v-cav,1000,27,S:13 N:14,57.5,233,10,N:7 S:3
+r2-9-c-default-v-cav,1000,35,N:14 S:21,82,248,38,N:18 S:20
+r2-9-d-foot-v-default,1000,34,S:24 N:10,69.5,362,38,N:18 S:20
+r2-9-d-foot-v-cav,1000,51,N:22 S:29,105,374,18,S:8 N:10
+r2-9-d-default-v-cav,1000,33,N:20 S:13,66,231,30,N:16 S:14
+r2-9-djav2-foot-v-default,1000,34,N:17 S:17,70.5,382,46,N:22 S:24
+r2-9-djav2-foot-v-cav,1000,41,S:23 N:18,88.5,436,18,S:9 N:9
+r2-9-djav2-default-v-cav,1000,58,S:23 N:35,125.5,347,23,N:14 S:9
+r2-13-c-foot-v-default,1000,31,N:18 S:13,86,245,32,N:14 S:18
+r2-13-c-foot-v-cav,1000,45,S:26 N:19,137,222,9,N:4 S:5
+r2-13-c-default-v-cav,1000,36,S:17 N:19,118,156,2,S:2
+r2-13-d-foot-v-default,1000,37,N:23 S:14,96.5,286,20,S:10 N:10
+r2-13-d-foot-v-cav,1000,47,S:32 N:15,151,265,9,N:3 S:6
+r2-13-d-default-v-cav,1000,26,N:12 S:14,86,169,9,S:2 N:7
+r2-13-djav2-foot-v-default,1000,54,N:35 S:19,144,478,25,S:14 N:11
+r2-13-djav2-foot-v-cav,1000,47,S:28 N:19,141,340,8,N:3 S:5
+r2-13-djav2-default-v-cav,1000,32,S:16 N:16,104,182,9,N:6 S:3
