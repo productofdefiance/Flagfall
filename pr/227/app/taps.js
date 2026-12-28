@@ -281,13 +281,14 @@
       case "persona-open": App.personaSide = el.dataset.side; renderPersona(); break;
       case "persona-done": App.personaSide = null; renderPersona(); break;
       case "persona-default": { const p = App.setup.players[App.personaSide]; if (p) { p.persona = { preset: "default", custom: null }; saveSetup(); renderPersona(); renderSetup(); } break; }
-      case "pick-plus": { const p = curPick(); p.counts[el.dataset.card] = (p.counts[el.dataset.card] || 0) + 1; App.lineupShortAt = 0; renderLineup(); renderLineupCard(); break; }
-      case "pick-minus": { const p = curPick(); p.counts[el.dataset.card] = Math.max(0, (p.counts[el.dataset.card] || 0) - 1); App.lineupShortAt = 0; renderLineup(); renderLineupCard(); break; }
+      case "pick-plus": { const p = curPick(); p.counts[el.dataset.card] = (p.counts[el.dataset.card] || 0) + 1; GGApp.keepEdit(); App.lineupShortAt = 0; renderLineup(); renderLineupCard(); break; }
+      case "pick-minus": { const p = curPick(); p.counts[el.dataset.card] = Math.max(0, (p.counts[el.dataset.card] || 0) - 1); GGApp.keepEdit(); App.lineupShortAt = 0; renderLineup(); renderLineupCard(); break; }
       case "lineup-next": lineupNext(); break;
       case "lineup-mirror": GGApp.lineupMirror(); break;   // Brief 064
       case "lineup-reset": {   // Brief 029 §5: every unit count to 0; an old preset's Flagkeeper stays; no confirm
         const p = curPick(); if (!p) break;
         for (const c in p.counts) p.counts[c] = 0;   // Clear (Brief 064-2; Reset before): empties the squad on your screen and on the bot's
+        GGApp.keepEdit();
         App.lineupShortAt = 0; App.lineupCard = null; renderLineupCard(); renderLineup(); break;
       }
       case "botpick-open": case "botpick-edit": openBotPick(); break;

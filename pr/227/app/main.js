@@ -71,7 +71,7 @@
     $("psheet").addEventListener("input", onPersonaInput);
     $("psheet").addEventListener("change", onPersonaInput);
     $("pscrim").addEventListener("click", () => { App.personaSide = null; renderPersona(); });
-    $("view-lineup").addEventListener("change", (e) => { if (e.target.dataset.keeper) { curPick().keeper = e.target.value; renderLineup(); } });
+    $("view-lineup").addEventListener("change", (e) => { if (e.target.dataset.keeper) { curPick().keeper = e.target.value; GGApp.keepEdit(); renderLineup(); } });
     ["view-units", "view-rules"].forEach((id) => { $(id).addEventListener("input", onSheetInput); $(id).addEventListener("change", (e) => {
       if (e.target.id === "rs-pick") {
         if (App.dirty) { e.target.value = App.editId; toast("Save or revert your changes before switching sets."); return; }
