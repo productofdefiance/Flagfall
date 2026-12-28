@@ -736,10 +736,26 @@
     if (zoneFor(s, u.team).has(su.hex)) events.push({ type: "mark", hex: su.hex, by: markerOf(s, su, su.hex) });
     return events;
   }
+  /** Brief 069 (display only): every hex a rider could strike with its Charge or Breakaway next turn, from where it stands
+      or after any one move first, with the Stamina, Command and movement that move leaves. `s`, `su`: enemyPreview's
+      next-turn copy; `moves`: the hexes it can move to. A rider stopped by a set spear can strike only that spearman (6.15). */
+  function rideRangeNext(s, su, moves) {
+    const set = new Set(), g = s.rs.game;
+    for (const to of [su.hex].concat(moves)) {
+      const x = cloneLite(s), xu = unitByUid(x, su.uid);
+      xu.sp = "charged"; xu.attackedThis = false;
+      try { if (to !== su.hex) apply(x, { type: "move", uid: su.uid, to }); } catch (e) { if (!e.illegal) throw e; continue; }
+      if (xu.hp <= 0 || xu.stam + EPS < g.attackCost || x.cmd + EPS < g.attackCost) continue;
+      if (xu.speared) { const by = unitByUid(x, xu.speared); if (by && !fieldOf(x).onFlag(by.hex)) set.add(by.hex); continue; }
+      for (const h of rangeHexes(x, su.uid, xu.hex, "special")) set.add(h);
+    }
+    set.delete(su.hex);
+    return fieldOf(s).CELLS.filter((h) => set.has(h));
+  }
   /** Brief 017 (section 9): an enemy unit as it would stand at the start of its side's next turn: where it could move
       (full Stamina less its own next-turn modifiers, its side's full Command), its normal range, its special's range if it
       can fire next turn (warmed up now), and which of the side-to-move's units it could hit now. */
-  function enemyPreview(st, uid) {
+  function enemyPreview(st, uid) {   // Brief 069: Charge's and Breakaway's range is the whole next turn's, a move first included (rideRangeNext)
     const u = unitByUid(st, uid);
     if (!u || u.hp <= 0 || !u.hex) return null;
     const s = cloneLite(st), su = unitByUid(s, uid);
@@ -749,7 +765,8 @@
     for (const h in rm) moves[h] = rm[h].mode;
     const range = rangeHexes(st, uid, u.hex, "normal");
     const specialNext = !!specialOf(st, u) && (u.sp === "warm" || u.sp === "charged");
-    const special = specialNext ? rangeHexes(st, uid, u.hex, "special") : null;
+    const kind = specialNext ? specialOf(st, u) : null, ride = kind === "charge" || kind === "breakaway";
+    const special = !specialNext ? null : ride ? rideRangeNext(s, su, Object.keys(rm)) : rangeHexes(st, uid, u.hex, "special");
     const reach = new Set(range.concat(special || []));
     const canHit = alive(st).filter((x) => x.team !== u.team && reach.has(x.hex)).map((x) => x.uid);
     return { moves, range, special, specialNext, canHit, stamNext: su.stam };

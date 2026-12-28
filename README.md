@@ -67,6 +67,7 @@ node tests/test_v318.js
 node tests/test_current.js
 node tests/test_fields.js
 node tests/test_route.js
+node tests/test_riderange.js
 node tests/test_v310.js
 node tests/test_stamina.js
 node tests/test_reasons.js
@@ -160,6 +161,8 @@ For a build that must not change play at all, `node tests/regress_engine.js <boa
 `test_current.js` is the tripwire (Brief 058): the one test that names the current default opponent and the newest preset. Every other test checks a brain or a rule set by its id and never which one is current, so a build that changes the default or adds a rule set updates only this file among the old tests, and says so in its Report.
 
 `test_random_play.js` plays games of random legal actions on the newest preset in all four formats (Brief 049): deployed as the board does, then each step a random kind and a random action of that kind from `E.options`, dice from `tests/rng.js`. It fails on a crash, an impossible state, a listed action the engine refuses (unless its kind is on the test's allow-list, each with an `ASK` row) or a game with no result. `node tests/test_random_play.js 25` plays 25 games a format.
+
+`test_riderange.js` checks the range shown for a warm enemy rider (Brief 069): next turn's Stamina, a move first where it helps, and that every Charge or Breakaway the engine allows next turn, on 224 seeded random positions, is inside it.
 
 `test_route.js` checks routes (Brief 017, Game Laws 2.11, rule set v3.9): each set-up in the brief and its mirror, that older rule sets still jump, that the move hexes offered don't change, the board's preview functions, and that `route()` names exactly where a move ends and what it meets on 1,000 random legal moves.
 
