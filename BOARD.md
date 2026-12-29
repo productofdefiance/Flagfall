@@ -1,4 +1,4 @@
-STATUS · updated 28 Dec 2026, 8:28 pm ET
+STATUS · updated 28 Dec 2026, 8:31 pm ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (28 Dec, 2:06 am ET)
-  Queue: 1 job waiting, oldest 0 min
+  Queue: clear
   release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
 
@@ -44,6 +44,7 @@ CHATS
     FF Main v4.12.00 - Open items · Light Cavalry HP ruling (#223), Skewer (#219), brace benefits brief 069, first lab night (UI batch 071 handed to FF UI v4.13.00 - Game setup) · opened 26 Dec
     FF UI v4.13.00 - Game setup · brief 071 (small UI batch), then the game set-up screens, briefs 072 and 073 · opened 27 Dec
     FF Specials v4.13.00 - · how specials are tapped and fired, starting with the extra tap on a charged special · opened 27 Dec
+    FF Bot v4.14.00 - · brief 067 (Brain 18) test nights read; brief 073 (Veto and Trade) to write · opened 28 Dec
   Closed (last 5)
     FF Games+Bot v4.13.01 - v4.14.00 · closed 28 Dec · PR 227 (brief 069) reviewed and merged; brief 067 amended with F069-3, now…
     FF UI v4.11.00 - v4.13.00 · closed 27 Dec · set-up, Levy, Veto and Trade screens drawn in two rounds; carried on by FF UI…
