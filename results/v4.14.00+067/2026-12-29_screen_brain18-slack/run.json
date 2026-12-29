@@ -1,0 +1,159 @@
+{
+ "id": "2026-12-29_screen_brain18-slack",
+ "kind": "screen",
+ "version": "v4.14.00+067",
+ "build": null,
+ "commit": "86eb67ee4c46929d40bd523a3f521731e3638db4",
+ "brief": "067",
+ "question": "Brief 067, added by the Editor 29 Dec: does Brain 18 play better still if it warms up earlier? warmSlack -1, -2 and -3 against warmSlack 0 on v3.18, four default formats, 400 games a line, the same deals within a format. A value wins above 50% by 2 SE pooled with no format below 50% by 2 SE; the best goes into Stage B, else 0.",
+ "tags": [
+  "brief067",
+  "brain18",
+  "v3.18",
+  "screen",
+  "stage-a"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-29T18:11:38.000Z",
+ "finished": "2026-12-29T19:12:59.337Z",
+ "games": 4800,
+ "seed_from": "tests/rng.js lab:brain18-slack:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "slack-m1-5v5",
+    "a": "brain18:warmSlack=-1",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "slack-5v5"
+   },
+   {
+    "name": "slack-m1-7v7",
+    "a": "brain18:warmSlack=-1",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "slack-7v7"
+   },
+   {
+    "name": "slack-m1-9v9",
+    "a": "brain18:warmSlack=-1",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "slack-9v9"
+   },
+   {
+    "name": "slack-m1-13v13",
+    "a": "brain18:warmSlack=-1",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "slack-13v13"
+   },
+   {
+    "name": "slack-m2-5v5",
+    "a": "brain18:warmSlack=-2",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "slack-5v5"
+   },
+   {
+    "name": "slack-m2-7v7",
+    "a": "brain18:warmSlack=-2",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "slack-7v7"
+   },
+   {
+    "name": "slack-m2-9v9",
+    "a": "brain18:warmSlack=-2",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "slack-9v9"
+   },
+   {
+    "name": "slack-m2-13v13",
+    "a": "brain18:warmSlack=-2",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "slack-13v13"
+   },
+   {
+    "name": "slack-m3-5v5",
+    "a": "brain18:warmSlack=-3",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "slack-5v5"
+   },
+   {
+    "name": "slack-m3-7v7",
+    "a": "brain18:warmSlack=-3",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "slack-7v7"
+   },
+   {
+    "name": "slack-m3-9v9",
+    "a": "brain18:warmSlack=-3",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "slack-9v9"
+   },
+   {
+    "name": "slack-m3-13v13",
+    "a": "brain18:warmSlack=-3",
+    "b": "brain18:warmSlack=0",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "slack-13v13"
+   }
+  ],
+  "measures": [
+   "together",
+   "unfinished",
+   "specialsafety",
+   "warmups",
+   "play"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 46.0% (slack-m1-5v5) to 69.8% (slack-m3-7v7)."
+}

@@ -1,0 +1,13 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+slack-m1-5v5,brain18:warmSlack=-1,brain18:warmSlack=0,v3.18,blitz5,mixed,400,149,176,12,17,46,0,0,294,0,31,29,46,75,0,15.89,325,0.4,0.46,0.025
+slack-m1-7v7,brain18:warmSlack=-1,brain18:warmSlack=0,v3.18,std7,mixed,400,231,131,15,18,5,0,0,346,0,16,33,5,38,2,16.59,362,0.4945,0.6212,0.025
+slack-m1-9v9,brain18:warmSlack=-1,brain18:warmSlack=0,v3.18,s9,default,400,190,185,15,9,1,0,0,361,1,13,24,1,25,1,16.3,375,0.6453,0.5138,0.025
+slack-m1-13v13,brain18:warmSlack=-1,brain18:warmSlack=0,v3.18,s13,default,400,182,198,11,6,3,0,0,369,3,8,17,3,20,5,18.76,380,0.4263,0.4863,0.025
+slack-m2-5v5,brain18:warmSlack=-2,brain18:warmSlack=0,v3.18,blitz5,mixed,400,205,118,13,32,32,0,0,298,0,25,45,32,77,0,15.65,323,0.6409,0.585,0.025
+slack-m2-7v7,brain18:warmSlack=-2,brain18:warmSlack=0,v3.18,std7,mixed,400,240,125,12,14,9,0,0,346,1,18,26,9,35,1,16.49,365,0.5507,0.6412,0.025
+slack-m2-9v9,brain18:warmSlack=-2,brain18:warmSlack=0,v3.18,s9,default,400,204,175,8,11,2,0,0,369,0,10,19,2,21,0,15.6,379,0.6834,0.5325,0.025
+slack-m2-13v13,brain18:warmSlack=-2,brain18:warmSlack=0,v3.18,s13,default,400,187,192,11,7,3,0,0,364,3,12,18,3,21,3,18.82,379,0.438,0.4988,0.025
+slack-m3-5v5,brain18:warmSlack=-3,brain18:warmSlack=0,v3.18,blitz5,mixed,400,183,142,19,16,40,0,0,292,0,33,35,40,75,0,16.42,325,0.56,0.555,0.025
+slack-m3-7v7,brain18:warmSlack=-3,brain18:warmSlack=0,v3.18,std7,mixed,400,264,102,10,14,10,0,0,352,2,12,24,10,34,4,16.25,366,0.5464,0.6975,0.025
+slack-m3-9v9,brain18:warmSlack=-3,brain18:warmSlack=0,v3.18,s9,default,400,240,132,15,10,3,0,0,363,0,9,25,3,28,0,16.21,372,0.5618,0.6412,0.025
+slack-m3-13v13,brain18:warmSlack=-3,brain18:warmSlack=0,v3.18,s13,default,400,177,191,15,12,5,0,0,354,2,12,27,5,32,2,20,368,0.4402,0.4863,0.025
