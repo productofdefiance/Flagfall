@@ -192,6 +192,13 @@
   }
 
   // ---------- Opponent: brains ----------
+  /** The lowest and highest value a brain setting takes in the tab. Most run from 0 up. */
+  function brainRange(group, k) {
+    if (group === "approach" && /^tempo(First|Second)$/.test(k)) return [-1, 1];   // Brain 8's opening sliders
+    if (group === "victory" && /^(finish|clockWin|draw|clockLoss|finished)$/.test(k)) return [-10, 10];   // Brain 9's victory values
+    if (group === "model" && k === "warmSlack") return [-5, 5];   // Brief 067: below 0 it warms up for targets still out of reach
+    return [0, Infinity];
+  }
   function renderOpponent() {
     const el = $("view-opponent"), b = App.brainEdit;
     if (!b) { el.innerHTML = ""; return; }
@@ -205,9 +212,7 @@
       <button class="btn danger" data-act="br-delete" ${Object.keys(App.brains).length > 1 ? "" : "disabled"}>Delete brain</button>
       <span id="br-status" class="${App.brainDirty ? "dirty" : "saved"}">${App.brainDirty ? "Unsaved changes" : ""}</span></div>
       <p class="note">A match uses its own copy of the brain it started with. Changes apply to the next match.</p>`;
-    const signed = (group, k) => group === "approach" && /^tempo(First|Second)$/.test(k);   // Brain 8's opening sliders run from -1 to +1
-    const ending = (group, k) => group === "victory" && /^(finish|clockWin|draw|clockLoss|finished)$/.test(k);   // Brain 9's victory values may be negative
-    const row = (group, k) => { const [label, desc] = BR.BRAIN_LABELS[group + "." + k] || BR.BRAIN_LABELS[k] || [k, ""]; const lo = signed(group, k) ? -1 : ending(group, k) ? -10 : 0; return `<tr><td>${esc(label)}</td><td><input type="number" step="0.05" min="${lo}"${signed(group, k) ? ' max="1"' : ending(group, k) ? ' max="10"' : ""} data-brain="${group}" data-field="${k}" value="${b[group][k]}"></td><td class="desc">${esc(desc)}</td></tr>`; };
+    const row = (group, k) => { const [label, desc] = BR.BRAIN_LABELS[group + "." + k] || BR.BRAIN_LABELS[k] || [k, ""]; const [lo, hi] = brainRange(group, k); return `<tr><td>${esc(label)}</td><td><input type="number" step="0.05" min="${lo}"${hi < Infinity ? ` max="${hi}"` : ""} data-brain="${group}" data-field="${k}" value="${b[group][k]}"></td><td class="desc">${esc(desc)}</td></tr>`; };
     const table = (group, head) => `<div class="tablewrap"><table class="data"><thead><tr><th>${head}</th><th>Value</th><th>What it means</th></tr></thead><tbody>${Object.keys(b[group]).map((k) => row(group, k)).join("")}</tbody></table></div>`;
     if (b.model) {   // Brain 5: one value model (Brief 006)
       h += `<p class="note">${esc(b.name)} plans its whole turn and scores every plan the same way: what it gains, what it risks next turn, and what it leaves for next turn. These weights are that score.</p>`;
@@ -225,8 +230,7 @@
   function onBrainInput(e) {
     const t = e.target;
     if (!t.dataset.brain) return;
-    const sg = t.dataset.brain === "approach" && /^tempo(First|Second)$/.test(t.dataset.field), en = t.dataset.brain === "victory" && /^(finish|clockWin|draw|clockLoss|finished)$/.test(t.dataset.field);
-    const v = parseFloat(t.value), lo = sg ? -1 : en ? -10 : 0, hi = sg ? 1 : en ? 10 : Infinity;   // Brain 8's opening sliders: -1 to +1; Brain 9's victory values: -10 to 10
+    const v = parseFloat(t.value), [lo, hi] = brainRange(t.dataset.brain, t.dataset.field);
     if (isNaN(v) || v < lo || v > hi) return;
     App.brainEdit[t.dataset.brain][t.dataset.field] = v; App.brainDirty = true;
     const s = $("br-status"); s.textContent = "Unsaved changes"; s.className = "dirty";

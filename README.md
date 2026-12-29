@@ -93,6 +93,7 @@ node tests/test_hotseat.js
 node tests/test_botline.js
 node tests/test_botworker.js
 node tests/test_rematch.js
+node tests/test_opponent_tab.js
 node tests/test_events.js
 node tests/test_groundwork.js
 node tests/test_invariants.js

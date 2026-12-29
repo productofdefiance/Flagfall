@@ -150,6 +150,12 @@ for (const [format, count] of [["blitz5", games * 2], ["std7", games], ["s9", ga
   const b0 = braces(spec18("fortBrace=1")), b1 = braces(spec18("fortBrace=1,fortSoon=1"));
   ok(!b0 && b1, `fortSoon: alone on its flag with them two turns away, it braces at 1 (${b1}) and not at 0 (${b0})`); }
 
+// ---- 8b. warmSlack below 0: a warm special counts for a target still that many hexes out of reach next turn
+{ const at = (hex) => setup({ "N-H": ["HM", "E3"], "N-HR": ["HR", "E5"], "S-H": ["HM", "E17"], "S-HM2": ["HM", hex] }, { warm: ["N-HR"] });
+  const edge = (st, k) => { const B = spec18("warmSlack=" + k), off = spec18("warmSlack=" + k + ",special=0"); return Bot.value5(st, "N", Bot.context5(st, B)) - Bot.value5(st, "N", Bot.context5(st, off)); };
+  const far = {}; for (const k of [0, -1, -2, -3]) { far[k] = 0; for (let r = 6; r <= 15; r++) if (edge(at("E" + r), k) > 1e-9) far[k] = r; }
+  ok(far[0] > 0 && far[-1] === far[0] + 1 && far[-2] === far[0] + 2 && far[-3] === far[0] + 3, `warmSlack: each step below 0 values a warm Bullseye one hex further (${JSON.stringify(far)})`); }
+
 // ---- 9. The positions: Brain 17 beside Brain 18
 const SHIP = B18, STAND = spec18("standoff=" + (B18.approach.standoff || 1));
 /** P1: four Heavy foot units five hexes from two Heavy Cavalry that warm Charge again every turn. */
