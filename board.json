@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-28T22:57:32.967Z",
- "board": "STATUS · updated 28 Dec 2026, 5:57 pm ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.14.00 · Build 60 · Rules v3.18 · Brain 17\n  Building: 067 → YY · would be v4.15.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (28 Dec, 2:06 am ET)\n  Queue: clear\n  release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec\n  nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec\n  screen v4.13.01+069 · 7v7 8.5% on the turn limit · 27 Dec\n  screen v4.13.00+069 · 12 matchups, 4,800 games · 27 Dec\n  screen v4.13.02+069 · 5v5 6.5% · 7v7 10.3% on the turn limit · 27 Dec\n  same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec\n  same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec\n  nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.14.00: stalls 8.0% In zone · fairness 35.5% Below · bot speed 0.66 s Under\n  7v7 v4.14.00: stalls 8.1% In zone · fairness 51.3% In zone · bot speed 1.4 s Under\n  9v9 v4.14.00: stalls 7.7% In zone · fairness 32.5% Below · bot speed 3.0 s Under\n  13v13 v4.14.00: stalls 6.6% In zone · fairness 51.7% In zone · bot speed 7.9 s Under\n\nFLAGS (open, newest first)\n    F069-3 · OPEN · 28 Dec · In all-Light-Ranged mirrors at 7v7, moving first is now a heavy disadvantage. The first…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n\nBUILDS\n  Building\n    067 Brain 18 · PR #234 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    072 Set up and levy ← 067\n  Merged (last 3)\n    069 Brace benefits · v4.14.00 · 28 Dec\n    071-2 Squad memory · v4.13.02 · 27 Dec\n    071 Small ui batch · v4.13.01 · 27 Dec\n\nCHATS\n  Open\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n    FF Main v4.12.00 - Open items · Light Cavalry HP ruling (#223), Skewer (#219), brace benefits brief 069, first lab night (UI batch 071 handed to FF UI v4.13.00 - Game setup) · opened 26 Dec\n    FF UI v4.13.00 - Game setup · brief 071 (small UI batch), then the game set-up screens, briefs 072 and 073 · opened 27 Dec\n    FF Specials v4.13.00 - · how specials are tapped and fired, starting with the extra tap on a charged special · opened 27 Dec\n    FF Games v4.13.01 - · game analysis; why a lone flag holder stops bracing · opened 27 Dec\n  Closed (last 5)\n    FF UI v4.11.00 - v4.13.00 · closed 27 Dec · set-up, Levy, Veto and Trade screens drawn in two rounds; carried on by FF UI…\n    FF Main v4.11.02 - v4.12.00 · closed 26 Dec · Cavalry, match report (scorecard, trades), night window and lab queue reviewed…\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…\n",
+ "updated": "2026-12-29T01:27:29.859Z",
+ "board": "STATUS · updated 28 Dec 2026, 8:27 pm ET\n\nNEEDS YOU · 0\n  Nothing needs you.\n  Also: questions waiting in the Dev Handover (Roadmap, Open questions)\n\nVERSION\n  On main: v4.14.00 · Build 60 · Rules v3.18 · Brain 17\n  Building: 067 → YY · would be v4.15.00 if merged next\n\nRESULTS (last 24 hours)\n  Nightly checks: pass (28 Dec, 2:06 am ET)\n  Queue: clear\n  release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec\n  nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec\n\nTRENDS (latest release run: stalls, fairness, bot speed)\n  5v5 v4.14.00: stalls 8.0% In zone · fairness 35.5% Below · bot speed 0.66 s Under\n  7v7 v4.14.00: stalls 8.1% In zone · fairness 51.3% In zone · bot speed 1.4 s Under\n  9v9 v4.14.00: stalls 7.7% In zone · fairness 32.5% Below · bot speed 3.0 s Under\n  13v13 v4.14.00: stalls 6.6% In zone · fairness 51.7% In zone · bot speed 7.9 s Under\n\nFLAGS (open, newest first)\n    F069-3 · OPEN · 28 Dec · In all-Light-Ranged mirrors at 7v7, moving first is now a heavy disadvantage. The first…\n    F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…\n    F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…\n    F046-6 · OPEN · 14 Dec · How lessons read: rules for every chapter. The Editor's play-test of lessons 1 to 3…\n\nBUILDS\n  Building\n    067 Brain 18 · PR #234 · Draft · checks pass · not reviewed\n  Ready to start\n    none\n  Waiting\n    072 Set up and levy ← 067\n  Merged (last 3)\n    069 Brace benefits · v4.14.00 · 28 Dec\n    071-2 Squad memory · v4.13.02 · 27 Dec\n    071 Small ui batch · v4.13.01 · 27 Dec\n\nCHATS\n  Open\n    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec\n    FF Main v4.12.00 - Open items · Light Cavalry HP ruling (#223), Skewer (#219), brace benefits brief 069, first lab night (UI batch 071 handed to FF UI v4.13.00 - Game setup) · opened 26 Dec\n    FF UI v4.13.00 - Game setup · brief 071 (small UI batch), then the game set-up screens, briefs 072 and 073 · opened 27 Dec\n    FF Specials v4.13.00 - · how specials are tapped and fired, starting with the extra tap on a charged special · opened 27 Dec\n  Closed (last 5)\n    FF Games+Bot v4.13.01 - v4.14.00 · closed 28 Dec · PR 227 (brief 069) reviewed and merged; brief 067 amended with F069-3, now…\n    FF UI v4.11.00 - v4.13.00 · closed 27 Dec · set-up, Levy, Veto and Trade screens drawn in two rounds; carried on by FF UI…\n    FF Main v4.11.02 - v4.12.00 · closed 26 Dec · Cavalry, match report (scorecard, trades), night window and lab queue reviewed…\n    FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…\n    FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…\n",
  "sections": [
   {
    "title": "NEEDS YOU · 0",
@@ -52,36 +52,6 @@
     },
     {
      "text": "nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "screen v4.13.01+069 · 7v7 8.5% on the turn limit · 27 Dec",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "screen v4.13.00+069 · 12 matchups, 4,800 games · 27 Dec",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "screen v4.13.02+069 · 5v5 6.5% · 7v7 10.3% on the turn limit · 27 Dec",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec",
-     "indent": 1,
-     "mark": null
-    },
-    {
-     "text": "nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec",
      "indent": 1,
      "mark": null
     }
@@ -221,13 +191,13 @@
      "mark": null
     },
     {
-     "text": "FF Games v4.13.01 - · game analysis; why a lone flag holder stops bracing · opened 27 Dec",
-     "indent": 2,
+     "text": "Closed (last 5)",
+     "indent": 1,
      "mark": null
     },
     {
-     "text": "Closed (last 5)",
-     "indent": 1,
+     "text": "FF Games+Bot v4.13.01 - v4.14.00 · closed 28 Dec · PR 227 (brief 069) reviewed and merged; brief 067 amended with F069-3, now…",
+     "indent": 2,
      "mark": null
     },
     {
@@ -247,11 +217,6 @@
     },
     {
      "text": "FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…",
-     "indent": 2,
-     "mark": null
-    },
-    {
-     "text": "FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…",
      "indent": 2,
      "mark": null
     }
@@ -303,7 +268,7 @@
   }
  },
  "schema": 2,
- "updatedText": "28 Dec 2026, 5:57 pm ET",
+ "updatedText": "28 Dec 2026, 8:27 pm ET",
  "main": {
   "game": "v4.14.00",
   "build": 60,
@@ -404,66 +369,6 @@
    "share5": 0.1,
    "share7": 0.15,
    "line": "4 matchups, 80 games"
-  },
-  {
-   "id": "2026-12-27_screen_quickdraw-weight-2",
-   "kind": "screen",
-   "version": "v4.13.01+069",
-   "date": "2026-12-27",
-   "dateText": "27 Dec",
-   "share5": null,
-   "share7": 0.085,
-   "line": "3 matchups, 1,200 games"
-  },
-  {
-   "id": "2026-12-27_screen_quickdraw-weight",
-   "kind": "screen",
-   "version": "v4.13.00+069",
-   "date": "2026-12-27",
-   "dateText": "27 Dec",
-   "share5": null,
-   "share7": null,
-   "line": "12 matchups, 4,800 games"
-  },
-  {
-   "id": "2026-12-27_screen_brace-benefits-read",
-   "kind": "screen",
-   "version": "v4.13.02+069",
-   "date": "2026-12-27",
-   "dateText": "27 Dec",
-   "share5": 0.065,
-   "share7": 0.1025,
-   "line": "16 matchups, 6,400 games"
-  },
-  {
-   "id": "2026-12-27_same-v4.13.02",
-   "kind": "same",
-   "version": "v4.13.02",
-   "date": "2026-12-27",
-   "dateText": "27 Dec",
-   "share5": 0.099,
-   "share7": 0.109,
-   "line": "4 matchups, 4,000 games"
-  },
-  {
-   "id": "2026-12-27_same-v4.13.01",
-   "kind": "same",
-   "version": "v4.13.01",
-   "date": "2026-12-27",
-   "dateText": "27 Dec",
-   "share5": 0.099,
-   "share7": 0.109,
-   "line": "4 matchups, 4,000 games"
-  },
-  {
-   "id": "2026-12-27_nightly_health",
-   "kind": "nightly",
-   "version": "v4.13.00",
-   "date": "2026-12-27",
-   "dateText": "27 Dec",
-   "share5": 0.1,
-   "share7": 0.15,
-   "line": "4 matchups, 80 games"
   }
  ],
  "resultsMore": 0,
@@ -526,15 +431,14 @@
     "subject": "how specials are tapped and fired, starting with the extra tap on a charged special",
     "opened": "27 Dec",
     "stale": false
-   },
-   {
-    "name": "FF Games v4.13.01 -",
-    "subject": "game analysis; why a lone flag holder stops bracing",
-    "opened": "27 Dec",
-    "stale": false
    }
   ],
   "closed": [
+   {
+    "name": "FF Games+Bot v4.13.01 - v4.14.00",
+    "closed": "28 Dec",
+    "outcome": "PR 227 (brief 069) reviewed and merged; brief 067 amended with F069-3, now building as #234; second check review done…"
+   },
    {
     "name": "FF UI v4.11.00 - v4.13.00",
     "closed": "27 Dec",
@@ -554,11 +458,6 @@
     "name": "FF Main v4.09.00 - v4.11.02",
     "closed": "26 Dec",
     "outcome": "F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and merged; brief 062 written; opening confirm…"
-   },
-   {
-    "name": "FF Games v4.10.00 - v4.11.02 (One-type series)",
-    "closed": "26 Dec",
-    "outcome": "one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot and evidence; tuning candidates T1-T6; lab…"
    }
   ],
   "closedLimit": 5
@@ -25536,38 +25435,7 @@
    }
   ]
  },
- "otherRuns": [
-  {
-   "id": "2026-12-27_screen_quickdraw-weight-2",
-   "title": "069 test screen",
-   "dateText": "27 Dec",
-   "line": "q15-7v7: brain17:quickDrawBrace=1.5 took 46.6% of games against brain17:quickDrawBrace=0 (decisive 168–198, tiebreak 14–11, draws 9); q15-9v9…"
-  },
-  {
-   "id": "2026-12-27_screen_quickdraw-weight",
-   "title": "069 test screen",
-   "dateText": "27 Dec",
-   "line": "12 matchups, 4800 games (per-matchup numbers in tables/outcomes.csv)."
-  },
-  {
-   "id": "2026-12-27_screen_brace-benefits-read",
-   "title": "069 test screen",
-   "dateText": "27 Dec",
-   "line": "16 matchups, 6400 games (per-matchup numbers in tables/outcomes.csv)."
-  },
-  {
-   "id": "2026-12-27_same-v4.13.02",
-   "title": "Same games as v4.13.00",
-   "dateText": "27 Dec",
-   "line": "v4.13.02 changed no game, so the lab reused v4.13.00’s release games."
-  },
-  {
-   "id": "2026-12-27_same-v4.13.01",
-   "title": "Same games as v4.13.00",
-   "dateText": "27 Dec",
-   "line": "v4.13.01 changed no game, so the lab reused v4.13.00’s release games."
-  }
- ],
+ "otherRuns": [],
  "openFlags": [
   {
    "name": "F069-3",

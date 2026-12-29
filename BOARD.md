@@ -1,4 +1,4 @@
-STATUS · updated 28 Dec 2026, 5:57 pm ET
+STATUS · updated 28 Dec 2026, 8:27 pm ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -13,12 +13,6 @@ RESULTS (last 24 hours)
   Queue: clear
   release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
-  screen v4.13.01+069 · 7v7 8.5% on the turn limit · 27 Dec
-  screen v4.13.00+069 · 12 matchups, 4,800 games · 27 Dec
-  screen v4.13.02+069 · 5v5 6.5% · 7v7 10.3% on the turn limit · 27 Dec
-  same v4.13.02 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
-  same v4.13.01 · 5v5 9.9% · 7v7 10.9% on the turn limit · 27 Dec
-  nightly v4.13.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 27 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.14.00: stalls 8.0% In zone · fairness 35.5% Below · bot speed 0.66 s Under
@@ -50,10 +44,9 @@ CHATS
     FF Main v4.12.00 - Open items · Light Cavalry HP ruling (#223), Skewer (#219), brace benefits brief 069, first lab night (UI batch 071 handed to FF UI v4.13.00 - Game setup) · opened 26 Dec
     FF UI v4.13.00 - Game setup · brief 071 (small UI batch), then the game set-up screens, briefs 072 and 073 · opened 27 Dec
     FF Specials v4.13.00 - · how specials are tapped and fired, starting with the extra tap on a charged special · opened 27 Dec
-    FF Games v4.13.01 - · game analysis; why a lone flag holder stops bracing · opened 27 Dec
   Closed (last 5)
+    FF Games+Bot v4.13.01 - v4.14.00 · closed 28 Dec · PR 227 (brief 069) reviewed and merged; brief 067 amended with F069-3, now…
     FF UI v4.11.00 - v4.13.00 · closed 27 Dec · set-up, Levy, Veto and Trade screens drawn in two rounds; carried on by FF UI…
     FF Main v4.11.02 - v4.12.00 · closed 26 Dec · Cavalry, match report (scorecard, trades), night window and lab queue reviewed…
     FF Bot v4.11.02 - v4.12.00 · closed 26 Dec · brief 067 (Brain 18) written, waits on 068 and 069; Games 39 and 40 analysed…
     FF Main v4.09.00 - v4.11.02 · closed 26 Dec · F059-1 and F059-2 ruled, tooling freeze dropped; 060 and 061 reviewed and…
-    FF Games v4.10.00 - v4.11.02 (One-type series) · closed 26 Dec · one-type series (Games 18-25) and mixed series (Games 26-30) analysed in Bot…
