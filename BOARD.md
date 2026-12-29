@@ -1,4 +1,4 @@
-STATUS · updated 29 Dec 2026, 6:03 am ET
+STATUS · updated 29 Dec 2026, 8:28 am ET
 
 NEEDS YOU · 2
   1. F067-1 · 29 Dec · Does standoff 1 count as passing Stage A? · https://github.com/productofdefiance/Flagfall/blob/claude/cool-bohr-z3e69t/flags/067.md#:~:text=F067%2D1
@@ -11,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (29 Dec, 2:15 am ET)
-  Queue: 1 job waiting, oldest 0 min · lab using 1 of 20
+  Queue: 7 jobs waiting, oldest 0 min · lab using 1 of 20
   nightly v4.14.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 29 Dec
   release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
