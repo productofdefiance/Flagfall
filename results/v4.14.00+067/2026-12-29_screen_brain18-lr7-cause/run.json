@@ -1,0 +1,67 @@
+{
+ "id": "2026-12-29_screen_brain18-lr7-cause",
+ "kind": "screen",
+ "version": "v4.14.00+067",
+ "build": null,
+ "commit": "138cd7e11c4b9dfcbe4cecda7f4b9528b64846d8",
+ "brief": "067",
+ "question": "Brief 067, F069-3: why the first mover wins only 12.0% of decided games in seven Light Ranged mirrors on v3.18 (31.2% on v3.17). Brain 17 mirrors on the filed lines' own deals (brace-benefits-read, brace-all-lr): Quick Draw off, then Quick Draw at a quarter of its damage with the bot bracing for it as much as today.",
+ "tags": [
+  "brief067",
+  "brain17",
+  "v3.18",
+  "screen",
+  "quickdraw"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-29T07:15:41.000Z",
+ "finished": "2026-12-29T10:21:04.088Z",
+ "games": 800,
+ "seed_from": "tests/rng.js lab:brace-benefits-read:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "lr7-no-quickdraw",
+    "a": "brain17",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "lineup_a": "LR LR LR LR LR LR LR",
+    "lineup_b": "LR LR LR LR LR LR LR",
+    "set": {
+     "game.quickDrawPct": 0
+    },
+    "seed_as": "brace-all-lr"
+   },
+   {
+    "name": "lr7-quarter-quickdraw",
+    "a": "brain17:quickDrawBrace=6",
+    "b": "brain17:quickDrawBrace=6",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "lineup_a": "LR LR LR LR LR LR LR",
+    "lineup_b": "LR LR LR LR LR LR LR",
+    "set": {
+     "game.quickDrawPct": 8
+    },
+    "seed_as": "brace-all-lr"
+   }
+  ],
+  "measures": [
+   "braces_by_unit",
+   "play",
+   "cavalry"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "lr7-no-quickdraw: mirror, 82.5% ended on the turn limit, A/B 41–42; lr7-quarter-quickdraw: mirror, 14.3% ended on the turn limit, A/B 186–189."
+}

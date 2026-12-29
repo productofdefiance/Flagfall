@@ -1,0 +1,3 @@
+matchup,a,b,rules,format,lineups,games,a_wins,b_wins,a_tiebreak,b_tiebreak,draws,unfinished,errors,holder_ko,pull_ko,tko,tiebreak_win,draw,turn_limit,games_with_pull,avg_turn,decisive,first_mover_share,a_share,a_share_se
+lr7-no-quickdraw,brain17,brain17,v3.18,std7,mixed,400,31,39,10,3,317,0,0,67,1,2,13,317,330,2,33.95,70,0.3714,0.4988,0.025
+lr7-quarter-quickdraw,brain17:quickDrawBrace=6,brain17:quickDrawBrace=6,v3.18,std7,mixed,400,175,168,11,21,25,0,0,283,14,46,32,25,57,27,15.9,343,0.1341,0.4963,0.025
