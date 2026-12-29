@@ -1,4 +1,4 @@
-STATUS · updated 29 Dec 2026, 2:14 pm ET
+STATUS · updated 29 Dec 2026, 2:15 pm ET
 
 NEEDS YOU · 1
   1. 1 chat looks stale · FF Rules v4.12.00 - Skewer (opened 26 Dec). Your move: say “end” in it, or carry on there.
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (29 Dec, 2:15 am ET)
-  Queue: 11 jobs waiting, oldest 0 min
+  Queue: 7 jobs waiting, oldest 1 min · lab using 1 of 20
   nightly v4.14.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 29 Dec
   release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
