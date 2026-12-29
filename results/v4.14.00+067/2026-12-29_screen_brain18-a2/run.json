@@ -1,0 +1,394 @@
+{
+ "id": "2026-12-29_screen_brain18-a2",
+ "kind": "screen",
+ "version": "v4.14.00+067",
+ "build": null,
+ "commit": "3a499aefab61de87a1931eb0b12e3530b969919d",
+ "brief": "067",
+ "question": "Brief 067 Stage A, second night: Brain 18 with one setting changed against Brain 17 on v3.18, 400 games a line in four formats, on brain18-a1's deals. How much a warmed special is worth, the warm-up reach slack, both together, holdEvade 0 and 3, killBonus 4 and 10; then all Light (brain A) against all Heavy at 13v13 with the Light side's holdEvade 0, 1 and 3 (F050-2). special and warmSlack are read on fired per warm-up.",
+ "tags": [
+  "brief067",
+  "brain18",
+  "v3.18",
+  "screen",
+  "stage-a"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-29T13:28:35.000Z",
+ "finished": "2026-12-29T15:44:16.345Z",
+ "games": 14000,
+ "seed_from": "tests/rng.js lab:brain18-stage-a:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "special-075-5v5",
+    "a": "brain18:special=0.75",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-5v5"
+   },
+   {
+    "name": "special-075-7v7",
+    "a": "brain18:special=0.75",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-7v7"
+   },
+   {
+    "name": "special-075-9v9",
+    "a": "brain18:special=0.75",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-9v9"
+   },
+   {
+    "name": "special-075-13v13",
+    "a": "brain18:special=0.75",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-13v13"
+   },
+   {
+    "name": "special-100-5v5",
+    "a": "brain18:special=1",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-5v5"
+   },
+   {
+    "name": "special-100-7v7",
+    "a": "brain18:special=1",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-7v7"
+   },
+   {
+    "name": "special-100-9v9",
+    "a": "brain18:special=1",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-9v9"
+   },
+   {
+    "name": "special-100-13v13",
+    "a": "brain18:special=1",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-13v13"
+   },
+   {
+    "name": "slack-0-5v5",
+    "a": "brain18:warmSlack=0",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-5v5"
+   },
+   {
+    "name": "slack-0-7v7",
+    "a": "brain18:warmSlack=0",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-7v7"
+   },
+   {
+    "name": "slack-0-9v9",
+    "a": "brain18:warmSlack=0",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-9v9"
+   },
+   {
+    "name": "slack-0-13v13",
+    "a": "brain18:warmSlack=0",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-13v13"
+   },
+   {
+    "name": "slack-0-special-100-5v5",
+    "a": "brain18:warmSlack=0,special=1",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-5v5"
+   },
+   {
+    "name": "slack-0-special-100-7v7",
+    "a": "brain18:warmSlack=0,special=1",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-7v7"
+   },
+   {
+    "name": "slack-0-special-100-9v9",
+    "a": "brain18:warmSlack=0,special=1",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-9v9"
+   },
+   {
+    "name": "slack-0-special-100-13v13",
+    "a": "brain18:warmSlack=0,special=1",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-13v13"
+   },
+   {
+    "name": "hold-0-5v5",
+    "a": "brain18:holdEvade=0",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-5v5"
+   },
+   {
+    "name": "hold-0-7v7",
+    "a": "brain18:holdEvade=0",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-7v7"
+   },
+   {
+    "name": "hold-0-9v9",
+    "a": "brain18:holdEvade=0",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-9v9"
+   },
+   {
+    "name": "hold-0-13v13",
+    "a": "brain18:holdEvade=0",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-13v13"
+   },
+   {
+    "name": "hold-3-5v5",
+    "a": "brain18:holdEvade=3",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-5v5"
+   },
+   {
+    "name": "hold-3-7v7",
+    "a": "brain18:holdEvade=3",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-7v7"
+   },
+   {
+    "name": "hold-3-9v9",
+    "a": "brain18:holdEvade=3",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-9v9"
+   },
+   {
+    "name": "hold-3-13v13",
+    "a": "brain18:holdEvade=3",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-13v13"
+   },
+   {
+    "name": "kill-4-5v5",
+    "a": "brain18:killBonus=4",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-5v5"
+   },
+   {
+    "name": "kill-4-7v7",
+    "a": "brain18:killBonus=4",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-7v7"
+   },
+   {
+    "name": "kill-4-9v9",
+    "a": "brain18:killBonus=4",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-9v9"
+   },
+   {
+    "name": "kill-4-13v13",
+    "a": "brain18:killBonus=4",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-13v13"
+   },
+   {
+    "name": "kill-10-5v5",
+    "a": "brain18:killBonus=10",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-5v5"
+   },
+   {
+    "name": "kill-10-7v7",
+    "a": "brain18:killBonus=10",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-a-7v7"
+   },
+   {
+    "name": "kill-10-9v9",
+    "a": "brain18:killBonus=10",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-9v9"
+   },
+   {
+    "name": "kill-10-13v13",
+    "a": "brain18:killBonus=10",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-a-13v13"
+   },
+   {
+    "name": "light-v-heavy-hold-0",
+    "a": "brain18:holdEvade=0",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "lineup_a": "LC LC LM LM LM LA LA LA LR LR LR",
+    "lineup_b": "HC HC HM HM HM HA HA HA HR HR HR",
+    "games": 400,
+    "seed_as": "stage-a-light-v-heavy"
+   },
+   {
+    "name": "light-v-heavy-hold-1",
+    "a": "brain18:holdEvade=1",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "lineup_a": "LC LC LM LM LM LA LA LA LR LR LR",
+    "lineup_b": "HC HC HM HM HM HA HA HA HR HR HR",
+    "games": 400,
+    "seed_as": "stage-a-light-v-heavy"
+   },
+   {
+    "name": "light-v-heavy-hold-3",
+    "a": "brain18:holdEvade=3",
+    "b": "brain17",
+    "rules": "v3.18",
+    "format": "s13",
+    "lineup_a": "LC LC LM LM LM LA LA LA LR LR LR",
+    "lineup_b": "HC HC HM HM HM HA HA HA HR HR HR",
+    "games": 400,
+    "seed_as": "stage-a-light-v-heavy"
+   }
+  ],
+  "measures": [
+   "together",
+   "unfinished",
+   "specialsafety",
+   "warmups",
+   "evadehold",
+   "light",
+   "play"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "35 matchups, 14000 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 11.8% (light-v-heavy-hold-3) to 68.5% (slack-0-7v7)."
+}
