@@ -1,9 +1,7 @@
-STATUS · updated 29 Dec 2026, 10:46 am ET
+STATUS · updated 29 Dec 2026, 1:11 pm ET
 
-NEEDS YOU · 3
-  1. F067-2 · 29 Dec · Does warmSlack 0 go into Stage B? · https://github.com/productofdefiance/Flagfall/blob/claude/cool-bohr-z3e69t/flags/067.md#:~:text=F067%2D2
-  2. F067-1 · 29 Dec · Does standoff 1 count as passing Stage A? · https://github.com/productofdefiance/Flagfall/blob/claude/cool-bohr-z3e69t/flags/067.md#:~:text=F067%2D1
-  3. 1 chat looks stale · FF Rules v4.12.00 - Skewer (opened 26 Dec). Your move: say “end” in it, or carry on there.
+NEEDS YOU · 1
+  1. 1 chat looks stale · FF Rules v4.12.00 - Skewer (opened 26 Dec). Your move: say “end” in it, or carry on there.
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (29 Dec, 2:15 am ET)
-  Queue: 3 jobs waiting, oldest 2 min
+  Queue: 4 jobs waiting, oldest 0 min · lab using 1 of 20
   nightly v4.14.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 29 Dec
   release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
@@ -24,8 +22,6 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.14.00: stalls 6.6% In zone · fairness 51.7% In zone · bot speed 7.9 s Under
 
 FLAGS (open, newest first)
-  ! F067-2 · ASK · 29 Dec · Does warmSlack 0 go into Stage B? It is the strongest line of Stage A: 61.0% against…
-  ! F067-1 · ASK · 29 Dec · Does standoff 1 count as passing Stage A? It ends the Heavy Ranged stand-off…
     F069-3 · OPEN · 28 Dec · In all-Light-Ranged mirrors at 7v7, moving first is now a heavy disadvantage. The first…
     F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
     F050-2 · OPEN · 15 Dec · Missing brain setting: Brain 14 holds Evades it should take. Stage B confirms it: (a)…
