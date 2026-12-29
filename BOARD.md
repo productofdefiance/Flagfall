@@ -1,7 +1,7 @@
-STATUS · updated 29 Dec 2026, 2:15 am ET
+STATUS · updated 29 Dec 2026, 3:45 am ET
 
-NEEDS YOU · 0
-  Nothing needs you.
+NEEDS YOU · 1
+  1. 1 chat looks stale · FF Rules v4.12.00 - Skewer (opened 26 Dec). Your move: say “end” in it, or carry on there.
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (28 Dec, 2:06 am ET)
-  Queue: clear · lab using 1 of 20
+  Queue: 7 jobs waiting, oldest 0 min · lab using 9 of 20
   release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
 
@@ -40,7 +40,7 @@ BUILDS
 
 CHATS
   Open
-    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec
+    FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec stale?
     FF Main v4.12.00 - Open items · Light Cavalry HP ruling (#223), Skewer (#219), brace benefits brief 069, first lab night (UI batch 071 handed to FF UI v4.13.00 - Game setup) · opened 26 Dec
     FF UI v4.13.00 - Game setup · brief 071 (small UI batch), then the game set-up screens, briefs 072 and 073 · opened 27 Dec
     FF Specials v4.13.00 - · how specials are tapped and fired, starting with the extra tap on a charged special · opened 27 Dec
