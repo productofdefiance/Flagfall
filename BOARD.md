@@ -1,4 +1,4 @@
-STATUS · updated 28 Dec 2026, 8:31 pm ET
+STATUS · updated 29 Dec 2026, 2:15 am ET
 
 NEEDS YOU · 0
   Nothing needs you.
@@ -10,7 +10,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (28 Dec, 2:06 am ET)
-  Queue: clear
+  Queue: clear · lab using 1 of 20
   release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec
   nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
 
@@ -28,7 +28,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    067 Brain 18 · PR #234 · Draft · checks pass · not reviewed
+    067 Brain 18 · PR #234 · Draft · checks running · not reviewed
   Ready to start
     none
   Waiting
