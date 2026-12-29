@@ -1,0 +1,307 @@
+{
+ "id": "brain18-b",
+ "kind": "screen",
+ "brief": "067",
+ "question": "Brief 067 Stage B on v3.18, fresh deals: the stack (respectOnce at 0.25, standoff 1, warmSlack -3) against Brain 17, then with each one taken out (without warmSlack is also the respectOnce and standoff pair); mirrors of the stack with and without standoff; the stack against the stack without standoff in random squads at 7v7 and 13v13; seven Heavy Ranged mirrors, report only. standoff must earn its place in the default and random squads; warmSlack is judged on wins.",
+ "tags": [
+  "brief067",
+  "brain18",
+  "v3.18",
+  "screen",
+  "stage-b"
+ ],
+ "flags": [
+  "F067-1",
+  "F067-2"
+ ],
+ "measures": [
+  "together",
+  "unfinished",
+  "specialsafety",
+  "warmups",
+  "evadehold",
+  "play"
+ ],
+ "matchups": [
+  {
+   "name": "stack-5v5",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-5v5"
+  },
+  {
+   "name": "stack-7v7",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-7v7"
+  },
+  {
+   "name": "stack-9v9",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-9v9"
+  },
+  {
+   "name": "stack-13v13",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-13v13"
+  },
+  {
+   "name": "no-once-5v5",
+   "a": "brain18:standoff=1,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-5v5"
+  },
+  {
+   "name": "no-once-7v7",
+   "a": "brain18:standoff=1,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-7v7"
+  },
+  {
+   "name": "no-once-9v9",
+   "a": "brain18:standoff=1,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-9v9"
+  },
+  {
+   "name": "no-once-13v13",
+   "a": "brain18:standoff=1,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-13v13"
+  },
+  {
+   "name": "no-standoff-5v5",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-5v5"
+  },
+  {
+   "name": "no-standoff-7v7",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-7v7"
+  },
+  {
+   "name": "no-standoff-9v9",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-9v9"
+  },
+  {
+   "name": "no-standoff-13v13",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-13v13"
+  },
+  {
+   "name": "no-slack-5v5",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-5v5"
+  },
+  {
+   "name": "no-slack-7v7",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-7v7"
+  },
+  {
+   "name": "no-slack-9v9",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-9v9"
+  },
+  {
+   "name": "no-slack-13v13",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1",
+   "b": "brain17",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-13v13"
+  },
+  {
+   "name": "mirror-stack-5v5",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-5v5"
+  },
+  {
+   "name": "mirror-stack-7v7",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-7v7"
+  },
+  {
+   "name": "mirror-stack-9v9",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-9v9"
+  },
+  {
+   "name": "mirror-stack-13v13",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-13v13"
+  },
+  {
+   "name": "mirror-no-standoff-5v5",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "blitz5",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-5v5"
+  },
+  {
+   "name": "mirror-no-standoff-7v7",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "std7",
+   "mix": "mixed",
+   "games": 400,
+   "seed_as": "stage-b-7v7"
+  },
+  {
+   "name": "mirror-no-standoff-9v9",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "s9",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-9v9"
+  },
+  {
+   "name": "mirror-no-standoff-13v13",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "s13",
+   "mix": "default",
+   "games": 400,
+   "seed_as": "stage-b-13v13"
+  },
+  {
+   "name": "random-standoff-7v7",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "std7",
+   "squad": "random",
+   "games": 400
+  },
+  {
+   "name": "random-standoff-13v13",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "s13",
+   "squad": "random",
+   "games": 400
+  },
+  {
+   "name": "hr7-stack",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "std7",
+   "lineup_a": "HR HR HR HR HR HR HR",
+   "lineup_b": "HR HR HR HR HR HR HR",
+   "games": 200,
+   "seed_as": "stage-b-all-hr"
+  },
+  {
+   "name": "hr7-no-standoff",
+   "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "b": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,warmSlack=-3",
+   "rules": "v3.18",
+   "format": "std7",
+   "lineup_a": "HR HR HR HR HR HR HR",
+   "lineup_b": "HR HR HR HR HR HR HR",
+   "games": 200,
+   "seed_as": "stage-b-all-hr"
+  }
+ ]
+}
