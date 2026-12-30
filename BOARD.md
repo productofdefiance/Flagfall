@@ -1,4 +1,4 @@
-STATUS · updated 30 Dec 2026, 4:51 am ET
+STATUS · updated 30 Dec 2026, 5:49 am ET
 
 NEEDS YOU · 3
   1. F067-4 · 29 Dec · Drop respectOnce? · https://github.com/productofdefiance/Flagfall/blob/claude/cool-bohr-z3e69t/flags/067.md#:~:text=F067%2D4
@@ -11,8 +11,9 @@ VERSION
   Building: 067 → YY · would be v4.15.00 if merged next
 
 RESULTS (last 24 hours)
-  Nightly checks: pass (29 Dec, 2:15 am ET)
+  Nightly checks: pass (30 Dec, 4:51 am ET)
   Queue: clear
+  nightly v4.14.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 30 Dec
   nightly v4.14.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 29 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
