@@ -1,9 +1,9 @@
-STATUS · updated 30 Dec 2026, 6:34 am ET
+STATUS · updated 30 Dec 2026, 12:59 pm ET
 
 NEEDS YOU · 3
   1. F067-4 · 29 Dec · Drop respectOnce? · https://github.com/productofdefiance/Flagfall/blob/claude/cool-bohr-z3e69t/flags/067.md#:~:text=F067%2D4
   2. F067-3 · 29 Dec · Does standoff 1 stay in Brain 18? · https://github.com/productofdefiance/Flagfall/blob/claude/cool-bohr-z3e69t/flags/067.md#:~:text=F067%2D3
-  3. 3 chats look stale · FF Rules v4.12.00 - Skewer (opened 26 Dec), FF Main v4.12.00 - Open items (opened 26 Dec) and FF UI v4.13.00 - Game…
+  3. 4 chats look stale · FF Rules v4.12.00 - Skewer (opened 26 Dec), FF Main v4.12.00 - Open items (opened 26 Dec), FF UI v4.13.00 - Game setup…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -12,7 +12,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Dec, 4:51 am ET)
-  Queue: 3 jobs waiting, oldest 1 min
+  Queue: clear
   nightly v4.14.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 30 Dec
   nightly v4.14.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 29 Dec
 
@@ -47,7 +47,7 @@ CHATS
     FF Rules v4.12.00 - Skewer · brief 068, Skewer at 1.5 times (rule set v3.17), closes F40 · opened 26 Dec stale?
     FF Main v4.12.00 - Open items · Light Cavalry HP ruling (#223), Skewer (#219), brace benefits brief 069, first lab night (UI batch 071 handed to FF UI v4.13.00 - Game setup) · opened 26 Dec stale?
     FF UI v4.13.00 - Game setup · brief 071 (small UI batch), then the game set-up screens, briefs 072 and 073 · opened 27 Dec stale?
-    FF Specials v4.13.00 - · how specials are tapped and fired, starting with the extra tap on a charged special · opened 27 Dec
+    FF Specials v4.13.00 - · how specials are tapped and fired, starting with the extra tap on a charged special · opened 27 Dec stale?
     FF Bot v4.14.00 - · brief 067 (Brain 18) test nights read; brief 073 (Veto and Trade) to write · opened 28 Dec
   Closed (last 5)
     FF Games+Bot v4.13.01 - v4.14.00 · closed 28 Dec · PR 227 (brief 069) reviewed and merged; brief 067 amended with F069-3, now…
