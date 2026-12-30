@@ -1,4 +1,4 @@
-STATUS · updated 29 Dec 2026, 4:36 pm ET
+STATUS · updated 29 Dec 2026, 9:12 pm ET
 
 NEEDS YOU · 3
   1. F067-4 · 29 Dec · Drop respectOnce? · https://github.com/productofdefiance/Flagfall/blob/claude/cool-bohr-z3e69t/flags/067.md#:~:text=F067%2D4
@@ -12,10 +12,8 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (29 Dec, 2:15 am ET)
-  Queue: 14 jobs waiting, oldest 5 min
+  Queue: clear
   nightly v4.14.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 29 Dec
-  release v4.14.00 · 5v5 8.0% · 7v7 8.1% on the turn limit · 28 Dec
-  nightly v4.13.02 · 5v5 10.0% · 7v7 15.0% on the turn limit · 28 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
   5v5 v4.14.00: stalls 8.0% In zone · fairness 35.5% Below · bot speed 0.66 s Under
@@ -33,7 +31,7 @@ FLAGS (open, newest first)
 
 BUILDS
   Building
-    067 Brain 18 · PR #234 · Draft · checks running · not reviewed
+    067 Brain 18 · PR #234 · Draft · checks pass · not reviewed
   Ready to start
     none
   Waiting
