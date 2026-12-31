@@ -1,0 +1,12 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+mirror-final-5v5,400,45,S:22 N:23,89,483,0,
+mirror-final-7v7,400,51,N:25 S:26,101,472,0,
+mirror-final-9v9,400,48,S:25 N:23,101,411,1,N:1
+mirror-final-13v13,400,80,N:40 S:40,182,698,0,
+mirror-random-7v7,400,57,S:33 N:24,111,509,6,N:5 S:1
+mirror-random-13v13,400,70,N:39 S:31,171,522,1,S:1
+hr7-final,200,88,N:49 S:37 both:2,202,857,39,N:17 S:22
+respect-once-5v5,400,51,N:32 S:19,93,545,5,N:3 S:2
+respect-once-7v7,400,47,N:31 S:15 both:1,92,498,0,
+respect-once-9v9,400,60,N:29 S:31,123,561,0,
+respect-once-13v13,400,33,S:19 N:14,74.5,272,0,

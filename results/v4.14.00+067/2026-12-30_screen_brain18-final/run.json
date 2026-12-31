@@ -1,0 +1,151 @@
+{
+ "id": "2026-12-30_screen_brain18-final",
+ "kind": "screen",
+ "version": "v4.14.00+067",
+ "build": null,
+ "commit": "3d65d90546398890d6fc8338e1fc92af3d6a7008",
+ "brief": "067",
+ "question": "Brief 067, after Stage B (F067-3, F067-4): is the freeze gone without respectOnce? Mirrors of the final stack (standoff 1, warmSlack -3, respect off) in the four default formats and in random squads at 7v7 and 13v13, seven Heavy Ranged mirrors (report only), all on Stage B's deals; then the final stack with respectOnce at 0.25 against the final stack without it. Stop if more than 1% of games on a mirror line have no attack at all, or if respectOnce wins by 2 SE pooled.",
+ "tags": [
+  "brief067",
+  "brain18",
+  "v3.18",
+  "screen",
+  "stage-b"
+ ],
+ "trigger": "pull request",
+ "started": "2026-12-31T03:58:27.000Z",
+ "finished": "2026-12-31T04:57:22.753Z",
+ "games": 4200,
+ "seed_from": "tests/rng.js lab:brain18-b:<matchup>, game number + seed_from",
+ "scripts": [
+  "sims/lab/play.js",
+  "sims/lab/merge.js"
+ ],
+ "settings": {
+  "matchups": [
+   {
+    "name": "mirror-final-5v5",
+    "a": "brain18:standoff=1,warmSlack=-3",
+    "b": "brain18:standoff=1,warmSlack=-3",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-b-5v5"
+   },
+   {
+    "name": "mirror-final-7v7",
+    "a": "brain18:standoff=1,warmSlack=-3",
+    "b": "brain18:standoff=1,warmSlack=-3",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-b-7v7"
+   },
+   {
+    "name": "mirror-final-9v9",
+    "a": "brain18:standoff=1,warmSlack=-3",
+    "b": "brain18:standoff=1,warmSlack=-3",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-b-9v9"
+   },
+   {
+    "name": "mirror-final-13v13",
+    "a": "brain18:standoff=1,warmSlack=-3",
+    "b": "brain18:standoff=1,warmSlack=-3",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-b-13v13"
+   },
+   {
+    "name": "mirror-random-7v7",
+    "a": "brain18:standoff=1,warmSlack=-3",
+    "b": "brain18:standoff=1,warmSlack=-3",
+    "rules": "v3.18",
+    "format": "std7",
+    "squad": "random",
+    "games": 400,
+    "seed_as": "random-standoff-7v7"
+   },
+   {
+    "name": "mirror-random-13v13",
+    "a": "brain18:standoff=1,warmSlack=-3",
+    "b": "brain18:standoff=1,warmSlack=-3",
+    "rules": "v3.18",
+    "format": "s13",
+    "squad": "random",
+    "games": 400,
+    "seed_as": "random-standoff-13v13"
+   },
+   {
+    "name": "hr7-final",
+    "a": "brain18:standoff=1,warmSlack=-3",
+    "b": "brain18:standoff=1,warmSlack=-3",
+    "rules": "v3.18",
+    "format": "std7",
+    "lineup_a": "HR HR HR HR HR HR HR",
+    "lineup_b": "HR HR HR HR HR HR HR",
+    "games": 200,
+    "seed_as": "stage-b-all-hr"
+   },
+   {
+    "name": "respect-once-5v5",
+    "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+    "b": "brain18:standoff=1,warmSlack=-3",
+    "rules": "v3.18",
+    "format": "blitz5",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-b-5v5"
+   },
+   {
+    "name": "respect-once-7v7",
+    "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+    "b": "brain18:standoff=1,warmSlack=-3",
+    "rules": "v3.18",
+    "format": "std7",
+    "mix": "mixed",
+    "games": 400,
+    "seed_as": "stage-b-7v7"
+   },
+   {
+    "name": "respect-once-9v9",
+    "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+    "b": "brain18:standoff=1,warmSlack=-3",
+    "rules": "v3.18",
+    "format": "s9",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-b-9v9"
+   },
+   {
+    "name": "respect-once-13v13",
+    "a": "brain18:respect=1,respectOnce=1,warmedRespect=0.25,standoff=1,warmSlack=-3",
+    "b": "brain18:standoff=1,warmSlack=-3",
+    "rules": "v3.18",
+    "format": "s13",
+    "mix": "default",
+    "games": 400,
+    "seed_as": "stage-b-13v13"
+   }
+  ],
+  "measures": [
+   "together",
+   "unfinished",
+   "specialsafety",
+   "warmups",
+   "evadehold",
+   "play"
+  ]
+ },
+ "failed": null,
+ "extra": {},
+ "answer": "11 matchups, 4200 games (per-matchup numbers in tables/outcomes.csv). A's share of games ranged from 56.6% (respect-once-5v5) to 73.6% (respect-once-13v13). Mirrors ended on the turn limit in 2.5% of games."
+}
