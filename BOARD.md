@@ -1,7 +1,8 @@
-STATUS · updated 30 Dec 2026, 10:58 pm ET
+STATUS · updated 31 Dec 2026, 12:19 am ET
 
-NEEDS YOU · 1
-  1. 4 chats look stale · FF Rules v4.12.00 - Skewer (opened 26 Dec), FF Main v4.12.00 - Open items (opened 26 Dec), FF UI v4.13.00 - Game setup…
+NEEDS YOU · 2
+  1. F067-5 · 31 Dec · Put respectOnce back, and let the stand-off breaker act before anyone is hurt? · https://github.com/productofdefiance/Flagfall/blob/claude/cool-bohr-z3e69t/flags/067.md#:~:text=F067%2D5
+  2. 4 chats look stale · FF Rules v4.12.00 - Skewer (opened 26 Dec), FF Main v4.12.00 - Open items (opened 26 Dec), FF UI v4.13.00 - Game setup…
   Also: questions waiting in the Dev Handover (Roadmap, Open questions)
 
 VERSION
@@ -10,7 +11,7 @@ VERSION
 
 RESULTS (last 24 hours)
   Nightly checks: pass (30 Dec, 4:51 am ET)
-  Queue: 5 jobs waiting, oldest 0 min
+  Queue: 11 jobs waiting, oldest 0 min
   nightly v4.14.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 30 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
@@ -20,6 +21,7 @@ TRENDS (latest release run: stalls, fairness, bot speed)
   13v13 v4.14.00: stalls 6.6% In zone · fairness 51.7% In zone · bot speed 7.9 s Under
 
 FLAGS (open, newest first)
+  ! F067-5 · ASK · 31 Dec · Put respectOnce back, and let the stand-off breaker act before anyone is hurt? The check…
     F067-3 · OPEN · 29 Dec · Does standoff 1 stay in Brain 18? Price (Stage B, default squads): 70.0% against Brain 17…
     F069-3 · OPEN · 28 Dec · In all-Light-Ranged mirrors at 7v7, moving first is now a heavy disadvantage. The first…
     F060-5 · OPEN · 20 Dec · Missing setting: Brain 17 spreads its Breakaway damage instead of finishing a unit. Stage…
