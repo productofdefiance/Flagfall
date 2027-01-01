@@ -1,4 +1,4 @@
-STATUS · updated 1 Jan 2027, 6:48 am ET
+STATUS · updated 1 Jan 2027, 7:48 am ET
 
 NEEDS YOU · 2
   1. F067-5 · 31 Dec · Put respectOnce back, and let the stand-off breaker act before anyone is hurt? · https://github.com/productofdefiance/Flagfall/blob/claude/cool-bohr-z3e69t/flags/067.md#:~:text=F067%2D5
@@ -10,8 +10,9 @@ VERSION
   Building: 067 → YY · would be v4.15.00 if merged next
 
 RESULTS (last 24 hours)
-  Nightly checks: didn't start tonight (window opened 1 Jan, 2:00 am ET)
+  Nightly checks: pass (1 Jan, 6:48 am ET)
   Queue: clear
+  nightly v4.14.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 1 Jan
   nightly v4.14.00 · 5v5 10.0% · 7v7 15.0% on the turn limit · 31 Dec
 
 TRENDS (latest release run: stalls, fairness, bot speed)
