@@ -406,11 +406,13 @@ const MEASURES = {
   },
 
   specialsafety: {
-    about: "Brief 011 follow-up: how the other side reacts to a warmed-up special. At the start of each side-turn that faces at least one enemy special warmed up the turn before, counts that side's units inside its reach for next turn (the warmed unit's movement next turn plus the special's reach; flag holders are immune and left out), then at the end of that side-turn counts how many left, stayed (braced or not), came in, and how many inside reach braced. Then, on the warmed side's next turn, counts how many of the units that ended inside reach were hit by one of those warmed specials (each unit once).",
+    about: "Brief 011 follow-up: how the other side reacts to a warmed-up special. At the start of each side-turn that faces at least one enemy special warmed up the turn before, counts that side's units inside its reach for next turn (the warmed unit's movement next turn plus the special's reach; flag holders are immune and left out), then at the end of that side-turn counts how many left, stayed (braced or not), came in, and how many inside reach braced. Then, on the warmed side's next turn, counts how many of the units that ended inside reach were hit by one of those warmed specials (each unit once). Brief 067, per brain (_a = brain A's side, _b = brain B's, the side facing the warm special): sw_threat_turns, sw_units_start, sw_entered, sw_exposed_end and sw_hit_next again, so a head to head shows which brain walks in.",
     columns: ["sw_threat_turns", "sw_units_start", "sw_exposed_start", "sw_left", "sw_stayed", "sw_entered", "sw_exposed_end", "sw_braced_in_reach", "sw_removed_in_reach",
-      "sw_stayed_braced", "sw_stayed_unbraced", "sw_hit_next", "sw_hit_next_braced"],
+      "sw_stayed_braced", "sw_stayed_unbraced", "sw_hit_next", "sw_hit_next_braced",
+      "sw_threat_turns_a", "sw_threat_turns_b", "sw_units_start_a", "sw_units_start_b", "sw_entered_a", "sw_entered_b", "sw_exposed_end_a", "sw_exposed_end_b", "sw_hit_next_a", "sw_hit_next_b"],
     make(ctx) {
       const { E, Bot } = ctx, o = Object.fromEntries(MEASURES.specialsafety.columns.map((k) => [k, 0]));
+      const by = (k, team, n) => { o[k + (team === ctx.aTeam ? "_a" : "_b")] += n; };   // Brief 067
       let key = "", start = null, watch = null, pend = null;   // watch: units that ended inside reach, waiting for the warmed side's next turn
       const warmers = (st, team) => E.alive(st).filter((w) => w.team !== team && w.sp === "warm").map((w) => w.uid);
       /** uids of `team`'s units (not holders) inside the reach of any warmed-up enemy special. */
@@ -422,8 +424,8 @@ const MEASURES = {
           const u = E.unitByUid(st, uid); if (!u || u.hp <= 0) { o.sw_removed_in_reach++; continue; }
           if (now.has(uid)) { o.sw_stayed++; if (u.braced) o.sw_stayed_braced++; else o.sw_stayed_unbraced++; } else o.sw_left++;
         }
-        for (const uid of now) { if (!start.set.has(uid)) o.sw_entered++; if (E.unitByUid(st, uid).braced) o.sw_braced_in_reach++; }
-        o.sw_exposed_end += now.size;
+        for (const uid of now) { if (!start.set.has(uid)) { o.sw_entered++; by("sw_entered", start.team, 1); } if (E.unitByUid(st, uid).braced) o.sw_braced_in_reach++; }
+        o.sw_exposed_end += now.size; by("sw_exposed_end", start.team, now.size);
         watch = now.size ? { warmers: new Set(warmers(st, start.team)), units: new Map([...now].map((uid) => [uid, !!E.unitByUid(st, uid).braced])), hit: new Set(), side: E.foeOf(start.team), turn: null } : null;
         start = null;
       };
@@ -434,7 +436,7 @@ const MEASURES = {
             key = k;
             if (watch) { if (watch.turn === null && st.toMove === watch.side) watch.turn = k; else if (watch.turn !== null) watch = null; }   // the warmed side's next turn only
             const set = exposed(st, st.toMove);
-            if (set) { o.sw_threat_turns++; o.sw_units_start += E.alive(st).filter((u) => u.team === st.toMove && !E.isHolder(st, u)).length; o.sw_exposed_start += set.size; start = { team: st.toMove, set }; }
+            if (set) { const n = E.alive(st).filter((u) => u.team === st.toMove && !E.isHolder(st, u)).length; o.sw_threat_turns++; o.sw_units_start += n; by("sw_threat_turns", st.toMove, 1); by("sw_units_start", st.toMove, n); o.sw_exposed_start += set.size; start = { team: st.toMove, set }; }
           }
           if (c.action.type === "end") close(st);
           pend = null;
@@ -445,7 +447,7 @@ const MEASURES = {
           }
         },
         after(st, c, r) {
-          if (pend && r.ok && !c.refusedEnd) for (const uid of pend) if (watch.units.has(uid) && !watch.hit.has(uid)) { watch.hit.add(uid); o.sw_hit_next++; if (watch.units.get(uid)) o.sw_hit_next_braced++; }
+          if (pend && r.ok && !c.refusedEnd) for (const uid of pend) if (watch.units.has(uid) && !watch.hit.has(uid)) { watch.hit.add(uid); o.sw_hit_next++; by("sw_hit_next", E.foeOf(watch.side), 1); if (watch.units.get(uid)) o.sw_hit_next_braced++; }
           pend = null;
         },
         end(st) { close(st); return o; }
@@ -1452,6 +1454,83 @@ MEASURES.braces_by_unit = {
         }
       },
       end() { for (const k in o) o[k] = Math.round(o[k] * 100) / 100; return o; }
+    };
+  }
+};
+
+// Brief 067: attacking together, and enemies left almost finished, per side (_a = brain A's side, _b = brain B's).
+MEASURES.together = {
+  about: "Brief 067, per side (_a = brain A's, _b = brain B's): side-turns ended (tg_turns), side-turns in which any of its units attacked (tg_any; specials included, pulls not) and in which three or more different units did (tg_three).",
+  columns: ["tg_turns_a", "tg_turns_b", "tg_any_a", "tg_any_b", "tg_three_a", "tg_three_b"],
+  make(ctx) {
+    const o = Object.fromEntries(MEASURES.together.columns.map((k) => [k, 0]));
+    let key = "", team = null, who = new Set();
+    const close = () => { if (!team) return; const w = team === ctx.aTeam ? "_a" : "_b"; o["tg_turns" + w]++; if (who.size) o["tg_any" + w]++; if (who.size >= 3) o["tg_three" + w]++; };
+    return {
+      before(st) { const k = st.turn + st.toMove; if (k !== key) { close(); key = k; team = st.toMove; who = new Set(); } },
+      after(st, c, r) { if (r && r.ok && !c.refusedEnd && (c.action.type === "attack" || c.action.type === "special")) who.add(c.action.uid); },
+      end() { close(); team = null; return o; }
+    };
+  }
+};
+MEASURES.unfinished = {
+  about: "Brief 067, per side (_a = brain A's, _b = brain B's), read as that side ends its turn: enemy units left on 2 HP or less (uf_left; a holder on its flag counts its pool, HP plus flag), and how many of those a unit that had taken no action that turn could still have hit with a normal attack, from where it stood or after a move, with the Command left (uf_could).",
+  columns: ["uf_left_a", "uf_left_b", "uf_could_a", "uf_could_b"],
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(MEASURES.unfinished.columns.map((k) => [k, 0]));
+    let key = "", acted = new Set();
+    return {
+      before(st, c) {
+        const k = st.turn + st.toMove;
+        if (k !== key) { key = k; acted = new Set(); }
+        if (c.action.type !== "end" || st.phase !== "play") return;
+        const w = st.toMove === ctx.aTeam ? "_a" : "_b", weak = new Set(E.alive(st).filter((t) => t.team !== st.toMove && E.effHp(st, t) <= 2 + 1e-9).map((t) => t.uid));
+        if (!weak.size) return;
+        o["uf_left" + w] += weak.size;
+        const could = new Set(), look = (s, uid) => { for (const a of E.options(s, uid).attacks) if (weak.has(a.target)) could.add(a.target); };
+        for (const u of E.alive(st)) {
+          if (u.team !== st.toMove || u.done || acted.has(u.uid)) continue;
+          look(st, u.uid);
+          for (const h of Object.keys(E.options(st, u.uid).moves)) {
+            if (could.size === weak.size) break;
+            const s = E.cloneLite(st);
+            try { E.apply(s, { type: "move", uid: u.uid, to: h }, () => E.normalDie(s)); } catch (e) { continue; }
+            look(s, u.uid);
+          }
+        }
+        o["uf_could" + w] += could.size;
+      },
+      after(st, c, r) { if (r && r.ok && c.action.uid) acted.add(c.action.uid); },
+      end() { return o; }
+    };
+  }
+};
+// Brief 067 (bracing archers at 5v5): how long a Light Ranged waits before its next attack, after a turn it ended braced
+// and after a turn it ended unbraced.
+MEASURES.archer_wait = {
+  about: "Brief 067, per side (_a = brain A's, _b = brain B's): each of a Light Ranged's own turns, by how it ended (br = braced, un = not): how many (_n), of those how many were followed by another attack or special of its own (_next), and the own turns until it, summed (_wait; 1 = its very next turn). _wait / _next is the average; _n less _next never attacked again (removed, or the game ended).",
+  columns: ["aw_br_n_a", "aw_br_n_b", "aw_br_next_a", "aw_br_next_b", "aw_br_wait_a", "aw_br_wait_b", "aw_un_n_a", "aw_un_n_b", "aw_un_next_a", "aw_un_next_b", "aw_un_wait_a", "aw_un_wait_b"],
+  make(ctx) {
+    const { E } = ctx, o = Object.fromEntries(MEASURES.archer_wait.columns.map((k) => [k, 0])), open = new Map();   // uid -> [{ kind, wait }]
+    let hits = new Set();
+    return {
+      before(st, c) {
+        if (c.action.type !== "end" || st.phase !== "play") return;
+        const w = st.toMove === ctx.aTeam ? "_a" : "_b";
+        for (const u of E.alive(st)) {
+          if (u.team !== st.toMove || u.card !== "LR") continue;
+          const list = open.get(u.uid) || [];
+          for (const x of list) x.wait++;
+          if (hits.has(u.uid)) { for (const x of list) { o[`aw_${x.kind}_next${w}`]++; o[`aw_${x.kind}_wait${w}`] += x.wait; } list.length = 0; }
+          const kind = u.braced ? "br" : "un";
+          o[`aw_${kind}_n${w}`]++; list.push({ kind, wait: 0 }); open.set(u.uid, list);
+        }
+      },
+      after(st, c, r) {
+        if (c.action.type === "end") { hits = new Set(); return; }
+        if (r && r.ok && (c.action.type === "attack" || c.action.type === "special")) hits.add(c.action.uid);
+      },
+      end() { return o; }
     };
   }
 };

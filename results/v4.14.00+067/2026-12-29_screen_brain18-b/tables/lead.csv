@@ -1,0 +1,29 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+stack-5v5,400,20,S:10 N:10,39,191,7,S:5 N:2
+stack-7v7,400,25,S:14 N:11,48,225,2,S:2
+stack-9v9,400,28,N:17 S:11,59.5,294,13,S:7 N:6
+stack-13v13,400,52,S:22 N:30,126.5,410,3,S:1 N:2
+no-once-5v5,400,24,N:16 S:8,46,215,5,S:4 N:1
+no-once-7v7,400,24,N:15 S:9,46,200,5,S:3 N:2
+no-once-9v9,400,23,S:9 N:14,50.5,267,7,N:2 S:5
+no-once-13v13,400,39,S:20 N:19,98,374,8,N:3 S:5
+no-standoff-5v5,400,16,S:8 N:8,26,126,48,N:21 S:27
+no-standoff-7v7,400,11,S:4 N:7,20,68,24,N:8 S:16
+no-standoff-9v9,400,24,N:15 S:9,52.5,232,22,N:12 S:10
+no-standoff-13v13,400,44,S:19 N:25,105,288,10,S:3 N:7
+no-slack-5v5,400,31,N:12 S:19,58,292,4,N:3 S:1
+no-slack-7v7,400,33,S:13 N:20,65,345,13,N:8 S:5
+no-slack-9v9,400,23,S:13 N:10,48.5,209,8,N:3 S:5
+no-slack-13v13,400,29,S:18 N:11,70,259,4,S:3 N:1
+mirror-stack-5v5,400,81,S:35 N:45 both:1,137,854,7,S:5 N:2
+mirror-stack-7v7,400,55,N:32 S:23,100,651,0,
+mirror-stack-9v9,400,73,S:39 N:34,143,623,0,
+mirror-stack-13v13,400,63,N:31 S:32,138,668,1,N:1
+mirror-no-standoff-5v5,400,81,N:45 S:36,114,671,79,S:46 N:33
+mirror-no-standoff-7v7,400,38,N:21 S:17,63,383,24,N:13 S:11
+mirror-no-standoff-9v9,400,54,S:26 N:28,99,380,27,N:15 S:12
+mirror-no-standoff-13v13,400,57,S:29 N:28,124,559,8,N:4 S:4
+random-standoff-7v7,400,40,N:18 S:22,70,303,20,S:6 N:14
+random-standoff-13v13,400,37,N:15 S:22,81.5,334,8,S:4 N:4
+hr7-stack,200,0,,,,0,
+hr7-no-standoff,200,0,,,,0,

@@ -81,6 +81,7 @@ node tests/test_brain10.js
 node tests/test_brain11.js
 node tests/test_brain12.js
 node tests/test_brain13.js
+node tests/test_brain18.js
 node tests/test_version.js
 node tests/test_watch.js
 node tests/test_ui.js
@@ -92,6 +93,7 @@ node tests/test_hotseat.js
 node tests/test_botline.js
 node tests/test_botworker.js
 node tests/test_rematch.js
+node tests/test_opponent_tab.js
 node tests/test_events.js
 node tests/test_groundwork.js
 node tests/test_invariants.js
@@ -157,6 +159,8 @@ For a build that must not change play at all, `node tests/regress_engine.js <boa
 `test_v318.js` checks rule set v3.18 (Brief 069, Game Laws 3.14, 3.8, 5.2, 6.4, 6.11, 6.12): Hunker Down (4 less from each hit on a braced Heavy Ranged, no Mark), Quick Draw (a braced Light Ranged shoots back at the first hit from 2 or 3 hexes), Trample from the HP left (any attack from next to it) and Pursuit without damage, each position on v3.17 too with its old result; the fort, only the aimed unit reacting, Evade, Breakaway, the ends of a match and the Stamina floor; the sheet's numbers against what the engine deals over every dice result; Brain 17's `quickDrawBrace`; and the lab's `braces_by_unit` measure.
 
 `test_brain13.js` checks Brain 13 (Brief 049): Brain 12 plus Brain 9's victory values, an empty per-format block and two holder settings (`model.fortPull`, `model.loneHold`); with the victory values and both settings off it plays Brain 12 game for game; Game 4's position (13v13, turn 13: Brain 12 walks its lone holder off its flag, Brain 13 doesn't); the settings staying silent where they shouldn't fire; the fort flag and the victory term together near the limit. The lab's `open_flag` measure counts side-turns ending with a side's flag empty while an enemy could pull it next turn, and how often it then fell.
+
+`test_brain18.js` checks Brain 18 (Brief 067): with every new setting off it plays Brain 17 game for game in all four formats; `approach.respect` 0.5 and 1 play the same game (it is a switch; the weight is `warmedRespect`); a position for each new setting that differs with it on (`respectOnce`, `standoff`, `holdEvade` 3, `killBonus`, `fortSoon`); six hand-made positions printed for Brain 17 and Brain 18 (P1, the stand-off against warm Charges, is pass or fail); and the lab's `together`, `unfinished` and `archer_wait` readings.
 
 `test_current.js` is the tripwire (Brief 058): the one test that names the current default opponent and the newest preset. Every other test checks a brain or a rule set by its id and never which one is current, so a build that changes the default or adds a rule set updates only this file among the old tests, and says so in its Report.
 

@@ -1,0 +1,29 @@
+matchup,games,late_behind_side,late_behind_finished,late_behind_comeback,late_guard_behind_n,late_guard_behind_s,late_guard_behind_turns_n,late_guard_behind_turns_s,late_guard_level_n,late_guard_level_s,late_guard_level_turns_n,late_guard_level_turns_s,late_guard_ahead_n,late_guard_ahead_s,late_guard_ahead_turns_n,late_guard_ahead_turns_s,late_ahead_side,late_ahead_attacks,late_ahead_sideturns,late_ahead_result,points_n,points_s,points2_n,points2_s,finish_win,turn1_cmd_first,turn1_cmd_second
+stack-5v5,400,ended_earlier:367 level:22 S:5 N:6,2,4,0,0,48,42,0,0,53,53,0,0,40,45,ended_earlier:367 level:22 N:5 S:6,15,45,lost:4 clock_win:5 finished:2,346,436,139,252,391,1799.5,3080.5
+stack-7v7,400,ended_earlier:387 S:1 level:9 N:3,1,0,0,1,20,11,0,0,21,22,0,0,11,20,ended_earlier:387 N:1 level:9 S:3,2,17,finished:1 clock_win:3,366,424,162,233,395,2361.5,3877
+stack-9v9,400,ended_earlier:384 level:3 S:5 N:8,2,1,0,0,38,27,0,0,10,9,0,0,26,38,ended_earlier:384 level:3 N:5 S:8,10,60,clock_win:10 finished:2 lost:1,386,388,193,194,387,2748.5,4649.5
+stack-13v13,400,ended_earlier:390 level:5 N:2 S:3,2,0,0,0,10,22,0,0,11,10,0,0,21,12,ended_earlier:390 level:5 S:2 N:3,8,23,finished:2 clock_win:3,484,308,307,89,396,3668,6184.5
+no-once-5v5,400,ended_earlier:370 level:19 S:4 N:7,5,3,0,0,40,26,0,0,46,45,0,0,25,39,ended_earlier:370 level:19 N:4 S:7,11,28,finished:5 lost:3 clock_win:3,337,451,126,268,394,1799.5,3080.5
+no-once-7v7,400,ended_earlier:382 level:13 N:2 S:3,0,1,0,0,19,21,0,0,34,36,0,0,20,19,ended_earlier:382 level:13 S:2 N:3,2,22,clock_win:4 lost:1,320,464,106,286,392,2361.5,3877
+no-once-9v9,400,ended_earlier:389 N:6 level:2 S:3,1,0,0,0,29,19,0,0,5,4,0,0,18,28,ended_earlier:389 S:6 level:2 N:3,2,42,finished:1 clock_win:8,414,368,225,166,391,2748.5,4649.5
+no-once-13v13,400,ended_earlier:385 N:8 S:3 level:4,5,2,0,0,36,14,0,0,17,18,0,1,12,35,ended_earlier:385 S:8 N:3 level:4,18,47,finished:5 clock_win:4 lost:2,515,265,352,38,390,3668,6184.5
+no-standoff-5v5,400,level:79 ended_earlier:299 S:12 N:10,3,5,2,1,131,128,7,1,220,218,3,4,121,124,level:79 ended_earlier:299 N:12 S:10,22,98,clock_win:14 lost:5 finished:3,319,377,136,212,348,1799.5,3080.5
+no-standoff-7v7,400,ended_earlier:360 S:7 N:12 level:21,1,4,0,0,69,48,0,0,68,70,2,0,47,69,ended_earlier:360 N:7 S:12 level:21,15,91,clock_win:14 lost:4 finished:1,337,411,142,232,374,2361.5,3877
+no-standoff-9v9,400,ended_earlier:365 S:17 N:12 level:6,2,9,0,0,64,64,0,9,27,27,1,1,64,61,ended_earlier:365 N:17 S:12 level:6,19,125,lost:9 clock_win:18 finished:2,369,383,179,197,376,2748.5,4649.5
+no-standoff-13v13,400,ended_earlier:369 S:9 level:16 N:6,1,4,0,5,41,51,5,0,54,55,2,1,49,39,ended_earlier:369 N:9 level:16 S:6,20,69,clock_win:10 finished:1 lost:4,474,282,308,70,378,3668,6184.5
+no-slack-5v5,400,ended_earlier:358 level:31 N:5 S:6,7,2,0,0,42,41,0,0,62,60,0,0,43,43,ended_earlier:358 level:31 S:5 N:6,13,24,finished:7 clock_win:2 lost:2,318,472,101,294,395,1707,3941.5
+no-slack-7v7,400,ended_earlier:377 level:5 S:10 N:8,2,5,1,0,48,48,0,0,15,14,0,0,47,45,ended_earlier:377 level:5 N:10 S:8,21,87,clock_win:11 lost:5 finished:2,359,409,161,223,384,2349,3792.5
+no-slack-9v9,400,ended_earlier:385 level:1 N:7 S:7,0,2,0,0,31,36,0,0,5,5,0,0,36,30,ended_earlier:385 level:1 S:7 N:7,3,66,lost:2 clock_win:12,313,459,101,285,386,2765.5,4571
+no-slack-13v13,400,ended_earlier:389 S:6 level:2 N:3,2,4,0,0,18,27,0,0,2,4,0,0,26,15,ended_earlier:389 N:6 level:2 S:3,16,40,clock_win:3 lost:4 finished:2,672,118,543,-148,395,3670,6163
+mirror-stack-5v5,400,S:31 ended_earlier:329 N:30 level:10,37,18,0,0,78,71,0,1,18,19,2,2,63,70,N:31 ended_earlier:329 S:30 level:10,75,121,finished:37 lost:18 clock_win:6,339,439,133,256,389,1902.5,2587
+mirror-stack-7v7,400,ended_earlier:375 level:15 N:6 S:4,5,1,0,0,24,14,23,77,75,75,1,0,16,26,ended_earlier:375 level:15 S:6 N:4,14,42,clock_win:4 finished:5 lost:1,345,417,146,235,381,2374.5,3489.5
+mirror-stack-9v9,400,level:22 ended_earlier:374 S:2 N:2,0,1,0,0,9,10,12,15,110,110,0,0,10,9,level:22 ended_earlier:374 N:2 S:2,0,19,clock_win:3 lost:1,286,464,76,299,375,2730,4763.5
+mirror-stack-13v13,400,ended_earlier:393 level:4 N:1 S:2,0,2,0,0,2,10,5,8,20,20,0,0,10,2,ended_earlier:393 level:4 S:1 N:2,2,12,lost:2 clock_win:1,392,396,194,200,394,3666,6198
+mirror-no-standoff-5v5,400,S:20 ended_earlier:257 N:15 level:108,13,13,4,3,110,111,62,17,396,397,2,5,101,103,N:20 ended_earlier:257 S:15 level:108,38,106,lost:13 clock_win:9 finished:13,247,381,75,239,314,1902.5,2587
+mirror-no-standoff-7v7,400,ended_earlier:319 N:17 level:46 S:18,5,3,1,0,107,114,28,77,158,158,2,4,109,101,ended_earlier:319 S:17 level:46 N:18,39,167,finished:5 lost:3 clock_win:27,324,368,146,200,346,2374.5,3489.5
+mirror-no-standoff-9v9,400,level:54 ended_earlier:317 S:15 N:14,5,0,1,0,66,72,30,74,259,261,0,0,72,67,level:54 ended_earlier:317 N:15 S:14,10,132,clock_win:24 finished:5,219,433,28,298,326,2730,4763.5
+mirror-no-standoff-13v13,400,ended_earlier:368 N:13 level:11 S:8,5,8,0,0,65,47,5,8,43,43,0,1,46,62,ended_earlier:368 S:13 level:11 N:8,33,102,lost:8 finished:5 clock_win:8,372,386,179,200,379,3666,6198
+random-standoff-7v7,400,level:35 ended_earlier:343 S:17 N:5,5,2,2,0,26,96,95,73,137,137,2,0,93,25,level:35 ended_earlier:343 N:17 S:5,19,96,clock_win:15 lost:2 finished:5,381,335,204,154,358,2340,3781.5
+random-standoff-13v13,400,level:79 ended_earlier:311 S:3 N:7,1,5,0,0,29,14,81,90,389,389,0,0,12,29,level:79 ended_earlier:311 N:3 S:7,12,37,lost:5 clock_win:4 finished:1,322,316,164,155,319,3955,6180.5
+hr7-stack,200,level:200,,,0,0,0,0,100,575,1000,1000,0,0,0,0,level:200,0,0,,0,0,0,0,0,1200,2000
+hr7-no-standoff,200,level:200,,,0,0,0,0,100,575,1000,1000,0,0,0,0,level:200,0,0,,0,0,0,0,0,1200,2000

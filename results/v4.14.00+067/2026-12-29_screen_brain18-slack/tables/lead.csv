@@ -1,0 +1,13 @@
+matchup,games,lead_lost,lead_lost_side,lead_lost_peak,lead_lost_first_turn,lead_unused,lead_unused_side
+slack-m1-5v5,400,25,N:14 S:11,52,207,58,N:26 S:32
+slack-m1-7v7,400,19,N:12 S:7,31,147,30,S:18 N:12
+slack-m1-9v9,400,27,N:13 S:14,57,235,20,S:11 N:9
+slack-m1-13v13,400,28,S:9 N:19,71.5,195,13,S:2 N:11
+slack-m2-5v5,400,17,N:9 S:8,35,142,61,S:29 N:32
+slack-m2-7v7,400,25,N:14 S:11,50,247,26,S:14 N:12
+slack-m2-9v9,400,15,S:8 N:7,34,140,16,S:6 N:10
+slack-m2-13v13,400,35,N:21 S:14,91,216,10,N:5 S:5
+slack-m3-5v5,400,26,S:16 N:10,53,274,56,S:24 N:32
+slack-m3-7v7,400,23,S:12 N:11,44,202,26,N:14 S:12
+slack-m3-9v9,400,18,N:7 S:11,43.5,165,23,N:11 S:12
+slack-m3-13v13,400,29,S:13 N:16,76.5,214,19,S:14 N:5
